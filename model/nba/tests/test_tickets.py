@@ -138,7 +138,7 @@ def test_rebound_cap_and_second_four_leg_slip():
     reb = [leg(p, "reb", 0.85, seed=i) for i, p in enumerate("abcd")]
     assert not tk.allowed([reb[0]], CONFIG, size=4)                         # no rebound leg on a 4-leg slip
     assert tk.allowed([reb[0]], CONFIG, size=6) and not tk.allowed([reb[0], reb[1]], CONFIG, size=6)   # one at most elsewhere
-    pool = [leg(p, m, 0.8 + i / 200, seed=10 + i) for i, (p, m) in enumerate(
+    pool = [leg(p, m, 0.8 + i / 200, seed=10 + i, team_id="HA"[i % 2]) for i, (p, m) in enumerate(
         [("a", "pts"), ("b", "pts"), ("c", "ast"), ("d", "fg3m"), ("e", "pts"), ("f", "ast"), ("g", "fg3m"), ("h", "pts")])]
     cfg = dict(CONFIG, ticket_min_joint={4: 0.0, 5: 0.0, 6: 0.0})
 
@@ -250,7 +250,7 @@ def test_band_slips_land_in_their_price_band_and_a_band_out_of_reach_is_a_note()
     rng = np.random.default_rng(3)
 
     def leg_(i, p, price):
-        return {"kind": "prop", "player_id": f"p{i}", "team_id": "1", "starter": True, "gate_ok": True, "eligible_player": True, "rung_rank": 1,
+        return {"kind": "prop", "player_id": f"p{i}", "team_id": str(i % 2), "starter": True, "gate_ok": True, "eligible_player": True, "rung_rank": 1,
                 "market": "pts", "line": 9.5, "side": "over", "p": p, "p_blowout": p, "p_close": p, "price": price, "hits": rng.random(4000) < p,
                 "active": None, "script": None, "flagged_game": False, "label": f"P{i} 10+ Points", "id": f"g|pts|p{i}|over|9.5"}
     legs = [leg_(i, 0.80, -300.0) for i in range(8)] + [leg_(8, 0.60, 110.0)]            # the last leg is under the floor
@@ -284,3 +284,47 @@ def test_value_locks_keep_the_price_range_and_the_parlay_takes_one_leg_per_playe
                              {**CONFIG, "value_parlay_legs": 4, "value_parlay_min_legs": 4})
     picked = [l["label"] for p in par["parts"] for l in p["legs"]]
     assert picked == ["a pts", "b reb", "x ast", "y pts"]                                 # one leg per player, one rebound leg per game
+
+
+def test_big_slip_guards_team_cap_blowout_sims_and_bench_points():
+    six = dict(CONFIG)
+    legs4 = [leg(p, "ast", 0.8, seed=i, team_id="H") for i, p in enumerate("abcd")]
+    assert not tk.allowed(legs4, six, size=6) and tk.allowed(legs4[:3], six, size=6)      # at most 3 legs from one team on a 6-leg
+    assert tk.allowed(legs4, dict(six, max_legs_per_team_by_size={}), size=6)
+    ok = lambda **k: sgp.big_slip_ok(leg("a", k.pop("m", "pts"), 0.8, **k))[0]
+    assert ok(game_blowout_prob=0.5, p_blowout=0.78, min_mean=30)
+    assert not ok(game_blowout_prob=0.5, p_blowout=0.70, min_mean=30)                    # under its floor in the blowout sims
+    assert ok(game_blowout_prob=0.3, p_blowout=0.70, min_mean=30)                        # not a likely blowout: no check
+    assert not ok(game_blowout_prob=0.3, min_mean=22) and ok(m="ast", game_blowout_prob=0.3, min_mean=22)   # bench points leg
+
+
+def test_matchup_mark_counts_game_pace():
+    import numpy as np
+    row = {"items": [("ast", "opp_position", np.log(1.01))]}
+    assert sgp.matchup_mark(row, "ast")[0] == "neutral"
+    assert sgp.matchup_mark(row, "ast", pace=1.03)[0] == "strong"                         # 1% opponent plus 3% more possessions
+    assert sgp.matchup_mark(row, "ast", dict(CONFIG, matchup_pace=False), pace=1.03)[0] == "neutral"
+
+
+def test_script_bias_learns_from_low_scoring_nights_and_is_logged():
+    import json
+    import sqlite3
+    from nba import calibrate
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE games (game_id TEXT, date_et TEXT, home_pts REAL, away_pts REAL)")
+    con.execute("CREATE TABLE nba_game_cards (run_id TEXT, game_id TEXT, run_at TEXT, card_json TEXT)")
+    con.execute("CREATE TABLE nba_legs (run_at TEXT, game_id TEXT, leg_id TEXT, player_id TEXT, market TEXT, side TEXT, kind TEXT, "
+                "model_prob REAL, model_prob_raw REAL, result TEXT, graded_at TEXT)")
+    for i in range(40):                                    # every game finished 10 points under the model and 2 points better at home
+        con.execute("INSERT INTO games VALUES (?,?,?,?)", [f"g{i}", f"2026-11-{1 + i % 27:02d}", 106.0, 104.0])
+        con.execute("INSERT INTO nba_game_cards VALUES (?,?,?,?)", ["r", f"g{i}", "2026-11-01T00:00",
+                    json.dumps({"total": {"ours": 220.0}, "margin_home": {"ours": 0.0}})])
+    sb = calibrate.script_bias(con, CONFIG)
+    k = 40 / (40 + CONFIG["script_bias_shrink_n"])
+    assert sb["games"] == 40 and abs(sb["total"] - max(-10 * k, -CONFIG["script_bias_cap_total"])) < 1e-9
+    assert abs(sb["margin"] - min(2 * k, CONFIG["script_bias_cap_margin"])) < 1e-9
+    assert calibrate.script_bias(con, CONFIG, before="2026-10-01") == {}                 # point in time: nothing graded before
+    assert calibrate.script_bias(con, dict(CONFIG, script_bias_on=False)) == {}
+    upd = calibrate.log_update(con, "2026-11-27", CONFIG)
+    row = con.execute("SELECT slate_date, script_json FROM nba_learning").fetchone()
+    assert row[0] == "2026-11-27" and json.loads(row[1])["total"] == upd["script"]["total"]

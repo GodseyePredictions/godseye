@@ -27,7 +27,7 @@ def band_tickets(legs: list, cfg=CONFIG) -> tuple[list, list]:
     bands, size = cfg.get("price_band_slips") or [], cfg["price_band_size"]
     if not bands:
         return [], []
-    elig = [l for l in legs if sgp.sgp_eligible(l, cfg, True)[0]]
+    elig = [l for l in legs if sgp.sgp_eligible(l, cfg, True)[0] and (size < cfg["big_slip_size"] or sgp.big_slip_ok(l, cfg)[0])]
     pool = sorted(sgp.floor_rungs(elig, cfg), key=lambda l: -l["p"])[:cfg["price_band_pool"]]
     dec = np.array([to_decimal(l["price"]) for l in pool])
     lo = [to_decimal(b["min_price"]) for b in bands]

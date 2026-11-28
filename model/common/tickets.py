@@ -47,6 +47,14 @@ def allowed(combo, cfg, allow_combo_component=False, size: int | None = None) ->
         if l.get("script"):
             scripts[l["script"]] = scripts.get(l["script"], 0) + 1
     cap = cfg.get("max_legs_per_player_by_size", {}).get(size, cfg["max_legs_per_player"])
+    tcap = cfg.get("max_legs_per_team_by_size", {}).get(size)
+    if tcap is not None:
+        teams = {}
+        for l in combo:
+            if l.get("team_id") is not None and l["kind"] == "prop":
+                teams[l["team_id"]] = teams.get(l["team_id"], 0) + 1
+        if teams and max(teams.values()) > tcap:
+            return False
     mcap = {**cfg.get("max_legs_per_market", {}), **cfg.get("max_legs_per_market_by_size", {}).get(size, {})}
     if mcap:
         counts = {}

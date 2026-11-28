@@ -69,3 +69,50 @@ def describe(cal: dict) -> str:
     words = {"pts": "points", "reb": "rebounds", "ast": "assists", "fg3m": "threes"}
     parts = [f"{words.get(m, m)} 75% reads {apply(0.75, c['shift']):.0%} ({c['samples']} graded samples)" for m, c in sorted(cal.items())]
     return "Calibration from graded slates: " + "; ".join(parts)
+
+
+def script_bias(con, cfg=CONFIG, before: str | None = None) -> dict:
+    """How far the model's own totals and home margins have missed in recent graded games (actual minus the model's
+    number, before any correction), shrunk by sample size and capped. A run of low-scoring nights pulls totals down."""
+    if not cfg.get("script_bias_on"):
+        return {}
+    C = pd.read_sql("SELECT c.game_id, c.run_at, c.card_json, g.home_pts, g.away_pts, g.date_et FROM nba_game_cards c "
+                    "JOIN games g USING(game_id) WHERE g.home_pts IS NOT NULL", con)
+    if before:
+        C = C[C.run_at < before]
+    if C.empty:
+        return {}
+    C = C.sort_values("run_at").drop_duplicates("game_id", keep="last").sort_values("date_et").tail(cfg["script_bias_games"])
+    import json
+    card = [json.loads(x) for x in C.card_json]
+    tot = np.array([c["total"]["ours"] for c in card], float)
+    mar = np.array([c["margin_home"]["ours"] for c in card], float)
+    act_t = (C.home_pts + C.away_pts).to_numpy(float)
+    act_m = (C.home_pts - C.away_pts).to_numpy(float)
+    n = len(C)
+    k = n / (n + cfg["script_bias_shrink_n"])
+    mt, mm = float(np.mean(act_t - tot)), float(np.mean(act_m - mar))
+    return {"total": round(float(np.clip(mt * k, -cfg["script_bias_cap_total"], cfg["script_bias_cap_total"])), 2),
+            "margin": round(float(np.clip(mm * k, -cfg["script_bias_cap_margin"], cfg["script_bias_cap_margin"])), 2),
+            "games": n, "measured_total": round(mt, 2), "measured_margin": round(mm, 2),
+            "from": str(C.date_et.iloc[0]), "to": str(C.date_et.iloc[-1])}
+
+
+def log_update(con, slate_date: str, cfg=CONFIG) -> dict:
+    """After a night is graded: refit every market's shift and the game-script check from all graded games and log them
+    with a timestamp (table nba_learning). The next slate uses the same fit, so the log shows what it will apply."""
+    from datetime import datetime, timezone
+    import json
+    con.execute("CREATE TABLE IF NOT EXISTS nba_learning (logged_at TEXT, slate_date TEXT, markets_json TEXT, script_json TEXT)")
+    upd = {"markets": fit(con, cfg), "script": script_bias(con, cfg)}
+    con.execute("INSERT INTO nba_learning VALUES (?,?,?,?)", [datetime.now(timezone.utc).isoformat(timespec="seconds"), slate_date,
+                                                           json.dumps(upd["markets"]), json.dumps(upd["script"])])
+    con.commit()
+    return upd
+
+
+def describe_script(sb: dict) -> str:
+    if not sb:
+        return ""
+    return (f"Game-script check from {sb['games']} graded games ({sb['from']} to {sb['to']}): totals {sb['total']:+.1f} points, "
+            f"home margin {sb['margin']:+.1f} (measured {sb['measured_total']:+.1f} and {sb['measured_margin']:+.1f}, shrunk and capped)")

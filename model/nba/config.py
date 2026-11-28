@@ -185,8 +185,21 @@ CONFIG = {
     # The four steps (owner, 25 November): each leg's matchup is marked from how far tonight's opponent moves the player's
     # own projection for that stat (the opponent-vs-position, opponent shot profile and rim-protection adjustments).
     "matchup_groups": ["opp_position", "opp_shot_profile", "rim_protection"],
-    "matchup_strong": 1.05,              # the opponent moves his projection up at least 5%: strong
-    "matchup_weak": 0.95,                # ... down at least 5%: weak, kept off every slip
+    "matchup_strong": 1.03,              # the opponent and the game pace move his projection up at least 3%: strong (owner, 28 November)
+    "matchup_weak": 0.97,                # ... down at least 3%: weak, kept off every slip
+    "matchup_pace": True,                # the game's projected pace against his own team's season pace counts in the mark
+    # Big-slip guards (owner, 28 November, after 0 of 11 six-legs cashed on 27 November):
+    "big_slip_size": 6,                  # these apply to slips of this many legs or more (the 6-leg and the price-band slips)
+    "max_legs_per_team_by_size": {6: 3},     # at most 3 legs from one team on a 6-leg slip
+    "big_slip_blowout_prob": 0.40,       # in a game this likely to be a blowout, a leg must still clear its floor inside the blowout sims
+    "big_slip_min_points_minutes": 26.0, # no points leg on a player projected under this many minutes
+    # Learning from graded games (owner, 28 November). The per-market leg shift is the calibration above; this is the
+    # game-script check: how far the model's own totals and home margins have missed, shrunk by sample and capped.
+    "script_bias_on": True,
+    "script_bias_games": 80,             # the most recent graded games used
+    "script_bias_shrink_n": 40,          # shift = mean miss x n / (n + this)
+    "script_bias_cap_total": 6.0,        # points
+    "script_bias_cap_margin": 2.0,       # points of home margin
     "strong_rung_prob": 0.75,            # a strong mismatch may take the next listed rung above his floor rung if the model gives it this
                                          # much; kept at the 75% leg floor (owner, 20 November) until the owner sets a lower bar for strong legs
     "single_min_prob": 0.30,             # no long-shot singles: the model's far tails are its least reliable part
