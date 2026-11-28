@@ -333,12 +333,18 @@ def main(argv):
     elif cmd == "grade":
         from nhl import grade
         nightly(con, CONFIG)
-        res = grade.run(con)
+        res = grade.run(con, CONFIG)
         for t in res["graded"]:
             log(f"{t['id']}: {t['result'].upper()} ({t['legs_won']}/{t['legs_counted']} legs) - {t['final']}")
             for l in t["legs"]:
                 log(f"    {l['result']:5s} {l['label']} (model {l['prob']:.0%}, actual {l['actual']})")
         log(f"graded {len(res['graded'])}, waiting on {len(res['waiting'])}")
+        for g in res.get("goalies", []):
+            if not g["slip_goalie_started"] or g["confirmed_goalie_started"] is False:
+                log(f"goalie check {g['date']} {g['team']}: slips on {(g['at_slip'] or {}).get('goalie')}, "
+                    f"confirmed {(g['confirmed'] or {}).get('goalie')}, started {(g['actual'] or {}).get('goalie')}")
+        for m, c in (res.get("calibration") or {}).items():
+            log(f"calibration {m}: shift {c['shift']:+.3f} ({c['samples']} graded, called {c['forecast']:.1%}, hit {c['hit_rate']:.1%})")
     elif cmd == "derive":
         derive(con, CONFIG, argv[1] if len(argv) > 1 else None)
     elif cmd == "status":

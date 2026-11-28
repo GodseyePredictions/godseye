@@ -37,9 +37,20 @@ night is a few dozen requests. `data/nhl.sqlite` and `data/raw/` are not committ
    game's team goals (points are the joint draw); saves are the opponent's simulated shots minus goals, with pull risk.
 4. `correlation.py` - a slip's chance is the share of simulated games in which every leg hits.
 5. `tickets.py` - floor rungs at 70%+ (saves 85%+). Per game a 4-leg, a 6-leg and an 8-leg slip that mix props and game
-   lines, an anytime-scorer slip, and a game-line closer when the edge over the listed price clears the bar. Across games
+   lines, an anytime-scorer slip, and a game-line closer: the listed side the model rates most likely, at 70%+. Across games
    a 2-game slip, a 3-game slip and a lotto ticket at +5000 or longer. `explain.py` writes the breakdown of every pick.
-6. `grade.py` - grades the ledger from the NHL's play-by-play and writes the private report card.
+6. `grade.py` - grades the ledger from the NHL's play-by-play and writes the private report card. It also checks that the
+   goalie each slip was built on actually started (`output/nhl_goalie_check.json`), then refits the calibration.
+7. `calibrate.py` - self-learning (owner, 28 November 2026). After every grade, each market's probabilities are shifted on
+   the log-odds scale by what its graded legs show, shrunk by sample size and capped (`calibration` in config). Every
+   update is logged with its time in `output/nhl_calibration.json`. The next slate uses the shift: the floor, the slip and
+   the breakdown all use the calibrated chance, and the ledger keeps `prob_raw` beside it. A slip's chance is still counted
+   from the simulated games: each leg's column of simulated hits is thinned, or topped up, to the calibrated rate.
+
+Owner, 28 November 2026, from the graded slates: totals stay off slips (`tickets.totals_on_slips`), a +1.5 puck line
+needs 80% (`tickets.plus_spread_min_prob`), and on an early card a player moved up the projected lines keeps his usual
+minutes until the lines are confirmed (`toi.hold_promotions_until_confirmed`). The goalie-pull settings are fitted to
+real final margins with `python3 -m nhl.sim.margin_fit [SIMS] [FIRST_SEASON]` (writes `output/margin_fit.json`).
 
 Outputs in `output/`: `nhl_site.json` (what the site shows; no results), `nhl_slate.json` (full detail), `nhl_ledger.json`
 (every ticket with the time it was made, locked at puck drop), `nhl_report_card.json`, `nhl_cashed.json` (winning slips

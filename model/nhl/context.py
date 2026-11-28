@@ -42,7 +42,8 @@ class Tables:
         return f[f.known_at < as_of]
 
 
-def build(tables: Tables, as_of: str, season: int, cfg, lines: pd.DataFrame | None = None, K: dict | None = None) -> dict:
+def build(tables: Tables, as_of: str, season: int, cfg, lines: pd.DataFrame | None = None, K: dict | None = None,
+          hold_promotions: bool = False) -> dict:
     tgs, tg, games = tables.before("team_game_strength", as_of), tables.before("team_game", as_of), tables.before("games", as_of)
     pgs = tables.collapsed()
     pgs = pgs[(pgs.known_at < as_of) & (pgs.season >= season - 1)]
@@ -50,7 +51,7 @@ def build(tables: Tables, as_of: str, season: int, cfg, lines: pd.DataFrame | No
     tr = team_rates.build(tgs, season, cfg)
     pr = player_rates.build(pgs, season, cfg, collapsed=True)
     pp_sec = dict(zip(tr[tr.strength == "pp"].team, tr[tr.strength == "pp"].toi_pg))
-    proj = toi.project(pgs, season, cfg, lines, pp_sec, as_of, collapsed=True)
+    proj = toi.project(pgs, season, cfg, lines, pp_sec, as_of, collapsed=True, hold_promotions=hold_promotions)
     ab = arena_bias.build(tg, games, tables.schedule[tables.schedule.neutral == 1].game_id, cfg)
     if K is None:
         tot = pgs[["g", "a1", "a2"]].sum()

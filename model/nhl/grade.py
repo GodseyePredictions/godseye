@@ -10,10 +10,12 @@ from datetime import date, datetime, timedelta, timezone
 
 import pandas as pd
 
-from nhl import store
+from nhl import calibrate, store
+from nhl.config import CONFIG
 from nhl.slate import CASHED, LEDGER, OUT
 
 REPORT = OUT / "nhl_report_card.json"
+GOALIES = OUT / "nhl_goalie_check.json"
 SKATER = {"sog": "SUM(sog)", "goals": "SUM(g)", "ast": "SUM(a1 + a2)", "pts": "SUM(g + a1 + a2)", "hits": "SUM(hits)", "blk": "SUM(blocks)"}
 
 
@@ -69,7 +71,7 @@ def grade_ticket(t: dict, a: dict) -> dict:
             "graded_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
 
-def run(con) -> dict:
+def run(con, cfg=None) -> dict:
     """Grade every ungraded ticket whose game is in the store. Returns what was graded and what is still waiting."""
     if not LEDGER.exists():
         return {"graded": [], "waiting": []}
@@ -87,10 +89,50 @@ def run(con) -> dict:
             continue
         ledger["tickets"][i] = grade_ticket(t, {gid: cache[gid] for gid in ids} if t.get("game_ids") else cache[ids[0]])
         graded.append(ledger["tickets"][i])
+    checks = goalie_check(con, ledger, graded)
     LEDGER.write_text(json.dumps(ledger, indent=1, default=str))
     report_card(ledger)
     cashed(ledger)
-    return {"graded": graded, "waiting": waiting}
+    cal = calibrate.update(ledger, cfg or CONFIG) if graded else None     # owner, 28 November: learn from every grade
+    return {"graded": graded, "waiting": waiting, "goalies": checks, "calibration": cal and cal["current"]}
+
+
+def goalie_check(con, ledger: dict, graded: list) -> list:
+    """After a slate is graded: did the goalies the slips were built on actually start? Per team, the goalie Daily
+    Faceoff named when the game's slips were made, the last confirmed name before puck drop, and the real starter.
+    Logged with a timestamp in nhl_goalie_check.json; each graded ticket carries its game's check."""
+    by_game = {}
+    for t in graded:
+        for gid in t.get("game_ids") or [t["game_id"]]:
+            by_game[gid] = max(by_game.get(gid, ""), t["made_at"])     # the game's last issue is what the slips stood on
+    rows = []
+    for gid, made_at in by_game.items():
+        g = store.read(con, "SELECT g.game_id, g.date_et, g.start_utc, tg.team, tg.starter_id FROM games g "
+                            "JOIN team_game tg USING (game_id) WHERE g.game_id=?", [gid])
+        for r in g.itertuples():
+            q = "SELECT goalie, player_id, status FROM goalie_starts WHERE team=? AND date_et=? AND known_at<=? {} ORDER BY known_at DESC LIMIT 1"
+            at_slip = store.read(con, q.format(""), [r.team, r.date_et, made_at])
+            conf = store.read(con, q.format("AND confirmed=1"), [r.team, r.date_et, r.start_utc.replace("Z", "+00:00")])
+            name = store.read(con, "SELECT name FROM players WHERE player_id=?", [int(r.starter_id)]) if r.starter_id == r.starter_id else None
+            pick = lambda d: None if d.empty else {"goalie": d.goalie.iloc[0], "player_id": None if d.player_id.iloc[0] != d.player_id.iloc[0]
+                                                   else int(d.player_id.iloc[0]), "status": d.status.iloc[0]}
+            a, c = pick(at_slip), pick(conf)
+            actual = None if name is None else {"player_id": int(r.starter_id), "goalie": name.name.iloc[0] if len(name) else None}
+            rows.append({"game_id": int(gid), "date": r.date_et, "team": r.team, "at_slip": a, "confirmed": c, "actual": actual,
+                         "slip_goalie_started": bool(a and actual and a["player_id"] == actual["player_id"]),
+                         "confirmed_goalie_started": None if not c or not actual else c["player_id"] == actual["player_id"]})
+    for t in graded:
+        ids = set(t.get("game_ids") or [t["game_id"]])
+        t["goalie_check"] = [{"team": r["team"], "slip_goalie_started": r["slip_goalie_started"],
+                              "confirmed_goalie_started": r["confirmed_goalie_started"]} for r in rows if r["game_id"] in ids]
+    if rows:
+        doc = json.loads(GOALIES.read_text()) if GOALIES.exists() else {"checks": []}
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        done = {(c["game_id"], c["team"]) for c in doc["checks"]}
+        doc["checks"] += [{**r, "checked_at": now} for r in rows if (r["game_id"], r["team"]) not in done]
+        doc["note"] = "private: whether the goalie each slip was built on started"
+        GOALIES.write_text(json.dumps(doc, indent=1, default=str))
+    return rows
 
 
 def report_card(ledger: dict, today: date | None = None) -> dict:
@@ -103,15 +145,17 @@ def report_card(ledger: dict, today: date | None = None) -> dict:
         d = date.fromisoformat(t["id"][:10])
         for l in t["legs"]:
             if l["result"] != "void":
-                rows.append({"date": d, "market": l["market"], "prob": l["prob"], "won": int(l["result"] == "won"), "ticket": t["kind"]})
+                rows.append({"date": d, "market": l["market"], "prob": l["prob"], "prob_raw": l.get("prob_raw", l["prob"]),
+                             "won": int(l["result"] == "won"), "ticket": t["kind"]})
     legs = pd.DataFrame(rows)
 
     def card(d):
         if d.empty:
             return []
-        g = d.groupby("market").agg(legs=("won", "size"), won=("won", "sum"), hit_rate=("won", "mean"), model_avg=("prob", "mean"))
+        g = d.groupby("market").agg(legs=("won", "size"), won=("won", "sum"), hit_rate=("won", "mean"), model_avg=("prob", "mean"),
+                                    raw_avg=("prob_raw", "mean"))
         return [{"market": m, "legs": int(r.legs), "won": int(r.won), "hit_rate": round(float(r.hit_rate), 4),
-                 "model_avg": round(float(r.model_avg), 4)} for m, r in g.iterrows()]
+                 "model_avg": round(float(r.model_avg), 4), "raw_avg": round(float(r.raw_avg), 4)} for m, r in g.iterrows()]
 
     tickets = [t for t in ledger["tickets"] if t.get("graded")]
     by_kind = {}

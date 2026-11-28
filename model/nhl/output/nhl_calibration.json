@@ -1,0 +1,80 @@
+{
+ "history": [
+  {
+   "at": "2026-11-28T17:49:31+00:00",
+   "markets": {
+    "goals": {
+     "shift": 0.0575,
+     "measured": 0.2787,
+     "samples": 39,
+     "legs": 39,
+     "forecast": 0.3215,
+     "hit_rate": 0.3846,
+     "calibrated_forecast": 0.3341
+    },
+    "hits": {
+     "shift": 0.0831,
+     "measured": 0.4112,
+     "samples": 38,
+     "legs": 38,
+     "forecast": 0.8497,
+     "hit_rate": 0.8947,
+     "calibrated_forecast": 0.8599
+    },
+    "sog": {
+     "shift": -0.1038,
+     "measured": -0.4283,
+     "samples": 48,
+     "legs": 50,
+     "forecast": 0.7762,
+     "hit_rate": 0.7,
+     "calibrated_forecast": 0.759
+    }
+   },
+   "changed": [
+    "goals",
+    "hits",
+    "sog"
+   ]
+  }
+ ],
+ "current": {
+  "goals": {
+   "shift": 0.0575,
+   "measured": 0.2787,
+   "samples": 39,
+   "legs": 39,
+   "forecast": 0.3215,
+   "hit_rate": 0.3846,
+   "calibrated_forecast": 0.3341
+  },
+  "hits": {
+   "shift": 0.0831,
+   "measured": 0.4112,
+   "samples": 38,
+   "legs": 38,
+   "forecast": 0.8497,
+   "hit_rate": 0.8947,
+   "calibrated_forecast": 0.8599
+  },
+  "sog": {
+   "shift": -0.1038,
+   "measured": -0.4283,
+   "samples": 48,
+   "legs": 50,
+   "forecast": 0.7762,
+   "hit_rate": 0.7,
+   "calibrated_forecast": 0.759
+  }
+ },
+ "updated_at": "2026-11-28T17:49:31+00:00",
+ "settings": {
+  "enabled": true,
+  "min_samples": 30,
+  "shrink_n": 150,
+  "max_shift": 0.35,
+  "min_prob": 0.02,
+  "max_prob": 0.98
+ },
+ "note": "private: calibration from graded legs; results are reported to the owner, not posted on the site"
+}

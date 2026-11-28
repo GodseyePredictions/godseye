@@ -19,7 +19,9 @@ import numpy as np
 
 from common.odds_math import expected_value, fair_american, kelly_stake
 from common.tickets import allowed, joint, score
-from nhl import correlation, gates as gates_mod
+import zlib
+
+from nhl import calibrate, correlation, gates as gates_mod
 from nhl.sim import game_sim
 
 LABEL = {"sog": "shots on goal", "pts": "points", "ast": "assists", "hits": "hits", "blk": "blocked shots", "saves": "saves", "goals": "goals"}
@@ -69,9 +71,25 @@ def game_line_legs(S, gates: dict, odds_rows: list, cfg) -> tuple[list, list]:
         leg = {"kind": "game", "market": market, "team": side if market != "total" else None, "player_id": None, "player": None,
                "side": side, "line": line, "rung": None, "price": price, "book": book, "p": float(hits.mean()), "hits": hits, "active": None,
                "rung_verified": price is not None, "label": label, "line_slot": None, "top_line": False, "script": None}
+        calibrate.calibrate_leg(leg, cfg.get("calibration_state") or {}, zlib.crc32(f"{S.home}{S.away}{label}".encode()))
         ok, why = gates_mod.leg_passes(leg, gates, {}, cfg)
+        if ok:
+            ok, why = game_line_allowed(leg, cfg)
         (legs if ok else removed).append(leg if ok else {"label": label, "p": round(leg["p"], 4), "reason": why})
     return legs, removed
+
+
+def game_line_allowed(leg: dict, cfg) -> tuple[bool, str]:
+    """Owner, 28 November 2026, from the graded slates: totals stay off slips until a backtest shows they beat the
+    base rate, and a plus puck line needs a higher floor (+1.5 legs ran 64% against a 77% call)."""
+    c = cfg["tickets"]
+    if leg["market"] == "total" and not c.get("totals_on_slips", True):
+        return False, "totals are off slips: in backtest the model's totals did not beat the base rate"
+    if leg["market"] == "spread" and leg["line"] > 0:
+        need = (c.get("plus_spread_min_prob") or {}).get(float(leg["line"]))
+        if need is not None and leg["p"] < need:
+            return False, f"+{leg['line']:g} puck line needs {need:.0%} (graded +1.5 legs ran under their call)"
+    return True, ""
 
 
 def matchup_grade(factor: float, cfg) -> str:
@@ -123,6 +141,7 @@ def build_legs(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, 
             leg = {"kind": "prop", "market": market, "team": team, "player_id": pid, "player": name, "rung": rung, "price": price,
                    "book": bk, "p": float(hits.mean()), "hits": hits, "active": None, "rung_verified": verified, "mean": float(counts.mean()),
                    "label": f"{name} {rung}+ {LABEL[market]}", "matchup": grade, **extra}
+            calibrate.calibrate_leg(leg, cfg.get("calibration_state") or {}, zlib.crc32(leg["label"].encode()))
             ok, why = gates_mod.leg_passes(leg, gates, flags, cfg)
             if ok and price is not None and price < c["leg_price_floor"]:
                 ok, why = False, f"priced shorter than {c['leg_price_floor']}: adds nothing to a slip's price"
@@ -208,9 +227,11 @@ def nhl_allowed(combo, cfg) -> bool:
 
 
 def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None) -> dict | None:
-    """Highest expected value when every leg has a price; otherwise the highest joint chance."""
+    """The highest joint chance (ticket_rank "joint"); "ev" ranks by value against the price and is not used."""
     c = cfg["tickets"]
-    priced = all(l.get("price") is not None for l in pool) and bool(pool)
+    # Odds never make a pick (owner, 25 November 2026): with ticket_rank "joint" the pool and the slip are chosen by
+    # the model's chance alone; the price only confirms the rung is listed and says what the slip pays.
+    priced = all(l.get("price") is not None for l in pool) and bool(pool) and c.get("ticket_rank", "joint") == "ev"
     rank = (lambda l: -(l["p"] * (1 + l["price"] / 100 if l["price"] > 0 else 1 + 100 / -l["price"]))) if priced else (lambda l: -l["p"])
     cap = c.get("max_legs_per_market", {})
     ranked, seen = [], {}
@@ -238,6 +259,7 @@ def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None) -> di
 def leg_out(l: dict) -> dict:
     return {"label": l["label"], "kind": l.get("kind", "prop"), "market": l["market"], "team": l.get("team"), "player": l.get("player"),
             "player_id": l.get("player_id"), "rung": l.get("rung"), "side": l.get("side"), "line": l.get("line"), "prob": round(l["p"], 4),
+            "prob_raw": round(l.get("p_raw", l["p"]), 4), "cal_shift": l.get("cal_shift", 0.0),
             "price": l.get("price"), "book": l.get("book"), "matchup": l.get("matchup"), "rung_reason": l.get("rung_reason"),
             "fair_price": fair_american(l["p"]), "rung_verified": bool(l.get("rung_verified", True)),
             "why": l.get("why", []), "game": l.get("game"), "game_id": l.get("game_id")}

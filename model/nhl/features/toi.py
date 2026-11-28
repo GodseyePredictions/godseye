@@ -55,10 +55,12 @@ def base(pgs: pd.DataFrame, season: int, cfg, collapsed: bool = False) -> pd.Dat
 
 
 def project(pgs: pd.DataFrame, season: int, cfg, lines: pd.DataFrame | None = None, team_pp_sec: dict | None = None,
-            as_of: str | None = None, collapsed: bool = False) -> pd.DataFrame:
+            as_of: str | None = None, collapsed: bool = False, hold_promotions: bool = False) -> pd.DataFrame:
     """Seconds of EV / PP / PK ice time per game for every skater seen this season or last.
 
-    lines: the latest Daily Faceoff rows per team (with player_id). team_pp_sec: {team: power-play seconds per game}."""
+    lines: the latest Daily Faceoff rows per team (with player_id). team_pp_sec: {team: power-play seconds per game}.
+    hold_promotions: an early card, before the lines are confirmed (owner, 28 November 2026). A player the projected
+    lines move up keeps the minutes of his usual role; a move down still takes minutes off."""
     c = cfg["toi"]
     out = base(pgs, season, cfg, collapsed)
     for s in SPLIT:
@@ -91,9 +93,13 @@ def project(pgs: pd.DataFrame, season: int, cfg, lines: pd.DataFrame | None = No
                 for p in L[L.unit == unit].player_id:
                     if p in out.index and unit in usual and p in ranked_slot:
                         before = out.at[p, "ev_base"]
-                        out.at[p, "ev"] = round(before + c["line_slot_weight"] * (usual[unit] - usual[ranked_slot[p]]), 1)
+                        move = c["line_slot_weight"] * (usual[unit] - usual[ranked_slot[p]])
+                        held = hold_promotions and move > 0
+                        out.at[p, "ev"] = round(before + (0.0 if held else move), 1)
                         out.at[p, "ev_slot"] = unit
-                        if ranked_slot[p] != unit:
+                        if ranked_slot[p] != unit and held:
+                            note[p].append(f"{unit} on the projected lines, usually {ranked_slot[p]}: minutes kept at his usual role until lines are confirmed")
+                        elif ranked_slot[p] != unit:
                             note[p].append(f"{unit} tonight, usually {ranked_slot[p]} minutes: {out.at[p, 'ev'] - before:+.0f}s EV")
             pp = (team_pp_sec or {}).get(team)
             on_unit = {}
@@ -104,9 +110,14 @@ def project(pgs: pd.DataFrame, season: int, cfg, lines: pd.DataFrame | None = No
                 if p in on_unit and pp:
                     unit, share = on_unit[p]
                     target, own = share * pp, out.at[p, "pp_base"]
-                    out.at[p, "pp"] = round(target + c["pp_surplus_kept"] * max(0.0, own - target), 1)
+                    new_pp = round(target + c["pp_surplus_kept"] * max(0.0, own - target), 1)
                     out.at[p, "pp_unit"] = unit
-                    note[p].append(f"{unit}: {share:.0%} of {pp:.0f}s team PP" + (", plus part of his surplus" if own > target else ""))
+                    if hold_promotions and new_pp > own:
+                        out.at[p, "pp"] = own
+                        note[p].append(f"{unit} on the projected lines: power-play time kept at his usual {own:.0f}s until lines are confirmed")
+                    else:
+                        out.at[p, "pp"] = new_pp
+                        note[p].append(f"{unit}: {share:.0%} of {pp:.0f}s team PP" + (", plus part of his surplus" if own > target else ""))
                 elif p in dressed and (L.unit.isin(["pp1", "pp2"])).any():
                     out.at[p, "pp"] = round(out.at[p, "pp_base"] * c["pp_off_unit_factor"], 1)
                     if out.at[p, "pp_base"] >= 30:
