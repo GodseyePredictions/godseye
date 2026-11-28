@@ -111,6 +111,10 @@ sim:
   en_max_deficit: 2               # ... when down 1 or 2
   extra_attacker_g60: 5.5         # the trailing side's scoring rate with six skaters
   extra_attacker_sog60: 45.0
+  # Refit 28 November over 1,390 games (2025-26 and 2026-27, output/margin_fit.json): the values above are kept. At the
+  # slip floor, +1.5 legs hit 76.6% against a 76.5% call; the lowest-loss grid point (120s, 7.0) gained 0.003 log loss
+  # but ran +1.5 at 75.7% against 77.2%. The sim gives two-goal finishes 20.5% against 18.1% real, and one-goal finishes
+  # too few (38% against 42%), so the 27 November +1.5 misses were not a margin-shape fault the grid can fix.
   margin_fit_grid:                # sim/margin_fit.py tries every combination on real final margins (owner, 28 November)
     en_window_sec: [120, 180, 240, 300]
     en_max_deficit: [2, 3]
