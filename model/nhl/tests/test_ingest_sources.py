@@ -199,3 +199,39 @@ def test_names_match_exactly_or_not_at_all():
     assert ("T. Stutzle", "OTT") in index.unmatched
     by_hand = ids.PlayerIndex([{"player_id": 4, "name": "Matt Savoie", "team": "EDM"}], {"Matthew Savoie": "Matt Savoie"})
     assert by_hand.find("Matthew Savoie", "EDM") == 4
+
+
+# ------------------------------------------------------------------ DraftKings via ESPN (owner, 28 November 2026)
+def test_espn_draftkings_reads_milestones_and_anytime_only():
+    from nhl.ingest import espn_odds
+    ath = lambda i: {"$ref": f"http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/athletes/{i}?lang=en"}
+    item = lambda kind, i, price, rung=None: {"type": {"name": kind}, "athlete": ath(i), "odds": {"american": {"value": price}},
+                                              **({"current": {"target": {"value": rung, "displayValue": f"{rung}+"}}} if rung else {})}
+    doc = {"items": [item("Shots on Goal Milestones", 1, "-200", 2.0), item("Shots on Goal Milestones", 1, "+140", 3.0),
+                     item("Anytime Goalscorer", 1, "+400"), item("Goalkeeper Saves Milestones", 2, "-105", 24.0),
+                     item("Total Shots on Goal", 1, "-115", 2.5),                      # over/under: which side? not used
+                     item("Points Milestones", 9, "+120", 1.0),                        # not on either roster
+                     item("First Goalscorer", 1, "+1200")]}
+    roster = {"athletes": [{"position": "Forwards", "items": [{"id": "1", "fullName": "Skater One"}]},
+                           {"position": "Goalies", "items": [{"id": "2", "fullName": "Goalie Two"}]}]}
+    names = espn_odds.roster_names(roster)
+    assert names == {"1": "Skater One", "2": "Goalie Two"}
+    rows, skipped = espn_odds.parse_props(doc, names, "NYR", "CGY", "2026-11-29T00:00Z", "2026-11-28T21:00:00+00:00")
+    got = {(r["market"], r["player_name"], r["side"], r["line"], r["price"]) for r in rows}
+    assert got == {("sog", "Skater One", "over", 1.5, -200.0), ("sog", "Skater One", "over", 2.5, 140.0),
+                   ("atg", "Skater One", "yes", 0.5, 400.0), ("saves", "Goalie Two", "over", 23.5, -105.0)}
+    assert all(r["book"] == "draftkings" and r["source"] == "espn" and r["_home"] == "NYR" for r in rows)
+    assert len(skipped) == 1 and "no name" in skipped[0]
+
+
+def test_draftkings_rungs_feed_the_ladder_behind_fanduel_and_betmgm():
+    from nhl import tickets
+    from nhl.config import copy_config
+    cfg = copy_config()
+    rows = [{"market": "sog", "player_id": 5, "side": "over", "line": 1.5, "price": -200.0, "book": "draftkings"},
+            {"market": "sog", "player_id": 5, "side": "over", "line": 2.5, "price": 140.0, "book": "draftkings"},
+            {"market": "sog", "player_id": 5, "side": "over", "line": 2.5, "price": 150.0, "book": "fanduel"},
+            {"market": "atg", "player_id": 5, "side": "yes", "line": 0.5, "price": 400.0, "book": "draftkings"}]
+    lad = tickets.ladders(rows, cfg)
+    assert sorted(lad[("sog", 5)]) == [(2, -200.0, "draftkings"), (3, 150.0, "fanduel")]
+    assert lad[("goals", 5)] == [(1, 400.0, "draftkings")]

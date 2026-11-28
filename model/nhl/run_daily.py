@@ -24,7 +24,7 @@ from common.http import FetchError
 from nhl import ids, store
 from nhl.config import CONFIG
 from nhl.features import arena_bias, game_logs, player_rates, schedule as schedule_spots, team_rates, toi
-from nhl.ingest import dailyfaceoff, moneypuck, nhl_api, nst, odds, refs
+from nhl.ingest import dailyfaceoff, espn_odds, moneypuck, nhl_api, nst, odds, refs
 
 GAME_TABLES = ("games", "team_game", "team_game_strength", "team_game_score", "player_game_strength", "goalie_game")
 
@@ -253,6 +253,16 @@ def gameday(con, cfg, date_et: str | None = None) -> dict:
             report["notes"].append(f"The Odds API not read: {e}")
     else:
         report["notes"].append(f"no {cfg['sources']['odds_api_key_env']} in the environment: no API odds")
+    if cfg["sources"].get("espn_props"):                       # owner, 28 November: DraftKings via ESPN while the key has no credits
+        try:
+            wanted = {(r["away"], r["home"]) for r in games}
+            dk, skipped = espn_odds.prop_rows(date_et, wanted, ids.team, store.RAW, cfg)
+            prices += dk
+            report["espn_draftkings_props"] = len(dk)
+            if skipped:
+                report["notes"].append(f"ESPN DraftKings: {len(skipped)} prop rows skipped (first: {skipped[0]})")
+        except (FetchError, ValueError, KeyError) as e:
+            report["notes"].append(f"ESPN DraftKings props not read: {e}")
     folder = store.MANUAL / "bet365"
     for f in sorted(folder.glob(f"{date_et}*.csv")) if folder.exists() else []:
         good, bad = odds.read_csv(f.read_text(encoding="utf-8-sig"))
