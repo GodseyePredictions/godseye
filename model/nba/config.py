@@ -190,7 +190,12 @@ CONFIG = {
     "matchup_pace": True,                # the game's projected pace against his own team's season pace counts in the mark
     # Big-slip guards (owner, 28 November, after 0 of 11 six-legs cashed on 27 November):
     "big_slip_size": 6,                  # these apply to slips of this many legs or more (the 6-leg and the price-band slips)
-    "max_legs_per_team_by_size": {6: 3},     # at most 3 legs from one team on a 6-leg slip
+    "max_legs_per_team_by_size": {6: 3, 8: 4},  # at most 3 legs from one team on a 6-leg slip, 4 on an 8-leg
+    # Star slips (owner, 28 November): per game a 6-leg and an 8-leg that carry each team's star where a star leg clears.
+    # Star = the team's top player by the engine's own projected points (projected minutes x scoring usage).
+    "star_slip_sizes": [6, 8],
+    "star_rank_by": "pts",
+    "star_pool": 14,                      # legs searched: every qualifying star leg, then the strongest others
     "big_slip_blowout_prob": 0.40,       # in a game this likely to be a blowout, a leg must still clear its floor inside the blowout sims
     "big_slip_min_points_minutes": 26.0, # no points leg on a player projected under this many minutes
     # Learning from graded games (owner, 28 November). The per-market leg shift is the calibration above; this is the

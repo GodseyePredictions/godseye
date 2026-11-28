@@ -110,6 +110,8 @@ const TICKET_NAMES: Record<string, string> = {
   band_safe6: "Safe 6-leg SGP (+100 to +200)",
   band_real6: "Realistic 6-leg SGP (+201 to +300)",
   band_up6: "Upside 6-leg SGP (+301 to +400)",
+  star_6: "Star 6-leg SGP",
+  star_8: "Star 8-leg SGP",
   value_locks: "Locks parlay",
   lotto: "Lotto slip",
   game_script: "Game-script SGP",
@@ -388,7 +390,7 @@ function ValueLocks() {
 }
 
 /** The game's lock is its highest-chance 4-leg slip; it goes first, then the standard slips, then the price bands. */
-const SLIP_ORDER = ["props_4", "props_4b", "props_6", "props_8", "band_safe6", "band_real6", "band_up6", "game_script", "double_double"];
+const SLIP_ORDER = ["props_4", "props_4b", "props_6", "props_8", "band_safe6", "band_real6", "band_up6", "star_6", "star_8", "game_script", "double_double"];
 function orderedTickets(g: Game): { t: Ticket; lock: boolean }[] {
   const fours = g.tickets.filter((t) => t.type === "props_4" || t.type === "props_4b");
   const lock = fours.length ? fours.reduce((a, b) => (b.joint > a.joint ? b : a)) : null;

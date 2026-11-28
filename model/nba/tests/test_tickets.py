@@ -328,3 +328,21 @@ def test_script_bias_learns_from_low_scoring_nights_and_is_logged():
     upd = calibrate.log_update(con, "2026-11-27", CONFIG)
     row = con.execute("SELECT slate_date, script_json FROM nba_learning").fetchone()
     assert row[0] == "2026-11-27" and json.loads(row[1])["total"] == upd["script"]["total"]
+
+
+def test_star_slips_carry_each_star_whose_leg_clears_and_say_why_a_star_is_left_off():
+    from nba import bands
+    mk = lambda pid, team, m, p, i, **k: leg(pid, m, p, seed=40 + i, team_id=team, game_blowout_prob=0.2, min_mean=34, **k)
+    legs = [mk("s1", "H", "pts", 0.78, 0), mk("s2", "A", "ast", 0.60, 1)]                       # away star under the floor
+    legs += [mk(f"h{i}", "H", ["ast", "fg3m", "pts"][i % 3], 0.90, 2 + i) for i in range(5)]
+    legs += [mk(f"a{i}", "A", ["ast", "fg3m", "pts"][i % 3], 0.90, 9 + i) for i in range(5)]
+    cfg = dict(CONFIG, ticket_min_joint={6: 0.0, 8: 0.0})
+    out, notes = bands.star_tickets(legs, None, cfg, star_map={"H": ("s1", "Home Star"), "A": ("s2", "Away Star")})
+    by = {t["type"]: t for t in out}
+    assert set(by) == {"star_6", "star_8"}
+    for t in out:
+        ids = [l["player_id"] for l in t["legs"]]
+        assert "s1" in ids and "s2" not in ids                                                 # the star is carried even though weaker
+        teams = [l["team_id"] for l in t["legs"]]
+        assert max(teams.count("H"), teams.count("A")) <= (3 if len(ids) == 6 else 4)          # balanced sides
+    assert any(n.startswith("Away Star (star) left off") and "under the floor" in n for n in notes)
