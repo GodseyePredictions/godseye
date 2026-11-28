@@ -33,7 +33,7 @@ type Projection = {
 };
 type Game = {
   id: string; label: string; home: string; away: string; start_utc: string; venue: string | null; paper: boolean; early: boolean;
-  made_after_start: boolean; notes: string[];
+  made_after_start: boolean; notes: string[]; prop_prices?: boolean;
   goalies: Record<string, { name: string | null; status: string; ok: boolean }>;
   lines_ok: Record<string, boolean>;
   referees: string[];
@@ -49,7 +49,7 @@ type Game = {
   projections: Projection[];
 };
 type Slate = {
-  date: string; made_at: string; status: string; preview: boolean; early: boolean; mixed?: boolean; sims: number; floor: number; games: Game[]; multi: Multi[];
+  date: string; made_at: string; status: string; preview: boolean; early: boolean; mixed?: boolean; prop_prices_unavailable?: boolean; sims: number; floor: number; games: Game[]; multi: Multi[];
   cashed: Cashed[]; skipped: string[];
 };
 
@@ -175,7 +175,7 @@ function GamePanel({ g }: { g: Game }) {
         </div>
       ) : (
         <p className="sub" style={{ marginTop: 12 }}>
-          No slip: not enough legs passed the gates.
+          {g.prop_prices === false ? "No slip: prop prices unavailable." : "No slip: not enough legs passed the gates."}
         </p>
       )}
     </section>
@@ -323,6 +323,22 @@ function CashedTab() {
   );
 }
 
+function PricesUnavailable() {
+  return (
+    <div className="panel" style={{ borderLeft: "4px solid var(--red)", margin: "12px 0" }}>
+      <h3>No prop slips today: prices unavailable</h3>
+      <p className="sub">
+        The odds feed returned no NHL prop prices today, and a leg is used only at a price a book lists. Only game lines are priced, so
+        the 4-, 6- and 8-leg slips are not issued.
+        {slate.multi.length > 0
+          ? " The only slips are on the Multi-game tab, made of game lines at their listed prices."
+          : " No slip is issued."}{" "}
+        The games below are the model&apos;s read of tonight.
+      </p>
+    </div>
+  );
+}
+
 function HomeTab({ prefix }: { prefix: string }) {
   const tickets = slate.games.reduce((n, g) => n + g.tickets.length, 0);
   return (
@@ -335,6 +351,7 @@ function HomeTab({ prefix }: { prefix: string }) {
           </p>
         </div>
       </div>
+      {slate.prop_prices_unavailable && <PricesUnavailable />}
       <p className="sub">
         {slate.mixed
           ? "Gated slips where both goalies and both teams' lines are confirmed. Games still waiting on a confirmation carry early slips on today's personnel and are re-run before puck drop. Test slips: no stake on props."
@@ -497,6 +514,7 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
         </nav>
         <div style={{ minWidth: 0 }}>
           {tab === "home" && <HomeTab prefix={prefix} />}
+          {tab === "sgp" && slate.prop_prices_unavailable && <PricesUnavailable />}
           {tab === "sgp" && slate.games.map((g) => <GamePanel g={g} key={g.id} />)}
           {tab === "multi" && <MultiTab />}
           {tab === "cashed" && <CashedTab />}

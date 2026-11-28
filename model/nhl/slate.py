@@ -68,8 +68,11 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
     summ = game_sim.summary(S, cfg)
     odds_rows = latest_prices(con, game["game_id"], as_of)
     lines_priced = game_sim.price_markets(S, odds_rows, cfg)
+    prop_prices = any(r["market"] in tickets.PROP_MARKETS + ("goals", "saves") for r in odds_rows)
     if cfg["gates"].get("require_book_rung") and not odds_rows:
         G["notes"].insert(0, "no listed prices for this game: the odds feed did not return it, so no slip is issued")
+    elif cfg["gates"].get("require_book_rung") and not prop_prices:
+        G["notes"].insert(0, "no listed prop prices for this game: the odds feed returned only game lines, so no prop leg can be used")
     PS = props.simulate(S, rosters, gctx, cfg, game_id=game["game_id"], goalies={t: gk[t] or {} for t in (home, away)})
     ex = explain.Explainer(PS, S, lam, gctx, recent or {}, lines_priced, summ, S.n)
     T = tickets.build(PS, S, G, flags, odds_rows, summ, lines_priced, cfg, explain=ex)
@@ -111,6 +114,7 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
             "tickets": T["tickets"], "pool": T["pool"], "removed": T["removed"][:60], "removed_count": len(T["removed"]),
             "notes": G["notes"] + T.get("notes", []), "projections": sorted(proj, key=lambda x: -x["toi_min"]),
             "paper": paper, "sims": S.n, "gates_ok": bool(gates_ok), "preview": bool(cfg["gates"].get("preview")),
+            "prop_prices": bool(prop_prices or not cfg["gates"].get("require_book_rung")),
             "_legs": T["legs"], "_multi_part": T.get("multi_part")}
 
 
@@ -125,6 +129,7 @@ def site_export(slate: dict, cfg) -> dict:
         games.append({
             "id": str(g["game_id"]), "label": g["label"], "home": g["home"], "away": g["away"], "start_utc": g["start_utc"],
             "venue": g["venue"], "paper": g["paper"], "early": bool(g.get("early")), "made_after_start": g.get("made_after_start", False), "notes": g["notes"],
+            "prop_prices": g.get("prop_prices", True),
             "goalies": {t: {"name": v["goalie"], "status": v["status"], "ok": v["ok"]} for t, v in g["gates"]["goalies"].items()},
             "lines_ok": {t: v["ok"] for t, v in g["gates"]["lines"].items()},
             "referees": [r["name"] for r in g["referees"]["referees"]],
@@ -148,6 +153,7 @@ def site_export(slate: dict, cfg) -> dict:
     cashed = json.loads(CASHED.read_text()) if CASHED.exists() else {"slips": []}
     return {"date": slate["date"], "made_at": slate["made_at"], "status": slate["status"], "preview": slate.get("preview", False),
             "early": slate.get("early", False), "mixed": slate.get("mixed", False),
+            "prop_prices_unavailable": bool(games) and not any(g["prop_prices"] for g in games),
             "sims": cfg["sim"]["n_sims"], "floor": cfg["tickets"]["floor_prob"], "games": games, "multi": multi,
             "cashed": cashed["slips"], "skipped": slate["skipped"]}
 
