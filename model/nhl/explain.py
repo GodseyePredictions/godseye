@@ -84,7 +84,8 @@ class Explainer:
             if (lead > 0).any() and (lead < 0).any():
                 out.append(f"Script: when {r.team} lead after two periods the score moves its {UNIT[m]} {100 * (f[lead > 0].mean() - 1):+.0f}%, "
                            f"when it trails {100 * (f[lead < 0].mean() - 1):+.0f}% ({r.team} lead after two in {100 * (lead > 0).mean():.0f}% of games)")
-        out.append(f"Hit in {100 * leg['p']:.1f}% of {self.n:,} simulated games" + ("" if leg.get("rung_verified") else "; the rung is not checked at the book"))
+        out.append(f"Hit in {100 * leg.get('p_raw', leg['p']):.1f}% of {self.n:,} simulated games" + ("" if leg.get("rung_verified") else "; the rung is not checked at the book"))
+        out += calibration_line(leg)
         return out
 
     def _lead(self, team):
@@ -111,7 +112,8 @@ class Explainer:
         if rec:
             out.append(rec.replace("games", "starts"))
         out.append(f"Saves legs need 85%: in backtest the model ran two to four points over on this market")
-        out.append(f"Hit in {100 * leg['p']:.1f}% of {self.n:,} simulated games" + ("" if leg.get("rung_verified") else "; the rung is not checked at the book"))
+        out.append(f"Hit in {100 * leg.get('p_raw', leg['p']):.1f}% of {self.n:,} simulated games" + ("" if leg.get("rung_verified") else "; the rung is not checked at the book"))
+        out += calibration_line(leg)
         return out
 
     def game_line(self, leg: dict) -> list[str]:
@@ -132,7 +134,8 @@ class Explainer:
             tot = S.total()
             out.append(f"Total goals: {100 * (tot <= 4).mean():.0f}% four or fewer, {100 * ((tot == 5) | (tot == 6)).mean():.0f}% five or six, "
                        f"{100 * (tot >= 7).mean():.0f}% seven or more. In backtest the model's totals were no better than the base rate")
-        out.append(f"Hit in {100 * leg['p']:.1f}% of {self.n:,} simulated games" + ("" if leg.get("rung_verified") else "; the line is not checked at the book"))
+        out.append(f"Hit in {100 * leg.get('p_raw', leg['p']):.1f}% of {self.n:,} simulated games" + ("" if leg.get("rung_verified") else "; the line is not checked at the book"))
+        out += calibration_line(leg)
         return out
 
 
@@ -152,3 +155,11 @@ def recent_form(tables, as_of: str, n: int = 10) -> dict:
     for pid, d in gg.groupby("player_id", sort=False):
         out.setdefault(int(pid), {})["saves"] = d.saves.tolist()
     return out
+
+
+def calibration_line(leg: dict) -> list:
+    """The self-learning step, when graded legs have moved this market (owner, 28 November 2026)."""
+    if not leg.get("cal_shift"):
+        return []
+    return [f"Calibrated from graded legs: {100 * leg['p_raw']:.1f}% raw reads {100 * leg['p']:.1f}% "
+            f"(this market's graded legs hit {'under' if leg['cal_shift'] < 0 else 'over'} the model's call)"]

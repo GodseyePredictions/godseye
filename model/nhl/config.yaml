@@ -59,6 +59,7 @@ toi:
   prior_games: 6                  # with fewer recent games than this the season carries more
   pp1_share: 0.62                 # PP1 gets about 60 to 65% of the team's power-play time
   pp2_share: 0.38
+  hold_promotions_until_confirmed: true   # owner, 28 November: on an early card a player moved up the projected lines keeps his usual minutes
   line_slot_weight: 0.5           # share of the gap between tonight's slot's usual minutes and his usual slot's that is applied
   pp_surplus_kept: 0.5            # a unit member already above the unit's share keeps this much of the surplus
   pp_off_unit_factor: 0.2         # share of his usual power-play time kept by a player on neither unit tonight
@@ -110,6 +111,16 @@ sim:
   en_max_deficit: 2               # ... when down 1 or 2
   extra_attacker_g60: 5.5         # the trailing side's scoring rate with six skaters
   extra_attacker_sog60: 45.0
+  # Refit 28 November over 1,390 games (2025-26 and 2026-27, output/margin_fit.json): the values above are kept. At the
+  # slip floor, +1.5 legs hit 76.6% against a 76.5% call; the lowest-loss grid point (120s, 7.0) gained 0.003 log loss
+  # but ran +1.5 at 75.7% against 77.2%. The sim gives two-goal finishes 20.5% against 18.1% real, and one-goal finishes
+  # too few (38% against 42%), so the 27 November +1.5 misses were not a margin-shape fault the grid can fix.
+  margin_fit_grid:                # sim/margin_fit.py tries every combination on real final margins (owner, 28 November)
+    en_window_sec: [120, 180, 240, 300]
+    en_max_deficit: [2, 3]
+    extra_attacker_g60: [4.5, 5.5, 7.0]
+  margin_fit_sims: 1000
+  margin_fit_first_season: 2025
   ot_sog_per_team: 1.7
   so_home_win: 0.5
   ot_strength_weight: 0.5         # how much of the two teams' scoring ratio carries into overtime
@@ -172,6 +183,9 @@ tickets:
     strong: 1.08                  # the opponent, rink and game script move his projection up at least this much: strong
     weak: 0.93                    # ... down at least this much: weak (kept off the slip)
     strong_rung_prob: 0.62        # a strong mismatch may take a higher listed rung if the model still gives it this much
+  ticket_rank: joint              # slips are the highest-chance combination; never chosen by value against a price (odds never make a pick)
+  totals_on_slips: false          # owner, 28 November: totals stay off every slip until a backtest shows skill over the base rate
+  plus_spread_min_prob: {1.5: 0.80}   # owner, 28 November: +1.5 legs ran 64% against a 77% call; they need 80%+
   closer_min_prob: 0.70          # the closer is the listed moneyline or puck line the model rates most likely, at 70%+ (odds never pick it)
   closer_spreads: [1.5]           # the closer is a moneyline or the standard puck line, never an alternate
   closer_markets: [ml, spread]    # totals are left out: in backtest the model's totals did not beat the base rate
@@ -198,3 +212,11 @@ tickets:
 
 grading:
   saves_include_ot: true
+
+calibration:                      # owner, 28 November 2026: self-learning from graded legs, refitted after every grade (calibrate.py)
+  enabled: true
+  min_samples: 30                 # a market moves only once it has this many graded samples (player-games; game lines: games)
+  shrink_n: 150                   # the measured shift is scaled by n / (n + shrink_n)
+  max_shift: 0.35                 # cap on the log-odds shift (about 75% -> 68% or 81%)
+  min_prob: 0.02                  # legs outside this range are left out of the fit
+  max_prob: 0.98

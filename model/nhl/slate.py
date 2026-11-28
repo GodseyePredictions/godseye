@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from nhl import context, explain, gates as gates_mod, props, store, tickets
+from nhl import calibrate, context, explain, gates as gates_mod, props, store, tickets
 from nhl.ingest import refs
 from nhl.sim import game_sim
 
@@ -155,16 +155,28 @@ def site_export(slate: dict, cfg) -> dict:
 def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool = False) -> dict:
     """Every game of the date that has not started (or all of them with include_started, for a late paper run)."""
     as_of = as_of or now_iso()
+    cal = calibrate.load() if cfg.get("calibration", {}).get("enabled") else {}
+    cfg = {**cfg, "calibration_state": cal}                       # owner, 28 November: probabilities learn from graded legs
     tables = context.Tables.load(con, cfg)
     sched = tables.schedule[tables.schedule.date_et == date_et].sort_values("start_utc").to_dict("records")
     lines = store.read(con, "SELECT l.* FROM lines l JOIN (SELECT team, MAX(known_at) k FROM lines WHERE known_at <= ? GROUP BY team) m "
                             "ON l.team = m.team AND l.known_at = m.k", [as_of])
     season = int(sched[0]["season"]) if sched else cfg["seasons"]["current"]
-    ctx = context.build(tables, as_of, season, cfg, lines)
-    recent = explain.recent_form(tables, as_of)
     preview = bool(cfg["gates"].get("preview"))
     early = preview and bool(cfg["gates"].get("issue_early"))
     fallback = bool(cfg["gates"].get("early_fallback")) and not preview
+    hold = bool(cfg["toi"].get("hold_promotions_until_confirmed"))
+    ctx = context.build(tables, as_of, season, cfg, lines, hold_promotions=hold and preview)
+    early_ctx = {}                                                # owner, 28 November: early cards keep a promoted player's usual minutes
+
+    def ctx_early():
+        if not hold:
+            return ctx
+        if "c" not in early_ctx:
+            early_ctx["c"] = context.build(tables, as_of, season, cfg, lines, K=ctx["K"], hold_promotions=True)
+        return early_ctx["c"]
+
+    recent = explain.recent_form(tables, as_of)
     games, skipped = [], []
     prev = json.loads(SLATE.read_text()) if SLATE.exists() else {}
     kept = {g["game_id"]: g for g in prev.get("games", [])} if prev.get("date") == date_et else {}
@@ -182,7 +194,7 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
             if fallback and not out["gates_ok"]:                  # not confirmed yet: re-issued as early, on today's personnel
                 ecfg = copy.deepcopy(cfg)
                 ecfg["gates"]["preview"] = True
-                out = run_game(g, ctx, tables, con, ecfg, as_of, recent=recent)
+                out = run_game(g, ctx_early(), tables, con, ecfg, as_of, recent=recent)
                 out["early"] = True
             out["made_after_start"] = bool(started)
             games.append(out)
@@ -209,7 +221,7 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
         g.pop("_legs", None); g.pop("_multi_part", None)
     mixed = any(g.get("early") for g in games) and not early
     slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "skipped": skipped, "preview": preview and not early,
-             "early": early, "mixed": mixed,
+             "early": early, "mixed": mixed, "calibration": calibrate.describe(cal),
              "status": ("gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop"
                         if mixed else"early card: issued before goalies and lines were confirmed; each game is re-issued once they are" if early else
                         "preview: goalies and lines are not all confirmed yet, so these slips are not final and are not being graded"

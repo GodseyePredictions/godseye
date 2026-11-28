@@ -226,3 +226,28 @@ def test_derive_writes_every_table_and_respects_as_of(db, cfg, league):
     assert early.gp.max() < full.gp.max()
     assert db.execute("SELECT DISTINCT as_of FROM team_rates").fetchall() == [(cut,)]
     assert len(out["ref_rates"]) == 4 and np.isfinite(out["ref_rates"].factor).all()
+
+
+def test_early_cards_keep_a_promoted_players_usual_minutes(league, cfg):
+    """Owner, 28 November 2026: before lines are confirmed, a move up the projected lines adds no minutes; a move down still takes them."""
+    pgs = league["player_game_strength"].copy()
+    ev = pgs.strength == "ev5"
+    pgs.loc[ev & pgs.player_id.isin([100, 101, 102]), "toi"] *= 1.3          # a real top line and a real third line
+    pgs.loc[ev & pgs.player_id.isin([106, 107, 108]), "toi"] *= 0.7
+    plain = toi.project(pgs, 2026, cfg).set_index("player_id")
+    ranked = plain[(plain.team == "NYR") & (plain.group == "F")].ev_base.sort_values(ascending=False)
+    top, low = ranked.index[0], ranked.index[6]                              # a usual first-liner and a usual third-liner
+    rest = [p for p in ranked.index if p not in (top, low)]
+    slots = [("f1", [low] + rest[:2]), ("f2", rest[2:5]), ("f3", [top] + rest[5:7]), ("pp1", [low]), ("pp2", [top])]
+    lines = pd.DataFrame([{"team": "NYR", "known_at": "2026-11-24T20:00:00+00:00", "source_time": "2026-11-24T18:00:00Z",
+                           "player": str(p), "player_id": float(p), "unit": u, "slot": f"s{i}",
+                           "category": "pp" if u.startswith("pp") else "ev", "injury": None, "gtd": 0}
+                          for u, ps in slots for i, p in enumerate(ps)])
+    live = toi.project(pgs, 2026, cfg, lines, {"NYR": 300.0}, "2026-11-24T21:00:00+00:00").set_index("player_id")
+    held = toi.project(pgs, 2026, cfg, lines, {"NYR": 300.0}, "2026-11-24T21:00:00+00:00", hold_promotions=True).set_index("player_id")
+    assert live.at[low, "ev"] > live.at[low, "ev_base"]                     # confirmed lines: the promotion adds minutes
+    assert held.at[low, "ev"] == held.at[low, "ev_base"]                    # early card: his usual role
+    assert "until lines are confirmed" in held.at[low, "notes"]
+    assert held.at[low, "pp"] <= held.at[low, "pp_base"] + 1e-9
+    assert held.at[top, "ev"] == pytest.approx(live.at[top, "ev"])               # a demotion still takes minutes
+    assert held.at[top, "ev"] < held.at[top, "ev_base"]

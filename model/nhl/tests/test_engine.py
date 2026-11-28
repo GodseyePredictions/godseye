@@ -260,7 +260,8 @@ def test_book_rungs_replace_the_paper_ladder_and_the_closer_ignores_price(world)
     for price in (-250.0, +300.0):                                                 # the price changes nothing about the pick
         out = tickets.build(PS, S, open_gates(), {}, [{**book[0], "price": price}], summ, [], cfg)
         closer = [t for t in out["tickets"] if t["kind"] == "closer"]
-        if p_dog >= cfg["tickets"]["closer_min_prob"]:
+        need = max(cfg["tickets"]["closer_min_prob"], cfg["tickets"]["plus_spread_min_prob"].get(1.5, 0))
+        if p_dog >= need:
             assert closer and closer[0]["legs"][0]["label"] == f"{dog} +1.5 puck line"
         else:
             assert not closer
@@ -305,7 +306,7 @@ def test_report_card_compares_hit_rate_with_the_models_chance(tmp_path, monkeypa
                        {"id": "2026-11-24-A-B-atg", "kind": "atg", "chance": 0.1, "graded": False, "legs": []}]}
     from datetime import date
     card = grade.report_card(led, date(2026, 11, 25))
-    assert card["all_time"] == [{"market": "sog", "legs": 2, "won": 1, "hit_rate": 0.5, "model_avg": 0.75}]
+    assert card["all_time"] == [{"market": "sog", "legs": 2, "won": 1, "hit_rate": 0.5, "model_avg": 0.75, "raw_avg": 0.75}]
     assert card["tickets"] == {"sgp4": {"tickets": 1, "won": 0, "void": 0, "model_avg": 0.4}}
     assert "not posted on the site" in card["note"] and json.loads((tmp_path / "card.json").read_text())["week"] == card["all_time"]
 
@@ -559,3 +560,115 @@ def test_latest_prices_keep_each_line_across_pulls(db):
     got = {(r["market"], r["price"]) for r in slate.latest_prices(db, 7, "2026-11-27T18:00:00")}
     assert got == {("sog", -170.0), ("total", -110.0)}                      # the props survive a later game-line pull
     assert {(r["market"], r["price"]) for r in slate.latest_prices(db, 7, "2026-11-27T16:30:00")} == {("sog", -150.0)}
+
+
+# ------------------------------------------------------------------ owner, 28 November 2026: lessons from the graded slates
+def test_totals_stay_off_slips_and_plus_puck_lines_need_80(world):
+    S, cfg = world["S"], world["cfg"]
+    legs, removed = tickets.game_line_legs(S, open_gates(), [], cfg)
+    assert not any(l["market"] == "total" for l in legs)
+    assert any("totals are off slips" in r["reason"] for r in removed)
+    need = cfg["tickets"]["plus_spread_min_prob"][1.5]
+    assert all(l["p"] >= need for l in legs if l["market"] == "spread" and l["line"] == 1.5)
+    assert any("+1.5 puck line needs 80%" in r["reason"] for r in removed) or \
+        all(game_sim.hits_for(S, "spread", t, 1.5).mean() >= need for t in (S.home, S.away))
+    on = {**cfg, "tickets": {**cfg["tickets"], "totals_on_slips": True, "plus_spread_min_prob": {}}}
+    legs, _ = tickets.game_line_legs(S, open_gates(), [], on)
+    assert any(l["market"] == "total" for l in legs)                               # the switch brings them back
+    ok, why = tickets.game_line_allowed({"market": "spread", "line": 1.5, "p": 0.79}, cfg)
+    assert not ok and "80%" in why
+    assert tickets.game_line_allowed({"market": "spread", "line": 1.5, "p": 0.81}, cfg)[0]
+    assert tickets.game_line_allowed({"market": "spread", "line": -1.5, "p": 0.40}, cfg)[0]
+
+
+def test_slips_are_chosen_by_the_models_chance_not_the_price():
+    rng = np.random.default_rng(3)
+    base = rng.random(4000)
+    legs = [{"label": f"L{i}", "market": m, "player_id": i, "team": "A", "kind": "prop", "line_slot": None, "top_line": False,
+             "script": None, "hits": base < q, "p": float((base < q).mean()), "price": pr}
+            for i, (m, q, pr) in enumerate([("sog", 0.90, -900.0), ("pts", 0.85, -600.0), ("hits", 0.72, +400.0), ("blk", 0.71, +500.0)])]
+    from nhl.tests.conftest import paper_config
+    cfg = paper_config()
+    best = tickets.best_sgp(legs, 2, cfg, floor_joint=0.0)
+    assert {l["label"] for l in best["legs"]} == {"L0", "L1"}                       # the two likeliest, whatever they pay
+
+
+def test_calibration_fits_shrinks_caps_and_logs(tmp_path):
+    from nhl import calibrate
+    from nhl.tests.conftest import paper_config
+    cfg = paper_config()
+    rng = np.random.default_rng(7)
+    p = np.full(400, 0.80)
+    hit = rng.random(400) < 0.70                                                   # called 80%, hit about 70%
+    assert calibrate.fit_shift(p, hit) == pytest.approx(np.log(hit.mean() / (1 - hit.mean())) - np.log(4), abs=1e-6)
+    tickets_ = [{"graded": True, "graded_at": "2026-11-28T09:00:00+00:00", "game_id": i // 4, "legs": [
+        {"label": f"P{i} 1+ shots on goal", "market": "sog", "player_id": i, "game_id": i // 4, "prob": float(p[i]),
+         "result": "won" if hit[i] else "lost"},
+        {"label": f"P{i} 1+ shots on goal", "market": "sog", "player_id": i, "game_id": i // 4, "prob": float(p[i]),
+         "result": "won" if hit[i] else "lost"}]} for i in range(400)]                  # the same leg twice counts once
+    ledger = {"tickets": tickets_}
+    cal = calibrate.fit(ledger, cfg)
+    assert cal["sog"]["legs"] == 400 and cal["sog"]["samples"] == 400
+    n, k = 400, cfg["calibration"]["shrink_n"]
+    assert cal["sog"]["shift"] == pytest.approx(np.clip(cal["sog"]["measured"] * n / (n + k), -cfg["calibration"]["max_shift"],
+                                                        cfg["calibration"]["max_shift"]), abs=1e-4)
+    assert cal["sog"]["shift"] < 0 and cal["sog"]["calibrated_forecast"] < 0.80
+    few = calibrate.fit({"tickets": tickets_[:10]}, cfg)
+    assert "sog" not in few                                                        # too few graded samples: no move
+    loud = calibrate.fit({"tickets": [{**t, "legs": [{**l, "result": "lost"} for l in t["legs"]]} for t in tickets_]}, cfg)
+    assert loud["sog"]["shift"] == -cfg["calibration"]["max_shift"]                # capped
+    spread = [{"graded": True, "game_id": 1, "legs": [{"label": "X +1.5 puck line", "market": "spread", "line": 1.5, "prob": 0.8,
+                                                       "result": "won", "game_id": 1}]}]
+    assert calibrate.graded_legs({"tickets": spread})[0]["key"] == "spread_plus"
+    path = tmp_path / "cal.json"
+    calibrate.update(ledger, cfg, path, now="2026-11-28T10:00:00+00:00")
+    doc = calibrate.update(ledger, cfg, path, now="2026-11-29T10:00:00+00:00")
+    assert [h["at"] for h in doc["history"]] == ["2026-11-28T10:00:00+00:00", "2026-11-29T10:00:00+00:00"]
+    assert doc["history"][0]["changed"] == ["sog"] and doc["history"][1]["changed"] == []
+    assert calibrate.load(path)["sog"]["shift"] == cal["sog"]["shift"]
+    off = {**cfg, "calibration": {**cfg["calibration"], "enabled": False}}
+    assert calibrate.fit(ledger, off) == {}
+
+
+def test_a_calibrated_leg_keeps_its_raw_chance_and_its_simulated_games():
+    from nhl import calibrate
+    rng = np.random.default_rng(1)
+    base = rng.random(20000)
+    leg = {"market": "sog", "p": float((base < 0.85).mean()), "hits": base < 0.85}
+    partner = base < 0.80                                                          # a leg that moves with it
+    raw = leg["p"]
+    calibrate.calibrate_leg(leg, {"sog": {"shift": -0.3}}, seed=5)
+    assert leg["p_raw"] == raw and leg["p"] == pytest.approx(calibrate.apply(raw, -0.3), abs=1e-4)
+    assert leg["hits"].sum() < (base < 0.85).sum() and not (leg["hits"] & ~(base < 0.85)).any()   # only thinned
+    assert (leg["hits"] & partner).mean() > leg["p"] * partner.mean()              # still correlated with its partner
+    same = {"market": "pts", "p": 0.7, "hits": base < 0.7}
+    calibrate.calibrate_leg(same, {"sog": {"shift": -0.3}})
+    assert same["p"] == 0.7 and same["p_raw"] == 0.7                               # another market: untouched
+    out = tickets.leg_out({**leg, "label": "x"})
+    assert out["prob_raw"] == round(raw, 4) and out["prob"] == round(leg["p"], 4)
+
+
+def test_goalie_check_compares_the_slip_goalie_with_the_starter(tmp_path, monkeypatch):
+    from nhl import store
+    monkeypatch.setattr(grade, "GOALIES", tmp_path / "g.json")
+    con = store.connect(":memory:")
+    store.write(con, "games", [{"game_id": 7, "season": 2026, "date_et": "2026-11-27", "start_utc": "2026-11-27T23:00:00Z",
+                                "known_at": "2026-11-28T03:00:00+00:00", "home": "BOS", "away": "TOR", "home_goals": 1, "away_goals": 3,
+                                "decided": "REG", "seconds": 3600, "h1": 0, "h2": 1, "h3": 0, "hot": 0, "a1": 1, "a2": 1, "a3": 1, "aot": 0,
+                                "toi_source": "x", "xg_shots": 1}])
+    con.execute("CREATE TABLE IF NOT EXISTS team_game (game_id INTEGER, team TEXT, starter_id INTEGER)")
+    con.execute("DELETE FROM team_game")
+    con.executemany("INSERT INTO team_game (game_id, team, starter_id) VALUES (?,?,?)", [(7, "BOS", 1), (7, "TOR", 3)])
+    store.write(con, "players", [{"player_id": p, "name": n, "pos": "G", "team": t, "last_date": "2026-11-27"}
+                                 for p, n, t in ((1, "Bos One", "BOS"), (2, "Bos Two", "BOS"), (3, "Tor One", "TOR"))])
+    rows = [("BOS", "Bos Two", 2, "Likely", 0, "2026-11-27T16:00:00+00:00"), ("BOS", "Bos One", 1, "Confirmed", 1, "2026-11-27T21:00:00+00:00"),
+            ("TOR", "Tor One", 3, "Confirmed", 1, "2026-11-27T16:00:00+00:00")]
+    store.write(con, "goalie_starts", [{"date_et": "2026-11-27", "team": t, "opp": "x", "is_home": int(t == "BOS"), "goalie": g, "player_id": p,
+                                        "status": st, "confirmed": c, "source_time": k, "known_at": k} for t, g, p, st, c, k in rows])
+    t = {"id": "2026-11-27-TOR-BOS-sgp4", "game_id": 7, "made_at": "2026-11-27T17:00:00+00:00", "legs": []}
+    out = {r["team"]: r for r in grade.goalie_check(con, {"tickets": [t]}, [t])}
+    assert out["BOS"]["at_slip"]["goalie"] == "Bos Two" and out["BOS"]["actual"]["goalie"] == "Bos One"
+    assert out["BOS"]["slip_goalie_started"] is False and out["BOS"]["confirmed_goalie_started"] is True
+    assert out["TOR"]["slip_goalie_started"] is True
+    assert {c["team"]: c["slip_goalie_started"] for c in t["goalie_check"]} == {"BOS": False, "TOR": True}
+    assert len(json.loads((tmp_path / "g.json").read_text())["checks"]) == 2
