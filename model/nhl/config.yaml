@@ -17,6 +17,8 @@ sources:
     www.dailyfaceoff.com: 1.0
     scoutingtherefs.com: 2.0
     api.the-odds-api.com: 1.0
+    site.api.espn.com: 0.5
+    sports.core.api.espn.com: 0.5
   retries: 4
   schedule_max_age_sec: 21600     # current-season schedule is re-read after 6 hours
   live_week_max_age_sec: 600      # the current week of the schedule (game states) is re-read after 10 minutes
@@ -28,7 +30,10 @@ sources:
   refresh_lead_min: 90            # the game-day refresh runs this long before puck drop
   odds_api_key_env: ODDS_API_KEY
   odds_regions: us,us2,uk,eu,au
-  odds_books: [fanduel, betmgm]   # in order of preference (owner, 24 November: not DraftKings). bet365 is not in The Odds API's NHL feed
+  odds_books: [fanduel, betmgm, draftkings]   # in order of preference. bet365 is not in The Odds API's NHL feed. DraftKings only through
+                                  # ESPN while The Odds API key has no credits (owner, 28 November; on 24 November it was "not DraftKings")
+  espn_props: true                # read DraftKings milestone ladders from ESPN's odds API (ingest/espn_odds.py)
+  espn_props_max_age_sec: 600
   odds_via_proxy: true            # the session's proxy adds the saved Odds API credential, so no key is needed in the environment
   goalie_confirmed_labels: [Confirmed]
 
@@ -165,8 +170,11 @@ tickets:
   max_legs_per_player: 1
   max_legs_same_line_points: 2
   max_legs_same_script: 3
-  max_legs_per_market: {saves: 1, hits: 2, blk: 2, sog: 3, pts: 3, ast: 2, goals: 2}   # keeps a slip from being one market over and over
-  max_legs_per_market_by_size: {4: {sog: 2, pts: 2}, 8: {hits: 3, blk: 3}}
+  max_legs_per_market: {saves: 1, hits: 2, blk: 2, sog: 6, pts: 3, ast: 2, goals: 2}   # keeps a slip from being one market over and over
+  max_legs_per_market_by_size: {4: {sog: 4, pts: 2}, 8: {hits: 3, blk: 3}}
+                                  # 28 November: sog raised from 3 (2 on a 4-leg). DraftKings via ESPN lists no hits or blocks,
+                                  # so shots are the market that clears the floor; max_legs_same_script still keeps at most
+                                  # 3 shots legs on one team's shot script, so a slip spreads across both teams
   max_game_line_legs: 2           # at most one side (moneyline or puck line) and one total
   sgp_candidate_pool: 18
   sgp_candidate_pool_by_size: {8: 16}
