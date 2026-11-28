@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/Logo";
 import { CashedSlip, Slip, american, pct } from "@/components/Slip";
 import { NHL_CASHED_WAGER, cashedReturn, dollars } from "@/lib/cashed";
@@ -266,6 +266,11 @@ function MultiTab() {
 }
 
 function CashedTab() {
+  // filter by the date a slip cashed (owner, 28 November); "all" shows every date
+  const [day, setDay] = useState("all");
+  const dates = [...new Set(slate.cashed.map((c) => c.date))].sort().reverse();
+  const shown = slate.cashed.filter((c) => day === "all" || c.date === day);
+  const label = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
   return (
     <section className="panel">
       <div className="section-head">
@@ -280,12 +285,19 @@ function CashedTab() {
       </div>
       {slate.cashed.length ? (
         <>
+          <div className="cfilt" role="tablist" aria-label="Date cashed">
+            {[["all", "All dates"], ...dates.map((d) => [d, label(d)])].map(([v, l]) => (
+              <button key={v} type="button" role="tab" aria-selected={day === v} className={`btn sm${day === v ? " on" : ""}`} onClick={() => setDay(v)}>
+                {l}
+              </button>
+            ))}
+          </div>
           <p className="sub" style={{ marginTop: 10 }}>
-            Wagered {dollars(NHL_CASHED_WAGER * slate.cashed.length)} · Total cashed{" "}
-            {dollars(slate.cashed.reduce((a, c) => a + (cashedReturn(NHL_CASHED_WAGER, c.fair_price) ?? 0), 0))}
+            Wagered {dollars(NHL_CASHED_WAGER * shown.length)} · Total cashed{" "}
+            {dollars(shown.reduce((a, c) => a + (cashedReturn(NHL_CASHED_WAGER, c.fair_price) ?? 0), 0))}
           </p>
           <div className="gs-slips ge-set">
-          {slate.cashed.map((c) => (
+          {shown.map((c) => (
             <CashedSlip
               key={c.id}
               title={`${c.game} · ${c.title}`}
