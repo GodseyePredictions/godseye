@@ -105,3 +105,59 @@ def lotto(per_game: dict, cfg=CONFIG) -> dict | None:
     # the games whose longest band slip the model rates highest, so a big slate does not make a 50-leg slip
     parts = [(gid, mu, legs) for _, gid, mu, legs in sorted(cands, key=lambda c: -c[0])[:n]]
     return _cross("lotto", parts) if len(parts) >= 2 else None
+
+
+def stars(players, cfg=CONFIG) -> dict:
+    """{team_id: (player_id, name)}: each team's top player by the engine's own projection (`star_rank_by`)."""
+    from nba import player_sim as ps
+    if players is None:
+        return {}
+    S = ps.summary(players)
+    out = {}
+    for t, d in S.groupby("team_id"):
+        r = d.sort_values(cfg["star_rank_by"], ascending=False).iloc[0]
+        out[t] = (r.player_id, r["name"])
+    return out
+
+
+def star_tickets(legs: list, players, cfg=CONFIG, star_map: dict | None = None) -> tuple[list, list]:
+    """Star slips (owner, 28 November): for each size, the highest-chance slip that carries at least one leg on each
+    team's star whose leg clears every rule. A star with no qualifying leg is left off, and the note says why."""
+    sizes = cfg.get("star_slip_sizes") or []
+    if not sizes:
+        return [], []
+    st = star_map if star_map is not None else stars(players, cfg)
+    big = lambda l: sgp.big_slip_ok(l, cfg)[0]
+    elig = [l for l in legs if sgp.sgp_eligible(l, cfg, True)[0] and big(l)]
+    pool_all = sgp.floor_rungs(elig, cfg)
+    star_ids = {pid for pid, _ in st.values()}
+    notes, need = [], []
+    for t, (pid, name) in st.items():
+        mine = [l for l in pool_all if l["player_id"] == pid]
+        if mine:
+            need.append(pid)
+            continue
+        cand = [l for l in legs if l.get("player_id") == pid and l["kind"] == "prop" and l["market"] in cfg.get("sgp_markets", [])]
+        why = sorted({(sgp.sgp_eligible(l, cfg, True)[1] or sgp.big_slip_ok(l, cfg)[1]) for l in cand} - {""})
+        notes.append(f"{name} (star) left off the star slips: " + (why[0] if why else "no listed leg on him tonight"))
+    star_legs = [l for l in pool_all if l["player_id"] in star_ids]
+    others = sorted((l for l in pool_all if l["player_id"] not in star_ids), key=lambda l: -l["p"])
+    pool = star_legs + others[:max(0, cfg["star_pool"] - len(star_legs))]
+    out = []
+    for n in sizes:
+        best = None
+        if len(pool) >= n:
+            for combo in combinations(pool, n):
+                if any(not any(l["player_id"] == pid for l in combo) for pid in need):
+                    continue
+                if not tk.allowed(list(combo), cfg, False, n):
+                    continue
+                j = tk.joint(list(combo))
+                if j >= cfg["ticket_min_joint"].get(n, 0) and (best is None or j > best[0]):
+                    best = (j, list(combo))
+        if best is None:
+            notes.append(f"star_{n}: no bet (no {n}-leg combination with the stars clears the rules)")
+            continue
+        d = float(np.prod([to_decimal(l["price"]) for l in best[1]]))
+        out.append(_ticket(f"star_{n}", best[1], best[0], d))
+    return out, notes

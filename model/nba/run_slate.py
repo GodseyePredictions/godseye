@@ -226,6 +226,9 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
             band, band_notes = bands.band_tickets(legs, cfg)
             built["tickets"] += band
             built["notes"] += band_notes
+            star, star_notes = bands.star_tickets(legs, players, cfg)
+            built["tickets"] += star
+            built["notes"] += star_notes
             band_by_game[g.game_id] = (card["matchup"], band)
             value_by_game[g.game_id] = (card["matchup"], bands.value_locks(legs, cfg))
             if cal:
