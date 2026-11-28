@@ -21,6 +21,7 @@ CLASH_KEYS = ["tov_pp", "fta_pp", "fga_pp", "r3", "p3", "p2", "ft_pct", "orb", "
 class Pipeline:
     def __init__(self, frames: dict, pending_games=None, pending_rosters=None, live_status: dict | None = None, cfg=CONFIG):
         self.cfg = cfg
+        self.script_bias = {}          # set by run_slate from calibrate.script_bias: shifts to the model's total and home margin
         live_status = live_status or {}
         self.M = prep.master(frames, pending_games, pending_rosters, live_status.get("out"), live_status.get("ques"),
                              live_status.get("filed"), cfg)
@@ -46,7 +47,9 @@ class Pipeline:
 
     def game_inputs(self, game_id: str, models: dict):
         g = self.G[self.G.game_id == game_id].iloc[0]
-        pred = gs.blend(models["team"].predict(self.G[self.G.game_id == game_id]), self.market, [g.game_no], self.cfg).iloc[0]
+        pred = gs.blend(models["team"].predict(self.G[self.G.game_id == game_id]), self.market, [g.game_no], self.cfg).iloc[0].copy()
+        pred["blend_total"] += self.script_bias.get("total", 0.0)
+        pred["blend_margin"] += self.script_bias.get("margin", 0.0)
         c = self.C[self.C.game_id == game_id].set_index("team_id")
         rows = self.D[(self.D.game_id == game_id) & (self.D.exp_out == 0) & self.D.base_min.notna()]
         # a player with no minutes yet this season (after the opening weeks) is not projected: there is nothing current to go on

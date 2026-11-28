@@ -113,6 +113,8 @@ def grade_date(con, date_et: str, cfg=CONFIG) -> dict:
         cs = sorted({causes[(t.run_id, i)] for i in json.loads(t.leg_ids) if (t.run_id, i) in causes})
         con.execute("UPDATE nba_tickets SET result=?, graded_at=?, miss_causes=? WHERE ticket_id=?", [result, at, json.dumps(cs), t.ticket_id])
     con.commit()
+    from nba import calibrate                   # learning: refit and log after every graded night (owner, 28 November)
+    calibrate.log_update(con, date_et, cfg)
     return report_card(con, date_et, cfg)
 
 

@@ -63,7 +63,7 @@ def reason_for(row, market: str) -> str:
     return lead or "at baseline: no adjustment above 1%"
 
 
-def matchup_mark(row, market: str, cfg=CONFIG) -> tuple[str, float, str]:
+def matchup_mark(row, market: str, cfg=CONFIG, pace: float = 1.0) -> tuple[str, float, str]:
     """Steps 1 and 2: how far tonight's opponent moves this player's projection for the stat behind the leg.
     Points has three channels (two-point, three-point, free throws); the factor is the average of their moves.
     Returns (strong | neutral | weak, factor, the reason in words)."""
@@ -76,10 +76,14 @@ def matchup_mark(row, market: str, cfg=CONFIG) -> tuple[str, float, str]:
         for ch in chans.get(m, [{m}]):
             parts.append(sum(v for s, g, v in items if s in ch))
     factor = float(np.exp(np.mean(parts))) if parts else 1.0
+    if cfg.get("matchup_pace") and market in ("pts", "reb", "ast", "fg3m", "pra", "pr", "pa"):
+        factor *= pace                         # more possessions tonight than his team usually plays: more chances
     mark = "strong" if factor >= cfg["matchup_strong"] else ("weak" if factor <= cfg["matchup_weak"] else "neutral")
     top = sorted((i for i in items if any(i[0] in ch for m in (ps.COMBOS.get(market) or (market,)) for ch in chans.get(m, [{m}]))),
                  key=lambda x: -abs(x[2]))
-    why = f"matchup {mark}: opponent moves this stat {factor - 1:+.0%}"
+    why = f"matchup {mark}: opponent and pace move this stat {factor - 1:+.0%}"
+    if cfg.get("matchup_pace") and abs(pace - 1) >= 0.01:
+        why += f" (pace {pace - 1:+.0%} vs his team's usual)"
     if top:
         why += f" (largest: {props.LABEL[top[0][1]]} {np.expm1(top[0][2]):+.0%})"
     return mark, factor, why
@@ -90,14 +94,16 @@ def leg_floor(market: str, cfg=CONFIG) -> float:
 
 
 def build_legs(offers: pd.DataFrame, sims, players, gate: pd.DataFrame | None, team_names: dict, cfg=CONFIG,
-               cal: dict | None = None) -> list[dict]:
+               cal: dict | None = None, pace: dict | None = None) -> list[dict]:
+    """`pace`: {team_id: tonight's projected pace / that team's season pace}, for the matchup mark."""
     """Every offered rung with its model probability from the simulations and its eligibility checks."""
     legs = []
     if offers is None or offers.empty:
         return legs
     P = players.players.set_index("player_id") if players is not None else None
     ok_ids = None if gate is None else set(gate[gate.ticket_eligible == 1].player_id)
-    flagged = (sims.blowout(cfg) != 0).mean() >= cfg["blowout_flag_prob"]
+    game_blow = float((sims.blowout(cfg) != 0).mean())
+    flagged = game_blow >= cfg["blowout_flag_prob"]
     pairs = set(zip(offers.market, offers.player_id, offers.line, offers.side))
     rank = {}
     for (m, pid), d in offers[offers.side == "over"].groupby(["market", "player_id"]):
@@ -127,13 +133,14 @@ def build_legs(offers: pd.DataFrame, sims, players, gate: pd.DataFrame | None, t
                    "starter": r.role == "starter", "gate_ok": g_ok, "eligible_player": ok_ids is None or o.player_id in ok_ids,
                    "rung_rank": rank.get((o.market, o.player_id, o.line), 1), "reason": reason_for(r, o.market),
                    "name": r["name"]}
-            mark, factor, why = matchup_mark(r, o.market, cfg)
-            leg.update({"matchup": mark, "matchup_factor": factor, "reason": f"{why}; {leg['reason']}"})
+            mark, factor, why = matchup_mark(r, o.market, cfg, (pace or {}).get(r.team_id, 1.0))
+            leg.update({"matchup": mark, "matchup_factor": factor, "reason": f"{why}; {leg['reason']}", "min_mean": float(r.e_min)})
         sp = ps.split_prob(players, hits, act) if players is not None else {"all": float(hits.mean()), "blowout": None, "close": None}
         gap = cfg["script_dependence_gap"]
         script = None
         if sp["blowout"] is not None and sp["close"] is not None:
             script = "needs close game" if sp["close"] - sp["blowout"] > gap else ("needs blowout" if sp["blowout"] - sp["close"] > gap else None)
+        leg["game_blowout_prob"] = game_blow
         leg.update({"market": o.market, "line": float(o.line), "side": o.side, "p": sp["all"], "p_blowout": sp["blowout"],
                     "p_close": sp["close"], "price": None if pd.isna(o.price) else float(o.price), "book": o.book,
                     "price_seen_at": o.known_at, "hits": hits, "active": act, "script": script, "flagged_game": bool(flagged),
@@ -178,6 +185,16 @@ def sgp_eligible(leg: dict, cfg=CONFIG, require_price=True) -> tuple[bool, str]:
             return False, "under the floor inside blowout simulations"
         if leg["starter"] and leg["side"] == "over" and leg["rung_rank"] > cfg["upper_rung_rank"]:
             return False, "starter's upper rung in a blowout-flagged game"
+    return True, ""
+
+
+def big_slip_ok(leg: dict, cfg=CONFIG) -> tuple[bool, str]:
+    """Extra rules for the 6-leg and price-band slips (owner, 28 November)."""
+    if leg.get("game_blowout_prob", 0) >= cfg["big_slip_blowout_prob"]:
+        if leg.get("p_blowout") is None or leg["p_blowout"] < leg_floor(leg["market"], cfg):
+            return False, "under its floor inside the blowout simulations of a likely blowout"
+    if leg["market"] == "pts" and leg.get("min_mean", 99) < cfg["big_slip_min_points_minutes"]:
+        return False, f"points leg on a player projected under {cfg['big_slip_min_points_minutes']:.0f} minutes"
     return True, ""
 
 
@@ -278,7 +295,8 @@ def build_tickets(legs: list, sims, card: dict, cfg=CONFIG, require_price=True, 
 
     four = None
     for size in cfg["sgp_sizes"]:
-        t = finish(f"props_{size}", tk.best_ticket(pool, size, cfg, require_price) if len(pool) >= size else None)
+        use = [l for l in pool if big_slip_ok(l, cfg)[0]] if size >= cfg["big_slip_size"] else pool
+        t = finish(f"props_{size}", tk.best_ticket(use, size, cfg, require_price) if len(use) >= size else None)
         if size == 4:
             four = t
             if cfg.get("second_four_leg") and t is not None:

@@ -182,6 +182,11 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
     run_id, run_at = ledger.new_run(con, "game" if only else "slate", games.date_et.iloc[0], n_sims or cfg["n_sims"])
     names = {**dict(zip(games.home_id, games.home)), **dict(zip(games.away_id, games.away))}
     cal = calibrate.fit(con, cfg, before=started)                # from slates graded before this run began
+    pl.script_bias = calibrate.script_bias(con, cfg, before=started)
+    # the game's projected pace against each team's own season pace, for the matchup mark
+    done = pl.G[pl.G.game_id.isin(pd.read_sql("SELECT game_id FROM games WHERE home_pts IS NOT NULL", con).game_id)]
+    team_pace = pd.concat([done[["home_id", "r_pace"]].rename(columns={"home_id": "t"}),
+                           done[["away_id", "r_pace"]].rename(columns={"away_id": "t"})]).groupby("t").r_pace.mean()
     restr = known.set_index("player_id").minutes_restriction
     pl.D["minutes_restriction"] = pl.D.player_id.map(restr[~restr.index.duplicated()])
     slate, texts, per_game, book_used = [], [], {}, None
@@ -196,7 +201,9 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
         sims.save(HERE / "data" / "sims" / f"{g.game_id}_{run_id}.npz")       # the exact games the player simulation used
         card = sgp.script_card(inputs, sims, players, cfg)
         offers = offers_for(con, g.game_id, cfg)
-        legs = sgp.build_legs(offers, sims, players, gg, names, cfg, cal)
+        gp = float(inputs["pred"].model_poss)
+        pace = {t: gp / team_pace[t] for t in (g.home_id, g.away_id) if t in team_pace.index and team_pace[t] > 0}
+        legs = sgp.build_legs(offers, sims, players, gg, names, cfg, cal, pace)
         preview = False
         if offers.empty and cfg["preview_tickets_without_prices"]:
             # model-only tickets: standard thresholds for confirmed players, no price, not checked against the book
@@ -223,6 +230,8 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
             value_by_game[g.game_id] = (card["matchup"], bands.value_locks(legs, cfg))
             if cal:
                 built["notes"].append(calibrate.describe(cal))
+            if pl.script_bias:
+                built["notes"].append(calibrate.describe_script(pl.script_bias))
         if not preview and not offers.empty:
             from common import tickets as tk
             pool = sgp.floor_rungs([l for l in legs if sgp.sgp_eligible(l, cfg, True)[0]], cfg)
