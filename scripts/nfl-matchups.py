@@ -20,7 +20,12 @@ from attd.defense_report import team_defense  # noqa: E402
 
 STRONG, WEAK = 0.6, -0.6
 # Weather changes the tactics (owner, 27 November): outdoors in rain or snow, or in wind of WIND_FROM mph or more, teams run
-# more and throw short, so a back's matchup moves up a step and a pass-catcher's or quarterback's moves down a step.
+# more and throw short, so a pass-catcher's or quarterback's matchup moves down a step and a back's moves up a step, but only
+# when his run matchup is not already weak: against a stingy run front a team in bad weather throws short instead (DEN @ PIT,
+# 27 November: Coleman ran for 26 yards and caught 8 passes). The slip builders apply that condition.
+# Red zone (owner, 29 November): each defence's touchdowns allowed by type, ranked league-wide from attd/defense_report.py:
+# rushing TDs to backs, TDs to receivers, to tight ends and quarterback rushing TDs. A defence in the bottom eight (fewest
+# allowed) is stingy for that type, the top eight soft. The touchdown legs step a scorer's mark by it.
 WIND_FROM = 15
 gid = sys.argv[1]
 season, week = int(gid[:4]), int(gid[5:7])
@@ -42,7 +47,10 @@ for t in W.opp.unique():
     r = D.loc[t]
     out["defences"][t] = {"run": f"{tag(r.r_rb_rush)} against the run ({int(r.r_rb_rush)}th fewest rush yds to backs of {n})",
                           "wr": f"{tag(r.r_wr_yds)} against receivers ({int(r.r_wr_yds)}th of {n})",
-                          "te": f"{tag(r.r_te_yds)} against tight ends ({int(r.r_te_yds)}th of {n})"}
+                          "te": f"{tag(r.r_te_yds)} against tight ends ({int(r.r_te_yds)}th of {n})",
+                          "td": {pos: {"tag": tag(rank), "text": f"{tag(rank)} in the red zone against {what} ({val:.2f} a game, {int(rank)}th fewest of {n})"}
+                                 for pos, rank, val, what in (("RB", r.r_rb_rushtd, r.rb_rushtd, "backs' rushing TDs"), ("WR", r.r_wr_td, r.wr_td, "receivers' TDs"),
+                                                              ("TE", r.r_te_td, r.te_td, "tight ends' TDs"), ("QB", r.r_qb_rushtd, r.qb_rushtd, "quarterback rushing TDs"))}}
 pc = W[W.pos_group.isin(["WR", "TE"])].sort_values("p_attd", ascending=False)
 for _, r in W.iterrows():
     mx = float(r.mx)
@@ -53,7 +61,9 @@ for _, r in W.iterrows():
     out["players"][r["name"]] = {"team": r.team, "opp": r.opp, "pos": r.pos_group, "index": round(mx, 3),
                                  "tag": "strong" if mx >= STRONG else "weak" if mx <= WEAK else "neutral",
                                  "defence": out["defences"][r.opp][side],
-                                 "weather_step": (1 if r.pos_group == "RB" else -1) if bad else 0}
+                                 "weather_step": (1 if r.pos_group == "RB" else -1) if bad else 0,
+                                 "td_defence": out["defences"][r.opp]["td"].get(r.pos_group, {}).get("text", ""),
+                                 "td_tag": out["defences"][r.opp]["td"].get(r.pos_group, {}).get("tag", "average")}
 (ROOT / "model" / "output" / f"nfl_matchups_{gid}.json").write_text(json.dumps(out))
 print(weather["note"])
 for k, v in sorted(out["players"].items(), key=lambda x: -x[1]["index"])[:14]:

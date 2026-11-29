@@ -3,6 +3,7 @@
    model/output/nfl_atd_slips.json (scripts/nfl-atd-slips.ts). Every chance is the NFL algorithm's; every price is listed. */
 import today from "../../model/output/nfl_today.json";
 import raw from "../../model/output/nfl_atd_slips.json";
+import early from "../../model/output/nfl_atd_slips_early.json";
 import { Slip, american, pct } from "@/components/Slip";
 
 type Leg = { text: string; p: number; side: string; who: string; game: string; listed: string; matchup?: string };
@@ -14,6 +15,7 @@ type Single = { name: string; team: string; pos: string; p: number; flag: string
 type Game = { game: string; game_id: string; kickoff: string; atd: { singles: Single[]; double: GSlip | null } };
 
 const A = raw as unknown as Atd;
+const E = early as unknown as Partial<Atd>;
 const T = today as unknown as { games: Game[] };
 const chance = (p: number) => (p > 0 && p < 0.001 ? `1 in ${Math.round(1 / p).toLocaleString("en-US")}` : pct(p, p < 0.01 ? 2 : 1));
 const et = (iso: string) => new Date(iso).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" });
@@ -30,7 +32,7 @@ function CrossCard({ s }: { s: X }) {
       stats={[
         { label: "Chance to hit", value: chance(s.p), tone: "red" },
         { label: "Chance to miss", value: chance(1 - s.p) },
-        { label: "Books' leg prices combined", value: s.listedMultiplied == null ? "–" : american(s.listedMultiplied) },
+        { label: "Books' leg prices combined", value: s.listedMultiplied == null ? "Check the app" : american(s.listedMultiplied) },
       ]}
       note={s.note}
     />
@@ -76,6 +78,21 @@ export function NflAtd() {
           </section>
         );
       })}
+      {!!E.slips?.length && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Early window: anytime TD</h2>
+              <p className="sub">{(E.games ?? []).join(" · ")}. Touchdown slips and lotto across the early games only.</p>
+            </div>
+          </div>
+          <div className="gs-slips ge-set">
+            {[...(E.slips ?? []), ...(E.lotto ?? [])].map((s, i) => (
+              <CrossCard s={s} key={i} />
+            ))}
+          </div>
+        </section>
+      )}
       {!!A.lotto?.length && (
         <section className="panel">
           <div className="section-head">
@@ -153,7 +170,7 @@ export function NflAtd() {
                 stats={[
                   { label: "Chance to hit", value: chance(g.atd.double.p), tone: "red" },
                   { label: "Chance to miss", value: chance(1 - g.atd.double.p) },
-                  { label: "Books' leg prices combined", value: g.atd.double.listedMultiplied == null ? "–" : american(g.atd.double.listedMultiplied) },
+                  { label: "Books' leg prices combined", value: g.atd.double.listedMultiplied == null ? "Check the app" : american(g.atd.double.listedMultiplied) },
                 ]}
               />
             </div>

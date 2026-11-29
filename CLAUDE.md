@@ -82,6 +82,18 @@ These rules apply to the NFL algorithm only.
 - Winning NFL slips are shown on a "Cashed slips" tab on the NFL side, under the same terms as the NBA one: winning slips only, the page says losing slips are not shown, stakes are examples and not bets placed, and no count of slips issued or lost is shown.
 - The showcase is `model/nfl/outputs/cashed_slips.json`; `scripts/import-console.py` adds it to the console data without the issued and lost counts. Only NFL slips appear on the NFL side.
 
+### Slip building and lessons from graded slates (owner, 25 to 29 November 2026)
+
+The day's slips are built by `scripts/nfl-slate.sh` (rungs, TD holds, matchups, each game's tiers, cross-game combos, TD-only slips).
+
+- **Matchup marks:** each player's index (`scripts/nfl-matchups.py`) is stepped toward how the opposing defence plays his position (stingy down, soft up). Strong may step a rung up (66%+), neutral takes a floor rung (75%+), weak stays conservative (80%+).
+- **Weather:** outdoors in rain, snow or wind of 15 mph or more, the passing game drops a step. A back rises a step only when his run matchup is not already weak (DEN @ PIT, 27 November: against a stingy run front a team throws short in the rain).
+- **Red zone (29 November):** each touchdown leg's mark is also stepped by how the opponent gives up that kind of touchdown, ranked league-wide from `attd/defense_report.py`: rushing TDs to backs, TDs to receivers, to tight ends, quarterback rushing TDs. A touchdown leg goes on a parlay only when that mark is not weak; a quarterback also needs a run defence that is not stingy. Several scorers from one game may share a slip.
+- **SGP + TD:** one anytime TD, and at 6 and 8 legs also two, from scorers who clear.
+- **Second options:** at every size the next option differs by two legs or more and never carries the pick's weakest leg, so one miss cannot sink both.
+- **Combos (29 November):** `scripts/nfl-combos.py` joins each game's SGP pick across the full slate and across the early window (the day's first kick-off). The chance is the product of the games' slip chances. The TD-only slips run for the full slate and, with `NFL_EARLY`, for the early window (`model/output/nfl_atd_slips_early.json`).
+- **Prices:** The Odds API first. When it has no credits, `NFL_RUNGS=espn` reads the DraftKings rungs from ESPN (`scripts/nfl-espn-rungs.py`). ESPN carries no NFL prices, so every leg reads "DraftKings · price in app" and no price is shown (owner, 29 November). Over/under markets (receptions, pass attempts) are not used then.
+
 ### bet365 milestone format
 
 - Player props are one-sided milestone ladders (e.g. 150+/175+/200+ pass yds), not over/unders.

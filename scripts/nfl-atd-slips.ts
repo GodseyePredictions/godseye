@@ -36,12 +36,13 @@ const when = (gid: string) => `${G[gid].away} @ ${G[gid].home} · ${String(G[gid
 
 // ---- prices and matchups for every game of the day
 const prices = new Map<string, Record<string, number>>();
-const match = new Map<string, { tag: string; defence: string; index: number; opp?: string; weather_step?: number }>();
+const match = new Map<string, { tag: string; defence: string; index: number; opp?: string; weather_step?: number; td_tag?: string; td_defence?: string }>();
+let anyUnpriced = false;
 const runD = new Map<string, string>();
 let pulled = "", source = "";
 for (const g of atd.games) {
   const L = read(`model/output/nfl_listed_rungs_${g}.json`);
-  pulled = pulled && pulled < L.pulled_at ? pulled : L.pulled_at; source = L.source;
+  pulled = pulled && pulled < L.pulled_at ? pulled : L.pulled_at; source = L.source; if (L.priced === false) anyUnpriced = true;
   for (const r of L.rungs) if (r.market === "atd") prices.set(r.player.toLowerCase(), r.prices);
   const M = read(`model/output/nfl_matchups_${g}.json`);
   for (const [name, m] of Object.entries(M.players as Record<string, { tag: string; defence: string; index: number; opp: string }>)) match.set(name, m);
@@ -53,7 +54,17 @@ const tagOf = (name: string) => {
   let i = order.indexOf(m.tag as (typeof order)[number]);
   if (m.defence.startsWith("stingy")) i = Math.max(0, i - 1);
   if (m.defence.startsWith("soft")) i = Math.min(2, i + 1);
-  i = Math.max(0, Math.min(2, i + (m.weather_step ?? 0))); // weather step (scripts/nfl-matchups.py)
+  // weather step (scripts/nfl-matchups.py): the passing game down; a back up only when his run matchup is not already weak
+  const step = m.weather_step ?? 0;
+  if (!(step > 0 && i === 0)) i = Math.max(0, Math.min(2, i + step));
+  return order[i];
+};
+// the touchdown mark: the matchup mark stepped by the defence's red-zone record against this kind of touchdown (owner, 29 November)
+const tdTagOf = (name: string) => {
+  let i = order.indexOf(tagOf(name) as (typeof order)[number]);
+  const t = match.get(name)?.td_tag;
+  if (t === "stingy") i = Math.max(0, i - 1);
+  if (t === "soft") i = Math.min(2, i + 1);
   return order[i];
 };
 const best = (p: Record<string, number> | undefined) => (p ? Object.entries(p).sort((a, b) => toDecimal(b[1]) - toDecimal(a[1]))[0] : null);
@@ -63,10 +74,10 @@ const book = (b: string) => (b === "draftkings" ? "DraftKings" : "FanDuel");
 const ground = (pos: string) => pos === "RB" || pos === "QB";
 /** Why a scorer's matchup does not clear, or "" when it does. A back or pass-catcher clears when his matchup is not weak once the defence is checked; a quarterback when the run defence he faces is not stingy. */
 const blocked = (name: string, pos: string) => {
-  const m = match.get(name), tag = tagOf(name);
-  if (pos === "QB") { const d = m?.opp ? runD.get(m.opp) ?? "" : ""; return d.startsWith("stingy") ? `ground matchup does not clear: ${d}` : ""; }
-  if (pos === "RB") return tag === "weak" ? `ground matchup does not clear: weak, ${m?.defence ?? ""}` : "";
-  return tag === "weak" ? `air matchup does not clear: weak, ${m?.defence ?? ""}` : "";
+  const m = match.get(name), tag = tdTagOf(name), rz = m?.td_defence ? `; ${m.td_defence}` : "";
+  if (pos === "QB") { const d = m?.opp ? runD.get(m.opp) ?? "" : ""; return d.startsWith("stingy") ? `ground matchup does not clear: ${d}` : m?.td_tag === "stingy" ? `ground matchup does not clear: ${m.td_defence}` : ""; }
+  if (pos === "RB") return tag === "weak" ? `ground matchup does not clear: weak, ${m?.defence ?? ""}${rz}` : "";
+  return tag === "weak" ? `air matchup does not clear: weak, ${m?.defence ?? ""}${rz}` : "";
 };
 const held = new Map(atd.held.map((h) => [h[0], h[2]]));
 const heldTeams = new Set(atd.held.filter((h) => /backup-QB/.test(h[2])).map((h) => h[1]));
@@ -76,7 +87,7 @@ const considered = (D.players as { name: string; team: string; pos: string; game
 const left: { name: string; team: string; why: string }[] = [];
 const pool: P[] = [];
 for (const x of considered) {
-  const leg = tdLeg(x.name), tag = tagOf(x.name), m = match.get(x.name);
+  const leg = tdLeg(x.name), tag = tdTagOf(x.name), m = match.get(x.name);
   const why = x.singles ? "singles only this week" : held.has(x.name) ? `held out of parlays: ${held.get(x.name)}` : heldTeams.has(x.team) ? "team held out of touchdown parlays (backup-QB offence)"
     : !prices.has(x.name.toLowerCase()) ? "no book lists his anytime TD" : !leg ? "not in the algorithm's catalogue"
     : blocked(x.name, x.pos);
@@ -120,13 +131,18 @@ function build(n: number, from: P[], label: (n: number) => string, extra: Record
   if (!rated.length) return [];
   // the pick is the highest chance; up to five legs, a second option carries the best ground + air mix
   const chosen = [rated[0]];
-  if (n <= 5 && !minStrong) { const s = rated.slice(1).find((c) => mixed(rated[0]) || mixed(c)); if (s) chosen.push(s); }
+  // up to five legs the second option carries the best ground + air mix; at every size it differs by two legs or more
+  // and does not carry the pick's weakest leg, so one miss cannot sink both (owner, 29 November: 1 or 2 picks at each size)
+  const weakest = [...rated[0].legs].sort((a, b) => a.p - b.p)[0];
+  const differs = (c: (typeof rated)[number]) => c.legs.filter((x) => !rated[0].legs.includes(x)).length >= Math.min(2, n - 1) && !c.legs.includes(weakest);
+  const s = rated.slice(1).find((c) => differs(c) && (n > 5 || minStrong || mixed(rated[0]) || mixed(c)));
+  if (s) chosen.push(s);
   return chosen.map((c, i) => {
     const p = jointProbability(c.legs.map((x) => x.leg), cat.corr, NFL_ATD.finalSims) as number;
     const legs = [...c.legs].sort((a, b) => atd.games.indexOf(a.game) - atd.games.indexOf(b.game) || b.p - a.p).map((x) => {
       const bp = best(prices.get(x.name.toLowerCase()));
-      return { text: `${x.name} anytime TD`, p: x.p, side: ground(x.pos) ? "Ground" : "Air", who: `${x.team} ${x.pos}`, game: when(x.game), listed: bp ? `${book(bp[0])} ${bp[1] > 0 ? "+" : ""}${bp[1]}` : "", price: bp ? bp[1] : null,
-        matchup: x.pos === "QB" ? `ground matchup clears: ${runD.get(match.get(x.name)?.opp ?? "") ?? ""}` : `${tagOf(x.name)} ${ground(x.pos) ? "ground" : "air"} matchup: ${match.get(x.name)?.defence ?? ""}` };
+      return { text: `${x.name} anytime TD`, p: x.p, side: ground(x.pos) ? "Ground" : "Air", who: `${x.team} ${x.pos}`, game: when(x.game), listed: bp ? `${book(bp[0])} ${bp[1] > 0 ? "+" : ""}${bp[1]}` : prices.has(x.name.toLowerCase()) ? "DraftKings · price in app" : "", price: bp ? bp[1] : null,
+        matchup: (x.pos === "QB" ? `ground matchup clears: ${runD.get(match.get(x.name)?.opp ?? "") ?? ""}` : `${tagOf(x.name)} ${ground(x.pos) ? "ground" : "air"} matchup: ${match.get(x.name)?.defence ?? ""}`) + (match.get(x.name)?.td_defence ? `; touchdown mark ${tdTagOf(x.name)}: ${match.get(x.name)?.td_defence}` : "") };
     });
     const nAir = c.legs.filter((x) => !ground(x.pos)).length;
     const shared = new Set(c.legs.map((x) => x.team)).size < c.legs.length;
@@ -146,8 +162,10 @@ const out = { made_at: new Date().toISOString(), games: atd.games.map(when), lis
   rules: ["Ground: a back goes on only when his matchup clears (not weak once the run defence is checked); a quarterback only when the defence he faces is not stingy against the run.",
     "Air (receivers and tight ends): only when the matchup clears, i.e. not weak once the defence is checked. A defence stingy against his position pulls a player down a step; a soft one lifts him.",
     "Several scorers from one game or one team may share a slip; the chance shown accounts for teammates sharing touchdowns.",
-    "Weather: outdoors in rain, snow or wind of 15 mph or more, backs move up a step and the passing game down a step.", "Every leg is an anytime TD a book lists, at its listed price."],
+    "Red zone (owner, 29 November): each scorer's mark is stepped by how his opponent gives up his kind of touchdown: rushing TDs to backs, TDs to receivers, to tight ends, quarterback runs. Stingy pulls him down a step, soft lifts him.",
+    "Weather: outdoors in rain, snow or wind of 15 mph or more, the passing game drops a step; a back rises a step only when his run matchup is not already weak.",
+    anyUnpriced ? "Every leg is an anytime TD DraftKings lists (read from ESPN). ESPN carries no NFL prices today: check each slip's price in the app." : "Every leg is an anytime TD a book lists, at its listed price."],
   perGame, lotto, pool: pool.map((x) => ({ name: x.name, team: x.team, pos: x.pos, p: x.p, side: ground(x.pos) ? "Ground" : "Air" })), left, slips };
-writeFileSync(root + "model/output/nfl_atd_slips.json", JSON.stringify(out));
+writeFileSync(root + (process.env.NFL_ATD_OUT ?? "model/output/nfl_atd_slips.json"), JSON.stringify(out));
 console.log(`pool ${pool.length}: ${pool.map((x) => `${x.name} (${ground(x.pos) ? "G" : "A"} ${Math.round(x.p * 100)})`).join(", ")}`);
 for (const s of [...slips, ...lotto, ...perGame]) console.log(`  ${s.pick ? "*" : " "} ${s.title.padEnd(22)} ${(s.p * 100).toFixed(2).padStart(6)}%  books ${s.listedMultiplied}  ${s.mix}  ${s.legs.map((l) => l.text.replace(" anytime TD", "")).join(", ")}`);

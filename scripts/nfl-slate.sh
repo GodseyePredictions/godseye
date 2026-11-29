@@ -1,22 +1,28 @@
 #!/usr/bin/env bash
-# A day's NFL slips, every leg priced from the live feed, in the four steps (CLAUDE.md, "How every slip is made").
+# A day's NFL slips in the four steps (CLAUDE.md, "How every slip is made").
 #
 #   bash scripts/nfl-slate.sh 2026_12_CHI_DET 2026_12_PHI_DAL 2026_12_KC_BUF
+#   NFL_RUNGS=espn NFL_DATES="20261129" NFL_EARLY="g1 g2" bash scripts/nfl-slate.sh <game ids...>
 #
-# 1. prices: each game's listed rungs from The Odds API (npm run nfl:listings)
-# 2. touchdowns: the algorithm's TD versions across the day's games (scripts/nfl-atd-versions.py)
-# 3. matchups: strong / neutral / weak for every player (scripts/nfl-matchups.py)
-# 4. slips: each game's tiers (scripts/nfl-today.ts), joined into model/output/nfl_today.json for the site
-# 5. anytime-TD-only slips across the day's games (scripts/nfl-atd-slips.ts): model/output/nfl_atd_slips.json
+# 1. rungs: each game's listed rungs and prices from The Odds API (npm run nfl:listings), or with NFL_RUNGS=espn the
+#    DraftKings rungs from ESPN with no price (scripts/nfl-espn-rungs.py, owner 29 November: price checked in the app)
+# 2. touchdowns: the parlay holds and board across the day's games (scripts/nfl-atd-versions.py --holds-only)
+# 3. matchups: strong / neutral / weak for every player, red-zone TD profile and weather (scripts/nfl-matchups.py)
+# 4. slips: each game's tiers (scripts/nfl-today.ts), joined into model/output/nfl_today.json, then the cross-game SGP
+#    combos (scripts/nfl-combos.py)
+# 5. anytime-TD-only slips across the day's games (scripts/nfl-atd-slips.ts): model/output/nfl_atd_slips.json, and with
+#    NFL_EARLY set, the same for the early-window games: model/output/nfl_atd_slips_early.json
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[ "${SKIP_LISTINGS:-}" = 1 ] || for g in "$@"; do npm run -s nfl:listings -- "$g" "model/output/nfl_listed_rungs_$g.json"; done
-python3 scripts/nfl-atd-versions.py "$@"
-for g in "$@"; do
-  python3 scripts/nfl-matchups.py "$g" > /dev/null
-  node scripts/nfl-today.ts "$g"
-done
-node scripts/nfl-atd-slips.ts
+if [ "${NFL_RUNGS:-}" = espn ]; then
+  python3 scripts/nfl-espn-rungs.py ${NFL_DATES:?set NFL_DATES with NFL_RUNGS=espn}
+elif [ "${SKIP_LISTINGS:-}" != 1 ]; then
+  for g in "$@"; do npm run -s nfl:listings -- "$g" "model/output/nfl_listed_rungs_$g.json"; done
+fi
+python3 scripts/nfl-atd-versions.py --holds-only "$@"
+for g in "$@"; do python3 scripts/nfl-matchups.py "$g" > /dev/null; done
+# each game's slips, three at a time
+printf '%s\n' "$@" | xargs -P 3 -I{} node scripts/nfl-today.ts {}
 python3 - "$@" <<'PY'
 import json, sys
 games = [json.load(open(f"model/output/nfl_today_{g}.json")) for g in sys.argv[1:]]
@@ -25,3 +31,10 @@ out = {"made_at": max(g["made_at"] for g in games), "built_from": games[0]["buil
 json.dump(out, open("model/output/nfl_today.json", "w"))
 print(f"model/output/nfl_today.json: {len(games)} games")
 PY
+python3 scripts/nfl-combos.py "$@"
+node scripts/nfl-atd-slips.ts
+if [ -n "${NFL_EARLY:-}" ]; then
+  python3 scripts/nfl-atd-versions.py --holds-only $NFL_EARLY > /dev/null
+  NFL_ATD_OUT=model/output/nfl_atd_slips_early.json node scripts/nfl-atd-slips.ts
+  python3 scripts/nfl-atd-versions.py --holds-only "$@" > /dev/null
+fi
