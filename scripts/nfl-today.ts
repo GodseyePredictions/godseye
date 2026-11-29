@@ -40,12 +40,12 @@ const D = JSON.parse(src.slice(src.indexOf("{"), src.lastIndexOf("}") + 1));
 const cat = nflCatalog(parseConsoleData(src));
 const GID_ARG = process.argv[2];
 if (!GID_ARG) throw new Error("Usage: node scripts/nfl-today.ts <game_id>");
-const listed = read(`model/output/nfl_listed_rungs_${GID_ARG}.json`) as { game: string; game_id: string; pulled_at: string; source: string; rungs: { player: string; market: string; k: number | null; prices: Record<string, number> }[] };
+const listed = read(`model/output/nfl_listed_rungs_${GID_ARG}.json`) as { game: string; game_id: string; pulled_at: string; source: string; priced?: boolean; rungs: { player: string; market: string; k: number | null; prices: Record<string, number> }[] };
 const atd = read("model/output/nfl_atd_versions.json") as { games: string[]; held: string[][]; versions: Record<string, { name: string; note: string; tickets: { n: number; p: number; mix: string; legs: { name: string; team: string; pos: string; game: string; p: number; id: string }[] }[] }>; board: { name: string; team: string; pos: string; game: string; p: number; singles: boolean; id?: string }[] };
 const GAME = listed.game, GID = listed.game_id;
 // ---- matchups (scripts/nfl-matchups.py): strong, neutral or weak for each player, from the algorithm's matchup index.
 // A defence that is stingy against a player's position caps him at neutral; a soft one lifts a weak tag to neutral.
-const MATCH = read(`model/output/nfl_matchups_${GID}.json`) as { players: Record<string, { team: string; opp: string; pos: string; index: number; tag: string; defence: string; weather_step?: number }>; weather?: { bad: boolean; note: string }; defences: Record<string, { run: string }> };
+const MATCH = read(`model/output/nfl_matchups_${GID}.json`) as { players: Record<string, { team: string; opp: string; pos: string; index: number; tag: string; defence: string; weather_step?: number; td_tag?: string; td_defence?: string }>; weather?: { bad: boolean; note: string }; defences: Record<string, { run: string }> };
 const tagOf = (player: string): "strong" | "neutral" | "weak" => {
   const m = MATCH.players[player]; if (!m) return "neutral";
   // the index, moved one step toward how this defence plays the position: stingy pulls it down, soft lifts it
@@ -53,8 +53,21 @@ const tagOf = (player: string): "strong" | "neutral" | "weak" => {
   let i = order.indexOf(m.tag as "weak" | "neutral" | "strong");
   if (m.defence.startsWith("stingy")) i = Math.max(0, i - 1);
   if (m.defence.startsWith("soft")) i = Math.min(2, i + 1);
-  // weather (scripts/nfl-matchups.py): rain, snow or strong wind outdoors lifts backs a step and drops the passing game a step
-  i = Math.max(0, Math.min(2, i + (m.weather_step ?? 0)));
+  // weather (scripts/nfl-matchups.py): rain, snow or strong wind outdoors drops the passing game a step and lifts a back a
+  // step, but only when his run matchup is not already weak (DEN @ PIT, 27 November: a stingy run front made Denver throw short)
+  const step = m.weather_step ?? 0;
+  if (!(step > 0 && i === 0)) i = Math.max(0, Math.min(2, i + step));
+  return order[i];
+};
+// the touchdown mark: the matchup mark stepped by how this defence gives up touchdowns of the player's kind in the red zone
+// (scripts/nfl-matchups.py, owner 29 November): stingy against rushing TDs to backs pulls a back down a step, soft lifts him;
+// the same for receivers, tight ends and quarterback runs
+const tdTagOf = (player: string): "strong" | "neutral" | "weak" => {
+  const order = ["weak", "neutral", "strong"] as const;
+  let i = order.indexOf(tagOf(player));
+  const t = MATCH.players[player]?.td_tag;
+  if (t === "stingy") i = Math.max(0, i - 1);
+  if (t === "soft") i = Math.min(2, i + 1);
   return order[i];
 };
 // the rung each matchup earns: a strong mismatch may step up, a neutral one takes a floor rung, a weak one stays safe
@@ -66,6 +79,9 @@ const key = (player: string, market: string, k: number | null) => `${player.toLo
 const prices = new Map(listed.rungs.map((r) => [key(r.player, r.market, r.k), r.prices]));
 const priceOf = (l: RatedLeg) => prices.get(key(l.player, l.market, l.market === "atd" ? null : l.threshold));
 const best = (p: Record<string, number> | undefined) => (p ? Object.entries(p).sort((a, b) => toDecimal(b[1]) - toDecimal(a[1]))[0] : null);
+// a rung read from ESPN (scripts/nfl-espn-rungs.py) is confirmed as listed at DraftKings but carries no price (owner, 29 November)
+const UNPRICED = listed.priced === false;
+const listedText = (l: RatedLeg) => { const bp = best(priceOf(l)); return bp ? `${bp[0] === "draftkings" ? "DraftKings" : "FanDuel"} ${bp[1] > 0 ? "+" : ""}${bp[1]}` : priceOf(l) ? "DraftKings · price in app" : ""; };
 const LABEL: Record<string, string> = { rec: "receptions", rec_yds: "rec yds", rush_yds: "rush yds", pass_yds: "pass yds", pass_att: "pass attempts", carries: "carries", pass_td: "pass TD" };
 const text = (l: RatedLeg) => (l.market === "atd" ? `${l.player} anytime TD` : `${l.player} ${l.threshold}+ ${LABEL[l.market] ?? l.market}`);
 
@@ -91,7 +107,7 @@ const tdLeg = (name: string) => cat.legs.find((l) => l.player === name && l.mark
 // a touchdown leg goes on only when its matchup clears (scripts/nfl-atd-slips.ts) once the
 // defence is checked: a back or pass-catcher whose matchup is not weak, a quarterback facing a run defence that is not stingy
 const tdClears = (name: string, pos: string) =>
-  pos === "QB" ? !(MATCH.defences[MATCH.players[name]?.opp]?.run ?? "").startsWith("stingy") : tagOf(name) !== "weak";
+  pos === "QB" ? !(MATCH.defences[MATCH.players[name]?.opp]?.run ?? "").startsWith("stingy") && MATCH.players[name]?.td_tag !== "stingy" : tdTagOf(name) !== "weak";
 const tdEligible = atd.board.filter((b) => b.game === GID && !b.singles && !held.has(b.name) && b.p >= 0.2 && tdClears(b.name, b.pos)).map((b) => tdLeg(b.name)).filter((l): l is RatedLeg => !!l);
 
 type Built = { legs: RatedLeg[]; p: number };
@@ -126,8 +142,11 @@ function topSlips(pool: RatedLeg[], n: number, fixed: RatedLeg[] = [], count = 2
     .map((c) => ({ legs: c.legs, p: jointProbability(c.legs, cat.corr, NFL_TODAY.searchSims) as number }))
     .filter((c) => accept(c.p)).sort((a, b) => b.p - a.p);
   const out: Built[] = [];
+  // the next option differs by two legs or more and does not carry the first slip's weakest leg, so one miss cannot sink both
+  // (DEN @ PIT, 27 November: every slip shared Coleman 40+ rush yds)
+  const weakest = (b: { legs: RatedLeg[] }) => [...b.legs].filter((l) => !fixed.includes(l)).sort((a, z) => a.prob - z.prob)[0];
   for (const c of rated) {
-    if (out.every((o) => c.legs.filter((l) => !o.legs.includes(l)).length >= 2)) out.push({ legs: c.legs, p: jointProbability(c.legs, cat.corr, NFL_TODAY.finalSims) as number });
+    if (out.every((o) => c.legs.filter((l) => !o.legs.includes(l)).length >= 2) && (!out.length || !c.legs.includes(weakest(out[0])))) out.push({ legs: c.legs, p: jointProbability(c.legs, cat.corr, NFL_TODAY.finalSims) as number });
     if (out.length === count) break;
   }
   return out.sort((a, b) => b.p - a.p);
@@ -142,14 +161,15 @@ const whyOf = (l: RatedLeg) => {
   const m = MATCH.players[l.player];
   const head = m ? `${tagOf(l.player)[0].toUpperCase()}${tagOf(l.player).slice(1)} matchup: ${m.defence}; ${l.prob >= RUNG_BY_MATCHUP.neutral ? (tagOf(l.player) === "strong" ? "the algorithm still rates this rung high" : "floor rung") : "stepped up a rung on the mismatch"}.` : "";
   const wx = MATCH.weather?.bad && m?.weather_step ? `Weather: ${MATCH.weather.note}.` : "";
-  return [head, wx, role, matchup, l.risk ? `Risk: ${l.risk}` : ""].filter((x): x is string => !!x).map((x) => (x.length > 220 ? x.slice(0, 220).replace(/\s+\S*$/, "") + "…" : x));
+  const rz = l.market === "atd" && m?.td_defence ? `Touchdown mark ${tdTagOf(l.player)}: the defence is ${m.td_defence}.` : "";
+  return [head, rz, wx, role, matchup, l.risk ? `Risk: ${l.risk}` : ""].filter((x): x is string => !!x).map((x) => (x.length > 220 ? x.slice(0, 220).replace(/\s+\S*$/, "") + "…" : x));
 };
 const toSlip = (title: string, kind: string, b: Built, pick: boolean, note?: string): Slip => ({
   title, kind, pick, p: b.p, fair: fairAmerican(b.p) as number, note,
   // the listed prices of the legs multiplied together: what the books charge leg by leg. A book prices a same-game
   // parlay lower than this. Shown so the slip's price is never mistaken for the algorithm's fair price.
   listedMultiplied: (() => { const d = b.legs.reduce((a, l) => { const bp = best(priceOf(l)); return a * (bp ? toDecimal(bp[1]) : NaN); }, 1); return Number.isFinite(d) ? (d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1))) : null; })(),
-  legs: b.legs.map((l) => { const bp = best(priceOf(l)); return { text: text(l), p: l.prob, record: l.hits != null && l.games ? `cleared in ${l.hits} of ${l.games} games` : "", listed: bp ? `${bp[0] === "draftkings" ? "DraftKings" : "FanDuel"} ${bp[1] > 0 ? "+" : ""}${bp[1]}` : "", why: whyOf(l) }; }),
+  legs: b.legs.map((l) => { const bp = best(priceOf(l)); return { text: text(l), p: l.prob, record: l.hits != null && l.games ? `cleared in ${l.hits} of ${l.games} games` : "", listed: listedText(l), why: whyOf(l) }; }),
 });
 
 // ---- 1. props SGPs and 2. SGP + one anytime TD, at each size: the algorithm's pick and the next best
@@ -158,6 +178,12 @@ for (const n of NFL_TODAY.sizes) {
   topSlips(floorPool, n).forEach((b, i) => sgps.push(toSlip(`${n}-leg SGP`, "sgp", b, i === 0)));
   const options = tdEligible.flatMap((td) => topSlips(floorPool, n, [td], 1)).sort((a, b) => b.p - a.p).slice(0, 2);
   options.forEach((b, i) => hybrids.push(toSlip(`${n}-leg SGP + anytime TD`, "sgp_atd", b, i === 0)));
+  // and with two anytime TDs, when two scorers clear (owner, 29 November: "SGPs + ATDs, 1 or 2 when they pass")
+  if (n >= 6) {
+    const pairs = tdEligible.flatMap((a, i) => tdEligible.slice(i + 1).map((b) => [a, b]));
+    const two = pairs.flatMap((pr) => topSlips(floorPool, n, pr, 1)).sort((a, b) => b.p - a.p).slice(0, 2);
+    two.forEach((b, i) => hybrids.push(toSlip(`${n}-leg SGP + 2 anytime TDs`, "sgp_atd2", b, i === 0)));
+  }
 }
 // ---- rushing-only SGPs (on request, e.g. a rain game; NFL_RUSH_SGP=1): backs' listed rush-yards rungs the algorithm rates
 // 55% or better, one rung per player, at most one leg under 65%; the highest-chance slip at each size and the next best
@@ -179,7 +205,7 @@ for (const l of cat.legs.filter((x) => propsOk(x, NFL_TODAY.aggressive[0], 1))) 
   const k = `${l.player}|${l.market}|${tier}`; const o = lottoProps.get(k); if (!o || (l.threshold as number) > (o.threshold as number)) lottoProps.set(k, l);
 }
 const lottoPool = [...new Set([...lottoProps.values()].sort((a, b) => b.prob - a.prob))].slice(0, 22).concat(tdEligible.slice(0, 4));
-const lottoCands = [6, 7, 8].flatMap((n) => topSlips(lottoPool, n, [], 10, (p) => (fairAmerican(p) as number) >= NFL_TODAY.lottoFairFrom, false, 1 / 22)).filter((b) => (fairAmerican(b.p) as number) >= NFL_TODAY.lottoFairFrom && (toSlip("", "", b, false).listedMultiplied ?? 0) >= NFL_TODAY.lottoFairFrom).sort((a, b) => b.p - a.p);
+const lottoCands = [6, 7, 8].flatMap((n) => topSlips(lottoPool, n, [], 10, (p) => (fairAmerican(p) as number) >= NFL_TODAY.lottoFairFrom, false, 1 / 22)).filter((b) => (fairAmerican(b.p) as number) >= NFL_TODAY.lottoFairFrom && (UNPRICED || (toSlip("", "", b, false).listedMultiplied ?? 0) >= NFL_TODAY.lottoFairFrom)).sort((a, b) => b.p - a.p);
 const lotto = lottoCands[0] ? toSlip(`Lotto · ${lottoCands[0].legs.length}-leg`, "lotto", lottoCands[0], true, `Higher rungs and touchdown scorers the algorithm rates ${Math.round(NFL_TODAY.aggressive[0] * 100)}% or better, at most one props leg under 65%. A lotto is 1 in 16 or longer.`) : null;
 
 // ---- 4. anytime TD, tonight: singles, and the double the one-player-per-team rule allows
@@ -194,7 +220,7 @@ const out = {
   game: GAME, game_id: GID, kickoff: `${game.weekday} ${game.kick}`, day: game.day, venue: game.venue,
   built_from: D.meta.built, made_at: new Date().toISOString(), listings: { source: listed.source, pulled_at: listed.pulled_at },
   script: (D.script_sgp.find((x: { game: string }) => x.game === GID)?.notes ?? []) as string[],
-  rules: ["Slips are built around the mismatches: at least half the legs come from strong matchups where the game has them.", ...(MATCH.weather?.bad ? [`Weather: ${MATCH.weather.note}.`] : []), "Each leg is set by its matchup: a strong mismatch steps up a rung (66%+), a neutral matchup takes a floor rung (75%+), a weak one stays conservative (80%+).", `Every props leg is a rung a sportsbook lists, at its listed price; receptions start at ${NFL_TODAY.receptionsFrom}+.`, `At most one leg under 65% and at most ${NFL_TODAY.maxLegsPerPlayer} legs per player.`, "Props slips carry no touchdown leg; SGP + anytime TD slips carry exactly one, from a scorer the algorithm clears for parlays.", ...[...displaced].map((n) => `${n} carries no rushing leg: the algorithm flags him as displaced (${atd.held.find((h) => h[0] === n)?.[2].replace(/^displaced: /, "")}).`)],
+  rules: ["Slips are built around the mismatches: at least half the legs come from strong matchups where the game has them.", "Touchdown legs clear only when the scorer's matchup is not weak once the defence's red-zone record against his kind of touchdown is counted (rushing TDs to backs, TDs to receivers, to tight ends, quarterback runs).", "Weather lifts a back only when his run matchup is not already weak; it always drops the passing game a step outdoors in rain, snow or wind of 15 mph or more.", "At each size the second option does not carry the first one's weakest leg.", ...(UNPRICED ? ["Every leg is a rung DraftKings lists (read from ESPN). ESPN carries no NFL prices today, so check each slip's price in the app."] : []), ...(MATCH.weather?.bad ? [`Weather: ${MATCH.weather.note}.`] : []), "Each leg is set by its matchup: a strong mismatch steps up a rung (66%+), a neutral matchup takes a floor rung (75%+), a weak one stays conservative (80%+).", `Every props leg is a rung a sportsbook lists, at its listed price; receptions start at ${NFL_TODAY.receptionsFrom}+.`, `At most one leg under 65% and at most ${NFL_TODAY.maxLegsPerPlayer} legs per player.`, "Props slips carry no touchdown leg; SGP + anytime TD slips carry exactly one, from a scorer the algorithm clears for parlays.", ...[...displaced].map((n) => `${n} carries no rushing leg: the algorithm flags him as displaced (${atd.held.find((h) => h[0] === n)?.[2].replace(/^displaced: /, "")}).`)],
   sgps, hybrids, lotto, rush,
   atd: { singles: board, double: dbl ? toSlip("Anytime TD double", "atd", dbl, true, "One scorer from each team: teammates share the same touchdowns.") : null, held: atd.held.filter((h) => atd.board.some((b) => b.name === h[0] && b.game === GID)).map((h) => ({ name: h[0], why: h[2] })) },
 };

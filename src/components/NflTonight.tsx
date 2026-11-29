@@ -11,9 +11,11 @@ type Game = {
   sgps: S[]; hybrids: S[]; lotto: S | null; rush?: S[];
   atd: { singles: Single[]; double: S | null; held: { name: string; why: string }[] };
 };
+type Combo = { title: string; group: string; p: number; games: string[]; slips: { game: string; title: string; p: number }[]; legs: { text: string; p: number; listed?: string; game: string }[] };
 type Today = {
-  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[];
+  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[];
 };
+const chanceText = (p: number) => (p > 0 && p < 0.001 ? `1 in ${Math.round(1 / p).toLocaleString("en-US")}` : pct(p, p < 0.01 ? 2 : 1));
 const T = raw as unknown as Today;
 const et = (iso: string) => new Date(iso).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" });
 
@@ -29,7 +31,7 @@ function Card({ s, game }: { s: S; game: string }) {
       stats={[
         { label: "Chance to hit", value: pct(s.p, 1), tone: "red" },
         { label: "Chance to miss", value: pct(1 - s.p, 1) },
-        { label: "Books' leg prices combined", value: s.listedMultiplied == null ? "–" : american(s.listedMultiplied) },
+        { label: "Books' leg prices combined", value: s.listedMultiplied == null ? "Check the app" : american(s.listedMultiplied) },
       ]}
       note={s.note}
     />
@@ -109,6 +111,36 @@ export function NflTonight() {
       {T.games.map((g) => (
         <GamePack g={g} key={g.game_id} />
       ))}
+      {!!T.combos?.length && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Lotto: SGP combos across games</h2>
+              <p className="sub">
+                Each joins the algorithm&apos;s pick from several games. Games are independent, so the chance is each game&apos;s slip chance multiplied. Early window =
+                the games at the day&apos;s first kick-off.
+              </p>
+            </div>
+          </div>
+          <div className="gs-slips ge-set">
+            {T.combos.map((c) => (
+              <Slip
+                key={c.title}
+                badge="Algo pick"
+                pick
+                title={c.title}
+                meta={`${c.games.length} games · ${c.legs.length} legs`}
+                legs={c.legs.map((l) => ({ text: l.text, sub: [l.game, l.listed].filter(Boolean).join(" · "), value: pct(l.p) }))}
+                stats={[
+                  { label: "Chance to hit", value: chanceText(c.p), tone: "red" },
+                  { label: "Chance to miss", value: pct(1 - c.p, 1) },
+                ]}
+                note={c.slips.map((x) => `${x.game}: ${x.title} ${pct(x.p, 1)}`).join(" · ")}
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }
