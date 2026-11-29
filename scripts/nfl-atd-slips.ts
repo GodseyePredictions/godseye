@@ -158,7 +158,7 @@ const lotto = NFL_ATD.lotto.flatMap((n) => build(n, pool, (k) => `Lotto · ${k}-
 const perGame = atd.games.flatMap((g) => { const from = pool.filter((x) => x.game === g); const label = `${G[g].away} @ ${G[g].home}`;
   return from.length >= 3 ? [3, 4].filter((n) => n <= from.length).flatMap((n) => build(n, from, (k) => `${label}: ${k}-leg TD`, { game_id: g })) : []; });
 
-const out = { made_at: new Date().toISOString(), games: atd.games.map(when), listings: { source, pulled_at: pulled },
+const out = { made_at: new Date().toISOString(), label: process.env.NFL_ATD_LABEL ?? "", games: atd.games.map(when), listings: { source, pulled_at: pulled },
   rules: ["Ground: a back goes on only when his matchup clears (not weak once the run defence is checked); a quarterback only when the defence he faces is not stingy against the run.",
     "Air (receivers and tight ends): only when the matchup clears, i.e. not weak once the defence is checked. A defence stingy against his position pulls a player down a step; a soft one lifts him.",
     "Several scorers from one game or one team may share a slip; the chance shown accounts for teammates sharing touchdowns.",

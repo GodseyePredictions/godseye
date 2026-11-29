@@ -82,8 +82,8 @@ export function NflAtd() {
         <section className="panel">
           <div className="section-head">
             <div>
-              <h2>Early window: anytime TD</h2>
-              <p className="sub">{(E.games ?? []).join(" · ")}. Touchdown slips and lotto across the early games only.</p>
+              <h2>{(E as { label?: string }).label || "Early window"}: anytime TD</h2>
+              <p className="sub">{(E.games ?? []).join(" · ")}. Touchdown slips and lotto across these games only.</p>
             </div>
           </div>
           <div className="gs-slips ge-set">
