@@ -2,10 +2,10 @@
 
     python3 scripts/nfl-espn-rungs.py 20261129 [20261130]     writes model/output/nfl_listed_rungs_<game>.json per game
 
-ESPN lists each DraftKings milestone rung a player has (receiving, rushing and passing yards, anytime touchdown) but, for the
+ESPN lists each DraftKings milestone rung a player has (receptions, receiving, rushing and passing yards, anytime touchdown) but, for the
 NFL, carries no price. So a rung read here confirms only that DraftKings lists it: every leg built from these files says
-"price: check your app", and nothing shows a price. Over/under markets (receptions, pass attempts) are not read, because
-ESPN does not say which side a line belongs to.
+"price: check your app", and nothing shows a price. Over/under markets (total receptions, pass attempts) are not read,
+because ESPN does not say which side a line belongs to; receptions come from DraftKings' milestone ladder when it posts one.
 
 The file keeps the shape scripts/nfl-listings.ts writes (player, market, k, prices), with empty prices and priced: false.
 """
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
 CORE = "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl"
 MARKETS = {"Receiving Yards Milestones": "rec_yds", "Rushing Yards Milestones": "rush_yds", "Passing Yards Milestones": "pass_yds",
-           "Anytime Touchdown Scorer": "atd"}
+           "Receptions Milestones": "rec", "Anytime Touchdown Scorer": "atd"}
 ESPN_TO_NFLVERSE = {"WSH": "WAS", "LAR": "LA"}
 
 

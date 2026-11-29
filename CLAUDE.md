@@ -92,7 +92,7 @@ The day's slips are built by `scripts/nfl-slate.sh` (rungs, TD holds, matchups, 
 - **SGP + TD:** one anytime TD, and at 6 and 8 legs also two, from scorers who clear.
 - **Second options:** at every size the next option differs by two legs or more and never carries the pick's weakest leg, so one miss cannot sink both.
 - **Combos (29 November):** `scripts/nfl-combos.py` joins each game's SGP pick across the full slate and across the early window (the day's first kick-off). The chance is the product of the games' slip chances. The TD-only slips run for the full slate and, with `NFL_EARLY`, for the early window (`model/output/nfl_atd_slips_early.json`).
-- **Prices:** The Odds API first. When it has no credits, `NFL_RUNGS=espn` reads the DraftKings rungs from ESPN (`scripts/nfl-espn-rungs.py`). ESPN carries no NFL prices, so every leg reads "DraftKings · price in app" and no price is shown (owner, 29 November). Over/under markets (receptions, pass attempts) are not used then.
+- **Prices:** The Odds API first. When it has no credits, `NFL_RUNGS=espn` reads the DraftKings rungs from ESPN (`scripts/nfl-espn-rungs.py`). ESPN carries no NFL prices, so every leg reads "DraftKings · price in app" and no price is shown (owner, 29 November). Receptions come from DraftKings' receptions milestone ladder when it posts one (owner, 29 November: add receptions); over/under-only markets (pass attempts) are not used then.
 
 ### bet365 milestone format
 
