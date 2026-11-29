@@ -1,6 +1,6 @@
 {
  "date": "2026-11-28",
- "made_at": "2026-11-28T23:31:54+00:00",
+ "made_at": "2026-11-29T01:32:09+00:00",
  "games": [
   {
    "game_id": 2026020415,
@@ -18053,10 +18053,10 @@
    "gates": {
     "goalies": {
      "COL": {
-      "ok": false,
+      "ok": true,
       "goalie": "Scott Wedgewood",
       "player_id": 8475809,
-      "status": "Likely"
+      "status": "Confirmed"
      },
      "SJS": {
       "ok": true,
@@ -18068,17 +18068,15 @@
     "lines": {
      "COL": {
       "ok": true,
-      "updated": "2026-11-28T16:37:56.172Z"
+      "updated": "2026-11-29T00:14:36.345Z"
      },
      "SJS": {
       "ok": true,
       "updated": "2026-11-28T16:03:28.769Z"
      }
     },
-    "notes": [
-     "COL starting goalie is likely: legs that depend on it are re-run once it is confirmed"
-    ],
-    "goalies_ok": false
+    "notes": [],
+    "goalies_ok": true
    },
    "referees": {
     "factor": 0.9682028087975367,
@@ -18097,7 +18095,7 @@
    },
    "expected": {
     "COL": {
-     "goals": 3.485,
+     "goals": 3.495,
      "sog": 34.1,
      "pp_min": 6.13,
      "steps": [
@@ -18138,8 +18136,8 @@
        "factor": 0.996
       },
       {
-       "what": "out: Martin Necas, Nathan MacKinnon, Noah Juulsen",
-       "factor": 0.9483
+       "what": "out: Martin Necas, Nathan MacKinnon",
+       "factor": 0.951
       }
      ]
     },
@@ -18194,71 +18192,71 @@
    "sim": {
     "home": "COL",
     "away": "SJS",
-    "home_goals": 3.729,
-    "away_goals": 2.626,
-    "total": 6.355,
-    "home_win": 0.6701,
-    "overtime": 0.2028,
-    "shootout": 0.0672,
-    "home_sog": 33.81,
+    "home_goals": 3.748,
+    "away_goals": 2.622,
+    "total": 6.37,
+    "home_win": 0.6775,
+    "overtime": 0.2047,
+    "shootout": 0.066,
+    "home_sog": 33.79,
     "away_sog": 26.94,
-    "empty_net_goals": 0.354,
-    "blowout_prob": 0.2192,
+    "empty_net_goals": 0.355,
+    "blowout_prob": 0.2165,
     "favourite": "COL",
-    "favourite_blowout_prob": 0.1761,
+    "favourite_blowout_prob": 0.1728,
     "blowout_flag": false
    },
    "fair": {
     "moneyline": {
      "COL": {
-      "prob": 0.6701,
-      "fair_price": -203
+      "prob": 0.6775,
+      "fair_price": -210
      },
      "SJS": {
-      "prob": 0.3299,
-      "fair_price": 203
+      "prob": 0.3225,
+      "fair_price": 210
      }
     },
     "puck_line": {
      "COL -1.5": {
-      "prob": 0.4664,
-      "fair_price": 114
+      "prob": 0.4738,
+      "fair_price": 111
      },
      "SJS +1.5": {
-      "prob": 0.5336,
-      "fair_price": -114
+      "prob": 0.5262,
+      "fair_price": -111
      },
      "SJS -1.5": {
-      "prob": 0.1799,
-      "fair_price": 456
+      "prob": 0.1738,
+      "fair_price": 475
      },
      "COL +1.5": {
-      "prob": 0.8202,
-      "fair_price": -456
+      "prob": 0.8262,
+      "fair_price": -475
      }
     },
     "totals": {
      "over 5.5": {
-      "prob": 0.5872,
-      "fair_price": -142
+      "prob": 0.5812,
+      "fair_price": -139
      },
      "over 6.5": {
-      "prob": 0.4779,
-      "fair_price": 109
+      "prob": 0.4763,
+      "fair_price": 110
      }
     },
     "regulation": {
      "COL": {
-      "prob": 0.561,
-      "fair_price": -128
+      "prob": 0.5675,
+      "fair_price": -131
      },
      "draw": {
-      "prob": 0.2028,
-      "fair_price": 393
+      "prob": 0.2047,
+      "fair_price": 388
      },
      "SJS": {
-      "prob": 0.2362,
-      "fair_price": 323
+      "prob": 0.2278,
+      "fair_price": 339
      }
     }
    },
@@ -18269,11 +18267,11 @@
      "side": "under",
      "line": 6.5,
      "price": -115.0,
-     "model_prob": 0.5221,
+     "model_prob": 0.5237,
      "implied_prob": 0.5108,
-     "edge": 0.0113,
+     "edge": 0.0129,
      "tier": null,
-     "fair_price": -109
+     "fair_price": -110
     },
     {
      "book": "fanduel",
@@ -18281,11 +18279,11 @@
      "side": "COL",
      "line": -1.5,
      "price": 106.0,
-     "model_prob": 0.4664,
+     "model_prob": 0.4738,
      "implied_prob": 0.462,
-     "edge": 0.0044,
+     "edge": 0.0117,
      "tier": null,
-     "fair_price": 114
+     "fair_price": 111
     },
     {
      "book": "fanduel",
@@ -18293,35 +18291,11 @@
      "side": "COL",
      "line": 0.0,
      "price": -150.0,
-     "model_prob": 0.561,
+     "model_prob": 0.5675,
      "implied_prob": 0.5588,
-     "edge": 0.0022,
+     "edge": 0.0087,
      "tier": null,
-     "fair_price": -128
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "SJS",
-     "line": 0.0,
-     "price": 190.0,
-     "model_prob": 0.3299,
-     "implied_prob": 0.3296,
-     "edge": 0.0003,
-     "tier": null,
-     "fair_price": 203
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "draw",
-     "line": 0.0,
-     "price": 360.0,
-     "model_prob": 0.2028,
-     "implied_prob": 0.2025,
-     "edge": 0.0003,
-     "tier": null,
-     "fair_price": 393
+     "fair_price": -131
     },
     {
      "book": "fanduel",
@@ -18329,11 +18303,35 @@
      "side": "COL",
      "line": 0.0,
      "price": -235.0,
-     "model_prob": 0.6701,
+     "model_prob": 0.6775,
      "implied_prob": 0.6704,
-     "edge": -0.0003,
+     "edge": 0.0071,
      "tier": null,
-     "fair_price": -203
+     "fair_price": -210
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "draw",
+     "line": 0.0,
+     "price": 360.0,
+     "model_prob": 0.2047,
+     "implied_prob": 0.2025,
+     "edge": 0.0023,
+     "tier": null,
+     "fair_price": 388
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "SJS",
+     "line": 0.0,
+     "price": 190.0,
+     "model_prob": 0.3225,
+     "implied_prob": 0.3296,
+     "edge": -0.0071,
+     "tier": null,
+     "fair_price": 210
     },
     {
      "book": "fanduel",
@@ -18341,11 +18339,11 @@
      "side": "SJS",
      "line": 0.0,
      "price": 290.0,
-     "model_prob": 0.2362,
+     "model_prob": 0.2278,
      "implied_prob": 0.2388,
-     "edge": -0.0026,
+     "edge": -0.011,
      "tier": null,
-     "fair_price": 323
+     "fair_price": 339
     },
     {
      "book": "fanduel",
@@ -18353,11 +18351,11 @@
      "side": "SJS",
      "line": 1.5,
      "price": -130.0,
-     "model_prob": 0.5336,
+     "model_prob": 0.5262,
      "implied_prob": 0.538,
-     "edge": -0.0044,
+     "edge": -0.0117,
      "tier": null,
-     "fair_price": -114
+     "fair_price": -111
     },
     {
      "book": "fanduel",
@@ -18365,11 +18363,11 @@
      "side": "over",
      "line": 6.5,
      "price": -105.0,
-     "model_prob": 0.4779,
+     "model_prob": 0.4763,
      "implied_prob": 0.4892,
-     "edge": -0.0113,
+     "edge": -0.0129,
      "tier": null,
-     "fair_price": 109
+     "fair_price": 110
     }
    ],
    "goalies": {
@@ -18380,7 +18378,7 @@
      "below_min_sample": 0,
      "starts": 50,
      "player_id": 8475809,
-     "pull_prob": 0.0203,
+     "pull_prob": 0.0207,
      "expected_saves": 24.33
     },
     "SJS": {
@@ -18390,8 +18388,8 @@
      "below_min_sample": 0,
      "starts": 44,
      "player_id": 8477968,
-     "pull_prob": 0.0791,
-     "expected_saves": 29.58
+     "pull_prob": 0.0756,
+     "expected_saves": 29.61
     }
    },
    "tickets": [
@@ -18400,326 +18398,69 @@
      "title": "4-leg slip",
      "legs": [
       {
-       "label": "Brock Nelson 1+ shots on goal",
+       "label": "Nicolas Roy 1+ shots on goal",
        "kind": "prop",
        "market": "sog",
        "team": "COL",
-       "player": "Brock Nelson",
-       "player_id": 8475754,
+       "player": "Nicolas Roy",
+       "player_id": 8478462,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.895,
-       "prob_raw": 0.9043,
-       "cal_shift": -0.1038,
-       "price": -1000.0,
-       "book": "draftkings",
-       "matchup": "strong",
-       "rung_reason": null,
-       "fair_price": -852,
-       "rung_verified": true,
-       "why": [
-        "Projected 2.36 shots on goal in 18.3 minutes: 13.6 even strength, 2.0 power play, PP2, 2.6 penalty kill (line 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-        "His rates per 60 minutes: 6.5 at even strength, 10.0 on the power play, 3.3 shorthanded (25 games this season, shrunk toward his position's rate)",
-        "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 119s until lines are confirmed",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 5, 2, 1, 3, 1, 1, 2, 1, 0)",
-        "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-        "Hit in 90.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 90.4% raw reads 89.5% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
-       ],
-       "game": "SJS @ COL",
-       "game_id": 2026020425
-      },
-      {
-       "label": "Gabriel Landeskog 1+ shots on goal",
-       "kind": "prop",
-       "market": "sog",
-       "team": "COL",
-       "player": "Gabriel Landeskog",
-       "player_id": 8476455,
-       "rung": 1,
-       "side": null,
-       "line": null,
-       "prob": 0.8799,
-       "prob_raw": 0.8904,
-       "cal_shift": -0.1038,
-       "price": -800.0,
-       "book": "draftkings",
-       "matchup": "strong",
-       "rung_reason": null,
-       "fair_price": -732,
-       "rung_verified": true,
-       "why": [
-        "Projected 2.18 shots on goal in 15.5 minutes: 13.6 even strength, 1.9 power play, PP1, 0.1 penalty kill (line 2)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-        "His rates per 60 minutes: 6.8 at even strength, 8.6 on the power play, 3.4 shorthanded (25 games this season, shrunk toward his position's rate)",
-        "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 112s until lines are confirmed",
-        "Reached 1+ in 7 of his last 10 games (most recent first: 2, 2, 0, 1, 0, 4, 4, 1, 5, 0)",
-        "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-        "Hit in 89.0% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.0% raw reads 88.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
-       ],
-       "game": "SJS @ COL",
-       "game_id": 2026020425
-      },
-      {
-       "label": "Devon Toews 1+ shots on goal",
-       "kind": "prop",
-       "market": "sog",
-       "team": "COL",
-       "player": "Devon Toews",
-       "player_id": 8478038,
-       "rung": 1,
-       "side": null,
-       "line": null,
-       "prob": 0.8559,
-       "prob_raw": 0.8683,
+       "prob": 0.884,
+       "prob_raw": 0.8942,
        "cal_shift": -0.1038,
        "price": -575.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
-       "fair_price": -594,
+       "fair_price": -762,
        "rung_verified": true,
        "why": [
-        "Projected 2.12 shots on goal in 23.3 minutes: 18.1 even strength, 2.3 power play, PP2, 2.9 penalty kill (pair 2)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-        "His rates per 60 minutes: 4.8 at even strength, 7.0 on the power play, 1.6 shorthanded (25 games this season, shrunk toward his position's rate)",
-        "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-        "Tonight's deployment: d2 tonight, usually d1 minutes: -20s EV, pp2: 38% of 347s team PP, plus part of his surplus",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 3, 2, 2, 1, 0, 2, 1, 3, 6)",
+        "Projected 2.24 shots on goal in 17.3 minutes: 12.8 even strength, 3.6 power play, PP1, 0.9 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+        "His rates per 60 minutes: 5.2 at even strength, 12.7 on the power play, 3.3 shorthanded (19 games this season, shrunk toward his position's rate)",
+        "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+        "Tonight's deployment: f2 tonight, usually f3 minutes: +63s EV, pp1: 62% of 347s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 3, 2, 4, 1, 1, 1, 0, 1, 1)",
         "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-        "Hit in 86.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.8% raw reads 85.6% (this market's graded legs hit under the model's call)",
+        "Hit in 89.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.4% raw reads 88.4% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ COL",
        "game_id": 2026020425
       },
       {
-       "label": "Will Smith 1+ shots on goal",
+       "label": "Tyler Toffoli 1+ shots on goal",
        "kind": "prop",
        "market": "sog",
        "team": "SJS",
-       "player": "Will Smith",
-       "player_id": 8484227,
+       "player": "Tyler Toffoli",
+       "player_id": 8475726,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.851,
-       "prob_raw": 0.8637,
-       "cal_shift": -0.1038,
-       "price": -750.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_reason": null,
-       "fair_price": -571,
-       "rung_verified": true,
-       "why": [
-        "Projected 2.07 shots on goal in 16.9 minutes: 13.6 even strength, 3.3 power play, PP2, 0.1 penalty kill (line 3)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.3 at even strength, 10.7 on the power play, 4.1 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
-        "Tonight's deployment: f3 tonight, usually f1 minutes: -78s EV, pp2: 38% of 368s team PP, plus part of his surplus",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 1, 1, 2, 3, 0, 3, 3, 3)",
-        "Script: SJS project for 26.9 shots on goal against COL",
-        "Hit in 86.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.4% raw reads 85.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
-       ],
-       "game": "SJS @ COL",
-       "game_id": 2026020425
-      }
-     ],
-     "chance": 0.5794,
-     "miss": 0.4206,
-     "fair_price": -138,
-     "lift": 1.01,
-     "pairs": [
-      {
-       "a": "Brock Nelson 1+ shots on goal",
-       "b": "Gabriel Landeskog 1+ shots on goal",
-       "corr": 0.013
-      },
-      {
-       "a": "Brock Nelson 1+ shots on goal",
-       "b": "Devon Toews 1+ shots on goal",
-       "corr": 0.021
-      },
-      {
-       "a": "Brock Nelson 1+ shots on goal",
-       "b": "Will Smith 1+ shots on goal",
-       "corr": 0.001
-      },
-      {
-       "a": "Gabriel Landeskog 1+ shots on goal",
-       "b": "Devon Toews 1+ shots on goal",
-       "corr": 0.01
-      },
-      {
-       "a": "Gabriel Landeskog 1+ shots on goal",
-       "b": "Will Smith 1+ shots on goal",
-       "corr": 0.0
-      },
-      {
-       "a": "Devon Toews 1+ shots on goal",
-       "b": "Will Smith 1+ shots on goal",
-       "corr": 0.012
-      }
-     ],
-     "markets": [
-      "sog"
-     ],
-     "book_price": -155,
-     "priced": true,
-     "rungs_verified": true,
-     "id": "2026-11-28-SJS-COL-sgp4",
-     "game": "SJS @ COL",
-     "game_id": 2026020425,
-     "made_at": "2026-11-28T23:31:54+00:00",
-     "start_utc": "2026-11-29T02:00:00Z"
-    },
-    {
-     "kind": "sgp6",
-     "title": "6-leg slip",
-     "legs": [
-      {
-       "label": "Brock Nelson 1+ shots on goal",
-       "kind": "prop",
-       "market": "sog",
-       "team": "COL",
-       "player": "Brock Nelson",
-       "player_id": 8475754,
-       "rung": 1,
-       "side": null,
-       "line": null,
-       "prob": 0.895,
-       "prob_raw": 0.9043,
-       "cal_shift": -0.1038,
-       "price": -1000.0,
-       "book": "draftkings",
-       "matchup": "strong",
-       "rung_reason": null,
-       "fair_price": -852,
-       "rung_verified": true,
-       "why": [
-        "Projected 2.36 shots on goal in 18.3 minutes: 13.6 even strength, 2.0 power play, PP2, 2.6 penalty kill (line 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-        "His rates per 60 minutes: 6.5 at even strength, 10.0 on the power play, 3.3 shorthanded (25 games this season, shrunk toward his position's rate)",
-        "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 119s until lines are confirmed",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 5, 2, 1, 3, 1, 1, 2, 1, 0)",
-        "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-        "Hit in 90.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 90.4% raw reads 89.5% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
-       ],
-       "game": "SJS @ COL",
-       "game_id": 2026020425
-      },
-      {
-       "label": "Gabriel Landeskog 1+ shots on goal",
-       "kind": "prop",
-       "market": "sog",
-       "team": "COL",
-       "player": "Gabriel Landeskog",
-       "player_id": 8476455,
-       "rung": 1,
-       "side": null,
-       "line": null,
-       "prob": 0.8799,
-       "prob_raw": 0.8904,
-       "cal_shift": -0.1038,
-       "price": -800.0,
-       "book": "draftkings",
-       "matchup": "strong",
-       "rung_reason": null,
-       "fair_price": -732,
-       "rung_verified": true,
-       "why": [
-        "Projected 2.18 shots on goal in 15.5 minutes: 13.6 even strength, 1.9 power play, PP1, 0.1 penalty kill (line 2)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-        "His rates per 60 minutes: 6.8 at even strength, 8.6 on the power play, 3.4 shorthanded (25 games this season, shrunk toward his position's rate)",
-        "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 112s until lines are confirmed",
-        "Reached 1+ in 7 of his last 10 games (most recent first: 2, 2, 0, 1, 0, 4, 4, 1, 5, 0)",
-        "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-        "Hit in 89.0% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.0% raw reads 88.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
-       ],
-       "game": "SJS @ COL",
-       "game_id": 2026020425
-      },
-      {
-       "label": "Devon Toews 1+ shots on goal",
-       "kind": "prop",
-       "market": "sog",
-       "team": "COL",
-       "player": "Devon Toews",
-       "player_id": 8478038,
-       "rung": 1,
-       "side": null,
-       "line": null,
-       "prob": 0.8559,
-       "prob_raw": 0.8683,
+       "prob": 0.8738,
+       "prob_raw": 0.8848,
        "cal_shift": -0.1038,
        "price": -575.0,
        "book": "draftkings",
-       "matchup": "strong",
-       "rung_reason": null,
-       "fair_price": -594,
-       "rung_verified": true,
-       "why": [
-        "Projected 2.12 shots on goal in 23.3 minutes: 18.1 even strength, 2.3 power play, PP2, 2.9 penalty kill (pair 2)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-        "His rates per 60 minutes: 4.8 at even strength, 7.0 on the power play, 1.6 shorthanded (25 games this season, shrunk toward his position's rate)",
-        "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-        "Tonight's deployment: d2 tonight, usually d1 minutes: -20s EV, pp2: 38% of 347s team PP, plus part of his surplus",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 3, 2, 2, 1, 0, 2, 1, 3, 6)",
-        "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-        "Hit in 86.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.8% raw reads 85.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
-       ],
-       "game": "SJS @ COL",
-       "game_id": 2026020425
-      },
-      {
-       "label": "Will Smith 1+ shots on goal",
-       "kind": "prop",
-       "market": "sog",
-       "team": "SJS",
-       "player": "Will Smith",
-       "player_id": 8484227,
-       "rung": 1,
-       "side": null,
-       "line": null,
-       "prob": 0.851,
-       "prob_raw": 0.8637,
-       "cal_shift": -0.1038,
-       "price": -750.0,
-       "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -571,
+       "fair_price": -692,
        "rung_verified": true,
        "why": [
-        "Projected 2.07 shots on goal in 16.9 minutes: 13.6 even strength, 3.3 power play, PP2, 0.1 penalty kill (line 3)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.3 at even strength, 10.7 on the power play, 4.1 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
-        "Tonight's deployment: f3 tonight, usually f1 minutes: -78s EV, pp2: 38% of 368s team PP, plus part of his surplus",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 1, 1, 2, 3, 0, 3, 3, 3)",
+        "Projected 2.22 shots on goal in 14.7 minutes: 10.9 even strength, 3.8 power play, PP1, 0.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 7.1 at even strength, 14.5 on the power play, 3.5 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: f2 tonight, usually f4 minutes: +53s EV, pp1: 62% of 368s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 2, 2, 1, 0, 3, 2, 3, 2)",
         "Script: SJS project for 26.9 shots on goal against COL",
-        "Hit in 86.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.4% raw reads 85.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+        "Hit in 88.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.5% raw reads 87.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ COL",
        "game_id": 2026020425
@@ -18734,156 +18475,413 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8486,
-       "prob_raw": 0.8614,
+       "prob": 0.8444,
+       "prob_raw": 0.8576,
        "cal_shift": -0.1038,
        "price": -525.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -560,
+       "fair_price": -543,
        "rung_verified": true,
        "why": [
-        "Projected 2.02 shots on goal in 17.9 minutes: 14.0 even strength, 3.9 power play, PP1, 0.0 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
+        "Projected 1.98 shots on goal in 17.9 minutes: 14.0 even strength, 3.9 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
         "His rates per 60 minutes: 5.6 at even strength, 9.3 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
+        "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
         "Tonight's deployment: pp1: 62% of 368s team PP, plus part of his surplus",
         "Reached 1+ in 10 of his last 10 games (most recent first: 2, 1, 1, 2, 1, 1, 2, 4, 4, 2)",
         "Script: SJS project for 26.9 shots on goal against COL",
-        "Hit in 86.1% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.1% raw reads 84.9% (this market's graded legs hit under the model's call)",
+        "Hit in 85.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 85.8% raw reads 84.4% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ COL",
        "game_id": 2026020425
       },
       {
-       "label": "Mason Marchment 1+ shots on goal",
+       "label": "Will Smith 1+ shots on goal",
        "kind": "prop",
        "market": "sog",
        "team": "SJS",
-       "player": "Mason Marchment",
-       "player_id": 8478975,
+       "player": "Will Smith",
+       "player_id": 8484227,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8194,
-       "prob_raw": 0.8343,
+       "prob": 0.8425,
+       "prob_raw": 0.8558,
        "cal_shift": -0.1038,
-       "price": -450.0,
+       "price": -800.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -454,
+       "fair_price": -535,
        "rung_verified": true,
        "why": [
-        "Projected 1.84 shots on goal in 15.8 minutes: 13.1 even strength, 2.7 power play, PP2, 0.0 penalty kill (line 3)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.1 at even strength, 10.4 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
-        "Tonight's deployment: f3 tonight, usually f2 minutes: -21s EV, pp2: 38% of 368s team PP, plus part of his surplus",
-        "Reached 1+ in 10 of his last 10 games (most recent first: 4, 1, 3, 2, 2, 1, 2, 2, 4, 1)",
+        "Projected 2.02 shots on goal in 16.9 minutes: 13.6 even strength, 3.3 power play, PP2, 0.1 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.3 at even strength, 10.7 on the power play, 4.1 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: f3 tonight, usually f1 minutes: -78s EV, pp2: 38% of 368s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 1, 1, 2, 3, 0, 3, 3, 3)",
         "Script: SJS project for 26.9 shots on goal against COL",
-        "Hit in 83.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 83.4% raw reads 81.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -450 for this rung; the price is not an input to the pick"
+        "Hit in 85.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 85.6% raw reads 84.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ COL",
        "game_id": 2026020425
       }
      ],
-     "chance": 0.4128,
-     "miss": 0.5873,
-     "fair_price": 142,
-     "lift": 1.035,
+     "chance": 0.5592,
+     "miss": 0.4408,
+     "fair_price": -127,
+     "lift": 1.018,
      "pairs": [
       {
-       "a": "Brock Nelson 1+ shots on goal",
-       "b": "Gabriel Landeskog 1+ shots on goal",
-       "corr": 0.013
+       "a": "Nicolas Roy 1+ shots on goal",
+       "b": "Tyler Toffoli 1+ shots on goal",
+       "corr": 0.011
       },
       {
-       "a": "Brock Nelson 1+ shots on goal",
-       "b": "Devon Toews 1+ shots on goal",
-       "corr": 0.021
+       "a": "Nicolas Roy 1+ shots on goal",
+       "b": "Ivar Stenberg 1+ shots on goal",
+       "corr": -0.003
       },
       {
-       "a": "Brock Nelson 1+ shots on goal",
+       "a": "Nicolas Roy 1+ shots on goal",
        "b": "Will Smith 1+ shots on goal",
-       "corr": 0.001
+       "corr": -0.007
       },
       {
-       "a": "Brock Nelson 1+ shots on goal",
+       "a": "Tyler Toffoli 1+ shots on goal",
        "b": "Ivar Stenberg 1+ shots on goal",
-       "corr": -0.001
+       "corr": 0.031
       },
       {
-       "a": "Brock Nelson 1+ shots on goal",
-       "b": "Mason Marchment 1+ shots on goal",
-       "corr": -0.005
-      },
-      {
-       "a": "Gabriel Landeskog 1+ shots on goal",
-       "b": "Devon Toews 1+ shots on goal",
-       "corr": 0.01
-      },
-      {
-       "a": "Gabriel Landeskog 1+ shots on goal",
+       "a": "Tyler Toffoli 1+ shots on goal",
        "b": "Will Smith 1+ shots on goal",
-       "corr": 0.0
-      },
-      {
-       "a": "Gabriel Landeskog 1+ shots on goal",
-       "b": "Ivar Stenberg 1+ shots on goal",
-       "corr": 0.009
-      },
-      {
-       "a": "Gabriel Landeskog 1+ shots on goal",
-       "b": "Mason Marchment 1+ shots on goal",
-       "corr": 0.006
-      },
-      {
-       "a": "Devon Toews 1+ shots on goal",
-       "b": "Will Smith 1+ shots on goal",
-       "corr": 0.012
-      },
-      {
-       "a": "Devon Toews 1+ shots on goal",
-       "b": "Ivar Stenberg 1+ shots on goal",
-       "corr": 0.016
-      },
-      {
-       "a": "Devon Toews 1+ shots on goal",
-       "b": "Mason Marchment 1+ shots on goal",
-       "corr": 0.008
-      },
-      {
-       "a": "Will Smith 1+ shots on goal",
-       "b": "Ivar Stenberg 1+ shots on goal",
-       "corr": 0.019
-      },
-      {
-       "a": "Will Smith 1+ shots on goal",
-       "b": "Mason Marchment 1+ shots on goal",
-       "corr": 0.039
+       "corr": 0.04
       },
       {
        "a": "Ivar Stenberg 1+ shots on goal",
-       "b": "Mason Marchment 1+ shots on goal",
-       "corr": 0.029
+       "b": "Will Smith 1+ shots on goal",
+       "corr": 0.043
       }
      ],
      "markets": [
       "sog"
      ],
-     "book_price": 140,
+     "book_price": -118,
+     "priced": true,
+     "rungs_verified": true,
+     "id": "2026-11-28-SJS-COL-sgp4",
+     "game": "SJS @ COL",
+     "game_id": 2026020425,
+     "made_at": "2026-11-29T01:32:09+00:00",
+     "start_utc": "2026-11-29T02:00:00Z"
+    },
+    {
+     "kind": "sgp6",
+     "title": "6-leg slip",
+     "legs": [
+      {
+       "label": "Nicolas Roy 1+ shots on goal",
+       "kind": "prop",
+       "market": "sog",
+       "team": "COL",
+       "player": "Nicolas Roy",
+       "player_id": 8478462,
+       "rung": 1,
+       "side": null,
+       "line": null,
+       "prob": 0.884,
+       "prob_raw": 0.8942,
+       "cal_shift": -0.1038,
+       "price": -575.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_reason": null,
+       "fair_price": -762,
+       "rung_verified": true,
+       "why": [
+        "Projected 2.24 shots on goal in 17.3 minutes: 12.8 even strength, 3.6 power play, PP1, 0.9 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+        "His rates per 60 minutes: 5.2 at even strength, 12.7 on the power play, 3.3 shorthanded (19 games this season, shrunk toward his position's rate)",
+        "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+        "Tonight's deployment: f2 tonight, usually f3 minutes: +63s EV, pp1: 62% of 347s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 3, 2, 4, 1, 1, 1, 0, 1, 1)",
+        "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
+        "Hit in 89.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.4% raw reads 88.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+       ],
+       "game": "SJS @ COL",
+       "game_id": 2026020425
+      },
+      {
+       "label": "Tyler Toffoli 1+ shots on goal",
+       "kind": "prop",
+       "market": "sog",
+       "team": "SJS",
+       "player": "Tyler Toffoli",
+       "player_id": 8475726,
+       "rung": 1,
+       "side": null,
+       "line": null,
+       "prob": 0.8738,
+       "prob_raw": 0.8848,
+       "cal_shift": -0.1038,
+       "price": -575.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_reason": null,
+       "fair_price": -692,
+       "rung_verified": true,
+       "why": [
+        "Projected 2.22 shots on goal in 14.7 minutes: 10.9 even strength, 3.8 power play, PP1, 0.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 7.1 at even strength, 14.5 on the power play, 3.5 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: f2 tonight, usually f4 minutes: +53s EV, pp1: 62% of 368s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 2, 2, 1, 0, 3, 2, 3, 2)",
+        "Script: SJS project for 26.9 shots on goal against COL",
+        "Hit in 88.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.5% raw reads 87.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+       ],
+       "game": "SJS @ COL",
+       "game_id": 2026020425
+      },
+      {
+       "label": "Devon Toews 1+ shots on goal",
+       "kind": "prop",
+       "market": "sog",
+       "team": "COL",
+       "player": "Devon Toews",
+       "player_id": 8478038,
+       "rung": 1,
+       "side": null,
+       "line": null,
+       "prob": 0.8457,
+       "prob_raw": 0.8588,
+       "cal_shift": -0.1038,
+       "price": -575.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_reason": null,
+       "fair_price": -548,
+       "rung_verified": true,
+       "why": [
+        "Projected 2.05 shots on goal in 23.3 minutes: 18.1 even strength, 2.3 power play, PP2, 2.9 penalty kill (pair 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+        "His rates per 60 minutes: 4.8 at even strength, 7.0 on the power play, 1.6 shorthanded (25 games this season, shrunk toward his position's rate)",
+        "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+        "Tonight's deployment: d2 tonight, usually d1 minutes: -20s EV, pp2: 38% of 347s team PP, plus part of his surplus",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 3, 2, 2, 1, 0, 2, 1, 3, 6)",
+        "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
+        "Hit in 85.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 85.9% raw reads 84.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+       ],
+       "game": "SJS @ COL",
+       "game_id": 2026020425
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "kind": "prop",
+       "market": "sog",
+       "team": "SJS",
+       "player": "Ivar Stenberg",
+       "player_id": 8486103,
+       "rung": 1,
+       "side": null,
+       "line": null,
+       "prob": 0.8444,
+       "prob_raw": 0.8576,
+       "cal_shift": -0.1038,
+       "price": -525.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_reason": null,
+       "fair_price": -543,
+       "rung_verified": true,
+       "why": [
+        "Projected 1.98 shots on goal in 17.9 minutes: 14.0 even strength, 3.9 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.6 at even strength, 9.3 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: pp1: 62% of 368s team PP, plus part of his surplus",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 2, 1, 1, 2, 1, 1, 2, 4, 4, 2)",
+        "Script: SJS project for 26.9 shots on goal against COL",
+        "Hit in 85.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 85.8% raw reads 84.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+       ],
+       "game": "SJS @ COL",
+       "game_id": 2026020425
+      },
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "kind": "prop",
+       "market": "sog",
+       "team": "SJS",
+       "player": "Will Smith",
+       "player_id": 8484227,
+       "rung": 1,
+       "side": null,
+       "line": null,
+       "prob": 0.8425,
+       "prob_raw": 0.8558,
+       "cal_shift": -0.1038,
+       "price": -800.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_reason": null,
+       "fair_price": -535,
+       "rung_verified": true,
+       "why": [
+        "Projected 2.02 shots on goal in 16.9 minutes: 13.6 even strength, 3.3 power play, PP2, 0.1 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.3 at even strength, 10.7 on the power play, 4.1 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: f3 tonight, usually f1 minutes: -78s EV, pp2: 38% of 368s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 1, 1, 2, 3, 0, 3, 3, 3)",
+        "Script: SJS project for 26.9 shots on goal against COL",
+        "Hit in 85.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 85.6% raw reads 84.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+       ],
+       "game": "SJS @ COL",
+       "game_id": 2026020425
+      },
+      {
+       "label": "Sam Malinski 1+ shots on goal",
+       "kind": "prop",
+       "market": "sog",
+       "team": "COL",
+       "player": "Sam Malinski",
+       "player_id": 8484258,
+       "rung": 1,
+       "side": null,
+       "line": null,
+       "prob": 0.8329,
+       "prob_raw": 0.8469,
+       "cal_shift": -0.1038,
+       "price": -900.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_reason": null,
+       "fair_price": -499,
+       "rung_verified": true,
+       "why": [
+        "Projected 2.05 shots on goal in 19.2 minutes: 17.3 even strength, 0.1 power play, 1.7 penalty kill (pair 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+        "His rates per 60 minutes: 6.1 at even strength, 8.3 on the power play, 0.6 shorthanded (24 games this season, shrunk toward his position's rate)",
+        "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+        "Tonight's deployment: d2 tonight, usually d1 minutes: -20s EV, on neither PP unit",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 3, 5, 1, 4, 2, 0, 3, 1)",
+        "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
+        "Hit in 84.7% of 20,000 simulated games",
+        "Calibrated from graded legs: 84.7% raw reads 83.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+       ],
+       "game": "SJS @ COL",
+       "game_id": 2026020425
+      }
+     ],
+     "chance": 0.4005,
+     "miss": 0.5995,
+     "fair_price": 150,
+     "lift": 1.035,
+     "pairs": [
+      {
+       "a": "Nicolas Roy 1+ shots on goal",
+       "b": "Tyler Toffoli 1+ shots on goal",
+       "corr": 0.011
+      },
+      {
+       "a": "Nicolas Roy 1+ shots on goal",
+       "b": "Devon Toews 1+ shots on goal",
+       "corr": 0.022
+      },
+      {
+       "a": "Nicolas Roy 1+ shots on goal",
+       "b": "Ivar Stenberg 1+ shots on goal",
+       "corr": -0.003
+      },
+      {
+       "a": "Nicolas Roy 1+ shots on goal",
+       "b": "Will Smith 1+ shots on goal",
+       "corr": -0.007
+      },
+      {
+       "a": "Nicolas Roy 1+ shots on goal",
+       "b": "Sam Malinski 1+ shots on goal",
+       "corr": 0.039
+      },
+      {
+       "a": "Tyler Toffoli 1+ shots on goal",
+       "b": "Devon Toews 1+ shots on goal",
+       "corr": -0.001
+      },
+      {
+       "a": "Tyler Toffoli 1+ shots on goal",
+       "b": "Ivar Stenberg 1+ shots on goal",
+       "corr": 0.031
+      },
+      {
+       "a": "Tyler Toffoli 1+ shots on goal",
+       "b": "Will Smith 1+ shots on goal",
+       "corr": 0.04
+      },
+      {
+       "a": "Tyler Toffoli 1+ shots on goal",
+       "b": "Sam Malinski 1+ shots on goal",
+       "corr": -0.002
+      },
+      {
+       "a": "Devon Toews 1+ shots on goal",
+       "b": "Ivar Stenberg 1+ shots on goal",
+       "corr": -0.01
+      },
+      {
+       "a": "Devon Toews 1+ shots on goal",
+       "b": "Will Smith 1+ shots on goal",
+       "corr": 0.017
+      },
+      {
+       "a": "Devon Toews 1+ shots on goal",
+       "b": "Sam Malinski 1+ shots on goal",
+       "corr": 0.024
+      },
+      {
+       "a": "Ivar Stenberg 1+ shots on goal",
+       "b": "Will Smith 1+ shots on goal",
+       "corr": 0.043
+      },
+      {
+       "a": "Ivar Stenberg 1+ shots on goal",
+       "b": "Sam Malinski 1+ shots on goal",
+       "corr": -0.005
+      },
+      {
+       "a": "Will Smith 1+ shots on goal",
+       "b": "Sam Malinski 1+ shots on goal",
+       "corr": 0.003
+      }
+     ],
+     "markets": [
+      "sog"
+     ],
+     "book_price": 141,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-11-28-SJS-COL-sgp6",
      "game": "SJS @ COL",
      "game_id": 2026020425,
-     "made_at": "2026-11-28T23:31:54+00:00",
+     "made_at": "2026-11-29T01:32:09+00:00",
      "start_utc": "2026-11-29T02:00:00Z"
     },
     {
@@ -18900,154 +18898,154 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.4073,
-       "prob_raw": 0.3935,
+       "prob": 0.3678,
+       "prob_raw": 0.3545,
        "cal_shift": 0.0575,
        "price": 125.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
-       "fair_price": 146,
+       "fair_price": 172,
        "rung_verified": true,
        "why": [
-        "Projected 0.50 goals in 18.9 minutes: 14.4 even strength, 2.3 power play, PP2, 2.1 penalty kill (line 1)",
+        "Projected 0.43 goals in 18.9 minutes: 14.4 even strength, 2.3 power play, PP2, 2.1 penalty kill (line 1)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.19 from his own baseline)",
-        "COL expected goals 3.49 before empty net and overtime (1.21 of it on the power play), against Alex Nedeljkovic (GSAx +0.02 per 60)",
+        "COL expected goals 3.49 before empty net and overtime (1.22 of it on the power play), against Alex Nedeljkovic (GSAx +0.02 per 60)",
         "His share: 1.18 expected goals and 1.32 assists per 60 at even strength, 2.26 and 0.96 on the power play; on the ice for 3.6 team expected goals per 60",
         "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: pp2: 38% of 347s team PP, plus part of his surplus",
         "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 0, 0, 1, 1, 1, 0, 0, 0)",
-        "Hit in 39.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 39.3% raw reads 40.7% (this market's graded legs hit over the model's call)",
+        "Hit in 35.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 35.5% raw reads 36.8% (this market's graded legs hit over the model's call)",
         "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ COL",
        "game_id": 2026020425
       },
       {
-       "label": "Nazem Kadri anytime goal scorer",
+       "label": "Nicolas Roy anytime goal scorer",
        "kind": "prop",
        "market": "goals",
        "team": "COL",
-       "player": "Nazem Kadri",
-       "player_id": 8475172,
+       "player": "Nicolas Roy",
+       "player_id": 8478462,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.3547,
-       "prob_raw": 0.3417,
+       "prob": 0.312,
+       "prob_raw": 0.2998,
        "cal_shift": 0.0575,
-       "price": 205.0,
+       "price": 330.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
-       "fair_price": 182,
+       "fair_price": 221,
        "rung_verified": true,
        "why": [
-        "Projected 0.42 goals in 17.6 minutes: 13.9 even strength, 3.6 power play, PP1, 0.1 penalty kill (line 2)",
+        "Projected 0.36 goals in 17.3 minutes: 12.8 even strength, 3.6 power play, PP1, 0.9 penalty kill (line 2)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.19 from his own baseline)",
-        "COL expected goals 3.49 before empty net and overtime (1.21 of it on the power play), against Alex Nedeljkovic (GSAx +0.02 per 60)",
-        "His share: 0.80 expected goals and 1.16 assists per 60 at even strength, 2.23 and 3.23 on the power play; on the ice for 3.1 team expected goals per 60",
-        "Finishing 0.91 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 215s until lines are confirmed",
-        "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)",
-        "Hit in 34.2% of 20,000 simulated games",
-        "Calibrated from graded legs: 34.2% raw reads 35.5% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +205 for this rung; the price is not an input to the pick"
+        "COL expected goals 3.49 before empty net and overtime (1.22 of it on the power play), against Alex Nedeljkovic (GSAx +0.02 per 60)",
+        "His share: 0.75 expected goals and 1.02 assists per 60 at even strength, 2.35 and 1.57 on the power play; on the ice for 2.6 team expected goals per 60",
+        "Finishing 0.97 goals per expected goal (shrunk hard toward 1.00)",
+        "Tonight's deployment: f2 tonight, usually f3 minutes: +63s EV, pp1: 62% of 347s team PP",
+        "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 1, 0, 1, 0, 0, 0, 0, 0)",
+        "Hit in 30.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 30.0% raw reads 31.2% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +330 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ COL",
        "game_id": 2026020425
       }
      ],
-     "chance": 0.1429,
-     "miss": 0.857,
-     "fair_price": 600,
-     "lift": 0.99,
+     "chance": 0.114,
+     "miss": 0.886,
+     "fair_price": 777,
+     "lift": 0.994,
      "pairs": [
       {
        "a": "Artturi Lehkonen anytime goal scorer",
-       "b": "Nazem Kadri anytime goal scorer",
-       "corr": -0.006
+       "b": "Nicolas Roy anytime goal scorer",
+       "corr": -0.003
       }
      ],
      "markets": [
       "goals"
      ],
-     "book_price": 586,
+     "book_price": 867,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-11-28-SJS-COL-atg",
      "game": "SJS @ COL",
      "game_id": 2026020425,
-     "made_at": "2026-11-28T23:31:54+00:00",
+     "made_at": "2026-11-29T01:32:09+00:00",
      "start_utc": "2026-11-29T02:00:00Z"
     }
    ],
    "pool": [
     {
-     "label": "Brock Nelson 1+ shots on goal",
+     "label": "Nicolas Roy 1+ shots on goal",
      "kind": "prop",
      "market": "sog",
      "team": "COL",
-     "player": "Brock Nelson",
-     "player_id": 8475754,
+     "player": "Nicolas Roy",
+     "player_id": 8478462,
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.895,
-     "prob_raw": 0.9043,
+     "prob": 0.884,
+     "prob_raw": 0.8942,
      "cal_shift": -0.1038,
-     "price": -1000.0,
+     "price": -575.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
-     "fair_price": -852,
+     "fair_price": -762,
      "rung_verified": true,
      "why": [
-      "Projected 2.36 shots on goal in 18.3 minutes: 13.6 even strength, 2.0 power play, PP2, 2.6 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-      "His rates per 60 minutes: 6.5 at even strength, 10.0 on the power play, 3.3 shorthanded (25 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-      "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 119s until lines are confirmed",
-      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 5, 2, 1, 3, 1, 1, 2, 1, 0)",
+      "Projected 2.24 shots on goal in 17.3 minutes: 12.8 even strength, 3.6 power play, PP1, 0.9 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+      "His rates per 60 minutes: 5.2 at even strength, 12.7 on the power play, 3.3 shorthanded (19 games this season, shrunk toward his position's rate)",
+      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+      "Tonight's deployment: f2 tonight, usually f3 minutes: +63s EV, pp1: 62% of 347s team PP",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 3, 2, 4, 1, 1, 1, 0, 1, 1)",
       "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-      "Hit in 90.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 90.4% raw reads 89.5% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+      "Hit in 89.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 89.4% raw reads 88.4% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
     },
     {
-     "label": "Gabriel Landeskog 1+ shots on goal",
+     "label": "Tyler Toffoli 1+ shots on goal",
      "kind": "prop",
      "market": "sog",
-     "team": "COL",
-     "player": "Gabriel Landeskog",
-     "player_id": 8476455,
+     "team": "SJS",
+     "player": "Tyler Toffoli",
+     "player_id": 8475726,
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8799,
-     "prob_raw": 0.8904,
+     "prob": 0.8738,
+     "prob_raw": 0.8848,
      "cal_shift": -0.1038,
-     "price": -800.0,
+     "price": -575.0,
      "book": "draftkings",
-     "matchup": "strong",
+     "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -732,
+     "fair_price": -692,
      "rung_verified": true,
      "why": [
-      "Projected 2.18 shots on goal in 15.5 minutes: 13.6 even strength, 1.9 power play, PP1, 0.1 penalty kill (line 2)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-      "His rates per 60 minutes: 6.8 at even strength, 8.6 on the power play, 3.4 shorthanded (25 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 112s until lines are confirmed",
-      "Reached 1+ in 7 of his last 10 games (most recent first: 2, 2, 0, 1, 0, 4, 4, 1, 5, 0)",
-      "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-      "Hit in 89.0% of 20,000 simulated games",
-      "Calibrated from graded legs: 89.0% raw reads 88.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+      "Projected 2.22 shots on goal in 14.7 minutes: 10.9 even strength, 3.8 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.1 at even strength, 14.5 on the power play, 3.5 shorthanded (28 games this season, shrunk toward his position's rate)",
+      "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+      "Tonight's deployment: f2 tonight, usually f4 minutes: +53s EV, pp1: 62% of 368s team PP",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 2, 2, 1, 0, 3, 2, 3, 2)",
+      "Script: SJS project for 26.9 shots on goal against COL",
+      "Hit in 88.5% of 20,000 simulated games",
+      "Calibrated from graded legs: 88.5% raw reads 87.4% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -19062,60 +19060,26 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8559,
-     "prob_raw": 0.8683,
+     "prob": 0.8457,
+     "prob_raw": 0.8588,
      "cal_shift": -0.1038,
      "price": -575.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
-     "fair_price": -594,
+     "fair_price": -548,
      "rung_verified": true,
      "why": [
-      "Projected 2.12 shots on goal in 23.3 minutes: 18.1 even strength, 2.3 power play, PP2, 2.9 penalty kill (pair 2)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
+      "Projected 2.05 shots on goal in 23.3 minutes: 18.1 even strength, 2.3 power play, PP2, 2.9 penalty kill (pair 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
       "His rates per 60 minutes: 4.8 at even strength, 7.0 on the power play, 1.6 shorthanded (25 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
+      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
       "Tonight's deployment: d2 tonight, usually d1 minutes: -20s EV, pp2: 38% of 347s team PP, plus part of his surplus",
       "Reached 1+ in 9 of his last 10 games (most recent first: 1, 3, 2, 2, 1, 0, 2, 1, 3, 6)",
       "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-      "Hit in 86.8% of 20,000 simulated games",
-      "Calibrated from graded legs: 86.8% raw reads 85.6% (this market's graded legs hit under the model's call)",
+      "Hit in 85.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 85.9% raw reads 84.6% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
-     ],
-     "game": null,
-     "game_id": null
-    },
-    {
-     "label": "Will Smith 1+ shots on goal",
-     "kind": "prop",
-     "market": "sog",
-     "team": "SJS",
-     "player": "Will Smith",
-     "player_id": 8484227,
-     "rung": 1,
-     "side": null,
-     "line": null,
-     "prob": 0.851,
-     "prob_raw": 0.8637,
-     "cal_shift": -0.1038,
-     "price": -750.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_reason": null,
-     "fair_price": -571,
-     "rung_verified": true,
-     "why": [
-      "Projected 2.07 shots on goal in 16.9 minutes: 13.6 even strength, 3.3 power play, PP2, 0.1 penalty kill (line 3)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
-      "His rates per 60 minutes: 6.3 at even strength, 10.7 on the power play, 4.1 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
-      "Tonight's deployment: f3 tonight, usually f1 minutes: -78s EV, pp2: 38% of 368s team PP, plus part of his surplus",
-      "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 1, 1, 2, 3, 0, 3, 3, 3)",
-      "Script: SJS project for 26.9 shots on goal against COL",
-      "Hit in 86.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 86.4% raw reads 85.1% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -19130,26 +19094,60 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8486,
-     "prob_raw": 0.8614,
+     "prob": 0.8444,
+     "prob_raw": 0.8576,
      "cal_shift": -0.1038,
      "price": -525.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -560,
+     "fair_price": -543,
      "rung_verified": true,
      "why": [
-      "Projected 2.02 shots on goal in 17.9 minutes: 14.0 even strength, 3.9 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
+      "Projected 1.98 shots on goal in 17.9 minutes: 14.0 even strength, 3.9 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
       "His rates per 60 minutes: 5.6 at even strength, 9.3 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
+      "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
       "Tonight's deployment: pp1: 62% of 368s team PP, plus part of his surplus",
       "Reached 1+ in 10 of his last 10 games (most recent first: 2, 1, 1, 2, 1, 1, 2, 4, 4, 2)",
       "Script: SJS project for 26.9 shots on goal against COL",
-      "Hit in 86.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 86.1% raw reads 84.9% (this market's graded legs hit under the model's call)",
+      "Hit in 85.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 85.8% raw reads 84.4% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Will Smith 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "SJS",
+     "player": "Will Smith",
+     "player_id": 8484227,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8425,
+     "prob_raw": 0.8558,
+     "cal_shift": -0.1038,
+     "price": -800.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -535,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.02 shots on goal in 16.9 minutes: 13.6 even strength, 3.3 power play, PP2, 0.1 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.3 at even strength, 10.7 on the power play, 4.1 shorthanded (28 games this season, shrunk toward his position's rate)",
+      "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+      "Tonight's deployment: f3 tonight, usually f1 minutes: -78s EV, pp2: 38% of 368s team PP, plus part of his surplus",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 1, 1, 2, 3, 0, 3, 3, 3)",
+      "Script: SJS project for 26.9 shots on goal against COL",
+      "Hit in 85.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 85.6% raw reads 84.2% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -19164,25 +19162,25 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8485,
-     "prob_raw": 0.8613,
+     "prob": 0.8329,
+     "prob_raw": 0.8469,
      "cal_shift": -0.1038,
      "price": -900.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
-     "fair_price": -560,
+     "fair_price": -499,
      "rung_verified": true,
      "why": [
-      "Projected 2.13 shots on goal in 19.2 minutes: 17.3 even strength, 0.1 power play, 1.7 penalty kill (pair 2)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
+      "Projected 2.05 shots on goal in 19.2 minutes: 17.3 even strength, 0.1 power play, 1.7 penalty kill (pair 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
       "His rates per 60 minutes: 6.1 at even strength, 8.3 on the power play, 0.6 shorthanded (24 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
+      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
       "Tonight's deployment: d2 tonight, usually d1 minutes: -20s EV, on neither PP unit",
       "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 3, 5, 1, 4, 2, 0, 3, 1)",
       "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-      "Hit in 86.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 86.1% raw reads 84.8% (this market's graded legs hit under the model's call)",
+      "Hit in 84.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 84.7% raw reads 83.3% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -19198,25 +19196,25 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8421,
-     "prob_raw": 0.8554,
+     "prob": 0.8298,
+     "prob_raw": 0.8439,
      "cal_shift": -0.1038,
      "price": -700.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
-     "fair_price": -533,
+     "fair_price": -488,
      "rung_verified": true,
      "why": [
-      "Projected 1.94 shots on goal in 13.8 minutes: 11.7 even strength, 2.1 power play, PP2, 0.0 penalty kill (line 3)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
+      "Projected 1.87 shots on goal in 13.9 minutes: 11.7 even strength, 2.2 power play, PP2, 0.0 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
       "His rates per 60 minutes: 6.8 at even strength, 7.9 on the power play, 3.7 shorthanded (25 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-      "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 125s until lines are confirmed",
+      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+      "Tonight's deployment: pp2: 38% of 347s team PP",
       "Reached 1+ in 8 of his last 10 games (most recent first: 3, 1, 2, 2, 1, 3, 0, 0, 1, 3)",
       "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-      "Hit in 85.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 85.5% raw reads 84.2% (this market's graded legs hit under the model's call)",
+      "Hit in 84.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 84.4% raw reads 83.0% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -19232,60 +19230,26 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8194,
-     "prob_raw": 0.8343,
+     "prob": 0.8104,
+     "prob_raw": 0.8258,
      "cal_shift": -0.1038,
      "price": -450.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -454,
+     "fair_price": -427,
      "rung_verified": true,
      "why": [
-      "Projected 1.84 shots on goal in 15.8 minutes: 13.1 even strength, 2.7 power play, PP2, 0.0 penalty kill (line 3)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
+      "Projected 1.81 shots on goal in 15.8 minutes: 13.1 even strength, 2.7 power play, PP2, 0.0 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
       "His rates per 60 minutes: 6.1 at even strength, 10.4 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
+      "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
       "Tonight's deployment: f3 tonight, usually f2 minutes: -21s EV, pp2: 38% of 368s team PP, plus part of his surplus",
       "Reached 1+ in 10 of his last 10 games (most recent first: 4, 1, 3, 2, 2, 1, 2, 2, 4, 1)",
       "Script: SJS project for 26.9 shots on goal against COL",
-      "Hit in 83.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 83.4% raw reads 81.9% (this market's graded legs hit under the model's call)",
+      "Hit in 82.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 82.6% raw reads 81.0% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -450 for this rung; the price is not an input to the pick"
-     ],
-     "game": null,
-     "game_id": null
-    },
-    {
-     "label": "Tyler Toffoli 1+ shots on goal",
-     "kind": "prop",
-     "market": "sog",
-     "team": "SJS",
-     "player": "Tyler Toffoli",
-     "player_id": 8475726,
-     "rung": 1,
-     "side": null,
-     "line": null,
-     "prob": 0.8164,
-     "prob_raw": 0.8314,
-     "cal_shift": -0.1038,
-     "price": -575.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_reason": null,
-     "fair_price": -445,
-     "rung_verified": true,
-     "why": [
-      "Projected 1.83 shots on goal in 12.5 minutes: 10.0 even strength, 2.5 power play, PP1, 0.0 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
-      "His rates per 60 minutes: 7.1 at even strength, 14.5 on the power play, 3.5 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
-      "Tonight's deployment: f2 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 148s until lines are confirmed",
-      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 2, 2, 1, 0, 3, 2, 3, 2)",
-      "Script: SJS project for 26.9 shots on goal against COL",
-      "Hit in 83.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 83.1% raw reads 81.6% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -19300,59 +19264,25 @@
      "rung": 2,
      "side": null,
      "line": null,
-     "prob": 0.8082,
-     "prob_raw": 0.8238,
+     "prob": 0.7959,
+     "prob_raw": 0.8123,
      "cal_shift": -0.1038,
      "price": -575.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -421,
+     "fair_price": -390,
      "rung_verified": true,
      "why": [
-      "Projected 3.59 shots on goal in 22.1 minutes: 17.6 even strength, 4.3 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
+      "Projected 3.55 shots on goal in 22.1 minutes: 17.6 even strength, 4.3 power play, PP1, 0.3 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
       "His rates per 60 minutes: 8.3 at even strength, 15.4 on the power play, 4.1 shorthanded (26 games this season, shrunk toward his position's rate)",
-      "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
+      "Adjustments: COL shots allowed index x0.98; COL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
       "Tonight's deployment: pp1: 62% of 368s team PP, plus part of his surplus",
       "Reached 2+ in 9 of his last 10 games (most recent first: 4, 2, 1, 3, 5, 5, 4, 2, 6, 6)",
       "Script: SJS project for 26.9 shots on goal against COL",
-      "Hit in 82.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 82.4% raw reads 80.8% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
-     ],
-     "game": null,
-     "game_id": null
-    },
-    {
-     "label": "Nicolas Roy 1+ shots on goal",
-     "kind": "prop",
-     "market": "sog",
-     "team": "COL",
-     "player": "Nicolas Roy",
-     "player_id": 8478462,
-     "rung": 1,
-     "side": null,
-     "line": null,
-     "prob": 0.7869,
-     "prob_raw": 0.8037,
-     "cal_shift": -0.1038,
-     "price": -575.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_reason": null,
-     "fair_price": -369,
-     "rung_verified": true,
-     "why": [
-      "Projected 1.59 shots on goal in 13.7 minutes: 11.8 even strength, 1.1 power play, PP1, 0.9 penalty kill (line 2)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-      "His rates per 60 minutes: 5.2 at even strength, 12.7 on the power play, 3.3 shorthanded (19 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-      "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 66s until lines are confirmed",
-      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 3, 2, 4, 1, 1, 1, 0, 1, 1)",
-      "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-      "Hit in 80.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 80.4% raw reads 78.7% (this market's graded legs hit under the model's call)",
+      "Hit in 81.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 81.2% raw reads 79.6% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -19368,24 +19298,24 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.7674,
-     "prob_raw": 0.7854,
+     "prob": 0.7649,
+     "prob_raw": 0.7831,
      "cal_shift": -0.1038,
      "price": -575.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
-     "fair_price": -330,
+     "fair_price": -325,
      "rung_verified": true,
      "why": [
-      "Projected 1.67 shots on goal in 16.4 minutes: 13.9 even strength, 0.0 power play, 2.5 penalty kill (pair 3)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
+      "Projected 1.64 shots on goal in 16.4 minutes: 13.9 even strength, 0.0 power play, 2.5 penalty kill (pair 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
       "His rates per 60 minutes: 5.9 at even strength, 8.4 on the power play, 1.6 shorthanded (25 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
+      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 2, 0, 1, 0, 2, 1, 2, 2, 0)",
       "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-      "Hit in 78.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 78.5% raw reads 76.7% (this market's graded legs hit under the model's call)",
+      "Hit in 78.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 78.3% raw reads 76.5% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -19401,94 +19331,94 @@
      "rung": 2,
      "side": null,
      "line": null,
-     "prob": 0.7413,
-     "prob_raw": 0.7608,
+     "prob": 0.7167,
+     "prob_raw": 0.7373,
      "cal_shift": -0.1038,
      "price": -360.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
-     "fair_price": -287,
+     "fair_price": -253,
      "rung_verified": true,
      "why": [
-      "Projected 3.01 shots on goal in 17.6 minutes: 13.9 even strength, 3.6 power play, PP1, 0.1 penalty kill (line 2)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
+      "Projected 2.89 shots on goal in 17.6 minutes: 13.9 even strength, 3.6 power play, PP1, 0.1 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
       "His rates per 60 minutes: 7.3 at even strength, 13.6 on the power play, 3.3 shorthanded (25 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 215s until lines are confirmed",
+      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+      "Tonight's deployment: pp1: 62% of 347s team PP",
       "Reached 2+ in 7 of his last 10 games (most recent first: 3, 0, 1, 2, 4, 5, 5, 3, 3, 1)",
       "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-      "Hit in 76.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 76.1% raw reads 74.1% (this market's graded legs hit under the model's call)",
+      "Hit in 73.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 73.7% raw reads 71.7% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
     },
     {
-     "label": "Cale Makar 2+ shots on goal",
+     "label": "Brock Nelson 2+ shots on goal",
      "kind": "prop",
      "market": "sog",
      "team": "COL",
-     "player": "Cale Makar",
-     "player_id": 8480069,
+     "player": "Brock Nelson",
+     "player_id": 8475754,
      "rung": 2,
      "side": null,
      "line": null,
-     "prob": 0.7038,
-     "prob_raw": 0.725,
+     "prob": 0.6272,
+     "prob_raw": 0.6512,
      "cal_shift": -0.1038,
-     "price": -425.0,
+     "price": -205.0,
      "book": "draftkings",
      "matchup": "strong",
-     "rung_reason": null,
-     "fair_price": -238,
+     "rung_reason": "strong matchup: one rung above the floor",
+     "fair_price": -168,
      "rung_verified": true,
      "why": [
-      "Projected 2.83 shots on goal in 23.0 minutes: 17.6 even strength, 3.8 power play, PP1, 1.7 penalty kill (pair 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-      "His rates per 60 minutes: 6.1 at even strength, 8.9 on the power play, 2.3 shorthanded (21 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-      "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 347s team PP, plus part of his surplus",
-      "Reached 2+ in 8 of his last 10 games (most recent first: 3, 4, 2, 1, 2, 0, 5, 2, 3, 6)",
+      "Projected 2.38 shots on goal in 19.1 minutes: 14.3 even strength, 2.2 power play, PP2, 2.6 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline); strong matchup: one rung above the floor",
+      "His rates per 60 minutes: 6.5 at even strength, 10.0 on the power play, 3.3 shorthanded (25 games this season, shrunk toward his position's rate)",
+      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+      "Tonight's deployment: f1 tonight, usually f2 minutes: +37s EV, pp2: 38% of 347s team PP",
+      "Reached 2+ in 5 of his last 10 games (most recent first: 2, 5, 2, 1, 3, 1, 1, 2, 1, 0)",
       "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-      "Hit in 72.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.5% raw reads 70.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -425 for this rung; the price is not an input to the pick"
+      "Hit in 65.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.1% raw reads 62.7% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
     },
     {
-     "label": "Brett Kulak 1+ shots on goal",
+     "label": "Gabriel Landeskog 2+ shots on goal",
      "kind": "prop",
      "market": "sog",
      "team": "COL",
-     "player": "Brett Kulak",
-     "player_id": 8476967,
-     "rung": 1,
+     "player": "Gabriel Landeskog",
+     "player_id": 8476455,
+     "rung": 2,
      "side": null,
      "line": null,
-     "prob": 0.7027,
-     "prob_raw": 0.7239,
+     "prob": 0.6244,
+     "prob_raw": 0.6484,
      "cal_shift": -0.1038,
-     "price": -265.0,
+     "price": -180.0,
      "book": "draftkings",
      "matchup": "strong",
-     "rung_reason": null,
-     "fair_price": -236,
+     "rung_reason": "strong matchup: one rung above the floor",
+     "fair_price": -166,
      "rung_verified": true,
      "why": [
-      "Projected 1.36 shots on goal in 18.9 minutes: 17.2 even strength, 0.0 power play, 1.7 penalty kill (pair 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
-      "His rates per 60 minutes: 3.9 at even strength, 7.6 on the power play, 0.8 shorthanded (25 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-      "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed",
-      "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 3, 3, 0, 2, 1, 2, 0, 0)",
+      "Projected 2.38 shots on goal in 17.2 minutes: 13.6 even strength, 3.6 power play, PP1, 0.1 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline); strong matchup: one rung above the floor",
+      "His rates per 60 minutes: 6.8 at even strength, 8.6 on the power play, 3.4 shorthanded (25 games this season, shrunk toward his position's rate)",
+      "Adjustments: SJS shots allowed index x1.12; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+      "Tonight's deployment: pp1: 62% of 347s team PP",
+      "Reached 2+ in 5 of his last 10 games (most recent first: 2, 2, 0, 1, 0, 4, 4, 1, 5, 0)",
       "Script: COL project for 33.8 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
-      "Hit in 72.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.4% raw reads 70.3% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
+      "Hit in 64.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 64.8% raw reads 62.4% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -180 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -19496,88 +19426,178 @@
    ],
    "removed": [
     {
-     "label": "Devon Toews 1+ hits",
-     "p": 0.3629,
+     "label": "Noah Juulsen 2+ shots on goal",
+     "p": 0.1482,
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Devon Toews 2+ hits",
-     "p": 0.0847,
+     "label": "Noah Juulsen 3+ shots on goal",
+     "p": 0.0354,
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Devon Toews 3+ hits",
-     "p": 0.0152,
+     "label": "Noah Juulsen 4+ shots on goal",
+     "p": 0.0077,
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Devon Toews 4+ hits",
+     "label": "Noah Juulsen 5+ shots on goal",
      "p": 0.0019,
      "reason": "rung not on the book's ladder"
     },
     {
+     "label": "Noah Juulsen 1+ points",
+     "p": 0.1585,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 2+ points",
+     "p": 0.0131,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 1+ assists",
+     "p": 0.1326,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 2+ assists",
+     "p": 0.0091,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 1+ hits",
+     "p": 0.8439,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 2+ hits",
+     "p": 0.5938,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 3+ hits",
+     "p": 0.3599,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 4+ hits",
+     "p": 0.193,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 5+ hits",
+     "p": 0.0941,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 1+ blocked shots",
+     "p": 0.6273,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 2+ blocked shots",
+     "p": 0.3139,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 3+ blocked shots",
+     "p": 0.1343,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 4+ blocked shots",
+     "p": 0.0513,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Noah Juulsen 1+ goals",
+     "p": 0.0319,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Devon Toews 1+ hits",
+     "p": 0.3572,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Devon Toews 2+ hits",
+     "p": 0.0804,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Devon Toews 3+ hits",
+     "p": 0.0144,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Devon Toews 4+ hits",
+     "p": 0.0022,
+     "reason": "rung not on the book's ladder"
+    },
+    {
      "label": "Devon Toews 5+ hits",
-     "p": 0.0002,
+     "p": 0.0004,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Devon Toews 1+ blocked shots",
-     "p": 0.6753,
+     "p": 0.6733,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Devon Toews 2+ blocked shots",
-     "p": 0.3579,
+     "p": 0.3555,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Devon Toews 3+ blocked shots",
-     "p": 0.1682,
+     "p": 0.1658,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Devon Toews 4+ blocked shots",
-     "p": 0.0713,
+     "p": 0.0707,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 1+ points",
-     "p": 0.2213,
+     "p": 0.2142,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 2+ points",
-     "p": 0.0276,
+     "p": 0.0219,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 1+ assists",
-     "p": 0.1701,
+     "p": 0.1639,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 2+ assists",
-     "p": 0.016,
+     "p": 0.0127,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 1+ hits",
-     "p": 0.2702,
+     "p": 0.2675,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 2+ hits",
-     "p": 0.0449,
+     "p": 0.044,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 3+ hits",
-     "p": 0.0063,
+     "p": 0.0052,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 4+ hits",
-     "p": 0.0007,
+     "p": 0.0004,
      "reason": "rung not on the book's ladder"
     },
     {
@@ -19587,219 +19607,128 @@
     },
     {
      "label": "Brent Burns 1+ blocked shots",
-     "p": 0.6445,
+     "p": 0.6461,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 2+ blocked shots",
-     "p": 0.3284,
+     "p": 0.3261,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 3+ blocked shots",
-     "p": 0.1458,
+     "p": 0.1399,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brent Burns 4+ blocked shots",
-     "p": 0.0583,
+     "p": 0.057,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Parker Kelly 2+ shots on goal",
-     "p": 0.365,
+     "p": 0.3517,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Parker Kelly 3+ shots on goal",
-     "p": 0.1548,
+     "p": 0.1458,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Parker Kelly 4+ shots on goal",
-     "p": 0.0599,
+     "p": 0.0529,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Parker Kelly 5+ shots on goal",
-     "p": 0.0201,
+     "p": 0.0169,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Parker Kelly 1+ points",
-     "p": 0.2955,
+     "p": 0.2843,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Parker Kelly 2+ points",
-     "p": 0.0493,
+     "p": 0.0481,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Parker Kelly 1+ assists",
-     "p": 0.1762,
+     "p": 0.1655,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Parker Kelly 2+ assists",
-     "p": 0.0172,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Parker Kelly 1+ hits",
-     "p": 0.7755,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Parker Kelly 2+ hits",
-     "p": 0.4642,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Parker Kelly 3+ hits",
-     "p": 0.2357,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Parker Kelly 4+ hits",
-     "p": 0.1,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Parker Kelly 5+ hits",
-     "p": 0.0367,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Parker Kelly 1+ blocked shots",
-     "p": 0.494,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Parker Kelly 2+ blocked shots",
-     "p": 0.1787,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Parker Kelly 3+ blocked shots",
-     "p": 0.0544,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Parker Kelly 4+ blocked shots",
      "p": 0.0156,
      "reason": "rung not on the book's ladder"
     },
     {
+     "label": "Parker Kelly 1+ hits",
+     "p": 0.7702,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Parker Kelly 2+ hits",
+     "p": 0.4692,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Parker Kelly 3+ hits",
+     "p": 0.2356,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Parker Kelly 4+ hits",
+     "p": 0.1031,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Parker Kelly 5+ hits",
+     "p": 0.042,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Parker Kelly 1+ blocked shots",
+     "p": 0.4859,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Parker Kelly 2+ blocked shots",
+     "p": 0.1777,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Parker Kelly 3+ blocked shots",
+     "p": 0.0573,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Parker Kelly 4+ blocked shots",
+     "p": 0.0164,
+     "reason": "rung not on the book's ladder"
+    },
+    {
      "label": "Brett Kulak 1+ points",
-     "p": 0.1818,
+     "p": 0.1753,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brett Kulak 2+ points",
-     "p": 0.0159,
+     "p": 0.0169,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Brett Kulak 1+ assists",
-     "p": 0.1431,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brett Kulak 2+ assists",
-     "p": 0.0095,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brett Kulak 1+ hits",
-     "p": 0.294,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brett Kulak 2+ hits",
-     "p": 0.0493,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brett Kulak 3+ hits",
-     "p": 0.0066,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brett Kulak 4+ hits",
-     "p": 0.0006,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brett Kulak 5+ hits",
-     "p": 0.0,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brett Kulak 1+ blocked shots",
-     "p": 0.6791,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brett Kulak 2+ blocked shots",
-     "p": 0.3727,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brett Kulak 3+ blocked shots",
-     "p": 0.1783,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brett Kulak 4+ blocked shots",
-     "p": 0.0785,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Cale Makar 1+ shots on goal",
-     "p": 0.9244,
-     "reason": "priced shorter than -1000: adds nothing to a slip's price"
-    },
-    {
-     "label": "Cale Makar 1+ hits",
-     "p": 0.3281,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Cale Makar 2+ hits",
-     "p": 0.0644,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Cale Makar 3+ hits",
-     "p": 0.0109,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Cale Makar 4+ hits",
-     "p": 0.0009,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Cale Makar 5+ hits",
-     "p": 0.0001,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Cale Makar 1+ blocked shots",
-     "p": 0.6802,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Cale Makar 2+ blocked shots",
-     "p": 0.3664,
+     "p": 0.1369,
      "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 475,
+   "removed_count": 493,
    "notes": [
-    "COL starting goalie is likely: legs that depend on it are re-run once it is confirmed",
-    "no 8-leg slip: 15 floor rungs passed the gates, or no combination reached the 6% joint floor"
+    "no 8-leg slip: 13 floor rungs passed the gates, or no combination reached the 6% joint floor"
    ],
    "projections": [
     {
@@ -19811,30 +19740,30 @@
      "line": "d2",
      "pp": "pp2",
      "notes": "d2 tonight, usually d1 minutes: -20s EV, pp2: 38% of 347s team PP, plus part of his surplus",
-     "sog": 2.12,
-     "pts": 0.7,
-     "goals": 0.16,
-     "ast": 0.53,
-     "hits": 0.44,
-     "blk": 1.32,
-     "atg": 0.1525
+     "sog": 2.05,
+     "pts": 0.59,
+     "goals": 0.15,
+     "ast": 0.45,
+     "hits": 0.43,
+     "blk": 1.31,
+     "atg": 0.1368
     },
     {
      "player_id": 8480069,
      "player": "Cale Makar",
      "team": "COL",
      "pos": "D",
-     "toi_min": 23.0,
+     "toi_min": 23.3,
      "line": "d1",
      "pp": "pp1",
-     "notes": "d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 347s team PP, plus part of his surplus",
-     "sog": 2.83,
-     "pts": 1.12,
-     "goals": 0.26,
-     "ast": 0.87,
-     "hits": 0.38,
-     "blk": 1.35,
-     "atg": 0.2235
+     "notes": "d1 tonight, usually d2 minutes: +20s EV, pp1: 62% of 347s team PP, plus part of his surplus",
+     "sog": 2.77,
+     "pts": 1.08,
+     "goals": 0.22,
+     "ast": 0.86,
+     "hits": 0.39,
+     "blk": 1.37,
+     "atg": 0.194
     },
     {
      "player_id": 8484801,
@@ -19845,13 +19774,13 @@
      "line": "f1",
      "pp": "pp1",
      "notes": "pp1: 62% of 368s team PP, plus part of his surplus",
-     "sog": 3.59,
-     "pts": 1.0,
-     "goals": 0.38,
-     "ast": 0.62,
-     "hits": 0.79,
-     "blk": 0.63,
-     "atg": 0.3144
+     "sog": 3.55,
+     "pts": 0.96,
+     "goals": 0.35,
+     "ast": 0.61,
+     "hits": 0.81,
+     "blk": 0.64,
+     "atg": 0.2957
     },
     {
      "player_id": 8477498,
@@ -19862,13 +19791,13 @@
      "line": "d1",
      "pp": null,
      "notes": "",
-     "sog": 1.76,
-     "pts": 0.21,
+     "sog": 1.7,
+     "pts": 0.2,
      "goals": 0.06,
-     "ast": 0.15,
-     "hits": 1.91,
-     "blk": 2.07,
-     "atg": 0.058
+     "ast": 0.14,
+     "hits": 1.89,
+     "blk": 2.05,
+     "atg": 0.0582
     },
     {
      "player_id": 8477505,
@@ -19879,13 +19808,47 @@
      "line": "f2",
      "pp": "pp1",
      "notes": "pp1: 62% of 368s team PP, plus part of his surplus",
-     "sog": 1.65,
-     "pts": 0.58,
-     "goals": 0.21,
-     "ast": 0.37,
+     "sog": 1.61,
+     "pts": 0.54,
+     "goals": 0.19,
+     "ast": 0.35,
      "hits": 0.49,
      "blk": 0.96,
-     "atg": 0.1884
+     "atg": 0.1758
+    },
+    {
+     "player_id": 8476967,
+     "player": "Brett Kulak",
+     "team": "COL",
+     "pos": "D",
+     "toi_min": 19.3,
+     "line": "d1",
+     "pp": null,
+     "notes": "d1 tonight, usually d2 minutes: +20s EV",
+     "sog": 1.33,
+     "pts": 0.19,
+     "goals": 0.05,
+     "ast": 0.15,
+     "hits": 0.34,
+     "blk": 1.39,
+     "atg": 0.0445
+    },
+    {
+     "player_id": 8480891,
+     "player": "Michael Kesselring",
+     "team": "SJS",
+     "pos": "D",
+     "toi_min": 19.3,
+     "line": "d1",
+     "pp": null,
+     "notes": "d1 tonight, usually d3 minutes: +51s EV",
+     "sog": 1.45,
+     "pts": 0.18,
+     "goals": 0.06,
+     "ast": 0.13,
+     "hits": 0.87,
+     "blk": 1.28,
+     "atg": 0.0564
     },
     {
      "player_id": 8484258,
@@ -19896,30 +19859,30 @@
      "line": "d2",
      "pp": null,
      "notes": "d2 tonight, usually d1 minutes: -20s EV, on neither PP unit",
-     "sog": 2.13,
-     "pts": 0.42,
-     "goals": 0.09,
-     "ast": 0.33,
-     "hits": 0.7,
-     "blk": 1.49,
-     "atg": 0.0825
+     "sog": 2.05,
+     "pts": 0.39,
+     "goals": 0.08,
+     "ast": 0.31,
+     "hits": 0.69,
+     "blk": 1.5,
+     "atg": 0.0785
     },
     {
-     "player_id": 8476967,
-     "player": "Brett Kulak",
+     "player_id": 8475754,
+     "player": "Brock Nelson",
      "team": "COL",
-     "pos": "D",
-     "toi_min": 18.9,
-     "line": "d1",
-     "pp": null,
-     "notes": "d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.36,
-     "pts": 0.2,
-     "goals": 0.05,
-     "ast": 0.15,
-     "hits": 0.33,
-     "blk": 1.36,
-     "atg": 0.0441
+     "pos": "F",
+     "toi_min": 19.1,
+     "line": "f1",
+     "pp": "pp2",
+     "notes": "f1 tonight, usually f2 minutes: +37s EV, pp2: 38% of 347s team PP",
+     "sog": 2.38,
+     "pts": 0.82,
+     "goals": 0.33,
+     "ast": 0.49,
+     "hits": 0.67,
+     "blk": 0.83,
+     "atg": 0.2823
     },
     {
      "player_id": 8477476,
@@ -19930,13 +19893,13 @@
      "line": "f1",
      "pp": "pp2",
      "notes": "pp2: 38% of 347s team PP, plus part of his surplus",
-     "sog": 2.68,
-     "pts": 0.91,
-     "goals": 0.5,
-     "ast": 0.42,
+     "sog": 2.58,
+     "pts": 0.82,
+     "goals": 0.43,
+     "ast": 0.39,
      "hits": 0.75,
-     "blk": 0.7,
-     "atg": 0.3935
+     "blk": 0.71,
+     "atg": 0.3545
     },
     {
      "player_id": 8484806,
@@ -19947,47 +19910,30 @@
      "line": "d2",
      "pp": null,
      "notes": "on neither PP unit",
-     "sog": 1.05,
+     "sog": 1.02,
      "pts": 0.2,
      "goals": 0.06,
      "ast": 0.15,
-     "hits": 1.11,
-     "blk": 1.25,
-     "atg": 0.0546
+     "hits": 1.12,
+     "blk": 1.22,
+     "atg": 0.0537
     },
     {
-     "player_id": 8480891,
-     "player": "Michael Kesselring",
+     "player_id": 8475200,
+     "player": "Dmitry Orlov",
      "team": "SJS",
      "pos": "D",
      "toi_min": 18.4,
-     "line": "d1",
-     "pp": null,
-     "notes": "d1 on the projected lines, usually d3: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.38,
-     "pts": 0.18,
-     "goals": 0.06,
-     "ast": 0.12,
-     "hits": 0.82,
-     "blk": 1.21,
-     "atg": 0.0544
-    },
-    {
-     "player_id": 8475754,
-     "player": "Brock Nelson",
-     "team": "COL",
-     "pos": "F",
-     "toi_min": 18.3,
-     "line": "f1",
-     "pp": "pp2",
-     "notes": "f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 119s until lines are confirmed",
-     "sog": 2.36,
-     "pts": 0.88,
-     "goals": 0.35,
-     "ast": 0.53,
-     "hits": 0.64,
-     "blk": 0.78,
-     "atg": 0.2937
+     "line": "d3",
+     "pp": "pp1",
+     "notes": "pp1: 62% of 368s team PP",
+     "sog": 1.17,
+     "pts": 0.44,
+     "goals": 0.05,
+     "ast": 0.38,
+     "hits": 1.35,
+     "blk": 0.95,
+     "atg": 0.052
     },
     {
      "player_id": 8486103,
@@ -19998,13 +19944,13 @@
      "line": "f1",
      "pp": "pp1",
      "notes": "pp1: 62% of 368s team PP, plus part of his surplus",
-     "sog": 2.02,
-     "pts": 0.59,
-     "goals": 0.25,
-     "ast": 0.35,
-     "hits": 0.6,
-     "blk": 0.73,
-     "atg": 0.2177
+     "sog": 1.98,
+     "pts": 0.57,
+     "goals": 0.24,
+     "ast": 0.33,
+     "hits": 0.62,
+     "blk": 0.72,
+     "atg": 0.2132
     },
     {
      "player_id": 8475172,
@@ -20014,31 +19960,48 @@
      "toi_min": 17.6,
      "line": "f2",
      "pp": "pp1",
-     "notes": "pp1 on the projected lines: power-play time kept at his usual 215s until lines are confirmed",
-     "sog": 3.01,
-     "pts": 0.98,
-     "goals": 0.42,
-     "ast": 0.56,
-     "hits": 0.56,
+     "notes": "pp1: 62% of 347s team PP",
+     "sog": 2.89,
+     "pts": 0.91,
+     "goals": 0.34,
+     "ast": 0.57,
+     "hits": 0.54,
      "blk": 0.34,
-     "atg": 0.3417
+     "atg": 0.2885
     },
     {
-     "player_id": 8475200,
-     "player": "Dmitry Orlov",
-     "team": "SJS",
-     "pos": "D",
-     "toi_min": 17.5,
-     "line": "d3",
+     "player_id": 8478462,
+     "player": "Nicolas Roy",
+     "team": "COL",
+     "pos": "F",
+     "toi_min": 17.3,
+     "line": "f2",
      "pp": "pp1",
-     "notes": "pp1 on the projected lines: power-play time kept at his usual 172s until lines are confirmed",
-     "sog": 1.13,
-     "pts": 0.42,
-     "goals": 0.06,
-     "ast": 0.37,
-     "hits": 1.32,
-     "blk": 0.93,
-     "atg": 0.0537
+     "notes": "f2 tonight, usually f3 minutes: +63s EV, pp1: 62% of 347s team PP",
+     "sog": 2.24,
+     "pts": 0.77,
+     "goals": 0.36,
+     "ast": 0.41,
+     "hits": 1.06,
+     "blk": 0.5,
+     "atg": 0.2998
+    },
+    {
+     "player_id": 8476455,
+     "player": "Gabriel Landeskog",
+     "team": "COL",
+     "pos": "F",
+     "toi_min": 17.2,
+     "line": "f2",
+     "pp": "pp1",
+     "notes": "pp1: 62% of 347s team PP",
+     "sog": 2.38,
+     "pts": 0.76,
+     "goals": 0.35,
+     "ast": 0.4,
+     "hits": 1.38,
+     "blk": 0.6,
+     "atg": 0.2965
     },
     {
      "player_id": 8484152,
@@ -20049,13 +20012,13 @@
      "line": "d3",
      "pp": "pp2",
      "notes": "pp2: 38% of 368s team PP, plus part of his surplus",
-     "sog": 1.44,
+     "sog": 1.42,
      "pts": 0.25,
-     "goals": 0.07,
-     "ast": 0.18,
+     "goals": 0.08,
+     "ast": 0.17,
      "hits": 0.48,
      "blk": 1.2,
-     "atg": 0.0703
+     "atg": 0.0732
     },
     {
      "player_id": 8484227,
@@ -20066,13 +20029,13 @@
      "line": "f3",
      "pp": "pp2",
      "notes": "f3 tonight, usually f1 minutes: -78s EV, pp2: 38% of 368s team PP, plus part of his surplus",
-     "sog": 2.07,
-     "pts": 0.59,
-     "goals": 0.23,
-     "ast": 0.36,
-     "hits": 0.39,
+     "sog": 2.02,
+     "pts": 0.56,
+     "goals": 0.22,
+     "ast": 0.34,
+     "hits": 0.4,
      "blk": 0.2,
-     "atg": 0.2054
+     "atg": 0.1933
     },
     {
      "player_id": 8470613,
@@ -20083,13 +20046,64 @@
      "line": "d3",
      "pp": null,
      "notes": "",
-     "sog": 1.67,
-     "pts": 0.25,
+     "sog": 1.64,
+     "pts": 0.24,
      "goals": 0.06,
-     "ast": 0.19,
+     "ast": 0.18,
      "hits": 0.3,
-     "blk": 1.21,
-     "atg": 0.0609
+     "blk": 1.2,
+     "atg": 0.0588
+    },
+    {
+     "player_id": 8486171,
+     "player": "T.J. Hughes",
+     "team": "COL",
+     "pos": "F",
+     "toi_min": 16.2,
+     "line": "f1",
+     "pp": "pp2",
+     "notes": "f1 tonight, usually f3 minutes: +101s EV, pp2: 38% of 347s team PP, plus part of his surplus",
+     "sog": 2.59,
+     "pts": 0.82,
+     "goals": 0.3,
+     "ast": 0.53,
+     "hits": 1.19,
+     "blk": 0.44,
+     "atg": 0.2566
+    },
+    {
+     "player_id": 8482700,
+     "player": "Nolan Allan",
+     "team": "SJS",
+     "pos": "D",
+     "toi_min": 16.0,
+     "line": "d2",
+     "pp": null,
+     "notes": "d2 tonight, usually d3 minutes: +21s EV",
+     "sog": 1.05,
+     "pts": 0.17,
+     "goals": 0.05,
+     "ast": 0.12,
+     "hits": 1.61,
+     "blk": 1.0,
+     "atg": 0.0478
+    },
+    {
+     "player_id": 8485402,
+     "player": "Michael Misa",
+     "team": "SJS",
+     "pos": "F",
+     "toi_min": 15.9,
+     "line": "f2",
+     "pp": "pp2",
+     "notes": "pp2: 38% of 368s team PP",
+     "sog": 1.78,
+     "pts": 0.51,
+     "goals": 0.2,
+     "ast": 0.31,
+     "hits": 0.66,
+     "blk": 0.52,
+     "atg": 0.1812
     },
     {
      "player_id": 8478975,
@@ -20100,64 +20114,13 @@
      "line": "f3",
      "pp": "pp2",
      "notes": "f3 tonight, usually f2 minutes: -21s EV, pp2: 38% of 368s team PP, plus part of his surplus",
-     "sog": 1.84,
-     "pts": 0.49,
-     "goals": 0.2,
-     "ast": 0.29,
-     "hits": 1.25,
+     "sog": 1.81,
+     "pts": 0.48,
+     "goals": 0.19,
+     "ast": 0.28,
+     "hits": 1.26,
      "blk": 0.42,
-     "atg": 0.178
-    },
-    {
-     "player_id": 8482700,
-     "player": "Nolan Allan",
-     "team": "SJS",
-     "pos": "D",
-     "toi_min": 15.7,
-     "line": "d2",
-     "pp": null,
-     "notes": "d2 on the projected lines, usually d3: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.04,
-     "pts": 0.16,
-     "goals": 0.05,
-     "ast": 0.11,
-     "hits": 1.57,
-     "blk": 0.98,
-     "atg": 0.0445
-    },
-    {
-     "player_id": 8485402,
-     "player": "Michael Misa",
-     "team": "SJS",
-     "pos": "F",
-     "toi_min": 15.6,
-     "line": "f2",
-     "pp": "pp2",
-     "notes": "pp2 on the projected lines: power-play time kept at his usual 125s until lines are confirmed",
-     "sog": 1.78,
-     "pts": 0.51,
-     "goals": 0.21,
-     "ast": 0.31,
-     "hits": 0.67,
-     "blk": 0.51,
-     "atg": 0.1869
-    },
-    {
-     "player_id": 8476455,
-     "player": "Gabriel Landeskog",
-     "team": "COL",
-     "pos": "F",
-     "toi_min": 15.5,
-     "line": "f2",
-     "pp": "pp1",
-     "notes": "pp1 on the projected lines: power-play time kept at his usual 112s until lines are confirmed",
-     "sog": 2.18,
-     "pts": 0.7,
-     "goals": 0.34,
-     "ast": 0.37,
-     "hits": 1.34,
-     "blk": 0.6,
-     "atg": 0.2854
+     "atg": 0.1736
     },
     {
      "player_id": 8484911,
@@ -20168,64 +20131,98 @@
      "line": "f4",
      "pp": null,
      "notes": "f4 tonight, usually f3 minutes: -32s EV",
-     "sog": 1.25,
+     "sog": 1.24,
      "pts": 0.35,
      "goals": 0.16,
      "ast": 0.19,
-     "hits": 1.19,
+     "hits": 1.2,
      "blk": 0.59,
-     "atg": 0.1492
+     "atg": 0.1459
     },
     {
-     "player_id": 8486171,
-     "player": "T.J. Hughes",
-     "team": "COL",
+     "player_id": 8475726,
+     "player": "Tyler Toffoli",
+     "team": "SJS",
      "pos": "F",
-     "toi_min": 14.5,
+     "toi_min": 14.7,
+     "line": "f2",
+     "pp": "pp1",
+     "notes": "f2 tonight, usually f4 minutes: +53s EV, pp1: 62% of 368s team PP",
+     "sog": 2.22,
+     "pts": 0.53,
+     "goals": 0.21,
+     "ast": 0.32,
+     "hits": 0.6,
+     "blk": 0.39,
+     "atg": 0.1927
+    },
+    {
+     "player_id": 8478874,
+     "player": "Adam Gaudette",
+     "team": "SJS",
+     "pos": "F",
+     "toi_min": 14.1,
      "line": "f1",
      "pp": "pp2",
-     "notes": "f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2: 38% of 347s team PP, plus part of his surplus",
-     "sog": 2.46,
-     "pts": 0.91,
-     "goals": 0.33,
-     "ast": 0.58,
-     "hits": 1.04,
-     "blk": 0.38,
-     "atg": 0.2833
+     "notes": "f1 tonight, usually f4 minutes: +110s EV, pp2: 38% of 368s team PP",
+     "sog": 1.67,
+     "pts": 0.41,
+     "goals": 0.19,
+     "ast": 0.22,
+     "hits": 1.03,
+     "blk": 0.48,
+     "atg": 0.1701
     },
     {
      "player_id": 8475768,
      "player": "Jaden Schwartz",
      "team": "COL",
      "pos": "F",
-     "toi_min": 13.8,
+     "toi_min": 13.9,
      "line": "f3",
      "pp": "pp2",
-     "notes": "pp2 on the projected lines: power-play time kept at his usual 125s until lines are confirmed",
-     "sog": 1.94,
-     "pts": 0.59,
-     "goals": 0.26,
-     "ast": 0.33,
-     "hits": 0.64,
-     "blk": 0.54,
-     "atg": 0.2329
+     "notes": "pp2: 38% of 347s team PP",
+     "sog": 1.87,
+     "pts": 0.54,
+     "goals": 0.24,
+     "ast": 0.3,
+     "hits": 0.63,
+     "blk": 0.57,
+     "atg": 0.211
     },
     {
-     "player_id": 8478462,
-     "player": "Nicolas Roy",
+     "player_id": 8478454,
+     "player": "Noah Juulsen",
      "team": "COL",
+     "pos": "D",
+     "toi_min": 13.6,
+     "line": "d3",
+     "pp": null,
+     "notes": "",
+     "sog": 0.71,
+     "pts": 0.17,
+     "goals": 0.03,
+     "ast": 0.14,
+     "hits": 2.08,
+     "blk": 1.16,
+     "atg": 0.0301
+    },
+    {
+     "player_id": 8480848,
+     "player": "Ty Dellandrea",
+     "team": "SJS",
      "pos": "F",
-     "toi_min": 13.7,
-     "line": "f2",
-     "pp": "pp1",
-     "notes": "f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 66s until lines are confirmed",
-     "sog": 1.59,
-     "pts": 0.56,
-     "goals": 0.23,
-     "ast": 0.32,
-     "hits": 0.98,
-     "blk": 0.46,
-     "atg": 0.2094
+     "toi_min": 13.5,
+     "line": "f3",
+     "pp": null,
+     "notes": "f3 tonight, usually f4 minutes: +32s EV",
+     "sog": 1.12,
+     "pts": 0.28,
+     "goals": 0.1,
+     "ast": 0.18,
+     "hits": 3.04,
+     "blk": 0.81,
+     "atg": 0.0993
     },
     {
      "player_id": 8481186,
@@ -20236,47 +20233,13 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 1.38,
-     "pts": 0.39,
-     "goals": 0.15,
-     "ast": 0.24,
+     "sog": 1.34,
+     "pts": 0.37,
+     "goals": 0.14,
+     "ast": 0.23,
      "hits": 0.93,
      "blk": 0.61,
-     "atg": 0.1388
-    },
-    {
-     "player_id": 8480848,
-     "player": "Ty Dellandrea",
-     "team": "SJS",
-     "pos": "F",
-     "toi_min": 13.0,
-     "line": "f3",
-     "pp": null,
-     "notes": "f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.11,
-     "pts": 0.28,
-     "goals": 0.11,
-     "ast": 0.17,
-     "hits": 2.91,
-     "blk": 0.77,
-     "atg": 0.1027
-    },
-    {
-     "player_id": 8476422,
-     "player": "Mike Reilly",
-     "team": "COL",
-     "pos": "D",
-     "toi_min": 12.9,
-     "line": "d3",
-     "pp": null,
-     "notes": "",
-     "sog": 1.18,
-     "pts": 0.2,
-     "goals": 0.05,
-     "ast": 0.16,
-     "hits": 0.88,
-     "blk": 0.89,
-     "atg": 0.0459
+     "atg": 0.1335
     },
     {
      "player_id": 8480448,
@@ -20287,64 +20250,47 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 1.41,
-     "pts": 0.35,
+     "sog": 1.37,
+     "pts": 0.34,
      "goals": 0.16,
-     "ast": 0.19,
-     "hits": 1.57,
-     "blk": 0.75,
-     "atg": 0.1447
+     "ast": 0.18,
+     "hits": 1.58,
+     "blk": 0.74,
+     "atg": 0.1432
     },
     {
-     "player_id": 8475726,
-     "player": "Tyler Toffoli",
-     "team": "SJS",
+     "player_id": 8481550,
+     "player": "Adam Beckman",
+     "team": "COL",
      "pos": "F",
-     "toi_min": 12.5,
-     "line": "f2",
+     "toi_min": 12.8,
+     "line": "f4",
      "pp": "pp1",
-     "notes": "f2 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 148s until lines are confirmed",
-     "sog": 1.83,
-     "pts": 0.47,
-     "goals": 0.18,
-     "ast": 0.29,
-     "hits": 0.54,
-     "blk": 0.36,
-     "atg": 0.1643
-    },
-    {
-     "player_id": 8478874,
-     "player": "Adam Gaudette",
-     "team": "SJS",
-     "pos": "F",
-     "toi_min": 11.2,
-     "line": "f1",
-     "pp": "pp2",
-     "notes": "f1 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 73s until lines are confirmed",
-     "sog": 1.32,
-     "pts": 0.33,
-     "goals": 0.15,
-     "ast": 0.17,
-     "hits": 0.84,
+     "notes": "pp1: 62% of 347s team PP",
+     "sog": 1.82,
+     "pts": 0.71,
+     "goals": 0.28,
+     "ast": 0.42,
+     "hits": 1.18,
      "blk": 0.41,
-     "atg": 0.141
+     "atg": 0.2439
     },
     {
      "player_id": 8482768,
      "player": "Fedor Svechkov",
      "team": "COL",
      "pos": "F",
-     "toi_min": 11.1,
+     "toi_min": 11.6,
      "line": "f3",
      "pp": null,
-     "notes": "f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed",
+     "notes": "f3 tonight, usually f4 minutes: +29s EV",
      "sog": 1.13,
-     "pts": 0.29,
+     "pts": 0.31,
      "goals": 0.12,
-     "ast": 0.18,
-     "hits": 0.8,
-     "blk": 0.47,
-     "atg": 0.1119
+     "ast": 0.19,
+     "hits": 0.83,
+     "blk": 0.49,
+     "atg": 0.1134
     },
     {
      "player_id": 8476624,
@@ -20355,13 +20301,13 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 0.82,
-     "pts": 0.2,
+     "sog": 0.81,
+     "pts": 0.19,
      "goals": 0.08,
      "ast": 0.11,
      "hits": 1.98,
-     "blk": 0.73,
-     "atg": 0.0801
+     "blk": 0.72,
+     "atg": 0.0798
     },
     {
      "player_id": 8482859,
@@ -20372,38 +20318,38 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 0.95,
+     "sog": 0.94,
      "pts": 0.17,
      "goals": 0.09,
-     "ast": 0.08,
+     "ast": 0.07,
      "hits": 2.35,
      "blk": 0.56,
-     "atg": 0.0891
+     "atg": 0.0921
     },
     {
-     "player_id": 8481550,
-     "player": "Adam Beckman",
+     "player_id": 8482953,
+     "player": "Taylor Makar",
      "team": "COL",
      "pos": "F",
-     "toi_min": 10.3,
-     "line": "f4",
-     "pp": "pp1",
-     "notes": "pp1 on the projected lines: power-play time kept at his usual 63s until lines are confirmed",
-     "sog": 1.37,
-     "pts": 0.49,
-     "goals": 0.18,
-     "ast": 0.3,
-     "hits": 1.15,
-     "blk": 0.4,
-     "atg": 0.1691
+     "toi_min": 7.1,
+     "line": "f3",
+     "pp": null,
+     "notes": "f3 tonight, usually f4 minutes: +29s EV",
+     "sog": 0.81,
+     "pts": 0.2,
+     "goals": 0.09,
+     "ast": 0.11,
+     "hits": 0.97,
+     "blk": 0.29,
+     "atg": 0.0827
     }
    ],
    "paper": false,
    "sims": 20000,
-   "gates_ok": false,
-   "preview": true,
+   "gates_ok": true,
+   "preview": false,
    "prop_prices": true,
-   "early": true,
+   "early": false,
    "made_after_start": false
   },
   {
@@ -20622,46 +20568,46 @@
      "market": "total",
      "side": "under",
      "line": 6.5,
-     "price": -122.0,
+     "price": -120.0,
      "model_prob": 0.6053,
-     "implied_prob": 0.5236,
-     "edge": 0.0817,
+     "implied_prob": 0.5193,
+     "edge": 0.086,
      "tier": "strong",
      "fair_price": -153
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "LAK",
-     "line": 0.0,
-     "price": -150.0,
-     "model_prob": 0.6089,
-     "implied_prob": 0.5745,
-     "edge": 0.0344,
-     "tier": "lean",
-     "fair_price": -156
     },
     {
      "book": "fanduel",
      "market": "spread",
      "side": "LAK",
      "line": -1.5,
-     "price": 164.0,
+     "price": 172.0,
      "model_prob": 0.3942,
-     "implied_prob": 0.3604,
-     "edge": 0.0338,
-     "tier": "lean",
+     "implied_prob": 0.3501,
+     "edge": 0.0441,
+     "tier": "play",
      "fair_price": 154
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "LAK",
+     "line": 0.0,
+     "price": -146.0,
+     "model_prob": 0.6089,
+     "implied_prob": 0.5685,
+     "edge": 0.0403,
+     "tier": "play",
+     "fair_price": -156
     },
     {
      "book": "fanduel",
      "market": "ml3",
      "side": "LAK",
      "line": 0.0,
-     "price": 105.0,
+     "price": 110.0,
      "model_prob": 0.4852,
-     "implied_prob": 0.458,
-     "edge": 0.0272,
+     "implied_prob": 0.4494,
+     "edge": 0.0358,
      "tier": "lean",
      "fair_price": 106
     },
@@ -20672,44 +20618,44 @@
      "line": 0.0,
      "price": 330.0,
      "model_prob": 0.2326,
-     "implied_prob": 0.2183,
-     "edge": 0.0143,
+     "implied_prob": 0.2195,
+     "edge": 0.0132,
      "tier": null,
      "fair_price": 330
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "ANA",
-     "line": 1.5,
-     "price": -205.0,
-     "model_prob": 0.6058,
-     "implied_prob": 0.6396,
-     "edge": -0.0338,
-     "tier": null,
-     "fair_price": -154
     },
     {
      "book": "fanduel",
      "market": "ml",
      "side": "ANA",
      "line": 0.0,
-     "price": 125.0,
+     "price": 122.0,
      "model_prob": 0.3911,
-     "implied_prob": 0.4255,
-     "edge": -0.0344,
+     "implied_prob": 0.4315,
+     "edge": -0.0403,
      "tier": null,
      "fair_price": 156
+    },
+    {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "ANA",
+     "line": 1.5,
+     "price": -215.0,
+     "model_prob": 0.6058,
+     "implied_prob": 0.6499,
+     "edge": -0.0441,
+     "tier": null,
+     "fair_price": -154
     },
     {
      "book": "fanduel",
      "market": "ml3",
      "side": "ANA",
      "line": 0.0,
-     "price": 190.0,
+     "price": 185.0,
      "model_prob": 0.2822,
-     "implied_prob": 0.3237,
-     "edge": -0.0416,
+     "implied_prob": 0.3311,
+     "edge": -0.049,
      "tier": null,
      "fair_price": 254
     },
@@ -20718,10 +20664,10 @@
      "market": "total",
      "side": "over",
      "line": 6.5,
-     "price": 100.0,
+     "price": -102.0,
      "model_prob": 0.3947,
-     "implied_prob": 0.4764,
-     "edge": -0.0817,
+     "implied_prob": 0.4807,
+     "edge": -0.086,
      "tier": null,
      "fair_price": 153
     }
@@ -20842,7 +20788,7 @@
      "id": "2026-11-28-ANA-LAK-atg",
      "game": "ANA @ LAK",
      "game_id": 2026020426,
-     "made_at": "2026-11-28T23:31:54+00:00",
+     "made_at": "2026-11-29T01:32:09+00:00",
      "start_utc": "2026-11-29T02:00:00Z"
     }
    ],
@@ -22535,7 +22481,7 @@
      "id": "2026-11-28-EDM-SEA-sgp4",
      "game": "EDM @ SEA",
      "game_id": 2026020427,
-     "made_at": "2026-11-28T23:31:54+00:00",
+     "made_at": "2026-11-29T01:32:09+00:00",
      "start_utc": "2026-11-29T03:00:00Z"
     },
     {
@@ -22837,7 +22783,7 @@
      "id": "2026-11-28-EDM-SEA-sgp6",
      "game": "EDM @ SEA",
      "game_id": 2026020427,
-     "made_at": "2026-11-28T23:31:54+00:00",
+     "made_at": "2026-11-29T01:32:09+00:00",
      "start_utc": "2026-11-29T03:00:00Z"
     },
     {
@@ -22933,7 +22879,7 @@
      "id": "2026-11-28-EDM-SEA-atg",
      "game": "EDM @ SEA",
      "game_id": 2026020427,
-     "made_at": "2026-11-28T23:31:54+00:00",
+     "made_at": "2026-11-29T01:32:09+00:00",
      "start_utc": "2026-11-29T03:00:00Z"
     }
    ],
