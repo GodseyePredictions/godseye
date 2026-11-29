@@ -35,6 +35,6 @@ python3 scripts/nfl-combos.py "$@"
 node scripts/nfl-atd-slips.ts
 if [ -n "${NFL_EARLY:-}" ]; then
   python3 scripts/nfl-atd-versions.py --holds-only $NFL_EARLY > /dev/null
-  NFL_ATD_OUT=model/output/nfl_atd_slips_early.json node scripts/nfl-atd-slips.ts
+  NFL_ATD_OUT=model/output/nfl_atd_slips_early.json NFL_ATD_LABEL="${NFL_EARLY_LABEL:-Early window}" node scripts/nfl-atd-slips.ts
   python3 scripts/nfl-atd-versions.py --holds-only "$@" > /dev/null
 fi

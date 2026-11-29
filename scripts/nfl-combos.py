@@ -8,6 +8,7 @@ the full slate, and the early window (every game at the day's first kick-off tim
 joined, the three highest-chance 4-leg picks joined, and every game's 4-leg SGP + anytime TD pick joined.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -33,9 +34,16 @@ def combo(title, group, games, title_in):
 def main(gids):
     T = json.loads((ROOT / "model/output/nfl_today.json").read_text())
     games = [g for g in T["games"] if g["game_id"] in gids]
-    first = min(g["kickoff"] for g in games) if games else ""
-    # the early window: the games at the day's first kick-off ("Sunday 1:00 pm ET")
-    early = [g for g in games if g["kickoff"] == first]
+    def minutes(k):  # "Sunday 4:25 pm ET" -> minutes after midnight
+        m = re.search(r"(\d+):(\d+) (am|pm)", k)
+        h, mi = int(m.group(1)) % 12, int(m.group(2))
+        return (h + (12 if m.group(3) == "pm" else 0)) * 60 + mi
+    first = min((minutes(g["kickoff"]) for g in games), default=0)
+    # the early window: every game kicking off within 30 minutes of the day's first kick-off
+    early = [g for g in games if minutes(g["kickoff"]) - first <= 30]
+    times = sorted({g["kickoff"].split(" ", 1)[1].replace(" ET", "") for g in early}, key=lambda t: minutes(t))
+    first = (f"{early[0]['kickoff'].split(' ')[0]} {times[0]} ET" if len(times) == 1 else
+             f"{early[0]['kickoff'].split(' ')[0]} {times[0].replace(' pm', '').replace(' am', '')}–{times[-1]} ET") if early else ""
     out = []
     for group, gs, name in (("full", games, "full slate"), ("early", early, f"early window ({first})")):
         if len(gs) < 2:
@@ -44,7 +52,8 @@ def main(gids):
         for c in (combo(f"Lotto · {name}: every game's 4-leg SGP", group, gs, "4-leg SGP"),
                   combo(f"{name[0].upper() + name[1:]}: the three best 4-leg SGPs", group, top3, "4-leg SGP"),
                   combo(f"Lotto · {name}: every game's 4-leg SGP + anytime TD", group, gs, "4-leg SGP + anytime TD")):
-            if c:
+            # skip a combo whose legs repeat one already made (a window can match the full slate)
+            if c and all(sorted(l["text"] for l in c["legs"]) != sorted(l["text"] for l in o["legs"]) for o in out):
                 out.append(c)
     T["combos"] = out
     (ROOT / "model/output/nfl_today.json").write_text(json.dumps(T))
