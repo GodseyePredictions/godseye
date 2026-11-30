@@ -672,3 +672,9 @@ def test_goalie_check_compares_the_slip_goalie_with_the_starter(tmp_path, monkey
     assert out["TOR"]["slip_goalie_started"] is True
     assert {c["team"]: c["slip_goalie_started"] for c in t["goalie_check"]} == {"BOS": False, "TOR": True}
     assert len(json.loads((tmp_path / "g.json").read_text())["checks"]) == 2
+    # a store with no game-day goalie log for the slate: unknown, not a goalie who failed to start
+    con.execute("DELETE FROM goalie_starts")
+    monkeypatch.setattr(grade, "GOALIES", tmp_path / "g2.json")
+    out = {r["team"]: r for r in grade.goalie_check(con, {"tickets": [t]}, [t])}
+    assert out["BOS"]["at_slip"] is None and out["BOS"]["slip_goalie_started"] is None
+    assert {c["team"]: c["slip_goalie_started"] for c in t["goalie_check"]} == {"BOS": None, "TOR": None}
