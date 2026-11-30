@@ -54,9 +54,10 @@ const tagOf = (name: string) => {
   let i = order.indexOf(m.tag as (typeof order)[number]);
   if (m.defence.startsWith("stingy")) i = Math.max(0, i - 1);
   if (m.defence.startsWith("soft")) i = Math.min(2, i + 1);
-  // weather step (scripts/nfl-matchups.py): the passing game down; a back up only when his run matchup is not already weak
+  // weather step (scripts/nfl-matchups.py): the passing game down; a back up only when his run matchup is not weak, before or
+  // after the defence step (owner, 29 November)
   const step = m.weather_step ?? 0;
-  if (!(step > 0 && i === 0)) i = Math.max(0, Math.min(2, i + step));
+  if (!(step > 0 && (i === 0 || m.tag === "weak"))) i = Math.max(0, Math.min(2, i + step));
   return order[i];
 };
 // the touchdown mark: the matchup mark stepped by the defence's red-zone record against this kind of touchdown (owner, 29 November)
