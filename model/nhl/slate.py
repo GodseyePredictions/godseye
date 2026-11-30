@@ -37,6 +37,19 @@ def latest_prices(con, game_id: int, as_of: str) -> list[dict]:
                       [game_id, as_of, game_id]).to_dict("records")
 
 
+def board_for_game(odds_rows: list, cfg) -> tuple[list, str | None]:
+    """Owner, 30 November 2026: a game with a hand-entered bet365 board (data/manual/bet365/) is built on that board alone,
+    so every leg on its slips is a rung bet365 lists, at bet365's price, and one slip is one book. Other games keep the
+    feed's books (sources.odds_books). Off with sources.hand_board_only false."""
+    if not cfg["sources"].get("hand_board_only", True):
+        return odds_rows, None
+    sheet = [r for r in odds_rows if r.get("source") == "csv"]
+    if not sheet:
+        return odds_rows, None
+    books = ", ".join(sorted({str(r.get("book")) for r in sheet}))
+    return sheet, f"built on the hand-entered {books} board only: every leg is a rung {books} lists, at its price"
+
+
 def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None = None, recent: dict | None = None) -> dict:
     home, away = game["home"], game["away"]
     goalie_rows = latest(con, "goalie_starts", "team", as_of, "date_et = ?", [game["date_et"]]).to_dict("records")
@@ -66,13 +79,15 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
     lam = game_sim.team_lambdas(home, away, gctx, cfg)
     S = game_sim.simulate(lam, home, away, ctx["K"], cfg, n=n, seed=cfg["sim"]["seed"] + int(game["game_id"]) % 100000)
     summ = game_sim.summary(S, cfg)
-    odds_rows = latest_prices(con, game["game_id"], as_of)
+    odds_rows, board_note = board_for_game(latest_prices(con, game["game_id"], as_of), cfg)
     lines_priced = game_sim.price_markets(S, odds_rows, cfg)
     prop_prices = any(r["market"] in tickets.PROP_MARKETS + ("goals", "saves") for r in odds_rows)
     if cfg["gates"].get("require_book_rung") and not odds_rows:
         G["notes"].insert(0, "no listed prices for this game: the odds feed did not return it, so no slip is issued")
     elif cfg["gates"].get("require_book_rung") and not prop_prices:
         G["notes"].insert(0, "no listed prop prices for this game: the odds feed returned only game lines, so no prop leg can be used")
+    if board_note:
+        G["notes"].insert(0, board_note)
     PS = props.simulate(S, rosters, gctx, cfg, game_id=game["game_id"], goalies={t: gk[t] or {} for t in (home, away)})
     ex = explain.Explainer(PS, S, lam, gctx, recent or {}, lines_priced, summ, S.n)
     T = tickets.build(PS, S, G, flags, odds_rows, summ, lines_priced, cfg, explain=ex)
