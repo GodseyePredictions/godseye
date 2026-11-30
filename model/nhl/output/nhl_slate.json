@@ -1,6 +1,6 @@
 {
  "date": "2026-11-30",
- "made_at": "2026-11-30T17:46:40+00:00",
+ "made_at": "2026-11-30T19:43:34+00:00",
  "games": [
   {
    "game_id": 2026020430,
@@ -2325,7 +2325,7 @@
        "prob": 0.311,
        "prob_raw": 0.3031,
        "cal_shift": 0.0369,
-       "price": 155.0,
+       "price": 150.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
@@ -2341,7 +2341,7 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 0, 1, 0, 0, 2, 1, 0, 0)",
         "Hit in 30.3% of 20,000 simulated games",
         "Calibrated from graded legs: 30.3% raw reads 31.1% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
        ],
        "game": "CAR @ NYR",
        "game_id": 2026020431
@@ -2395,13 +2395,13 @@
      "markets": [
       "goals"
      ],
-     "book_price": 576,
+     "book_price": 562,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-11-30-CAR-NYR-atg",
      "game": "CAR @ NYR",
      "game_id": 2026020431,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T00:00:00Z"
     }
    ],
@@ -2548,6 +2548,11 @@
     {
      "label": "Pavel Dorofeyev 2+ points",
      "p": 0.1282,
+     "reason": "game-time decision"
+    },
+    {
+     "label": "Pavel Dorofeyev 3+ points",
+     "p": 0.0255,
      "reason": "game-time decision"
     },
     {
@@ -2804,14 +2809,9 @@
      "label": "Marcus Pettersson 2+ points",
      "p": 0.0262,
      "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Marcus Pettersson 1+ assists",
-     "p": 0.1716,
-     "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 576,
+   "removed_count": 577,
    "notes": [
     "CAR starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "CAR lines are stale: legs that depend on it are re-run once it is confirmed",
@@ -3960,7 +3960,7 @@
      "id": "2026-11-30-CBJ-PIT-sgp4",
      "game": "CBJ @ PIT",
      "game_id": 2026020432,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T00:00:00Z"
     },
     {
@@ -4262,7 +4262,7 @@
      "id": "2026-11-30-CBJ-PIT-sgp6",
      "game": "CBJ @ PIT",
      "game_id": 2026020432,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T00:00:00Z"
     },
     {
@@ -4282,7 +4282,7 @@
        "prob": 0.299,
        "prob_raw": 0.2913,
        "cal_shift": 0.0369,
-       "price": 205.0,
+       "price": 200.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -4298,7 +4298,7 @@
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 0, 1, 0, 0, 0)",
         "Hit in 29.1% of 20,000 simulated games",
         "Calibrated from graded legs: 29.1% raw reads 29.9% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +205 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +200 for this rung; the price is not an input to the pick"
        ],
        "game": "CBJ @ PIT",
        "game_id": 2026020432
@@ -4352,13 +4352,13 @@
      "markets": [
       "goals"
      ],
-     "book_price": 952,
+     "book_price": 935,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-11-30-CBJ-PIT-atg",
      "game": "CBJ @ PIT",
      "game_id": 2026020432,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T00:00:00Z"
     }
    ],
@@ -5844,6 +5844,18 @@
     },
     {
      "book": "fanduel",
+     "market": "spread",
+     "side": "PHI",
+     "line": 1.5,
+     "price": -225.0,
+     "model_prob": 0.7305,
+     "implied_prob": 0.6564,
+     "edge": 0.0741,
+     "tier": "strong",
+     "fair_price": -271
+    },
+    {
+     "book": "fanduel",
      "market": "ml",
      "side": "PHI",
      "line": 0.0,
@@ -5856,25 +5868,13 @@
     },
     {
      "book": "fanduel",
-     "market": "spread",
-     "side": "PHI",
-     "line": 1.5,
-     "price": -225.0,
-     "model_prob": 0.7305,
-     "implied_prob": 0.6597,
-     "edge": 0.0708,
-     "tier": "strong",
-     "fair_price": -271
-    },
-    {
-     "book": "fanduel",
      "market": "ml3",
      "side": "PHI",
      "line": 0.0,
      "price": 170.0,
      "model_prob": 0.4018,
-     "implied_prob": 0.3465,
-     "edge": 0.0553,
+     "implied_prob": 0.3485,
+     "edge": 0.0533,
      "tier": "play",
      "fair_price": 149
     },
@@ -5883,24 +5883,12 @@
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 310.0,
+     "price": 340.0,
      "model_prob": 0.2513,
-     "implied_prob": 0.2282,
-     "edge": 0.0231,
+     "implied_prob": 0.2139,
+     "edge": 0.0374,
      "tier": "lean",
      "fair_price": 298
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "TOR",
-     "line": -1.5,
-     "price": 180.0,
-     "model_prob": 0.2695,
-     "implied_prob": 0.3403,
-     "edge": -0.0708,
-     "tier": null,
-     "fair_price": 271
     },
     {
      "book": "fanduel",
@@ -5916,13 +5904,25 @@
     },
     {
      "book": "fanduel",
+     "market": "spread",
+     "side": "TOR",
+     "line": -1.5,
+     "price": 176.0,
+     "model_prob": 0.2695,
+     "implied_prob": 0.3436,
+     "edge": -0.0741,
+     "tier": null,
+     "fair_price": 271
+    },
+    {
+     "book": "fanduel",
      "market": "ml3",
      "side": "TOR",
      "line": 0.0,
-     "price": 120.0,
+     "price": 115.0,
      "model_prob": 0.3469,
-     "implied_prob": 0.4253,
-     "edge": -0.0784,
+     "implied_prob": 0.4376,
+     "edge": -0.0907,
      "tier": null,
      "fair_price": 188
     },
@@ -6015,7 +6015,7 @@
      "id": "2026-11-30-PHI-TOR-atg",
      "game": "PHI @ TOR",
      "game_id": 2026020433,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T00:30:00Z"
     }
    ],
@@ -6067,7 +6067,7 @@
      "prob": 0.8468,
      "prob_raw": 0.8637,
      "cal_shift": -0.1372,
-     "price": -800.0,
+     "price": -750.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -6083,7 +6083,7 @@
       "Script: PHI project for 25.0 shots on goal against TOR",
       "Hit in 86.4% of 20,000 simulated games",
       "Calibrated from graded legs: 86.4% raw reads 84.7% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -6135,7 +6135,7 @@
      "prob": 0.8101,
      "prob_raw": 0.8303,
      "cal_shift": -0.1372,
-     "price": -600.0,
+     "price": -650.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -6151,7 +6151,7 @@
       "Script: PHI project for 25.0 shots on goal against TOR",
       "Hit in 83.0% of 20,000 simulated games",
       "Calibrated from graded legs: 83.0% raw reads 81.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -6169,7 +6169,7 @@
      "prob": 0.7238,
      "prob_raw": 0.7503,
      "cal_shift": -0.1372,
-     "price": -500.0,
+     "price": -390.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -6185,7 +6185,7 @@
       "Script: PHI project for 25.0 shots on goal against TOR",
       "Hit in 75.0% of 20,000 simulated games",
       "Calibrated from graded legs: 75.0% raw reads 72.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -6203,7 +6203,7 @@
      "prob": 0.7009,
      "prob_raw": 0.7289,
      "cal_shift": -0.1372,
-     "price": -280.0,
+     "price": -360.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -6219,7 +6219,7 @@
       "Script: PHI project for 25.0 shots on goal against TOR",
       "Hit in 72.9% of 20,000 simulated games",
       "Calibrated from graded legs: 72.9% raw reads 70.1% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -280 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -6309,11 +6309,6 @@
     {
      "label": "Dakota Joshua 4+ blocked shots",
      "p": 0.0027,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Dakota Joshua 1+ goals",
-     "p": 0.1109,
      "reason": "rung not on the book's ladder"
     },
     {
@@ -6525,9 +6520,14 @@
      "label": "Colton Sissons 1+ assists",
      "p": 0.1418,
      "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Colton Sissons 2+ assists",
+     "p": 0.0101,
+     "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 517,
+   "removed_count": 518,
    "notes": [
     "TOR starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "no 4-leg slip: 6 floor rungs passed the gates, or no combination reached the 25% joint floor",
@@ -7684,7 +7684,7 @@
      "id": "2026-11-30-CHI-WPG-sgp4",
      "game": "CHI @ WPG",
      "game_id": 2026020434,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T00:30:00Z"
     },
     {
@@ -7874,7 +7874,7 @@
        "prob": 0.8146,
        "prob_raw": 0.8345,
        "cal_shift": -0.1372,
-       "price": -525.0,
+       "price": -500.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -7890,7 +7890,7 @@
         "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
         "Hit in 83.4% of 20,000 simulated games",
         "Calibrated from graded legs: 83.4% raw reads 81.5% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG",
        "game_id": 2026020434
@@ -7980,13 +7980,13 @@
      "markets": [
       "sog"
      ],
-     "book_price": 120,
+     "book_price": 122,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-11-30-CHI-WPG-sgp6",
      "game": "CHI @ WPG",
      "game_id": 2026020434,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T00:30:00Z"
     },
     {
@@ -8142,7 +8142,7 @@
        "prob": 0.8146,
        "prob_raw": 0.8345,
        "cal_shift": -0.1372,
-       "price": -525.0,
+       "price": -500.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -8158,7 +8158,7 @@
         "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
         "Hit in 83.4% of 20,000 simulated games",
         "Calibrated from graded legs: 83.4% raw reads 81.5% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG",
        "game_id": 2026020434
@@ -8176,7 +8176,7 @@
        "prob": 0.8132,
        "prob_raw": 0.8331,
        "cal_shift": -0.1372,
-       "price": -700.0,
+       "price": -600.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -8192,7 +8192,7 @@
         "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
         "Hit in 83.3% of 20,000 simulated games",
         "Calibrated from graded legs: 83.3% raw reads 81.3% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG",
        "game_id": 2026020434
@@ -8210,7 +8210,7 @@
        "prob": 0.7396,
        "prob_raw": 0.7396,
        "cal_shift": 0.0,
-       "price": -370.0,
+       "price": -360.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
@@ -8224,7 +8224,7 @@
         "Tonight's deployment: pp1: 62% of 270s team PP, plus part of his surplus",
         "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 2, 1, 1, 3, 0, 4, 3, 1)",
         "Hit in 74.0% of 20,000 simulated games",
-        "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG",
        "game_id": 2026020434
@@ -8271,13 +8271,13 @@
       "pts",
       "sog"
      ],
-     "book_price": 269,
+     "book_price": 282,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-11-30-CHI-WPG-sgp8",
      "game": "CHI @ WPG",
      "game_id": 2026020434,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T00:30:00Z"
     },
     {
@@ -8373,7 +8373,7 @@
      "id": "2026-11-30-CHI-WPG-atg",
      "game": "CHI @ WPG",
      "game_id": 2026020434,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T00:30:00Z"
     }
    ],
@@ -8561,7 +8561,7 @@
      "prob": 0.8198,
      "prob_raw": 0.8392,
      "cal_shift": -0.1372,
-     "price": -900.0,
+     "price": -700.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -8577,7 +8577,7 @@
       "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
       "Hit in 83.9% of 20,000 simulated games",
       "Calibrated from graded legs: 83.9% raw reads 82.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -8595,7 +8595,7 @@
      "prob": 0.8146,
      "prob_raw": 0.8345,
      "cal_shift": -0.1372,
-     "price": -525.0,
+     "price": -500.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -8611,7 +8611,7 @@
       "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
       "Hit in 83.4% of 20,000 simulated games",
       "Calibrated from graded legs: 83.4% raw reads 81.5% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -8629,7 +8629,7 @@
      "prob": 0.8132,
      "prob_raw": 0.8331,
      "cal_shift": -0.1372,
-     "price": -700.0,
+     "price": -600.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -8645,7 +8645,7 @@
       "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
       "Hit in 83.3% of 20,000 simulated games",
       "Calibrated from graded legs: 83.3% raw reads 81.3% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -8663,7 +8663,7 @@
      "prob": 0.8098,
      "prob_raw": 0.8301,
      "cal_shift": -0.1372,
-     "price": -750.0,
+     "price": -700.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -8679,7 +8679,7 @@
       "Script: CHI project for 23.3 shots on goal against WPG",
       "Hit in 83.0% of 20,000 simulated games",
       "Calibrated from graded legs: 83.0% raw reads 81.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -8697,7 +8697,7 @@
      "prob": 0.8083,
      "prob_raw": 0.8286,
      "cal_shift": -0.1372,
-     "price": -600.0,
+     "price": -575.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -8713,7 +8713,7 @@
       "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
       "Hit in 82.9% of 20,000 simulated games",
       "Calibrated from graded legs: 82.9% raw reads 80.8% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -8765,7 +8765,7 @@
      "prob": 0.7396,
      "prob_raw": 0.7396,
      "cal_shift": 0.0,
-     "price": -370.0,
+     "price": -360.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -8779,7 +8779,7 @@
       "Tonight's deployment: pp1: 62% of 270s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 2, 1, 1, 3, 0, 4, 3, 1)",
       "Hit in 74.0% of 20,000 simulated games",
-      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -8829,7 +8829,7 @@
      "prob": 0.7003,
      "prob_raw": 0.7282,
      "cal_shift": -0.1372,
-     "price": -350.0,
+     "price": -340.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -8845,7 +8845,7 @@
       "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
       "Hit in 72.8% of 20,000 simulated games",
       "Calibrated from graded legs: 72.8% raw reads 70.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -350 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -340 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -9153,7 +9153,7 @@
      "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 527,
+   "removed_count": 523,
    "notes": [
     "WPG starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "CHI starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed"
@@ -9777,7 +9777,7 @@
       "ok": false,
       "goalie": "Karel Vejmelka",
       "player_id": 8478872,
-      "status": "Unconfirmed"
+      "status": "Likely"
      },
      "MTL": {
       "ok": true,
@@ -9788,18 +9788,16 @@
     },
     "lines": {
      "UTA": {
-      "ok": false,
-      "updated": "2026-11-29T15:38:15.503Z"
+      "ok": true,
+      "updated": "2026-11-30T18:17:04.568Z"
      },
      "MTL": {
-      "ok": false,
-      "updated": "2026-11-29T15:20:05.995Z"
+      "ok": true,
+      "updated": "2026-11-30T19:20:15.111Z"
      }
     },
     "notes": [
-     "UTA starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
-     "UTA lines are stale: legs that depend on it are re-run once it is confirmed",
-     "MTL lines are stale: legs that depend on it are re-run once it is confirmed"
+     "UTA starting goalie is likely: legs that depend on it are re-run once it is confirmed"
     ],
     "goalies_ok": false
    },
@@ -9820,7 +9818,7 @@
    },
    "expected": {
     "UTA": {
-     "goals": 3.322,
+     "goals": 3.107,
      "sog": 29.0,
      "pp_min": 6.17,
      "steps": [
@@ -9851,11 +9849,15 @@
       {
        "what": "1 time zones since last game",
        "factor": 0.996
+      },
+      {
+       "what": "out: Logan Cooley, Daniil But, Mikhail Sergachev, Michael Carcone",
+       "factor": 0.9351
       }
      ]
     },
     "MTL": {
-     "goals": 2.605,
+     "goals": 2.504,
      "sog": 23.9,
      "pp_min": 5.89,
      "steps": [
@@ -9886,6 +9888,10 @@
       {
        "what": "1 time zones since last game",
        "factor": 0.996
+      },
+      {
+       "what": "out: Zachary Bolduc, Kirby Dach, Kaiden Guhle",
+       "factor": 0.9609
       }
      ]
     }
@@ -9893,110 +9899,98 @@
    "sim": {
     "home": "UTA",
     "away": "MTL",
-    "home_goals": 3.565,
-    "away_goals": 2.86,
-    "total": 6.425,
-    "home_win": 0.61,
-    "overtime": 0.2145,
-    "shootout": 0.0698,
-    "home_sog": 28.92,
-    "away_sog": 24.46,
-    "empty_net_goals": 0.365,
-    "blowout_prob": 0.2051,
+    "home_goals": 3.368,
+    "away_goals": 2.772,
+    "total": 6.14,
+    "home_win": 0.5987,
+    "overtime": 0.2251,
+    "shootout": 0.0752,
+    "home_sog": 28.97,
+    "away_sog": 24.49,
+    "empty_net_goals": 0.375,
+    "blowout_prob": 0.1819,
     "favourite": "UTA",
-    "favourite_blowout_prob": 0.1456,
+    "favourite_blowout_prob": 0.1245,
     "blowout_flag": false
    },
    "fair": {
     "moneyline": {
      "UTA": {
-      "prob": 0.61,
-      "fair_price": -156
+      "prob": 0.5987,
+      "fair_price": -149
      },
      "MTL": {
-      "prob": 0.39,
-      "fair_price": 156
+      "prob": 0.4013,
+      "fair_price": 149
      }
     },
     "puck_line": {
      "UTA -1.5": {
-      "prob": 0.4099,
-      "fair_price": 144
+      "prob": 0.388,
+      "fair_price": 158
      },
      "MTL +1.5": {
-      "prob": 0.5901,
-      "fair_price": -144
+      "prob": 0.612,
+      "fair_price": -158
      },
      "MTL -1.5": {
-      "prob": 0.2205,
-      "fair_price": 354
+      "prob": 0.2328,
+      "fair_price": 330
      },
      "UTA +1.5": {
-      "prob": 0.7795,
-      "fair_price": -354
+      "prob": 0.7672,
+      "fair_price": -330
      }
     },
     "totals": {
      "over 5.5": {
-      "prob": 0.5929,
-      "fair_price": -146
+      "prob": 0.5435,
+      "fair_price": -119
      },
      "over 6.5": {
-      "prob": 0.4876,
-      "fair_price": 105
+      "prob": 0.4417,
+      "fair_price": 126
      }
     },
     "regulation": {
      "UTA": {
-      "prob": 0.4982,
-      "fair_price": 101
+      "prob": 0.4786,
+      "fair_price": 109
      },
      "draw": {
-      "prob": 0.2145,
-      "fair_price": 366
+      "prob": 0.2251,
+      "fair_price": 344
      },
      "MTL": {
-      "prob": 0.2873,
-      "fair_price": 248
+      "prob": 0.2963,
+      "fair_price": 238
      }
     }
    },
    "game_lines": [
     {
      "book": "fanduel",
-     "market": "spread",
-     "side": "UTA",
-     "line": -1.5,
-     "price": 220.0,
-     "model_prob": 0.4099,
-     "implied_prob": 0.2978,
-     "edge": 0.1121,
-     "tier": "strong",
-     "fair_price": 144
-    },
-    {
-     "book": "fanduel",
      "market": "ml",
      "side": "UTA",
      "line": 0.0,
-     "price": -110.0,
-     "model_prob": 0.61,
-     "implied_prob": 0.5,
-     "edge": 0.11,
+     "price": 100.0,
+     "model_prob": 0.5987,
+     "implied_prob": 0.4802,
+     "edge": 0.1185,
      "tier": "strong",
-     "fair_price": -156
+     "fair_price": -149
     },
     {
      "book": "fanduel",
      "market": "ml3",
      "side": "UTA",
      "line": 0.0,
-     "price": 140.0,
-     "model_prob": 0.4982,
-     "implied_prob": 0.3909,
-     "edge": 0.1073,
+     "price": 150.0,
+     "model_prob": 0.4786,
+     "implied_prob": 0.3748,
+     "edge": 0.1038,
      "tier": "strong",
-     "fair_price": 101
+     "fair_price": 109
     },
     {
      "book": "fanduel",
@@ -10004,11 +9998,11 @@
      "side": "under",
      "line": 6.5,
      "price": -108.0,
-     "model_prob": 0.5124,
+     "model_prob": 0.5583,
      "implied_prob": 0.4957,
-     "edge": 0.0167,
-     "tier": null,
-     "fair_price": -105
+     "edge": 0.0626,
+     "tier": "play",
+     "fair_price": -126
     },
     {
      "book": "fanduel",
@@ -10016,11 +10010,11 @@
      "side": "draw",
      "line": 0.0,
      "price": 330.0,
-     "model_prob": 0.2145,
-     "implied_prob": 0.2182,
-     "edge": -0.0036,
+     "model_prob": 0.2251,
+     "implied_prob": 0.2179,
+     "edge": 0.0073,
      "tier": null,
-     "fair_price": 366
+     "fair_price": 344
     },
     {
      "book": "fanduel",
@@ -10028,47 +10022,35 @@
      "side": "over",
      "line": 6.5,
      "price": -112.0,
-     "model_prob": 0.4876,
+     "model_prob": 0.4417,
      "implied_prob": 0.5043,
-     "edge": -0.0167,
+     "edge": -0.0626,
      "tier": null,
-     "fair_price": 105
+     "fair_price": 126
     },
     {
      "book": "fanduel",
      "market": "ml3",
      "side": "MTL",
      "line": 0.0,
-     "price": 140.0,
-     "model_prob": 0.2873,
-     "implied_prob": 0.3909,
-     "edge": -0.1037,
+     "price": 130.0,
+     "model_prob": 0.2963,
+     "implied_prob": 0.4074,
+     "edge": -0.1111,
      "tier": null,
-     "fair_price": 248
+     "fair_price": 238
     },
     {
      "book": "fanduel",
      "market": "ml",
      "side": "MTL",
      "line": 0.0,
-     "price": -110.0,
-     "model_prob": 0.39,
-     "implied_prob": 0.5,
-     "edge": -0.11,
+     "price": -118.0,
+     "model_prob": 0.4013,
+     "implied_prob": 0.5198,
+     "edge": -0.1185,
      "tier": null,
-     "fair_price": 156
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "MTL",
-     "line": 1.5,
-     "price": -280.0,
-     "model_prob": 0.5901,
-     "implied_prob": 0.7022,
-     "edge": -0.1121,
-     "tier": null,
-     "fair_price": -144
+     "fair_price": 149
     }
    ],
    "goalies": {
@@ -10079,8 +10061,8 @@
      "below_min_sample": 0,
      "starts": 80,
      "player_id": 8478872,
-     "pull_prob": 0.0273,
-     "expected_saves": 21.61
+     "pull_prob": 0.0269,
+     "expected_saves": 21.73
     },
     "MTL": {
      "gsax60": 0.2993642425725908,
@@ -10089,8 +10071,8 @@
      "below_min_sample": 0,
      "starts": 33,
      "player_id": 8484170,
-     "pull_prob": 0.0648,
-     "expected_saves": 25.09
+     "pull_prob": 0.0546,
+     "expected_saves": 25.41
     }
    },
    "tickets": [
@@ -10108,94 +10090,94 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8793,
-       "prob_raw": 0.8931,
+       "prob": 0.8882,
+       "prob_raw": 0.9011,
        "cal_shift": -0.1372,
-       "price": -800.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -729,
+       "fair_price": -794,
        "rung_verified": true,
        "why": [
-        "Projected 2.24 shots on goal in 20.6 minutes: 16.1 even strength, 2.8 power play, PP1, 1.6 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
+        "Projected 2.30 shots on goal in 20.6 minutes: 16.1 even strength, 2.8 power play, PP1, 1.6 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
         "His rates per 60 minutes: 5.4 at even strength, 11.9 on the power play, 3.0 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.03",
+        "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 168s until lines are confirmed",
         "Reached 1+ in 10 of his last 10 games (most recent first: 4, 2, 2, 3, 1, 3, 4, 4, 2, 1)",
-        "Script: UTA project for 28.9 shots on goal against MTL",
-        "Hit in 89.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.3% raw reads 87.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Script: UTA project for 29.0 shots on goal against MTL",
+        "Hit in 90.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 90.1% raw reads 88.8% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "MTL @ UTA",
        "game_id": 2026020435
       },
       {
-       "label": "Anders Lee 1+ shots on goal",
+       "label": "Barrett Hayton 1+ shots on goal",
        "kind": "prop",
        "market": "sog",
        "team": "UTA",
-       "player": "Anders Lee",
-       "player_id": 8475314,
+       "player": "Barrett Hayton",
+       "player_id": 8480849,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8787,
-       "prob_raw": 0.8926,
+       "prob": 0.856,
+       "prob_raw": 0.8721,
        "cal_shift": -0.1372,
-       "price": -1000.0,
+       "price": -650.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -724,
+       "fair_price": -594,
        "rung_verified": true,
        "why": [
-        "Projected 2.28 shots on goal in 14.7 minutes: 13.8 even strength, 0.9 power play, PP2, 0.0 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-        "His rates per 60 minutes: 8.5 at even strength, 12.7 on the power play, 3.5 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.03",
-        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 54s until lines are confirmed",
-        "Reached 1+ in 10 of his last 10 games (most recent first: 5, 4, 5, 2, 3, 4, 1, 3, 1, 1)",
-        "Script: UTA project for 28.9 shots on goal against MTL",
-        "Hit in 89.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.3% raw reads 87.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+        "Projected 2.10 shots on goal in 15.2 minutes: 13.3 even strength, 1.5 power play, PP2, 0.5 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+        "His rates per 60 minutes: 7.3 at even strength, 10.9 on the power play, 3.3 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
+        "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 91s until lines are confirmed",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 4, 4, 1, 4, 2, 2, 3, 2, 1, 1)",
+        "Script: UTA project for 29.0 shots on goal against MTL",
+        "Hit in 87.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.2% raw reads 85.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
        ],
        "game": "MTL @ UTA",
        "game_id": 2026020435
       },
       {
-       "label": "Logan Cooley 1+ shots on goal",
+       "label": "Kailer Yamamoto 1+ shots on goal",
        "kind": "prop",
        "market": "sog",
        "team": "UTA",
-       "player": "Logan Cooley",
-       "player_id": 8483431,
+       "player": "Kailer Yamamoto",
+       "player_id": 8479977,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.875,
-       "prob_raw": 0.8892,
+       "prob": 0.8125,
+       "prob_raw": 0.8325,
        "cal_shift": -0.1372,
-       "price": -1000.0,
+       "price": -390.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -700,
+       "fair_price": -433,
        "rung_verified": true,
        "why": [
-        "Projected 2.09 shots on goal in 18.2 minutes: 14.3 even strength, 3.3 power play, PP1, 0.6 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-        "His rates per 60 minutes: 5.9 at even strength, 8.5 on the power play, 2.9 shorthanded (25 games this season, shrunk toward his position's rate)",
-        "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.03",
-        "Tonight's deployment: f2 tonight, usually f1 minutes: -58s EV, pp1: 62% of 284s team PP, plus part of his surplus",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 4, 1, 2, 1, 1, 3, 0, 2, 3, 3)",
-        "Script: UTA project for 28.9 shots on goal against MTL",
-        "Hit in 88.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 88.9% raw reads 87.5% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+        "Projected 1.75 shots on goal in 15.8 minutes: 13.4 even strength, 2.0 power play, PP2, 0.4 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.6 at even strength, 9.4 on the power play, 3.5 shorthanded (19 games this season, shrunk toward his position's rate)",
+        "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
+        "Tonight's deployment: f3 tonight, usually f2 minutes: -30s EV, pp2: 38% of 284s team PP, plus part of his surplus",
+        "Reached 1+ in 6 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 2, 4, 2, 1, 0)",
+        "Script: UTA project for 29.0 shots on goal against MTL",
+        "Hit in 83.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.2% raw reads 81.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
        ],
        "game": "MTL @ UTA",
        "game_id": 2026020435
@@ -10210,76 +10192,76 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.7054,
-       "prob_raw": 0.7054,
+       "prob": 0.7242,
+       "prob_raw": 0.7242,
        "cal_shift": 0.0,
-       "price": -265.0,
+       "price": -310.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
-       "fair_price": -239,
+       "fair_price": -263,
        "rung_verified": true,
        "why": [
-        "Projected 1.23 points in 19.6 minutes: 16.3 even strength, 3.3 power play, PP1, 0.0 penalty kill (line 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
-        "UTA expected goals 3.32 before empty net and overtime (0.94 of it on the power play), against Jacob Fowler (GSAx +0.30 per 60)",
+        "Projected 1.30 points in 19.6 minutes: 16.3 even strength, 3.3 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.11 from his own baseline)",
+        "UTA expected goals 3.11 before empty net and overtime (0.88 of it on the power play), against Jacob Fowler (GSAx +0.30 per 60)",
         "His share: 0.92 expected goals and 1.46 assists per 60 at even strength, 1.38 and 6.11 on the power play; on the ice for 3.1 team expected goals per 60",
         "Tonight's deployment: pp1: 62% of 284s team PP, plus part of his surplus",
         "Reached 1+ in 6 of his last 10 games (most recent first: 0, 2, 0, 0, 1, 1, 2, 0, 1, 2)",
-        "Hit in 70.5% of 20,000 simulated games",
-        "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
+        "Hit in 72.4% of 20,000 simulated games",
+        "Listed at draftkings at -310 for this rung; the price is not an input to the pick"
        ],
        "game": "MTL @ UTA",
        "game_id": 2026020435
       }
      ],
-     "chance": 0.4929,
-     "miss": 0.5071,
-     "fair_price": 103,
-     "lift": 1.033,
+     "chance": 0.4643,
+     "miss": 0.5356,
+     "fair_price": 115,
+     "lift": 1.038,
      "pairs": [
       {
        "a": "Vincent Trocheck 1+ shots on goal",
-       "b": "Anders Lee 1+ shots on goal",
-       "corr": 0.028
+       "b": "Barrett Hayton 1+ shots on goal",
+       "corr": 0.014
       },
       {
        "a": "Vincent Trocheck 1+ shots on goal",
-       "b": "Logan Cooley 1+ shots on goal",
-       "corr": 0.021
+       "b": "Kailer Yamamoto 1+ shots on goal",
+       "corr": 0.033
       },
       {
        "a": "Vincent Trocheck 1+ shots on goal",
        "b": "Clayton Keller 1+ points",
-       "corr": 0.049
+       "corr": 0.057
       },
       {
-       "a": "Anders Lee 1+ shots on goal",
-       "b": "Logan Cooley 1+ shots on goal",
+       "a": "Barrett Hayton 1+ shots on goal",
+       "b": "Kailer Yamamoto 1+ shots on goal",
        "corr": 0.021
       },
       {
-       "a": "Anders Lee 1+ shots on goal",
+       "a": "Barrett Hayton 1+ shots on goal",
        "b": "Clayton Keller 1+ points",
-       "corr": 0.017
+       "corr": 0.008
       },
       {
-       "a": "Logan Cooley 1+ shots on goal",
+       "a": "Kailer Yamamoto 1+ shots on goal",
        "b": "Clayton Keller 1+ points",
-       "corr": 0.043
+       "corr": 0.051
       }
      ],
      "markets": [
       "pts",
       "sog"
      ],
-     "book_price": -114,
+     "book_price": 113,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-11-30-MTL-UTA-sgp4",
      "game": "MTL @ UTA",
      "game_id": 2026020435,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T02:30:00Z"
     },
     {
@@ -10296,86 +10278,86 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.3489,
-       "prob_raw": 0.3406,
+       "prob": 0.3739,
+       "prob_raw": 0.3653,
        "cal_shift": 0.0369,
-       "price": 195.0,
+       "price": 150.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
-       "fair_price": 187,
+       "fair_price": 167,
        "rung_verified": true,
        "why": [
-        "Projected 0.41 goals in 17.4 minutes: 14.2 even strength, 3.1 power play, PP1, 0.1 penalty kill (line 2)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
-        "UTA expected goals 3.32 before empty net and overtime (0.94 of it on the power play), against Jacob Fowler (GSAx +0.30 per 60)",
+        "Projected 0.45 goals in 17.4 minutes: 14.2 even strength, 3.1 power play, PP1, 0.1 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.11 from his own baseline)",
+        "UTA expected goals 3.11 before empty net and overtime (0.88 of it on the power play), against Jacob Fowler (GSAx +0.30 per 60)",
         "His share: 0.86 expected goals and 0.94 assists per 60 at even strength, 2.22 and 3.49 on the power play; on the ice for 3.0 team expected goals per 60",
         "Finishing 1.08 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: pp1: 62% of 284s team PP, plus part of his surplus",
         "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)",
-        "Hit in 34.1% of 20,000 simulated games",
-        "Calibrated from graded legs: 34.1% raw reads 34.9% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+        "Hit in 36.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 36.5% raw reads 37.4% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
        ],
        "game": "MTL @ UTA",
        "game_id": 2026020435
       },
       {
-       "label": "Logan Cooley anytime goal scorer",
+       "label": "Clayton Keller anytime goal scorer",
        "kind": "prop",
        "market": "goals",
        "team": "UTA",
-       "player": "Logan Cooley",
-       "player_id": 8483431,
+       "player": "Clayton Keller",
+       "player_id": 8479343,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.3479,
-       "prob_raw": 0.3396,
+       "prob": 0.3283,
+       "prob_raw": 0.3202,
        "cal_shift": 0.0369,
-       "price": 155.0,
+       "price": 175.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
-       "fair_price": 187,
+       "fair_price": 205,
        "rung_verified": true,
        "why": [
-        "Projected 0.41 goals in 18.2 minutes: 14.3 even strength, 3.3 power play, PP1, 0.6 penalty kill (line 2)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
-        "UTA expected goals 3.32 before empty net and overtime (0.94 of it on the power play), against Jacob Fowler (GSAx +0.30 per 60)",
-        "His share: 0.85 expected goals and 1.12 assists per 60 at even strength, 1.83 and 4.15 on the power play; on the ice for 3.2 team expected goals per 60",
-        "Finishing 1.14 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: f2 tonight, usually f1 minutes: -58s EV, pp1: 62% of 284s team PP, plus part of his surplus",
-        "Reached 1+ in 4 of his last 10 games (most recent first: 2, 0, 1, 0, 1, 0, 0, 0, 3, 0)",
-        "Hit in 34.0% of 20,000 simulated games",
-        "Calibrated from graded legs: 34.0% raw reads 34.8% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+        "Projected 0.38 goals in 19.6 minutes: 16.3 even strength, 3.3 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.11 from his own baseline)",
+        "UTA expected goals 3.11 before empty net and overtime (0.88 of it on the power play), against Jacob Fowler (GSAx +0.30 per 60)",
+        "His share: 0.92 expected goals and 1.46 assists per 60 at even strength, 1.38 and 6.11 on the power play; on the ice for 3.1 team expected goals per 60",
+        "Finishing 0.97 goals per expected goal (shrunk hard toward 1.00)",
+        "Tonight's deployment: pp1: 62% of 284s team PP, plus part of his surplus",
+        "Reached 1+ in 2 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 1)",
+        "Hit in 32.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 32.0% raw reads 32.8% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
        ],
        "game": "MTL @ UTA",
        "game_id": 2026020435
       }
      ],
-     "chance": 0.1231,
-     "miss": 0.877,
-     "fair_price": 713,
-     "lift": 1.014,
+     "chance": 0.1227,
+     "miss": 0.8773,
+     "fair_price": 715,
+     "lift": 1.0,
      "pairs": [
       {
        "a": "Dylan Guenther anytime goal scorer",
-       "b": "Logan Cooley anytime goal scorer",
-       "corr": 0.007
+       "b": "Clayton Keller anytime goal scorer",
+       "corr": -0.0
       }
      ],
      "markets": [
       "goals"
      ],
-     "book_price": 652,
+     "book_price": 588,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-11-30-MTL-UTA-atg",
      "game": "MTL @ UTA",
      "game_id": 2026020435,
-     "made_at": "2026-11-30T17:46:40+00:00",
+     "made_at": "2026-11-30T19:43:34+00:00",
      "start_utc": "2026-12-01T02:30:00Z"
     }
    ],
@@ -10390,94 +10372,60 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8793,
-     "prob_raw": 0.8931,
+     "prob": 0.8882,
+     "prob_raw": 0.9011,
      "cal_shift": -0.1372,
-     "price": -800.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -729,
+     "fair_price": -794,
      "rung_verified": true,
      "why": [
-      "Projected 2.24 shots on goal in 20.6 minutes: 16.1 even strength, 2.8 power play, PP1, 1.6 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
+      "Projected 2.30 shots on goal in 20.6 minutes: 16.1 even strength, 2.8 power play, PP1, 1.6 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
       "His rates per 60 minutes: 5.4 at even strength, 11.9 on the power play, 3.0 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.03",
+      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 168s until lines are confirmed",
       "Reached 1+ in 10 of his last 10 games (most recent first: 4, 2, 2, 3, 1, 3, 4, 4, 2, 1)",
-      "Script: UTA project for 28.9 shots on goal against MTL",
-      "Hit in 89.3% of 20,000 simulated games",
-      "Calibrated from graded legs: 89.3% raw reads 87.9% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+      "Script: UTA project for 29.0 shots on goal against MTL",
+      "Hit in 90.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 90.1% raw reads 88.8% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
     },
     {
-     "label": "Anders Lee 1+ shots on goal",
+     "label": "Barrett Hayton 1+ shots on goal",
      "kind": "prop",
      "market": "sog",
      "team": "UTA",
-     "player": "Anders Lee",
-     "player_id": 8475314,
+     "player": "Barrett Hayton",
+     "player_id": 8480849,
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8787,
-     "prob_raw": 0.8926,
+     "prob": 0.856,
+     "prob_raw": 0.8721,
      "cal_shift": -0.1372,
-     "price": -1000.0,
+     "price": -650.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -724,
+     "fair_price": -594,
      "rung_verified": true,
      "why": [
-      "Projected 2.28 shots on goal in 14.7 minutes: 13.8 even strength, 0.9 power play, PP2, 0.0 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-      "His rates per 60 minutes: 8.5 at even strength, 12.7 on the power play, 3.5 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.03",
-      "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 54s until lines are confirmed",
-      "Reached 1+ in 10 of his last 10 games (most recent first: 5, 4, 5, 2, 3, 4, 1, 3, 1, 1)",
-      "Script: UTA project for 28.9 shots on goal against MTL",
-      "Hit in 89.3% of 20,000 simulated games",
-      "Calibrated from graded legs: 89.3% raw reads 87.9% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
-     ],
-     "game": null,
-     "game_id": null
-    },
-    {
-     "label": "Logan Cooley 1+ shots on goal",
-     "kind": "prop",
-     "market": "sog",
-     "team": "UTA",
-     "player": "Logan Cooley",
-     "player_id": 8483431,
-     "rung": 1,
-     "side": null,
-     "line": null,
-     "prob": 0.875,
-     "prob_raw": 0.8892,
-     "cal_shift": -0.1372,
-     "price": -1000.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_reason": null,
-     "fair_price": -700,
-     "rung_verified": true,
-     "why": [
-      "Projected 2.09 shots on goal in 18.2 minutes: 14.3 even strength, 3.3 power play, PP1, 0.6 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-      "His rates per 60 minutes: 5.9 at even strength, 8.5 on the power play, 2.9 shorthanded (25 games this season, shrunk toward his position's rate)",
-      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.03",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -58s EV, pp1: 62% of 284s team PP, plus part of his surplus",
-      "Reached 1+ in 9 of his last 10 games (most recent first: 4, 1, 2, 1, 1, 3, 0, 2, 3, 3)",
-      "Script: UTA project for 28.9 shots on goal against MTL",
-      "Hit in 88.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 88.9% raw reads 87.5% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+      "Projected 2.10 shots on goal in 15.2 minutes: 13.3 even strength, 1.5 power play, PP2, 0.5 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.3 at even strength, 10.9 on the power play, 3.3 shorthanded (28 games this season, shrunk toward his position's rate)",
+      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
+      "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 91s until lines are confirmed",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 4, 4, 1, 4, 2, 2, 3, 2, 1, 1)",
+      "Script: UTA project for 29.0 shots on goal against MTL",
+      "Hit in 87.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.2% raw reads 85.6% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -10492,26 +10440,60 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8093,
-     "prob_raw": 0.8296,
+     "prob": 0.8194,
+     "prob_raw": 0.8388,
      "cal_shift": -0.1372,
-     "price": -525.0,
+     "price": -500.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -424,
+     "fair_price": -454,
      "rung_verified": true,
      "why": [
-      "Projected 1.79 shots on goal in 15.9 minutes: 13.2 even strength, 0.1 power play, 2.6 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
+      "Projected 1.81 shots on goal in 15.9 minutes: 13.2 even strength, 0.1 power play, 2.6 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
       "His rates per 60 minutes: 6.8 at even strength, 10.9 on the power play, 3.5 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.03",
+      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
       "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed",
       "Reached 1+ in 10 of his last 10 games (most recent first: 1, 2, 1, 3, 1, 2, 4, 2, 4, 1)",
-      "Script: UTA project for 28.9 shots on goal against MTL",
-      "Hit in 83.0% of 20,000 simulated games",
-      "Calibrated from graded legs: 83.0% raw reads 80.9% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+      "Script: UTA project for 29.0 shots on goal against MTL",
+      "Hit in 83.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 83.9% raw reads 81.9% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Kailer Yamamoto 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "UTA",
+     "player": "Kailer Yamamoto",
+     "player_id": 8479977,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8125,
+     "prob_raw": 0.8325,
+     "cal_shift": -0.1372,
+     "price": -390.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -433,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.75 shots on goal in 15.8 minutes: 13.4 even strength, 2.0 power play, PP2, 0.4 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+      "His rates per 60 minutes: 5.6 at even strength, 9.4 on the power play, 3.5 shorthanded (19 games this season, shrunk toward his position's rate)",
+      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -30s EV, pp2: 38% of 284s team PP, plus part of his surplus",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 2, 4, 2, 1, 0)",
+      "Script: UTA project for 29.0 shots on goal against MTL",
+      "Hit in 83.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 83.2% raw reads 81.2% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -10526,25 +10508,25 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.7817,
-     "prob_raw": 0.8042,
+     "prob": 0.8108,
+     "prob_raw": 0.831,
      "cal_shift": -0.1372,
      "price": -700.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -358,
+     "fair_price": -429,
      "rung_verified": true,
      "why": [
-      "Projected 1.73 shots on goal in 21.7 minutes: 18.7 even strength, 0.1 power play, 2.9 penalty kill (pair 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
+      "Projected 1.89 shots on goal in 22.4 minutes: 19.1 even strength, 0.4 power play, PP2, 2.9 penalty kill (pair 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
       "His rates per 60 minutes: 5.2 at even strength, 8.5 on the power play, 0.9 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.03",
-      "Tonight's deployment: d2 tonight, usually d1 minutes: -21s EV",
+      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
+      "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 27s until lines are confirmed",
       "Reached 1+ in 6 of his last 10 games (most recent first: 2, 4, 0, 5, 1, 0, 3, 0, 4, 0)",
-      "Script: UTA project for 28.9 shots on goal against MTL",
-      "Hit in 80.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 80.4% raw reads 78.2% (this market's graded legs hit under the model's call)",
+      "Script: UTA project for 29.0 shots on goal against MTL",
+      "Hit in 83.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 83.1% raw reads 81.1% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -10560,24 +10542,58 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.7054,
-     "prob_raw": 0.7054,
+     "prob": 0.7242,
+     "prob_raw": 0.7242,
      "cal_shift": 0.0,
-     "price": -265.0,
+     "price": -310.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
-     "fair_price": -239,
+     "fair_price": -263,
      "rung_verified": true,
      "why": [
-      "Projected 1.23 points in 19.6 minutes: 16.3 even strength, 3.3 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
-      "UTA expected goals 3.32 before empty net and overtime (0.94 of it on the power play), against Jacob Fowler (GSAx +0.30 per 60)",
+      "Projected 1.30 points in 19.6 minutes: 16.3 even strength, 3.3 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.11 from his own baseline)",
+      "UTA expected goals 3.11 before empty net and overtime (0.88 of it on the power play), against Jacob Fowler (GSAx +0.30 per 60)",
       "His share: 0.92 expected goals and 1.46 assists per 60 at even strength, 1.38 and 6.11 on the power play; on the ice for 3.1 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 284s team PP, plus part of his surplus",
       "Reached 1+ in 6 of his last 10 games (most recent first: 0, 2, 0, 0, 1, 1, 2, 0, 1, 2)",
-      "Hit in 70.5% of 20,000 simulated games",
-      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
+      "Hit in 72.4% of 20,000 simulated games",
+      "Listed at draftkings at -310 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Dylan Guenther 2+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "UTA",
+     "player": "Dylan Guenther",
+     "player_id": 8482699,
+     "rung": 2,
+     "side": null,
+     "line": null,
+     "prob": 0.7067,
+     "prob_raw": 0.7342,
+     "cal_shift": -0.1372,
+     "price": -360.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -241,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.81 shots on goal in 17.4 minutes: 14.2 even strength, 3.1 power play, PP1, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+      "His rates per 60 minutes: 8.0 at even strength, 13.4 on the power play, 3.7 shorthanded (22 games this season, shrunk toward his position's rate)",
+      "Adjustments: MTL shots allowed index x0.99; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
+      "Tonight's deployment: pp1: 62% of 284s team PP, plus part of his surplus",
+      "Reached 2+ in 6 of his last 10 games (most recent first: 1, 2, 3, 3, 0, 1, 2, 4, 0, 4)",
+      "Script: UTA project for 29.0 shots on goal against MTL",
+      "Hit in 73.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 73.4% raw reads 70.7% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -10585,63 +10601,228 @@
    ],
    "removed": [
     {
-     "label": "Anders Lee 1+ points",
-     "p": 0.4835,
+     "label": "Nick DeSimone 2+ shots on goal",
+     "p": 0.1833,
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Anders Lee 2+ points",
-     "p": 0.1426,
+     "label": "Nick DeSimone 3+ shots on goal",
+     "p": 0.0527,
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Anders Lee 1+ assists",
-     "p": 0.3081,
+     "label": "Nick DeSimone 4+ shots on goal",
+     "p": 0.0143,
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Anders Lee 2+ assists",
-     "p": 0.0536,
+     "label": "Nick DeSimone 5+ shots on goal",
+     "p": 0.0038,
      "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 1+ points",
+     "p": 0.1406,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 2+ points",
+     "p": 0.0106,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 1+ assists",
+     "p": 0.1009,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 2+ assists",
+     "p": 0.006,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 1+ hits",
+     "p": 0.4264,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 2+ hits",
+     "p": 0.1139,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 3+ hits",
+     "p": 0.0251,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 4+ hits",
+     "p": 0.0044,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 5+ hits",
+     "p": 0.001,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 1+ blocked shots",
+     "p": 0.5446,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 2+ blocked shots",
+     "p": 0.2219,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 3+ blocked shots",
+     "p": 0.0785,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 4+ blocked shots",
+     "p": 0.0259,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Nick DeSimone 1+ goals",
+     "p": 0.0453,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Liam O'Brien 2+ shots on goal",
+     "p": 0.1923,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 3+ shots on goal",
+     "p": 0.0575,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 4+ shots on goal",
+     "p": 0.0147,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 5+ shots on goal",
+     "p": 0.0035,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 1+ points",
+     "p": 0.179,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 2+ points",
+     "p": 0.0168,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 1+ assists",
+     "p": 0.0788,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 2+ assists",
+     "p": 0.0029,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 1+ hits",
+     "p": 0.8943,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 2+ hits",
+     "p": 0.6914,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 3+ hits",
+     "p": 0.4659,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 4+ hits",
+     "p": 0.2872,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 5+ hits",
+     "p": 0.1588,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 1+ blocked shots",
+     "p": 0.333,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 2+ blocked shots",
+     "p": 0.077,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 3+ blocked shots",
+     "p": 0.015,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 4+ blocked shots",
+     "p": 0.0022,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Liam O'Brien 1+ goals",
+     "p": 0.1128,
+     "reason": "line-mate is a game-time decision"
+    },
+    {
+     "label": "Anders Lee 1+ shots on goal",
+     "p": 0.8853,
+     "reason": "priced shorter than -1000: adds nothing to a slip's price"
     },
     {
      "label": "Anders Lee 1+ hits",
-     "p": 0.658,
+     "p": 0.6546,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Anders Lee 2+ hits",
-     "p": 0.3153,
+     "p": 0.3175,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Anders Lee 3+ hits",
-     "p": 0.1232,
+     "p": 0.1239,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Anders Lee 4+ hits",
-     "p": 0.0398,
+     "p": 0.0387,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Anders Lee 5+ hits",
-     "p": 0.011,
+     "p": 0.0114,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Anders Lee 1+ blocked shots",
-     "p": 0.3532,
+     "p": 0.3494,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Anders Lee 2+ blocked shots",
-     "p": 0.0885,
+     "p": 0.0896,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Anders Lee 3+ blocked shots",
-     "p": 0.0186,
+     "p": 0.0198,
      "reason": "rung not on the book's ladder"
     },
     {
@@ -10651,247 +10832,80 @@
     },
     {
      "label": "Vincent Trocheck 1+ hits",
-     "p": 0.8903,
+     "p": 0.892,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Vincent Trocheck 2+ hits",
-     "p": 0.6874,
+     "p": 0.6942,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Vincent Trocheck 3+ hits",
-     "p": 0.4631,
+     "p": 0.4691,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Vincent Trocheck 4+ hits",
-     "p": 0.2791,
+     "p": 0.2831,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Vincent Trocheck 5+ hits",
-     "p": 0.1522,
+     "p": 0.157,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Vincent Trocheck 1+ blocked shots",
-     "p": 0.5044,
+     "p": 0.5013,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Vincent Trocheck 2+ blocked shots",
-     "p": 0.1892,
+     "p": 0.1922,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Vincent Trocheck 3+ blocked shots",
-     "p": 0.064,
+     "p": 0.0622,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Vincent Trocheck 4+ blocked shots",
-     "p": 0.019,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "MacKenzie Weegar 1+ points",
-     "p": 0.2722,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "MacKenzie Weegar 2+ points",
-     "p": 0.0418,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "MacKenzie Weegar 1+ assists",
-     "p": 0.2157,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "MacKenzie Weegar 2+ assists",
-     "p": 0.0261,
+     "p": 0.0188,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "MacKenzie Weegar 1+ hits",
-     "p": 0.8582,
+     "p": 0.8657,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "MacKenzie Weegar 2+ hits",
-     "p": 0.6219,
+     "p": 0.63,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "MacKenzie Weegar 3+ hits",
-     "p": 0.3851,
+     "p": 0.3948,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "MacKenzie Weegar 4+ hits",
-     "p": 0.2096,
+     "p": 0.2188,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "MacKenzie Weegar 5+ hits",
-     "p": 0.1039,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "MacKenzie Weegar 1+ blocked shots",
-     "p": 0.8548,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "MacKenzie Weegar 2+ blocked shots",
-     "p": 0.6349,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "MacKenzie Weegar 3+ blocked shots",
-     "p": 0.4294,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "MacKenzie Weegar 4+ blocked shots",
-     "p": 0.2726,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Lawson Crouse 1+ hits",
-     "p": 0.8779,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Lawson Crouse 2+ hits",
-     "p": 0.658,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Lawson Crouse 3+ hits",
-     "p": 0.4296,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Lawson Crouse 4+ hits",
-     "p": 0.2502,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Lawson Crouse 5+ hits",
-     "p": 0.1331,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Lawson Crouse 1+ blocked shots",
-     "p": 0.5222,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Lawson Crouse 2+ blocked shots",
-     "p": 0.1983,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Lawson Crouse 3+ blocked shots",
-     "p": 0.0678,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Lawson Crouse 4+ blocked shots",
-     "p": 0.021,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 2+ shots on goal",
-     "p": 0.2424,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 3+ shots on goal",
-     "p": 0.0799,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 4+ shots on goal",
-     "p": 0.0248,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 5+ shots on goal",
-     "p": 0.0072,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 1+ points",
-     "p": 0.2948,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 2+ points",
-     "p": 0.0469,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 1+ assists",
-     "p": 0.2026,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 2+ assists",
-     "p": 0.0214,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 1+ hits",
-     "p": 0.4604,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 2+ hits",
-     "p": 0.133,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 3+ hits",
-     "p": 0.031,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 4+ hits",
-     "p": 0.0059,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 5+ hits",
-     "p": 0.0011,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 1+ blocked shots",
-     "p": 0.4948,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 2+ blocked shots",
-     "p": 0.183,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Kevin Stenlund 3+ blocked shots",
-     "p": 0.0573,
+     "p": 0.1121,
      "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 520,
+   "removed_count": 490,
    "notes": [
-    "UTA starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
-    "UTA lines are stale: legs that depend on it are re-run once it is confirmed",
-    "MTL lines are stale: legs that depend on it are re-run once it is confirmed",
-    "no 6-leg slip: 6 floor rungs passed the gates, or no combination reached the 12% joint floor",
-    "no 8-leg slip: 6 floor rungs passed the gates, or no combination reached the 6% joint floor"
+    "UTA starting goalie is likely: legs that depend on it are re-run once it is confirmed",
+    "no 6-leg slip: 7 floor rungs passed the gates, or no combination reached the 12% joint floor",
+    "no 8-leg slip: 7 floor rungs passed the gates, or no combination reached the 6% joint floor"
    ],
    "projections": [
     {
@@ -10903,30 +10917,30 @@
      "line": "d1",
      "pp": "pp1",
      "notes": "pp1: 62% of 295s team PP, plus part of his surplus",
-     "sog": 1.83,
-     "pts": 0.74,
-     "goals": 0.13,
-     "ast": 0.61,
+     "sog": 1.82,
+     "pts": 0.69,
+     "goals": 0.12,
+     "ast": 0.57,
      "hits": 0.49,
-     "blk": 2.04,
-     "atg": 0.122
+     "blk": 2.03,
+     "atg": 0.1158
     },
     {
      "player_id": 8477346,
      "player": "MacKenzie Weegar",
      "team": "UTA",
      "pos": "D",
-     "toi_min": 21.7,
-     "line": "d2",
-     "pp": null,
-     "notes": "d2 tonight, usually d1 minutes: -21s EV",
-     "sog": 1.73,
-     "pts": 0.32,
-     "goals": 0.07,
-     "ast": 0.24,
-     "hits": 2.19,
-     "blk": 2.57,
-     "atg": 0.0714
+     "toi_min": 22.4,
+     "line": "d1",
+     "pp": "pp2",
+     "notes": "pp2 on the projected lines: power-play time kept at his usual 27s until lines are confirmed",
+     "sog": 1.89,
+     "pts": 0.37,
+     "goals": 0.09,
+     "ast": 0.29,
+     "hits": 2.24,
+     "blk": 2.59,
+     "atg": 0.0823
     },
     {
      "player_id": 8480865,
@@ -10937,13 +10951,13 @@
      "line": "d2",
      "pp": "pp2",
      "notes": "pp2 on the projected lines: power-play time kept at his usual 83s until lines are confirmed",
-     "sog": 1.63,
-     "pts": 0.38,
+     "sog": 1.65,
+     "pts": 0.36,
      "goals": 0.09,
-     "ast": 0.29,
-     "hits": 1.0,
-     "blk": 1.98,
-     "atg": 0.0887
+     "ast": 0.27,
+     "hits": 0.99,
+     "blk": 2.0,
+     "atg": 0.0854
     },
     {
      "player_id": 8476389,
@@ -10954,13 +10968,13 @@
      "line": "f1",
      "pp": "pp1",
      "notes": "pp1 on the projected lines: power-play time kept at his usual 168s until lines are confirmed",
-     "sog": 2.24,
-     "pts": 0.98,
-     "goals": 0.35,
-     "ast": 0.63,
-     "hits": 2.54,
+     "sog": 2.3,
+     "pts": 1.06,
+     "goals": 0.38,
+     "ast": 0.68,
+     "hits": 2.56,
      "blk": 0.78,
-     "atg": 0.2959
+     "atg": 0.317
     },
     {
      "player_id": 8478851,
@@ -10971,13 +10985,13 @@
      "line": "d3",
      "pp": null,
      "notes": "",
-     "sog": 0.74,
-     "pts": 0.22,
+     "sog": 0.73,
+     "pts": 0.21,
      "goals": 0.04,
-     "ast": 0.18,
-     "hits": 0.82,
+     "ast": 0.17,
+     "hits": 0.81,
      "blk": 2.2,
-     "atg": 0.0353
+     "atg": 0.0374
     },
     {
      "player_id": 8479369,
@@ -10985,16 +10999,16 @@
      "team": "UTA",
      "pos": "D",
      "toi_min": 19.9,
-     "line": "d1",
+     "line": "d2",
      "pp": null,
-     "notes": "d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.15,
+     "notes": "",
+     "sog": 1.19,
      "pts": 0.28,
      "goals": 0.06,
      "ast": 0.22,
      "hits": 1.24,
-     "blk": 1.8,
-     "atg": 0.0579
+     "blk": 1.84,
+     "atg": 0.0612
     },
     {
      "player_id": 8480018,
@@ -11005,13 +11019,13 @@
      "line": "f1",
      "pp": "pp1",
      "notes": "pp1: 62% of 295s team PP, plus part of his surplus",
-     "sog": 2.15,
-     "pts": 0.88,
+     "sog": 2.14,
+     "pts": 0.85,
      "goals": 0.31,
-     "ast": 0.57,
-     "hits": 1.08,
-     "blk": 0.69,
-     "atg": 0.2676
+     "ast": 0.54,
+     "hits": 1.09,
+     "blk": 0.71,
+     "atg": 0.2636
     },
     {
      "player_id": 8477946,
@@ -11022,13 +11036,13 @@
      "line": "f2",
      "pp": "pp1",
      "notes": "f2 tonight, usually f1 minutes: -58s EV, pp1: 62% of 295s team PP, plus part of his surplus",
-     "sog": 2.64,
-     "pts": 0.78,
-     "goals": 0.32,
-     "ast": 0.46,
-     "hits": 0.72,
-     "blk": 0.58,
-     "atg": 0.2717
+     "sog": 2.65,
+     "pts": 0.73,
+     "goals": 0.31,
+     "ast": 0.42,
+     "hits": 0.71,
+     "blk": 0.59,
+     "atg": 0.267
     },
     {
      "player_id": 8479343,
@@ -11039,30 +11053,30 @@
      "line": "f1",
      "pp": "pp1",
      "notes": "pp1: 62% of 284s team PP, plus part of his surplus",
-     "sog": 2.71,
-     "pts": 1.23,
-     "goals": 0.35,
-     "ast": 0.88,
-     "hits": 0.28,
+     "sog": 2.8,
+     "pts": 1.3,
+     "goals": 0.38,
+     "ast": 0.92,
+     "hits": 0.29,
      "blk": 0.47,
-     "atg": 0.2994
+     "atg": 0.3202
     },
     {
      "player_id": 8484386,
      "player": "Dmitri Simashev",
      "team": "UTA",
      "pos": "D",
-     "toi_min": 19.3,
+     "toi_min": 19.4,
      "line": "d2",
-     "pp": null,
-     "notes": "d2 on the projected lines, usually d3: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.2,
-     "pts": 0.23,
+     "pp": "pp2",
+     "notes": "d2 on the projected lines, usually d3: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 4s until lines are confirmed",
+     "sog": 1.26,
+     "pts": 0.25,
      "goals": 0.08,
-     "ast": 0.16,
-     "hits": 1.21,
+     "ast": 0.17,
+     "hits": 1.23,
      "blk": 1.24,
-     "atg": 0.0726
+     "atg": 0.0783
     },
     {
      "player_id": 8481540,
@@ -11073,30 +11087,13 @@
      "line": "f2",
      "pp": "pp1",
      "notes": "pp1: 62% of 295s team PP, plus part of his surplus",
-     "sog": 2.7,
-     "pts": 0.78,
-     "goals": 0.37,
-     "ast": 0.41,
+     "sog": 2.69,
+     "pts": 0.72,
+     "goals": 0.34,
+     "ast": 0.38,
      "hits": 0.83,
      "blk": 0.25,
-     "atg": 0.31
-    },
-    {
-     "player_id": 8483431,
-     "player": "Logan Cooley",
-     "team": "UTA",
-     "pos": "F",
-     "toi_min": 18.2,
-     "line": "f2",
-     "pp": "pp1",
-     "notes": "f2 tonight, usually f1 minutes: -58s EV, pp1: 62% of 284s team PP, plus part of his surplus",
-     "sog": 2.09,
-     "pts": 1.05,
-     "goals": 0.41,
-     "ast": 0.63,
-     "hits": 1.18,
-     "blk": 0.58,
-     "atg": 0.3396
+     "atg": 0.2919
     },
     {
      "player_id": 8483515,
@@ -11107,13 +11104,13 @@
      "line": "f2",
      "pp": "pp1",
      "notes": "f2 tonight, usually f1 minutes: -58s EV, pp1: 62% of 295s team PP, plus part of his surplus",
-     "sog": 1.96,
-     "pts": 0.73,
-     "goals": 0.28,
-     "ast": 0.45,
-     "hits": 1.23,
-     "blk": 1.0,
-     "atg": 0.2418
+     "sog": 1.94,
+     "pts": 0.69,
+     "goals": 0.27,
+     "ast": 0.42,
+     "hits": 1.22,
+     "blk": 0.99,
+     "atg": 0.2369
     },
     {
      "player_id": 8482699,
@@ -11124,13 +11121,13 @@
      "line": "f2",
      "pp": "pp1",
      "notes": "pp1: 62% of 284s team PP, plus part of his surplus",
-     "sog": 2.74,
-     "pts": 0.96,
-     "goals": 0.41,
-     "ast": 0.55,
-     "hits": 0.91,
+     "sog": 2.81,
+     "pts": 1.01,
+     "goals": 0.45,
+     "ast": 0.56,
+     "hits": 0.94,
      "blk": 0.38,
-     "atg": 0.3406
+     "atg": 0.3653
     },
     {
      "player_id": 8481618,
@@ -11141,13 +11138,13 @@
      "line": "f1",
      "pp": "pp2",
      "notes": "f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 102s until lines are confirmed",
-     "sog": 1.48,
-     "pts": 0.5,
-     "goals": 0.22,
-     "ast": 0.27,
-     "hits": 1.11,
+     "sog": 1.47,
+     "pts": 0.48,
+     "goals": 0.21,
+     "ast": 0.26,
+     "hits": 1.12,
      "blk": 0.73,
-     "atg": 0.1979
+     "atg": 0.1925
     },
     {
      "player_id": 8478133,
@@ -11155,16 +11152,16 @@
      "team": "MTL",
      "pos": "F",
      "toi_min": 16.4,
-     "line": "f1",
+     "line": "f3",
      "pp": null,
-     "notes": "f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.13,
-     "pts": 0.37,
-     "goals": 0.14,
-     "ast": 0.23,
-     "hits": 1.07,
-     "blk": 0.71,
-     "atg": 0.1285
+     "notes": "",
+     "sog": 1.11,
+     "pts": 0.33,
+     "goals": 0.13,
+     "ast": 0.2,
+     "hits": 1.08,
+     "blk": 0.72,
+     "atg": 0.1225
     },
     {
      "player_id": 8476479,
@@ -11175,13 +11172,13 @@
      "line": "f3",
      "pp": null,
      "notes": "f3 tonight, usually f2 minutes: -37s EV",
-     "sog": 1.31,
-     "pts": 0.3,
+     "sog": 1.3,
+     "pts": 0.28,
      "goals": 0.12,
-     "ast": 0.18,
-     "hits": 0.94,
+     "ast": 0.17,
+     "hits": 0.92,
      "blk": 0.63,
-     "atg": 0.1142
+     "atg": 0.1094
     },
     {
      "player_id": 8478474,
@@ -11192,13 +11189,13 @@
      "line": "f1",
      "pp": null,
      "notes": "f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.79,
-     "pts": 0.5,
-     "goals": 0.23,
+     "sog": 1.81,
+     "pts": 0.51,
+     "goals": 0.24,
      "ast": 0.27,
-     "hits": 2.38,
-     "blk": 0.82,
-     "atg": 0.2079
+     "hits": 2.4,
+     "blk": 0.81,
+     "atg": 0.215
     },
     {
      "player_id": 8479977,
@@ -11209,13 +11206,13 @@
      "line": "f3",
      "pp": "pp2",
      "notes": "f3 tonight, usually f2 minutes: -30s EV, pp2: 38% of 284s team PP, plus part of his surplus",
-     "sog": 1.72,
-     "pts": 0.7,
-     "goals": 0.27,
-     "ast": 0.44,
+     "sog": 1.75,
+     "pts": 0.74,
+     "goals": 0.29,
+     "ast": 0.45,
      "hits": 1.16,
      "blk": 0.52,
-     "atg": 0.2356
+     "atg": 0.2498
     },
     {
      "player_id": 8481708,
@@ -11223,16 +11220,16 @@
      "team": "UTA",
      "pos": "D",
      "toi_min": 15.5,
-     "line": "d3",
-     "pp": "pp2",
-     "notes": "pp2 on the projected lines: power-play time kept at his usual 54s until lines are confirmed",
-     "sog": 1.34,
-     "pts": 0.3,
-     "goals": 0.08,
-     "ast": 0.22,
-     "hits": 0.54,
+     "line": "d1",
+     "pp": "pp1",
+     "notes": "d1 on the projected lines, usually d3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 54s until lines are confirmed",
+     "sog": 1.39,
+     "pts": 0.36,
+     "goals": 0.09,
+     "ast": 0.28,
+     "hits": 0.55,
      "blk": 1.07,
-     "atg": 0.0766
+     "atg": 0.083
     },
     {
      "player_id": 8480849,
@@ -11240,16 +11237,33 @@
      "team": "UTA",
      "pos": "F",
      "toi_min": 15.2,
-     "line": "f3",
+     "line": "f2",
      "pp": "pp2",
-     "notes": "pp2 on the projected lines: power-play time kept at his usual 91s until lines are confirmed",
-     "sog": 2.03,
-     "pts": 0.6,
-     "goals": 0.26,
-     "ast": 0.34,
+     "notes": "f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 91s until lines are confirmed",
+     "sog": 2.1,
+     "pts": 0.65,
+     "goals": 0.27,
+     "ast": 0.38,
      "hits": 0.39,
      "blk": 0.53,
-     "atg": 0.2286
+     "atg": 0.2394
+    },
+    {
+     "player_id": 8484984,
+     "player": "Ivan Demidov",
+     "team": "MTL",
+     "pos": "F",
+     "toi_min": 15.0,
+     "line": "f1",
+     "pp": "pp2",
+     "notes": "f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2: 38% of 295s team PP, plus part of his surplus",
+     "sog": 1.51,
+     "pts": 0.58,
+     "goals": 0.19,
+     "ast": 0.39,
+     "hits": 0.56,
+     "blk": 0.37,
+     "atg": 0.1696
     },
     {
      "player_id": 8475314,
@@ -11258,15 +11272,15 @@
      "pos": "F",
      "toi_min": 14.7,
      "line": "f2",
-     "pp": "pp2",
-     "notes": "pp2 on the projected lines: power-play time kept at his usual 54s until lines are confirmed",
-     "sog": 2.28,
-     "pts": 0.66,
-     "goals": 0.29,
-     "ast": 0.37,
+     "pp": "pp1",
+     "notes": "pp1 on the projected lines: power-play time kept at his usual 54s until lines are confirmed",
+     "sog": 2.35,
+     "pts": 0.7,
+     "goals": 0.31,
+     "ast": 0.4,
      "hits": 1.1,
      "blk": 0.46,
-     "atg": 0.253
+     "atg": 0.2652
     },
     {
      "player_id": 8480074,
@@ -11277,30 +11291,13 @@
      "line": "f3",
      "pp": "pp2",
      "notes": "pp2 on the projected lines: power-play time kept at his usual 110s until lines are confirmed",
-     "sog": 1.73,
-     "pts": 0.4,
+     "sog": 1.75,
+     "pts": 0.38,
      "goals": 0.17,
-     "ast": 0.23,
-     "hits": 1.27,
-     "blk": 0.45,
-     "atg": 0.1586
-    },
-    {
-     "player_id": 8482737,
-     "player": "Zachary Bolduc",
-     "team": "MTL",
-     "pos": "F",
-     "toi_min": 14.7,
-     "line": "f3",
-     "pp": "pp2",
-     "notes": "f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp2: 38% of 295s team PP, plus part of his surplus",
-     "sog": 1.44,
-     "pts": 0.39,
-     "goals": 0.18,
      "ast": 0.21,
-     "hits": 1.97,
-     "blk": 0.53,
-     "atg": 0.1653
+     "hits": 1.25,
+     "blk": 0.45,
+     "atg": 0.1532
     },
     {
      "player_id": 8478831,
@@ -11311,13 +11308,13 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 1.05,
-     "pts": 0.35,
+     "sog": 1.1,
+     "pts": 0.33,
      "goals": 0.12,
-     "ast": 0.23,
+     "ast": 0.2,
      "hits": 0.6,
      "blk": 0.76,
-     "atg": 0.1149
+     "atg": 0.1179
     },
     {
      "player_id": 8482964,
@@ -11329,12 +11326,29 @@
      "pp": null,
      "notes": "",
      "sog": 0.81,
-     "pts": 0.15,
+     "pts": 0.14,
      "goals": 0.05,
-     "ast": 0.1,
-     "hits": 2.85,
+     "ast": 0.09,
+     "hits": 2.87,
+     "blk": 0.89,
+     "atg": 0.0469
+    },
+    {
+     "player_id": 8480084,
+     "player": "Nick DeSimone",
+     "team": "UTA",
+     "pos": "D",
+     "toi_min": 13.4,
+     "line": "d3",
+     "pp": null,
+     "notes": "",
+     "sog": 0.85,
+     "pts": 0.15,
+     "goals": 0.04,
+     "ast": 0.11,
+     "hits": 0.54,
      "blk": 0.88,
-     "atg": 0.0494
+     "atg": 0.0437
     },
     {
      "player_id": 8480855,
@@ -11345,13 +11359,13 @@
      "line": "f3",
      "pp": null,
      "notes": "f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.29,
+     "sog": 1.34,
      "pts": 0.41,
      "goals": 0.17,
      "ast": 0.24,
-     "hits": 3.25,
+     "hits": 3.27,
      "blk": 0.64,
-     "atg": 0.1543
+     "atg": 0.1595
     },
     {
      "player_id": 8485010,
@@ -11362,13 +11376,13 @@
      "line": "d3",
      "pp": null,
      "notes": "",
-     "sog": 0.94,
+     "sog": 0.96,
      "pts": 0.19,
-     "goals": 0.04,
+     "goals": 0.05,
      "ast": 0.15,
-     "hits": 0.62,
-     "blk": 0.82,
-     "atg": 0.0428
+     "hits": 0.63,
+     "blk": 0.83,
+     "atg": 0.0453
     },
     {
      "player_id": 8484220,
@@ -11382,10 +11396,10 @@
      "sog": 0.91,
      "pts": 0.15,
      "goals": 0.04,
-     "ast": 0.11,
-     "hits": 1.11,
-     "blk": 0.88,
-     "atg": 0.0399
+     "ast": 0.1,
+     "hits": 1.13,
+     "blk": 0.86,
+     "atg": 0.0401
     },
     {
      "player_id": 8483686,
@@ -11396,13 +11410,13 @@
      "line": "d2",
      "pp": null,
      "notes": "d2 on the projected lines, usually d3: minutes kept at his usual role until lines are confirmed",
-     "sog": 0.77,
-     "pts": 0.12,
+     "sog": 0.76,
+     "pts": 0.11,
      "goals": 0.04,
-     "ast": 0.08,
-     "hits": 0.4,
-     "blk": 0.65,
-     "atg": 0.0393
+     "ast": 0.07,
+     "hits": 0.39,
+     "blk": 0.67,
+     "atg": 0.037
     },
     {
      "player_id": 8485594,
@@ -11410,16 +11424,16 @@
      "team": "UTA",
      "pos": "F",
      "toi_min": 11.8,
-     "line": "f4",
+     "line": "f3",
      "pp": null,
-     "notes": "",
-     "sog": 1.41,
-     "pts": 0.39,
+     "notes": "f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed",
+     "sog": 1.46,
+     "pts": 0.42,
      "goals": 0.17,
-     "ast": 0.22,
-     "hits": 1.17,
-     "blk": 0.61,
-     "atg": 0.1588
+     "ast": 0.24,
+     "hits": 1.2,
+     "blk": 0.6,
+     "atg": 0.1596
     },
     {
      "player_id": 8482775,
@@ -11431,29 +11445,12 @@
      "pp": "pp2",
      "notes": "pp2 on the projected lines: power-play time kept at his usual 83s until lines are confirmed",
      "sog": 1.15,
-     "pts": 0.29,
-     "goals": 0.15,
-     "ast": 0.14,
-     "hits": 0.4,
-     "blk": 0.48,
-     "atg": 0.1393
-    },
-    {
-     "player_id": 8484388,
-     "player": "Daniil But",
-     "team": "UTA",
-     "pos": "F",
-     "toi_min": 10.2,
-     "line": "f4",
-     "pp": "pp2",
-     "notes": "pp2 on the projected lines: power-play time kept at his usual 20s until lines are confirmed",
-     "sog": 1.26,
-     "pts": 0.37,
+     "pts": 0.27,
      "goals": 0.14,
-     "ast": 0.22,
-     "hits": 0.91,
-     "blk": 0.54,
-     "atg": 0.1346
+     "ast": 0.13,
+     "hits": 0.41,
+     "blk": 0.49,
+     "atg": 0.1318
     },
     {
      "player_id": 8483424,
@@ -11465,12 +11462,29 @@
      "pp": null,
      "notes": "",
      "sog": 0.84,
-     "pts": 0.21,
+     "pts": 0.2,
      "goals": 0.09,
-     "ast": 0.12,
-     "hits": 1.65,
-     "blk": 0.56,
-     "atg": 0.0864
+     "ast": 0.11,
+     "hits": 1.64,
+     "blk": 0.57,
+     "atg": 0.0837
+    },
+    {
+     "player_id": 8477070,
+     "player": "Liam O'Brien",
+     "team": "UTA",
+     "pos": "F",
+     "toi_min": 8.5,
+     "line": "f4",
+     "pp": null,
+     "notes": "",
+     "sog": 0.9,
+     "pts": 0.2,
+     "goals": 0.12,
+     "ast": 0.08,
+     "hits": 2.56,
+     "blk": 0.43,
+     "atg": 0.1091
     },
     {
      "player_id": 8484403,
@@ -11482,12 +11496,12 @@
      "pp": null,
      "notes": "",
      "sog": 0.86,
-     "pts": 0.22,
+     "pts": 0.2,
      "goals": 0.08,
-     "ast": 0.13,
-     "hits": 2.14,
+     "ast": 0.12,
+     "hits": 2.13,
      "blk": 0.38,
-     "atg": 0.0809
+     "atg": 0.0778
     }
    ],
    "paper": false,
