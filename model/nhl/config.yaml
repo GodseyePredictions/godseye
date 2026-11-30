@@ -34,6 +34,7 @@ sources:
                                   # ESPN while The Odds API key has no credits (owner, 28 November; on 24 November it was "not DraftKings")
   espn_props: true                # read DraftKings milestone ladders from ESPN's odds API (ingest/espn_odds.py)
   espn_props_max_age_sec: 600
+  hand_board_only: true           # owner, 30 November: a game with a hand-entered bet365 board is built on that board alone (one book per slip)
   odds_via_proxy: true            # the session's proxy adds the saved Odds API credential, so no key is needed in the environment
   goalie_confirmed_labels: [Confirmed]
 

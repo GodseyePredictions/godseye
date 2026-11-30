@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from nhl import context, correlation, gates, grade, props, tickets
+from nhl import context, correlation, gates, grade, props, slate, tickets
 from nhl.backtest import Calib
 from nhl.ingest import nhl_api
 from nhl.sim import game_sim
@@ -678,3 +678,13 @@ def test_goalie_check_compares_the_slip_goalie_with_the_starter(tmp_path, monkey
     out = {r["team"]: r for r in grade.goalie_check(con, {"tickets": [t]}, [t])}
     assert out["BOS"]["at_slip"] is None and out["BOS"]["slip_goalie_started"] is None
     assert {c["team"]: c["slip_goalie_started"] for c in t["goalie_check"]} == {"BOS": None, "TOR": None}
+
+
+def test_a_hand_entered_board_is_the_only_board_for_its_game():
+    """Owner, 30 November: a game with a hand-entered bet365 board is built on that board alone (one book per slip)."""
+    feed = [{"source": "espn", "book": "draftkings", "market": "sog"}]
+    sheet = [{"source": "csv", "book": "bet365", "market": "blk"}, {"source": "csv", "book": "bet365", "market": "spread"}]
+    rows, note = slate.board_for_game(feed + sheet, {"sources": {"hand_board_only": True}})
+    assert rows == sheet and "bet365" in note
+    assert slate.board_for_game(feed, {"sources": {"hand_board_only": True}}) == (feed, None)
+    assert slate.board_for_game(feed + sheet, {"sources": {"hand_board_only": False}}) == (feed + sheet, None)
