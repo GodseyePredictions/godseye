@@ -119,7 +119,8 @@ def goalie_check(con, ledger: dict, graded: list) -> list:
             a, c = pick(at_slip), pick(conf)
             actual = None if name is None else {"player_id": int(r.starter_id), "goalie": name.name.iloc[0] if len(name) else None}
             rows.append({"game_id": int(gid), "date": r.date_et, "team": r.team, "at_slip": a, "confirmed": c, "actual": actual,
-                         "slip_goalie_started": bool(a and actual and a["player_id"] == actual["player_id"]),
+                         # no record of the goalie the slips stood on (a store rebuilt after the slate) is unknown, not a miss
+                         "slip_goalie_started": None if not a or not actual else a["player_id"] == actual["player_id"],
                          "confirmed_goalie_started": None if not c or not actual else c["player_id"] == actual["player_id"]})
     for t in graded:
         ids = set(t.get("game_ids") or [t["game_id"]])
