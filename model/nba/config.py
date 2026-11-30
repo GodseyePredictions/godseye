@@ -212,7 +212,7 @@ CONFIG = {
     "sgp_candidate_pool": 14,
     # With no book prices loaded, publish model-only tickets on standard milestone thresholds, clearly labelled
     # "rung and price not checked at the book". They cannot be marked as placed. Set False to print "no bet" instead.
-    "preview_tickets_without_prices": True,
+    "preview_tickets_without_prices": False,   # off: step 4 of "How every slip is made" (owner, 25 November) allows no leg without a listed price
     "preview_min_minutes": 18.0,
     # audit export (nba/audit_export.py): what the website needs to rate a user's own slip
     "audit_export": True,
