@@ -1,6 +1,6 @@
 {
  "date": "2026-11-30",
- "made_at": "2026-11-30T17:12:04+00:00",
+ "made_at": "2026-11-30T17:46:40+00:00",
  "status": "gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop",
  "preview": false,
  "early": false,
@@ -17,12 +17,10 @@
    "start_utc": "2026-11-30T18:00:00Z",
    "venue": "Bridgestone Arena",
    "paper": false,
-   "early": true,
+   "early": false,
    "made_after_start": false,
    "notes": [
     "built on the hand-entered bet365 board only: every leg is a rung bet365 lists, at its price",
-    "NSH starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
-    "OTT starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
     "no 6-leg slip: 8 floor rungs passed the gates, or no combination reached the 12% joint floor",
     "no 8-leg slip: 8 floor rungs passed the gates, or no combination reached the 6% joint floor"
    ],
@@ -30,13 +28,13 @@
    "goalies": {
     "NSH": {
      "name": "Juuse Saros",
-     "status": "Unconfirmed",
-     "ok": false
+     "status": "Confirmed",
+     "ok": true
     },
     "OTT": {
      "name": "Linus Ullmark",
-     "status": "Unconfirmed",
-     "ok": false
+     "status": "Confirmed",
+     "ok": true
     }
    },
    "lines_ok": {
@@ -50,23 +48,23 @@
    "sim": {
     "home": "NSH",
     "away": "OTT",
-    "home_goals": 2.786,
-    "away_goals": 3.305,
-    "total": 6.091,
-    "home_win": 0.418,
-    "overtime": 0.2284,
-    "shootout": 0.0755,
-    "home_sog": 24.9,
+    "home_goals": 2.797,
+    "away_goals": 3.341,
+    "total": 6.138,
+    "home_win": 0.4134,
+    "overtime": 0.228,
+    "shootout": 0.0736,
+    "home_sog": 24.94,
     "away_sog": 28.64,
-    "empty_net_goals": 0.37,
-    "blowout_prob": 0.1812,
+    "empty_net_goals": 0.368,
+    "blowout_prob": 0.1888,
     "favourite": "OTT",
-    "favourite_blowout_prob": 0.1215,
+    "favourite_blowout_prob": 0.1265,
     "blowout_flag": false
    },
    "expected": {
     "NSH": {
-     "goals": 2.542,
+     "goals": 2.547,
      "sog": 24.3,
      "pp_min": 4.43,
      "steps": [
@@ -99,13 +97,13 @@
        "factor": 0.996
       },
       {
-       "what": "out: Reid Schaefer, Daemon Hunt",
-       "factor": 0.9858
+       "what": "out: Vitali Pinchuk, Daemon Hunt",
+       "factor": 0.9877
       }
      ]
     },
     "OTT": {
-     "goals": 3.024,
+     "goals": 3.07,
      "sog": 28.6,
      "pp_min": 3.86,
      "steps": [
@@ -138,8 +136,8 @@
        "factor": 0.996
       },
       {
-       "what": "out: Philip Tomasino, Sammy Blais",
-       "factor": 0.978
+       "what": "out: Sammy Blais",
+       "factor": 0.993
       }
      ]
     }
@@ -147,54 +145,54 @@
    "fair": {
     "moneyline": {
      "NSH": {
-      "prob": 0.418,
-      "fair_price": 139
+      "prob": 0.4134,
+      "fair_price": 142
      },
      "OTT": {
-      "prob": 0.5819,
-      "fair_price": -139
+      "prob": 0.5866,
+      "fair_price": -142
      }
     },
     "puck_line": {
      "NSH -1.5": {
-      "prob": 0.2324,
-      "fair_price": 330
+      "prob": 0.2316,
+      "fair_price": 332
      },
      "OTT +1.5": {
-      "prob": 0.7677,
-      "fair_price": -330
+      "prob": 0.7683,
+      "fair_price": -332
      },
      "OTT -1.5": {
-      "prob": 0.3757,
-      "fair_price": 166
+      "prob": 0.3801,
+      "fair_price": 163
      },
      "NSH +1.5": {
-      "prob": 0.6242,
-      "fair_price": -166
+      "prob": 0.6199,
+      "fair_price": -163
      }
     },
     "totals": {
      "over 5.5": {
-      "prob": 0.5373,
-      "fair_price": -116
+      "prob": 0.5454,
+      "fair_price": -120
      },
      "over 6.5": {
-      "prob": 0.4361,
-      "fair_price": 129
+      "prob": 0.4441,
+      "fair_price": 125
      }
     },
     "regulation": {
      "NSH": {
-      "prob": 0.307,
-      "fair_price": 226
+      "prob": 0.3051,
+      "fair_price": 228
      },
      "draw": {
-      "prob": 0.2284,
-      "fair_price": 338
+      "prob": 0.228,
+      "fair_price": 339
      },
      "OTT": {
-      "prob": 0.4646,
-      "fair_price": 115
+      "prob": 0.4669,
+      "fair_price": 114
      }
     }
    },
@@ -205,9 +203,9 @@
      "side": "over",
      "line": 2.5,
      "price": -5000.0,
-     "model_prob": 0.9664,
+     "model_prob": 0.9686,
      "implied_prob": 0.9151,
-     "edge": 0.0513,
+     "edge": 0.0535,
      "tier": "play"
     },
     {
@@ -216,9 +214,9 @@
      "side": "over",
      "line": 1.5,
      "price": -20000.0,
-     "model_prob": 0.9854,
+     "model_prob": 0.9865,
      "implied_prob": 0.9442,
-     "edge": 0.0412,
+     "edge": 0.0423,
      "tier": "play"
     },
     {
@@ -227,9 +225,9 @@
      "side": "NSH",
      "line": 4.5,
      "price": -6600.0,
-     "model_prob": 0.9593,
+     "model_prob": 0.9596,
      "implied_prob": 0.922,
-     "edge": 0.0372,
+     "edge": 0.0376,
      "tier": "lean"
     },
     {
@@ -238,20 +236,9 @@
      "side": "NSH",
      "line": 5.5,
      "price": -25000.0,
-     "model_prob": 0.9839,
+     "model_prob": 0.9842,
      "implied_prob": 0.9472,
-     "edge": 0.0368,
-     "tier": "lean"
-    },
-    {
-     "book": "bet365",
-     "market": "total",
-     "side": "over",
-     "line": 4.5,
-     "price": -375.0,
-     "model_prob": 0.7681,
-     "implied_prob": 0.737,
-     "edge": 0.0311,
+     "edge": 0.0371,
      "tier": "lean"
     },
     {
@@ -260,20 +247,20 @@
      "side": "over",
      "line": 3.5,
      "price": -700.0,
-     "model_prob": 0.8444,
+     "model_prob": 0.8508,
      "implied_prob": 0.814,
-     "edge": 0.0304,
+     "edge": 0.0369,
      "tier": "lean"
     },
     {
      "book": "bet365",
-     "market": "spread",
-     "side": "NSH",
-     "line": 3.5,
-     "price": -1600.0,
-     "model_prob": 0.9086,
-     "implied_prob": 0.8828,
-     "edge": 0.0259,
+     "market": "total",
+     "side": "over",
+     "line": 4.5,
+     "price": -375.0,
+     "model_prob": 0.7731,
+     "implied_prob": 0.737,
+     "edge": 0.036,
      "tier": "lean"
     },
     {
@@ -282,9 +269,31 @@
      "side": "OTT",
      "line": 0.0,
      "price": -138.0,
-     "model_prob": 0.5819,
+     "model_prob": 0.5866,
      "implied_prob": 0.5583,
-     "edge": 0.0236,
+     "edge": 0.0283,
+     "tier": "lean"
+    },
+    {
+     "book": "bet365",
+     "market": "spread",
+     "side": "NSH",
+     "line": 3.5,
+     "price": -1600.0,
+     "model_prob": 0.9058,
+     "implied_prob": 0.8828,
+     "edge": 0.023,
+     "tier": "lean"
+    },
+    {
+     "book": "bet365",
+     "market": "total",
+     "side": "over",
+     "line": 6.5,
+     "price": 120.0,
+     "model_prob": 0.4441,
+     "implied_prob": 0.422,
+     "edge": 0.0221,
      "tier": "lean"
     },
     {
@@ -293,20 +302,9 @@
      "side": "OTT",
      "line": 0.0,
      "price": 110.0,
-     "model_prob": 0.4646,
+     "model_prob": 0.4669,
      "implied_prob": 0.4494,
-     "edge": 0.0151,
-     "tier": null
-    },
-    {
-     "book": "bet365",
-     "market": "total",
-     "side": "over",
-     "line": 6.5,
-     "price": 120.0,
-     "model_prob": 0.4361,
-     "implied_prob": 0.422,
-     "edge": 0.0142,
+     "edge": 0.0175,
      "tier": null
     },
     {
@@ -315,20 +313,9 @@
      "side": "over",
      "line": 5.5,
      "price": -127.0,
-     "model_prob": 0.5373,
+     "model_prob": 0.5454,
      "implied_prob": 0.5366,
-     "edge": 0.0007,
-     "tier": null
-    },
-    {
-     "book": "bet365",
-     "market": "total",
-     "side": "under",
-     "line": 5.5,
-     "price": 107.0,
-     "model_prob": 0.4627,
-     "implied_prob": 0.4634,
-     "edge": -0.0007,
+     "edge": 0.0088,
      "tier": null
     },
     {
@@ -337,9 +324,20 @@
      "side": "draw",
      "line": 0.0,
      "price": 300.0,
-     "model_prob": 0.2284,
+     "model_prob": 0.228,
      "implied_prob": 0.236,
-     "edge": -0.0076,
+     "edge": -0.008,
+     "tier": null
+    },
+    {
+     "book": "bet365",
+     "market": "total",
+     "side": "under",
+     "line": 5.5,
+     "price": 107.0,
+     "model_prob": 0.4546,
+     "implied_prob": 0.4634,
+     "edge": -0.0088,
      "tier": null
     },
     {
@@ -348,9 +346,9 @@
      "side": "NSH",
      "line": 0.0,
      "price": 200.0,
-     "model_prob": 0.307,
+     "model_prob": 0.3051,
      "implied_prob": 0.3146,
-     "edge": -0.0076,
+     "edge": -0.0095,
      "tier": null
     },
     {
@@ -359,20 +357,9 @@
      "side": "under",
      "line": 6.5,
      "price": -165.0,
-     "model_prob": 0.5638,
+     "model_prob": 0.5559,
      "implied_prob": 0.578,
-     "edge": -0.0142,
-     "tier": null
-    },
-    {
-     "book": "bet365",
-     "market": "ml",
-     "side": "NSH",
-     "line": 0.0,
-     "price": 118.0,
-     "model_prob": 0.418,
-     "implied_prob": 0.4417,
-     "edge": -0.0236,
+     "edge": -0.0221,
      "tier": null
     },
     {
@@ -381,20 +368,20 @@
      "side": "OTT",
      "line": -3.5,
      "price": 700.0,
-     "model_prob": 0.0914,
+     "model_prob": 0.0942,
      "implied_prob": 0.1172,
-     "edge": -0.0259,
+     "edge": -0.023,
      "tier": null
     },
     {
      "book": "bet365",
-     "market": "total",
-     "side": "under",
-     "line": 3.5,
-     "price": 400.0,
-     "model_prob": 0.1557,
-     "implied_prob": 0.186,
-     "edge": -0.0304,
+     "market": "ml",
+     "side": "NSH",
+     "line": 0.0,
+     "price": 118.0,
+     "model_prob": 0.4134,
+     "implied_prob": 0.4417,
+     "edge": -0.0283,
      "tier": null
     },
     {
@@ -403,9 +390,20 @@
      "side": "under",
      "line": 4.5,
      "price": 255.0,
-     "model_prob": 0.2319,
+     "model_prob": 0.227,
      "implied_prob": 0.263,
-     "edge": -0.0311,
+     "edge": -0.036,
+     "tier": null
+    },
+    {
+     "book": "bet365",
+     "market": "total",
+     "side": "under",
+     "line": 3.5,
+     "price": 400.0,
+     "model_prob": 0.1492,
+     "implied_prob": 0.186,
+     "edge": -0.0369,
      "tier": null
     },
     {
@@ -414,9 +412,9 @@
      "side": "OTT",
      "line": -5.5,
      "price": 1700.0,
-     "model_prob": 0.016,
+     "model_prob": 0.0158,
      "implied_prob": 0.0528,
-     "edge": -0.0368,
+     "edge": -0.0371,
      "tier": null
     },
     {
@@ -425,9 +423,9 @@
      "side": "OTT",
      "line": -4.5,
      "price": 1100.0,
-     "model_prob": 0.0408,
+     "model_prob": 0.0404,
      "implied_prob": 0.078,
-     "edge": -0.0372,
+     "edge": -0.0376,
      "tier": null
     },
     {
@@ -436,9 +434,9 @@
      "side": "under",
      "line": 1.5,
      "price": 1600.0,
-     "model_prob": 0.0146,
+     "model_prob": 0.0135,
      "implied_prob": 0.0558,
-     "edge": -0.0412,
+     "edge": -0.0423,
      "tier": null
     },
     {
@@ -447,22 +445,22 @@
      "side": "under",
      "line": 2.5,
      "price": 1000.0,
-     "model_prob": 0.0336,
+     "model_prob": 0.0314,
      "implied_prob": 0.0849,
-     "edge": -0.0513,
+     "edge": -0.0535,
      "tier": null
     }
    ],
    "saves": {
     "NSH": {
      "name": "Juuse Saros",
-     "expected": 25.17,
-     "pull_prob": 0.0529
+     "expected": 25.11,
+     "pull_prob": 0.0558
     },
     "OTT": {
      "name": "Linus Ullmark",
-     "expected": 22.13,
-     "pull_prob": 0.0267
+     "expected": 22.16,
+     "pull_prob": 0.0278
     }
    },
    "tickets": [
@@ -470,10 +468,10 @@
      "id": "2026-11-30-OTT-NSH-sgp4",
      "kind": "sgp4",
      "title": "4-leg slip",
-     "chance": 0.4997,
-     "miss": 0.5003,
+     "chance": 0.5243,
+     "miss": 0.4757,
      "book_price": -164,
-     "lift": 1.019,
+     "lift": 1.015,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -484,21 +482,44 @@
        "label": "Drake Batherson 1+ shots on goal",
        "market": "sog",
        "team": "OTT",
-       "prob": 0.8805,
+       "prob": 0.8749,
        "price": -900.0,
        "book": "bet365",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.29 shots on goal in 17.2 minutes: 13.6 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+        "Projected 2.20 shots on goal in 17.3 minutes: 13.6 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.6 at even strength, 9.6 on the power play, 3.5 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: NSH shots allowed index x1.09; NSH rink SOG bias x0.98; scaled toward the team's simulated shots x1.01",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 219s until lines are confirmed",
+        "Adjustments: NSH shots allowed index x1.09; NSH rink SOG bias x0.98; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: pp1: 62% of 358s team PP",
         "Reached 1+ in 10 of his last 10 games (most recent first: 2, 2, 1, 2, 1, 1, 2, 1, 6, 1)",
         "Script: OTT project for 28.6 shots on goal against NSH; when it trails after two periods it shoots +1% against its average",
-        "Hit in 89.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.4% raw reads 88.0% (this market's graded legs hit under the model's call)",
+        "Hit in 88.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.9% raw reads 87.5% (this market's graded legs hit under the model's call)",
+        "Listed at bet365 at -900 for this rung; the price is not an input to the pick"
+       ],
+       "game": "OTT @ NSH"
+      },
+      {
+       "label": "Fabian Zetterlund 1+ shots on goal",
+       "market": "sog",
+       "team": "OTT",
+       "prob": 0.8693,
+       "price": -900.0,
+       "book": "bet365",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.25 shots on goal in 15.8 minutes: 13.6 even strength, 2.3 power play, PP2, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
+        "His rates per 60 minutes: 7.7 at even strength, 10.4 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: NSH shots allowed index x1.09; NSH rink SOG bias x0.98; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: f1 tonight, usually f3 minutes: +62s EV, pp2: 38% of 358s team PP",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 3, 1, 1, 4, 0, 4, 2, 3, 2, 0)",
+        "Script: OTT project for 28.6 shots on goal against NSH; when it trails after two periods it shoots +1% against its average",
+        "Hit in 88.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.4% raw reads 86.9% (this market's graded legs hit under the model's call)",
         "Listed at bet365 at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "OTT @ NSH"
@@ -507,41 +528,18 @@
        "label": "OTT +2.5 puck line",
        "market": "spread",
        "team": "OTT",
-       "prob": 0.8587,
+       "prob": 0.8597,
        "price": -850.0,
        "book": "bet365",
        "matchup": null,
        "rung_verified": true,
        "why": [
-        "Simulated score: OTT 3.31, NSH 2.79 (total 6.09); NSH win 42%, overtime 23%",
-        "OTT: 2.56 expected goals at 5v5, 0.38 on 3.9 power-play minutes; this season's goals per expected goal x1.026; facing Juuse Saros (GSAx/60 +0.08) x0.977; road x0.966; 1 time zones since last game x0.996; out: Philip Tomasino, Sammy Blais x0.978",
-        "NSH: 1.92 expected goals at 5v5, 0.56 on 4.4 power-play minutes; this season's goals per expected goal x1.026; facing Linus Ullmark (GSAx/60 +0.09) x0.973; home ice x1.035; 1 time zones since last game x0.996; out: Reid Schaefer, Daemon Hunt x0.986",
-        "OTT win by two or more in 38% of games, by exactly one in 21%, lose in 42%; empty-net goals (0.37 a game) are in the margin",
-        "Hit in 85.9% of 20,000 simulated games",
+        "Simulated score: OTT 3.34, NSH 2.80 (total 6.14); NSH win 41%, overtime 23%",
+        "OTT: 2.60 expected goals at 5v5, 0.39 on 3.9 power-play minutes; this season's goals per expected goal x1.026; facing Juuse Saros (GSAx/60 +0.08) x0.977; road x0.966; 1 time zones since last game x0.996; out: Sammy Blais x0.993",
+        "NSH: 1.93 expected goals at 5v5, 0.56 on 4.4 power-play minutes; this season's goals per expected goal x1.026; facing Linus Ullmark (GSAx/60 +0.09) x0.973; home ice x1.035; 1 time zones since last game x0.996; out: Vitali Pinchuk, Daemon Hunt x0.988",
+        "OTT win by two or more in 38% of games, by exactly one in 21%, lose in 41%; empty-net goals (0.37 a game) are in the margin",
+        "Hit in 86.0% of 20,000 simulated games",
         "Listed at bet365 at -850 for this rung; the price is not an input to the pick"
-       ],
-       "game": "OTT @ NSH"
-      },
-      {
-       "label": "Fabian Zetterlund 1+ shots on goal",
-       "market": "sog",
-       "team": "OTT",
-       "prob": 0.8412,
-       "price": -900.0,
-       "book": "bet365",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 2.00 shots on goal in 13.7 minutes: 12.5 even strength, 1.2 power play, PP2, 0.0 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
-        "His rates per 60 minutes: 7.7 at even strength, 10.4 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: NSH shots allowed index x1.09; NSH rink SOG bias x0.98; scaled toward the team's simulated shots x1.01",
-        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 72s until lines are confirmed",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 3, 1, 1, 4, 0, 4, 2, 3, 2, 0)",
-        "Script: OTT project for 28.6 shots on goal against NSH; when it trails after two periods it shoots +1% against its average",
-        "Hit in 85.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 85.9% raw reads 84.1% (this market's graded legs hit under the model's call)",
-        "Listed at bet365 at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "OTT @ NSH"
       },
@@ -549,20 +547,20 @@
        "label": "Jake Sanderson 1+ blocked shots",
        "market": "blk",
        "team": "OTT",
-       "prob": 0.7709,
+       "prob": 0.7898,
        "price": -600.0,
        "book": "bet365",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.87 blocked shots in 24.2 minutes: 17.3 even strength, 3.6 power play, PP1, 3.2 penalty kill (pair 1)",
+        "Projected 1.98 blocked shots in 25.2 minutes: 18.3 even strength, 3.7 power play, PP1, 3.2 penalty kill (pair 1)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
         "His rates per 60 minutes: 4.4 at even strength, 1.8 on the power play, 8.6 shorthanded (20 games this season, shrunk toward his position's rate)",
         "Adjustments: NSH shot attempts index x0.99; NSH rink blocks bias x0.99",
-        "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 218s until lines are confirmed",
+        "Tonight's deployment: d1 tonight, usually d2 minutes: +59s EV, pp1: 62% of 358s team PP",
         "Reached 1+ in 9 of his last 10 games (most recent first: 3, 1, 1, 3, 4, 0, 1, 2, 4, 2)",
-        "Script: when OTT lead after two periods the score moves its blocked shots +10%, when it trails -9% (OTT lead after two in 46% of games)",
-        "Hit in 77.1% of 20,000 simulated games",
+        "Script: when OTT lead after two periods the score moves its blocked shots +10%, when it trails -9% (OTT lead after two in 47% of games)",
+        "Hit in 79.0% of 20,000 simulated games",
         "Listed at bet365 at -600 for this rung; the price is not an input to the pick"
        ],
        "game": "OTT @ NSH"
@@ -573,10 +571,10 @@
      "id": "2026-11-30-OTT-NSH-atg",
      "kind": "atg",
      "title": "Anytime goal scorer",
-     "chance": 0.1066,
-     "miss": 0.8934,
+     "chance": 0.0984,
+     "miss": 0.9015,
      "book_price": 824,
-     "lift": 1.013,
+     "lift": 1.018,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -587,21 +585,21 @@
        "label": "Shane Pinto anytime goal scorer",
        "market": "goals",
        "team": "OTT",
-       "prob": 0.3294,
+       "prob": 0.3225,
        "price": 230.0,
        "book": "bet365",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 0.39 goals in 20.4 minutes: 14.6 even strength, 2.9 power play, PP1, 3.0 penalty kill (line 2)",
+        "Projected 0.37 goals in 21.3 minutes: 14.6 even strength, 3.7 power play, PP1, 3.0 penalty kill (line 2)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
-        "OTT expected goals 3.02 before empty net and overtime (0.38 of it on the power play), against Juuse Saros (GSAx +0.08 per 60)",
+        "OTT expected goals 3.07 before empty net and overtime (0.39 of it on the power play), against Juuse Saros (GSAx +0.08 per 60)",
         "His share: 1.10 expected goals and 0.94 assists per 60 at even strength, 2.04 and 1.35 on the power play; on the ice for 3.2 team expected goals per 60",
         "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: f2 tonight, usually f1 minutes: -24s EV, pp1 on the projected lines: power-play time kept at his usual 172s until lines are confirmed",
+        "Tonight's deployment: f2 tonight, usually f1 minutes: -24s EV, pp1: 62% of 358s team PP",
         "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 0, 1, 0, 0, 0, 0, 2, 0)",
-        "Hit in 32.1% of 20,000 simulated games",
-        "Calibrated from graded legs: 32.1% raw reads 32.9% (this market's graded legs hit over the model's call)",
+        "Hit in 31.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 31.4% raw reads 32.2% (this market's graded legs hit over the model's call)",
         "Listed at bet365 at +230 for this rung; the price is not an input to the pick"
        ],
        "game": "OTT @ NSH"
@@ -610,21 +608,21 @@
        "label": "Tim St\u00fctzle anytime goal scorer",
        "market": "goals",
        "team": "OTT",
-       "prob": 0.3192,
+       "prob": 0.3,
        "price": 180.0,
        "book": "bet365",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 0.37 goals in 21.2 minutes: 15.2 even strength, 3.9 power play, PP1, 2.2 penalty kill (line 1)",
+        "Projected 0.34 goals in 21.2 minutes: 15.2 even strength, 3.9 power play, PP1, 2.2 penalty kill (line 1)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
-        "OTT expected goals 3.02 before empty net and overtime (0.38 of it on the power play), against Juuse Saros (GSAx +0.08 per 60)",
+        "OTT expected goals 3.07 before empty net and overtime (0.39 of it on the power play), against Juuse Saros (GSAx +0.08 per 60)",
         "His share: 0.89 expected goals and 1.37 assists per 60 at even strength, 1.15 and 3.57 on the power play; on the ice for 3.2 team expected goals per 60",
         "Finishing 1.12 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: pp1: 62% of 358s team PP, plus part of his surplus",
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 0, 0, 2, 0, 0, 1, 1, 0)",
-        "Hit in 31.1% of 20,000 simulated games",
-        "Calibrated from graded legs: 31.1% raw reads 31.9% (this market's graded legs hit over the model's call)",
+        "Hit in 29.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 29.2% raw reads 30.0% (this market's graded legs hit over the model's call)",
         "Listed at bet365 at +180 for this rung; the price is not an input to the pick"
        ],
        "game": "OTT @ NSH"
@@ -632,8 +630,23 @@
      ]
     }
    ],
-   "removed_count": 548,
+   "removed_count": 566,
    "projections": [
+    {
+     "player": "Jake Sanderson",
+     "team": "OTT",
+     "pos": "D",
+     "toi_min": 25.2,
+     "line": "d1",
+     "pp": "pp1",
+     "sog": 2.17,
+     "pts": 0.65,
+     "goals": 0.13,
+     "ast": 0.52,
+     "hits": 0.52,
+     "blk": 1.98,
+     "atg": 0.1211
+    },
     {
      "player": "Roman Josi",
      "team": "NSH",
@@ -641,43 +654,43 @@
      "toi_min": 24.7,
      "line": "d1",
      "pp": "pp1",
-     "sog": 2.29,
-     "pts": 0.66,
-     "goals": 0.14,
-     "ast": 0.52,
-     "hits": 0.51,
-     "blk": 1.44,
-     "atg": 0.133
-    },
-    {
-     "player": "Jake Sanderson",
-     "team": "OTT",
-     "pos": "D",
-     "toi_min": 24.2,
-     "line": "d1",
-     "pp": "pp1",
-     "sog": 2.16,
+     "sog": 2.27,
      "pts": 0.64,
      "goals": 0.13,
-     "ast": 0.51,
-     "hits": 0.49,
-     "blk": 1.87,
-     "atg": 0.1235
+     "ast": 0.5,
+     "hits": 0.51,
+     "blk": 1.46,
+     "atg": 0.1245
     },
     {
      "player": "Thomas Chabot",
      "team": "OTT",
      "pos": "D",
-     "toi_min": 21.9,
+     "toi_min": 22.1,
      "line": "d2",
      "pp": "pp2",
-     "sog": 1.8,
-     "pts": 0.52,
+     "sog": 1.75,
+     "pts": 0.48,
      "goals": 0.11,
-     "ast": 0.41,
-     "hits": 0.51,
+     "ast": 0.38,
+     "hits": 0.5,
      "blk": 1.82,
-     "atg": 0.1028
+     "atg": 0.1019
+    },
+    {
+     "player": "Shane Pinto",
+     "team": "OTT",
+     "pos": "F",
+     "toi_min": 21.3,
+     "line": "f2",
+     "pp": "pp1",
+     "sog": 2.58,
+     "pts": 0.72,
+     "goals": 0.37,
+     "ast": 0.35,
+     "hits": 1.42,
+     "blk": 0.74,
+     "atg": 0.3145
     },
     {
      "player": "Tim St\u00fctzle",
@@ -686,13 +699,28 @@
      "toi_min": 21.2,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.56,
-     "pts": 0.93,
-     "goals": 0.37,
-     "ast": 0.56,
-     "hits": 1.63,
+     "sog": 2.47,
+     "pts": 0.87,
+     "goals": 0.34,
+     "ast": 0.53,
+     "hits": 1.6,
      "blk": 0.65,
-     "atg": 0.3113
+     "atg": 0.2923
+    },
+    {
+     "player": "Brady Skjei",
+     "team": "NSH",
+     "pos": "D",
+     "toi_min": 20.8,
+     "line": "d2",
+     "pp": "pp2",
+     "sog": 1.2,
+     "pts": 0.33,
+     "goals": 0.06,
+     "ast": 0.27,
+     "hits": 1.02,
+     "blk": 1.21,
+     "atg": 0.0614
     },
     {
      "player": "Adam Wilsby",
@@ -701,43 +729,28 @@
      "toi_min": 20.6,
      "line": "d1",
      "pp": null,
-     "sog": 1.2,
-     "pts": 0.34,
-     "goals": 0.06,
-     "ast": 0.27,
-     "hits": 0.67,
-     "blk": 1.14,
-     "atg": 0.0622
-    },
-    {
-     "player": "Shane Pinto",
-     "team": "OTT",
-     "pos": "F",
-     "toi_min": 20.4,
-     "line": "f2",
-     "pp": "pp1",
-     "sog": 2.48,
-     "pts": 0.73,
-     "goals": 0.39,
-     "ast": 0.34,
-     "hits": 1.41,
-     "blk": 0.74,
-     "atg": 0.3213
-    },
-    {
-     "player": "Brady Skjei",
-     "team": "NSH",
-     "pos": "D",
-     "toi_min": 20.3,
-     "line": "d2",
-     "pp": "pp2",
-     "sog": 1.15,
-     "pts": 0.32,
+     "sog": 1.19,
+     "pts": 0.33,
      "goals": 0.06,
      "ast": 0.26,
-     "hits": 1.0,
-     "blk": 1.22,
-     "atg": 0.0585
+     "hits": 0.65,
+     "blk": 1.16,
+     "atg": 0.0619
+    },
+    {
+     "player": "Artem Zub",
+     "team": "OTT",
+     "pos": "D",
+     "toi_min": 20.6,
+     "line": "d1",
+     "pp": null,
+     "sog": 1.1,
+     "pts": 0.34,
+     "goals": 0.05,
+     "ast": 0.29,
+     "hits": 0.68,
+     "blk": 1.6,
+     "atg": 0.0525
     },
     {
      "player": "Ryan O'Reilly",
@@ -746,28 +759,13 @@
      "toi_min": 19.8,
      "line": "f1",
      "pp": "pp1",
-     "sog": 1.78,
-     "pts": 0.77,
-     "goals": 0.25,
-     "ast": 0.52,
-     "hits": 0.43,
-     "blk": 0.77,
-     "atg": 0.2217
-    },
-    {
-     "player": "Artem Zub",
-     "team": "OTT",
-     "pos": "D",
-     "toi_min": 19.6,
-     "line": "d1",
-     "pp": null,
-     "sog": 1.1,
-     "pts": 0.35,
-     "goals": 0.05,
-     "ast": 0.3,
-     "hits": 0.65,
-     "blk": 1.52,
-     "atg": 0.0522
+     "sog": 1.76,
+     "pts": 0.75,
+     "goals": 0.24,
+     "ast": 0.51,
+     "hits": 0.42,
+     "blk": 0.76,
+     "atg": 0.2156
     },
     {
      "player": "Filip Forsberg",
@@ -777,12 +775,12 @@
      "line": "f2",
      "pp": "pp1",
      "sog": 2.54,
-     "pts": 0.75,
-     "goals": 0.32,
-     "ast": 0.43,
-     "hits": 1.64,
-     "blk": 0.45,
-     "atg": 0.272
+     "pts": 0.72,
+     "goals": 0.3,
+     "ast": 0.42,
+     "hits": 1.62,
+     "blk": 0.44,
+     "atg": 0.2616
     },
     {
      "player": "Nick Perbix",
@@ -791,13 +789,13 @@
      "toi_min": 18.8,
      "line": "d2",
      "pp": null,
-     "sog": 0.97,
-     "pts": 0.18,
+     "sog": 0.93,
+     "pts": 0.17,
      "goals": 0.06,
-     "ast": 0.12,
+     "ast": 0.11,
      "hits": 0.42,
-     "blk": 1.39,
-     "atg": 0.0588
+     "blk": 1.38,
+     "atg": 0.0552
     },
     {
      "player": "Jordan Spence",
@@ -806,13 +804,13 @@
      "toi_min": 18.3,
      "line": "d2",
      "pp": null,
-     "sog": 1.24,
-     "pts": 0.36,
-     "goals": 0.1,
-     "ast": 0.27,
-     "hits": 0.78,
+     "sog": 1.21,
+     "pts": 0.34,
+     "goals": 0.09,
+     "ast": 0.25,
+     "hits": 0.77,
      "blk": 0.99,
-     "atg": 0.0919
+     "atg": 0.0858
     },
     {
      "player": "Steven Stamkos",
@@ -821,28 +819,28 @@
      "toi_min": 18.1,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.22,
-     "pts": 0.67,
-     "goals": 0.33,
+     "sog": 2.17,
+     "pts": 0.65,
+     "goals": 0.32,
      "ast": 0.34,
-     "hits": 1.02,
-     "blk": 0.52,
-     "atg": 0.2783
+     "hits": 1.03,
+     "blk": 0.51,
+     "atg": 0.2746
     },
     {
      "player": "Drake Batherson",
      "team": "OTT",
      "pos": "F",
-     "toi_min": 17.2,
+     "toi_min": 17.3,
      "line": "f2",
      "pp": "pp1",
-     "sog": 2.29,
-     "pts": 0.7,
-     "goals": 0.31,
-     "ast": 0.39,
+     "sog": 2.2,
+     "pts": 0.67,
+     "goals": 0.29,
+     "ast": 0.38,
      "hits": 1.63,
-     "blk": 0.34,
-     "atg": 0.2668
+     "blk": 0.33,
+     "atg": 0.2542
     },
     {
      "player": "Dylan Cozens",
@@ -851,13 +849,13 @@
      "toi_min": 17.0,
      "line": "f1",
      "pp": "pp2",
-     "sog": 2.44,
-     "pts": 0.72,
-     "goals": 0.32,
-     "ast": 0.41,
+     "sog": 2.34,
+     "pts": 0.67,
+     "goals": 0.29,
+     "ast": 0.38,
      "hits": 2.33,
      "blk": 0.35,
-     "atg": 0.2714
+     "atg": 0.2522
     },
     {
      "player": "Jayden Struble",
@@ -870,9 +868,9 @@
      "pts": 0.2,
      "goals": 0.05,
      "ast": 0.15,
-     "hits": 2.62,
-     "blk": 0.94,
-     "atg": 0.0454
+     "hits": 2.63,
+     "blk": 0.93,
+     "atg": 0.0466
     },
     {
      "player": "Ridly Greig",
@@ -881,13 +879,43 @@
      "toi_min": 16.5,
      "line": "f3",
      "pp": null,
-     "sog": 1.98,
-     "pts": 0.58,
-     "goals": 0.25,
-     "ast": 0.33,
-     "hits": 1.21,
+     "sog": 1.95,
+     "pts": 0.54,
+     "goals": 0.23,
+     "ast": 0.3,
+     "hits": 1.19,
      "blk": 0.81,
-     "atg": 0.2195
+     "atg": 0.2092
+    },
+    {
+     "player": "Mavrik Bourque",
+     "team": "NSH",
+     "pos": "F",
+     "toi_min": 16.4,
+     "line": "f1",
+     "pp": "pp2",
+     "sog": 1.89,
+     "pts": 0.49,
+     "goals": 0.21,
+     "ast": 0.28,
+     "hits": 1.2,
+     "blk": 0.27,
+     "atg": 0.1889
+    },
+    {
+     "player": "Alexander Kerfoot",
+     "team": "NSH",
+     "pos": "F",
+     "toi_min": 16.3,
+     "line": "f3",
+     "pp": "pp2",
+     "sog": 1.2,
+     "pts": 0.38,
+     "goals": 0.15,
+     "ast": 0.23,
+     "hits": 1.03,
+     "blk": 0.89,
+     "atg": 0.139
     },
     {
      "player": "Nicolas Hague",
@@ -896,13 +924,13 @@
      "toi_min": 16.2,
      "line": "d3",
      "pp": null,
-     "sog": 0.81,
+     "sog": 0.79,
      "pts": 0.21,
      "goals": 0.04,
-     "ast": 0.18,
-     "hits": 1.31,
-     "blk": 0.85,
-     "atg": 0.0362
+     "ast": 0.17,
+     "hits": 1.3,
+     "blk": 0.83,
+     "atg": 0.0352
     },
     {
      "player": "Claude Giroux",
@@ -911,13 +939,13 @@
      "toi_min": 16.2,
      "line": "f3",
      "pp": "pp2",
-     "sog": 1.89,
-     "pts": 0.6,
-     "goals": 0.23,
-     "ast": 0.38,
-     "hits": 0.97,
+     "sog": 1.81,
+     "pts": 0.58,
+     "goals": 0.21,
+     "ast": 0.36,
+     "hits": 0.99,
      "blk": 0.3,
-     "atg": 0.2029
+     "atg": 0.1895
     },
     {
      "player": "Tyler Kleven",
@@ -926,13 +954,13 @@
      "toi_min": 16.2,
      "line": "d3",
      "pp": null,
-     "sog": 1.18,
-     "pts": 0.25,
+     "sog": 1.14,
+     "pts": 0.24,
      "goals": 0.06,
-     "ast": 0.19,
-     "hits": 1.5,
-     "blk": 1.44,
-     "atg": 0.0599
+     "ast": 0.18,
+     "hits": 1.52,
+     "blk": 1.45,
+     "atg": 0.057
     },
     {
      "player": "Jonathan Marchessault",
@@ -941,13 +969,13 @@
      "toi_min": 16.1,
      "line": "f3",
      "pp": "pp1",
-     "sog": 1.98,
-     "pts": 0.48,
-     "goals": 0.2,
-     "ast": 0.28,
-     "hits": 1.32,
+     "sog": 1.96,
+     "pts": 0.46,
+     "goals": 0.19,
+     "ast": 0.27,
+     "hits": 1.31,
      "blk": 0.16,
-     "atg": 0.1784
+     "atg": 0.1724
     },
     {
      "player": "Michael Amadio",
@@ -956,13 +984,28 @@
      "toi_min": 16.0,
      "line": "f3",
      "pp": null,
-     "sog": 1.49,
-     "pts": 0.59,
-     "goals": 0.25,
-     "ast": 0.34,
+     "sog": 1.46,
+     "pts": 0.56,
+     "goals": 0.23,
+     "ast": 0.32,
      "hits": 1.16,
      "blk": 0.58,
-     "atg": 0.2172
+     "atg": 0.2084
+    },
+    {
+     "player": "Fabian Zetterlund",
+     "team": "OTT",
+     "pos": "F",
+     "toi_min": 15.8,
+     "line": "f1",
+     "pp": "pp2",
+     "sog": 2.25,
+     "pts": 0.61,
+     "goals": 0.24,
+     "ast": 0.37,
+     "hits": 2.07,
+     "blk": 0.5,
+     "atg": 0.2121
     },
     {
      "player": "Jack Drury",
@@ -971,43 +1014,28 @@
      "toi_min": 15.5,
      "line": "f4",
      "pp": null,
-     "sog": 1.17,
-     "pts": 0.35,
+     "sog": 1.15,
+     "pts": 0.36,
      "goals": 0.14,
      "ast": 0.22,
-     "hits": 0.62,
-     "blk": 0.88,
-     "atg": 0.1295
+     "hits": 0.64,
+     "blk": 0.87,
+     "atg": 0.1308
     },
     {
-     "player": "Mavrik Bourque",
+     "player": "Shane Wright",
      "team": "NSH",
      "pos": "F",
-     "toi_min": 15.5,
-     "line": "f1",
+     "toi_min": 15.0,
+     "line": "f2",
      "pp": "pp2",
-     "sog": 1.82,
-     "pts": 0.47,
-     "goals": 0.19,
-     "ast": 0.27,
-     "hits": 1.11,
-     "blk": 0.25,
-     "atg": 0.1753
-    },
-    {
-     "player": "Alexander Kerfoot",
-     "team": "NSH",
-     "pos": "F",
-     "toi_min": 15.1,
-     "line": "f3",
-     "pp": "pp2",
-     "sog": 1.09,
-     "pts": 0.35,
-     "goals": 0.14,
-     "ast": 0.21,
-     "hits": 0.97,
-     "blk": 0.83,
-     "atg": 0.128
+     "sog": 1.47,
+     "pts": 0.42,
+     "goals": 0.18,
+     "ast": 0.24,
+     "hits": 0.89,
+     "blk": 0.76,
+     "atg": 0.1647
     },
     {
      "player": "Nikolas Matinpalo",
@@ -1016,43 +1044,28 @@
      "toi_min": 14.7,
      "line": "d3",
      "pp": null,
-     "sog": 0.88,
+     "sog": 0.85,
      "pts": 0.16,
      "goals": 0.04,
      "ast": 0.12,
-     "hits": 0.85,
-     "blk": 0.96,
-     "atg": 0.0416
+     "hits": 0.84,
+     "blk": 0.98,
+     "atg": 0.0384
     },
     {
-     "player": "Shane Wright",
+     "player": "Nils Hoglander",
      "team": "NSH",
      "pos": "F",
-     "toi_min": 14.1,
+     "toi_min": 14.6,
      "line": "f2",
      "pp": "pp2",
-     "sog": 1.4,
-     "pts": 0.4,
-     "goals": 0.18,
-     "ast": 0.23,
-     "hits": 0.84,
-     "blk": 0.74,
-     "atg": 0.1596
-    },
-    {
-     "player": "Fabian Zetterlund",
-     "team": "OTT",
-     "pos": "F",
-     "toi_min": 13.7,
-     "line": "f1",
-     "pp": "pp2",
-     "sog": 2.0,
-     "pts": 0.61,
-     "goals": 0.24,
-     "ast": 0.37,
-     "hits": 1.87,
-     "blk": 0.45,
-     "atg": 0.2095
+     "sog": 1.63,
+     "pts": 0.47,
+     "goals": 0.19,
+     "ast": 0.28,
+     "hits": 1.4,
+     "blk": 0.41,
+     "atg": 0.1709
     },
     {
      "player": "Adam Edstrom",
@@ -1061,28 +1074,13 @@
      "toi_min": 13.1,
      "line": "f4",
      "pp": null,
-     "sog": 1.2,
-     "pts": 0.29,
+     "sog": 1.18,
+     "pts": 0.28,
      "goals": 0.16,
      "ast": 0.12,
-     "hits": 3.12,
+     "hits": 3.11,
      "blk": 0.71,
-     "atg": 0.1495
-    },
-    {
-     "player": "Nils Hoglander",
-     "team": "NSH",
-     "pos": "F",
-     "toi_min": 12.6,
-     "line": "f2",
-     "pp": "pp2",
-     "sog": 1.4,
-     "pts": 0.4,
-     "goals": 0.15,
-     "ast": 0.24,
-     "hits": 1.28,
-     "blk": 0.38,
-     "atg": 0.1422
+     "atg": 0.1447
     },
     {
      "player": "Ross Colton",
@@ -1091,43 +1089,73 @@
      "toi_min": 12.4,
      "line": "f4",
      "pp": null,
-     "sog": 1.69,
-     "pts": 0.35,
+     "sog": 1.65,
+     "pts": 0.34,
      "goals": 0.18,
-     "ast": 0.17,
-     "hits": 2.68,
-     "blk": 0.55,
-     "atg": 0.1662
+     "ast": 0.16,
+     "hits": 2.67,
+     "blk": 0.56,
+     "atg": 0.1641
     },
     {
      "player": "Stephen Halliday",
      "team": "OTT",
      "pos": "F",
-     "toi_min": 11.5,
+     "toi_min": 12.3,
      "line": "f4",
      "pp": "pp1",
-     "sog": 1.59,
-     "pts": 0.4,
+     "sog": 1.67,
+     "pts": 0.42,
      "goals": 0.17,
-     "ast": 0.23,
-     "hits": 1.11,
-     "blk": 0.51,
-     "atg": 0.1532
+     "ast": 0.24,
+     "hits": 1.12,
+     "blk": 0.5,
+     "atg": 0.1555
+    },
+    {
+     "player": "Reid Schaefer",
+     "team": "NSH",
+     "pos": "F",
+     "toi_min": 11.9,
+     "line": "f3",
+     "pp": null,
+     "sog": 1.05,
+     "pts": 0.24,
+     "goals": 0.11,
+     "ast": 0.13,
+     "hits": 2.55,
+     "blk": 0.66,
+     "atg": 0.1014
     },
     {
      "player": "Andre Burakovsky",
      "team": "OTT",
      "pos": "F",
+     "toi_min": 11.2,
+     "line": "f4",
+     "pp": "pp2",
+     "sog": 1.0,
+     "pts": 0.31,
+     "goals": 0.12,
+     "ast": 0.19,
+     "hits": 0.26,
+     "blk": 0.35,
+     "atg": 0.11
+    },
+    {
+     "player": "Philip Tomasino",
+     "team": "OTT",
+     "pos": "F",
      "toi_min": 11.0,
      "line": "f2",
-     "pp": "pp2",
-     "sog": 1.01,
-     "pts": 0.35,
-     "goals": 0.13,
-     "ast": 0.23,
-     "hits": 0.27,
-     "blk": 0.34,
-     "atg": 0.1197
+     "pp": null,
+     "sog": 1.3,
+     "pts": 0.45,
+     "goals": 0.19,
+     "ast": 0.26,
+     "hits": 0.64,
+     "blk": 0.35,
+     "atg": 0.1736
     },
     {
      "player": "Nick Cousins",
@@ -1136,28 +1164,13 @@
      "toi_min": 10.6,
      "line": "f4",
      "pp": null,
-     "sog": 1.06,
+     "sog": 1.02,
      "pts": 0.3,
-     "goals": 0.14,
-     "ast": 0.16,
-     "hits": 1.93,
+     "goals": 0.13,
+     "ast": 0.17,
+     "hits": 1.9,
      "blk": 0.49,
-     "atg": 0.1309
-    },
-    {
-     "player": "Vitali Pinchuk",
-     "team": "NSH",
-     "pos": "F",
-     "toi_min": 8.2,
-     "line": "f3",
-     "pp": null,
-     "sog": 0.86,
-     "pts": 0.22,
-     "goals": 0.1,
-     "ast": 0.12,
-     "hits": 0.54,
-     "blk": 0.25,
-     "atg": 0.0969
+     "atg": 0.1214
     }
    ]
   },
@@ -1458,7 +1471,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.0919,
      "miss": 0.9082,
-     "book_price": 588,
+     "book_price": 576,
      "lift": 0.972,
      "priced": true,
      "rungs_verified": true,
@@ -1494,7 +1507,7 @@
        "market": "goals",
        "team": "CAR",
        "prob": 0.3039,
-       "price": 170.0,
+       "price": 165.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -1508,14 +1521,14 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 2, 0, 2, 1, 0)",
         "Hit in 29.6% of 20,000 simulated games",
         "Calibrated from graded legs: 29.6% raw reads 30.4% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
        ],
        "game": "CAR @ NYR"
       }
      ]
     }
    ],
-   "removed_count": 575,
+   "removed_count": 576,
    "projections": [
     {
      "player": "Adam Fox",
@@ -3236,11 +3249,9 @@
    "made_after_start": false,
    "notes": [
     "TOR starting goalie is likely: legs that depend on it are re-run once it is confirmed",
-    "PHI starting goalie is likely: legs that depend on it are re-run once it is confirmed",
-    "PHI lines are stale: legs that depend on it are re-run once it is confirmed",
-    "no 4-leg slip: 7 floor rungs passed the gates, or no combination reached the 25% joint floor",
-    "no 6-leg slip: 7 floor rungs passed the gates, or no combination reached the 12% joint floor",
-    "no 8-leg slip: 7 floor rungs passed the gates, or no combination reached the 6% joint floor"
+    "no 4-leg slip: 6 floor rungs passed the gates, or no combination reached the 25% joint floor",
+    "no 6-leg slip: 6 floor rungs passed the gates, or no combination reached the 12% joint floor",
+    "no 8-leg slip: 6 floor rungs passed the gates, or no combination reached the 6% joint floor"
    ],
    "prop_prices": true,
    "goalies": {
@@ -3251,13 +3262,13 @@
     },
     "PHI": {
      "name": "Dan Vladar",
-     "status": "Likely",
-     "ok": false
+     "status": "Confirmed",
+     "ok": true
     }
    },
    "lines_ok": {
     "TOR": true,
-    "PHI": false
+    "PHI": true
    },
    "referees": [
     "Kendrick Nicholson",
@@ -3266,18 +3277,18 @@
    "sim": {
     "home": "TOR",
     "away": "PHI",
-    "home_goals": 2.679,
-    "away_goals": 2.876,
-    "total": 5.555,
-    "home_win": 0.4671,
-    "overtime": 0.2493,
-    "shootout": 0.0811,
-    "home_sog": 26.01,
-    "away_sog": 24.95,
-    "empty_net_goals": 0.38,
-    "blowout_prob": 0.1569,
+    "home_goals": 2.684,
+    "away_goals": 2.852,
+    "total": 5.536,
+    "home_win": 0.4688,
+    "overtime": 0.2513,
+    "shootout": 0.0804,
+    "home_sog": 25.98,
+    "away_sog": 24.96,
+    "empty_net_goals": 0.395,
+    "blowout_prob": 0.1506,
     "favourite": "PHI",
-    "favourite_blowout_prob": 0.0902,
+    "favourite_blowout_prob": 0.0845,
     "blowout_flag": false
    },
    "expected": {
@@ -3317,7 +3328,7 @@
      ]
     },
     "PHI": {
-     "goals": 2.605,
+     "goals": 2.569,
      "sog": 24.6,
      "pp_min": 5.08,
      "steps": [
@@ -3344,6 +3355,10 @@
       {
        "what": "road",
        "factor": 0.9664
+      },
+      {
+       "what": "out: Cole Knuble",
+       "factor": 0.9863
       }
      ]
     }
@@ -3351,54 +3366,54 @@
    "fair": {
     "moneyline": {
      "TOR": {
-      "prob": 0.4671,
-      "fair_price": 114
+      "prob": 0.4688,
+      "fair_price": 113
      },
      "PHI": {
-      "prob": 0.533,
-      "fair_price": -114
+      "prob": 0.5312,
+      "fair_price": -113
      }
     },
     "puck_line": {
      "TOR -1.5": {
-      "prob": 0.2677,
-      "fair_price": 274
+      "prob": 0.2695,
+      "fair_price": 271
      },
      "PHI +1.5": {
-      "prob": 0.7323,
-      "fair_price": -274
+      "prob": 0.7305,
+      "fair_price": -271
      },
      "PHI -1.5": {
-      "prob": 0.3197,
-      "fair_price": 213
+      "prob": 0.3158,
+      "fair_price": 217
      },
      "TOR +1.5": {
-      "prob": 0.6803,
-      "fair_price": -213
+      "prob": 0.6842,
+      "fair_price": -217
      }
     },
     "totals": {
      "over 5.5": {
-      "prob": 0.4395,
-      "fair_price": 128
+      "prob": 0.4368,
+      "fair_price": 129
      },
      "over 6.5": {
-      "prob": 0.3436,
-      "fair_price": 191
+      "prob": 0.3398,
+      "fair_price": 194
      }
     },
     "regulation": {
      "TOR": {
-      "prob": 0.3453,
-      "fair_price": 190
+      "prob": 0.3469,
+      "fair_price": 188
      },
      "draw": {
-      "prob": 0.2493,
-      "fair_price": 301
+      "prob": 0.2513,
+      "fair_price": 298
      },
      "PHI": {
-      "prob": 0.4054,
-      "fair_price": 147
+      "prob": 0.4018,
+      "fair_price": 149
      }
     }
    },
@@ -3409,9 +3424,9 @@
      "side": "under",
      "line": 6.5,
      "price": -138.0,
-     "model_prob": 0.6564,
+     "model_prob": 0.6602,
      "implied_prob": 0.5514,
-     "edge": 0.105,
+     "edge": 0.1087,
      "tier": "strong"
     },
     {
@@ -3420,9 +3435,9 @@
      "side": "PHI",
      "line": 0.0,
      "price": 108.0,
-     "model_prob": 0.533,
+     "model_prob": 0.5312,
      "implied_prob": 0.4596,
-     "edge": 0.0733,
+     "edge": 0.0716,
      "tier": "strong"
     },
     {
@@ -3431,9 +3446,9 @@
      "side": "PHI",
      "line": 1.5,
      "price": -225.0,
-     "model_prob": 0.7323,
+     "model_prob": 0.7305,
      "implied_prob": 0.6597,
-     "edge": 0.0726,
+     "edge": 0.0708,
      "tier": "strong"
     },
     {
@@ -3442,9 +3457,9 @@
      "side": "PHI",
      "line": 0.0,
      "price": 170.0,
-     "model_prob": 0.4054,
+     "model_prob": 0.4018,
      "implied_prob": 0.3465,
-     "edge": 0.0589,
+     "edge": 0.0553,
      "tier": "play"
     },
     {
@@ -3453,9 +3468,9 @@
      "side": "draw",
      "line": 0.0,
      "price": 310.0,
-     "model_prob": 0.2493,
+     "model_prob": 0.2513,
      "implied_prob": 0.2282,
-     "edge": 0.0211,
+     "edge": 0.0231,
      "tier": "lean"
     },
     {
@@ -3464,9 +3479,9 @@
      "side": "TOR",
      "line": -1.5,
      "price": 180.0,
-     "model_prob": 0.2677,
+     "model_prob": 0.2695,
      "implied_prob": 0.3403,
-     "edge": -0.0726,
+     "edge": -0.0708,
      "tier": null
     },
     {
@@ -3475,9 +3490,9 @@
      "side": "TOR",
      "line": 0.0,
      "price": -130.0,
-     "model_prob": 0.4671,
+     "model_prob": 0.4688,
      "implied_prob": 0.5404,
-     "edge": -0.0733,
+     "edge": -0.0716,
      "tier": null
     },
     {
@@ -3486,9 +3501,9 @@
      "side": "TOR",
      "line": 0.0,
      "price": 120.0,
-     "model_prob": 0.3453,
+     "model_prob": 0.3469,
      "implied_prob": 0.4253,
-     "edge": -0.08,
+     "edge": -0.0784,
      "tier": null
     },
     {
@@ -3497,22 +3512,22 @@
      "side": "over",
      "line": 6.5,
      "price": 112.0,
-     "model_prob": 0.3436,
+     "model_prob": 0.3398,
      "implied_prob": 0.4486,
-     "edge": -0.105,
+     "edge": -0.1087,
      "tier": null
     }
    ],
    "saves": {
     "TOR": {
      "name": "Anthony Stolarz",
-     "expected": 22.04,
-     "pull_prob": 0.0413
+     "expected": 22.1,
+     "pull_prob": 0.038
     },
     "PHI": {
      "name": "Dan Vladar",
-     "expected": 23.34,
-     "pull_prob": 0.0298
+     "expected": 23.32,
+     "pull_prob": 0.0285
     }
    },
    "tickets": [
@@ -3520,9 +3535,9 @@
      "id": "2026-11-30-PHI-TOR-atg",
      "kind": "atg",
      "title": "Anytime goal scorer",
-     "chance": 0.3171,
-     "miss": 0.6828,
-     "book_price": 130,
+     "chance": 0.318,
+     "miss": 0.682,
+     "book_price": 135,
      "lift": 1.0,
      "priced": true,
      "rungs_verified": true,
@@ -3534,8 +3549,8 @@
        "label": "Auston Matthews anytime goal scorer",
        "market": "goals",
        "team": "TOR",
-       "prob": 0.3171,
-       "price": 130.0,
+       "prob": 0.318,
+       "price": 135.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -3547,16 +3562,16 @@
         "Finishing 1.00 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: pp1: 62% of 257s team PP, plus part of his surplus",
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 0, 0, 1, 0, 0)",
-        "Hit in 30.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 30.9% raw reads 31.7% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+        "Hit in 31.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 31.0% raw reads 31.8% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
        ],
        "game": "PHI @ TOR"
       }
      ]
     }
    ],
-   "removed_count": 511,
+   "removed_count": 517,
    "projections": [
     {
      "player": "Darren Raddysh",
@@ -3565,13 +3580,13 @@
      "toi_min": 23.7,
      "line": "d1",
      "pp": "pp1",
-     "sog": 2.5,
+     "sog": 2.49,
      "pts": 0.58,
      "goals": 0.13,
      "ast": 0.45,
      "hits": 0.88,
      "blk": 1.09,
-     "atg": 0.121
+     "atg": 0.1215
     },
     {
      "player": "Travis Sanheim",
@@ -3580,13 +3595,13 @@
      "toi_min": 23.3,
      "line": "d1",
      "pp": null,
-     "sog": 1.44,
+     "sog": 1.42,
      "pts": 0.3,
      "goals": 0.11,
      "ast": 0.19,
      "hits": 0.58,
-     "blk": 1.68,
-     "atg": 0.1066
+     "blk": 1.69,
+     "atg": 0.1062
     },
     {
      "player": "Auston Matthews",
@@ -3596,12 +3611,12 @@
      "line": "f1",
      "pp": "pp1",
      "sog": 3.07,
-     "pts": 0.81,
+     "pts": 0.82,
      "goals": 0.37,
-     "ast": 0.44,
-     "hits": 1.0,
-     "blk": 0.96,
-     "atg": 0.3092
+     "ast": 0.45,
+     "hits": 0.98,
+     "blk": 0.97,
+     "atg": 0.3101
     },
     {
      "player": "Jake McCabe",
@@ -3611,12 +3626,12 @@
      "line": "d1",
      "pp": null,
      "sog": 1.01,
-     "pts": 0.19,
+     "pts": 0.2,
      "goals": 0.04,
-     "ast": 0.15,
+     "ast": 0.16,
      "hits": 1.19,
      "blk": 2.05,
-     "atg": 0.0366
+     "atg": 0.0376
     },
     {
      "player": "Jamie Drysdale",
@@ -3625,13 +3640,13 @@
      "toi_min": 20.6,
      "line": "d2",
      "pp": "pp1",
-     "sog": 1.36,
-     "pts": 0.44,
+     "sog": 1.34,
+     "pts": 0.43,
      "goals": 0.09,
-     "ast": 0.35,
-     "hits": 0.28,
-     "blk": 1.18,
-     "atg": 0.0876
+     "ast": 0.34,
+     "hits": 0.29,
+     "blk": 1.19,
+     "atg": 0.089
     },
     {
      "player": "Rasmus Ristolainen",
@@ -3640,13 +3655,13 @@
      "toi_min": 19.1,
      "line": "d1",
      "pp": null,
-     "sog": 1.17,
-     "pts": 0.3,
+     "sog": 1.18,
+     "pts": 0.29,
      "goals": 0.07,
-     "ast": 0.23,
-     "hits": 1.3,
-     "blk": 1.25,
-     "atg": 0.0693
+     "ast": 0.22,
+     "hits": 1.31,
+     "blk": 1.24,
+     "atg": 0.0669
     },
     {
      "player": "Oliver Ekman-Larsson",
@@ -3660,8 +3675,8 @@
      "goals": 0.04,
      "ast": 0.14,
      "hits": 1.3,
-     "blk": 0.76,
-     "atg": 0.0424
+     "blk": 0.77,
+     "atg": 0.0422
     },
     {
      "player": "Morgan Rielly",
@@ -3674,9 +3689,9 @@
      "pts": 0.3,
      "goals": 0.07,
      "ast": 0.24,
-     "hits": 0.43,
-     "blk": 1.21,
-     "atg": 0.0642
+     "hits": 0.42,
+     "blk": 1.22,
+     "atg": 0.0646
     },
     {
      "player": "Troy Stecher",
@@ -3685,13 +3700,13 @@
      "toi_min": 18.7,
      "line": "d2",
      "pp": null,
-     "sog": 0.98,
+     "sog": 0.96,
      "pts": 0.19,
      "goals": 0.04,
      "ast": 0.15,
-     "hits": 0.48,
+     "hits": 0.47,
      "blk": 1.21,
-     "atg": 0.0398
+     "atg": 0.0394
     },
     {
      "player": "Cam York",
@@ -3700,13 +3715,13 @@
      "toi_min": 18.2,
      "line": "d2",
      "pp": null,
-     "sog": 0.97,
-     "pts": 0.22,
-     "goals": 0.07,
+     "sog": 0.96,
+     "pts": 0.21,
+     "goals": 0.06,
      "ast": 0.15,
-     "hits": 0.48,
-     "blk": 1.52,
-     "atg": 0.0638
+     "hits": 0.49,
+     "blk": 1.5,
+     "atg": 0.0612
     },
     {
      "player": "Jack Roslovic",
@@ -3715,13 +3730,13 @@
      "toi_min": 18.0,
      "line": "f1",
      "pp": "pp2",
-     "sog": 2.26,
+     "sog": 2.25,
      "pts": 0.62,
      "goals": 0.25,
      "ast": 0.36,
-     "hits": 0.8,
-     "blk": 0.4,
-     "atg": 0.2236
+     "hits": 0.82,
+     "blk": 0.41,
+     "atg": 0.2241
     },
     {
      "player": "Christian Dvorak",
@@ -3730,28 +3745,13 @@
      "toi_min": 18.0,
      "line": "f1",
      "pp": "pp1",
-     "sog": 1.91,
+     "sog": 1.88,
      "pts": 0.67,
-     "goals": 0.22,
+     "goals": 0.23,
      "ast": 0.44,
-     "hits": 0.77,
-     "blk": 0.52,
-     "atg": 0.1993
-    },
-    {
-     "player": "Travis Konecny",
-     "team": "PHI",
-     "pos": "F",
-     "toi_min": 17.7,
-     "line": "f1",
-     "pp": "pp1",
-     "sog": 2.25,
-     "pts": 0.74,
-     "goals": 0.28,
-     "ast": 0.46,
-     "hits": 2.21,
-     "blk": 0.45,
-     "atg": 0.2452
+     "hits": 0.78,
+     "blk": 0.54,
+     "atg": 0.2019
     },
     {
      "player": "William Nylander",
@@ -3760,28 +3760,28 @@
      "toi_min": 17.6,
      "line": "f2",
      "pp": "pp2",
-     "sog": 1.98,
+     "sog": 1.97,
      "pts": 0.62,
-     "goals": 0.23,
-     "ast": 0.39,
+     "goals": 0.24,
+     "ast": 0.38,
      "hits": 0.39,
-     "blk": 0.38,
+     "blk": 0.39,
      "atg": 0.2089
     },
     {
-     "player": "Trevor Zegras",
+     "player": "Travis Konecny",
      "team": "PHI",
      "pos": "F",
      "toi_min": 17.4,
-     "line": "f2",
-     "pp": "pp1",
-     "sog": 1.93,
-     "pts": 0.61,
-     "goals": 0.24,
-     "ast": 0.38,
-     "hits": 0.5,
-     "blk": 0.36,
-     "atg": 0.2106
+     "line": "f1",
+     "pp": "pp2",
+     "sog": 2.16,
+     "pts": 0.68,
+     "goals": 0.26,
+     "ast": 0.42,
+     "hits": 2.19,
+     "blk": 0.45,
+     "atg": 0.2306
     },
     {
      "player": "Tyson Foerster",
@@ -3790,13 +3790,13 @@
      "toi_min": 17.4,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.09,
+     "sog": 2.06,
      "pts": 0.56,
-     "goals": 0.24,
+     "goals": 0.23,
      "ast": 0.32,
-     "hits": 1.77,
-     "blk": 0.62,
-     "atg": 0.2127
+     "hits": 1.76,
+     "blk": 0.6,
+     "atg": 0.2074
     },
     {
      "player": "Easton Cowan",
@@ -3809,9 +3809,9 @@
      "pts": 0.48,
      "goals": 0.18,
      "ast": 0.3,
-     "hits": 1.27,
-     "blk": 0.52,
-     "atg": 0.1629
+     "hits": 1.29,
+     "blk": 0.5,
+     "atg": 0.1659
     },
     {
      "player": "John Tavares",
@@ -3820,13 +3820,13 @@
      "toi_min": 16.9,
      "line": "f2",
      "pp": "pp1",
-     "sog": 2.07,
+     "sog": 2.06,
      "pts": 0.61,
      "goals": 0.27,
      "ast": 0.34,
      "hits": 0.82,
      "blk": 0.37,
-     "atg": 0.2377
+     "atg": 0.2382
     },
     {
      "player": "Nick Seeler",
@@ -3835,13 +3835,13 @@
      "toi_min": 16.7,
      "line": "d3",
      "pp": null,
-     "sog": 0.95,
+     "sog": 0.94,
      "pts": 0.2,
      "goals": 0.04,
      "ast": 0.16,
      "hits": 1.26,
-     "blk": 1.73,
-     "atg": 0.0366
+     "blk": 1.72,
+     "atg": 0.0389
     },
     {
      "player": "Oliver Bonk",
@@ -3850,13 +3850,28 @@
      "toi_min": 16.6,
      "line": "d3",
      "pp": "pp2",
-     "sog": 1.19,
-     "pts": 0.3,
+     "sog": 1.17,
+     "pts": 0.29,
      "goals": 0.06,
-     "ast": 0.24,
+     "ast": 0.23,
      "hits": 0.41,
      "blk": 0.95,
-     "atg": 0.056
+     "atg": 0.0574
+    },
+    {
+     "player": "Trevor Zegras",
+     "team": "PHI",
+     "pos": "F",
+     "toi_min": 16.5,
+     "line": "f4",
+     "pp": "pp1",
+     "sog": 1.83,
+     "pts": 0.58,
+     "goals": 0.22,
+     "ast": 0.36,
+     "hits": 0.45,
+     "blk": 0.35,
+     "atg": 0.1958
     },
     {
      "player": "Nick Paul",
@@ -3869,9 +3884,9 @@
      "pts": 0.41,
      "goals": 0.16,
      "ast": 0.25,
-     "hits": 1.57,
+     "hits": 1.6,
      "blk": 0.5,
-     "atg": 0.1448
+     "atg": 0.1468
     },
     {
      "player": "Kirill Marchenko",
@@ -3881,12 +3896,12 @@
      "line": "f3",
      "pp": "pp1",
      "sog": 2.11,
-     "pts": 0.59,
+     "pts": 0.58,
      "goals": 0.24,
-     "ast": 0.35,
+     "ast": 0.34,
      "hits": 0.85,
      "blk": 0.36,
-     "atg": 0.2133
+     "atg": 0.2132
     },
     {
      "player": "Matvei Michkov",
@@ -3895,13 +3910,13 @@
      "toi_min": 15.3,
      "line": "f3",
      "pp": "pp2",
-     "sog": 1.78,
-     "pts": 0.57,
+     "sog": 1.77,
+     "pts": 0.56,
      "goals": 0.22,
      "ast": 0.34,
-     "hits": 0.49,
-     "blk": 0.27,
-     "atg": 0.2012
+     "hits": 0.5,
+     "blk": 0.28,
+     "atg": 0.1991
     },
     {
      "player": "Denver Barkey",
@@ -3910,13 +3925,13 @@
      "toi_min": 15.0,
      "line": "f2",
      "pp": "pp2",
-     "sog": 1.39,
-     "pts": 0.53,
-     "goals": 0.18,
-     "ast": 0.35,
-     "hits": 1.12,
-     "blk": 0.34,
-     "atg": 0.1615
+     "sog": 1.38,
+     "pts": 0.51,
+     "goals": 0.17,
+     "ast": 0.34,
+     "hits": 1.11,
+     "blk": 0.33,
+     "atg": 0.1558
     },
     {
      "player": "Sean Couturier",
@@ -3925,13 +3940,28 @@
      "toi_min": 14.8,
      "line": "f4",
      "pp": null,
-     "sog": 1.41,
-     "pts": 0.4,
-     "goals": 0.17,
-     "ast": 0.23,
+     "sog": 1.38,
+     "pts": 0.38,
+     "goals": 0.16,
+     "ast": 0.22,
      "hits": 1.14,
-     "blk": 0.39,
-     "atg": 0.1547
+     "blk": 0.38,
+     "atg": 0.149
+    },
+    {
+     "player": "Porter Martone",
+     "team": "PHI",
+     "pos": "F",
+     "toi_min": 14.5,
+     "line": "f2",
+     "pp": "pp1",
+     "sog": 1.86,
+     "pts": 0.51,
+     "goals": 0.22,
+     "ast": 0.29,
+     "hits": 1.55,
+     "blk": 0.16,
+     "atg": 0.1966
     },
     {
      "player": "Colton Sissons",
@@ -3940,28 +3970,28 @@
      "toi_min": 14.4,
      "line": "f3",
      "pp": null,
-     "sog": 1.16,
+     "sog": 1.15,
      "pts": 0.27,
      "goals": 0.11,
      "ast": 0.15,
-     "hits": 1.55,
+     "hits": 1.57,
      "blk": 0.7,
-     "atg": 0.1089
+     "atg": 0.1077
     },
     {
-     "player": "Porter Martone",
+     "player": "Owen Tippett",
      "team": "PHI",
      "pos": "F",
-     "toi_min": 14.0,
-     "line": "f3",
+     "toi_min": 14.4,
+     "line": "f2",
      "pp": "pp2",
-     "sog": 1.79,
-     "pts": 0.48,
-     "goals": 0.21,
-     "ast": 0.27,
-     "hits": 1.53,
-     "blk": 0.16,
-     "atg": 0.1896
+     "sog": 2.19,
+     "pts": 0.47,
+     "goals": 0.23,
+     "ast": 0.25,
+     "hits": 1.88,
+     "blk": 0.5,
+     "atg": 0.2026
     },
     {
      "player": "Gavin McKenna",
@@ -3970,13 +4000,13 @@
      "toi_min": 13.9,
      "line": "f3",
      "pp": "pp1",
-     "sog": 1.48,
+     "sog": 1.49,
      "pts": 0.46,
      "goals": 0.16,
-     "ast": 0.29,
+     "ast": 0.3,
      "hits": 0.25,
-     "blk": 0.25,
-     "atg": 0.1494
+     "blk": 0.26,
+     "atg": 0.149
     },
     {
      "player": "Dakota Mermis",
@@ -3985,13 +4015,13 @@
      "toi_min": 13.7,
      "line": "d3",
      "pp": null,
-     "sog": 0.74,
-     "pts": 0.13,
+     "sog": 0.75,
+     "pts": 0.12,
      "goals": 0.03,
-     "ast": 0.1,
+     "ast": 0.09,
      "hits": 0.91,
-     "blk": 0.74,
-     "atg": 0.0306
+     "blk": 0.75,
+     "atg": 0.0308
     },
     {
      "player": "Noah Cates",
@@ -4000,13 +4030,13 @@
      "toi_min": 13.6,
      "line": "f3",
      "pp": null,
-     "sog": 1.28,
-     "pts": 0.38,
-     "goals": 0.16,
-     "ast": 0.22,
-     "hits": 1.16,
-     "blk": 0.57,
-     "atg": 0.1469
+     "sog": 1.27,
+     "pts": 0.37,
+     "goals": 0.15,
+     "ast": 0.21,
+     "hits": 1.17,
+     "blk": 0.56,
+     "atg": 0.1436
     },
     {
      "player": "Teddy Blueger",
@@ -4015,13 +4045,13 @@
      "toi_min": 13.5,
      "line": "f4",
      "pp": null,
-     "sog": 1.15,
+     "sog": 1.17,
      "pts": 0.25,
      "goals": 0.11,
      "ast": 0.14,
-     "hits": 1.11,
+     "hits": 1.1,
      "blk": 0.46,
-     "atg": 0.1066
+     "atg": 0.1061
     },
     {
      "player": "Noel Acciari",
@@ -4030,13 +4060,13 @@
      "toi_min": 12.4,
      "line": "f4",
      "pp": null,
-     "sog": 1.16,
-     "pts": 0.3,
-     "goals": 0.16,
+     "sog": 1.14,
+     "pts": 0.29,
+     "goals": 0.15,
      "ast": 0.14,
      "hits": 1.37,
-     "blk": 0.77,
-     "atg": 0.1452
+     "blk": 0.76,
+     "atg": 0.1421
     },
     {
      "player": "Brandon Duhaime",
@@ -4050,38 +4080,8 @@
      "goals": 0.08,
      "ast": 0.11,
      "hits": 2.0,
-     "blk": 0.65,
+     "blk": 0.66,
      "atg": 0.0788
-    },
-    {
-     "player": "Michael Bunting",
-     "team": "PHI",
-     "pos": "F",
-     "toi_min": 11.5,
-     "line": "f4",
-     "pp": "pp2",
-     "sog": 1.4,
-     "pts": 0.35,
-     "goals": 0.16,
-     "ast": 0.19,
-     "hits": 0.64,
-     "blk": 0.23,
-     "atg": 0.1494
-    },
-    {
-     "player": "Cole Knuble",
-     "team": "PHI",
-     "pos": "F",
-     "toi_min": 11.4,
-     "line": "f2",
-     "pp": null,
-     "sog": 1.36,
-     "pts": 0.3,
-     "goals": 0.16,
-     "ast": 0.14,
-     "hits": 1.03,
-     "blk": 0.36,
-     "atg": 0.1482
     },
     {
      "player": "Dakota Joshua",
@@ -4090,13 +4090,28 @@
      "toi_min": 11.1,
      "line": "f4",
      "pp": null,
-     "sog": 0.93,
+     "sog": 0.94,
      "pts": 0.24,
      "goals": 0.11,
      "ast": 0.13,
-     "hits": 2.76,
-     "blk": 0.45,
-     "atg": 0.1065
+     "hits": 2.75,
+     "blk": 0.44,
+     "atg": 0.1074
+    },
+    {
+     "player": "Michael Bunting",
+     "team": "PHI",
+     "pos": "F",
+     "toi_min": 10.6,
+     "line": "f3",
+     "pp": null,
+     "sog": 1.21,
+     "pts": 0.26,
+     "goals": 0.13,
+     "ast": 0.14,
+     "hits": 0.64,
+     "blk": 0.23,
+     "atg": 0.1177
     }
    ]
   },
@@ -4408,16 +4423,62 @@
      "id": "2026-11-30-CHI-WPG-sgp4",
      "kind": "sgp4",
      "title": "4-leg slip",
-     "chance": 0.5095,
-     "miss": 0.4905,
-     "book_price": -131,
-     "lift": 1.017,
+     "chance": 0.6015,
+     "miss": 0.3985,
+     "book_price": -167,
+     "lift": 1.01,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
      "book": null,
      "kelly_stake": null,
      "legs": [
+      {
+       "label": "Mark Scheifele 1+ shots on goal",
+       "market": "sog",
+       "team": "WPG",
+       "prob": 0.8994,
+       "price": -1000.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.35 shots on goal in 21.8 minutes: 18.9 even strength, 2.8 power play, PP1, 0.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.1 at even strength, 11.6 on the power play, 3.6 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: CHI shots allowed index x1.10; WPG rink SOG bias x0.99; scaled toward the team's simulated shots x0.98",
+        "Tonight's deployment: pp1: 62% of 270s team PP, plus part of his surplus",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 2, 1, 2, 3, 1, 2, 4, 2, 0)",
+        "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
+        "Hit in 91.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 91.1% raw reads 89.9% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+       ],
+       "game": "CHI @ WPG"
+      },
+      {
+       "label": "Gabriel Vilardi 1+ shots on goal",
+       "market": "sog",
+       "team": "WPG",
+       "prob": 0.8828,
+       "price": -1000.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.22 shots on goal in 19.7 minutes: 17.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.3 at even strength, 11.9 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: CHI shots allowed index x1.10; WPG rink SOG bias x0.99; scaled toward the team's simulated shots x0.98",
+        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 166s until lines are confirmed",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 0, 2, 1, 3, 3, 2, 0, 7, 4, 1)",
+        "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
+        "Hit in 89.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.6% raw reads 88.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+       ],
+       "game": "CHI @ WPG"
+      },
       {
        "label": "Frank Nazar 1+ shots on goal",
        "market": "sog",
@@ -4446,7 +4507,7 @@
        "market": "sog",
        "team": "CHI",
        "prob": 0.8557,
-       "price": -575.0,
+       "price": -525.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -4460,53 +4521,7 @@
         "Script: CHI project for 23.3 shots on goal against WPG",
         "Hit in 87.2% of 20,000 simulated games",
         "Calibrated from graded legs: 87.2% raw reads 85.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
-       ],
-       "game": "CHI @ WPG"
-      },
-      {
-       "label": "Sam Rinzel 1+ shots on goal",
-       "market": "sog",
-       "team": "CHI",
-       "prob": 0.8198,
-       "price": -800.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.96 shots on goal in 21.4 minutes: 18.7 even strength, 2.4 power play, PP1, 0.3 penalty kill (pair 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-        "His rates per 60 minutes: 4.8 at even strength, 7.3 on the power play, 1.0 shorthanded (26 games this season, shrunk toward his position's rate)",
-        "Adjustments: WPG shots allowed index x1.02; WPG rink SOG bias x0.99; scaled toward the team's simulated shots x1.01",
-        "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 146s until lines are confirmed",
-        "Reached 1+ in 10 of his last 10 games (most recent first: 2, 1, 3, 2, 6, 2, 1, 2, 1, 1)",
-        "Script: CHI project for 23.3 shots on goal against WPG",
-        "Hit in 83.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 83.9% raw reads 82.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
-       ],
-       "game": "CHI @ WPG"
-      },
-      {
-       "label": "Morgan Barron 1+ shots on goal",
-       "market": "sog",
-       "team": "WPG",
-       "prob": 0.8146,
-       "price": -500.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.84 shots on goal in 15.2 minutes: 13.4 even strength, 0.0 power play, 1.8 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.9 at even strength, 10.5 on the power play, 5.4 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: CHI shots allowed index x1.10; WPG rink SOG bias x0.99; scaled toward the team's simulated shots x0.98",
-        "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 6, 5, 1, 2, 2, 3, 0, 0, 2, 1)",
-        "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
-        "Hit in 83.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 83.4% raw reads 81.5% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       }
@@ -4516,16 +4531,62 @@
      "id": "2026-11-30-CHI-WPG-sgp6",
      "kind": "sgp6",
      "title": "6-leg slip",
-     "chance": 0.3411,
-     "miss": 0.6589,
-     "book_price": 134,
-     "lift": 1.036,
+     "chance": 0.4113,
+     "miss": 0.5887,
+     "book_price": 120,
+     "lift": 1.034,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
      "book": null,
      "kelly_stake": null,
      "legs": [
+      {
+       "label": "Mark Scheifele 1+ shots on goal",
+       "market": "sog",
+       "team": "WPG",
+       "prob": 0.8994,
+       "price": -1000.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.35 shots on goal in 21.8 minutes: 18.9 even strength, 2.8 power play, PP1, 0.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.1 at even strength, 11.6 on the power play, 3.6 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: CHI shots allowed index x1.10; WPG rink SOG bias x0.99; scaled toward the team's simulated shots x0.98",
+        "Tonight's deployment: pp1: 62% of 270s team PP, plus part of his surplus",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 2, 1, 2, 3, 1, 2, 4, 2, 0)",
+        "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
+        "Hit in 91.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 91.1% raw reads 89.9% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+       ],
+       "game": "CHI @ WPG"
+      },
+      {
+       "label": "Gabriel Vilardi 1+ shots on goal",
+       "market": "sog",
+       "team": "WPG",
+       "prob": 0.8828,
+       "price": -1000.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.22 shots on goal in 19.7 minutes: 17.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.3 at even strength, 11.9 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: CHI shots allowed index x1.10; WPG rink SOG bias x0.99; scaled toward the team's simulated shots x0.98",
+        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 166s until lines are confirmed",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 0, 2, 1, 3, 3, 2, 0, 7, 4, 1)",
+        "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
+        "Hit in 89.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.6% raw reads 88.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+       ],
+       "game": "CHI @ WPG"
+      },
       {
        "label": "Frank Nazar 1+ shots on goal",
        "market": "sog",
@@ -4554,7 +4615,7 @@
        "market": "sog",
        "team": "CHI",
        "prob": 0.8557,
-       "price": -575.0,
+       "price": -525.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -4568,7 +4629,7 @@
         "Script: CHI project for 23.3 shots on goal against WPG",
         "Hit in 87.2% of 20,000 simulated games",
         "Calibrated from graded legs: 87.2% raw reads 85.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       },
@@ -4577,7 +4638,7 @@
        "market": "sog",
        "team": "CHI",
        "prob": 0.8198,
-       "price": -800.0,
+       "price": -650.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -4591,7 +4652,7 @@
         "Script: CHI project for 23.3 shots on goal against WPG",
         "Hit in 83.9% of 20,000 simulated games",
         "Calibrated from graded legs: 83.9% raw reads 82.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       },
@@ -4600,7 +4661,7 @@
        "market": "sog",
        "team": "WPG",
        "prob": 0.8146,
-       "price": -500.0,
+       "price": -525.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -4614,53 +4675,7 @@
         "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
         "Hit in 83.4% of 20,000 simulated games",
         "Calibrated from graded legs: 83.4% raw reads 81.5% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
-       ],
-       "game": "CHI @ WPG"
-      },
-      {
-       "label": "Dawson Mercer 1+ shots on goal",
-       "market": "sog",
-       "team": "WPG",
-       "prob": 0.8132,
-       "price": -750.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.81 shots on goal in 15.9 minutes: 13.7 even strength, 0.9 power play, PP2, 1.4 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
-        "His rates per 60 minutes: 5.9 at even strength, 11.5 on the power play, 6.1 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: CHI shots allowed index x1.10; WPG rink SOG bias x0.99; scaled toward the team's simulated shots x0.98",
-        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 52s until lines are confirmed",
-        "Reached 1+ in 7 of his last 10 games (most recent first: 0, 2, 0, 0, 1, 2, 2, 2, 4, 3)",
-        "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
-        "Hit in 83.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 83.3% raw reads 81.3% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
-       ],
-       "game": "CHI @ WPG"
-      },
-      {
-       "label": "Neal Pionk 1+ shots on goal",
-       "market": "sog",
-       "team": "WPG",
-       "prob": 0.8083,
-       "price": -575.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.87 shots on goal in 23.4 minutes: 20.2 even strength, 1.5 power play, PP2, 1.8 penalty kill (pair 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
-        "His rates per 60 minutes: 4.3 at even strength, 11.7 on the power play, 0.7 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: CHI shots allowed index x1.10; WPG rink SOG bias x0.99; scaled toward the team's simulated shots x0.98",
-        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 88s until lines are confirmed",
-        "Reached 1+ in 7 of his last 10 games (most recent first: 2, 0, 2, 0, 1, 0, 1, 1, 2, 4)",
-        "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
-        "Hit in 82.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 82.9% raw reads 80.8% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       }
@@ -4670,16 +4685,39 @@
      "id": "2026-11-30-CHI-WPG-sgp8",
      "kind": "sgp8",
      "title": "8-leg slip",
-     "chance": 0.2079,
-     "miss": 0.7921,
-     "book_price": 278,
-     "lift": 1.171,
+     "chance": 0.2286,
+     "miss": 0.7714,
+     "book_price": 269,
+     "lift": 1.178,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
      "book": null,
      "kelly_stake": null,
      "legs": [
+      {
+       "label": "Gabriel Vilardi 1+ shots on goal",
+       "market": "sog",
+       "team": "WPG",
+       "prob": 0.8828,
+       "price": -1000.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.22 shots on goal in 19.7 minutes: 17.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.3 at even strength, 11.9 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: CHI shots allowed index x1.10; WPG rink SOG bias x0.99; scaled toward the team's simulated shots x0.98",
+        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 166s until lines are confirmed",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 0, 2, 1, 3, 3, 2, 0, 7, 4, 1)",
+        "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
+        "Hit in 89.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.6% raw reads 88.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+       ],
+       "game": "CHI @ WPG"
+      },
       {
        "label": "Frank Nazar 1+ shots on goal",
        "market": "sog",
@@ -4708,7 +4746,7 @@
        "market": "sog",
        "team": "CHI",
        "prob": 0.8557,
-       "price": -575.0,
+       "price": -525.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -4722,7 +4760,7 @@
         "Script: CHI project for 23.3 shots on goal against WPG",
         "Hit in 87.2% of 20,000 simulated games",
         "Calibrated from graded legs: 87.2% raw reads 85.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       },
@@ -4731,7 +4769,7 @@
        "market": "sog",
        "team": "CHI",
        "prob": 0.8198,
-       "price": -800.0,
+       "price": -650.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -4745,7 +4783,7 @@
         "Script: CHI project for 23.3 shots on goal against WPG",
         "Hit in 83.9% of 20,000 simulated games",
         "Calibrated from graded legs: 83.9% raw reads 82.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       },
@@ -4754,7 +4792,7 @@
        "market": "sog",
        "team": "WPG",
        "prob": 0.8146,
-       "price": -500.0,
+       "price": -525.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -4768,7 +4806,7 @@
         "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
         "Hit in 83.4% of 20,000 simulated games",
         "Calibrated from graded legs: 83.4% raw reads 81.5% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       },
@@ -4777,7 +4815,7 @@
        "market": "sog",
        "team": "WPG",
        "prob": 0.8132,
-       "price": -750.0,
+       "price": -700.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -4791,30 +4829,7 @@
         "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
         "Hit in 83.3% of 20,000 simulated games",
         "Calibrated from graded legs: 83.3% raw reads 81.3% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
-       ],
-       "game": "CHI @ WPG"
-      },
-      {
-       "label": "Neal Pionk 1+ shots on goal",
-       "market": "sog",
-       "team": "WPG",
-       "prob": 0.8083,
-       "price": -575.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.87 shots on goal in 23.4 minutes: 20.2 even strength, 1.5 power play, PP2, 1.8 penalty kill (pair 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
-        "His rates per 60 minutes: 4.3 at even strength, 11.7 on the power play, 0.7 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: CHI shots allowed index x1.10; WPG rink SOG bias x0.99; scaled toward the team's simulated shots x0.98",
-        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 88s until lines are confirmed",
-        "Reached 1+ in 7 of his last 10 games (most recent first: 2, 0, 2, 0, 1, 0, 1, 1, 2, 4)",
-        "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
-        "Hit in 82.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 82.9% raw reads 80.8% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       },
@@ -4823,7 +4838,7 @@
        "market": "pts",
        "team": "WPG",
        "prob": 0.7396,
-       "price": -360.0,
+       "price": -370.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -4835,7 +4850,7 @@
         "Tonight's deployment: pp1: 62% of 270s team PP, plus part of his surplus",
         "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 2, 1, 1, 3, 0, 4, 3, 1)",
         "Hit in 74.0% of 20,000 simulated games",
-        "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       },
@@ -4844,7 +4859,7 @@
        "market": "pts",
        "team": "WPG",
        "prob": 0.729,
-       "price": -380.0,
+       "price": -370.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -4856,7 +4871,7 @@
         "Tonight's deployment: pp1: 62% of 270s team PP, plus part of his surplus",
         "Reached 1+ in 8 of his last 10 games (most recent first: 0, 3, 3, 2, 2, 2, 0, 2, 3, 2)",
         "Hit in 72.9% of 20,000 simulated games",
-        "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       }
@@ -4868,7 +4883,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.146,
      "miss": 0.854,
-     "book_price": 386,
+     "book_price": 377,
      "lift": 0.986,
      "priced": true,
      "rungs_verified": true,
@@ -4904,7 +4919,7 @@
        "market": "goals",
        "team": "WPG",
        "prob": 0.3446,
-       "price": 160.0,
+       "price": 155.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -4918,14 +4933,14 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 1, 0, 1, 0, 0, 1, 2, 0)",
         "Hit in 33.6% of 20,000 simulated games",
         "Calibrated from graded legs: 33.6% raw reads 34.5% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ WPG"
       }
      ]
     }
    ],
-   "removed_count": 529,
+   "removed_count": 527,
    "projections": [
     {
      "player": "Josh Morrissey",
@@ -5918,7 +5933,7 @@
      ]
     }
    ],
-   "removed_count": 519,
+   "removed_count": 520,
    "projections": [
     {
      "player": "Lane Hutson",
@@ -6453,15 +6468,15 @@
    "id": "2026-11-30-lotto",
    "kind": "lotto",
    "title": "Lotto ticket",
-   "chance": 0.00515,
-   "miss": 0.99485,
-   "book_price": 6136,
+   "chance": 0.00583,
+   "miss": 0.99417,
+   "book_price": 6501,
    "games": [
-    "OTT @ NSH",
     "CBJ @ PIT",
     "MTL @ UTA",
     "CAR @ NYR",
     "CHI @ WPG",
+    "OTT @ NSH",
     "PHI @ TOR"
    ],
    "how_chosen": "each player's most likely listed longshot rung (33% to 60%), strongest first, at most 2 a game, until the book's leg prices multiplied passes +5000",
@@ -6473,51 +6488,9 @@
     "CBJ @ PIT",
     "CHI @ WPG",
     "MTL @ UTA",
-    "OTT @ NSH",
     "PHI @ TOR"
    ],
    "legs": [
-    {
-     "label": "Drake Batherson 2+ shots on goal",
-     "market": "sog",
-     "team": "OTT",
-     "prob": 0.5956,
-     "price": -200.0,
-     "book": "bet365",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.29 shots on goal in 17.2 minutes: 13.6 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
-      "His rates per 60 minutes: 6.6 at even strength, 9.6 on the power play, 3.5 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: NSH shots allowed index x1.09; NSH rink SOG bias x0.98; scaled toward the team's simulated shots x1.01",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 219s until lines are confirmed",
-      "Reached 2+ in 5 of his last 10 games (most recent first: 2, 2, 1, 2, 1, 1, 2, 1, 6, 1)",
-      "Script: OTT project for 28.6 shots on goal against NSH; when it trails after two periods it shoots +1% against its average",
-      "Hit in 62.8% of 20,000 simulated games",
-      "Calibrated from graded legs: 62.8% raw reads 59.6% (this market's graded legs hit under the model's call)",
-      "Listed at bet365 at -200 for this rung; the price is not an input to the pick"
-     ],
-     "game": "OTT @ NSH"
-    },
-    {
-     "label": "OTT moneyline",
-     "market": "ml",
-     "team": "OTT",
-     "prob": 0.5819,
-     "price": -138.0,
-     "book": "bet365",
-     "matchup": null,
-     "rung_verified": true,
-     "why": [
-      "Simulated score: OTT 3.31, NSH 2.79 (total 6.09); NSH win 42%, overtime 23%",
-      "OTT: 2.56 expected goals at 5v5, 0.38 on 3.9 power-play minutes; this season's goals per expected goal x1.026; facing Juuse Saros (GSAx/60 +0.08) x0.977; road x0.966; 1 time zones since last game x0.996; out: Philip Tomasino, Sammy Blais x0.978",
-      "NSH: 1.92 expected goals at 5v5, 0.56 on 4.4 power-play minutes; this season's goals per expected goal x1.026; facing Linus Ullmark (GSAx/60 +0.09) x0.973; home ice x1.035; 1 time zones since last game x0.996; out: Reid Schaefer, Daemon Hunt x0.986",
-      "Hit in 58.2% of 20,000 simulated games",
-      "Listed at bet365 at -138 for this rung; the price is not an input to the pick"
-     ],
-     "game": "OTT @ NSH"
-    },
     {
      "label": "Kent Johnson 2+ shots on goal",
      "market": "sog",
@@ -6631,7 +6604,7 @@
      "market": "sog",
      "team": "CHI",
      "prob": 0.5878,
-     "price": -190.0,
+     "price": -195.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -6645,7 +6618,7 @@
       "Script: CHI project for 23.3 shots on goal against WPG",
       "Hit in 62.1% of 20,000 simulated games",
       "Calibrated from graded legs: 62.1% raw reads 58.8% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -190 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -195 for this rung; the price is not an input to the pick"
      ],
      "game": "CHI @ WPG"
     },
@@ -6654,7 +6627,7 @@
      "market": "sog",
      "team": "WPG",
      "prob": 0.5813,
-     "price": -245.0,
+     "price": -220.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -6668,30 +6641,69 @@
       "Script: WPG project for 27.6 shots on goal against CHI; when it trails after two periods it shoots +1% against its average",
       "Hit in 61.4% of 20,000 simulated games",
       "Calibrated from graded legs: 61.4% raw reads 58.1% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -245 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -220 for this rung; the price is not an input to the pick"
      ],
      "game": "CHI @ WPG"
+    },
+    {
+     "label": "OTT moneyline",
+     "market": "ml",
+     "team": "OTT",
+     "prob": 0.5866,
+     "price": -138.0,
+     "book": "bet365",
+     "matchup": null,
+     "rung_verified": true,
+     "why": [
+      "Simulated score: OTT 3.34, NSH 2.80 (total 6.14); NSH win 41%, overtime 23%",
+      "OTT: 2.60 expected goals at 5v5, 0.39 on 3.9 power-play minutes; this season's goals per expected goal x1.026; facing Juuse Saros (GSAx/60 +0.08) x0.977; road x0.966; 1 time zones since last game x0.996; out: Sammy Blais x0.993",
+      "NSH: 1.93 expected goals at 5v5, 0.56 on 4.4 power-play minutes; this season's goals per expected goal x1.026; facing Linus Ullmark (GSAx/60 +0.09) x0.973; home ice x1.035; 1 time zones since last game x0.996; out: Vitali Pinchuk, Daemon Hunt x0.988",
+      "Hit in 58.7% of 20,000 simulated games",
+      "Listed at bet365 at -138 for this rung; the price is not an input to the pick"
+     ],
+     "game": "OTT @ NSH"
+    },
+    {
+     "label": "Tim St\u00fctzle 1+ points",
+     "market": "pts",
+     "team": "OTT",
+     "prob": 0.5854,
+     "price": -235.0,
+     "book": "bet365",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.87 points in 21.2 minutes: 15.2 even strength, 3.9 power play, PP1, 2.2 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+      "OTT expected goals 3.07 before empty net and overtime (0.39 of it on the power play), against Juuse Saros (GSAx +0.08 per 60)",
+      "His share: 0.89 expected goals and 1.37 assists per 60 at even strength, 1.15 and 3.57 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 358s team PP, plus part of his surplus",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 0, 2, 0, 0, 3, 2, 1, 1, 1, 0)",
+      "Hit in 58.5% of 20,000 simulated games",
+      "Listed at bet365 at -235 for this rung; the price is not an input to the pick"
+     ],
+     "game": "OTT @ NSH"
     },
     {
      "label": "Travis Konecny 2+ shots on goal",
      "market": "sog",
      "team": "PHI",
-     "prob": 0.5833,
-     "price": -225.0,
+     "prob": 0.5663,
+     "price": -175.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 2.25 shots on goal in 17.7 minutes: 15.0 even strength, 2.7 power play, PP1, 0.1 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
+      "Projected 2.16 shots on goal in 17.4 minutes: 15.0 even strength, 2.4 power play, PP2, 0.1 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
       "His rates per 60 minutes: 6.4 at even strength, 12.5 on the power play, 3.7 shorthanded (19 games this season, shrunk toward his position's rate)",
-      "Adjustments: TOR shots allowed index x1.06; TOR rink SOG bias x0.99; scaled toward the team's simulated shots x0.96",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 162s until lines are confirmed",
+      "Adjustments: TOR shots allowed index x1.06; TOR rink SOG bias x0.99; scaled toward the team's simulated shots x0.95",
+      "Tonight's deployment: pp2: 38% of 317s team PP, plus part of his surplus",
       "Reached 2+ in 7 of his last 10 games (most recent first: 2, 4, 3, 1, 2, 1, 6, 2, 5, 1)",
       "Script: PHI project for 25.0 shots on goal against TOR",
-      "Hit in 61.6% of 20,000 simulated games",
-      "Calibrated from graded legs: 61.6% raw reads 58.3% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -225 for this rung; the price is not an input to the pick"
+      "Hit in 60.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 60.0% raw reads 56.6% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -175 for this rung; the price is not an input to the pick"
      ],
      "game": "PHI @ TOR"
     }
