@@ -54,9 +54,10 @@ const tagOf = (player: string): "strong" | "neutral" | "weak" => {
   if (m.defence.startsWith("stingy")) i = Math.max(0, i - 1);
   if (m.defence.startsWith("soft")) i = Math.min(2, i + 1);
   // weather (scripts/nfl-matchups.py): rain, snow or strong wind outdoors drops the passing game a step and lifts a back a
-  // step, but only when his run matchup is not already weak (DEN @ PIT, 27 November: a stingy run front made Denver throw short)
+  // step, but only when his run matchup is not weak, before or after the defence step (DEN @ PIT, 27 November: a stingy run
+  // front made Denver throw short; LV @ CLE, 29 November: the owner had the lift check the back's own line-vs-front score too)
   const step = m.weather_step ?? 0;
-  if (!(step > 0 && i === 0)) i = Math.max(0, Math.min(2, i + step));
+  if (!(step > 0 && (i === 0 || m.tag === "weak"))) i = Math.max(0, Math.min(2, i + step));
   return order[i];
 };
 // the touchdown mark: the matchup mark stepped by how this defence gives up touchdowns of the player's kind in the red zone
@@ -159,7 +160,10 @@ const whyOf = (l: RatedLeg) => {
   const w = (players[l.player]?.why ?? []).map(strip);
   const role = w.find((x) => /^(Volume|Red-zone role|Goal-line role)/.test(x)), matchup = w.find((x) => /^(vs |[A-Z]{2,3} O-line)/.test(x));
   const m = MATCH.players[l.player];
-  const head = m ? `${tagOf(l.player)[0].toUpperCase()}${tagOf(l.player).slice(1)} matchup: ${m.defence}; ${l.prob >= RUNG_BY_MATCHUP.neutral ? (tagOf(l.player) === "strong" ? "the algorithm still rates this rung high" : "floor rung") : "stepped up a rung on the mismatch"}.` : "";
+  // the rung note says how this rung sits against the mark; an anytime TD has no rung, so it carries none
+  const tg = tagOf(l.player);
+  const rung = l.market === "atd" ? "" : l.prob < RUNG_BY_MATCHUP[tg] ? "below its matchup rung (rushing and lotto slips only)" : tg === "strong" && l.prob < RUNG_BY_MATCHUP.neutral ? "stepped up a rung on the mismatch" : tg === "strong" ? "the algorithm still rates this rung high" : tg === "weak" ? "conservative rung" : "floor rung";
+  const head = m ? `${tg[0].toUpperCase()}${tg.slice(1)} matchup: ${m.defence}${rung ? `; ${rung}` : ""}.` : "";
   const wx = MATCH.weather?.bad && m?.weather_step ? `Weather: ${MATCH.weather.note}.` : "";
   const rz = l.market === "atd" && m?.td_defence ? `Touchdown mark ${tdTagOf(l.player)}: the defence is ${m.td_defence}.` : "";
   return [head, rz, wx, role, matchup, l.risk ? `Risk: ${l.risk}` : ""].filter((x): x is string => !!x).map((x) => (x.length > 220 ? x.slice(0, 220).replace(/\s+\S*$/, "") + "…" : x));
