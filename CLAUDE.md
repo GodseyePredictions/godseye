@@ -6,7 +6,7 @@ Godseye is a paid sports betting prediction platform. Subscribers log in, see al
 
 Each sport has its own algorithm. NFL has its own, NBA has its own, CFB will have its own. They are separate from one another.
 
-- **Code:** NFL lives in `model/*.py` (plus the imported console in `public/console`). NBA lives in `model/nba/`. NHL lives in `model/nhl/`. None imports another. Only sport-neutral helpers (HTTP, odds maths, odds feed, ticket search) go in `model/common/`.
+- **Code:** NFL lives in `model/*.py` (plus the imported console in `public/console`). NBA lives in `model/nba/`. NHL lives in `model/nhl/`. Soccer lives in `model/soccer/`. None imports another. Only sport-neutral helpers (HTTP, odds maths, odds feed, ticket search) go in `model/common/`.
 - **Rules:** ticket rules, probability floors and book formats are per sport. A rule in one sport's section does not apply to another sport unless that sport's section says so. When the two disagree, the section for the sport being worked on wins.
 - **Output:** each algorithm writes its own output. A pick shown under a sport comes only from that sport's algorithm.
 - **Changes:** work on one sport must not change or break another sport's code, config or output.
@@ -138,6 +138,14 @@ NHL engine spec lives in `model/nhl/SPEC.md` (the spec calls this `godseye/nhl/`
 - **Goalie check (owner, 28 November).** After each grade, `grade.goalie_check` compares, per team, the goalie the slips were built on and the last confirmed goalie with the real starter. It is logged in `output/nhl_goalie_check.json` and carried on each graded ticket.
 - All thresholds live in `model/nhl/config.yaml`.
 - If a data source cannot supply something the spec asks for, say so. Do not substitute silently.
+
+## Soccer engine: standing rules
+
+The soccer engine covers the Premier League, La Liga, Bundesliga, Serie A and Ligue 1. Its design is `model/soccer/SPEC.md` and its order of work is `model/soccer/BUILD_PLAN.md`: always read both, and the build plan's owner decisions, before any soccer work. Work one phase at a time and tick it in the build plan when its checks pass. The engine is standalone: never import from NFL, NBA or NHL model code; reuse only `model/common/`.
+
+- **Owner decisions (1 December 2026):** scorer and score-or-assist legs go on an SGP or their own slip as the algorithm decides; picks are set early, checked 90 minutes before kick-off, and finalised automatically when the official XI publishes; bet365 milestone rungs; lean budget (free sources, bet365 by hand-entered CSV, cost shown to the owner before anything paid); offsides as over/unders and milestone rungs 1, 2, 3; double chance and match total goals added; cups and Europe are intel only, no tickets on them.
+- Phase 1 (data foundation) is built. Nothing is published for soccer until the owner has seen a full matchday of Phase 6 slips.
+- If a data source cannot supply something the spec asks for, say so and list it in the README's Gaps. Do not substitute silently.
 
 ## NBA module: standing rules
 

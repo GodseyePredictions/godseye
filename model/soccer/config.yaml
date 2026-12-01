@@ -1,0 +1,94 @@
+# Every threshold, source setting and league rule for the soccer engine. Nothing else in soccer/ hard-codes one.
+# Phase 1 (data foundation) settings only; later phases add their own blocks.
+
+seasons:
+  history: [2023, 2024, 2025]     # season = the year it starts (2025 = 2025-26)
+  current: 2026
+result_known_after_hours: 3       # a match's stats count as known this long after kick-off
+
+# The five leagues. ESPN slugs, Understat names and football-data.co.uk codes were set from memory on 1 December 2026:
+# the first live run confirms them (python3 -m soccer.run_daily check reports any league that comes back empty).
+leagues:
+  epl:
+    name: Premier League
+    espn: eng.1
+    understat: EPL
+    football_data: E0
+    clubs: 20
+    matches: 38
+    clubelo_country: ENG
+  laliga:
+    name: La Liga
+    espn: esp.1
+    understat: La_liga
+    football_data: SP1
+    clubs: 20
+    matches: 38
+    clubelo_country: ESP
+  bundesliga:
+    name: Bundesliga
+    espn: ger.1
+    understat: Bundesliga
+    football_data: D1
+    clubs: 18
+    matches: 34
+    clubelo_country: GER
+  seriea:
+    name: Serie A
+    espn: ita.1
+    understat: Serie_A
+    football_data: I1
+    clubs: 20
+    matches: 38
+    clubelo_country: ITA
+  ligue1:
+    name: Ligue 1
+    espn: fra.1
+    understat: Ligue_1
+    football_data: F1
+    clubs: 18
+    matches: 34
+    clubelo_country: FRA
+
+# Every other competition these clubs play. Owner, 1 December 2026: cups and Europe are intel only at launch
+# (fatigue, rotation, minutes). No tickets are issued on them.
+competitions:
+  cups:
+    epl: [eng.fa, eng.league_cup, eng.charity]
+    laliga: [esp.copa_del_rey, esp.super_cup]
+    bundesliga: [ger.dfb_pokal, ger.super_cup]
+    seriea: [ita.coppa_italia, ita.super_cup]
+    ligue1: [fra.coupe_de_france, fra.super_cup]
+  europe: [uefa.champions, uefa.europa, uefa.europa.conf]
+  ticket_competitions: [eng.1, esp.1, ger.1, ita.1, fra.1]   # the only competitions slips may be built on
+
+sources:
+  min_interval:                   # seconds between requests, per host
+    site.api.espn.com: 0.5
+    understat.com: 2.0
+    www.football-data.co.uk: 1.0
+    api.clubelo.com: 1.0
+  retries: 4
+  schedule_max_age_sec: 21600     # current-season fixture lists are re-read after 6 hours
+  recent_match_max_age_sec: 3600  # matches from the last two days may still be corrected
+  espn_scoreboard_days: 31        # a scoreboard request covers this many days
+  season_start_month: 7           # ESPN fixture lists are read from 1 July to 30 June
+  understat_max_age_sec: 43200
+
+# Phase 1 checks (python3 -m soccer.run_daily check).
+checks:
+  bakeoff_matches: 20             # matches compared between ESPN and football-data.co.uk (and the hand-entered bet365 results)
+  bakeoff_stats: [shots, sot, corners, fouls, yellow, red]
+  null_rate_warn: 0.25            # a column more than 25% empty is listed in the report
+
+# Markets the store holds. Owner, 1 December 2026.
+markets:
+  match: [ml, draw, double_chance, total_goals, btts, corners, cards, offsides]
+  player: [shots, sot, goals, assists, score_or_assist, offsides, cards]
+  milestones: [1, 2, 3, 4, 5]     # bet365 rungs are stored as over (rung - 0.5)
+  offsides_both_formats: true     # offsides kept as over/under lines and as milestone rungs 1, 2, 3
+
+# Pick timing (designed now, built in phase 6). Owner, 1 December 2026.
+timing:
+  team_news_check_min: 90         # team-news check this long before kick-off
+  final_pass_on_lineups: true     # final automatic pass when the official XI publishes
