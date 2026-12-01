@@ -98,6 +98,7 @@ for (const x of considered) {
 
 // ---- search: team by team, keeping the best partial slips of each size by the product of chances
 const teams = [...new Set(pool.map((x) => x.team))];
+const TWO_BACKS = Number(process.env.NFL_ATD_BACKS ?? 1) >= 2;
 function options(team: string, oneEach: boolean, n: number, from: P[] = pool): P[][] {
   const ps = from.filter((x) => x.team === team).sort((a, b) => b.p - a.p);
   const out: P[][] = [[]];
@@ -106,7 +107,9 @@ function options(team: string, oneEach: boolean, n: number, from: P[] = pool): P
   // two pass-catchers per team, three at twelve legs
   const airSets: P[][] = [[]];
   for (let mask = 1; mask < 1 << air.length; mask++) { const set = air.filter((_, i) => mask & (1 << i)); if (set.length <= 3) airSets.push(set); }
-  for (const r of [[], ...rb.map((x) => [x])]) for (const q of [[], ...qb.map((x) => [x])]) for (const a of airSets) { const s = [...r, ...q, ...a]; if (s.length) out.push(s); }
+  // one back per team; NFL_ATD_BACKS=2 (on the owner's request only) also allows a team's two backs on one slip
+  const backSets: P[][] = [[], ...rb.map((x) => [x]), ...(TWO_BACKS && rb.length === 2 ? [rb] : [])];
+  for (const r of backSets) for (const q of [[], ...qb.map((x) => [x])]) for (const a of airSets) { const s = [...r, ...q, ...a]; if (s.length) out.push(s); }
   return out;
 }
 type C = { legs: P[]; naive: number };
@@ -127,6 +130,7 @@ function search(n: number, from: P[] = pool, keep = NFL_ATD.keep): C[] {
 const mixed = (c: C) => c.legs.some((x) => ground(x.pos)) && c.legs.some((x) => !ground(x.pos));
 const multiplied = (ps: (number | null)[]) => { if (ps.some((x) => x == null)) return null; const d = ps.reduce((a: number, x) => a * toDecimal(x as number), 1); return d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)); };
 const NAME: Record<number, string> = { 2: "double", 3: "triple" };
+const twoBacks = (c: C) => [...new Set(c.legs.map((x) => x.team))].some((t) => c.legs.filter((x) => x.team === t && x.pos === "RB").length > 1);
 function build(n: number, from: P[], label: (n: number) => string, extra: Record<string, unknown> = {}, minStrong = 0) {
   const rated = search(n, from, minStrong ? NFL_ATD.lottoKeep : NFL_ATD.keep).filter((c) => c.legs.filter((x) => x.tag === "strong").length >= minStrong).slice(0, NFL_ATD.rate).map((c) => ({ ...c, p: jointProbability(c.legs.map((x) => x.leg), cat.corr, NFL_ATD.searchSims) as number })).sort((a, b) => b.p - a.p);
   if (!rated.length) return [];
@@ -149,7 +153,8 @@ function build(n: number, from: P[], label: (n: number) => string, extra: Record
     const shared = new Set(c.legs.map((x) => x.team)).size < c.legs.length;
     return { title: label(n), size: n, ...extra, mix: `${n - nAir} ground + ${nAir} air`, pick: i === 0, p, fair: fairAmerican(p) as number,
       listedMultiplied: multiplied(legs.map((l) => l.price)), legs,
-      note: shared ? "Carries more than one scorer from a team. Teammates share touchdowns, and the chance shown accounts for that." : undefined };
+      note: twoBacks(c) ? "Carries both backs from one team, on the owner's request. They share the same touchdowns, and the chance shown accounts for that."
+        : shared ? "Carries more than one scorer from a team. Teammates share touchdowns, and the chance shown accounts for that." : undefined };
   });
 }
 const slips = NFL_ATD.sizes.flatMap((n) => build(n, pool, (k) => (NAME[k] ? `Anytime TD ${NAME[k]}` : `${k}-leg anytime TD`)));
