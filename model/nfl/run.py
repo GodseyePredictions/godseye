@@ -29,6 +29,13 @@ def cmd_refresh(a):
 def cmd_download(a):
     from attd.data import download
     download(range(a.first, a.season + 1), force_current=a.season)
+    # grade the issued slips as soon as nflverse posts a game, and refit the per-market correction (owner, 1 Dec 2026)
+    import subprocess, sys
+    learn = ROOT.parent.parent / "scripts" / "nfl-learn.py"
+    if learn.exists():
+        r = subprocess.run([sys.executable, "-I", str(learn), "grade"], cwd=str(learn.parent.parent))
+        if r.returncode:
+            print(f"nfl-learn grade exited {r.returncode}; the download itself is complete")
 
 
 def cmd_backtest(a):
