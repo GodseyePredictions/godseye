@@ -4,9 +4,22 @@
 // Usage: node scripts/check-preview.cjs <built.html> <screenshot-dir> <react-umd-dir>
 // <react-umd-dir> holds react.production.min.js and react-dom.production.min.js (from `npm pack react@18.3.1
 // react-dom@18.3.1`, umd/ folder), served in place of the CDN copies so the check runs without internet access.
+//
+// Two builds (owner, 1 December 2026): only the PUBLIC build is ever published. This check refuses the internal build, and
+// refuses a public build that holds anything internal (src/lib/public-build.ts says what that is). A file that fails
+// here must not be published.
 const { chromium } = require('playwright');
 (async () => {
   const file = process.argv[2], out = process.argv[3];
+  {
+    const { leaks } = await import('../src/lib/public-build.ts');
+    const html = require('fs').readFileSync(file, 'utf8');
+    const problems = [];
+    if (/godseye-build" content="internal"/.test(html)) problems.push('this is the INTERNAL build: it is never published');
+    else if (!/godseye-build" content="public"/.test(html)) problems.push('this file is not marked as a public build (rebuild it with scripts/build-preview.mjs)');
+    problems.push(...leaks(html));
+    if (problems.length) { console.error('DO NOT PUBLISH this file:\n  - ' + problems.join('\n  - ')); process.exit(2); }
+  }
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
   const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error' && !/fonts|net::|Failed to load resource/.test(m.text())) errs.push(m.text()); });
   const fs = require('fs');

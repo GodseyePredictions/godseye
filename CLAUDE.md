@@ -65,6 +65,11 @@ From the retrospective on every slip graded from 11 to 30 November. These hold i
 
 The published site is https://claude.ai/artifact/SZGmtu64mAZsvzS7y2Hbxw. Every publish, from any session, for any sport, must be the same site with the same design:
 
+- **Two builds, and only the public one is ever published (owner, 1 December).** The link is shared with people outside. Internal grading and anything else internal never goes to it: records, counts of slips issued or lost, stakes and net, ledgers, notes that quote graded results, decisions still pending, operating notes.
+  - `node scripts/build-preview.mjs <file>` makes the **public** build. It strips the data and the NFL console of everything internal and then checks the page; if anything internal is left, no file is written. `src/lib/public-build.ts` is the one place that says what is internal: add to it when something new must stay private.
+  - `node scripts/build-preview.mjs --internal <file>` makes the **internal** build: the same site with the grading view and the full records. It is never published to the link, never shared, and never committed. It goes to the owner as a file.
+  - `scripts/check-preview.cjs` refuses the internal build and any page that holds internal content. A file it refuses is not published.
+  - New internal material belongs in the internal view (`src/components/InternalApp.tsx`), not in a sport's console.
 - **One build.** Pull main, then `node scripts/build-preview.mjs <file>` and publish that file to that link. When a sport's slate has changed since the last build, run `cd model && python3 -m cross.build` first and commit its output, so the cross-sport page joins the slips now issued. Never publish an older saved file, a patched copy, or a page built some other way.
 - **One home page.** The landing page (`src/app/(site)/page.tsx`) is always the home page, refreshed with the latest algorithm output.
 - **One look.** The Godseye branding, the dark ground, and white slips with red titles and black type (`src/styles/slip.css`, `src/components/Slip.tsx`). New screens reuse these; they do not bring their own styles.
