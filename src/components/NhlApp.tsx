@@ -3,6 +3,8 @@
 import { useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/Logo";
 import { CashedSlip, Slip, american, pct } from "@/components/Slip";
+import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
+import { splitView, tierSlips } from "@/lib/gameTabs";
 import { CASHED_WAGER_RANGE, cashedReturn, cashedWager, dollars } from "@/lib/cashed";
 import raw from "../../model/nhl/output/nhl_site.json";
 
@@ -156,7 +158,32 @@ function GameHead({ g }: { g: Game }) {
   );
 }
 
-function GamePanel({ g }: { g: Game }) {
+/* Slips by game (owner, 1 December 2026). The core card is one slip per game, its 4-leg. On a game's own tab the
+   4-leg comes first, then the 6-leg and 8-leg, then the game-line pick and the scorer slip. */
+const tiersOf = (g: Game) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4"], ["sgp6", "sgp8"], ["closer", "atg"]);
+const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
+
+function SlipSet({ title, sub, tickets, g }: { title: string; sub?: string; tickets: Ticket[]; g: Game }) {
+  if (!tickets.length) return null;
+  return (
+    <>
+      <h3 className="ge-set-title">{title}</h3>
+      {sub && (
+        <p className="sub" style={{ margin: 0 }}>
+          {sub}
+        </p>
+      )}
+      <div className="nba-tickets" style={{ marginTop: 8 }}>
+        {tickets.map((t) => (
+          <TicketSlip t={t} g={g} key={t.id} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+function GamePanel({ g, base, tabs }: { g: Game; base: string; tabs: GameTab[] }) {
+  const { core, next, rest } = tiersOf(g);
   return (
     <section className="panel">
       <GameHead g={g} />
@@ -168,17 +195,61 @@ function GamePanel({ g }: { g: Game }) {
         </ul>
       )}
       {g.tickets.length > 0 ? (
-        <div className="nba-tickets" style={{ marginTop: 12 }}>
-          {g.tickets.map((t) => (
-            <TicketSlip t={t} g={g} key={t.id} />
-          ))}
-        </div>
+        <>
+          <SlipSet title="Core slip" tickets={core ? [core] : []} g={g} />
+          <SlipSet title="More slips for this game" sub="More legs, so a lower chance than the core slip." tickets={next} g={g} />
+          <SlipSet title={core || next.length ? "Game line and scorers" : "Slips for this game"} tickets={rest} g={g} />
+        </>
       ) : (
         <p className="sub" style={{ marginTop: 12 }}>
           {g.prop_prices === false ? "No slip: prop prices unavailable." : "No slip: not enough legs passed the gates."}
         </p>
       )}
+      <GameStep base={base} current={g.id} games={tabs} />
     </section>
+  );
+}
+
+function CoreCard() {
+  const cores = slate.games.map((g) => ({ g, t: tiersOf(g).core }));
+  const none = cores.filter((c) => !c.t).map((c) => c.g.label);
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Core card</h2>
+          <p className="sub">One slip per game: the game&apos;s 4-leg. Each game&apos;s other slips are on its own tab.</p>
+        </div>
+      </div>
+      {cores.some((c) => c.t) ? (
+        <div className="nba-tickets">{cores.map(({ g, t }) => t && <TicketSlip t={t} g={g} key={t.id} />)}</div>
+      ) : (
+        <p className="sub">No core slip: no game has a 4-leg that passed the gates.</p>
+      )}
+      {none.length > 0 && cores.some((c) => c.t) && <p className="sub" style={{ marginTop: 12 }}>No 4-leg passed the gates in: {none.join(", ")}.</p>}
+    </section>
+  );
+}
+
+function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
+  const base = `${prefix}sgp`;
+  const open = slate.games.find((g) => g.id === game) ?? null;
+  const tabs: GameTab[] = slate.games.map((g) => ({ id: g.id, label: g.label, sub: `${dropTime(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
+  const nCore = slate.games.filter((g) => tiersOf(g).core).length;
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Game slips</h2>
+            <p className="sub">Each game has its own tab. The core card comes first: one slip per game.</p>
+          </div>
+        </div>
+        <GameTabs base={base} current={open ? open.id : null} coreSub={`${slips(nCore)} · one per game`} games={tabs} />
+      </section>
+      {slate.prop_prices_unavailable && <PricesUnavailable />}
+      {open ? <GamePanel g={open} base={base} tabs={tabs} key={open.id} /> : <CoreCard />}
+    </>
   );
 }
 
@@ -362,7 +433,7 @@ function HomeTab({ prefix }: { prefix: string }) {
       </p>
       <div className="nba-grid">
         {slate.games.map((g) => (
-          <a className="nba-card" href={`#${prefix}sgp`} key={g.id}>
+          <a className="nba-card" href={`#${prefix}sgp.${g.id}`} key={g.id}>
             <h3>{g.label}</h3>
             <span className="sub">Puck drop {dropTime(g.start_utc)}</span>
             <span>
@@ -469,7 +540,8 @@ function ModelTab() {
 export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
   const rawHash = useSyncExternalStore(subscribeHash, readHash, () => "");
   const hash = rawHash.startsWith(prefix) ? rawHash.slice(prefix.length) : "";
-  const tab: Tab = (TABS as readonly string[]).includes(hash) ? (hash as Tab) : "home";
+  const { view, game } = splitView(hash);
+  const tab: Tab = (TABS as readonly string[]).includes(view) ? (view as Tab) : "home";
   const nav: [Tab, string, string][] = [
     ["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
     ["sgp", "Game slips", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"],
@@ -513,8 +585,7 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
         </nav>
         <div style={{ minWidth: 0 }}>
           {tab === "home" && <HomeTab prefix={prefix} />}
-          {tab === "sgp" && slate.prop_prices_unavailable && <PricesUnavailable />}
-          {tab === "sgp" && slate.games.map((g) => <GamePanel g={g} key={g.id} />)}
+          {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
           {tab === "multi" && <MultiTab />}
           {tab === "cashed" && <CashedTab />}
           {tab === "board" && <BoardTab />}
