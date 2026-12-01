@@ -99,7 +99,11 @@ Build `sim/ratings.py`, `sim/score_matrix.py`.
 **Checks:** calibration table per league in `output/backtest_report.json`; the model's 70% calls hit within 3 points of 70%.
 Stop and report to the owner with the table.
 
-## [ ] Phase 4: lineups and minutes
+## [x] Phase 4: lineups and minutes (built 1 December 2026)
+
+Done: `python3 -m soccer.backtest_lineups`. The predicted XI calls 74 to 79% of actual starters per league, against 66 to
+77% for "same XI as last time"; starter minutes are within about a minute or two of actual on average (table in the README). No
+injury source, no verified yellow-card thresholds, no player age: all in Gaps.
 
 Build `lineups.py`, `minutes.py`.
 

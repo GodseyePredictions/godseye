@@ -195,3 +195,19 @@ elo:                              # the engine's own cross-league rating (sim/el
   k: 20.0
   home_edge: 60.0
   margin_bonus: 0.5               # each goal of margin beyond the first adds this share of k
+
+# ---------------------------------------------------------------- Phase 4: lineups and minutes
+lineups:
+  pool_matches: 5                 # a club's pool is everyone in its last this-many match-day squads
+  long_layoff_days: 21            # no minutes anywhere for longer than this is a long layoff
+  ridge: 1.0
+  test_seasons: [2024, 2025, 2026]   # each is predicted by a model fitted on the seasons before it
+minutes:
+  slices: [45, 50, 55, 60, 65, 70, 75, 80, 85, 90]   # a starter can leave in the first half (one slice) or in any five minutes after
+  match_minutes: 90               # added time is not counted: a full match is 90
+  ridge: 1.0
+  club_sub_window: 10             # a club's substitution habit is read from its last this-many matches
+  sims: 4000                      # runs used to turn the hazards into expected minutes
+roles:
+  window_days: 365                # shares and set-piece duties are read from the last year
+  min_minutes: 270                # a player with fewer minutes than this in the window is marked thin

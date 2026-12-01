@@ -3,8 +3,8 @@
 A standalone engine for the Premier League, La Liga, Bundesliga, Serie A and Ligue 1. It imports nothing from the NFL,
 NBA or NHL code; only `model/common/` is shared. Design: `SPEC.md`. Order of work and owner decisions: `BUILD_PLAN.md`.
 
-**Built so far: Phases 1 to 3 (1 December 2026):** the data foundation, context, and team strength with the score
-matrix. No player models and no slips yet.
+**Built so far: Phases 1 to 4 (1 December 2026):** the data foundation, context, team strength with the score matrix,
+and lineups and minutes. No market models and no slips yet.
 
 Run everything from `model/`.
 
@@ -18,6 +18,7 @@ Run everything from `model/`.
     python3 -m soccer.run_daily context                 # phase 2: rest and travel, player load, match importance, manager profiles
     python3 -m soccer.run_daily plays                   # shots (with pitch position), fouls, corners, offsides from ESPN's commentary
     python3 -m soccer.backtest [--no-tune]              # phase 3: fit xG, tune the ratings, score them; writes output/backtest_report.json
+    python3 -m soccer.backtest_lineups                  # phase 4: start chances, substitution curves, roles; writes output/lineups_report.json
     python3 -m soccer.run_daily status
     python3 -m pytest soccer/tests
 
@@ -146,6 +147,52 @@ All five leagues, every priced selection (result, double chance, totals 0.5 to 4
 Notes: each chosen setting sits at the end of its search grid, so the grid should be widened next time; La Liga's 70%
 calls hit 2.8 points over the call, inside the 3-point limit but the closest to it.
 
+## Phase 4: lineups and minutes (`lineups.py`, `minutes.py`, `roles.py`, `python3 -m soccer.backtest_lineups`)
+
+- **Start chance (Stage A).** A club's pool is everyone in its last five match-day squads. A model fitted on past matches
+  gives each the chance he starts, from his recent starts and minutes, whether he was in the last squad, the minutes in
+  his legs, a short rest, whether the next match matters more than this one, a sending-off last time. Each side's chances
+  add up to one goalkeeper and ten others.
+- **Confirmed XI (Stage B).** `lineups.confirmed_xi` reads the official XI from ESPN's match summary once it is posted
+  (the squads are empty until then) and `lineups.apply_confirmed` sets every chance to 1 or 0.
+- **Substitution curves.** For each stretch of the match (the first half, then every five minutes) the chance a starter
+  is taken off, from his position, the score at that moment, a booking, his load, a long layoff and how early his club
+  has been changing things; the same for a bench player coming on. A sending-off is not a substitution.
+- **Roles** (`roles` table): usual position group, share of the team's shots, shots on target, xG, key passes, fouls and
+  offsides while on the pitch, rank among the club's penalty and direct free-kick takers, share of the club's corner
+  deliveries that led to a shot.
+
+**Walk-forward check.** Each of 2024-25, 2025-26 and 2026-27 to date is predicted by models fitted on the seasons before
+it, from what was known before each match.
+
+| League | Sides | Starters the predicted XI called | "Same XI as last time" called | Starter minutes predicted | Actual | Average miss | Bench: chance to come on | Came on |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Premier League | 1760 | 79.0% | 72.1% | 82.9 | 83.0 | 8.3 | 43.9% | 46.8% |
+| La Liga | 1798 | 73.5% | 66.2% | 82.7 | 81.1 | 9.1 | 44.3% | 41.5% |
+| Bundesliga | 1422 | 78.9% | 77.1% | 82.5 | 82.1 | 8.8 | 45.1% | 51.3% |
+| Serie A | 1779 | 76.4% | 73.0% | 82.3 | 81.1 | 9.3 | 43.3% | 37.8% |
+| Ligue 1 | 1437 | 75.7% | 73.1% | 82.6 | 82.5 | 8.4 | 45.0% | 49.4% |
+
+Starter minutes by position, Premier League: keepers 90 predicted against 90, defenders 86 predicted against 86, midfielders 80 predicted against 81, forwards 78 predicted against 79. Start chances, Premier League:
+
+| Chance given | Players | Model said | Started |
+| --- | --- | --- | --- |
+| 0% to 10% | 11738 | 4.3% | 2.9% |
+| 10% to 20% | 5598 | 14.8% | 12.1% |
+| 20% to 30% | 3956 | 24.5% | 20.7% |
+| 30% to 40% | 2833 | 34.8% | 32.9% |
+| 40% to 50% | 2486 | 45.0% | 45.7% |
+| 50% to 60% | 2444 | 55.0% | 58.1% |
+| 60% to 70% | 2672 | 65.1% | 67.7% |
+| 70% to 80% | 3784 | 75.4% | 77.0% |
+| 80% to 90% | 6418 | 85.5% | 86.7% |
+| 90% to 100% | 3812 | 92.4% | 92.4% |
+
+What this says: the model beats "same XI as last time" in every league, by 2 to 7 points. It still misses about a
+quarter of starters, because it knows nothing about injuries or team news. Start chances under 40% run a few points
+high, and the bench model is off by about 5 points in Serie A (high) and the Bundesliga (low). This is why no slip leg
+is final until the official XI is in (Stage B).
+
 ## Gaps
 
 From the first live run of every source, 1 December 2026. The Phase 1 check passes: 96 clubs with the right league
@@ -175,7 +222,12 @@ differs in at most 2 of 40 team counts per stat (shots 1, shots on target 0, cor
 - **Stadium coordinates:** 615 venues placed; 140 are marked `check:` in `data/stadiums.csv` (most are small cup grounds
   placed at their town); 5 were not found; venues used only by clubs outside the five leagues are not looked up. A
   missing venue gives no distance, never a guess: 2 league rows and 129 cup rows have none.
-- **Injuries and suspensions** have tables but no source yet (Phase 4).
+- **Injuries: no source.** The start model sees an injured player only as "not in the last squad". **Suspensions:** a
+  sending-off last time out is in the model; yellow-card bans are not, because each league's thresholds have not been
+  checked against its rulebook. `suspensions` is empty.
+- **Not in the minutes or role models, because the feed does not carry them:** player age, touches in the box, and who
+  actually takes corners (the role table uses corner deliveries that led to a shot). Role shares count every match a
+  player appeared in over the last year, including for a previous club or his country.
 - **Places that reach Europe** (`cl_places`, `europe_places`, `relegation_places` in config) were set from memory and
   do not move when a cup winner or a coefficient place changes them. Check each season.
 - **No soccer prop odds feed:** bet365 prices come only from hand-entered sheets.
