@@ -1,6 +1,6 @@
 {
  "date": "2026-12-01",
- "made_at": "2026-12-01T20:57:34+00:00",
+ "made_at": "2026-12-01T22:00:05+00:00",
  "status": "gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop",
  "preview": false,
  "early": false,
@@ -724,6 +724,15 @@
      "expected": 26.25,
      "pull_prob": 0.0446
     }
+   },
+   "moneyline": {
+    "side": "DET",
+    "p": 0.5418,
+    "p_raw": 0.5418,
+    "price": -142.0,
+    "book": "fanduel",
+    "pick": false,
+    "status": "under the 70% a moneyline pick needs"
    },
    "tickets": [
     {
@@ -2317,6 +2326,15 @@
      "pull_prob": 0.0394
     }
    },
+   "moneyline": {
+    "side": "NYI",
+    "p": 0.5111,
+    "p_raw": 0.5111,
+    "price": 112.0,
+    "book": "fanduel",
+    "pick": false,
+    "status": "under the 70% a moneyline pick needs"
+   },
    "tickets": [
     {
      "id": "2026-12-01-FLA-NYI-sgp4",
@@ -3040,7 +3058,8 @@
    "early": true,
    "made_after_start": false,
    "notes": [
-    "VAN lines are stale: legs that depend on it are re-run once it is confirmed"
+    "VAN lines are stale: legs that depend on it are re-run once it is confirmed",
+    "no 8-leg slip: 10 floor rungs passed the gates, or no combination reached the 6% joint floor"
    ],
    "prop_prices": true,
    "goalies": {
@@ -3814,13 +3833,22 @@
     "WSH": {
      "name": "Logan Thompson",
      "expected": 19.64,
-     "pull_prob": 0.0115
+     "pull_prob": 0.0105
     },
     "VAN": {
      "name": "Kevin Lankinen",
      "expected": 28.5,
-     "pull_prob": 0.1491
+     "pull_prob": 0.1505
     }
+   },
+   "moneyline": {
+    "side": "WSH",
+    "p": 0.8182,
+    "p_raw": 0.8182,
+    "price": -375.0,
+    "book": "fanduel",
+    "pick": true,
+    "status": "pick"
    },
    "tickets": [
     {
@@ -3931,10 +3959,10 @@
      "id": "2026-12-01-VAN-WSH-sgp6",
      "kind": "sgp6",
      "title": "6-leg slip",
-     "chance": 0.4451,
-     "miss": 0.555,
-     "book_price": 106,
-     "lift": 1.017,
+     "chance": 0.3381,
+     "miss": 0.662,
+     "book_price": 150,
+     "lift": 1.057,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -4030,221 +4058,23 @@
        "game": "VAN @ WSH"
       },
       {
-       "label": "Brock Boeser 1+ shots on goal",
-       "market": "sog",
+       "label": "Filip Hronek 1+ blocked shots",
+       "market": "blk",
        "team": "VAN",
-       "prob": 0.8634,
-       "price": -800.0,
-       "book": "fanduel",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 2.15 shots on goal in 20.4 minutes: 14.6 even strength, 3.9 power play, PP1, 1.9 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
-        "His rates per 60 minutes: 5.6 at even strength, 9.7 on the power play, 2.6 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: WSH shots allowed index x0.96; WSH rink SOG bias x1.01; scaled toward the team's simulated shots x0.97",
-        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 330s team PP, plus part of his surplus",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 3, 0, 3, 2, 3, 2, 1, 1, 1)",
-        "Script: VAN project for 22.2 shots on goal against WSH",
-        "Hit in 87.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 87.6% raw reads 86.3% (this market's graded legs hit under the model's call)",
-        "Listed at fanduel at -800 for this rung; the price is not an input to the pick"
-       ],
-       "game": "VAN @ WSH"
-      },
-      {
-       "label": "Filip Hronek 1+ shots on goal",
-       "market": "sog",
-       "team": "VAN",
-       "prob": 0.8105,
-       "price": -440.0,
-       "book": "fanduel",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.91 shots on goal in 28.0 minutes: 21.2 even strength, 3.7 power play, PP1, 3.1 penalty kill (pair 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
-        "His rates per 60 minutes: 3.6 at even strength, 9.1 on the power play, 0.4 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: WSH shots allowed index x0.96; WSH rink SOG bias x1.01; scaled toward the team's simulated shots x0.97",
-        "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 7, 3, 2, 0, 2, 2, 4, 1, 1, 0)",
-        "Script: VAN project for 22.2 shots on goal against WSH",
-        "Hit in 82.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 82.7% raw reads 81.0% (this market's graded legs hit under the model's call)",
-        "Listed at fanduel at -440 for this rung; the price is not an input to the pick"
-       ],
-       "game": "VAN @ WSH"
-      }
-     ]
-    },
-    {
-     "id": "2026-12-01-VAN-WSH-sgp8",
-     "kind": "sgp8",
-     "title": "8-leg slip",
-     "chance": 0.2662,
-     "miss": 0.7338,
-     "book_price": 251,
-     "lift": 1.077,
-     "priced": true,
-     "rungs_verified": true,
-     "edge": null,
-     "book": null,
-     "kelly_stake": null,
-     "legs": [
-      {
-       "label": "WSH +1.5 puck line",
-       "market": "spread",
-       "team": "WSH",
-       "prob": 0.9091,
-       "price": -1300.0,
-       "book": "fanduel",
-       "matchup": null,
-       "rung_verified": true,
-       "why": [
-        "Simulated score: VAN 2.60, WSH 5.06 (total 7.67); WSH win 82%, overtime 13%",
-        "VAN: 1.63 expected goals at 5v5, 0.73 on 6.0 power-play minutes; this season's goals per expected goal x1.024; facing Logan Thompson (GSAx/60 +0.11) x0.965; road x0.967; rest differential -1 days x0.995",
-        "WSH: 3.60 expected goals at 5v5, 1.23 on 5.0 power-play minutes; this season's goals per expected goal x1.024; facing Kevin Lankinen (GSAx/60 -0.46) x1.140; home ice x1.034; rest differential +1 days x1.005; 1 time zones since last game x0.996; out: Jakob Chychrun, Jordan Kyrou x0.968",
-        "WSH win by two or more in 67% of games, by exactly one in 15%, lose in 18%; empty-net goals (0.27 a game) are in the margin",
-        "Hit in 90.9% of 20,000 simulated games",
-        "Listed at fanduel at -1300 for this rung; the price is not an input to the pick"
-       ],
-       "game": "VAN @ WSH"
-      },
-      {
-       "label": "Tom Wilson 1+ shots on goal",
-       "market": "sog",
-       "team": "WSH",
-       "prob": 0.8857,
-       "price": -900.0,
-       "book": "fanduel",
+       "prob": 0.7266,
+       "price": -600.0,
+       "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 2.15 shots on goal in 17.0 minutes: 13.1 even strength, 1.8 power play, PP2, 2.1 penalty kill (line 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.24 from his own baseline)",
-        "His rates per 60 minutes: 5.8 at even strength, 11.5 on the power play, 2.6 shorthanded (24 games this season, shrunk toward his position's rate)",
-        "Adjustments: VAN shots allowed index x1.15; WSH rink SOG bias x1.01; scaled toward the team's simulated shots x1.07",
-        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp2: 38% of 275s team PP, plus part of his surplus",
-        "Reached 1+ in 7 of his last 10 games (most recent first: 1, 1, 3, 2, 1, 0, 2, 2, 0, 0)",
-        "Script: WSH project for 34.8 shots on goal against VAN",
-        "Hit in 89.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.7% raw reads 88.6% (this market's graded legs hit under the model's call)",
-        "Listed at fanduel at -900 for this rung; the price is not an input to the pick"
-       ],
-       "game": "VAN @ WSH"
-      },
-      {
-       "label": "Boone Jenner 1+ shots on goal",
-       "market": "sog",
-       "team": "WSH",
-       "prob": 0.8851,
-       "price": -750.0,
-       "book": "betmgm",
-       "matchup": "strong",
-       "rung_verified": true,
-       "why": [
-        "Projected 2.27 shots on goal in 15.0 minutes: 12.1 even strength, 0.0 power play, 2.9 penalty kill (line 4)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.24 from his own baseline)",
-        "His rates per 60 minutes: 8.1 at even strength, 10.2 on the power play, 3.6 shorthanded (24 games this season, shrunk toward his position's rate)",
-        "Adjustments: VAN shots allowed index x1.15; WSH rink SOG bias x1.01; scaled toward the team's simulated shots x1.07",
-        "Tonight's deployment: f4 tonight, usually f3 minutes: -27s EV",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 2, 4, 2, 3, 0, 3, 2, 1, 4)",
-        "Script: WSH project for 34.8 shots on goal against VAN",
-        "Hit in 89.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.6% raw reads 88.5% (this market's graded legs hit under the model's call)",
-        "Listed at betmgm at -750 for this rung; the price is not an input to the pick"
-       ],
-       "game": "VAN @ WSH"
-      },
-      {
-       "label": "Alex Ovechkin 1+ shots on goal",
-       "market": "sog",
-       "team": "WSH",
-       "prob": 0.8776,
-       "price": -1000.0,
-       "book": "fanduel",
-       "matchup": "strong",
-       "rung_verified": true,
-       "why": [
-        "Projected 2.15 shots on goal in 12.4 minutes: 10.2 even strength, 2.1 power play, PP2, 0.0 penalty kill (line 3)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.24 from his own baseline)",
-        "His rates per 60 minutes: 7.6 at even strength, 12.3 on the power play, 3.9 shorthanded (24 games this season, shrunk toward his position's rate)",
-        "Adjustments: VAN shots allowed index x1.15; WSH rink SOG bias x1.01; scaled toward the team's simulated shots x1.07",
-        "Tonight's deployment: f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp2: 38% of 275s team PP, plus part of his surplus",
-        "Reached 1+ in 7 of his last 10 games (most recent first: 0, 0, 1, 1, 3, 1, 4, 2, 0, 3)",
-        "Script: WSH project for 34.8 shots on goal against VAN",
-        "Hit in 88.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 88.9% raw reads 87.8% (this market's graded legs hit under the model's call)",
-        "Listed at fanduel at -1000 for this rung; the price is not an input to the pick"
-       ],
-       "game": "VAN @ WSH"
-      },
-      {
-       "label": "Brock Boeser 1+ shots on goal",
-       "market": "sog",
-       "team": "VAN",
-       "prob": 0.8634,
-       "price": -800.0,
-       "book": "fanduel",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 2.15 shots on goal in 20.4 minutes: 14.6 even strength, 3.9 power play, PP1, 1.9 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
-        "His rates per 60 minutes: 5.6 at even strength, 9.7 on the power play, 2.6 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: WSH shots allowed index x0.96; WSH rink SOG bias x1.01; scaled toward the team's simulated shots x0.97",
-        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 330s team PP, plus part of his surplus",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 3, 0, 3, 2, 3, 2, 1, 1, 1)",
-        "Script: VAN project for 22.2 shots on goal against WSH",
-        "Hit in 87.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 87.6% raw reads 86.3% (this market's graded legs hit under the model's call)",
-        "Listed at fanduel at -800 for this rung; the price is not an input to the pick"
-       ],
-       "game": "VAN @ WSH"
-      },
-      {
-       "label": "Filip Hronek 1+ shots on goal",
-       "market": "sog",
-       "team": "VAN",
-       "prob": 0.8105,
-       "price": -440.0,
-       "book": "fanduel",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.91 shots on goal in 28.0 minutes: 21.2 even strength, 3.7 power play, PP1, 3.1 penalty kill (pair 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
-        "His rates per 60 minutes: 3.6 at even strength, 9.1 on the power play, 0.4 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: WSH shots allowed index x0.96; WSH rink SOG bias x1.01; scaled toward the team's simulated shots x0.97",
-        "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 7, 3, 2, 0, 2, 2, 4, 1, 1, 0)",
-        "Script: VAN project for 22.2 shots on goal against WSH",
-        "Hit in 82.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 82.7% raw reads 81.0% (this market's graded legs hit under the model's call)",
-        "Listed at fanduel at -440 for this rung; the price is not an input to the pick"
-       ],
-       "game": "VAN @ WSH"
-      },
-      {
-       "label": "Marco Rossi 1+ shots on goal",
-       "market": "sog",
-       "team": "VAN",
-       "prob": 0.8029,
-       "price": -530.0,
-       "book": "fanduel",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.75 shots on goal in 16.2 minutes: 13.1 even strength, 3.0 power play, PP1, 0.1 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
-        "His rates per 60 minutes: 5.8 at even strength, 8.5 on the power play, 2.8 shorthanded (27 games this season, shrunk toward his position's rate)",
-        "Adjustments: WSH shots allowed index x0.96; WSH rink SOG bias x1.01; scaled toward the team's simulated shots x0.97",
-        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 177s until lines are confirmed",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 2, 3, 1, 3, 1, 1, 0, 3, 1)",
-        "Script: VAN project for 22.2 shots on goal against WSH",
-        "Hit in 82.0% of 20,000 simulated games",
-        "Calibrated from graded legs: 82.0% raw reads 80.3% (this market's graded legs hit under the model's call)",
-        "Listed at fanduel at -530 for this rung; the price is not an input to the pick"
+        "Projected 1.56 blocked shots in 28.3 minutes: 21.2 even strength, 4.1 power play, 3.1 penalty kill (lines not posted)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
+        "His rates per 60 minutes: 3.3 at even strength, 0.7 on the power play, 6.1 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: WSH shot attempts index x1.07; WSH rink blocks bias x1.03",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 2, 1, 0, 1, 2, 1, 1, 1, 3)",
+        "Script: when VAN lead after two periods the score moves its blocked shots +8%, when it trails -12% (VAN lead after two in 15% of games)",
+        "Hit in 72.7% of 20,000 simulated games",
+        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
        ],
        "game": "VAN @ WSH"
       },
@@ -4367,39 +4197,73 @@
        "game": "VAN @ WSH"
       }
      ]
+    },
+    {
+     "id": "2026-12-01-VAN-WSH-ml",
+     "kind": "ml",
+     "title": "Moneyline",
+     "chance": 0.8182,
+     "miss": 0.1818,
+     "book_price": -375,
+     "lift": 1.0,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": "fanduel",
+     "kelly_stake": null,
+     "legs": [
+      {
+       "label": "WSH moneyline",
+       "market": "ml",
+       "team": "WSH",
+       "prob": 0.8182,
+       "price": -375.0,
+       "book": "fanduel",
+       "matchup": null,
+       "rung_verified": true,
+       "why": [
+        "Simulated score: VAN 2.60, WSH 5.06 (total 7.67); WSH win 82%, overtime 13%",
+        "VAN: 1.63 expected goals at 5v5, 0.73 on 6.0 power-play minutes; this season's goals per expected goal x1.024; facing Logan Thompson (GSAx/60 +0.11) x0.965; road x0.967; rest differential -1 days x0.995",
+        "WSH: 3.60 expected goals at 5v5, 1.23 on 5.0 power-play minutes; this season's goals per expected goal x1.024; facing Kevin Lankinen (GSAx/60 -0.46) x1.140; home ice x1.034; rest differential +1 days x1.005; 1 time zones since last game x0.996; out: Jakob Chychrun, Jordan Kyrou x0.968",
+        "Hit in 81.8% of 20,000 simulated games",
+        "Listed at fanduel at -375 for this rung; the price is not an input to the pick"
+       ],
+       "game": "VAN @ WSH"
+      }
+     ]
     }
    ],
-   "removed_count": 557,
+   "removed_count": 593,
    "projections": [
     {
      "player": "Filip Hronek",
      "team": "VAN",
      "pos": "D",
-     "toi_min": 28.0,
-     "line": "d1",
-     "pp": "pp1",
-     "sog": 1.91,
-     "pts": 0.65,
-     "goals": 0.11,
-     "ast": 0.54,
-     "hits": 1.77,
+     "toi_min": 28.3,
+     "line": null,
+     "pp": null,
+     "sog": 1.81,
+     "pts": 0.63,
+     "goals": 0.09,
+     "ast": 0.53,
+     "hits": 1.8,
      "blk": 1.56,
-     "atg": 0.1009
+     "atg": 0.0894
     },
     {
      "player": "Zeev Buium",
      "team": "VAN",
      "pos": "D",
      "toi_min": 23.4,
-     "line": "d1",
-     "pp": "pp2",
-     "sog": 1.19,
-     "pts": 0.34,
-     "goals": 0.08,
-     "ast": 0.26,
+     "line": null,
+     "pp": null,
+     "sog": 1.12,
+     "pts": 0.36,
+     "goals": 0.07,
+     "ast": 0.29,
      "hits": 0.5,
-     "blk": 1.03,
-     "atg": 0.0754
+     "blk": 1.02,
+     "atg": 0.0665
     },
     {
      "player": "Matt Roy",
@@ -4417,6 +4281,21 @@
      "atg": 0.107
     },
     {
+     "player": "Brock Boeser",
+     "team": "VAN",
+     "pos": "F",
+     "toi_min": 20.8,
+     "line": null,
+     "pp": null,
+     "sog": 2.08,
+     "pts": 0.76,
+     "goals": 0.27,
+     "ast": 0.49,
+     "hits": 0.98,
+     "blk": 0.48,
+     "atg": 0.2395
+    },
+    {
      "player": "Martin Feh\u00e9rv\u00e1ry",
      "team": "WSH",
      "pos": "D",
@@ -4430,21 +4309,6 @@
      "hits": 1.5,
      "blk": 2.38,
      "atg": 0.0795
-    },
-    {
-     "player": "Brock Boeser",
-     "team": "VAN",
-     "pos": "F",
-     "toi_min": 20.4,
-     "line": "f1",
-     "pp": "pp1",
-     "sog": 2.15,
-     "pts": 0.85,
-     "goals": 0.29,
-     "ast": 0.56,
-     "hits": 0.98,
-     "blk": 0.48,
-     "atg": 0.2547
     },
     {
      "player": "Cole Hutson",
@@ -4465,16 +4329,16 @@
      "player": "Tom Willander",
      "team": "VAN",
      "pos": "D",
-     "toi_min": 19.3,
-     "line": "d2",
+     "toi_min": 19.6,
+     "line": null,
      "pp": null,
-     "sog": 0.99,
-     "pts": 0.21,
+     "sog": 0.95,
+     "pts": 0.24,
      "goals": 0.04,
-     "ast": 0.17,
+     "ast": 0.2,
      "hits": 0.62,
-     "blk": 1.17,
-     "atg": 0.043
+     "blk": 1.19,
+     "atg": 0.0374
     },
     {
      "player": "Alex Tuch",
@@ -4492,6 +4356,51 @@
      "atg": 0.4526
     },
     {
+     "player": "Filip Chytil",
+     "team": "VAN",
+     "pos": "F",
+     "toi_min": 18.2,
+     "line": null,
+     "pp": null,
+     "sog": 1.94,
+     "pts": 0.45,
+     "goals": 0.23,
+     "ast": 0.22,
+     "hits": 0.63,
+     "blk": 0.67,
+     "atg": 0.2032
+    },
+    {
+     "player": "Jake DeBrusk",
+     "team": "VAN",
+     "pos": "F",
+     "toi_min": 17.3,
+     "line": null,
+     "pp": null,
+     "sog": 2.42,
+     "pts": 0.58,
+     "goals": 0.33,
+     "ast": 0.24,
+     "hits": 1.07,
+     "blk": 0.44,
+     "atg": 0.2851
+    },
+    {
+     "player": "Elias Pettersson",
+     "team": "VAN",
+     "pos": "D",
+     "toi_min": 17.1,
+     "line": null,
+     "pp": null,
+     "sog": 0.88,
+     "pts": 0.13,
+     "goals": 0.04,
+     "ast": 0.09,
+     "hits": 2.13,
+     "blk": 1.45,
+     "atg": 0.0391
+    },
+    {
      "player": "Tom Wilson",
      "team": "WSH",
      "pos": "F",
@@ -4505,21 +4414,6 @@
      "hits": 2.02,
      "blk": 0.72,
      "atg": 0.3356
-    },
-    {
-     "player": "Jake DeBrusk",
-     "team": "VAN",
-     "pos": "F",
-     "toi_min": 16.8,
-     "line": "f1",
-     "pp": "pp1",
-     "sog": 2.55,
-     "pts": 0.64,
-     "goals": 0.36,
-     "ast": 0.29,
-     "hits": 1.06,
-     "blk": 0.45,
-     "atg": 0.2989
     },
     {
      "player": "Aliaksei Protas",
@@ -4541,15 +4435,15 @@
      "team": "VAN",
      "pos": "D",
      "toi_min": 16.5,
-     "line": "d2",
+     "line": null,
      "pp": null,
-     "sog": 0.84,
-     "pts": 0.18,
-     "goals": 0.04,
-     "ast": 0.14,
+     "sog": 0.78,
+     "pts": 0.19,
+     "goals": 0.03,
+     "ast": 0.15,
      "hits": 1.41,
-     "blk": 1.26,
-     "atg": 0.0376
+     "blk": 1.24,
+     "atg": 0.0318
     },
     {
      "player": "Pierre-Luc Dubois",
@@ -4571,15 +4465,15 @@
      "team": "VAN",
      "pos": "F",
      "toi_min": 16.2,
-     "line": "f1",
-     "pp": "pp1",
-     "sog": 1.75,
-     "pts": 0.57,
-     "goals": 0.21,
-     "ast": 0.36,
-     "hits": 1.12,
+     "line": null,
+     "pp": null,
+     "sog": 1.63,
+     "pts": 0.47,
+     "goals": 0.18,
+     "ast": 0.29,
+     "hits": 1.1,
      "blk": 0.44,
-     "atg": 0.1866
+     "atg": 0.1642
     },
     {
      "player": "Timothy Liljegren",
@@ -4600,16 +4494,16 @@
      "player": "Jonathan Lekkerim\u00e4ki",
      "team": "VAN",
      "pos": "F",
-     "toi_min": 15.5,
-     "line": "f2",
-     "pp": "pp1",
-     "sog": 1.72,
-     "pts": 0.62,
-     "goals": 0.22,
-     "ast": 0.39,
+     "toi_min": 15.9,
+     "line": null,
+     "pp": null,
+     "sog": 1.64,
+     "pts": 0.55,
+     "goals": 0.2,
+     "ast": 0.35,
      "hits": 1.08,
      "blk": 0.27,
-     "atg": 0.1998
+     "atg": 0.184
     },
     {
      "player": "Boone Jenner",
@@ -4646,15 +4540,15 @@
      "team": "VAN",
      "pos": "F",
      "toi_min": 14.8,
-     "line": "f3",
-     "pp": "pp2",
-     "sog": 1.78,
-     "pts": 0.49,
-     "goals": 0.23,
-     "ast": 0.26,
-     "hits": 1.28,
+     "line": null,
+     "pp": null,
+     "sog": 1.67,
+     "pts": 0.42,
+     "goals": 0.2,
+     "ast": 0.22,
+     "hits": 1.27,
      "blk": 0.35,
-     "atg": 0.2057
+     "atg": 0.1807
     },
     {
      "player": "Jack St. Ivany",
@@ -4691,60 +4585,60 @@
      "team": "VAN",
      "pos": "F",
      "toi_min": 14.6,
-     "line": "f3",
-     "pp": "pp2",
-     "sog": 1.53,
-     "pts": 0.36,
-     "goals": 0.19,
-     "ast": 0.17,
-     "hits": 1.2,
-     "blk": 0.42,
-     "atg": 0.1722
+     "line": null,
+     "pp": null,
+     "sog": 1.42,
+     "pts": 0.31,
+     "goals": 0.16,
+     "ast": 0.15,
+     "hits": 1.19,
+     "blk": 0.41,
+     "atg": 0.1485
     },
     {
      "player": "Ty Mueller",
      "team": "VAN",
      "pos": "F",
-     "toi_min": 14.2,
-     "line": "f3",
+     "toi_min": 14.3,
+     "line": null,
      "pp": null,
-     "sog": 1.21,
+     "sog": 1.16,
+     "pts": 0.27,
+     "goals": 0.12,
+     "ast": 0.15,
+     "hits": 1.37,
+     "blk": 0.6,
+     "atg": 0.1136
+    },
+    {
+     "player": "Paul Cotter",
+     "team": "VAN",
+     "pos": "F",
+     "toi_min": 14.2,
+     "line": null,
+     "pp": null,
+     "sog": 1.08,
      "pts": 0.33,
-     "goals": 0.14,
-     "ast": 0.19,
-     "hits": 1.39,
-     "blk": 0.59,
-     "atg": 0.1308
+     "goals": 0.15,
+     "ast": 0.18,
+     "hits": 3.15,
+     "blk": 0.28,
+     "atg": 0.1416
     },
     {
      "player": "Liam Ohgren",
      "team": "VAN",
      "pos": "F",
      "toi_min": 14.1,
-     "line": "f2",
-     "pp": "pp2",
-     "sog": 1.68,
-     "pts": 0.38,
-     "goals": 0.17,
-     "ast": 0.21,
-     "hits": 1.4,
+     "line": null,
+     "pp": null,
+     "sog": 1.59,
+     "pts": 0.36,
+     "goals": 0.15,
+     "ast": 0.2,
+     "hits": 1.39,
      "blk": 0.49,
-     "atg": 0.1575
-    },
-    {
-     "player": "Paul Cotter",
-     "team": "VAN",
-     "pos": "F",
-     "toi_min": 13.9,
-     "line": "f4",
-     "pp": "pp2",
-     "sog": 1.15,
-     "pts": 0.35,
-     "goals": 0.17,
-     "ast": 0.18,
-     "hits": 3.09,
-     "blk": 0.28,
-     "atg": 0.1577
+     "atg": 0.1434
     },
     {
      "player": "Justin Sourdif",
@@ -4826,45 +4720,45 @@
      "team": "VAN",
      "pos": "F",
      "toi_min": 12.0,
-     "line": "f2",
+     "line": null,
      "pp": null,
-     "sog": 0.98,
-     "pts": 0.34,
+     "sog": 0.94,
+     "pts": 0.32,
      "goals": 0.1,
-     "ast": 0.24,
-     "hits": 2.11,
+     "ast": 0.22,
+     "hits": 2.1,
      "blk": 0.49,
-     "atg": 0.0978
+     "atg": 0.0943
     },
     {
      "player": "Luke Schenn",
      "team": "VAN",
      "pos": "D",
      "toi_min": 11.4,
-     "line": "d3",
+     "line": null,
      "pp": null,
-     "sog": 0.63,
-     "pts": 0.15,
+     "sog": 0.59,
+     "pts": 0.17,
      "goals": 0.02,
-     "ast": 0.13,
-     "hits": 2.44,
-     "blk": 1.08,
-     "atg": 0.0224
+     "ast": 0.15,
+     "hits": 2.49,
+     "blk": 1.09,
+     "atg": 0.0206
     },
     {
      "player": "Cole Reinhardt",
      "team": "VAN",
      "pos": "F",
      "toi_min": 11.1,
-     "line": "f4",
+     "line": null,
      "pp": null,
-     "sog": 1.02,
-     "pts": 0.27,
-     "goals": 0.12,
-     "ast": 0.16,
+     "sog": 0.94,
+     "pts": 0.24,
+     "goals": 0.1,
+     "ast": 0.14,
      "hits": 2.37,
      "blk": 0.31,
-     "atg": 0.1101
+     "atg": 0.0954
     },
     {
      "player": "Ivan Miroshnichenko",
@@ -4886,15 +4780,15 @@
      "team": "VAN",
      "pos": "F",
      "toi_min": 7.8,
-     "line": "f4",
+     "line": null,
      "pp": null,
-     "sog": 0.76,
-     "pts": 0.21,
-     "goals": 0.08,
-     "ast": 0.13,
-     "hits": 0.84,
-     "blk": 0.3,
-     "atg": 0.0781
+     "sog": 0.7,
+     "pts": 0.18,
+     "goals": 0.07,
+     "ast": 0.1,
+     "hits": 0.85,
+     "blk": 0.31,
+     "atg": 0.0721
     }
    ]
   },
@@ -4912,7 +4806,8 @@
     "NJD starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "SJS lines are stale: legs that depend on it are re-run once it is confirmed",
     "no 8-leg slip: 11 floor rungs passed the gates, or no combination reached the 6% joint floor",
-    "game-line closer withheld: starting goalie not confirmed"
+    "game-line closer withheld: starting goalie not confirmed",
+    "moneyline pick (NJD, 73%) withheld until both starting goalies are confirmed"
    ],
    "prop_prices": true,
    "goalies": {
@@ -5619,6 +5514,15 @@
      "expected": 30.21,
      "pull_prob": 0.1019
     }
+   },
+   "moneyline": {
+    "side": "NJD",
+    "p": 0.7333,
+    "p_raw": 0.7333,
+    "price": -280.0,
+    "book": "fanduel",
+    "pick": false,
+    "status": "withheld until both starting goalies are confirmed"
    },
    "tickets": [
     {
@@ -7167,6 +7071,15 @@
      "expected": 26.66,
      "pull_prob": 0.034
     }
+   },
+   "moneyline": {
+    "side": "COL",
+    "p": 0.507,
+    "p_raw": 0.507,
+    "price": -120.0,
+    "book": "fanduel",
+    "pick": false,
+    "status": "under the 70% a moneyline pick needs"
    },
    "tickets": [
     {
@@ -8725,6 +8638,15 @@
      "expected": 22.32,
      "pull_prob": 0.0459
     }
+   },
+   "moneyline": {
+    "side": "EDM",
+    "p": 0.5353,
+    "p_raw": 0.5353,
+    "price": -142.0,
+    "book": "fanduel",
+    "pick": false,
+    "status": "under the 70% a moneyline pick needs"
    },
    "tickets": [
     {
@@ -10443,6 +10365,15 @@
      "pull_prob": 0.0203
     }
    },
+   "moneyline": {
+    "side": "DAL",
+    "p": 0.6411,
+    "p_raw": 0.6411,
+    "price": -194.0,
+    "book": "fanduel",
+    "pick": false,
+    "status": "under the 70% a moneyline pick needs"
+   },
    "tickets": [
     {
      "id": "2026-12-01-DAL-SEA-sgp4",
@@ -11496,8 +11427,8 @@
    "made_after_start": false,
    "notes": [
     "MIN lines are stale: legs that depend on it are re-run once it is confirmed",
-    "no 6-leg slip: 9 floor rungs passed the gates, or no combination reached the 12% joint floor",
-    "no 8-leg slip: 9 floor rungs passed the gates, or no combination reached the 6% joint floor"
+    "no 6-leg slip: 8 floor rungs passed the gates, or no combination reached the 12% joint floor",
+    "no 8-leg slip: 8 floor rungs passed the gates, or no combination reached the 6% joint floor"
    ],
    "prop_prices": true,
    "goalies": {
@@ -12182,14 +12113,23 @@
    "saves": {
     "ANA": {
      "name": "Laurent Brossoit",
-     "expected": 21.51,
-     "pull_prob": 0.0488
+     "expected": 21.5,
+     "pull_prob": 0.0492
     },
     "MIN": {
      "name": "Jesper Wallstedt",
      "expected": 24.37,
-     "pull_prob": 0.0251
+     "pull_prob": 0.0252
     }
+   },
+   "moneyline": {
+    "side": "MIN",
+    "p": 0.5853,
+    "p_raw": 0.5853,
+    "price": -164.0,
+    "book": "fanduel",
+    "pick": false,
+    "status": "under the 70% a moneyline pick needs"
    },
    "tickets": [
     {
@@ -12300,10 +12240,10 @@
      "id": "2026-12-01-MIN-ANA-atg",
      "kind": "atg",
      "title": "Anytime goal scorer",
-     "chance": 0.1298,
-     "miss": 0.8702,
+     "chance": 0.1168,
+     "miss": 0.8832,
      "book_price": 370,
-     "lift": 1.004,
+     "lift": 1.009,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -12314,21 +12254,20 @@
        "label": "Kirill Kaprizov anytime goal scorer",
        "market": "goals",
        "team": "MIN",
-       "prob": 0.378,
+       "prob": 0.3533,
        "price": 100.0,
        "book": "fanduel",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 0.46 goals in 21.4 minutes: 17.5 even strength, 3.8 power play, PP1, 0.1 penalty kill (line 1)",
+        "Projected 0.43 goals in 21.8 minutes: 17.5 even strength, 4.2 power play, 0.1 penalty kill (lines not posted)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
         "MIN expected goals 2.77 before empty net and overtime (0.52 of it on the power play), against Laurent Brossoit (too few starts to rate, priced as league average)",
         "His share: 1.01 expected goals and 2.04 assists per 60 at even strength, 2.67 and 2.82 on the power play; on the ice for 3.4 team expected goals per 60",
         "Finishing 1.06 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: pp1: 62% of 336s team PP, plus part of his surplus",
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 0, 0, 1)",
-        "Hit in 37.2% of 20,000 simulated games",
-        "Calibrated from graded legs: 37.2% raw reads 37.8% (this market's graded legs hit over the model's call)",
+        "Hit in 34.7% of 20,000 simulated games",
+        "Calibrated from graded legs: 34.7% raw reads 35.3% (this market's graded legs hit over the model's call)",
         "Listed at fanduel at +100 for this rung; the price is not an input to the pick"
        ],
        "game": "MIN @ ANA"
@@ -12337,21 +12276,20 @@
        "label": "Matt Boldy anytime goal scorer",
        "market": "goals",
        "team": "MIN",
-       "prob": 0.3419,
+       "prob": 0.3276,
        "price": 135.0,
        "book": "fanduel",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 0.41 goals in 21.2 minutes: 16.4 even strength, 3.8 power play, PP1, 0.9 penalty kill (line 1)",
+        "Projected 0.39 goals in 21.6 minutes: 16.4 even strength, 4.2 power play, 0.9 penalty kill (lines not posted)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
         "MIN expected goals 2.77 before empty net and overtime (0.52 of it on the power play), against Laurent Brossoit (too few starts to rate, priced as league average)",
         "His share: 1.04 expected goals and 1.44 assists per 60 at even strength, 1.76 and 3.46 on the power play; on the ice for 3.4 team expected goals per 60",
         "Finishing 1.07 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: pp1: 62% of 336s team PP, plus part of his surplus",
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 0, 1, 1, 2, 0, 3, 0)",
-        "Hit in 33.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 33.6% raw reads 34.2% (this market's graded legs hit over the model's call)",
+        "Hit in 32.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 32.2% raw reads 32.8% (this market's graded legs hit over the model's call)",
         "Listed at fanduel at +135 for this rung; the price is not an input to the pick"
        ],
        "game": "MIN @ ANA"
@@ -12359,22 +12297,22 @@
      ]
     }
    ],
-   "removed_count": 502,
+   "removed_count": 520,
    "projections": [
     {
      "player": "Brock Faber",
      "team": "MIN",
      "pos": "D",
      "toi_min": 26.3,
-     "line": "d1",
-     "pp": "pp1",
-     "sog": 1.99,
-     "pts": 0.55,
+     "line": null,
+     "pp": null,
+     "sog": 1.94,
+     "pts": 0.57,
      "goals": 0.12,
-     "ast": 0.43,
+     "ast": 0.46,
      "hits": 0.39,
-     "blk": 1.79,
-     "atg": 0.1145
+     "blk": 1.78,
+     "atg": 0.1101
     },
     {
      "player": "Jackson LaCombe",
@@ -12395,46 +12333,46 @@
      "player": "Jonas Brodin",
      "team": "MIN",
      "pos": "D",
-     "toi_min": 22.5,
-     "line": "d1",
+     "toi_min": 22.7,
+     "line": null,
      "pp": null,
-     "sog": 1.16,
-     "pts": 0.32,
+     "sog": 1.14,
+     "pts": 0.38,
      "goals": 0.05,
-     "ast": 0.27,
+     "ast": 0.33,
      "hits": 0.31,
-     "blk": 2.41,
-     "atg": 0.053
+     "blk": 2.38,
+     "atg": 0.0481
     },
     {
      "player": "Kirill Kaprizov",
      "team": "MIN",
      "pos": "F",
-     "toi_min": 21.4,
-     "line": "f1",
-     "pp": "pp1",
-     "sog": 2.64,
-     "pts": 1.23,
-     "goals": 0.46,
-     "ast": 0.77,
+     "toi_min": 21.8,
+     "line": null,
+     "pp": null,
+     "sog": 2.65,
+     "pts": 1.08,
+     "goals": 0.43,
+     "ast": 0.65,
      "hits": 0.57,
-     "blk": 0.43,
-     "atg": 0.3719
+     "blk": 0.42,
+     "atg": 0.3473
     },
     {
      "player": "Matt Boldy",
      "team": "MIN",
      "pos": "F",
-     "toi_min": 21.2,
-     "line": "f1",
-     "pp": "pp1",
-     "sog": 3.0,
-     "pts": 1.05,
-     "goals": 0.41,
-     "ast": 0.64,
-     "hits": 0.79,
-     "blk": 0.79,
-     "atg": 0.3361
+     "toi_min": 21.6,
+     "line": null,
+     "pp": null,
+     "sog": 2.95,
+     "pts": 0.9,
+     "goals": 0.39,
+     "ast": 0.51,
+     "hits": 0.81,
+     "blk": 0.8,
+     "atg": 0.3219
     },
     {
      "player": "Mikael Granlund",
@@ -12456,15 +12394,15 @@
      "team": "MIN",
      "pos": "D",
      "toi_min": 20.1,
-     "line": "d2",
-     "pp": "pp2",
-     "sog": 1.09,
-     "pts": 0.32,
-     "goals": 0.07,
-     "ast": 0.25,
-     "hits": 1.0,
+     "line": null,
+     "pp": null,
+     "sog": 1.04,
+     "pts": 0.37,
+     "goals": 0.06,
+     "ast": 0.31,
+     "hits": 1.01,
      "blk": 2.05,
-     "atg": 0.0685
+     "atg": 0.0605
     },
     {
      "player": "Tristan Luneau",
@@ -12516,15 +12454,15 @@
      "team": "MIN",
      "pos": "F",
      "toi_min": 18.7,
-     "line": "f1",
-     "pp": "pp1",
-     "sog": 2.59,
-     "pts": 0.87,
-     "goals": 0.34,
-     "ast": 0.53,
-     "hits": 1.35,
-     "blk": 0.59,
-     "atg": 0.2887
+     "line": null,
+     "pp": null,
+     "sog": 2.52,
+     "pts": 0.72,
+     "goals": 0.31,
+     "ast": 0.41,
+     "hits": 1.36,
+     "blk": 0.58,
+     "atg": 0.266
     },
     {
      "player": "Cutter Gauthier",
@@ -12606,15 +12544,30 @@
      "team": "MIN",
      "pos": "F",
      "toi_min": 16.1,
-     "line": "f2",
-     "pp": "pp2",
-     "sog": 2.03,
-     "pts": 0.56,
-     "goals": 0.28,
+     "line": null,
+     "pp": null,
+     "sog": 1.98,
+     "pts": 0.53,
+     "goals": 0.25,
      "ast": 0.28,
      "hits": 1.78,
      "blk": 0.67,
-     "atg": 0.2453
+     "atg": 0.2224
+    },
+    {
+     "player": "Danila Yurov",
+     "team": "MIN",
+     "pos": "F",
+     "toi_min": 16.0,
+     "line": null,
+     "pp": null,
+     "sog": 1.43,
+     "pts": 0.43,
+     "goals": 0.22,
+     "ast": 0.21,
+     "hits": 0.79,
+     "blk": 0.83,
+     "atg": 0.1936
     },
     {
      "player": "Judd Caulfield",
@@ -12636,15 +12589,30 @@
      "team": "MIN",
      "pos": "D",
      "toi_min": 15.3,
-     "line": "d2",
+     "line": null,
      "pp": null,
-     "sog": 0.88,
-     "pts": 0.17,
+     "sog": 0.84,
+     "pts": 0.2,
      "goals": 0.04,
-     "ast": 0.13,
-     "hits": 0.88,
+     "ast": 0.15,
+     "hits": 0.87,
      "blk": 1.58,
-     "atg": 0.0398
+     "atg": 0.0397
+    },
+    {
+     "player": "Maxim Shabanov",
+     "team": "MIN",
+     "pos": "F",
+     "toi_min": 14.9,
+     "line": null,
+     "pp": null,
+     "sog": 1.42,
+     "pts": 0.44,
+     "goals": 0.19,
+     "ast": 0.25,
+     "hits": 0.53,
+     "blk": 0.42,
+     "atg": 0.1723
     },
     {
      "player": "Troy Terry",
@@ -12662,21 +12630,6 @@
      "atg": 0.1504
     },
     {
-     "player": "Maxim Shabanov",
-     "team": "MIN",
-     "pos": "F",
-     "toi_min": 14.7,
-     "line": "f3",
-     "pp": "pp1",
-     "sog": 1.44,
-     "pts": 0.47,
-     "goals": 0.19,
-     "ast": 0.28,
-     "hits": 0.53,
-     "blk": 0.41,
-     "atg": 0.1767
-    },
-    {
      "player": "Tim Washe",
      "team": "ANA",
      "pos": "F",
@@ -12690,6 +12643,21 @@
      "hits": 2.42,
      "blk": 0.93,
      "atg": 0.1101
+    },
+    {
+     "player": "Michael McCarron",
+     "team": "MIN",
+     "pos": "F",
+     "toi_min": 14.4,
+     "line": null,
+     "pp": null,
+     "sog": 1.34,
+     "pts": 0.33,
+     "goals": 0.15,
+     "ast": 0.18,
+     "hits": 2.42,
+     "blk": 1.04,
+     "atg": 0.1378
     },
     {
      "player": "Ryan Poehling",
@@ -12710,91 +12678,76 @@
      "player": "Zach Bogosian",
      "team": "MIN",
      "pos": "D",
-     "toi_min": 14.2,
-     "line": "d3",
+     "toi_min": 14.3,
+     "line": null,
      "pp": null,
-     "sog": 0.7,
-     "pts": 0.13,
+     "sog": 0.68,
+     "pts": 0.16,
      "goals": 0.03,
-     "ast": 0.11,
-     "hits": 1.02,
+     "ast": 0.13,
+     "hits": 1.01,
      "blk": 0.94,
-     "atg": 0.0276
-    },
-    {
-     "player": "Michael McCarron",
-     "team": "MIN",
-     "pos": "F",
-     "toi_min": 14.2,
-     "line": "f2",
-     "pp": null,
-     "sog": 1.36,
-     "pts": 0.36,
-     "goals": 0.16,
-     "ast": 0.2,
-     "hits": 2.39,
-     "blk": 1.05,
-     "atg": 0.1439
+     "atg": 0.0257
     },
     {
      "player": "Bobby Brink",
      "team": "MIN",
      "pos": "F",
      "toi_min": 13.1,
-     "line": "f2",
-     "pp": "pp2",
-     "sog": 1.36,
-     "pts": 0.42,
-     "goals": 0.18,
-     "ast": 0.24,
-     "hits": 0.92,
-     "blk": 0.54,
-     "atg": 0.1623
+     "line": null,
+     "pp": null,
+     "sog": 1.31,
+     "pts": 0.39,
+     "goals": 0.16,
+     "ast": 0.23,
+     "hits": 0.91,
+     "blk": 0.55,
+     "atg": 0.1452
     },
     {
      "player": "Ryan Hartman",
      "team": "MIN",
      "pos": "F",
      "toi_min": 13.0,
-     "line": "f3",
-     "pp": "pp2",
-     "sog": 1.41,
-     "pts": 0.42,
-     "goals": 0.19,
+     "line": null,
+     "pp": null,
+     "sog": 1.37,
+     "pts": 0.4,
+     "goals": 0.17,
      "ast": 0.23,
-     "hits": 0.7,
-     "blk": 0.9,
-     "atg": 0.174
+     "hits": 0.69,
+     "blk": 0.89,
+     "atg": 0.1542
     },
     {
      "player": "Yakov Trenin",
      "team": "MIN",
      "pos": "F",
      "toi_min": 12.5,
-     "line": "f4",
+     "line": null,
      "pp": null,
-     "sog": 1.01,
-     "pts": 0.35,
-     "goals": 0.13,
+     "sog": 0.98,
+     "pts": 0.34,
+     "goals": 0.12,
      "ast": 0.21,
-     "hits": 3.96,
-     "blk": 0.49,
-     "atg": 0.1265
+     "hits": 3.9,
+     "blk": 0.5,
+     "atg": 0.1172
     },
     {
      "player": "David Spacek",
      "team": "MIN",
      "pos": "D",
      "toi_min": 12.1,
-     "line": "d3",
-     "pp": "pp2",
-     "sog": 0.71,
-     "pts": 0.16,
-     "goals": 0.04,
-     "ast": 0.12,
-     "hits": 0.46,
-     "blk": 1.0,
-     "atg": 0.0368
+     "line": null,
+     "pp": null,
+     "sog": 0.68,
+     "pts": 0.19,
+     "goals": 0.03,
+     "ast": 0.15,
+     "hits": 0.47,
+     "blk": 1.01,
+     "atg": 0.0332
     },
     {
      "player": "Jeff Malott",
@@ -12830,31 +12783,31 @@
      "player": "Nico Sturm",
      "team": "MIN",
      "pos": "F",
-     "toi_min": 10.9,
-     "line": "f4",
+     "toi_min": 11.0,
+     "line": null,
      "pp": null,
-     "sog": 0.79,
-     "pts": 0.27,
+     "sog": 0.78,
+     "pts": 0.26,
      "goals": 0.11,
-     "ast": 0.16,
-     "hits": 1.35,
+     "ast": 0.15,
+     "hits": 1.36,
      "blk": 0.46,
-     "atg": 0.1045
+     "atg": 0.1027
     },
     {
      "player": "Nick Foligno",
      "team": "MIN",
      "pos": "F",
      "toi_min": 10.6,
-     "line": "f3",
+     "line": null,
      "pp": null,
-     "sog": 0.79,
-     "pts": 0.28,
-     "goals": 0.1,
+     "sog": 0.76,
+     "pts": 0.27,
+     "goals": 0.09,
      "ast": 0.18,
-     "hits": 1.91,
-     "blk": 0.61,
-     "atg": 0.0971
+     "hits": 1.9,
+     "blk": 0.6,
+     "atg": 0.0906
     },
     {
      "player": "Nikita Nesterenko",
@@ -12875,16 +12828,16 @@
      "player": "Marcus Foligno",
      "team": "MIN",
      "pos": "F",
-     "toi_min": 10.0,
-     "line": "f4",
+     "toi_min": 10.1,
+     "line": null,
      "pp": null,
-     "sog": 0.89,
+     "sog": 0.86,
      "pts": 0.25,
-     "goals": 0.13,
+     "goals": 0.12,
      "ast": 0.12,
-     "hits": 2.51,
-     "blk": 0.58,
-     "atg": 0.1221
+     "hits": 2.56,
+     "blk": 0.57,
+     "atg": 0.1162
     },
     {
      "player": "Sam Colangelo",
@@ -13621,6 +13574,15 @@
      "expected": 22.39,
      "pull_prob": 0.035
     }
+   },
+   "moneyline": {
+    "side": "VGK",
+    "p": 0.5035,
+    "p_raw": 0.5035,
+    "price": -125.0,
+    "book": "fanduel",
+    "pick": false,
+    "status": "under the 70% a moneyline pick needs"
    },
    "tickets": [
     {
@@ -14476,261 +14438,7 @@
    ]
   }
  ],
- "multi": [
-  {
-   "id": "2026-12-01-lotto",
-   "kind": "lotto",
-   "title": "Lotto ticket",
-   "chance": 0.00547,
-   "miss": 0.99453,
-   "book_price": 5690,
-   "games": [
-    "VAN @ WSH",
-    "MIN @ ANA",
-    "COL @ BOS",
-    "CGY @ DET",
-    "VGK @ LAK",
-    "DAL @ SEA",
-    "SJS @ NJD"
-   ],
-   "how_chosen": "each player's most likely listed longshot rung (33% to 60%), strongest first, at most 2 a game, until the book's leg prices multiplied passes +5000",
-   "rungs_verified": true,
-   "priced": true,
-   "start_utc": "2026-12-02T00:00:00Z",
-   "includes_early": [
-    "CGY @ DET",
-    "DAL @ SEA",
-    "MIN @ ANA",
-    "SJS @ NJD",
-    "VAN @ WSH",
-    "VGK @ LAK"
-   ],
-   "legs": [
-    {
-     "label": "Boone Jenner 2+ shots on goal",
-     "market": "sog",
-     "team": "WSH",
-     "prob": 0.5995,
-     "price": -175.0,
-     "book": "betmgm",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.27 shots on goal in 15.0 minutes: 12.1 even strength, 0.0 power play, 2.9 penalty kill (line 4)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.24 from his own baseline)",
-      "His rates per 60 minutes: 8.1 at even strength, 10.2 on the power play, 3.6 shorthanded (24 games this season, shrunk toward his position's rate)",
-      "Adjustments: VAN shots allowed index x1.15; WSH rink SOG bias x1.01; scaled toward the team's simulated shots x1.07",
-      "Tonight's deployment: f4 tonight, usually f3 minutes: -27s EV",
-      "Reached 2+ in 8 of his last 10 games (most recent first: 3, 2, 4, 2, 3, 0, 3, 2, 1, 4)",
-      "Script: WSH project for 34.8 shots on goal against VAN",
-      "Hit in 62.6% of 20,000 simulated games",
-      "Calibrated from graded legs: 62.6% raw reads 59.9% (this market's graded legs hit under the model's call)",
-      "Listed at betmgm at -175 for this rung; the price is not an input to the pick"
-     ],
-     "game": "VAN @ WSH"
-    },
-    {
-     "label": "Ilya Protas 1+ points",
-     "market": "pts",
-     "team": "WSH",
-     "prob": 0.5944,
-     "price": -130.0,
-     "book": "fanduel",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.90 points in 12.9 minutes: 10.8 even strength, 2.1 power play, PP1, 0.0 penalty kill (line 2)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.34 from his own baseline)",
-      "WSH expected goals 4.94 before empty net and overtime (1.23 of it on the power play), against Kevin Lankinen (GSAx -0.46 per 60)",
-      "His share: 0.66 expected goals and 1.03 assists per 60 at even strength, 1.81 and 3.41 on the power play; on the ice for 2.9 team expected goals per 60",
-      "Tonight's deployment: f2 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 123s until lines are confirmed",
-      "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 0, 1, 1, 0, 1, 0, 0, 0)",
-      "Hit in 59.4% of 20,000 simulated games",
-      "Listed at fanduel at -130 for this rung; the price is not an input to the pick"
-     ],
-     "game": "VAN @ WSH"
-    },
-    {
-     "label": "Cutter Gauthier 3+ shots on goal",
-     "market": "sog",
-     "team": "ANA",
-     "prob": 0.5978,
-     "price": -310.0,
-     "book": "fanduel",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 3.53 shots on goal in 18.2 minutes: 14.9 even strength, 3.2 power play, PP1, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
-      "His rates per 60 minutes: 10.4 at even strength, 19.3 on the power play, 3.2 shorthanded (27 games this season, shrunk toward his position's rate)",
-      "Adjustments: MIN shots allowed index x0.95; ANA rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -58s EV, pp1: 62% of 283s team PP, plus part of his surplus",
-      "Reached 3+ in 8 of his last 10 games (most recent first: 4, 5, 2, 4, 1, 3, 8, 5, 3, 7)",
-      "Script: ANA project for 26.9 shots on goal against MIN",
-      "Hit in 62.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 62.5% raw reads 59.8% (this market's graded legs hit under the model's call)",
-      "Listed at fanduel at -310 for this rung; the price is not an input to the pick"
-     ],
-     "game": "MIN @ ANA"
-    },
-    {
-     "label": "MIN moneyline",
-     "market": "ml",
-     "team": "MIN",
-     "prob": 0.5853,
-     "price": -164.0,
-     "book": "fanduel",
-     "matchup": null,
-     "rung_verified": true,
-     "why": [
-      "Simulated score: MIN 3.07, ANA 2.57 (total 5.64); ANA win 41%, overtime 24%",
-      "MIN: 2.23 expected goals at 5v5, 0.52 on 5.2 power-play minutes; this season's goals per expected goal x1.024; road x0.967; rest differential -1 days x0.995; 2 time zones since last game x0.992",
-      "ANA: 1.76 expected goals at 5v5, 0.47 on 4.3 power-play minutes; this season's goals per expected goal x1.024; facing Jesper Wallstedt (GSAx/60 +0.31) x0.905; home ice x1.034; rest differential +1 days x1.005; out: Roger McQueen, Leo Carlsson, Noah Warren x0.960",
-      "Hit in 58.5% of 20,000 simulated games",
-      "Listed at fanduel at -164 for this rung; the price is not an input to the pick"
-     ],
-     "game": "MIN @ ANA"
-    },
-    {
-     "label": "Morgan Geekie 2+ shots on goal",
-     "market": "sog",
-     "team": "BOS",
-     "prob": 0.5965,
-     "price": -210.0,
-     "book": "fanduel",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.27 shots on goal in 16.3 minutes: 13.0 even strength, 3.3 power play, PP1, 0.0 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
-      "His rates per 60 minutes: 6.1 at even strength, 12.9 on the power play, 3.5 shorthanded (26 games this season, shrunk toward his position's rate)",
-      "Adjustments: COL shots allowed index x0.99; BOS rink SOG bias x1.00; scaled toward the team's simulated shots x1.08",
-      "Tonight's deployment: pp1: 62% of 302s team PP, plus part of his surplus",
-      "Reached 2+ in 8 of his last 10 games (most recent first: 4, 3, 2, 3, 2, 3, 0, 0, 5, 2)",
-      "Script: BOS project for 29.5 shots on goal against COL; when it trails after two periods it shoots +1% against its average",
-      "Hit in 62.3% of 20,000 simulated games",
-      "Calibrated from graded legs: 62.3% raw reads 59.7% (this market's graded legs hit under the model's call)",
-      "Listed at fanduel at -210 for this rung; the price is not an input to the pick"
-     ],
-     "game": "COL @ BOS"
-    },
-    {
-     "label": "Artturi Lehkonen 2+ shots on goal",
-     "market": "sog",
-     "team": "COL",
-     "prob": 0.5939,
-     "price": -240.0,
-     "book": "fanduel",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.25 shots on goal in 18.9 minutes: 14.3 even strength, 2.4 power play, PP2, 2.2 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
-      "His rates per 60 minutes: 7.2 at even strength, 10.1 on the power play, 3.2 shorthanded (26 games this season, shrunk toward his position's rate)",
-      "Adjustments: BOS shots allowed index x0.97; BOS rink SOG bias x1.00; scaled toward the team's simulated shots x0.98",
-      "Tonight's deployment: pp2: 38% of 351s team PP, plus part of his surplus",
-      "Reached 2+ in 9 of his last 10 games (most recent first: 4, 5, 2, 2, 2, 3, 1, 4, 2, 2)",
-      "Script: COL project for 28.3 shots on goal against BOS",
-      "Hit in 62.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 62.1% raw reads 59.4% (this market's graded legs hit under the model's call)",
-      "Listed at fanduel at -240 for this rung; the price is not an input to the pick"
-     ],
-     "game": "COL @ BOS"
-    },
-    {
-     "label": "Joel Farabee 2+ shots on goal",
-     "market": "sog",
-     "team": "CGY",
-     "prob": 0.5942,
-     "price": -215.0,
-     "book": "fanduel",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.27 shots on goal in 19.5 minutes: 14.7 even strength, 2.6 power play, 2.1 penalty kill (lines not posted)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
-      "His rates per 60 minutes: 7.0 at even strength, 9.7 on the power play, 5.0 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: DET shots allowed index x0.97; DET rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
-      "Reached 2+ in 7 of his last 10 games (most recent first: 1, 5, 1, 1, 5, 3, 2, 2, 3, 5)",
-      "Script: CGY project for 27.7 shots on goal against DET",
-      "Hit in 62.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 62.1% raw reads 59.4% (this market's graded legs hit under the model's call)",
-      "Listed at fanduel at -215 for this rung; the price is not an input to the pick"
-     ],
-     "game": "CGY @ DET"
-    },
-    {
-     "label": "Mitch Marner 2+ shots on goal",
-     "market": "sog",
-     "team": "VGK",
-     "prob": 0.5935,
-     "price": -230.0,
-     "book": "fanduel",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.26 shots on goal in 19.9 minutes: 14.7 even strength, 3.7 power play, PP1, 1.5 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
-      "His rates per 60 minutes: 6.3 at even strength, 8.9 on the power play, 3.2 shorthanded (26 games this season, shrunk toward his position's rate)",
-      "Adjustments: LAK shots allowed index x1.01; LAK rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -36s EV, pp1: 62% of 304s team PP, plus part of his surplus",
-      "Reached 2+ in 7 of his last 10 games (most recent first: 0, 0, 4, 4, 3, 3, 3, 1, 3, 3)",
-      "Script: VGK project for 28.5 shots on goal against LAK",
-      "Hit in 62.0% of 20,000 simulated games",
-      "Calibrated from graded legs: 62.0% raw reads 59.4% (this market's graded legs hit under the model's call)",
-      "Listed at fanduel at -230 for this rung; the price is not an input to the pick"
-     ],
-     "game": "VGK @ LAK"
-    },
-    {
-     "label": "Brandon Montour 2+ shots on goal",
-     "market": "sog",
-     "team": "SEA",
-     "prob": 0.5855,
-     "price": -185.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.24 shots on goal in 23.6 minutes: 19.8 even strength, 2.0 power play, PP2, 1.8 penalty kill (pair 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
-      "His rates per 60 minutes: 5.4 at even strength, 10.1 on the power play, 0.6 shorthanded (23 games this season, shrunk toward his position's rate)",
-      "Adjustments: DAL shots allowed index x0.94; SEA rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-      "Tonight's deployment: d2 tonight, usually d1 minutes: -65s EV, pp2: 38% of 307s team PP, plus part of his surplus",
-      "Reached 2+ in 7 of his last 10 games (most recent first: 1, 3, 3, 1, 2, 2, 3, 2, 3, 1)",
-      "Script: SEA project for 24.8 shots on goal against DAL",
-      "Hit in 61.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 61.2% raw reads 58.5% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
-     ],
-     "game": "DAL @ SEA"
-    },
-    {
-     "label": "Luke Evangelista 2+ shots on goal",
-     "market": "sog",
-     "team": "NJD",
-     "prob": 0.5849,
-     "price": -225.0,
-     "book": "fanduel",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.23 shots on goal in 15.0 minutes: 12.9 even strength, 2.1 power play, PP2, 0.0 penalty kill (line 3)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.13 from his own baseline)",
-      "His rates per 60 minutes: 7.4 at even strength, 10.5 on the power play, 3.5 shorthanded (24 games this season, shrunk toward his position's rate)",
-      "Adjustments: SJS shots allowed index x1.11; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.04",
-      "Tonight's deployment: f3 tonight, usually f1 minutes: -98s EV, pp2: 38% of 319s team PP, plus part of his surplus",
-      "Reached 2+ in 6 of his last 10 games (most recent first: 1, 1, 2, 3, 4, 1, 2, 0, 3, 3)",
-      "Script: NJD project for 35.0 shots on goal against SJS",
-      "Hit in 61.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 61.2% raw reads 58.5% (this market's graded legs hit under the model's call)",
-      "Listed at fanduel at -225 for this rung; the price is not an input to the pick"
-     ],
-     "game": "SJS @ NJD"
-    }
-   ]
-  }
- ],
+ "multi": [],
  "cashed": [
   {
    "id": "2026-11-30-OTT-NSH-sgp4",

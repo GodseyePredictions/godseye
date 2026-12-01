@@ -75,7 +75,8 @@ def game_line_legs(S, gates: dict, odds_rows: list, cfg) -> tuple[list, list]:
         ok, why = gates_mod.leg_passes(leg, gates, {}, cfg)
         if ok:
             ok, why = game_line_allowed(leg, cfg)
-        (legs if ok else removed).append(leg if ok else {"label": label, "p": round(leg["p"], 4), "reason": why})
+        (legs if ok else removed).append(leg if ok else {"label": label, "p": round(leg["p"], 4), "reason": why, "kind": "game", "market": market,
+                                                         "side": side, "price": price, "book": book, "p_raw": round(leg.get("p_raw", leg["p"]), 4)})
     return legs, removed
 
 
@@ -285,6 +286,28 @@ def _ticket(kind, title, legs, cfg, extra=None) -> dict:
             "priced": all(p is not None for p in prices), "rungs_verified": all(l.get("rung_verified", True) for l in legs), **(extra or {})}
 
 
+def moneyline_read(legs: list, removed: list, gates: dict, cfg) -> dict | None:
+    """The game's moneyline (owner, 1 December 2026): the side the model itself gives the higher win chance, its chance, the
+    price a book lists for it, and whether it is issued as a pick. A pick needs `tickets.moneyline_min_prob`, a listed
+    price and both starting goalies confirmed. Odds never choose the side: the price only says what it pays.
+    Every game gets this read for the site's moneyline board, pick or not."""
+    rows = [l for l in legs + removed if l.get("kind") == "game" and l.get("market") == "ml"]
+    if not rows:
+        return None
+    best = max(rows, key=lambda l: l["p"])
+    bar = cfg["tickets"]["moneyline_min_prob"]
+    if best.get("price") is None:
+        status = "no listed price"
+    elif best["p"] < bar:
+        status = f"under the {bar:.0%} a moneyline pick needs"
+    elif not gates["goalies_ok"]:
+        status = "withheld until both starting goalies are confirmed"
+    else:
+        status = "pick"
+    return {"side": best["side"], "p": round(float(best["p"]), 4), "p_raw": round(float(best.get("p_raw", best["p"])), 4),
+            "price": best.get("price"), "book": best.get("book"), "pick": status == "pick", "status": status}
+
+
 def issuable(ticket: dict, cfg) -> bool:
     """Owner, 1 December 2026: no slip the model gives less than `tickets.min_chance` is issued, except the day's one
     lotto ticket, which is a longshot by design and labelled as one."""
@@ -326,6 +349,15 @@ def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_
         out["tickets"].append(_ticket("closer", "Game-line closer", [leg], cfg, {"book": leg.get("book")}))
     elif closers:
         out.setdefault("notes", []).append("game-line closer withheld: starting goalie not confirmed")
+    # Moneyline pick (owner, 1 December 2026): the side the model gives the higher win chance, as a single, when it clears
+    # the bar, a book lists it and both goalies are confirmed. The read itself goes on the board for every game.
+    out["moneyline"] = moneyline_read(legs, removed, gates, cfg)
+    if out["moneyline"] and out["moneyline"]["pick"]:
+        side = next(l for l in legs if l.get("kind") == "game" and l["market"] == "ml" and l["side"] == out["moneyline"]["side"])
+        leg = {**side, "why": explain(side) if explain else []}
+        out["tickets"].append(_ticket("ml", "Moneyline", [leg], cfg, {"book": leg.get("book")}))
+    elif out["moneyline"] and "withheld" in out["moneyline"]["status"]:
+        out.setdefault("notes", []).append(f"moneyline pick ({out['moneyline']['side']}, {out['moneyline']['p']:.0%}) {out['moneyline']['status']}")
     for t in [t for t in out["tickets"] if not issuable(t, cfg)]:
         out["tickets"].remove(t)
         out.setdefault("notes", []).append(f"no {t['title'].lower()}: the model gives it {t['chance']:.1%}, "

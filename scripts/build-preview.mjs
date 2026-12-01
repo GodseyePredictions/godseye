@@ -30,15 +30,17 @@ import ReactDOM from "react-dom";
 import ConsoleApp from "${path.join(root, "src/components/ConsoleApp.tsx")}";
 import NbaApp from "${path.join(root, "src/components/NbaApp.tsx")}";
 import NhlApp from "${path.join(root, "src/components/NhlApp.tsx")}";
+import CrossApp from "${path.join(root, "src/components/CrossApp.tsx")}";
 import Home from "${path.join(root, "src/app/(site)/page.tsx")}";
 import { ContactPage, PrivacyPage, ResponsibleGamblingPage, TermsPage } from "${path.join(root, "src/components/InfoPages.tsx")}";
 window.GE_INLINE = true;
 
-// One page, four views. The view is read from the address: nothing (or a landing section) is the landing
-// page, "nba-..." is the NBA side, "nhl-..." the NHL side, anything else is an NFL console tab.
+// One page, five views. The view is read from the address: nothing (or a landing section) is the landing
+// page, "nba-..." is the NBA side, "nhl-..." the NHL side, "cross-sport" the cross-sport page, anything else is an
+// NFL console tab.
 const LANDING = ["", "how", "locks", "sports", "nfl", "nba"];
 const INFO = { "terms": TermsPage, "privacy": PrivacyPage, "responsible-gambling": ResponsibleGamblingPage, "contact": ContactPage };
-const viewOf = (h) => (h.startsWith("nba-") ? "nba" : h.startsWith("nhl-") ? "nhl" : INFO[h] ? "info" : LANDING.includes(h) ? "site" : "nfl");
+const viewOf = (h) => (h.startsWith("nba-") ? "nba" : h.startsWith("nhl-") ? "nhl" : h === "cross-sport" ? "cross" : INFO[h] ? "info" : LANDING.includes(h) ? "site" : "nfl");
 const siteCss = (view) => view === "site" || view === "info";
 const sub = (cb) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 function applyStyles(view) {
@@ -59,7 +61,7 @@ document.addEventListener("click", (e) => {
   if (!href.startsWith("/")) return;
   e.preventDefault();
   const [path, tab] = href.split("#");
-  const next = path === "/nba" ? "nba-" + (tab || "home") : path === "/nhl" ? "nhl-" + (tab || "home") : path === "/nfl" || path === "/app" ? tab || "home" : INFO[path.slice(1)] ? path.slice(1) : "";
+  const next = path === "/nba" ? "nba-" + (tab || "home") : path === "/nhl" ? "nhl-" + (tab || "home") : path === "/cross" ? "cross-sport" : path === "/nfl" || path === "/app" ? tab || "home" : INFO[path.slice(1)] ? path.slice(1) : "";
   if (next) location.hash = next;
   else { history.replaceState(null, "", location.pathname + location.search); window.dispatchEvent(new HashChangeEvent("hashchange")); }
   window.scrollTo(0, 0);
@@ -75,6 +77,7 @@ function Shell() {
       <div hidden={view !== "nfl"}><ConsoleApp eyeSrc={window.GE_EYE} homeHref="/" /></div>
       <div hidden={view !== "nba"}><NbaApp prefix="nba-" /></div>
       <div hidden={view !== "nhl"}><NhlApp prefix="nhl-" /></div>
+      <div hidden={view !== "cross"}><CrossApp /></div>
     </>
   );
 }

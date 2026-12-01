@@ -1,0 +1,145 @@
+import { Logo } from "@/components/Logo";
+import { Slip, american, pct } from "@/components/Slip";
+import raw from "../../model/output/cross_sport.json";
+
+/* The cross-sport page (owner, 1 December 2026: "cross sport multi sgp and cross sport ML"). It reads the slips written
+   by `python3 -m cross.build` (model/output/cross_sport.json). A cross-sport slip joins slips each sport's own algorithm
+   has issued, so it has its own page: a pick shown under a sport comes only from that sport's algorithm. */
+
+type Leg = { label: string; p: number; price: number | null; book: string | null };
+type Part = {
+  sport: string; game: string; start_utc: string; kind: string; title: string; chance: number; price: number | null; books: string[]; early?: boolean;
+  legs: Leg[];
+};
+type CrossSlip = {
+  id: string; kind: "sgp" | "ml"; title: string; date: string; sports: string[]; chance: number; miss: number; book_price: number | null;
+  start_utc: string; how_chosen: string; locked?: boolean; made_at?: string; parts: Part[];
+};
+const X = raw as unknown as { made_at: string; slips: CrossSlip[]; notes: string[] };
+
+const et = (iso: string) => new Date(iso).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
+const builtAt = (iso: string) =>
+  new Date(iso).toLocaleString("en-CA", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
+const legSub = (p: Part, l: Leg) =>
+  `${p.sport} · ${p.game}` + (l.price != null ? ` · ${l.book ?? "book"} ${american(l.price)}` : l.book ? ` · ${l.book} · price in app` : " · no listed price");
+
+function CrossCard({ s }: { s: CrossSlip }) {
+  const legs = s.parts.flatMap((p) => p.legs.map((l) => ({ p, l })));
+  const books = s.parts.map((p) => `${p.sport} legs at ${p.books.join(" and ") || "no book"}`).join("; ");
+  const nhl = s.parts.some((p) => p.sport === "NHL");
+  const early = s.parts.filter((p) => p.early).map((p) => p.game);
+  return (
+    <Slip
+      title={s.kind === "sgp" ? `Multi-SGP · ${s.sports.join(" + ")}` : `Moneyline · ${s.sports.join(" + ")}`}
+      meta={`${legs.length} legs · ${et(s.start_utc)}`}
+      legs={legs.map(({ p, l }) => ({ text: l.label, sub: legSub(p, l), value: pct(l.p) }))}
+      stats={[
+        { label: "Chance to hit", value: pct(s.chance, 1), tone: "red" },
+        { label: "Chance to miss", value: pct(s.miss, 1) },
+        { label: "Listed prices multiplied", value: s.book_price == null ? "Check the app" : american(s.book_price) },
+      ]}
+      why={{
+        intel: [
+          `How it was chosen: ${s.how_chosen}.`,
+          ...s.parts.map((p) => `${p.sport}, ${p.game} (${et(p.start_utc)}): ${p.title}, ${pct(p.chance, 1)} by the ${p.sport} algorithm` + (p.price != null ? `, listed ${american(p.price)}` : "") + "."),
+          "Games in different sports do not affect each other, so the chance is each part's own chance multiplied.",
+          `Prices: ${books}. To place this as one bet, every leg has to be at one book that joins same-game parlays across games; its combined price will differ from the figure here.`,
+        ],
+      }}
+      warn={
+        early.length
+          ? `Carries an NHL early slip (${early.join(", ")}): goalies or lines were not all confirmed when it was made, and it is re-run before puck drop. NHL slips are test slips; no stake is suggested.`
+          : nhl
+            ? "Carries an NHL part. NHL slips are test slips: the NHL model has not yet been checked against closing lines, and no stake is suggested."
+            : undefined
+      }
+      note={s.locked ? "Locked: its first game has started, so it stays as it was issued." : undefined}
+    />
+  );
+}
+
+function Group({ title, sub, kind, empty }: { title: string; sub: string; kind: "sgp" | "ml"; empty: string }) {
+  const slips = X.slips.filter((s) => s.kind === kind);
+  const note = X.notes.find((n) => n.toLowerCase().includes(kind === "sgp" ? "multi-sgp" : "moneyline"));
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>{title}</h2>
+          <p className="sub">{sub}</p>
+        </div>
+      </div>
+      {slips.length ? (
+        <div className="gs-slips ge-set">
+          {slips.map((s) => (
+            <CrossCard s={s} key={s.id} />
+          ))}
+        </div>
+      ) : (
+        <p className="empty">{note ?? empty}</p>
+      )}
+    </section>
+  );
+}
+
+export default function CrossApp() {
+  return (
+    <div className="wrap">
+      <header className="mast">
+        <div className="brand">
+          <Logo />
+          <p id="meta">Cross-sport · built {builtAt(X.made_at)}</p>
+        </div>
+        <div className="topright">
+          {/* Plain links on purpose: each sport page loads its own data and scripts, so switching is a full page load. */}
+          <nav className="sports" aria-label="Sport">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/">Home</a>
+            <a href="/nfl">NFL</a>
+            <a href="/nba">NBA</a>
+            <a href="/nhl">NHL</a>
+            <a href="/cross" aria-current="page">
+              Cross
+            </a>
+          </nav>
+          <span className="livechip">
+            <i></i> Model-only, no media picks
+          </span>
+        </div>
+      </header>
+      <section className="panel" style={{ marginTop: 16 }}>
+        <div className="section-head">
+          <div>
+            <h2>Cross-sport slips</h2>
+            <p className="sub">
+              Slips that join more than one sport. Each part is a slip that sport&apos;s own algorithm has already issued; nothing is rated again here.
+            </p>
+          </div>
+        </div>
+        <ul className="why">
+          <li>Parts are chosen by the algorithms&apos; chance alone. Odds never choose a part; the prices only say what it pays.</li>
+          <li>Only games that have not started are used. A slip locks at its first start and stays as issued.</li>
+          <li>The price shown is each part&apos;s listed prices multiplied. Each sport prices its legs at its own book, so check the combined price at yours.</li>
+          <li>No cross-sport slip under 5% is issued.</li>
+        </ul>
+      </section>
+      <Group
+        title="Cross-sport multi-SGP"
+        sub="Each sport's highest-chance core slip, its best 4-leg, joined into one slip."
+        kind="sgp"
+        empty="No cross-sport multi-SGP right now."
+      />
+      <Group
+        title="Cross-sport moneyline"
+        sub="Each sport's highest-chance moneyline pick, joined. A pick has already cleared its own sport's bar."
+        kind="ml"
+        empty="No cross-sport moneyline slip right now."
+      />
+      <footer className="foot">
+        For adults of legal betting age in their province. Model output is information, not a promise: most bettors lose over time. If
+        gambling is causing you harm, free and confidential help is available in every province:{" "}
+        <a href="/responsible-gambling">where to get help</a>. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a>
+      </footer>
+    </div>
+  );
+}
