@@ -112,17 +112,59 @@ def test_a_slip_locks_at_its_first_start(tmp_path):
         src[name] = tmp_path / f"{name}.json"; src[name].write_text(json.dumps(doc))
     site, ledger = tmp_path / "cross.json", tmp_path / "ledger.json"
     first = build.run(NOW, src, site, ledger)
-    assert [s["id"] for s in first["slips"]] == ["2026-12-03-cross-sgp-nhl-nba", "2026-12-03-cross-sgp-nhl-nba-nfl", "2026-12-03-cross-ml-nba-nhl"]
+    assert {"2026-12-03-cross-sgp-nhl-nba", "2026-12-03-cross-sgp-nhl-nba-nfl", "2026-12-03-cross-ml-nba-nhl"} <= {s["id"] for s in first["slips"]}
     assert json.loads(site.read_text()) == first and all("made_at" in s for s in json.loads(ledger.read_text())["slips"])
     # before anything starts, a re-run replaces the slips with the latest ones
     better = json.loads(json.dumps(NHL)); better["games"][1]["tickets"][0]["chance"] = 0.70
     src["NHL"].write_text(json.dumps(better))
     again = build.run(datetime(2026, 12, 3, 22, 0, tzinfo=timezone.utc), src, site, ledger)
-    assert again["slips"][0]["parts"][0]["id"] == "y" and len(json.loads(ledger.read_text())["slips"]) == 3
+    assert again["slips"][0]["parts"][0]["id"] == "y" and len(json.loads(ledger.read_text())["slips"]) == len(again["slips"])
     # after the first puck drop the slips stay as issued, even though the NHL game can no longer be joined
     after = build.run(datetime(2026, 12, 4, 0, 30, tzinfo=timezone.utc), src, site, ledger)
-    assert [s["id"] for s in after["slips"]] == [s["id"] for s in again["slips"]] and all(s["locked"] for s in after["slips"])
-    assert after["slips"][0]["parts"][0]["id"] == "y" and after["slips"][0]["made_at"] == "2026-12-03T22:00:00+00:00"
+    assert sorted(s["id"] for s in after["slips"]) == sorted(s["id"] for s in again["slips"]) and all(s.get("locked") for s in after["slips"] if s["start_utc"] <= "2026-12-04T00:30:00+00:00")
+    first_sgp = next(s for s in after["slips"] if s["kind"] == "sgp")
+    assert first_sgp["parts"][0]["id"] == "y" and first_sgp["made_at"] == "2026-12-03T22:00:00+00:00"
     # and the next day they are off the page but still in the private ledger
     gone = build.run(datetime(2026, 12, 4, 20, 0, tzinfo=timezone.utc), src, site, ledger)
-    assert gone["slips"] == [] and len(json.loads(ledger.read_text())["slips"]) == 3
+    assert gone["slips"] == [] and len(json.loads(ledger.read_text())["slips"]) == len(again["slips"])
+
+
+def test_price_range_parlays_take_the_highest_chance_set_inside_the_range():
+    from cross import parlays as P
+    mk = lambda g, c, price, sport="NHL": {"sport": sport, "game": g, "game_id": g, "start_utc": "2026-12-04T00:00:00+00:00", "kind": "slip",  # noqa: E731
+                                          "title": "t", "chance": c, "price": price, "books": [], "legs": []}
+    parts = [mk("a", 0.60, -150), mk("a", 0.35, 180), mk("b", 0.55, -120), mk("b", 0.30, 200), mk("c", 0.9, -900)]
+    f = P.search(parts, 100, 160)
+    assert f and 100 <= f["book_price"] <= 160 and len({p["game_id"] for p in f["parts"]}) == len(f["parts"])   # one part per game
+    from itertools import product
+    brute = 0.0
+    for pick in product(*[[None] + [p for p in parts if p["game_id"] == g] for g in "abc"]):
+        sel = [p for p in pick if p]
+        if len(sel) >= 2:
+            d = 1.0
+            for p in sel:
+                d *= P.dec(p["price"])
+            if P.dec(100) <= d <= P.dec(160):
+                c = 1.0
+                for p in sel:
+                    c *= p["chance"]
+                brute = max(brute, c)
+    assert f["chance"] == round(brute, 5)                                          # the best set the range allows
+    assert P.search(parts, 2000, 3000) is None or P.search(parts, 2000, 3000)["book_price"] >= 2000
+    cheap = [dict(p, price=p["price"] + 0) for p in parts]
+    assert P.search(cheap, 100, 160)["chance"] == f["chance"]                       # same prices, same pick
+    slips, notes = P.build(parts, [], "2026-12-03")
+    assert all(s["kind"].startswith("nhl-band") for s in slips) and any("No NBA parlay" in n for n in notes)
+    assert all(s["chance"] >= P.MIN_CHANCE or s["lotto"] for s in slips)
+
+
+def test_lines_parlay_needs_both_sports_for_the_cross_sport_one():
+    from cross import parlays as P
+    ln = lambda sport, g, c, price: {"sport": sport, "game": g, "game_id": g, "start_utc": "2026-12-04T00:00:00+00:00", "kind": "line",  # noqa: E731
+                                     "title": f"{g} moneyline", "chance": c, "price": price, "books": ["x"], "legs": []}
+    lines = [ln("NHL", "a", 0.82, -375), ln("NHL", "b", 0.81, -300), ln("NHL", "c", 0.80, -250), ln("NBA", "d", 0.78, -280), ln("NBA", "e", 0.76, -240)]
+    slips, _ = P.build([], lines, "2026-12-03")
+    cross = [s for s in slips if s["kind"] == "cross-lines"]
+    assert len(cross) == 1 and {"NBA", "NHL"} <= {p["sport"] for p in cross[0]["parts"]} and 100 <= cross[0]["book_price"] <= 250
+    slips, notes = P.build([], [l for l in lines if l["sport"] == "NHL"], "2026-12-03")
+    assert not [s for s in slips if s["kind"] == "cross-lines"] and any("needs a qualifying line in both" in n for n in notes)

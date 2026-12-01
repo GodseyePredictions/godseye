@@ -12,7 +12,7 @@ type Part = {
   legs: Leg[];
 };
 type CrossSlip = {
-  id: string; kind: "sgp" | "ml"; title: string; date: string; sports: string[]; chance: number; miss: number; book_price: number | null;
+  id: string; kind: string; title: string; lotto?: boolean; date: string; sports: string[]; chance: number; miss: number; book_price: number | null;
   start_utc: string; how_chosen: string; locked?: boolean; made_at?: string; parts: Part[];
 };
 const X = raw as unknown as { made_at: string; slips: CrossSlip[]; notes: string[] };
@@ -30,8 +30,8 @@ function CrossCard({ s }: { s: CrossSlip }) {
   const early = s.parts.filter((p) => p.early).map((p) => p.game);
   return (
     <Slip
-      title={s.kind === "sgp" ? `Multi-SGP · ${s.sports.join(" + ")}` : `Moneyline · ${s.sports.join(" + ")}`}
-      meta={`${legs.length} legs · ${et(s.start_utc)}`}
+      title={s.kind === "sgp" ? `Multi-SGP · ${s.sports.join(" + ")}` : s.kind === "ml" ? `Moneyline · ${s.sports.join(" + ")}` : s.title}
+      meta={`${s.parts.length} ${s.parts.length === 1 ? "part" : "parts"} · ${legs.length} legs · ${et(s.start_utc)}`}
       legs={legs.map(({ p, l }) => ({ text: l.label, sub: legSub(p, l), value: pct(l.p) }))}
       stats={[
         { label: "Chance to hit", value: pct(s.chance, 1), tone: "red" },
@@ -47,7 +47,9 @@ function CrossCard({ s }: { s: CrossSlip }) {
         ],
       }}
       warn={
-        early.length
+        s.lotto
+          ? "A longshot: the algorithm gives it under 5%. It misses far more often than it hits."
+          : early.length
           ? `Carries an NHL early slip (${early.join(", ")}): goalies or lines were not all confirmed when it was made, and it is re-run before puck drop. NHL slips are test slips; no stake is suggested.`
           : nhl
             ? "Carries an NHL part. NHL slips are test slips: the NHL model has not yet been checked against closing lines, and no stake is suggested."
@@ -58,9 +60,9 @@ function CrossCard({ s }: { s: CrossSlip }) {
   );
 }
 
-function Group({ title, sub, kind, empty }: { title: string; sub: string; kind: "sgp" | "ml"; empty: string }) {
-  const slips = X.slips.filter((s) => s.kind === kind);
-  const note = X.notes.find((n) => n.toLowerCase().includes(kind === "sgp" ? "multi-sgp" : "moneyline"));
+function Group({ title, sub, kind, empty, match }: { title: string; sub: string; kind?: string; empty: string; match?: (s: CrossSlip) => boolean }) {
+  const slips = X.slips.filter(match ?? ((s) => s.kind === kind));
+  const note = kind ? X.notes.find((n) => n.toLowerCase().includes(kind === "sgp" ? "multi-sgp" : "moneyline slip")) : undefined;
   return (
     <section className="panel">
       <div className="section-head">
@@ -88,7 +90,7 @@ export default function CrossApp() {
       <header className="mast">
         <div className="brand">
           <Logo />
-          <p id="meta">Cross-sport · built {builtAt(X.made_at)}</p>
+          <p id="meta">Algo parlays · built {builtAt(X.made_at)}</p>
         </div>
         <div className="topright">
           {/* Plain links on purpose: each sport page loads its own data and scripts, so switching is a full page load. */}
@@ -99,7 +101,7 @@ export default function CrossApp() {
             <a href="/nba">NBA</a>
             <a href="/nhl">NHL</a>
             <a href="/cross" aria-current="page">
-              Cross
+              Parlays
             </a>
           </nav>
           <span className="livechip">
@@ -110,9 +112,9 @@ export default function CrossApp() {
       <section className="panel" style={{ marginTop: 16 }}>
         <div className="section-head">
           <div>
-            <h2>Cross-sport slips</h2>
+            <h2>Algo parlays</h2>
             <p className="sub">
-              Slips that join more than one sport. Each part is a slip that sport&apos;s own algorithm has already issued; nothing is rated again here.
+              Parlays that join tonight&apos;s algorithm picks across games and sports. Each part is a slip or a line that sport&apos;s own algorithm has already rated; nothing is rated again here.
             </p>
           </div>
         </div>
@@ -120,9 +122,25 @@ export default function CrossApp() {
           <li>Parts are chosen by the algorithms&apos; chance alone. Odds never choose a part; the prices only say what it pays.</li>
           <li>Only games that have not started are used. A slip locks at its first start and stays as issued.</li>
           <li>The price shown is each part&apos;s listed prices multiplied. Each sport prices its legs at its own book, so check the combined price at yours.</li>
-          <li>No cross-sport slip under 5% is issued.</li>
+          <li>No parlay under 5% is issued, except one labelled lotto in each sport.</li>
+          <li>Moneyline and spread legs clear their sport&apos;s own bar: NHL 70% (a plus puck line 80%) with both starting goalies confirmed, NBA 75%.</li>
         </ul>
       </section>
+      <Group
+        title="Moneyline & spread parlays"
+        sub="Moneylines and spreads, alternate spreads included, that clear each sport's own bar, one per game. The highest-chance set priced +100 to +250 in the NBA, in the NHL, and across both."
+        match={(s) => s.kind.endsWith("lines")}
+        empty="No moneyline & spread parlay right now: too few lines clear their sport's bar."
+      />
+      {["NBA", "NHL"].map((sport) => (
+        <Group
+          key={sport}
+          title={`${sport} parlays by price`}
+          sub={`The highest-chance set of tonight's ${sport} algorithm slips and game lines, one per game, in each price range. Only the range is set by price; the parts are chosen by the algorithm's chance.`}
+          match={(s) => s.kind.startsWith(`${sport.toLowerCase()}-band-`)}
+          empty={`No ${sport} parlay in these ranges right now.`}
+        />
+      ))}
       <Group
         title="Cross-sport multi-SGP"
         sub="Each sport's highest-chance core slip, its best 4-leg, joined into one slip."

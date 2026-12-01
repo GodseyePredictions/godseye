@@ -1,6 +1,6 @@
 {
  "date": "2026-12-01",
- "made_at": "2026-12-01T22:00:05+00:00",
+ "made_at": "2026-12-01T23:26:09+00:00",
  "games": [
   {
    "game_id": 2026020436,
@@ -988,7 +988,7 @@
      "id": "2026-12-01-CGY-DET-sgp4",
      "game": "CGY @ DET",
      "game_id": 2026020436,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:00:00Z"
     },
     {
@@ -1287,7 +1287,7 @@
      "id": "2026-12-01-CGY-DET-sgp6",
      "game": "CGY @ DET",
      "game_id": 2026020436,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:00:00Z"
     },
     {
@@ -1383,7 +1383,7 @@
      "id": "2026-12-01-CGY-DET-atg",
      "game": "CGY @ DET",
      "game_id": 2026020436,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:00:00Z"
     }
    ],
@@ -1663,7 +1663,7 @@
      "prob": 0.8158,
      "prob_raw": 0.8321,
      "cal_shift": -0.1125,
-     "price": -475.0,
+     "price": -525.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -1679,7 +1679,7 @@
       "Script: DET project for 29.5 shots on goal against CGY; when it trails after two periods it shoots +2% against its average",
       "Hit in 83.2% of 20,000 simulated games",
       "Calibrated from graded legs: 83.2% raw reads 81.6% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -475 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -2997,10 +2997,10 @@
       "status": "Confirmed"
      },
      "FLA": {
-      "ok": false,
+      "ok": true,
       "goalie": "Jacob Markstrom",
       "player_id": 8474593,
-      "status": "Unconfirmed"
+      "status": "Confirmed"
      }
     },
     "lines": {
@@ -3013,10 +3013,8 @@
       "updated": "2026-12-01T19:50:50.814Z"
      }
     },
-    "notes": [
-     "FLA starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed"
-    ],
-    "goalies_ok": false
+    "notes": [],
+    "goalies_ok": true
    },
    "referees": {
     "factor": 0.973413268358193,
@@ -3738,7 +3736,7 @@
      "below_min_sample": 0,
      "starts": 72,
      "player_id": 8478009,
-     "pull_prob": 0.035,
+     "pull_prob": 0.0363,
      "expected_saves": 25.43
     },
     "FLA": {
@@ -3748,15 +3746,15 @@
      "below_min_sample": 0,
      "starts": 58,
      "player_id": 8474593,
-     "pull_prob": 0.0394,
-     "expected_saves": 21.89
+     "pull_prob": 0.0387,
+     "expected_saves": 21.9
     }
    },
    "moneyline": {
     "side": "NYI",
     "p": 0.5111,
     "p_raw": 0.5111,
-    "price": 112.0,
+    "price": 108.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -3776,25 +3774,25 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8688,
-       "prob_raw": 0.8811,
+       "prob": 0.8792,
+       "prob_raw": 0.8907,
        "cal_shift": -0.1125,
        "price": -1000.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -662,
+       "fair_price": -728,
        "rung_verified": true,
        "why": [
-        "Projected 2.22 shots on goal in 15.8 minutes: 14.0 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+        "Projected 2.30 shots on goal in 16.5 minutes: 14.0 even strength, 2.4 power play, PP2, 0.1 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
         "His rates per 60 minutes: 7.6 at even strength, 12.2 on the power play, 4.6 shorthanded (27 games this season, shrunk toward his position's rate)",
-        "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.96",
-        "Tonight's deployment: f2 tonight, usually f1 minutes: -39s EV, pp2 on the projected lines: power-play time kept at his usual 101s until lines are confirmed",
+        "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+        "Tonight's deployment: f2 tonight, usually f1 minutes: -39s EV, pp2: 38% of 372s team PP",
         "Reached 1+ in 8 of his last 10 games (most recent first: 1, 4, 1, 4, 0, 5, 0, 1, 5, 3)",
         "Script: FLA project for 28.4 shots on goal against NYI",
-        "Hit in 88.1% of 20,000 simulated games",
-        "Calibrated from graded legs: 88.1% raw reads 86.9% (this market's graded legs hit under the model's call)",
+        "Hit in 89.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.1% raw reads 87.9% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -1000 for this rung; the price is not an input to the pick"
        ],
        "game": "FLA @ NYI",
@@ -3810,25 +3808,25 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8459,
-       "prob_raw": 0.86,
+       "prob": 0.857,
+       "prob_raw": 0.8703,
        "cal_shift": -0.1125,
        "price": -660.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -549,
+       "fair_price": -600,
        "rung_verified": true,
        "why": [
-        "Projected 2.02 shots on goal in 16.8 minutes: 12.6 even strength, 1.5 power play, PP2, 2.7 penalty kill (line 3)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+        "Projected 2.12 shots on goal in 17.6 minutes: 12.6 even strength, 2.4 power play, PP2, 2.7 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
         "His rates per 60 minutes: 7.1 at even strength, 10.2 on the power play, 4.3 shorthanded (26 games this season, shrunk toward his position's rate)",
-        "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.96",
-        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 92s until lines are confirmed",
+        "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+        "Tonight's deployment: pp2: 38% of 372s team PP",
         "Reached 1+ in 7 of his last 10 games (most recent first: 0, 0, 4, 0, 2, 2, 1, 3, 2, 5)",
         "Script: FLA project for 28.4 shots on goal against NYI",
-        "Hit in 86.0% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.0% raw reads 84.6% (this market's graded legs hit under the model's call)",
+        "Hit in 87.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.0% raw reads 85.7% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -660 for this rung; the price is not an input to the pick"
        ],
        "game": "FLA @ NYI",
@@ -3844,25 +3842,25 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8424,
-       "prob_raw": 0.8567,
+       "prob": 0.853,
+       "prob_raw": 0.8666,
        "cal_shift": -0.1125,
        "price": -1000.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -534,
+       "fair_price": -580,
        "rung_verified": true,
        "why": [
-        "Projected 1.96 shots on goal in 13.9 minutes: 11.6 even strength, 1.9 power play, PP2, 0.4 penalty kill (line 3)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+        "Projected 2.09 shots on goal in 14.7 minutes: 11.9 even strength, 2.4 power play, PP2, 0.4 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
         "His rates per 60 minutes: 7.8 at even strength, 11.5 on the power play, 7.6 shorthanded (5 games this season, shrunk toward his position's rate)",
-        "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.96",
-        "Tonight's deployment: f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 112s until lines are confirmed",
+        "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+        "Tonight's deployment: f3 tonight, usually f4 minutes: +20s EV, pp2: 38% of 372s team PP",
         "Reached 1+ in 10 of his last 10 games (most recent first: 2, 2, 6, 2, 3, 1, 1, 1, 1, 4)",
         "Script: FLA project for 28.4 shots on goal against NYI",
-        "Hit in 85.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 85.7% raw reads 84.2% (this market's graded legs hit under the model's call)",
+        "Hit in 86.7% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.7% raw reads 85.3% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -1000 for this rung; the price is not an input to the pick"
        ],
        "game": "FLA @ NYI",
@@ -3899,40 +3897,40 @@
        "game_id": 2026020438
       }
      ],
-     "chance": 0.5081,
-     "miss": 0.4919,
-     "fair_price": -103,
-     "lift": 1.033,
+     "chance": 0.5261,
+     "miss": 0.4739,
+     "fair_price": -111,
+     "lift": 1.03,
      "pairs": [
       {
        "a": "Sam Bennett 1+ shots on goal",
        "b": "Anton Lundell 1+ shots on goal",
-       "corr": 0.029
-      },
-      {
-       "a": "Sam Bennett 1+ shots on goal",
-       "b": "Brad Marchand 1+ shots on goal",
        "corr": 0.024
       },
       {
        "a": "Sam Bennett 1+ shots on goal",
+       "b": "Brad Marchand 1+ shots on goal",
+       "corr": 0.036
+      },
+      {
+       "a": "Sam Bennett 1+ shots on goal",
        "b": "FLA +2.5 puck line",
-       "corr": 0.04
+       "corr": 0.025
       },
       {
        "a": "Anton Lundell 1+ shots on goal",
        "b": "Brad Marchand 1+ shots on goal",
-       "corr": 0.015
+       "corr": 0.022
       },
       {
        "a": "Anton Lundell 1+ shots on goal",
        "b": "FLA +2.5 puck line",
-       "corr": 0.034
+       "corr": 0.038
       },
       {
        "a": "Brad Marchand 1+ shots on goal",
        "b": "FLA +2.5 puck line",
-       "corr": 0.04
+       "corr": 0.036
       }
      ],
      "markets": [
@@ -3945,7 +3943,7 @@
      "id": "2026-12-01-FLA-NYI-sgp4",
      "game": "FLA @ NYI",
      "game_id": 2026020438,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:00:00Z"
     },
     {
@@ -3962,86 +3960,46 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.3214,
-       "prob_raw": 0.3156,
+       "prob": 0.312,
+       "prob_raw": 0.3064,
        "cal_shift": 0.0262,
        "price": 190.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": 211,
+       "fair_price": 221,
        "rung_verified": true,
        "why": [
-        "Projected 0.38 goals in 21.0 minutes: 17.0 even strength, 2.5 power play, PP1, 1.5 penalty kill (line 1)",
+        "Projected 0.37 goals in 21.2 minutes: 17.0 even strength, 2.7 power play, PP1, 1.5 penalty kill (line 1)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
         "NYI expected goals 2.77 before empty net and overtime (0.42 of it on the power play), against Jacob Markstrom (GSAx -0.09 per 60)",
         "His share: 1.03 expected goals and 1.18 assists per 60 at even strength, 1.87 and 1.99 on the power play; on the ice for 3.5 team expected goals per 60",
         "Finishing 1.00 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 147s until lines are confirmed",
+        "Tonight's deployment: pp1: 62% of 258s team PP",
         "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 1, 1, 0)",
-        "Hit in 31.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 31.6% raw reads 32.1% (this market's graded legs hit over the model's call)",
+        "Hit in 30.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 30.6% raw reads 31.2% (this market's graded legs hit over the model's call)",
         "Listed at fanduel at +190 for this rung; the price is not an input to the pick"
        ],
        "game": "FLA @ NYI",
        "game_id": 2026020438
-      },
-      {
-       "label": "Sam Reinhart anytime goal scorer",
-       "kind": "prop",
-       "market": "goals",
-       "team": "FLA",
-       "player": "Sam Reinhart",
-       "player_id": 8477933,
-       "rung": 1,
-       "side": null,
-       "line": null,
-       "prob": 0.3,
-       "prob_raw": 0.2945,
-       "cal_shift": 0.0262,
-       "price": 175.0,
-       "book": "fanduel",
-       "matchup": "neutral",
-       "rung_reason": null,
-       "fair_price": 233,
-       "rung_verified": true,
-       "why": [
-        "Projected 0.35 goals in 19.9 minutes: 14.7 even strength, 3.9 power play, PP1, 1.3 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
-        "FLA expected goals 2.64 before empty net and overtime (0.68 of it on the power play), against Ilya Sorokin (GSAx +0.38 per 60)",
-        "His share: 0.93 expected goals and 0.91 assists per 60 at even strength, 3.10 and 2.72 on the power play; on the ice for 3.0 team expected goals per 60",
-        "Finishing 0.97 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: pp1: 62% of 372s team PP, plus part of his surplus",
-        "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 1, 1, 1, 0)",
-        "Hit in 29.5% of 20,000 simulated games",
-        "Calibrated from graded legs: 29.5% raw reads 30.0% (this market's graded legs hit over the model's call)",
-        "Listed at fanduel at +175 for this rung; the price is not an input to the pick"
-       ],
-       "game": "FLA @ NYI",
-       "game_id": 2026020438
       }
      ],
-     "chance": 0.0935,
-     "miss": 0.9065,
-     "fair_price": 970,
-     "lift": 0.969,
-     "pairs": [
-      {
-       "a": "Bo Horvat anytime goal scorer",
-       "b": "Sam Reinhart anytime goal scorer",
-       "corr": -0.014
-      }
-     ],
+     "chance": 0.312,
+     "miss": 0.688,
+     "fair_price": 221,
+     "lift": 1.0,
+     "pairs": [],
      "markets": [
       "goals"
      ],
-     "book_price": 698,
+     "book_price": 190,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-01-FLA-NYI-atg",
      "game": "FLA @ NYI",
      "game_id": 2026020438,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:00:00Z"
     }
    ],
@@ -4056,25 +4014,25 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8688,
-     "prob_raw": 0.8811,
+     "prob": 0.8792,
+     "prob_raw": 0.8907,
      "cal_shift": -0.1125,
      "price": -1000.0,
      "book": "fanduel",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -662,
+     "fair_price": -728,
      "rung_verified": true,
      "why": [
-      "Projected 2.22 shots on goal in 15.8 minutes: 14.0 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "Projected 2.30 shots on goal in 16.5 minutes: 14.0 even strength, 2.4 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
       "His rates per 60 minutes: 7.6 at even strength, 12.2 on the power play, 4.6 shorthanded (27 games this season, shrunk toward his position's rate)",
-      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.96",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -39s EV, pp2 on the projected lines: power-play time kept at his usual 101s until lines are confirmed",
+      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -39s EV, pp2: 38% of 372s team PP",
       "Reached 1+ in 8 of his last 10 games (most recent first: 1, 4, 1, 4, 0, 5, 0, 1, 5, 3)",
       "Script: FLA project for 28.4 shots on goal against NYI",
-      "Hit in 88.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 88.1% raw reads 86.9% (this market's graded legs hit under the model's call)",
+      "Hit in 89.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 89.1% raw reads 87.9% (this market's graded legs hit under the model's call)",
       "Listed at fanduel at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -4090,60 +4048,26 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8459,
-     "prob_raw": 0.86,
+     "prob": 0.857,
+     "prob_raw": 0.8703,
      "cal_shift": -0.1125,
      "price": -660.0,
      "book": "fanduel",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -549,
+     "fair_price": -600,
      "rung_verified": true,
      "why": [
-      "Projected 2.02 shots on goal in 16.8 minutes: 12.6 even strength, 1.5 power play, PP2, 2.7 penalty kill (line 3)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "Projected 2.12 shots on goal in 17.6 minutes: 12.6 even strength, 2.4 power play, PP2, 2.7 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
       "His rates per 60 minutes: 7.1 at even strength, 10.2 on the power play, 4.3 shorthanded (26 games this season, shrunk toward his position's rate)",
-      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.96",
-      "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 92s until lines are confirmed",
+      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+      "Tonight's deployment: pp2: 38% of 372s team PP",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 0, 4, 0, 2, 2, 1, 3, 2, 5)",
       "Script: FLA project for 28.4 shots on goal against NYI",
-      "Hit in 86.0% of 20,000 simulated games",
-      "Calibrated from graded legs: 86.0% raw reads 84.6% (this market's graded legs hit under the model's call)",
+      "Hit in 87.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.0% raw reads 85.7% (this market's graded legs hit under the model's call)",
       "Listed at fanduel at -660 for this rung; the price is not an input to the pick"
-     ],
-     "game": null,
-     "game_id": null
-    },
-    {
-     "label": "Brad Marchand 1+ shots on goal",
-     "kind": "prop",
-     "market": "sog",
-     "team": "FLA",
-     "player": "Brad Marchand",
-     "player_id": 8473419,
-     "rung": 1,
-     "side": null,
-     "line": null,
-     "prob": 0.8424,
-     "prob_raw": 0.8567,
-     "cal_shift": -0.1125,
-     "price": -1000.0,
-     "book": "fanduel",
-     "matchup": "neutral",
-     "rung_reason": null,
-     "fair_price": -534,
-     "rung_verified": true,
-     "why": [
-      "Projected 1.96 shots on goal in 13.9 minutes: 11.6 even strength, 1.9 power play, PP2, 0.4 penalty kill (line 3)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
-      "His rates per 60 minutes: 7.8 at even strength, 11.5 on the power play, 7.6 shorthanded (5 games this season, shrunk toward his position's rate)",
-      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.96",
-      "Tonight's deployment: f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 112s until lines are confirmed",
-      "Reached 1+ in 10 of his last 10 games (most recent first: 2, 2, 6, 2, 3, 1, 1, 1, 1, 4)",
-      "Script: FLA project for 28.4 shots on goal against NYI",
-      "Hit in 85.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 85.7% raw reads 84.2% (this market's graded legs hit under the model's call)",
-      "Listed at fanduel at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -4158,26 +4082,60 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8288,
-     "prob_raw": 0.8442,
+     "prob": 0.8542,
+     "prob_raw": 0.8677,
      "cal_shift": -0.1125,
      "price": -670.0,
      "book": "fanduel",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -484,
+     "fair_price": -586,
      "rung_verified": true,
      "why": [
-      "Projected 1.89 shots on goal in 17.6 minutes: 12.2 even strength, 3.4 power play, PP1, 2.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "Projected 2.07 shots on goal in 19.5 minutes: 13.6 even strength, 3.8 power play, PP1, 2.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
       "His rates per 60 minutes: 6.0 at even strength, 9.0 on the power play, 2.9 shorthanded (5 games this season, shrunk toward his position's rate)",
-      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.96",
-      "Tonight's deployment: f1 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 202s until lines are confirmed",
+      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+      "Tonight's deployment: f1 tonight, usually f4 minutes: +84s EV, pp1: 62% of 372s team PP",
       "Reached 1+ in 9 of his last 10 games (most recent first: 0, 2, 2, 1, 1, 2, 3, 2, 4, 2)",
       "Script: FLA project for 28.4 shots on goal against NYI",
-      "Hit in 84.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 84.4% raw reads 82.9% (this market's graded legs hit under the model's call)",
+      "Hit in 86.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 86.8% raw reads 85.4% (this market's graded legs hit under the model's call)",
       "Listed at fanduel at -670 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Brad Marchand 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "FLA",
+     "player": "Brad Marchand",
+     "player_id": 8473419,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.853,
+     "prob_raw": 0.8666,
+     "cal_shift": -0.1125,
+     "price": -1000.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -580,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.09 shots on goal in 14.7 minutes: 11.9 even strength, 2.4 power play, PP2, 0.4 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.8 at even strength, 11.5 on the power play, 7.6 shorthanded (5 games this season, shrunk toward his position's rate)",
+      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+      "Tonight's deployment: f3 tonight, usually f4 minutes: +20s EV, pp2: 38% of 372s team PP",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 2, 2, 6, 2, 3, 1, 1, 1, 1, 4)",
+      "Script: FLA project for 28.4 shots on goal against NYI",
+      "Hit in 86.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 86.7% raw reads 85.3% (this market's graded legs hit under the model's call)",
+      "Listed at fanduel at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -4222,25 +4180,25 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8147,
-     "prob_raw": 0.8312,
+     "prob": 0.8081,
+     "prob_raw": 0.8249,
      "cal_shift": -0.1125,
      "price": -580.0,
      "book": "fanduel",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -440,
+     "fair_price": -421,
      "rung_verified": true,
      "why": [
-      "Projected 1.90 shots on goal in 23.9 minutes: 17.8 even strength, 3.8 power play, PP1, 2.3 penalty kill (pair 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "Projected 1.86 shots on goal in 23.9 minutes: 17.8 even strength, 3.8 power play, PP1, 2.3 penalty kill (pair 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
       "His rates per 60 minutes: 3.7 at even strength, 10.6 on the power play, 2.1 shorthanded (27 games this season, shrunk toward his position's rate)",
-      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.96",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 228s until lines are confirmed",
+      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+      "Tonight's deployment: pp1: 62% of 372s team PP",
       "Reached 1+ in 8 of his last 10 games (most recent first: 1, 1, 3, 0, 1, 2, 4, 2, 0, 3)",
       "Script: FLA project for 28.4 shots on goal against NYI",
-      "Hit in 83.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 83.1% raw reads 81.5% (this market's graded legs hit under the model's call)",
+      "Hit in 82.5% of 20,000 simulated games",
+      "Calibrated from graded legs: 82.5% raw reads 80.8% (this market's graded legs hit under the model's call)",
       "Listed at fanduel at -580 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -4286,25 +4244,25 @@
      "rung": 2,
      "side": null,
      "line": null,
-     "prob": 0.7336,
-     "prob_raw": 0.755,
+     "prob": 0.7539,
+     "prob_raw": 0.7742,
      "cal_shift": -0.1125,
      "price": -500.0,
      "book": "fanduel",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -275,
+     "fair_price": -306,
      "rung_verified": true,
      "why": [
-      "Projected 3.06 shots on goal in 16.1 minutes: 12.6 even strength, 3.5 power play, PP1, 0.0 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "Projected 3.17 shots on goal in 16.8 minutes: 13.0 even strength, 3.8 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
       "His rates per 60 minutes: 9.8 at even strength, 16.5 on the power play, 3.8 shorthanded (27 games this season, shrunk toward his position's rate)",
-      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.96",
-      "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 209s until lines are confirmed",
+      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+      "Tonight's deployment: f2 tonight, usually f3 minutes: +24s EV, pp1: 62% of 372s team PP",
       "Reached 2+ in 8 of his last 10 games (most recent first: 5, 2, 0, 1, 3, 4, 3, 4, 2, 8)",
       "Script: FLA project for 28.4 shots on goal against NYI",
-      "Hit in 75.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 75.5% raw reads 73.4% (this market's graded legs hit under the model's call)",
+      "Hit in 77.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 77.4% raw reads 75.4% (this market's graded legs hit under the model's call)",
       "Listed at fanduel at -500 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -4314,308 +4272,307 @@
    "removed": [
     {
      "label": "Mitchell Chaffee 2+ shots on goal",
-     "p": 0.2364,
+     "p": 0.2272,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 3+ shots on goal",
-     "p": 0.0747,
+     "p": 0.0737,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 4+ shots on goal",
-     "p": 0.0221,
+     "p": 0.0196,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 5+ shots on goal",
-     "p": 0.006,
+     "p": 0.0053,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 1+ points",
-     "p": 0.2544,
+     "p": 0.2517,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 2+ points",
-     "p": 0.034,
+     "p": 0.0333,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 1+ assists",
-     "p": 0.152,
+     "p": 0.1495,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 2+ assists",
-     "p": 0.0119,
+     "p": 0.0118,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 1+ hits",
-     "p": 0.7469,
+     "p": 0.7512,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 2+ hits",
-     "p": 0.431,
+     "p": 0.4371,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 3+ hits",
-     "p": 0.2104,
+     "p": 0.2082,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 4+ hits",
-     "p": 0.0883,
+     "p": 0.0874,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 5+ hits",
-     "p": 0.0325,
+     "p": 0.0324,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 1+ blocked shots",
-     "p": 0.2701,
+     "p": 0.2656,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 2+ blocked shots",
-     "p": 0.0503,
+     "p": 0.0472,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Mitchell Chaffee 3+ blocked shots",
-     "p": 0.0078,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Mitchell Chaffee 4+ blocked shots",
-     "p": 0.0008,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brayden Schenn 1+ hits",
-     "p": 0.8308,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brayden Schenn 2+ hits",
-     "p": 0.5699,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brayden Schenn 3+ hits",
-     "p": 0.3316,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brayden Schenn 4+ hits",
-     "p": 0.1669,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brayden Schenn 5+ hits",
-     "p": 0.0785,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brayden Schenn 1+ blocked shots",
-     "p": 0.3661,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brayden Schenn 2+ blocked shots",
-     "p": 0.0914,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brayden Schenn 3+ blocked shots",
-     "p": 0.0202,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Brayden Schenn 4+ blocked shots",
-     "p": 0.0043,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 2+ shots on goal",
-     "p": 0.2178,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 3+ shots on goal",
-     "p": 0.0654,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 4+ shots on goal",
-     "p": 0.0195,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 5+ shots on goal",
-     "p": 0.0049,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 1+ points",
-     "p": 0.2782,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 2+ points",
-     "p": 0.0432,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 1+ assists",
-     "p": 0.1547,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 2+ assists",
-     "p": 0.0133,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 1+ hits",
-     "p": 0.7648,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 2+ hits",
-     "p": 0.4632,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 3+ hits",
-     "p": 0.2279,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 4+ hits",
-     "p": 0.1015,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 5+ hits",
-     "p": 0.0368,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 1+ blocked shots",
-     "p": 0.4447,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 2+ blocked shots",
-     "p": 0.1443,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 3+ blocked shots",
-     "p": 0.0388,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Casey Cizikas 4+ blocked shots",
-     "p": 0.0099,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Ondrej Palat 2+ shots on goal",
-     "p": 0.2625,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Ondrej Palat 3+ shots on goal",
-     "p": 0.0925,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Ondrej Palat 4+ shots on goal",
-     "p": 0.0296,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Ondrej Palat 5+ shots on goal",
      "p": 0.0081,
      "reason": "rung not on the book's ladder"
     },
     {
+     "label": "Mitchell Chaffee 4+ blocked shots",
+     "p": 0.0007,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brayden Schenn 1+ hits",
+     "p": 0.8479,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brayden Schenn 2+ hits",
+     "p": 0.6021,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brayden Schenn 3+ hits",
+     "p": 0.3639,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brayden Schenn 4+ hits",
+     "p": 0.195,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brayden Schenn 5+ hits",
+     "p": 0.0926,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brayden Schenn 1+ blocked shots",
+     "p": 0.3758,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brayden Schenn 2+ blocked shots",
+     "p": 0.1017,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brayden Schenn 3+ blocked shots",
+     "p": 0.0243,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brayden Schenn 4+ blocked shots",
+     "p": 0.0048,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 2+ shots on goal",
+     "p": 0.2081,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 3+ shots on goal",
+     "p": 0.0612,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 4+ shots on goal",
+     "p": 0.0154,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 5+ shots on goal",
+     "p": 0.0032,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 1+ points",
+     "p": 0.2726,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 2+ points",
+     "p": 0.0413,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 1+ assists",
+     "p": 0.1525,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 2+ assists",
+     "p": 0.0134,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 1+ hits",
+     "p": 0.7672,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 2+ hits",
+     "p": 0.4626,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 3+ hits",
+     "p": 0.2352,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 4+ hits",
+     "p": 0.1023,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 5+ hits",
+     "p": 0.04,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 1+ blocked shots",
+     "p": 0.4466,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 2+ blocked shots",
+     "p": 0.1452,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 3+ blocked shots",
+     "p": 0.0406,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Casey Cizikas 4+ blocked shots",
+     "p": 0.0111,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Ondrej Palat 2+ shots on goal",
+     "p": 0.261,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Ondrej Palat 3+ shots on goal",
+     "p": 0.0873,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Ondrej Palat 4+ shots on goal",
+     "p": 0.0249,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Ondrej Palat 5+ shots on goal",
+     "p": 0.0073,
+     "reason": "rung not on the book's ladder"
+    },
+    {
      "label": "Ondrej Palat 1+ points",
-     "p": 0.2649,
+     "p": 0.2642,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 2+ points",
-     "p": 0.0369,
+     "p": 0.0372,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 1+ assists",
-     "p": 0.153,
+     "p": 0.1548,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 2+ assists",
-     "p": 0.0123,
+     "p": 0.0121,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 1+ hits",
-     "p": 0.7903,
+     "p": 0.7872,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 2+ hits",
-     "p": 0.4905,
+     "p": 0.4895,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 3+ hits",
-     "p": 0.2555,
+     "p": 0.2501,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 4+ hits",
-     "p": 0.1166,
+     "p": 0.1121,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 5+ hits",
-     "p": 0.0461,
+     "p": 0.0452,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 1+ blocked shots",
-     "p": 0.4669,
+     "p": 0.4647,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 2+ blocked shots",
-     "p": 0.159,
+     "p": 0.1565,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 3+ blocked shots",
-     "p": 0.0466,
+     "p": 0.044,
      "reason": "rung not on the book's ladder"
     },
     {
      "label": "Ondrej Palat 4+ blocked shots",
-     "p": 0.013,
+     "p": 0.0115,
      "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 506,
+   "removed_count": 501,
    "notes": [
-    "FLA starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
     "no 6-leg slip: 8 floor rungs passed the gates, or no combination reached the 12% joint floor",
     "no 8-leg slip: 8 floor rungs passed the gates, or no combination reached the 6% joint floor"
    ],
@@ -4625,17 +4582,17 @@
      "player": "Matthew Schaefer",
      "team": "NYI",
      "pos": "D",
-     "toi_min": 26.8,
+     "toi_min": 26.9,
      "line": "d1",
      "pp": "pp1",
-     "notes": "pp1 on the projected lines: power-play time kept at his usual 155s until lines are confirmed",
-     "sog": 2.81,
-     "pts": 0.71,
-     "goals": 0.25,
-     "ast": 0.46,
+     "notes": "pp1: 62% of 258s team PP",
+     "sog": 2.79,
+     "pts": 0.68,
+     "goals": 0.24,
+     "ast": 0.43,
      "hits": 0.6,
-     "blk": 1.46,
-     "atg": 0.2218
+     "blk": 1.47,
+     "atg": 0.215
     },
     {
      "player_id": 8477495,
@@ -4645,31 +4602,48 @@
      "toi_min": 23.9,
      "line": "d2",
      "pp": "pp1",
-     "notes": "pp1 on the projected lines: power-play time kept at his usual 228s until lines are confirmed",
-     "sog": 1.9,
-     "pts": 0.61,
+     "notes": "pp1: 62% of 372s team PP",
+     "sog": 1.86,
+     "pts": 0.57,
      "goals": 0.1,
-     "ast": 0.5,
-     "hits": 1.13,
-     "blk": 1.31,
-     "atg": 0.0969
+     "ast": 0.47,
+     "hits": 1.11,
+     "blk": 1.3,
+     "atg": 0.0921
     },
     {
      "player_id": 8477932,
      "player": "Aaron Ekblad",
      "team": "FLA",
      "pos": "D",
-     "toi_min": 21.4,
+     "toi_min": 23.3,
      "line": "d1",
      "pp": "pp2",
-     "notes": "d1 on the projected lines, usually d3: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 78s until lines are confirmed",
-     "sog": 1.29,
-     "pts": 0.3,
-     "goals": 0.07,
-     "ast": 0.23,
-     "hits": 1.21,
-     "blk": 1.16,
-     "atg": 0.065
+     "notes": "d1 tonight, usually d3 minutes: +51s EV, pp2: 38% of 372s team PP",
+     "sog": 1.45,
+     "pts": 0.34,
+     "goals": 0.08,
+     "ast": 0.27,
+     "hits": 1.32,
+     "blk": 1.21,
+     "atg": 0.0751
+    },
+    {
+     "player_id": 8477500,
+     "player": "Bo Horvat",
+     "team": "NYI",
+     "pos": "F",
+     "toi_min": 21.2,
+     "line": "f1",
+     "pp": "pp1",
+     "notes": "pp1: 62% of 258s team PP",
+     "sog": 2.81,
+     "pts": 0.8,
+     "goals": 0.37,
+     "ast": 0.43,
+     "hits": 1.12,
+     "blk": 0.71,
+     "atg": 0.3064
     },
     {
      "player_id": 8478055,
@@ -4680,30 +4654,13 @@
      "line": "d1",
      "pp": null,
      "notes": "",
-     "sog": 1.4,
+     "sog": 1.38,
      "pts": 0.21,
-     "goals": 0.06,
-     "ast": 0.15,
-     "hits": 0.83,
+     "goals": 0.05,
+     "ast": 0.16,
+     "hits": 0.82,
      "blk": 1.04,
-     "atg": 0.0568
-    },
-    {
-     "player_id": 8477500,
-     "player": "Bo Horvat",
-     "team": "NYI",
-     "pos": "F",
-     "toi_min": 21.0,
-     "line": "f1",
-     "pp": "pp1",
-     "notes": "pp1 on the projected lines: power-play time kept at his usual 147s until lines are confirmed",
-     "sog": 2.84,
-     "pts": 0.81,
-     "goals": 0.38,
-     "ast": 0.43,
-     "hits": 1.11,
-     "blk": 0.71,
-     "atg": 0.3156
+     "atg": 0.0515
     },
     {
      "player_id": 8479378,
@@ -4714,13 +4671,13 @@
      "line": "d1",
      "pp": null,
      "notes": "",
-     "sog": 1.15,
-     "pts": 0.26,
+     "sog": 1.12,
+     "pts": 0.25,
      "goals": 0.06,
-     "ast": 0.2,
-     "hits": 1.49,
-     "blk": 1.75,
-     "atg": 0.0594
+     "ast": 0.19,
+     "hits": 1.46,
+     "blk": 1.74,
+     "atg": 0.057
     },
     {
      "player_id": 8476917,
@@ -4731,13 +4688,13 @@
      "line": "d2",
      "pp": null,
      "notes": "",
-     "sog": 1.25,
-     "pts": 0.18,
-     "goals": 0.06,
+     "sog": 1.22,
+     "pts": 0.17,
+     "goals": 0.05,
      "ast": 0.12,
-     "hits": 0.72,
-     "blk": 1.6,
-     "atg": 0.0542
+     "hits": 0.73,
+     "blk": 1.62,
+     "atg": 0.0535
     },
     {
      "player_id": 8477933,
@@ -4748,13 +4705,13 @@
      "line": "f1",
      "pp": "pp1",
      "notes": "pp1: 62% of 372s team PP, plus part of his surplus",
-     "sog": 2.65,
-     "pts": 0.73,
-     "goals": 0.35,
-     "ast": 0.38,
-     "hits": 1.38,
+     "sog": 2.6,
+     "pts": 0.7,
+     "goals": 0.33,
+     "ast": 0.37,
+     "hits": 1.37,
      "blk": 0.48,
-     "atg": 0.2945
+     "atg": 0.2847
     },
     {
      "player_id": 8478859,
@@ -4765,47 +4722,98 @@
      "line": "d2",
      "pp": null,
      "notes": "",
-     "sog": 1.14,
-     "pts": 0.19,
+     "sog": 1.1,
+     "pts": 0.18,
      "goals": 0.06,
      "ast": 0.12,
      "hits": 1.52,
-     "blk": 1.08,
-     "atg": 0.061
+     "blk": 1.1,
+     "atg": 0.0602
     },
     {
      "player_id": 8477493,
      "player": "Aleksander Barkov",
      "team": "FLA",
      "pos": "F",
-     "toi_min": 17.6,
+     "toi_min": 19.5,
      "line": "f1",
      "pp": "pp1",
-     "notes": "f1 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 202s until lines are confirmed",
-     "sog": 1.89,
-     "pts": 0.51,
-     "goals": 0.22,
-     "ast": 0.29,
-     "hits": 0.93,
-     "blk": 0.55,
-     "atg": 0.1968
+     "notes": "f1 tonight, usually f4 minutes: +84s EV, pp1: 62% of 372s team PP",
+     "sog": 2.07,
+     "pts": 0.54,
+     "goals": 0.24,
+     "ast": 0.31,
+     "hits": 1.02,
+     "blk": 0.6,
+     "atg": 0.2134
+    },
+    {
+     "player_id": 8478445,
+     "player": "Mathew Barzal",
+     "team": "NYI",
+     "pos": "F",
+     "toi_min": 18.1,
+     "line": "f2",
+     "pp": "pp1",
+     "notes": "f2 tonight, usually f1 minutes: -61s EV, pp1: 62% of 258s team PP",
+     "sog": 2.04,
+     "pts": 0.76,
+     "goals": 0.25,
+     "ast": 0.51,
+     "hits": 0.43,
+     "blk": 0.51,
+     "atg": 0.2203
+    },
+    {
+     "player_id": 8475170,
+     "player": "Brayden Schenn",
+     "team": "NYI",
+     "pos": "F",
+     "toi_min": 18.0,
+     "line": "f1",
+     "pp": "pp1",
+     "notes": "f1 tonight, usually f2 minutes: +61s EV, pp1: 62% of 258s team PP",
+     "sog": 1.61,
+     "pts": 0.7,
+     "goals": 0.25,
+     "ast": 0.45,
+     "hits": 2.1,
+     "blk": 0.51,
+     "atg": 0.2165
     },
     {
      "player_id": 8477950,
      "player": "Tony DeAngelo",
      "team": "NYI",
      "pos": "D",
-     "toi_min": 17.5,
+     "toi_min": 18.0,
      "line": "d3",
      "pp": "pp2",
-     "notes": "d3 tonight, usually d2 minutes: -81s EV, pp2 on the projected lines: power-play time kept at his usual 65s until lines are confirmed",
-     "sog": 1.37,
+     "notes": "d3 tonight, usually d2 minutes: -81s EV, pp2: 38% of 258s team PP",
+     "sog": 1.41,
      "pts": 0.35,
      "goals": 0.09,
      "ast": 0.26,
      "hits": 0.38,
-     "blk": 0.85,
-     "atg": 0.0825
+     "blk": 0.87,
+     "atg": 0.0828
+    },
+    {
+     "player_id": 8482113,
+     "player": "Anton Lundell",
+     "team": "FLA",
+     "pos": "F",
+     "toi_min": 17.6,
+     "line": "f3",
+     "pp": "pp2",
+     "notes": "pp2: 38% of 372s team PP",
+     "sog": 2.12,
+     "pts": 0.52,
+     "goals": 0.24,
+     "ast": 0.28,
+     "hits": 1.42,
+     "blk": 0.57,
+     "atg": 0.2132
     },
     {
      "player_id": 8477409,
@@ -4816,13 +4824,13 @@
      "line": "f1",
      "pp": "pp2",
      "notes": "pp2: 38% of 372s team PP, plus part of his surplus",
-     "sog": 2.31,
-     "pts": 0.64,
-     "goals": 0.26,
+     "sog": 2.29,
+     "pts": 0.63,
+     "goals": 0.25,
      "ast": 0.38,
-     "hits": 0.97,
-     "blk": 0.28,
-     "atg": 0.2271
+     "hits": 0.98,
+     "blk": 0.27,
+     "atg": 0.219
     },
     {
      "player_id": 8479314,
@@ -4833,132 +4841,115 @@
      "line": "f2",
      "pp": "pp1",
      "notes": "pp1: 62% of 372s team PP, plus part of his surplus",
-     "sog": 2.4,
-     "pts": 0.87,
-     "goals": 0.26,
-     "ast": 0.61,
-     "hits": 2.06,
-     "blk": 0.2,
-     "atg": 0.2261
-    },
-    {
-     "player_id": 8478445,
-     "player": "Mathew Barzal",
-     "team": "NYI",
-     "pos": "F",
-     "toi_min": 17.2,
-     "line": "f2",
-     "pp": "pp1",
-     "notes": "f2 tonight, usually f1 minutes: -61s EV, pp1 on the projected lines: power-play time kept at his usual 102s until lines are confirmed",
-     "sog": 1.93,
-     "pts": 0.75,
+     "sog": 2.38,
+     "pts": 0.82,
      "goals": 0.24,
-     "ast": 0.51,
-     "hits": 0.44,
-     "blk": 0.51,
-     "atg": 0.2167
+     "ast": 0.58,
+     "hits": 2.08,
+     "blk": 0.2,
+     "atg": 0.215
     },
     {
      "player_id": 8481601,
      "player": "Simon Holmstrom",
      "team": "NYI",
      "pos": "F",
-     "toi_min": 17.0,
+     "toi_min": 17.1,
      "line": "f2",
      "pp": "pp2",
-     "notes": "f2 tonight, usually f1 minutes: -61s EV, pp2 on the projected lines: power-play time kept at his usual 91s until lines are confirmed",
-     "sog": 1.49,
-     "pts": 0.6,
-     "goals": 0.24,
-     "ast": 0.36,
-     "hits": 0.29,
-     "blk": 0.55,
-     "atg": 0.2127
-    },
-    {
-     "player_id": 8482113,
-     "player": "Anton Lundell",
-     "team": "FLA",
-     "pos": "F",
-     "toi_min": 16.8,
-     "line": "f3",
-     "pp": "pp2",
-     "notes": "pp2 on the projected lines: power-play time kept at his usual 92s until lines are confirmed",
-     "sog": 2.02,
-     "pts": 0.5,
+     "notes": "f2 tonight, usually f1 minutes: -61s EV, pp2: 38% of 258s team PP",
+     "sog": 1.48,
+     "pts": 0.58,
      "goals": 0.23,
-     "ast": 0.27,
-     "hits": 1.41,
-     "blk": 0.58,
-     "atg": 0.2049
-    },
-    {
-     "player_id": 8475170,
-     "player": "Brayden Schenn",
-     "team": "NYI",
-     "pos": "F",
-     "toi_min": 16.7,
-     "line": "f1",
-     "pp": "pp1",
-     "notes": "f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 139s until lines are confirmed",
-     "sog": 1.53,
-     "pts": 0.69,
-     "goals": 0.25,
-     "ast": 0.44,
-     "hits": 1.96,
-     "blk": 0.48,
-     "atg": 0.219
-    },
-    {
-     "player_id": 8480801,
-     "player": "Brady Tkachuk",
-     "team": "FLA",
-     "pos": "F",
-     "toi_min": 16.1,
-     "line": "f2",
-     "pp": "pp1",
-     "notes": "f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 209s until lines are confirmed",
-     "sog": 3.06,
-     "pts": 0.76,
-     "goals": 0.31,
-     "ast": 0.45,
-     "hits": 3.65,
-     "blk": 0.23,
-     "atg": 0.2687
+     "ast": 0.35,
+     "hits": 0.3,
+     "blk": 0.55,
+     "atg": 0.2069
     },
     {
      "player_id": 8482476,
      "player": "Emil Heineman",
      "team": "NYI",
      "pos": "F",
-     "toi_min": 15.8,
+     "toi_min": 17.1,
      "line": "f2",
      "pp": "pp2",
-     "notes": "pp2 on the projected lines: power-play time kept at his usual 20s until lines are confirmed",
-     "sog": 1.54,
-     "pts": 0.42,
-     "goals": 0.19,
-     "ast": 0.23,
-     "hits": 2.6,
-     "blk": 0.63,
-     "atg": 0.1749
+     "notes": "pp2: 38% of 258s team PP",
+     "sog": 1.7,
+     "pts": 0.46,
+     "goals": 0.21,
+     "ast": 0.25,
+     "hits": 2.64,
+     "blk": 0.65,
+     "atg": 0.1939
+    },
+    {
+     "player_id": 8480801,
+     "player": "Brady Tkachuk",
+     "team": "FLA",
+     "pos": "F",
+     "toi_min": 16.8,
+     "line": "f2",
+     "pp": "pp1",
+     "notes": "f2 tonight, usually f3 minutes: +24s EV, pp1: 62% of 372s team PP",
+     "sog": 3.17,
+     "pts": 0.75,
+     "goals": 0.31,
+     "ast": 0.45,
+     "hits": 3.75,
+     "blk": 0.24,
+     "atg": 0.2657
     },
     {
      "player_id": 8477935,
      "player": "Sam Bennett",
      "team": "FLA",
      "pos": "F",
-     "toi_min": 15.8,
+     "toi_min": 16.5,
      "line": "f2",
      "pp": "pp2",
-     "notes": "f2 tonight, usually f1 minutes: -39s EV, pp2 on the projected lines: power-play time kept at his usual 101s until lines are confirmed",
-     "sog": 2.22,
-     "pts": 0.56,
-     "goals": 0.25,
+     "notes": "f2 tonight, usually f1 minutes: -39s EV, pp2: 38% of 372s team PP",
+     "sog": 2.3,
+     "pts": 0.58,
+     "goals": 0.26,
      "ast": 0.31,
-     "hits": 1.94,
+     "hits": 1.97,
      "blk": 0.36,
-     "atg": 0.2203
+     "atg": 0.2289
+    },
+    {
+     "player_id": 8485388,
+     "player": "Victor Eklund",
+     "team": "NYI",
+     "pos": "F",
+     "toi_min": 16.4,
+     "line": "f1",
+     "pp": "pp2",
+     "notes": "f1 tonight, usually f2 minutes: +61s EV, pp2: 38% of 258s team PP, plus part of his surplus",
+     "sog": 1.62,
+     "pts": 0.52,
+     "goals": 0.22,
+     "ast": 0.29,
+     "hits": 2.97,
+     "blk": 0.71,
+     "atg": 0.1992
+    },
+    {
+     "player_id": 8482516,
+     "player": "Matthew Kessel",
+     "team": "NYI",
+     "pos": "D",
+     "toi_min": 16.1,
+     "line": "d2",
+     "pp": null,
+     "notes": "d2 tonight, usually d3 minutes: +81s EV",
+     "sog": 0.85,
+     "pts": 0.25,
+     "goals": 0.05,
+     "ast": 0.2,
+     "hits": 0.7,
+     "blk": 1.02,
+     "atg": 0.0467
     },
     {
      "player_id": 8477018,
@@ -4969,30 +4960,30 @@
      "line": "d3",
      "pp": null,
      "notes": "",
-     "sog": 1.28,
-     "pts": 0.25,
+     "sog": 1.25,
+     "pts": 0.24,
      "goals": 0.05,
      "ast": 0.19,
      "hits": 0.52,
-     "blk": 1.25,
-     "atg": 0.0536
+     "blk": 1.26,
+     "atg": 0.0525
     },
     {
-     "player_id": 8485388,
-     "player": "Victor Eklund",
+     "player_id": 8481711,
+     "player": "Matias Maccelli",
      "team": "NYI",
      "pos": "F",
-     "toi_min": 15.4,
-     "line": "f1",
-     "pp": "pp2",
-     "notes": "f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp2: 38% of 258s team PP, plus part of his surplus",
-     "sog": 1.55,
-     "pts": 0.51,
-     "goals": 0.23,
-     "ast": 0.29,
-     "hits": 2.77,
-     "blk": 0.67,
-     "atg": 0.2033
+     "toi_min": 15.2,
+     "line": "f3",
+     "pp": "pp1",
+     "notes": "pp1: 62% of 258s team PP",
+     "sog": 1.51,
+     "pts": 0.59,
+     "goals": 0.19,
+     "ast": 0.39,
+     "hits": 0.37,
+     "blk": 0.31,
+     "atg": 0.1767
     },
     {
      "player_id": 8480185,
@@ -5003,13 +4994,13 @@
      "line": "f3",
      "pp": null,
      "notes": "on neither PP unit",
-     "sog": 1.22,
+     "sog": 1.19,
      "pts": 0.37,
-     "goals": 0.13,
-     "ast": 0.24,
-     "hits": 1.65,
-     "blk": 0.74,
-     "atg": 0.1252
+     "goals": 0.14,
+     "ast": 0.23,
+     "hits": 1.64,
+     "blk": 0.75,
+     "atg": 0.1255
     },
     {
      "player_id": 8476419,
@@ -5020,13 +5011,13 @@
      "line": "f3",
      "pp": null,
      "notes": "",
-     "sog": 1.17,
-     "pts": 0.4,
+     "sog": 1.15,
+     "pts": 0.39,
      "goals": 0.15,
      "ast": 0.25,
-     "hits": 1.54,
-     "blk": 0.72,
-     "atg": 0.1366
+     "hits": 1.56,
+     "blk": 0.73,
+     "atg": 0.1353
     },
     {
      "player_id": 8475179,
@@ -5038,46 +5029,29 @@
      "pp": null,
      "notes": "",
      "sog": 0.73,
-     "pts": 0.13,
+     "pts": 0.12,
      "goals": 0.03,
-     "ast": 0.1,
-     "hits": 1.21,
-     "blk": 0.65,
-     "atg": 0.0271
+     "ast": 0.09,
+     "hits": 1.2,
+     "blk": 0.63,
+     "atg": 0.0296
     },
     {
-     "player_id": 8482516,
-     "player": "Matthew Kessel",
-     "team": "NYI",
-     "pos": "D",
-     "toi_min": 14.7,
-     "line": "d2",
-     "pp": null,
-     "notes": "d2 on the projected lines, usually d3: minutes kept at his usual role until lines are confirmed",
-     "sog": 0.8,
-     "pts": 0.23,
-     "goals": 0.05,
-     "ast": 0.18,
-     "hits": 0.65,
-     "blk": 0.93,
-     "atg": 0.044
-    },
-    {
-     "player_id": 8481711,
-     "player": "Matias Maccelli",
-     "team": "NYI",
+     "player_id": 8473419,
+     "player": "Brad Marchand",
+     "team": "FLA",
      "pos": "F",
-     "toi_min": 14.5,
+     "toi_min": 14.7,
      "line": "f3",
-     "pp": "pp1",
-     "notes": "pp1 on the projected lines: power-play time kept at his usual 117s until lines are confirmed",
-     "sog": 1.46,
-     "pts": 0.59,
-     "goals": 0.19,
-     "ast": 0.4,
-     "hits": 0.35,
-     "blk": 0.31,
-     "atg": 0.1744
+     "pp": "pp2",
+     "notes": "f3 tonight, usually f4 minutes: +20s EV, pp2: 38% of 372s team PP",
+     "sog": 2.09,
+     "pts": 0.58,
+     "goals": 0.23,
+     "ast": 0.35,
+     "hits": 0.85,
+     "blk": 0.3,
+     "atg": 0.2034
     },
     {
      "player_id": 8475462,
@@ -5088,13 +5062,13 @@
      "line": "d3",
      "pp": null,
      "notes": "",
-     "sog": 1.02,
+     "sog": 1.01,
      "pts": 0.14,
      "goals": 0.03,
      "ast": 0.11,
-     "hits": 2.43,
-     "blk": 1.28,
-     "atg": 0.0302
+     "hits": 2.44,
+     "blk": 1.27,
+     "atg": 0.03
     },
     {
      "player_id": 8474189,
@@ -5105,30 +5079,30 @@
      "line": "f4",
      "pp": null,
      "notes": "f4 tonight, usually f2 minutes: -45s EV, on neither PP unit",
-     "sog": 1.24,
-     "pts": 0.33,
+     "sog": 1.21,
+     "pts": 0.32,
      "goals": 0.14,
-     "ast": 0.19,
-     "hits": 1.01,
+     "ast": 0.18,
+     "hits": 1.03,
      "blk": 0.5,
-     "atg": 0.1324
+     "atg": 0.131
     },
     {
-     "player_id": 8473419,
-     "player": "Brad Marchand",
-     "team": "FLA",
+     "player_id": 8484221,
+     "player": "Calum Ritchie",
+     "team": "NYI",
      "pos": "F",
-     "toi_min": 13.9,
+     "toi_min": 12.9,
      "line": "f3",
      "pp": "pp2",
-     "notes": "f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 112s until lines are confirmed",
-     "sog": 1.96,
-     "pts": 0.55,
-     "goals": 0.22,
-     "ast": 0.33,
-     "hits": 0.81,
-     "blk": 0.29,
-     "atg": 0.1997
+     "notes": "f3 tonight, usually f4 minutes: +29s EV, pp2: 38% of 258s team PP",
+     "sog": 1.22,
+     "pts": 0.41,
+     "goals": 0.16,
+     "ast": 0.25,
+     "hits": 0.35,
+     "blk": 0.5,
+     "atg": 0.1489
     },
     {
      "player_id": 8476292,
@@ -5139,13 +5113,13 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 1.1,
-     "pts": 0.3,
+     "sog": 1.09,
+     "pts": 0.31,
      "goals": 0.14,
      "ast": 0.17,
-     "hits": 1.66,
-     "blk": 0.69,
-     "atg": 0.1306
+     "hits": 1.65,
+     "blk": 0.68,
+     "atg": 0.1283
     },
     {
      "player_id": 8475231,
@@ -5156,30 +5130,13 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 0.97,
-     "pts": 0.33,
-     "goals": 0.16,
-     "ast": 0.17,
-     "hits": 1.55,
-     "blk": 0.64,
-     "atg": 0.1447
-    },
-    {
-     "player_id": 8484221,
-     "player": "Calum Ritchie",
-     "team": "NYI",
-     "pos": "F",
-     "toi_min": 11.9,
-     "line": "f3",
-     "pp": "pp2",
-     "notes": "f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 67s until lines are confirmed",
-     "sog": 1.13,
-     "pts": 0.39,
+     "sog": 0.94,
+     "pts": 0.32,
      "goals": 0.15,
-     "ast": 0.24,
-     "hits": 0.33,
-     "blk": 0.47,
-     "atg": 0.1412
+     "ast": 0.17,
+     "hits": 1.57,
+     "blk": 0.65,
+     "atg": 0.1415
     },
     {
      "player_id": 8483771,
@@ -5190,13 +5147,13 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 1.15,
+     "sog": 1.12,
      "pts": 0.32,
      "goals": 0.12,
-     "ast": 0.2,
+     "ast": 0.19,
      "hits": 2.59,
      "blk": 0.44,
-     "atg": 0.1118
+     "atg": 0.1157
     },
     {
      "player_id": 8482070,
@@ -5207,13 +5164,13 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 1.02,
+     "sog": 0.99,
      "pts": 0.29,
      "goals": 0.13,
      "ast": 0.16,
      "hits": 1.47,
-     "blk": 0.33,
-     "atg": 0.1195
+     "blk": 0.32,
+     "atg": 0.1184
     },
     {
      "player_id": 8478147,
@@ -5224,21 +5181,21 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 0.81,
+     "sog": 0.79,
      "pts": 0.14,
      "goals": 0.06,
      "ast": 0.08,
-     "hits": 2.65,
+     "hits": 2.64,
      "blk": 0.34,
-     "atg": 0.0604
+     "atg": 0.0621
     }
    ],
    "paper": false,
    "sims": 20000,
-   "gates_ok": false,
-   "preview": true,
+   "gates_ok": true,
+   "preview": false,
    "prop_prices": true,
-   "early": true,
+   "early": false,
    "made_after_start": false
   },
   {
@@ -6310,7 +6267,7 @@
      "id": "2026-12-01-VAN-WSH-sgp4",
      "game": "VAN @ WSH",
      "game_id": 2026020439,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:00:00Z"
     },
     {
@@ -6607,7 +6564,7 @@
      "id": "2026-12-01-VAN-WSH-sgp6",
      "game": "VAN @ WSH",
      "game_id": 2026020439,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:00:00Z"
     },
     {
@@ -6703,7 +6660,7 @@
      "id": "2026-12-01-VAN-WSH-atg",
      "game": "VAN @ WSH",
      "game_id": 2026020439,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:00:00Z"
     },
     {
@@ -6756,7 +6713,7 @@
      "id": "2026-12-01-VAN-WSH-closer",
      "game": "VAN @ WSH",
      "game_id": 2026020439,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:00:00Z"
     },
     {
@@ -6808,7 +6765,7 @@
      "id": "2026-12-01-VAN-WSH-ml",
      "game": "VAN @ WSH",
      "game_id": 2026020439,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:00:00Z"
     }
    ],
@@ -8866,7 +8823,7 @@
      "below_min_sample": 0,
      "starts": 69,
      "player_id": 8476945,
-     "pull_prob": 0.0154,
+     "pull_prob": 0.0155,
      "expected_saves": 24.3
     },
     "SJS": {
@@ -8876,15 +8833,15 @@
      "below_min_sample": 0,
      "starts": 65,
      "player_id": 8482137,
-     "pull_prob": 0.1019,
-     "expected_saves": 30.21
+     "pull_prob": 0.0982,
+     "expected_saves": 30.26
     }
    },
    "moneyline": {
     "side": "NJD",
     "p": 0.7333,
     "p_raw": 0.7333,
-    "price": -280.0,
+    "price": -250.0,
     "book": "fanduel",
     "pick": false,
     "status": "withheld until both starting goalies are confirmed"
@@ -8963,36 +8920,6 @@
        "game_id": 2026020437
       },
       {
-       "label": "NJD +1.5 puck line",
-       "kind": "game",
-       "market": "spread",
-       "team": "NJD",
-       "player": null,
-       "player_id": null,
-       "rung": null,
-       "side": "NJD",
-       "line": 1.5,
-       "prob": 0.8636,
-       "prob_raw": 0.8636,
-       "cal_shift": 0.0,
-       "price": -850.0,
-       "book": "fanduel",
-       "matchup": null,
-       "rung_reason": null,
-       "fair_price": -633,
-       "rung_verified": true,
-       "why": [
-        "Simulated score: SJS 2.50, NJD 4.07 (total 6.57); NJD win 73%, overtime 18%",
-        "SJS: 1.81 expected goals at 5v5, 0.40 on 4.2 power-play minutes; this season's goals per expected goal x1.024; facing Connor Hellebuyck (GSAx/60 +0.08) x0.975; road x0.967; 2 time zones since last game x0.992",
-        "NJD: 2.74 expected goals at 5v5, 1.07 on 5.1 power-play minutes; this season's goals per expected goal x1.024; facing Yaroslav Askarov (GSAx/60 -0.09) x1.028; home ice x1.034",
-        "NJD win by two or more in 54% of games, by exactly one in 19%, lose in 27%; empty-net goals (0.33 a game) are in the margin",
-        "Hit in 86.4% of 20,000 simulated games",
-        "Listed at fanduel at -850 for this rung; the price is not an input to the pick"
-       ],
-       "game": "SJS @ NJD",
-       "game_id": 2026020437
-      },
-      {
        "label": "Ivar Stenberg 1+ shots on goal",
        "kind": "prop",
        "market": "sog",
@@ -9002,35 +8929,67 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8522,
-       "prob_raw": 0.8658,
+       "prob": 0.8531,
+       "prob_raw": 0.8667,
        "cal_shift": -0.1125,
        "price": -780.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -577,
+       "fair_price": -581,
        "rung_verified": true,
        "why": [
-        "Projected 2.06 shots on goal in 17.9 minutes: 14.1 even strength, 3.8 power play, PP1, 0.0 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "Projected 2.05 shots on goal in 17.9 minutes: 14.1 even strength, 3.8 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
         "His rates per 60 minutes: 5.6 at even strength, 9.8 on the power play, 3.5 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.04",
+        "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
         "Tonight's deployment: pp1: 62% of 364s team PP, plus part of his surplus",
         "Reached 1+ in 10 of his last 10 games (most recent first: 2, 2, 1, 1, 2, 1, 1, 2, 4, 4)",
         "Script: SJS project for 26.8 shots on goal against NJD",
-        "Hit in 86.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.6% raw reads 85.2% (this market's graded legs hit under the model's call)",
+        "Hit in 86.7% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.7% raw reads 85.3% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -780 for this rung; the price is not an input to the pick"
+       ],
+       "game": "SJS @ NJD",
+       "game_id": 2026020437
+      },
+      {
+       "label": "Connor Hellebuyck 18+ saves",
+       "kind": "prop",
+       "market": "saves",
+       "team": "NJD",
+       "player": "Connor Hellebuyck",
+       "player_id": 8476945,
+       "rung": 18,
+       "side": null,
+       "line": null,
+       "prob": 0.852,
+       "prob_raw": 0.852,
+       "cal_shift": 0.0,
+       "price": -490.0,
+       "book": "fanduel",
+       "matchup": "neutral",
+       "rung_reason": null,
+       "fair_price": -576,
+       "rung_verified": true,
+       "why": [
+        "Projected 24.3 saves: SJS project for 26.8 shots on goal and 2.28 goals before empty net and overtime",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+        "SJS shot volume: 21.9 at even strength, 3.3 on 4.2 projected power-play minutes",
+        "Pull risk: he is replaced in 1.6% of simulated games (down three or more after two periods) and keeps only the saves made by then",
+        "Reached 18+ in 9 of his last 10 starts (most recent first: 31, 22, 19, 2, 25, 42, 26, 23, 28, 18)",
+        "Saves legs need 85%: in backtest the model ran two to four points over on this market",
+        "Hit in 85.2% of 20,000 simulated games",
+        "Listed at fanduel at -490 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ NJD",
        "game_id": 2026020437
       }
      ],
-     "chance": 0.5568,
-     "miss": 0.4432,
-     "fair_price": -126,
-     "lift": 1.009,
+     "chance": 0.5592,
+     "miss": 0.4408,
+     "fair_price": -127,
+     "lift": 1.026,
      "pairs": [
       {
        "a": "Evan Rodrigues 1+ shots on goal",
@@ -9039,41 +8998,41 @@
       },
       {
        "a": "Evan Rodrigues 1+ shots on goal",
-       "b": "NJD +1.5 puck line",
-       "corr": 0.023
+       "b": "Ivar Stenberg 1+ shots on goal",
+       "corr": 0.0
       },
       {
        "a": "Evan Rodrigues 1+ shots on goal",
-       "b": "Ivar Stenberg 1+ shots on goal",
-       "corr": -0.0
-      },
-      {
-       "a": "Connor Brown 1+ shots on goal",
-       "b": "NJD +1.5 puck line",
-       "corr": 0.027
+       "b": "Connor Hellebuyck 18+ saves",
+       "corr": 0.003
       },
       {
        "a": "Connor Brown 1+ shots on goal",
        "b": "Ivar Stenberg 1+ shots on goal",
-       "corr": 0.001
+       "corr": 0.018
       },
       {
-       "a": "NJD +1.5 puck line",
-       "b": "Ivar Stenberg 1+ shots on goal",
-       "corr": -0.005
+       "a": "Connor Brown 1+ shots on goal",
+       "b": "Connor Hellebuyck 18+ saves",
+       "corr": -0.004
+      },
+      {
+       "a": "Ivar Stenberg 1+ shots on goal",
+       "b": "Connor Hellebuyck 18+ saves",
+       "corr": 0.113
       }
      ],
      "markets": [
-      "sog",
-      "spread"
+      "saves",
+      "sog"
      ],
-     "book_price": -175,
+     "book_price": -144,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-01-SJS-NJD-sgp4",
      "game": "SJS @ NJD",
      "game_id": 2026020437,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:30:00Z"
     },
     {
@@ -9188,25 +9147,25 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8522,
-       "prob_raw": 0.8658,
+       "prob": 0.8531,
+       "prob_raw": 0.8667,
        "cal_shift": -0.1125,
        "price": -780.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -577,
+       "fair_price": -581,
        "rung_verified": true,
        "why": [
-        "Projected 2.06 shots on goal in 17.9 minutes: 14.1 even strength, 3.8 power play, PP1, 0.0 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "Projected 2.05 shots on goal in 17.9 minutes: 14.1 even strength, 3.8 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
         "His rates per 60 minutes: 5.6 at even strength, 9.8 on the power play, 3.5 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.04",
+        "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
         "Tonight's deployment: pp1: 62% of 364s team PP, plus part of his surplus",
         "Reached 1+ in 10 of his last 10 games (most recent first: 2, 2, 1, 1, 2, 1, 1, 2, 4, 4)",
         "Script: SJS project for 26.8 shots on goal against NJD",
-        "Hit in 86.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.6% raw reads 85.2% (this market's graded legs hit under the model's call)",
+        "Hit in 86.7% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.7% raw reads 85.3% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -780 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ NJD",
@@ -9222,25 +9181,25 @@
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.848,
-       "prob_raw": 0.8619,
+       "prob": 0.8438,
+       "prob_raw": 0.858,
        "cal_shift": -0.1125,
        "price": -800.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -558,
+       "fair_price": -540,
        "rung_verified": true,
        "why": [
-        "Projected 2.05 shots on goal in 16.2 minutes: 13.1 even strength, 3.0 power play, PP2, 0.0 penalty kill (line 3)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "Projected 2.03 shots on goal in 16.2 minutes: 13.1 even strength, 3.0 power play, PP2, 0.0 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.4 at even strength, 10.8 on the power play, 4.1 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.04",
+        "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
         "Tonight's deployment: f3 tonight, usually f1 minutes: -72s EV, pp2: 38% of 364s team PP, plus part of his surplus",
         "Reached 1+ in 8 of his last 10 games (most recent first: 3, 1, 0, 1, 1, 2, 3, 0, 3, 3)",
         "Script: SJS project for 26.8 shots on goal against NJD",
-        "Hit in 86.2% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.2% raw reads 84.8% (this market's graded legs hit under the model's call)",
+        "Hit in 85.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 85.8% raw reads 84.4% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -800 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ NJD",
@@ -9256,35 +9215,35 @@
        "rung": 2,
        "side": null,
        "line": null,
-       "prob": 0.8179,
-       "prob_raw": 0.834,
+       "prob": 0.8151,
+       "prob_raw": 0.8314,
        "cal_shift": -0.1125,
        "price": -580.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -449,
+       "fair_price": -441,
        "rung_verified": true,
        "why": [
-        "Projected 3.71 shots on goal in 21.8 minutes: 17.5 even strength, 4.1 power play, PP1, 0.2 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "Projected 3.67 shots on goal in 21.8 minutes: 17.5 even strength, 4.1 power play, PP1, 0.2 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
         "His rates per 60 minutes: 8.5 at even strength, 15.2 on the power play, 4.1 shorthanded (27 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.04",
+        "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
         "Tonight's deployment: pp1: 62% of 364s team PP, plus part of his surplus",
         "Reached 2+ in 9 of his last 10 games (most recent first: 6, 4, 2, 1, 3, 5, 5, 4, 2, 6)",
         "Script: SJS project for 26.8 shots on goal against NJD",
-        "Hit in 83.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 83.4% raw reads 81.8% (this market's graded legs hit under the model's call)",
+        "Hit in 83.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.1% raw reads 81.5% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -580 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ NJD",
        "game_id": 2026020437
       }
      ],
-     "chance": 0.392,
-     "miss": 0.608,
-     "fair_price": 155,
-     "lift": 1.024,
+     "chance": 0.393,
+     "miss": 0.607,
+     "fair_price": 154,
+     "lift": 1.034,
      "pairs": [
       {
        "a": "Evan Rodrigues 1+ shots on goal",
@@ -9299,17 +9258,17 @@
       {
        "a": "Evan Rodrigues 1+ shots on goal",
        "b": "Ivar Stenberg 1+ shots on goal",
-       "corr": -0.0
+       "corr": 0.0
       },
       {
        "a": "Evan Rodrigues 1+ shots on goal",
        "b": "Will Smith 1+ shots on goal",
-       "corr": -0.008
+       "corr": 0.003
       },
       {
        "a": "Evan Rodrigues 1+ shots on goal",
        "b": "Macklin Celebrini 2+ shots on goal",
-       "corr": 0.006
+       "corr": -0.001
       },
       {
        "a": "Connor Brown 1+ shots on goal",
@@ -9319,47 +9278,47 @@
       {
        "a": "Connor Brown 1+ shots on goal",
        "b": "Ivar Stenberg 1+ shots on goal",
-       "corr": 0.001
+       "corr": 0.018
       },
       {
        "a": "Connor Brown 1+ shots on goal",
        "b": "Will Smith 1+ shots on goal",
-       "corr": -0.004
+       "corr": 0.007
       },
       {
        "a": "Connor Brown 1+ shots on goal",
        "b": "Macklin Celebrini 2+ shots on goal",
-       "corr": 0.005
+       "corr": 0.011
       },
       {
        "a": "NJD +1.5 puck line",
        "b": "Ivar Stenberg 1+ shots on goal",
-       "corr": -0.005
+       "corr": -0.014
       },
       {
        "a": "NJD +1.5 puck line",
        "b": "Will Smith 1+ shots on goal",
-       "corr": -0.037
+       "corr": -0.021
       },
       {
        "a": "NJD +1.5 puck line",
        "b": "Macklin Celebrini 2+ shots on goal",
-       "corr": -0.005
+       "corr": -0.009
       },
       {
        "a": "Ivar Stenberg 1+ shots on goal",
        "b": "Will Smith 1+ shots on goal",
-       "corr": 0.017
+       "corr": 0.034
       },
       {
        "a": "Ivar Stenberg 1+ shots on goal",
        "b": "Macklin Celebrini 2+ shots on goal",
-       "corr": 0.052
+       "corr": 0.033
       },
       {
        "a": "Will Smith 1+ shots on goal",
        "b": "Macklin Celebrini 2+ shots on goal",
-       "corr": 0.047
+       "corr": 0.038
       }
      ],
      "markets": [
@@ -9372,7 +9331,7 @@
      "id": "2026-12-01-SJS-NJD-sgp6",
      "game": "SJS @ NJD",
      "game_id": 2026020437,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:30:00Z"
     },
     {
@@ -9468,7 +9427,7 @@
      "id": "2026-12-01-SJS-NJD-atg",
      "game": "SJS @ NJD",
      "game_id": 2026020437,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T00:30:00Z"
     }
    ],
@@ -9572,38 +9531,6 @@
      "game_id": null
     },
     {
-     "label": "Connor Hellebuyck 18+ saves",
-     "kind": "prop",
-     "market": "saves",
-     "team": "NJD",
-     "player": "Connor Hellebuyck",
-     "player_id": 8476945,
-     "rung": 18,
-     "side": null,
-     "line": null,
-     "prob": 0.8524,
-     "prob_raw": 0.8524,
-     "cal_shift": 0.0,
-     "price": -490.0,
-     "book": "fanduel",
-     "matchup": "neutral",
-     "rung_reason": null,
-     "fair_price": -578,
-     "rung_verified": true,
-     "why": [
-      "Projected 24.3 saves: SJS project for 26.8 shots on goal and 2.28 goals before empty net and overtime",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
-      "SJS shot volume: 21.9 at even strength, 3.3 on 4.2 projected power-play minutes",
-      "Pull risk: he is replaced in 1.5% of simulated games (down three or more after two periods) and keeps only the saves made by then",
-      "Reached 18+ in 9 of his last 10 starts (most recent first: 31, 22, 19, 2, 25, 42, 26, 23, 28, 18)",
-      "Saves legs need 85%: in backtest the model ran two to four points over on this market",
-      "Hit in 85.2% of 20,000 simulated games",
-      "Listed at fanduel at -490 for this rung; the price is not an input to the pick"
-     ],
-     "game": null,
-     "game_id": null
-    },
-    {
      "label": "Ivar Stenberg 1+ shots on goal",
      "kind": "prop",
      "market": "sog",
@@ -9613,26 +9540,58 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8522,
-     "prob_raw": 0.8658,
+     "prob": 0.8531,
+     "prob_raw": 0.8667,
      "cal_shift": -0.1125,
      "price": -780.0,
      "book": "fanduel",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -577,
+     "fair_price": -581,
      "rung_verified": true,
      "why": [
-      "Projected 2.06 shots on goal in 17.9 minutes: 14.1 even strength, 3.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+      "Projected 2.05 shots on goal in 17.9 minutes: 14.1 even strength, 3.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
       "His rates per 60 minutes: 5.6 at even strength, 9.8 on the power play, 3.5 shorthanded (29 games this season, shrunk toward his position's rate)",
-      "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.04",
+      "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
       "Tonight's deployment: pp1: 62% of 364s team PP, plus part of his surplus",
       "Reached 1+ in 10 of his last 10 games (most recent first: 2, 2, 1, 1, 2, 1, 1, 2, 4, 4)",
       "Script: SJS project for 26.8 shots on goal against NJD",
-      "Hit in 86.6% of 20,000 simulated games",
-      "Calibrated from graded legs: 86.6% raw reads 85.2% (this market's graded legs hit under the model's call)",
+      "Hit in 86.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 86.7% raw reads 85.3% (this market's graded legs hit under the model's call)",
       "Listed at fanduel at -780 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Connor Hellebuyck 18+ saves",
+     "kind": "prop",
+     "market": "saves",
+     "team": "NJD",
+     "player": "Connor Hellebuyck",
+     "player_id": 8476945,
+     "rung": 18,
+     "side": null,
+     "line": null,
+     "prob": 0.852,
+     "prob_raw": 0.852,
+     "cal_shift": 0.0,
+     "price": -490.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -576,
+     "rung_verified": true,
+     "why": [
+      "Projected 24.3 saves: SJS project for 26.8 shots on goal and 2.28 goals before empty net and overtime",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+      "SJS shot volume: 21.9 at even strength, 3.3 on 4.2 projected power-play minutes",
+      "Pull risk: he is replaced in 1.6% of simulated games (down three or more after two periods) and keeps only the saves made by then",
+      "Reached 18+ in 9 of his last 10 starts (most recent first: 31, 22, 19, 2, 25, 42, 26, 23, 28, 18)",
+      "Saves legs need 85%: in backtest the model ran two to four points over on this market",
+      "Hit in 85.2% of 20,000 simulated games",
+      "Listed at fanduel at -490 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -9647,25 +9606,25 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.848,
-     "prob_raw": 0.8619,
+     "prob": 0.8438,
+     "prob_raw": 0.858,
      "cal_shift": -0.1125,
      "price": -800.0,
      "book": "fanduel",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -558,
+     "fair_price": -540,
      "rung_verified": true,
      "why": [
-      "Projected 2.05 shots on goal in 16.2 minutes: 13.1 even strength, 3.0 power play, PP2, 0.0 penalty kill (line 3)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+      "Projected 2.03 shots on goal in 16.2 minutes: 13.1 even strength, 3.0 power play, PP2, 0.0 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
       "His rates per 60 minutes: 6.4 at even strength, 10.8 on the power play, 4.1 shorthanded (29 games this season, shrunk toward his position's rate)",
-      "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.04",
+      "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
       "Tonight's deployment: f3 tonight, usually f1 minutes: -72s EV, pp2: 38% of 364s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 3, 1, 0, 1, 1, 2, 3, 0, 3, 3)",
       "Script: SJS project for 26.8 shots on goal against NJD",
-      "Hit in 86.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 86.2% raw reads 84.8% (this market's graded legs hit under the model's call)",
+      "Hit in 85.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 85.8% raw reads 84.4% (this market's graded legs hit under the model's call)",
       "Listed at fanduel at -800 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -9681,20 +9640,20 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8186,
-     "prob_raw": 0.8347,
+     "prob": 0.8194,
+     "prob_raw": 0.8354,
      "cal_shift": -0.1125,
      "price": -450.0,
      "book": "betmgm",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -451,
+     "fair_price": -454,
      "rung_verified": true,
      "why": [
-      "Projected 1.86 shots on goal in 15.6 minutes: 13.1 even strength, 2.5 power play, PP2, 0.0 penalty kill (line 3)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+      "Projected 1.84 shots on goal in 15.6 minutes: 13.1 even strength, 2.5 power play, PP2, 0.0 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
       "His rates per 60 minutes: 6.1 at even strength, 10.3 on the power play, 3.4 shorthanded (29 games this season, shrunk toward his position's rate)",
-      "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.04",
+      "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
       "Tonight's deployment: f3 tonight, usually f2 minutes: -21s EV, pp2: 38% of 364s team PP, plus part of his surplus",
       "Reached 1+ in 10 of his last 10 games (most recent first: 1, 4, 1, 3, 2, 2, 1, 2, 2, 4)",
       "Script: SJS project for 26.8 shots on goal against NJD",
@@ -9715,25 +9674,25 @@
      "rung": 2,
      "side": null,
      "line": null,
-     "prob": 0.8179,
-     "prob_raw": 0.834,
+     "prob": 0.8151,
+     "prob_raw": 0.8314,
      "cal_shift": -0.1125,
      "price": -580.0,
      "book": "fanduel",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -449,
+     "fair_price": -441,
      "rung_verified": true,
      "why": [
-      "Projected 3.71 shots on goal in 21.8 minutes: 17.5 even strength, 4.1 power play, PP1, 0.2 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+      "Projected 3.67 shots on goal in 21.8 minutes: 17.5 even strength, 4.1 power play, PP1, 0.2 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
       "His rates per 60 minutes: 8.5 at even strength, 15.2 on the power play, 4.1 shorthanded (27 games this season, shrunk toward his position's rate)",
-      "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.04",
+      "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
       "Tonight's deployment: pp1: 62% of 364s team PP, plus part of his surplus",
       "Reached 2+ in 9 of his last 10 games (most recent first: 6, 4, 2, 1, 3, 5, 5, 4, 2, 6)",
       "Script: SJS project for 26.8 shots on goal against NJD",
-      "Hit in 83.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 83.4% raw reads 81.8% (this market's graded legs hit under the model's call)",
+      "Hit in 83.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 83.1% raw reads 81.5% (this market's graded legs hit under the model's call)",
       "Listed at fanduel at -580 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -9749,25 +9708,25 @@
      "rung": 1,
      "side": null,
      "line": null,
-     "prob": 0.8118,
-     "prob_raw": 0.8284,
+     "prob": 0.8004,
+     "prob_raw": 0.8177,
      "cal_shift": -0.1125,
      "price": -620.0,
      "book": "fanduel",
      "matchup": "neutral",
      "rung_reason": null,
-     "fair_price": -431,
+     "fair_price": -401,
      "rung_verified": true,
      "why": [
-      "Projected 1.83 shots on goal in 12.3 minutes: 10.1 even strength, 2.2 power play, PP1, 0.0 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+      "Projected 1.78 shots on goal in 12.3 minutes: 10.1 even strength, 2.2 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
       "His rates per 60 minutes: 7.2 at even strength, 14.2 on the power play, 3.5 shorthanded (29 games this season, shrunk toward his position's rate)",
-      "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.04",
+      "Adjustments: NJD shots allowed index x0.98; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
       "Tonight's deployment: f2 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 131s until lines are confirmed",
       "Reached 1+ in 9 of his last 10 games (most recent first: 2, 2, 1, 2, 2, 1, 0, 3, 2, 3)",
       "Script: SJS project for 26.8 shots on goal against NJD",
-      "Hit in 82.8% of 20,000 simulated games",
-      "Calibrated from graded legs: 82.8% raw reads 81.2% (this market's graded legs hit under the model's call)",
+      "Hit in 81.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 81.8% raw reads 80.0% (this market's graded legs hit under the model's call)",
       "Listed at fanduel at -620 for this rung; the price is not an input to the pick"
      ],
      "game": null,
@@ -9816,7 +9775,7 @@
      "prob": 0.7333,
      "prob_raw": 0.7333,
      "cal_shift": 0.0,
-     "price": -280.0,
+     "price": -250.0,
      "book": "fanduel",
      "matchup": null,
      "rung_reason": null,
@@ -9827,7 +9786,7 @@
       "SJS: 1.81 expected goals at 5v5, 0.40 on 4.2 power-play minutes; this season's goals per expected goal x1.024; facing Connor Hellebuyck (GSAx/60 +0.08) x0.975; road x0.967; 2 time zones since last game x0.992",
       "NJD: 2.74 expected goals at 5v5, 1.07 on 5.1 power-play minutes; this season's goals per expected goal x1.024; facing Yaroslav Askarov (GSAx/60 -0.09) x1.028; home ice x1.034",
       "Hit in 73.3% of 20,000 simulated games",
-      "Listed at fanduel at -280 for this rung; the price is not an input to the pick"
+      "Listed at fanduel at -250 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -10135,7 +10094,7 @@
      "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 541,
+   "removed_count": 542,
    "notes": [
     "NJD starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "SJS lines are stale: legs that depend on it are re-run once it is confirmed",
@@ -10187,13 +10146,13 @@
      "line": "f1",
      "pp": "pp1",
      "notes": "pp1: 62% of 364s team PP, plus part of his surplus",
-     "sog": 3.71,
-     "pts": 1.0,
-     "goals": 0.39,
+     "sog": 3.67,
+     "pts": 0.98,
+     "goals": 0.38,
      "ast": 0.6,
-     "hits": 0.73,
-     "blk": 0.59,
-     "atg": 0.3245
+     "hits": 0.72,
+     "blk": 0.6,
+     "atg": 0.3179
     },
     {
      "player_id": 8477498,
@@ -10204,13 +10163,13 @@
      "line": "d1",
      "pp": null,
      "notes": "",
-     "sog": 1.81,
+     "sog": 1.78,
      "pts": 0.22,
      "goals": 0.07,
      "ast": 0.15,
      "hits": 1.75,
      "blk": 1.96,
-     "atg": 0.0706
+     "atg": 0.0673
     },
     {
      "player_id": 8476462,
@@ -10273,12 +10232,12 @@
      "pp": "pp1",
      "notes": "pp1: 62% of 364s team PP, plus part of his surplus",
      "sog": 1.62,
-     "pts": 0.55,
+     "pts": 0.54,
      "goals": 0.19,
-     "ast": 0.36,
-     "hits": 0.42,
-     "blk": 0.93,
-     "atg": 0.1742
+     "ast": 0.35,
+     "hits": 0.43,
+     "blk": 0.91,
+     "atg": 0.1741
     },
     {
      "player_id": 8480891,
@@ -10289,13 +10248,13 @@
      "line": "d1",
      "pp": null,
      "notes": "d1 on the projected lines, usually d3: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.49,
+     "sog": 1.48,
      "pts": 0.22,
      "goals": 0.06,
-     "ast": 0.16,
-     "hits": 0.74,
-     "blk": 1.25,
-     "atg": 0.0621
+     "ast": 0.15,
+     "hits": 0.75,
+     "blk": 1.26,
+     "atg": 0.06
     },
     {
      "player_id": 8480002,
@@ -10326,10 +10285,10 @@
      "sog": 1.2,
      "pts": 0.38,
      "goals": 0.05,
-     "ast": 0.32,
+     "ast": 0.33,
      "hits": 1.28,
      "blk": 0.93,
-     "atg": 0.0508
+     "atg": 0.0517
     },
     {
      "player_id": 8486103,
@@ -10340,13 +10299,13 @@
      "line": "f1",
      "pp": "pp1",
      "notes": "pp1: 62% of 364s team PP, plus part of his surplus",
-     "sog": 2.06,
-     "pts": 0.59,
+     "sog": 2.05,
+     "pts": 0.58,
      "goals": 0.24,
      "ast": 0.34,
      "hits": 0.6,
-     "blk": 0.7,
-     "atg": 0.2162
+     "blk": 0.69,
+     "atg": 0.2128
     },
     {
      "player_id": 8478414,
@@ -10383,6 +10342,23 @@
      "atg": 0.3166
     },
     {
+     "player_id": 8484152,
+     "player": "Luca Cagnoni",
+     "team": "SJS",
+     "pos": "D",
+     "toi_min": 17.3,
+     "line": "d3",
+     "pp": "pp2",
+     "notes": "pp2: 38% of 364s team PP, plus part of his surplus",
+     "sog": 1.5,
+     "pts": 0.22,
+     "goals": 0.07,
+     "ast": 0.15,
+     "hits": 0.41,
+     "blk": 1.09,
+     "atg": 0.0697
+    },
+    {
      "player_id": 8479407,
      "player": "Jesper Bratt",
      "team": "NJD",
@@ -10400,23 +10376,6 @@
      "atg": 0.2515
     },
     {
-     "player_id": 8484421,
-     "player": "Eric Pohlkamp",
-     "team": "SJS",
-     "pos": "D",
-     "toi_min": 16.6,
-     "line": "d3",
-     "pp": "pp2",
-     "notes": "pp2 on the projected lines: power-play time kept at his usual 76s until lines are confirmed",
-     "sog": 1.25,
-     "pts": 0.25,
-     "goals": 0.05,
-     "ast": 0.2,
-     "hits": 1.24,
-     "blk": 1.51,
-     "atg": 0.05
-    },
-    {
      "player_id": 8484227,
      "player": "Will Smith",
      "team": "SJS",
@@ -10425,13 +10384,13 @@
      "line": "f3",
      "pp": "pp2",
      "notes": "f3 tonight, usually f1 minutes: -72s EV, pp2: 38% of 364s team PP, plus part of his surplus",
-     "sog": 2.05,
-     "pts": 0.57,
+     "sog": 2.03,
+     "pts": 0.56,
      "goals": 0.22,
      "ast": 0.34,
      "hits": 0.35,
      "blk": 0.19,
-     "atg": 0.2002
+     "atg": 0.1961
     },
     {
      "player_id": 8478542,
@@ -10463,9 +10422,9 @@
      "pts": 0.17,
      "goals": 0.05,
      "ast": 0.12,
-     "hits": 1.47,
+     "hits": 1.46,
      "blk": 1.02,
-     "atg": 0.0477
+     "atg": 0.05
     },
     {
      "player_id": 8485402,
@@ -10476,13 +10435,13 @@
      "line": "f2",
      "pp": "pp2",
      "notes": "pp2 on the projected lines: power-play time kept at his usual 112s until lines are confirmed",
-     "sog": 1.82,
+     "sog": 1.81,
      "pts": 0.52,
      "goals": 0.2,
-     "ast": 0.32,
-     "hits": 0.61,
-     "blk": 0.53,
-     "atg": 0.1824
+     "ast": 0.31,
+     "hits": 0.6,
+     "blk": 0.52,
+     "atg": 0.1835
     },
     {
      "player_id": 8478975,
@@ -10493,13 +10452,13 @@
      "line": "f3",
      "pp": "pp2",
      "notes": "f3 tonight, usually f2 minutes: -21s EV, pp2: 38% of 364s team PP, plus part of his surplus",
-     "sog": 1.86,
-     "pts": 0.52,
+     "sog": 1.84,
+     "pts": 0.51,
      "goals": 0.2,
      "ast": 0.31,
-     "hits": 1.11,
+     "hits": 1.09,
      "blk": 0.43,
-     "atg": 0.1835
+     "atg": 0.1809
     },
     {
      "player_id": 8484911,
@@ -10510,13 +10469,13 @@
      "line": "f1",
      "pp": null,
      "notes": "f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed",
-     "sog": 1.37,
-     "pts": 0.51,
+     "sog": 1.35,
+     "pts": 0.5,
      "goals": 0.19,
      "ast": 0.31,
-     "hits": 1.15,
+     "hits": 1.12,
      "blk": 0.58,
-     "atg": 0.1735
+     "atg": 0.1706
     },
     {
      "player_id": 8481721,
@@ -10570,6 +10529,23 @@
      "atg": 0.0386
     },
     {
+     "player_id": 8480848,
+     "player": "Ty Dellandrea",
+     "team": "SJS",
+     "pos": "F",
+     "toi_min": 13.0,
+     "line": "f4",
+     "pp": null,
+     "notes": "",
+     "sog": 1.14,
+     "pts": 0.29,
+     "goals": 0.11,
+     "ast": 0.18,
+     "hits": 2.62,
+     "blk": 0.75,
+     "atg": 0.1076
+    },
+    {
      "player_id": 8475726,
      "player": "Tyler Toffoli",
      "team": "SJS",
@@ -10578,13 +10554,13 @@
      "line": "f2",
      "pp": "pp1",
      "notes": "f2 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 131s until lines are confirmed",
-     "sog": 1.83,
-     "pts": 0.46,
-     "goals": 0.17,
-     "ast": 0.29,
-     "hits": 0.46,
+     "sog": 1.78,
+     "pts": 0.44,
+     "goals": 0.16,
+     "ast": 0.28,
+     "hits": 0.47,
      "blk": 0.35,
-     "atg": 0.157
+     "atg": 0.1483
     },
     {
      "player_id": 8479996,
@@ -10612,30 +10588,13 @@
      "line": "f3",
      "pp": "pp2",
      "notes": "f3 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 75s until lines are confirmed",
-     "sog": 1.41,
+     "sog": 1.4,
      "pts": 0.35,
-     "goals": 0.17,
-     "ast": 0.18,
+     "goals": 0.16,
+     "ast": 0.19,
      "hits": 0.8,
      "blk": 0.4,
-     "atg": 0.1539
-    },
-    {
-     "player_id": 8476624,
-     "player": "Barclay Goodrow",
-     "team": "SJS",
-     "pos": "F",
-     "toi_min": 11.4,
-     "line": "f4",
-     "pp": null,
-     "notes": "",
-     "sog": 0.87,
-     "pts": 0.19,
-     "goals": 0.09,
-     "ast": 0.11,
-     "hits": 1.85,
-     "blk": 0.73,
-     "atg": 0.0856
+     "atg": 0.1509
     },
     {
      "player_id": 8483695,
@@ -10680,13 +10639,13 @@
      "line": "f4",
      "pp": null,
      "notes": "",
-     "sog": 0.97,
-     "pts": 0.17,
+     "sog": 0.96,
+     "pts": 0.18,
      "goals": 0.1,
      "ast": 0.07,
-     "hits": 2.08,
-     "blk": 0.54,
-     "atg": 0.0987
+     "hits": 2.06,
+     "blk": 0.53,
+     "atg": 0.0984
     },
     {
      "player_id": 8476474,
@@ -11715,7 +11674,7 @@
      "id": "2026-12-01-COL-BOS-sgp4",
      "game": "COL @ BOS",
      "game_id": 2026020440,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T01:00:00Z"
     },
     {
@@ -12016,7 +11975,7 @@
      "id": "2026-12-01-COL-BOS-sgp6",
      "game": "COL @ BOS",
      "game_id": 2026020440,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T01:00:00Z"
     },
     {
@@ -12112,7 +12071,7 @@
      "id": "2026-12-01-COL-BOS-atg",
      "game": "COL @ BOS",
      "game_id": 2026020440,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T01:00:00Z"
     }
    ],
@@ -14436,7 +14395,7 @@
      "id": "2026-12-01-BUF-EDM-sgp4",
      "game": "BUF @ EDM",
      "game_id": 2026020441,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T01:00:00Z"
     },
     {
@@ -14734,7 +14693,7 @@
      "id": "2026-12-01-BUF-EDM-sgp6",
      "game": "BUF @ EDM",
      "game_id": 2026020441,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T01:00:00Z"
     },
     {
@@ -15022,7 +14981,7 @@
      "id": "2026-12-01-BUF-EDM-sgp8",
      "game": "BUF @ EDM",
      "game_id": 2026020441,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T01:00:00Z"
     },
     {
@@ -15118,7 +15077,7 @@
      "id": "2026-12-01-BUF-EDM-atg",
      "game": "BUF @ EDM",
      "game_id": 2026020441,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T01:00:00Z"
     }
    ],
@@ -17289,7 +17248,7 @@
     "side": "DAL",
     "p": 0.6411,
     "p_raw": 0.6411,
-    "price": -194.0,
+    "price": -200.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -17478,7 +17437,7 @@
      "id": "2026-12-01-DAL-SEA-sgp4",
      "game": "DAL @ SEA",
      "game_id": 2026020442,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T02:40:00Z"
     },
     {
@@ -17777,7 +17736,7 @@
      "id": "2026-12-01-DAL-SEA-sgp6",
      "game": "DAL @ SEA",
      "game_id": 2026020442,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T02:40:00Z"
     },
     {
@@ -18068,7 +18027,7 @@
      "id": "2026-12-01-DAL-SEA-sgp8",
      "game": "DAL @ SEA",
      "game_id": 2026020442,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T02:40:00Z"
     },
     {
@@ -18164,7 +18123,7 @@
      "id": "2026-12-01-DAL-SEA-atg",
      "game": "DAL @ SEA",
      "game_id": 2026020442,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T02:40:00Z"
     }
    ],
@@ -18726,26 +18685,6 @@
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Jani Nyman 1+ points",
-     "p": 0.2472,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Jani Nyman 2+ points",
-     "p": 0.0357,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Jani Nyman 1+ assists",
-     "p": 0.1389,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Jani Nyman 2+ assists",
-     "p": 0.0114,
-     "reason": "rung not on the book's ladder"
-    },
-    {
      "label": "Jani Nyman 1+ hits",
      "p": 0.6085,
      "reason": "rung not on the book's ladder"
@@ -19004,9 +18943,29 @@
      "label": "Brandon Montour 3+ hits",
      "p": 0.165,
      "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brandon Montour 4+ hits",
+     "p": 0.064,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brandon Montour 5+ hits",
+     "p": 0.0212,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brandon Montour 1+ blocked shots",
+     "p": 0.6565,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Brandon Montour 2+ blocked shots",
+     "p": 0.3436,
+     "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 456,
+   "removed_count": 452,
    "notes": [
     "SEA starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "game-line closer withheld: starting goalie not confirmed"
@@ -20400,7 +20359,7 @@
     "side": "MIN",
     "p": 0.5853,
     "p_raw": 0.5853,
-    "price": -164.0,
+    "price": -162.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -20589,7 +20548,7 @@
      "id": "2026-12-01-MIN-ANA-sgp4",
      "game": "MIN @ ANA",
      "game_id": 2026020443,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T03:00:00Z"
     },
     {
@@ -20683,7 +20642,7 @@
      "id": "2026-12-01-MIN-ANA-atg",
      "game": "MIN @ ANA",
      "game_id": 2026020443,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T03:00:00Z"
     }
    ],
@@ -22695,7 +22654,7 @@
     "side": "VGK",
     "p": 0.5035,
     "p_raw": 0.5035,
-    "price": -125.0,
+    "price": -122.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -22882,7 +22841,7 @@
      "id": "2026-12-01-VGK-LAK-sgp4",
      "game": "VGK @ LAK",
      "game_id": 2026020444,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T03:00:00Z"
     },
     {
@@ -23178,7 +23137,7 @@
      "id": "2026-12-01-VGK-LAK-sgp6",
      "game": "VGK @ LAK",
      "game_id": 2026020444,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T03:00:00Z"
     },
     {
@@ -23274,7 +23233,7 @@
      "id": "2026-12-01-VGK-LAK-atg",
      "game": "VGK @ LAK",
      "game_id": 2026020444,
-     "made_at": "2026-12-01T22:00:05+00:00",
+     "made_at": "2026-12-01T23:26:09+00:00",
      "start_utc": "2026-12-02T03:00:00Z"
     }
    ],
@@ -24537,7 +24496,239 @@
    "made_after_start": false
   }
  ],
- "multi": [],
+ "multi": [
+  {
+   "kind": "multi2",
+   "title": "2-game slip",
+   "legs": [
+    {
+     "label": "Mackenzie Blackwood 19+ saves",
+     "kind": "prop",
+     "market": "saves",
+     "team": "COL",
+     "player": "Mackenzie Blackwood",
+     "player_id": 8478406,
+     "rung": 19,
+     "side": null,
+     "line": null,
+     "prob": 0.8763,
+     "prob_raw": 0.8763,
+     "cal_shift": 0.0,
+     "price": -420.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -709,
+     "rung_verified": true,
+     "why": [
+      "Projected 26.7 saves: BOS project for 29.5 shots on goal and 2.51 goals before empty net and overtime",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
+      "BOS shot volume: 24.3 at even strength, 4.1 on 5.1 projected power-play minutes",
+      "Pull risk: he is replaced in 3.4% of simulated games (down three or more after two periods) and keeps only the saves made by then",
+      "Reached 19+ in 10 of his last 10 starts (most recent first: 19, 28, 25, 25, 28, 27, 22, 21, 25, 20)",
+      "Saves legs need 85%: in backtest the model ran two to four points over on this market",
+      "Hit in 87.6% of 20,000 simulated games",
+      "Listed at fanduel at -420 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ BOS",
+     "game_id": 2026020440
+    },
+    {
+     "label": "Pavel Zacha 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "BOS",
+     "player": "Pavel Zacha",
+     "player_id": 8478401,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8744,
+     "prob_raw": 0.8862,
+     "cal_shift": -0.1125,
+     "price": -780.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -696,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.21 shots on goal in 19.4 minutes: 15.1 even strength, 3.2 power play, PP1, 1.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
+      "His rates per 60 minutes: 5.7 at even strength, 8.9 on the power play, 2.6 shorthanded (25 games this season, shrunk toward his position's rate)",
+      "Adjustments: COL shots allowed index x0.99; BOS rink SOG bias x1.00; scaled toward the team's simulated shots x1.08",
+      "Tonight's deployment: pp1: 62% of 302s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 3, 1, 1, 3, 0, 3, 3, 1, 2)",
+      "Script: BOS project for 29.5 shots on goal against COL; when it trails after two periods it shoots +1% against its average",
+      "Hit in 88.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 88.6% raw reads 87.4% (this market's graded legs hit under the model's call)",
+      "Listed at fanduel at -780 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ BOS",
+     "game_id": 2026020440
+    },
+    {
+     "label": "Gabriel Landeskog 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "COL",
+     "player": "Gabriel Landeskog",
+     "player_id": 8476455,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8546,
+     "prob_raw": 0.868,
+     "cal_shift": -0.1125,
+     "price": -850.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -588,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.07 shots on goal in 17.4 minutes: 13.7 even strength, 3.6 power play, PP1, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.7 at even strength, 8.9 on the power play, 3.4 shorthanded (26 games this season, shrunk toward his position's rate)",
+      "Adjustments: BOS shots allowed index x0.97; BOS rink SOG bias x1.00; scaled toward the team's simulated shots x0.98",
+      "Tonight's deployment: pp1: 62% of 351s team PP",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 1, 2, 2, 0, 1, 0, 4, 4, 1, 5)",
+      "Script: COL project for 28.3 shots on goal against BOS",
+      "Hit in 86.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 86.8% raw reads 85.5% (this market's graded legs hit under the model's call)",
+      "Listed at fanduel at -850 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ BOS",
+     "game_id": 2026020440
+    },
+    {
+     "label": "Sam Bennett 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "FLA",
+     "player": "Sam Bennett",
+     "player_id": 8477935,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8792,
+     "prob_raw": 0.8907,
+     "cal_shift": -0.1125,
+     "price": -1000.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -728,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.30 shots on goal in 16.5 minutes: 14.0 even strength, 2.4 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.6 at even strength, 12.2 on the power play, 4.6 shorthanded (27 games this season, shrunk toward his position's rate)",
+      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -39s EV, pp2: 38% of 372s team PP",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 1, 4, 1, 4, 0, 5, 0, 1, 5, 3)",
+      "Script: FLA project for 28.4 shots on goal against NYI",
+      "Hit in 89.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 89.1% raw reads 87.9% (this market's graded legs hit under the model's call)",
+      "Listed at fanduel at -1000 for this rung; the price is not an input to the pick"
+     ],
+     "game": "FLA @ NYI",
+     "game_id": 2026020438
+    },
+    {
+     "label": "Anton Lundell 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "FLA",
+     "player": "Anton Lundell",
+     "player_id": 8482113,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.857,
+     "prob_raw": 0.8703,
+     "cal_shift": -0.1125,
+     "price": -660.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -600,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.12 shots on goal in 17.6 minutes: 12.6 even strength, 2.4 power play, PP2, 2.7 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.1 at even strength, 10.2 on the power play, 4.3 shorthanded (26 games this season, shrunk toward his position's rate)",
+      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+      "Tonight's deployment: pp2: 38% of 372s team PP",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 0, 0, 4, 0, 2, 2, 1, 3, 2, 5)",
+      "Script: FLA project for 28.4 shots on goal against NYI",
+      "Hit in 87.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.0% raw reads 85.7% (this market's graded legs hit under the model's call)",
+      "Listed at fanduel at -660 for this rung; the price is not an input to the pick"
+     ],
+     "game": "FLA @ NYI",
+     "game_id": 2026020438
+    },
+    {
+     "label": "Aleksander Barkov 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "FLA",
+     "player": "Aleksander Barkov",
+     "player_id": 8477493,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8542,
+     "prob_raw": 0.8677,
+     "cal_shift": -0.1125,
+     "price": -670.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -586,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.07 shots on goal in 19.5 minutes: 13.6 even strength, 3.8 power play, PP1, 2.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.0 at even strength, 9.0 on the power play, 2.9 shorthanded (5 games this season, shrunk toward his position's rate)",
+      "Adjustments: NYI shots allowed index x1.03; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+      "Tonight's deployment: f1 tonight, usually f4 minutes: +84s EV, pp1: 62% of 372s team PP",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 0, 2, 2, 1, 1, 2, 3, 2, 4, 2)",
+      "Script: FLA project for 28.4 shots on goal against NYI",
+      "Hit in 86.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 86.8% raw reads 85.4% (this market's graded legs hit under the model's call)",
+      "Listed at fanduel at -670 for this rung; the price is not an input to the pick"
+     ],
+     "game": "FLA @ NYI",
+     "game_id": 2026020438
+    }
+   ],
+   "chance": 0.43249,
+   "miss": 0.56751,
+   "fair_price": 131,
+   "book_price": 127,
+   "games": [
+    "COL @ BOS",
+    "FLA @ NYI"
+   ],
+   "game_ids": [
+    2026020440,
+    2026020438
+   ],
+   "markets": [
+    "saves",
+    "sog"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the 2 games whose best 3-leg combination has the highest counted chance",
+   "id": "2026-12-01-multi2",
+   "made_at": "2026-12-01T23:26:09+00:00",
+   "start_utc": "2026-12-02T00:00:00Z"
+  }
+ ],
  "skipped": [],
  "preview": false,
  "early": false,
