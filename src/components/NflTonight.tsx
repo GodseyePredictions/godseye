@@ -1,5 +1,6 @@
 /* Today's NFL slips (model/output/nfl_today.json, written by scripts/nfl-slate.sh): one pack per game, every leg a
-   rung a sportsbook lists, every chance the NFL algorithm's. The algorithm's pick in each tier is outlined. */
+   rung a sportsbook lists, every chance the NFL algorithm's. The algorithm's pick in each tier is outlined.
+   The core card comes first (owner, 1 December 2026): each game's 4-leg SGP pick. */
 import raw from "../../model/output/nfl_today.json";
 import { Slip, american, pct } from "@/components/Slip";
 
@@ -58,6 +59,27 @@ function Tier({ title, sub, slips, game }: { title: string; sub?: string; slips:
 }
 
 const bySize = (list: S[]) => [...new Set(list.map((s) => s.title))].map((t) => list.filter((s) => s.title === t));
+const CORE = "4-leg SGP";
+const corePick = (g: Game) => g.sgps.find((s) => s.title === CORE && s.pick) ?? null;
+
+/** One slip per game: its 4-leg SGP pick. With one game on the day, that slip already leads the game's pack. */
+function CoreCard() {
+  const cores = T.games.map((g) => ({ g, s: corePick(g) }));
+  const none = cores.filter((c) => !c.s).map((c) => c.g.game);
+  if (T.games.length < 2 || !cores.some((c) => c.s)) return null;
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Core card</h2>
+          <p className="sub">One slip per game: the algorithm&apos;s 4-leg props SGP pick. Each game&apos;s other slips follow in its pack below.</p>
+        </div>
+      </div>
+      <div className="gs-slips ge-set">{cores.map(({ g, s }) => s && <Card s={s} game={`${g.game} · ${g.kickoff}`} key={g.game_id} />)}</div>
+      {none.length > 0 && <p className="sub">No 4-leg SGP cleared the rules in: {none.join(", ")}.</p>}
+    </section>
+  );
+}
 
 function GamePack({ g }: { g: Game }) {
   return (
@@ -76,7 +98,13 @@ function GamePack({ g }: { g: Game }) {
         <Tier key={x[0].title} game={g.game} title={`${g.game}: ${x[0].title}`} sub={x[0].kind === "rush_td" ? "Rushing legs plus one anytime TD from a scorer whose matchup clears." : "Rushing legs only: the backs in the weather."} slips={x} />
       ))}
       {bySize(g.sgps).map((x) => (
-        <Tier key={x[0].title} game={g.game} title={`${g.game}: ${x[0].title}`} sub="Props only, no touchdown legs." slips={x} />
+        <Tier
+          key={x[0].title}
+          game={g.game}
+          title={`${g.game}: ${x[0].title}${x[0].title === CORE ? " · core slip" : ""}`}
+          sub={x[0].title === CORE ? "The game's core slip. Props only, no touchdown legs." : "Props only, no touchdown legs."}
+          slips={x}
+        />
       ))}
       {bySize(g.hybrids).map((x) => (
         <Tier key={x[0].title} game={g.game} title={`${g.game}: ${x[0].title}`} sub="Props legs plus one anytime touchdown." slips={x} />
@@ -104,10 +132,11 @@ export function NflTonight() {
           {T.rules.map((r) => (
             <li key={r}>{r}</li>
           ))}
-          <li>Touchdown-only slips (singles, doubles, triples and longer) are on the Anytime TD tab.</li>
+          <li>Touchdown-only slips (singles and doubles) are on the Anytime TD tab.</li>
           <li>Prices from {T.listings.source}. &ldquo;Books&apos; leg prices combined&rdquo; multiplies each leg&apos;s listed price; a book prices the same legs as a same-game parlay shorter than that.</li>
         </ul>
       </section>
+      <CoreCard />
       {T.games.map((g) => (
         <GamePack g={g} key={g.game_id} />
       ))}
@@ -115,9 +144,9 @@ export function NflTonight() {
         <section className="panel">
           <div className="section-head">
             <div>
-              <h2>Lotto: SGP combos across games</h2>
+              <h2>Across games: the three best core slips</h2>
               <p className="sub">
-                Each joins the algorithm&apos;s pick from several games. Games are independent, so the chance is each game&apos;s slip chance multiplied. Early window =
+                Each joins the 4-leg SGP pick of three games. Games are independent, so the chance is each game&apos;s slip chance multiplied. Early window =
                 the games at the day&apos;s first kick-off.
               </p>
             </div>
