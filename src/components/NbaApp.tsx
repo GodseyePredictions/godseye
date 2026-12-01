@@ -8,6 +8,8 @@ import { BankrollStrategy, type Pick as StakePick } from "./BankrollStrategy";
 import { useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/Logo";
 import { CashedSlip, Slip } from "@/components/Slip";
+import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
+import { splitView, tierSlips } from "@/lib/gameTabs";
 import { CASHED_WAGER_RANGE, cashedReturn, cashedWager } from "@/lib/cashed";
 import raw from "../../model/nba/output/nba_site.json";
 import rawTrack from "../../model/nba/output/nba_track.json";
@@ -171,7 +173,7 @@ function StatusPill({ status }: { status: string }) {
 const reasons = (r: string | null | undefined) => (r ?? "").split(";").map((x) => x.trim()).filter(Boolean);
 
 /** One algorithm ticket, drawn as the Godseye slip: the same slip as on the landing page, NFL and NHL. */
-function TicketCard({ t, game, lock }: { t: Ticket; game: Game; lock?: boolean }) {
+function TicketCard({ t, game, lock, when }: { t: Ticket; game: Game; lock?: boolean; when?: boolean }) {
   const kind = t.type.replace("preview_", "");
   const notes: string[] = [`Multiplying the legs would say ${pct(t.naive, 1)}.`];
   if (t.ev != null) notes.push(`Expected value at this price: ${signed(t.ev * 100)}%.`);
@@ -180,7 +182,7 @@ function TicketCard({ t, game, lock }: { t: Ticket; game: Game; lock?: boolean }
   return (
     <Slip
       title={`${lock ? "Lock · " : ""}${TICKET_NAMES[kind] ?? kind}`}
-      meta={`${game.away} @ ${game.home}`}
+      meta={`${game.away} @ ${game.home}${when ? ` · ${tipTime(game.tip_utc)}` : ""}`}
       legs={t.legs.map((l) => ({ text: l.label, sub: l.price != null ? `${BOOK} ${american(l.price)}` : undefined, value: pct(l.p) }))}
       why={{ legs: t.legs.map((l) => ({ text: l.label, why: reasons(l.reason) })) }}
       stats={[
@@ -300,7 +302,7 @@ function HomeTab({ prefix }: { prefix: string }) {
         </div>
         <div className="nba-grid">
           {slate.games.map((g) => (
-            <a className="nba-card" href={`#${prefix}sgp`} onClick={() => { sgpGame = g.id; }} key={g.id}>
+            <a className="nba-card" href={`#${prefix}sgp.${g.id}`} key={g.id}>
               <h3>
                 {g.away} @ {g.home}
               </h3>
@@ -325,7 +327,7 @@ function HomeTab({ prefix }: { prefix: string }) {
           <div className="section-head">
             <div>
               <h2>Highest-probability 4-leg tickets</h2>
-              <p className="sub">Ranked by the model&apos;s chance that every leg hits. All game tickets are under Game SGPs.</p>
+              <p className="sub">Ranked by the model&apos;s chance that every leg hits. Every game has its own tab under Game SGPs.</p>
             </div>
           </div>
           <div className="gs-slips ge-set">
@@ -390,54 +392,140 @@ function ValueLocks() {
   );
 }
 
-/** The game's lock is its highest-chance 4-leg slip; it goes first, then the standard slips, then the price bands. */
-const SLIP_ORDER = ["props_4", "props_4b", "props_6", "props_8", "band_safe6", "band_real6", "band_up6", "star_6", "star_8", "game_script", "double_double"];
-function orderedTickets(g: Game): { t: Ticket; lock: boolean }[] {
-  const fours = g.tickets.filter((t) => t.type === "props_4" || t.type === "props_4b");
-  const lock = fours.length ? fours.reduce((a, b) => (b.joint > a.joint ? b : a)) : null;
-  const rank = (t: Ticket) => (t === lock ? -1 : SLIP_ORDER.indexOf(t.type) < 0 ? 99 : SLIP_ORDER.indexOf(t.type));
-  return [...g.tickets].sort((a, b) => rank(a) - rank(b)).map((t) => ({ t, lock: t === lock }));
+/* Slips by game (owner, 1 December 2026). The core card is one slip per game, its highest-chance 4-leg (the Lock).
+   On a game's own tab the Lock comes first, then the second 4-leg and the Star slips, then the longer slips. */
+const kindOf = (t: Ticket) => t.type.replace("preview_", "");
+const CORE_KINDS = ["props_4", "props_4b"];
+const NEXT_KINDS = ["props_4", "props_4b", "star_6", "star_8"];
+const REST_KINDS = ["props_6", "props_8", "band_up6", "band_safe6", "band_real6", "game_script", "double_double"];
+const tiersOf = (g: Game) => tierSlips(g.tickets, kindOf, (t) => t.joint, CORE_KINDS, NEXT_KINDS, REST_KINDS);
+const matchup = (g: Game) => `${g.away} @ ${g.home}`;
+const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
+
+function CoreCard() {
+  const cores = slate.games.map((g) => ({ g, t: tiersOf(g).core }));
+  const none = cores.filter((c) => !c.t).map((c) => matchup(c.g));
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Core card</h2>
+          <p className="sub">
+            One slip per game: the game&apos;s highest-chance 4-leg, its Lock. Each game&apos;s other slips are on its own tab.
+          </p>
+        </div>
+      </div>
+      {cores.some((c) => c.t) ? (
+        <div className="gs-slips ge-set">{cores.map(({ g, t }) => t && <TicketCard t={t} game={g} lock when key={t.id} />)}</div>
+      ) : (
+        <p className="empty">No core slip today: no game has a 4-leg that clears the rules.</p>
+      )}
+      {none.length > 0 && cores.some((c) => c.t) && <p className="sub">No 4-leg cleared the rules in: {none.join(", ")}.</p>}
+    </section>
+  );
 }
 
-/** The game a home-page card asked the Game SGPs tab to open on; null shows every game. */
-let sgpGame: string | null = null;
+function GameSlips({ g, base, tabs }: { g: Game; base: string; tabs: GameTab[] }) {
+  const { core, next, rest } = tiersOf(g);
+  return (
+    <section className="panel">
+      <GameHeader g={g} />
+      {g.tickets.length > 0 ? (
+        <>
+          {core && (
+            <>
+              <h3 className="ge-set-title">Core slip</h3>
+              <div className="gs-slips ge-set">
+                <TicketCard t={core} game={g} lock />
+              </div>
+            </>
+          )}
+          {next.length > 0 && (
+            <>
+              <h3 className="ge-set-title">More slips for this game</h3>
+              <div className="gs-slips ge-set">
+                {next.map((t) => (
+                  <TicketCard t={t} game={g} key={t.id} />
+                ))}
+              </div>
+            </>
+          )}
+          {rest.length > 0 && (
+            <>
+              <h3 className="ge-set-title">Longer shots</h3>
+              <p className="sub" style={{ margin: 0 }}>
+                More legs or a longer price, so a lower chance than the core slip.
+              </p>
+              <div className="gs-slips ge-set">
+                {rest.map((t) => (
+                  <TicketCard t={t} game={g} key={t.id} />
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      ) : (
+        <p className="empty">No bet for this game.</p>
+      )}
+      {g.notes
+        .filter((n) => !n.startsWith("MODEL-ONLY"))
+        .map((n) => (
+          <p className="sub" key={n}>
+            {n.replace("game_script:", "Game-script ticket:").replace("double_double:", "Double-double ticket:").replace("props_4b:", "Second 4-leg ticket:").replace("props_4:", "4-leg ticket:").replace("props_6:", "6-leg ticket:")}
+          </p>
+        ))}
+      {g.singles.length > 0 && (
+        <>
+          <h3 style={{ marginTop: 14 }}>Singles (edge rungs, straight bets only)</h3>
+          <div className="scroll">
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th>Leg</th>
+                  <th>Model</th>
+                  <th>Book</th>
+                  <th>Expected value</th>
+                  <th>Stake (quarter Kelly)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {g.singles.map((s) => (
+                  <tr key={s.label}>
+                    <td>{s.label}</td>
+                    <td>
+                      <Prob p={s.p} />
+                    </td>
+                    <td className="num">{american(s.price)}</td>
+                    <td className="num">{signed((s.ev ?? 0) * 100)}%</td>
+                    <td className="num">{pct(s.kelly_stake, 2)} of bankroll</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+      <GameStep base={base} current={g.id} games={tabs} />
+    </section>
+  );
+}
 
-function SgpTab() {
+function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
   const anyPreview = slate.games.some((g) => g.preview);
-  const [gid, setGid] = useState<string | null>(() => sgpGame);
-  const pick = (id: string | null) => {
-    sgpGame = id;
-    setGid(id);
-  };
-  const shown = slate.games.filter((g) => gid === null || g.id === gid);
-  const nSlips = slate.games.reduce((a, g) => a + g.tickets.length, 0);
+  const base = `${prefix}sgp`;
+  const open = slate.games.find((g) => g.id === game) ?? null;
+  const tabs: GameTab[] = slate.games.map((g) => ({ id: g.id, label: matchup(g), sub: `${tipTime(g.tip_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no bet"}` }));
+  const nCore = slate.games.filter((g) => tiersOf(g).core).length;
   return (
     <>
       <section className="panel">
         <div className="section-head">
           <div>
             <h2>Game SGPs</h2>
-            <p className="sub">
-              {nSlips} slips across {slate.games.length} games. Pick a game to see only its slips.
-            </p>
+            <p className="sub">Each game has its own tab. The core card comes first: one slip per game.</p>
           </div>
         </div>
-        <div className="rail">
-          <button className="gchip" aria-pressed={gid === null} onClick={() => pick(null)}>
-            <b>All games</b>
-            <small>{nSlips} slips</small>
-          </button>
-          {slate.games.map((g) => (
-            <button className="gchip" aria-pressed={gid === g.id} onClick={() => pick(g.id)} key={g.id}>
-              <b>
-                {g.away} @ {g.home}
-              </b>
-              <small>
-                {tipTime(g.tip_utc)} · {g.tickets.length} {g.tickets.length === 1 ? "slip" : "slips"}
-              </small>
-            </button>
-          ))}
-        </div>
+        <GameTabs base={base} current={open ? open.id : null} coreSub={`${slips(nCore)} · one per game`} games={tabs} />
       </section>
       {anyPreview && (
         <section className="panel">
@@ -450,58 +538,7 @@ function SgpTab() {
           </div>
         </section>
       )}
-      {shown.map((g) => (
-        <section className="panel" key={g.id}>
-          <GameHeader g={g} />
-          {g.tickets.length > 0 ? (
-            <div className="gs-slips ge-set" style={{ marginTop: 12 }}>
-              {orderedTickets(g).map(({ t, lock }) => (
-                <TicketCard t={t} game={g} lock={lock} key={t.id} />
-              ))}
-            </div>
-          ) : (
-            <p className="empty">No bet for this game.</p>
-          )}
-          {g.notes
-            .filter((n) => !n.startsWith("MODEL-ONLY"))
-            .map((n) => (
-              <p className="sub" key={n}>
-                {n.replace("game_script:", "Game-script ticket:").replace("double_double:", "Double-double ticket:").replace("props_4b:", "Second 4-leg ticket:").replace("props_4:", "4-leg ticket:").replace("props_6:", "6-leg ticket:")}
-              </p>
-            ))}
-          {g.singles.length > 0 && (
-            <>
-              <h3 style={{ marginTop: 14 }}>Singles (edge rungs, straight bets only)</h3>
-              <div className="scroll">
-                <table className="tbl">
-                  <thead>
-                    <tr>
-                      <th>Leg</th>
-                      <th>Model</th>
-                      <th>Book</th>
-                      <th>Expected value</th>
-                      <th>Stake (quarter Kelly)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {g.singles.map((s) => (
-                      <tr key={s.label}>
-                        <td>{s.label}</td>
-                        <td>
-                          <Prob p={s.p} />
-                        </td>
-                        <td className="num">{american(s.price)}</td>
-                        <td className="num">{signed((s.ev ?? 0) * 100)}%</td>
-                        <td className="num">{pct(s.kelly_stake, 2)} of bankroll</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
-        </section>
-      ))}
+      {open ? <GameSlips g={open} base={base} tabs={tabs} key={open.id} /> : <CoreCard />}
     </>
   );
 }
@@ -518,7 +555,8 @@ function MultiTab() {
       <section className="panel">
         <p className="sub" style={{ margin: 0 }}>
           Slips that join legs from several games. Games do not affect each other, so a slip&apos;s chance is each game&apos;s
-          counted chance multiplied together. Prices are {BOOK}&apos;s leg prices multiplied. The lotto ticket has its own tab.
+          counted chance multiplied together. Prices are {BOOK}&apos;s leg prices multiplied.
+          {slate.multi.some((m) => m.type === "lotto") && " The lotto ticket has its own tab."}
         </p>
       </section>
       {slate.multi
@@ -1204,22 +1242,26 @@ function NbaPaste() {
 export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
   const raw_hash = useSyncExternalStore(subscribeHash, readHash, () => "");
   const hash = raw_hash.startsWith(prefix) ? raw_hash.slice(prefix.length) : "";
-  const tab: Tab = (TABS as readonly string[]).includes(hash) ? (hash as Tab) : "home";
-  const nav: [Tab, string, string][] = [
+  const { view, game } = splitView(hash);
+  const tab: Tab = (TABS as readonly string[]).includes(view) ? (view as Tab) : "home";
+  const hasLotto = !!slate.multi?.some((m) => m.type === "lotto");
+  // [view, label, icon, the group heading shown above it]
+  const all: [Tab, string, string, string?][] = [
     ["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
-    ["sgp", "Game SGPs", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"],
+    ["sgp", "Game SGPs", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "Picks"],
     ["multi", "Multi-game slips", "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"],
     ["lotto", "Lotto ticket", "M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM10 8v10"],
     ["strategy", "Bankroll Strategy", "M4 19h16M6 16V8M11 16V5M16 16v-6"],
     ["cashed", "Cashed slips", "M5 12l4 4 10-10M4 20h16"],
-    ["advisor", "Advisor chat", "M4 5h16v11H9l-5 4z"],
+    ["advisor", "Advisor chat", "M4 5h16v11H9l-5 4z", "Tools"],
     ["shot", "Audit a screenshot", "M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7z"],
     ["paste", "Paste a slip", "M9 4h6v3H9zM7 5H5v15h14V5h-2M8 12h8M8 16h5"],
     ["board", "Projection board", "M4 6h16M4 12h16M4 18h10"],
     ["scripts", "Game scripts", "M4 5h16M4 12h10M4 19h16M17 9l3 3-3 3"],
     ["avail", "Availability", "M4 12l5 5L20 6"],
-    ["model", "Model & rules", "M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"],
+    ["model", "Model & rules", "M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2", "Model"],
   ];
+  const nav = all.filter(([id]) => id !== "lotto" || hasLotto);
   return (
     <div className="wrap">
       <header className="mast">
@@ -1247,11 +1289,9 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
       </header>
       <div className="layout">
         <nav className="tabs" aria-label="Views">
-          {nav.map(([id, label, d], i) => (
+          {nav.map(([id, label, d, group]) => (
             <span key={id} style={{ display: "contents" }}>
-              {i === 1 && <span className="navgrp">Picks</span>}
-              {i === 6 && <span className="navgrp">Tools</span>}
-              {i === 12 && <span className="navgrp">Model</span>}
+              {group && <span className="navgrp">{group}</span>}
               <a href={`#${prefix}${id}`} aria-current={tab === id ? "page" : "false"}>
                 <Icon d={d} />
                 {label}
@@ -1261,7 +1301,7 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
         </nav>
         <div style={{ minWidth: 0 }}>
           {tab === "home" && <HomeTab prefix={prefix} />}
-          {tab === "sgp" && <SgpTab />}
+          {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
           {tab === "multi" && <MultiTab />}
           {tab === "lotto" && <LottoTab />}
           {tab === "strategy" && <StrategyTab />}
