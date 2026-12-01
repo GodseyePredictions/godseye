@@ -547,7 +547,7 @@ function MultiTab() {
   if (!slate.multi?.length)
     return (
       <section className="panel">
-        <p className="empty">No multi-game slip today: it needs prices and qualifying tickets in at least three games.</p>
+        <p className="empty">No multi-game slip today.</p>
       </section>
     );
   return (
@@ -1261,7 +1261,9 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
     ["avail", "Availability", "M4 12l5 5L20 6"],
     ["model", "Model & rules", "M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2", "Model"],
   ];
-  const nav = all.filter(([id]) => id !== "lotto" || hasLotto);
+  // a tab with nothing issued today is left out of the menu (the 12-prop, 15-prop and lotto slips stopped on 1 December)
+  const hasMulti = !!slate.multi?.some((m) => m.type !== "lotto");
+  const nav = all.filter(([id]) => (id !== "lotto" || hasLotto) && (id !== "multi" || hasMulti));
   return (
     <div className="wrap">
       <header className="mast">

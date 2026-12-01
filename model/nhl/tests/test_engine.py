@@ -694,3 +694,21 @@ def test_a_hand_entered_board_is_the_only_board_for_its_game():
     assert rows == sheet and "bet365" in note
     assert slate.board_for_game(feed, {"sources": {"hand_board_only": True}}) == (feed, None)
     assert slate.board_for_game(feed + sheet, {"sources": {"hand_board_only": False}}) == (feed + sheet, None)
+
+
+def test_no_slip_under_the_chance_bar_except_the_lotto(world):
+    """Owner, 1 December: nothing under `tickets.min_chance` is issued, except the day's one labelled lotto ticket."""
+    S, PS, cfg = world["S"], world["PS"], world["cfg"]
+    assert cfg["tickets"]["min_chance"] == 0.05
+    assert tickets.issuable({"kind": "lotto", "chance": 0.01}, cfg)
+    assert tickets.issuable({"kind": "atg", "chance": 0.05}, cfg) and not tickets.issuable({"kind": "atg", "chance": 0.049}, cfg)
+    summ = {**game_sim.summary(S, cfg), "blowout_flag": False}
+    usual = tickets.build(PS, S, open_gates(), {}, [], summ, [], cfg)
+    assert usual["tickets"] and all(t["chance"] >= 0.05 for t in usual["tickets"])
+    bar = max(t["chance"] for t in usual["tickets"]) + 0.01                      # a bar no slip in this game clears
+    high = {**cfg, "tickets": {**cfg["tickets"], "min_chance": bar}}
+    out = tickets.build(PS, S, open_gates(), {}, [], summ, [], high)
+    assert out["tickets"] == [] and len([n for n in out["notes"] if "a slip needs" in n]) == len(usual["tickets"])
+    games = [{"game_id": i, "label": f"G{i}", "legs": usual["legs"], "multi_part": usual["multi_part"], "gates_ok": True} for i in range(3)]
+    assert [t["kind"] for t in tickets.multi_game(games, cfg)] == ["multi2", "multi3"]
+    assert tickets.multi_game(games, {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999}}) == []
