@@ -26,6 +26,8 @@ def actuals(con, game_id: int) -> dict | None:
     g = g.iloc[0]
     sk = store.read(con, f"SELECT player_id, {', '.join(f'{v} {k}' for k, v in SKATER.items())} FROM player_game_strength "
                          f"WHERE game_id=? GROUP BY player_id", [game_id]).set_index("player_id")
+    if sk.empty:
+        return None      # the score is in but the league has not posted the skaters' numbers yet: wait, do not void the legs
     gk = store.read(con, "SELECT player_id, saves FROM goalie_game WHERE game_id=?", [game_id]).set_index("player_id")
     return {"home": g.home, "away": g.away, "home_goals": int(g.home_goals), "away_goals": int(g.away_goals), "decided": g.decided,
             "reg_home": int(g.h1 + g.h2 + g.h3), "reg_away": int(g.a1 + g.a2 + g.a3), "skaters": sk, "goalies": gk}

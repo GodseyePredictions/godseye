@@ -296,6 +296,12 @@ def test_grading_legs_tickets_and_void(db, league):
     assert won["result"] == "won" and won["legs_counted"] == 1
     assert grade.grade_ticket({"id": "x", "kind": "atg", "chance": 0.3, "legs": [legs[2]]}, a)["result"] == "void"
     assert grade.actuals(db, 1) is None
+    # a game whose score is in but whose skater numbers are not posted yet is not ready: its tickets wait, no leg is voided
+    db.execute("CREATE TEMP TABLE held AS SELECT * FROM player_game_strength WHERE game_id=?", [int(g.game_id)])
+    db.execute("DELETE FROM player_game_strength WHERE game_id=?", [int(g.game_id)])
+    assert grade.actuals(db, int(g.game_id)) is None
+    db.execute("INSERT INTO player_game_strength SELECT * FROM held")
+    assert grade.actuals(db, int(g.game_id)) is not None
 
 
 def test_report_card_compares_hit_rate_with_the_models_chance(tmp_path, monkeypatch):
