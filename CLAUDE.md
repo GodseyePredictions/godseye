@@ -6,7 +6,7 @@ Godseye is a paid sports betting prediction platform. Subscribers log in, see al
 
 Each sport has its own algorithm. NFL has its own, NBA has its own, CFB will have its own. They are separate from one another.
 
-- **Code:** NFL lives in `model/*.py` (plus the imported console in `public/console`). NBA lives in `model/nba/`. NHL lives in `model/nhl/`. None imports another. Only sport-neutral helpers (HTTP, odds maths, odds feed, ticket search) go in `model/common/`.
+- **Code:** NFL lives in `model/*.py` (plus the imported console in `public/console`). NBA lives in `model/nba/`. NHL lives in `model/nhl/`. Soccer lives in `model/soccer/`. None imports another. Only sport-neutral helpers (HTTP, odds maths, odds feed, ticket search) go in `model/common/`.
 - **Rules:** ticket rules, probability floors and book formats are per sport. A rule in one sport's section does not apply to another sport unless that sport's section says so. When the two disagree, the section for the sport being worked on wins.
 - **Output:** each algorithm writes its own output. A pick shown under a sport comes only from that sport's algorithm.
 - **Changes:** work on one sport must not change or break another sport's code, config or output.
@@ -137,6 +137,19 @@ NHL engine spec lives in `model/nhl/SPEC.md` (the spec calls this `godseye/nhl/`
 - **Hand-entered bet365 board (owner, 30 November).** When the owner supplies a game's bet365 ladders (screenshots entered in `data/manual/bet365/`), that game is built on that board alone (`sources.hand_board_only`): every leg is a rung bet365 lists, at its bet365 price, and one slip is one book. Other games keep the feed's books.
 - **Goalie check (owner, 28 November).** After each grade, `grade.goalie_check` compares, per team, the goalie the slips were built on and the last confirmed goalie with the real starter. It is logged in `output/nhl_goalie_check.json` and carried on each graded ticket.
 - All thresholds live in `model/nhl/config.yaml`.
+- If a data source cannot supply something the spec asks for, say so. Do not substitute silently.
+
+## Soccer engine: standing rules
+
+The spec is `docs/soccer-engine-spec.md`; read it before any soccer work. One engine, five league configurations, in `model/soccer/`. It is standalone: never import from NFL, NBA or NHL model code; reuse only `model/common/`. What is built and how it runs is in `model/soccer/README.md`.
+
+- **Phase 1 of 8 is built** (owner, 1 December 2026: build only phase 1 and stop): schema, feed readers, the bake-off, the price log. There is no model and the engine makes no picks. Build the next phase only when the owner asks for it.
+- **Feed in use: ESPN, provisionally.** The bake-off (`docs/soccer_bakeoff.md`) is not complete: Understat was down on 1 December and no bet365 settlements are entered. Rerun it before the choice is called made.
+- **Price log.** `python3 -m soccer.run_daily pricelog` writes a snapshot to `model/soccer/data/prices/`, which is committed. bet365 match prices and DraftKings prop ladders come from ESPN; bet365 props are hand-entered (`model/soccer/data/manual/README.md`). A DraftKings price is never shown as bet365's.
+- **No referee source yet.** Neither feed names the referee, so no card leg can be built until one is found.
+- **Decisions in the spec (owner, 1 December):** milestone rungs; cups and Europe are intel only at launch; lean budget; offsides at 1, 2 and 3; double chance and match total goals added; scorer legs join an SGP only when they clear the 70% floor.
+- **Open:** the spec anchors team strength on the market, gates legs on beating the book's implied chance and ranks tickets against the book's price. "Odds never make a pick" forbids all three. Ask the owner which holds for soccer before building phase 3.
+- All settings live in `model/soccer/config.yaml`.
 - If a data source cannot supply something the spec asks for, say so. Do not substitute silently.
 
 ## NBA module: standing rules

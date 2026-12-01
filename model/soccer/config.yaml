@@ -1,0 +1,67 @@
+# Godseye soccer engine: every setting lives here. Spec: docs/soccer-engine-spec.md. Phase 1 only.
+
+# The five leagues. `id` is ESPN's league slug and is the competition id everywhere in the engine.
+leagues:
+  eng.1: {name: Premier League, country: England, clubs: 20, understat: EPL, odds_api: soccer_epl}
+  esp.1: {name: La Liga, country: Spain, clubs: 20, understat: La_liga, odds_api: soccer_spain_la_liga}
+  ger.1: {name: Bundesliga, country: Germany, clubs: 18, understat: Bundesliga, odds_api: soccer_germany_bundesliga}
+  ita.1: {name: Serie A, country: Italy, clubs: 20, understat: Serie_A, odds_api: soccer_italy_serie_a}
+  fra.1: {name: Ligue 1, country: France, clubs: 18, understat: Ligue_1, odds_api: soccer_france_ligue_one}
+
+# Cups and Europe: intel only at launch (owner, 1 December 2026). Listed so the competitions table is complete;
+# their fixtures are loaded by the fixture graph in phase 2. No tickets are issued on them.
+intel_competitions:
+  eng.fa: {name: FA Cup, country: England, kind: cup}
+  eng.league_cup: {name: EFL Cup, country: England, kind: cup}
+  esp.copa_del_rey: {name: Copa del Rey, country: Spain, kind: cup}
+  esp.super_cup: {name: Supercopa de Espana, country: Spain, kind: supercup}
+  ger.dfb_pokal: {name: DFB-Pokal, country: Germany, kind: cup}
+  ita.coppa_italia: {name: Coppa Italia, country: Italy, kind: cup}
+  ita.super_cup: {name: Supercoppa Italiana, country: Italy, kind: supercup}
+  fra.coupe_de_france: {name: Coupe de France, country: France, kind: cup}
+  uefa.champions: {name: Champions League, country: Europe, kind: europe}
+  uefa.europa: {name: Europa League, country: Europe, kind: europe}
+  uefa.europa.conf: {name: Conference League, country: Europe, kind: europe}
+
+sources:
+  stats_feed: espn                 # the feed the engine reads. Provisional until the bake-off has a second feed and
+                                   # bet365 settlements to check against (docs/soccer_bakeoff.md).
+  bakeoff_feeds: [espn, understat]
+  retries: 3
+  min_interval:                    # seconds between requests, per host
+    site.api.espn.com: 0.4
+    sports.core.api.espn.com: 0.4
+    understat.com: 1.5
+    api.the-odds-api.com: 1.0
+  understat_season: 2026           # Understat names a season by the year it starts
+
+bakeoff:
+  matches_per_league: 4            # 4 x 5 leagues = the spec's 20 matches
+  stats: [shots, sot, goals, assists, yellow, red, offsides, fouls]
+  flip_markets: {shots: [1, 2, 3], sot: [1, 2], offsides: [1, 2], fouls: [1, 2], yellow: [1]}   # milestone rungs checked for flipped legs
+
+pricelog:
+  days_ahead: 3                    # log every match that kicks off within this many days
+  espn_books: {"2000": bet365, "100": draftkings}   # ESPN odds provider id -> book
+  # DraftKings prop markets read from ESPN (market name -> engine market). Milestones are one row per rung.
+  milestones:
+    Shots Milestones: shots
+    Shots on Target Milestones: sot
+    Assists Milestones: assists
+    Offsides Milestones: offsides
+    Fouls Committed Milestones: fouls
+    Fouls Milestones: fouled
+    Tackles Milestones: tackles
+    Goalkeeper Saves Milestones: saves
+  yes_markets:                     # one price per player, no rung
+    Anytime Goalscorer: scorer
+    To Score 2+ Goals: scorer_2
+    To Receive a Card: card
+  totals:                          # over price at a line; ESPN gives no under price for these
+    Total Corners: corners
+    Team Total Corners: team_corners
+    Team Total Goals: team_goals
+  odds_api:                        # optional, costs credits: off unless `pricelog --odds-api`
+    regions: uk
+    markets: [h2h, totals]
+    min_credits_left: 300          # never spend below this; the NBA and NHL slates use the same key
