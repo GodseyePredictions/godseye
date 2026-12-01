@@ -1237,7 +1237,7 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
               NBA
             </a>
             <a href="/nhl">NHL</a>
-            <a href="/cross">Cross</a>
+            <a href="/cross">Parlays</a>
           </nav>
           <span className="livechip">
             <i></i> Model-only, no media picks
