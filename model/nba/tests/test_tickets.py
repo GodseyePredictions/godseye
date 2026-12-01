@@ -24,8 +24,9 @@ def leg(pid, market, p, price=-250, seed=0, kind="prop", **kw):
 
 def test_every_rule_for_a_same_game_parlay_leg():
     ok = lambda l, **k: sgp.sgp_eligible(l, CONFIG, **k)
-    assert ok(leg("a", "pts", 0.76))[0]
-    assert ok(leg("a", "pts", 0.74))[1].endswith("under the floor")
+    assert ok(leg("a", "pts", 0.81))[0]
+    assert ok(leg("a", "pts", 0.79))[1].endswith("under the floor")                # 80% floor (owner, 1 December)
+    assert ok(leg("a", "pts", 0.76))[1].endswith("under the floor")
     assert ok(leg("a", "pts", 0.8, eligible_player=False))[1] == "player not confirmed in"
     assert ok(leg("a", "pts", 0.8, gate_ok=False))[1] == "fails the shooting gate"
     assert ok(leg("a", "pts", 0.8, price=None))[1] == "no book price"
@@ -129,7 +130,7 @@ def test_four_leg_slip_uses_four_players_and_rebounds_need_the_higher_floor():
     four = tk.best_ticket(pool, 4, cfg, require_price=False)
     assert len({l["player_id"] for l in four["legs"]}) == 4
     assert tk.allowed([pool[0], pool[1]], cfg, size=6) and not tk.allowed([pool[0], pool[1]], cfg, size=4)
-    assert not sgp.sgp_eligible(leg("a", "reb", 0.74))[0] and sgp.sgp_eligible(leg("a", "reb", 0.76))[0]
+    assert not sgp.sgp_eligible(leg("a", "reb", 0.79))[0] and sgp.sgp_eligible(leg("a", "reb", 0.81))[0]
     low = dict(CONFIG, sgp_leg_floor=0.70)                      # a market floor still applies above a lower general floor
     assert sgp.sgp_eligible(leg("a", "pts", 0.74), low)[0] and not sgp.sgp_eligible(leg("a", "reb", 0.74), low)[0]
 
@@ -165,11 +166,18 @@ def test_calibration_shift_is_fitted_shrunk_and_point_in_time():
                      "won" if rng.random() < 0.85 else "lost", "2026-01-02T09:00:00"))
     con.executemany("INSERT INTO nba_legs (leg_id, run_id, run_at, game_id, kind, player_id, market, side, model_prob, result, graded_at) "
                     "VALUES (?,?,?,?,?,?,?,?,?,?,?)", rows)
-    cal = calibrate.fit(con, CONFIG)
+    allcfg = dict(CONFIG, cal_fit_on="all_legs")                 # the mechanics; the slip-legs filter is tested below
+    cal = calibrate.fit(con, allcfg)
     c = cal["pts"]
     assert 0 < c["shift"] < c["measured"] and c["shift"] <= CONFIG["cal_max_shift"]          # shrunk and capped
     assert 0.75 < calibrate.apply(0.75, c["shift"]) < 0.85
-    assert calibrate.fit(con, CONFIG, before="2026-01-02T00:00:00") == {}                    # nothing graded yet at that time
+    assert calibrate.fit(con, allcfg, before="2026-01-02T00:00:00") == {}                    # nothing graded yet at that time
+    # owner, 1 December: by default only legs that made an issued slip are fitted; here no slip was issued, so nothing moves
+    assert calibrate.fit(con, CONFIG) == {}
+    con.execute("INSERT INTO nba_tickets (ticket_id, run_id, run_at, game_id, type, leg_ids, status) VALUES (?,?,?,?,?,?,?)",
+                ["t1", "r1", "2026-01-01T00:00:00", "g0", "props_4", json.dumps([f"l{i}" for i in range(200)]), "proposed"])
+    slip = calibrate.fit(con, CONFIG)["pts"]
+    assert slip["legs"] == 200 and 0 < slip["shift"] <= CONFIG["cal_max_shift"]
     assert calibrate.apply(0.75, 0.0) == 0.75 and "reb" not in cal
 
 
@@ -179,7 +187,10 @@ def test_all_games_slip_takes_one_ticket_from_every_game():
         return {"joint": j, "decimal": d, "legs": [leg("a", "pts", 0.8, seed=i) for i in range(4)]}
     per = {g: {"matchup": g, 4: t(0.4, 3.0), 5: t(0.3, 4.0)} for g in ("g1", "g2", "g3", "g4")}
     on = dict(CONFIG, multi_all_games_legs=4)
-    assert "multi_all" not in {s["type"] for s in run_slate.multi_game_slips(per, CONFIG)}     # off unless asked for
+    assert run_slate.multi_game_slips(per, CONFIG) == []                                       # 12/15-prop and all-games slips stopped (1 Dec)
+    old = dict(CONFIG, multi_legs_per_game=[4, 5])
+    on = dict(old, multi_all_games_legs=4)
+    assert "multi_all" not in {s["type"] for s in run_slate.multi_game_slips(per, old)}        # off unless asked for
     slips = {s["type"]: s for s in run_slate.multi_game_slips(per, on)}
     big = slips["multi_all"]
     assert big["n_legs"] == 16 and len(big["parts"]) == 4 and abs(big["joint"] - 0.4 ** 4) < 1e-12
@@ -204,11 +215,11 @@ def test_results_are_kept_off_the_site_file(tmp_path, monkeypatch):
 
 def test_book_gap_guard_is_off_by_default_and_still_works_when_set():
     # odds never make a pick (owner, 25 November): by default a leg is never dropped because of its price
-    assert sgp.sgp_eligible(leg("a", "ast", 0.76, price=117))[0]
+    assert sgp.sgp_eligible(leg("a", "ast", 0.81, price=117))[0]
     old = dict(CONFIG, max_model_edge_vs_book=0.15)
-    ok, why = sgp.sgp_eligible(leg("a", "ast", 0.76, price=117), old)       # book implies 46%
+    ok, why = sgp.sgp_eligible(leg("a", "ast", 0.81, price=117), old)       # book implies 46%
     assert not ok and "above the book" in why
-    assert sgp.sgp_eligible(leg("a", "ast", 0.80, price=-250), old)[0]      # book implies 71%: a normal gap
+    assert sgp.sgp_eligible(leg("a", "ast", 0.82, price=-250), old)[0]      # book implies 71%: a normal gap
 
 
 def test_matchup_mark_weak_off_neutral_floor_strong_one_rung_up():
@@ -276,11 +287,11 @@ def test_value_locks_keep_the_price_range_and_the_parlay_takes_one_leg_per_playe
         return {"kind": "prop", "player_id": pid, "team_id": "1", "starter": True, "gate_ok": True, "eligible_player": True, "rung_rank": 1,
                 "market": market, "line": 2.5, "side": "over", "p": p, "p_blowout": p, "p_close": p, "price": price, "hits": hits,
                 "active": None, "script": None, "flagged_game": False, "label": f"{pid} {market}", "id": f"g|{market}|{pid}|over|2.5"}
-    legs = [leg_("a", "pts", 0.80, -290.0), leg_("a", "reb", 0.79, -250.0), leg_("b", "reb", 0.78, -240.0), leg_("c", "reb", 0.77, -230.0),
-            leg_("d", "pts", 0.90, -900.0), leg_("e", "pts", 0.70, -150.0)]
+    legs = [leg_("a", "pts", 0.85, -290.0), leg_("a", "reb", 0.84, -250.0), leg_("b", "reb", 0.83, -240.0), leg_("c", "reb", 0.82, -230.0),
+            leg_("d", "pts", 0.90, -900.0), leg_("e", "pts", 0.78, -150.0)]
     v = bands.value_locks(legs, CONFIG)
     assert [l["player_id"] for l in v] == ["a", "a", "b", "c"]                            # -900 is outside the range; 70% is under the floor
-    par = bands.value_parlay({"g1": ("A @ B", v), "g2": ("C @ D", [leg_("x", "ast", 0.76, -200.0), leg_("y", "pts", 0.76, -210.0)])},
+    par = bands.value_parlay({"g1": ("A @ B", v), "g2": ("C @ D", [leg_("x", "ast", 0.81, -200.0), leg_("y", "pts", 0.81, -210.0)])},
                              {**CONFIG, "value_parlay_legs": 4, "value_parlay_min_legs": 4})
     picked = [l["label"] for p in par["parts"] for l in p["legs"]]
     assert picked == ["a pts", "b reb", "x ast", "y pts"]                                 # one leg per player, one rebound leg per game
@@ -292,7 +303,7 @@ def test_big_slip_guards_team_cap_blowout_sims_and_bench_points():
     assert not tk.allowed(legs4, six, size=6) and tk.allowed(legs4[:3], six, size=6)      # at most 3 legs from one team on a 6-leg
     assert tk.allowed(legs4, dict(six, max_legs_per_team_by_size={}), size=6)
     ok = lambda **k: sgp.big_slip_ok(leg("a", k.pop("m", "pts"), 0.8, **k))[0]
-    assert ok(game_blowout_prob=0.5, p_blowout=0.78, min_mean=30)
+    assert ok(game_blowout_prob=0.5, p_blowout=0.82, min_mean=30)
     assert not ok(game_blowout_prob=0.5, p_blowout=0.70, min_mean=30)                    # under its floor in the blowout sims
     assert ok(game_blowout_prob=0.3, p_blowout=0.70, min_mean=30)                        # not a likely blowout: no check
     assert not ok(game_blowout_prob=0.3, min_mean=22) and ok(m="ast", game_blowout_prob=0.3, min_mean=22)   # bench points leg
@@ -313,7 +324,8 @@ def test_script_bias_learns_from_low_scoring_nights_and_is_logged():
     con = sqlite3.connect(":memory:")
     con.execute("CREATE TABLE games (game_id TEXT, date_et TEXT, home_pts REAL, away_pts REAL)")
     con.execute("CREATE TABLE nba_game_cards (run_id TEXT, game_id TEXT, run_at TEXT, card_json TEXT)")
-    con.execute("CREATE TABLE nba_legs (run_at TEXT, game_id TEXT, leg_id TEXT, player_id TEXT, market TEXT, side TEXT, kind TEXT, "
+    con.execute("CREATE TABLE nba_tickets (run_id TEXT, leg_ids TEXT, status TEXT)")
+    con.execute("CREATE TABLE nba_legs (run_id TEXT, run_at TEXT, game_id TEXT, leg_id TEXT, player_id TEXT, market TEXT, side TEXT, kind TEXT, "
                 "model_prob REAL, model_prob_raw REAL, result TEXT, graded_at TEXT)")
     for i in range(40):                                    # every game finished 10 points under the model and 2 points better at home
         con.execute("INSERT INTO games VALUES (?,?,?,?)", [f"g{i}", f"2026-11-{1 + i % 27:02d}", 106.0, 104.0])
@@ -333,7 +345,7 @@ def test_script_bias_learns_from_low_scoring_nights_and_is_logged():
 def test_star_slips_carry_each_star_whose_leg_clears_and_say_why_a_star_is_left_off():
     from nba import bands
     mk = lambda pid, team, m, p, i, **k: leg(pid, m, p, seed=40 + i, team_id=team, game_blowout_prob=0.2, min_mean=34, **k)
-    legs = [mk("s1", "H", "pts", 0.78, 0), mk("s2", "A", "ast", 0.60, 1)]                       # away star under the floor
+    legs = [mk("s1", "H", "pts", 0.82, 0), mk("s2", "A", "ast", 0.60, 1)]                       # away star under the floor
     legs += [mk(f"h{i}", "H", ["ast", "fg3m", "pts"][i % 3], 0.90, 2 + i) for i in range(5)]
     legs += [mk(f"a{i}", "A", ["ast", "fg3m", "pts"][i % 3], 0.90, 9 + i) for i in range(5)]
     cfg = dict(CONFIG, ticket_min_joint={6: 0.0, 8: 0.0})
@@ -346,3 +358,11 @@ def test_star_slips_carry_each_star_whose_leg_clears_and_say_why_a_star_is_left_
         teams = [l["team_id"] for l in t["legs"]]
         assert max(teams.count("H"), teams.count("A")) <= (3 if len(ids) == 6 else 4)          # balanced sides
     assert any(n.startswith("Away Star (star) left off") and "under the floor" in n for n in notes)
+
+
+def test_core_card_settings_owner_1_december():
+    assert CONFIG["sgp_leg_floor"] == 0.80 and CONFIG["sgp_leg_floor_by_market"]["reb"] == 0.80 and CONFIG["strong_rung_prob"] == 0.80
+    assert [b["key"] for b in CONFIG["price_band_slips"]] == ["band_up6"]                    # Safe and Realistic bands stopped
+    assert CONFIG["multi_legs_per_game"] == [] and CONFIG["lotto_slip"] is False
+    assert CONFIG["star_slip_sizes"] == [6, 8] and 6 in CONFIG["sgp_sizes"] and CONFIG["second_four_leg"]
+    assert CONFIG["cal_fit_on"] == "slip_legs"

@@ -40,10 +40,17 @@ def fit(con, cfg=CONFIG, before: str | None = None) -> dict:
     the fit to legs graded earlier than that time."""
     if not cfg.get("calibration_on"):
         return {}
-    L = pd.read_sql("SELECT run_at, game_id, leg_id, player_id, market, side, COALESCE(model_prob_raw, model_prob) p, result, graded_at "
+    L = pd.read_sql("SELECT run_id, run_at, game_id, leg_id, player_id, market, side, COALESCE(model_prob_raw, model_prob) p, result, graded_at "
                     "FROM nba_legs WHERE kind='prop' AND side='over' AND result IN ('won','lost')", con)
     if before:
         L = L[L.graded_at < before]
+    if cfg.get("cal_fit_on", "all_legs") == "slip_legs":
+        # only legs that made an issued slip: choosing the highest-rated legs chooses the over-rated ones, and an all-legs
+        # fit does not see that (owner, 1 December)
+        import json
+        T = pd.read_sql("SELECT run_id, leg_ids FROM nba_tickets WHERE status IN ('proposed','placed')", con)
+        on = {(r.run_id, i) for r in T.itertuples() for i in json.loads(r.leg_ids or "[]")}
+        L = L[[(r.run_id, r.leg_id) in on for r in L.itertuples()]]
     if L.empty:
         return {}
     L = L.sort_values("run_at").drop_duplicates(["game_id", "leg_id"], keep="last")       # the last run of each game
@@ -68,7 +75,7 @@ def describe(cal: dict) -> str:
         return ""
     words = {"pts": "points", "reb": "rebounds", "ast": "assists", "fg3m": "threes"}
     parts = [f"{words.get(m, m)} 75% reads {apply(0.75, c['shift']):.0%} ({c['samples']} graded samples)" for m, c in sorted(cal.items())]
-    return "Calibration from graded slates: " + "; ".join(parts)
+    return "Calibration from graded slates (fitted on legs that made issued slips): " + "; ".join(parts)
 
 
 def script_bias(con, cfg=CONFIG, before: str | None = None) -> dict:

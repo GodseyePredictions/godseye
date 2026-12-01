@@ -126,7 +126,7 @@ CONFIG = {
     # ---- tickets ----------------------------------------------------------------------------
     # Raised from 0.70 on 20 November 2026: over six graded nights, slip legs the model called 70 to 74%
     # hit 71% (110 legs) against 84% for legs at 74 to 82% (220 legs).
-    "sgp_leg_floor": 0.75,
+    "sgp_leg_floor": 0.80,               # owner, 1 December: 75-80% slip legs hit 74.6% over 11-30 November
     "sgp_sizes": [4, 6],
     # A second 4-leg slip on four players who are not on the first one, in place of the 8-leg: the 4-, 6- and
     # 8-leg slips shared their core legs, so one miss lost all three.
@@ -149,14 +149,14 @@ CONFIG = {
     "cashed_stake_long": 50,
     "cashed_stake_short": 85,
     "multi_games": 3,                    # multi-game slips: this many games ...
-    "multi_legs_per_game": [4, 5],       # ... with this many legs from each (12 and 15 props in all)
+    "multi_legs_per_game": [],           # 12- and 15-prop slips stopped (owner, 1 December); were [4, 5]
     # The all-games slip (this many legs from every game on the slate). Off by default: it is made on request
     # as a PDF and is not shown on the site or the tracker. Set to 4 to issue it with every slate.
     "multi_all_games_legs": None,
     # Price-band slips (owner, 24 November 2026): per game, the highest-chance 6-leg slip whose listed price (leg prices
     # multiplied) falls in each band. Every leg still clears the slip rules. An empty list turns them off.
-    "price_band_slips": [{"key": "band_safe6", "min_price": 100, "max_price": 200},
-                         {"key": "band_real6", "min_price": 201, "max_price": 300},
+    # Safe (+100 to +200) and Realistic (+201 to +300) bands stopped (owner, 1 December); the Upside band stays as a lower tier
+    "price_band_slips": [
                          {"key": "band_up6", "min_price": 301, "max_price": 400}],
     "price_band_size": 6,
     "price_band_pool": 26,               # strongest qualifying legs searched for the band slips
@@ -164,14 +164,15 @@ CONFIG = {
     "value_parlay_legs": 6,              # the value-locks parlay takes this many of them across the slate ...
     "value_parlay_min_legs": 4,          # ... and is not issued with fewer than this
     "lotto_games": 3,                    # the lotto slip draws from this many games: those whose longest band slip rates highest
-    "lotto_slip": True,                  # the longest band slips of the best-rated games joined into one (shown on the site, owner 24 November)
+    "lotto_slip": False,                 # stopped (owner, 1 December)                  # the longest band slips of the best-rated games joined into one (shown on the site, owner 24 November)
     "max_legs_per_player": 2,
     "max_legs_per_player_by_size": {4: 1},   # a 4-leg slip rides on four different players
-    "sgp_leg_floor_by_market": {"reb": 0.75},   # rebounds missed most often on graded slates, so they need a higher floor
+    "sgp_leg_floor_by_market": {"reb": 0.80},   # rebounds missed most often on graded slates, so they need a higher floor
     # Calibration from graded slates: per market, a shift on the log-odds scale fitted on legs the model called
     # between cal_min_prob and cal_max_prob, shrunk toward zero by sample size and capped.
     "calibration_on": True,
     "calibration_markets": ["pts", "reb", "ast", "fg3m"],
+    "cal_fit_on": "slip_legs",           # owner, 1 December: fit on legs that made issued slips (they are the over-called ones); "all_legs" was the old fit
     "cal_min_prob": 0.60, "cal_max_prob": 0.97,
     "cal_shrink_n": 150,                 # player-game-market samples at which half the measured shift is applied
     "cal_min_n": 50,                     # under this many samples a market is left alone
@@ -205,7 +206,7 @@ CONFIG = {
     "script_bias_shrink_n": 40,          # shift = mean miss x n / (n + this)
     "script_bias_cap_total": 6.0,        # points
     "script_bias_cap_margin": 2.0,       # points of home margin
-    "strong_rung_prob": 0.75,            # a strong mismatch may take the next listed rung above his floor rung if the model gives it this
+    "strong_rung_prob": 0.80,            # a strong mismatch may take the next listed rung above his floor rung if the model gives it this
                                          # much; kept at the 75% leg floor (owner, 20 November) until the owner sets a lower bar for strong legs
     "single_min_prob": 0.30,             # no long-shot singles: the model's far tails are its least reliable part
     "kelly_fraction": 0.25, "kelly_cap": 0.03,
