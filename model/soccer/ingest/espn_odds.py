@@ -2,7 +2,7 @@
 
 Host: sports.core.api.espn.com. Per match it lists two books:
 - bet365 (provider 2000): the match result, double chance and the goal line. No player props.
-- DraftKings (provider 100): the match result and total, and its prop board: milestone ladders for shots, shots on
+- DraftKings (provider 100): the match result, total and both teams to score, and its prop board: milestone ladders for shots, shots on
   target, assists, offsides, fouls, tackles and saves, anytime scorer, to be carded, corners.
 
 Every row is a price the book listed, in decimal odds, with the time it was read. A milestone rung "2+" is stored as
@@ -13,6 +13,7 @@ import json
 from datetime import datetime, timezone
 
 from common.http import get
+from soccer.store import price_row
 
 SITE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 CORE = "https://sports.core.api.espn.com/v2/sports/soccer/leagues"
@@ -47,8 +48,7 @@ def _ref_id(obj: dict, kind: str) -> int | None:
 
 
 def _row(known_at, book, match_id, market, selection, side, line, price, player_id=None):
-    return {"known_at": known_at, "source": SOURCE, "book": book, "match_id": match_id, "market": market,
-            "selection": selection, "player_id": player_id, "side": side, "line": float(line), "price": float(price), "is_close": 0}
+    return price_row(known_at, SOURCE, book, match_id, market, selection, side, line, price, player_id)
 
 
 def parse_main(doc: dict, match_id: int, known_at: str, books: dict) -> list[dict]:
@@ -114,6 +114,11 @@ def parse_props(doc: dict, match_id: int, known_at: str, names: dict, teams: dic
                 skipped.append(f"{kind}: {name} rung {target!r} is not a milestone")
             else:
                 rows.append(_row(known_at, book, match_id, pcfg["milestones"][kind], name, "over", int(target) - 0.5, price, pid))
+        elif kind in pcfg.get("yes_no", {}):
+            for side, key in (("yes", "over"), ("no", "under")):   # ESPN files the yes price as "over", the no as "under"
+                p = (cur.get(key) or {}).get("decimal")
+                if p and p > 1:
+                    rows.append(_row(known_at, book, match_id, pcfg["yes_no"][kind], "match", side, 0, p))
         elif kind in pcfg["totals"]:
             tid = _ref_id(it.get("team"), "teams")
             sel = teams.get(tid) if tid else "match"

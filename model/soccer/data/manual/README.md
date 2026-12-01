@@ -21,5 +21,7 @@ kick-off date in UTC (YYYY-MM-DD). A row that does not validate is rejected and 
       date,match,player,market,rung or line,result
       2026-11-29,Arsenal v Manchester City,Erling Haaland,Shots on target,2+,lost
 
+A rung (`2+`) is stored as a milestone; a line (`o0.5`, `u0.5`) as an over/under. Offsides can be entered both ways.
+
 Markets read: shots, shots on target, assists, offsides, fouls, tackles, anytime scorer, to be carded, score or assist,
-corners, total goals, double chance, match result.
+corners, total cards, total goals, both teams to score, double chance, match result.

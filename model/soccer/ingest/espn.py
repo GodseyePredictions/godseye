@@ -27,7 +27,8 @@ TEAM_STATS = {"totalShots": "shots", "shotsOnTarget": "sot", "blockedShots": "bl
               "offsides": "offsides", "foulsCommitted": "fouls", "yellowCards": "yellow", "redCards": "red",
               "saves": "saves", "possessionPct": "possession"}
 IGNORED = {"kickoff", "halftime", "start-2nd-half", "end-regular-time", "start-delay", "end-delay", "full-time",
-           "start-extra-time", "end-extra-time", "deleted-after-review", "save", "ball-touch", "clear", "aerial", "take-on", "pass"}
+           "start-extra-time", "end-extra-time", "deleted-after-review", "save", "ball-touch", "clear", "aerial", "take-on", "pass", "dispossessed", "retired",
+           "out", "claim", "punch", "blocked-pass", "attempted-tackle", "tackle", "interception", "shield-ball-opp"}
 STATES = {"STATUS_SCHEDULED": "scheduled", "STATUS_FULL_TIME": "final", "STATUS_FINAL_AET": "final",
           "STATUS_FINAL_PEN": "final", "STATUS_POSTPONED": "postponed", "STATUS_CANCELED": "cancelled",
           "STATUS_ABANDONED": "abandoned"}
@@ -42,7 +43,7 @@ def event_type(slug: str) -> str:
         return "goal"
     if s in ("shot-on-target", "penalty---saved"):
         return "shot_on_target"
-    if s in ("shot-off-target", "shot-hit-woodwork", "penalty---missed"):
+    if s in ("shot-off-target", "shot-hit-woodwork", "penalty---missed", "penalty---hit-woodwork"):
         return "shot_off_target"
     if s == "shot-blocked":
         return "shot_blocked"
@@ -77,7 +78,7 @@ def norm(name: str) -> str:
 
 # ------------------------------------------------------------------ fixtures
 def parse_scoreboard(doc: dict, comp_id: str, known_at: str) -> dict:
-    """{fixtures, teams, venues} from one scoreboard document."""
+    """{fixtures, clubs, stadiums} from one scoreboard document."""
     fixtures, teams, venues = [], {}, {}
     season = ((doc.get("leagues") or [{}])[0].get("season") or {}).get("year")
     for e in doc.get("events", []):
@@ -85,22 +86,22 @@ def parse_scoreboard(doc: dict, comp_id: str, known_at: str) -> dict:
         side = {x["homeAway"]: x for x in c["competitors"]}
         for x in side.values():
             t = x["team"]
-            teams[int(t["id"])] = {"team_id": int(t["id"]), "name": t.get("displayName"), "short": t.get("shortDisplayName"),
+            teams[int(t["id"])] = {"club_id": int(t["id"]), "name": t.get("displayName"), "short": t.get("shortDisplayName"),
                                    "abbrev": t.get("abbreviation")}
         v = c.get("venue") or {}
         if v.get("id"):
-            venues[int(v["id"])] = {"venue_id": int(v["id"]), "name": v.get("fullName"),
+            venues[int(v["id"])] = {"stadium_id": int(v["id"]), "name": v.get("fullName"),
                                     "city": (v.get("address") or {}).get("city"), "country": (v.get("address") or {}).get("country")}
         st = c["status"]["type"]
         done = bool(st.get("completed"))
         fixtures.append({
             "match_id": int(e["id"]), "comp_id": comp_id, "season": (e.get("season") or {}).get("year") or season,
             "kickoff_utc": e["date"], "home_id": int(side["home"]["team"]["id"]), "away_id": int(side["away"]["team"]["id"]),
-            "venue_id": int(v["id"]) if v.get("id") else None, "neutral": int(bool(c.get("neutralSite"))),
+            "stadium_id": int(v["id"]) if v.get("id") else None, "neutral": int(bool(c.get("neutralSite"))),
             "state": STATES.get(st.get("name"), "live" if st.get("state") == "in" else (st.get("name") or "").lower()),
             "home_goals": int(side["home"]["score"]) if done else None,
-            "away_goals": int(side["away"]["score"]) if done else None, "known_at": known_at})
-    return {"fixtures": fixtures, "teams": list(teams.values()), "venues": list(venues.values())}
+            "away_goals": int(side["away"]["score"]) if done else None, "referee_id": None, "known_at": known_at})
+    return {"fixtures": fixtures, "clubs": list(teams.values()), "stadiums": list(venues.values())}
 
 
 def calendar_dates(doc: dict) -> list[str]:
@@ -122,16 +123,47 @@ def fixtures_between(comp_id: str, first: str, last: str, root, cfg) -> dict:
     days = [d for d in calendar_dates(doc) if lo <= date.fromisoformat(d) <= hi]
     if not days:   # no calendar on the document: walk the window day by day
         days = [(lo + timedelta(days=i)).isoformat() for i in range((hi - lo).days + 1)]
-    out = {"fixtures": {}, "teams": {}, "venues": {}}
+    out = {"fixtures": {}, "clubs": {}, "stadiums": {}}
     for d in days:
         doc, at = scoreboard(comp_id, d, root, cfg)
         got = parse_scoreboard(doc, comp_id, at)
         for f in got["fixtures"]:
             if first <= f["kickoff_utc"][:10] <= last:
                 out["fixtures"][f["match_id"]] = f
-        out["teams"].update({t["team_id"]: t for t in got["teams"]})
-        out["venues"].update({v["venue_id"]: v for v in got["venues"]})
+        out["clubs"].update({t["club_id"]: t for t in got["clubs"]})
+        out["stadiums"].update({v["stadium_id"]: v for v in got["stadiums"]})
     return {k: list(v.values()) for k, v in out.items()}
+
+
+def season_fixtures(comp_id: str, cfg, root, max_age=6 * 3600) -> dict:
+    """Every fixture of one competition this season: one scoreboard per calendar year the season touches. Matches
+    outside `season_window` belong to another season and are dropped. Also returns the season's own dates."""
+    lo, hi = cfg["season_window"]
+    out = {"fixtures": {}, "clubs": {}, "stadiums": {}, "season": None}
+    for year in sorted({lo[:4], hi[:4]}):
+        doc, at = _json(f"{SITE}/{comp_id}/scoreboard?dates={year}&limit=1000", root, cfg, max_age=max_age)
+        got = parse_scoreboard(doc, comp_id, at)
+        keep = [f for f in got["fixtures"] if lo <= f["kickoff_utc"][:10] <= hi]
+        ids = {f["home_id"] for f in keep} | {f["away_id"] for f in keep}
+        venues = {f["stadium_id"] for f in keep}
+        out["fixtures"].update({f["match_id"]: f | {"season": cfg["season"]} for f in keep})
+        out["clubs"].update({t["club_id"]: t for t in got["clubs"] if t["club_id"] in ids})
+        out["stadiums"].update({v["stadium_id"]: v for v in got["stadiums"] if v["stadium_id"] in venues})
+        s = ((doc.get("leagues") or [{}])[0].get("season") or {})
+        if keep and s.get("startDate"):
+            out["season"] = {"comp_id": comp_id, "season": cfg["season"], "start_date": s["startDate"][:10], "end_date": (s.get("endDate") or "")[:10]}
+    return {k: (list(v.values()) if isinstance(v, dict) and k != "season" else v) for k, v in out.items()}
+
+
+def club_schedule_ids(club_id: int, season: int, root, cfg, max_age=6 * 3600) -> dict:
+    """{match id: competition id} for every match ESPN lists for a club this season, in any competition: played
+    and still to play. Used to check the fixture graph is complete."""
+    out = {}
+    for extra in ("", "&fixture=true"):
+        doc, _ = _json(f"{SITE}/all/teams/{club_id}/schedule?season={season}{extra}", root, cfg, max_age=max_age)
+        for e in doc.get("events", []):
+            out[int(e["id"])] = (e.get("league") or {}).get("slug")
+    return out
 
 
 # ------------------------------------------------------------------ one match
@@ -145,7 +177,8 @@ def _capped(period: int, seconds: float) -> float:
 
 
 def parse_summary(doc: dict, known_at: str) -> dict:
-    """One match summary into rows for fixtures, lineups, events, player_match and team_match.
+    """One match summary into rows for fixtures, lineups, substitutions, match_events, player_match_stats
+    and team_match_stats.
     `notes` lists anything that could not be read (a play with a name on neither roster, an unknown play type)."""
     comp = doc["header"]["competitions"][0]
     match_id = int(comp["id"])
@@ -163,17 +196,18 @@ def parse_summary(doc: dict, known_at: str) -> dict:
             name = p["athlete"].get("displayName") or p["athlete"].get("fullName")
             by_name[tid][norm(name)] = pid
             starter = int(bool(p.get("starter")))
-            lineups.append({"match_id": match_id, "team_id": tid, "player_id": pid, "source": SOURCE, "status": "confirmed",
+            lineups.append({"match_id": match_id, "club_id": tid, "player_id": pid, "source": SOURCE, "status": "confirmed",
                             "starter": starter, "formation": r.get("formation"),
                             "position": (p.get("position") or {}).get("abbreviation"),
                             "formation_place": int(p.get("formationPlace") or 0), "jersey": p.get("jersey"),
                             "known_at": known_at})
             stats = {s["name"]: s.get("value") for s in p.get("stats", [])}
-            row = {"match_id": match_id, "player_id": pid, "source": SOURCE, "team_id": tid, "starter": starter,
+            row = {"match_id": match_id, "player_id": pid, "source": SOURCE, "club_id": tid, "starter": starter,
                    "minute_on": 0.0 if starter else None, "minute_off": None, "minutes": 0.0}
             row.update({ours: int(stats[theirs]) if stats.get(theirs) is not None else None
                         for theirs, ours in PLAYER_STATS.items()})
-            row.update({"xg": None, "xa": None, "key_passes": None, "known_at": known_at, "_name": name})
+            row.update({"xg": None, "xa": None, "key_passes": None, "known_at": known_at, "_name": name,
+                        "_pos": (p.get("position") or {}).get("abbreviation")})
             pm[pid] = row
 
     def who(team_id, part):
@@ -213,7 +247,7 @@ def parse_summary(doc: dict, known_at: str) -> dict:
         if parts and p1 is None and tid is not None and kind != "offside":
             notes.append(f"{kind} at {sec:.0f}s: '{parts[0].get('athlete', {}).get('displayName')}' is on neither roster")
         events.append({"match_id": match_id, "source": SOURCE, "event_id": str(play["id"]), "period": period,
-                       "second": int(sec), "minute": round(_capped(period, sec) / 60, 2), "team_id": tid, "type": kind,
+                       "second": int(sec), "minute": round(_capped(period, sec) / 60, 2), "club_id": tid, "type": kind,
                        "detail": slug, "player_id": p1, "player2_id": p2, "x": play.get("fieldPositionX"),
                        "y": play.get("fieldPositionY"), "xg": None, "known_at": known_at})
 
@@ -238,7 +272,7 @@ def parse_summary(doc: dict, known_at: str) -> dict:
         tid = int(t["team"]["id"])
         stats = {s["name"]: s.get("displayValue") for s in t.get("statistics", [])}
         is_home = int(tid == int(side["home"]["team"]["id"]))
-        row = {"match_id": match_id, "team_id": tid, "source": SOURCE, "is_home": is_home,
+        row = {"match_id": match_id, "club_id": tid, "source": SOURCE, "is_home": is_home,
                "goals": int(side["home" if is_home else "away"].get("score") or 0)}
         for theirs, ours in TEAM_STATS.items():
             v = stats.get(theirs)
@@ -250,18 +284,21 @@ def parse_summary(doc: dict, known_at: str) -> dict:
     fixture = {"match_id": match_id, "comp_id": (doc["header"].get("league") or {}).get("slug"),
                "season": (doc["header"].get("season") or {}).get("year"), "kickoff_utc": comp["date"],
                "home_id": int(side["home"]["team"]["id"]), "away_id": int(side["away"]["team"]["id"]),
-               "venue_id": int(v["id"]) if v.get("id") else None, "neutral": int(bool(comp.get("neutralSite"))),
+               "stadium_id": int(v["id"]) if v.get("id") else None, "neutral": int(bool(comp.get("neutralSite"))),
                "state": STATES.get(st.get("name"), (st.get("name") or "").lower()),
                "home_goals": int(side["home"]["score"]) if final else None,
-               "away_goals": int(side["away"]["score"]) if final else None, "known_at": known_at}
-    players = [{"player_id": pid, "name": r["_name"], "team_id": r["team_id"], "last_seen": comp["date"][:10]}
+               "away_goals": int(side["away"]["score"]) if final else None, "referee_id": None, "known_at": known_at}
+    players = [{"player_id": pid, "name": r["_name"], "club_id": r["club_id"], "position": r["_pos"], "last_seen": comp["date"][:10]}
                for pid, r in pm.items()]
-    teams = [{"team_id": int(x["team"]["id"]), "name": x["team"].get("displayName"),
+    teams = [{"club_id": int(x["team"]["id"]), "name": x["team"].get("displayName"),
               "short": x["team"].get("shortDisplayName"), "abbrev": x["team"].get("abbreviation")} for x in comp["competitors"]]
     officials = [o.get("fullName") or o.get("displayName") for o in (doc.get("gameInfo") or {}).get("officials", [])]
-    return {"fixture": fixture, "teams": teams, "players": players, "lineups": lineups, "events": events,
-            "player_match": [{k: v for k, v in r.items() if k != "_name"} for r in pm.values()],
-            "team_match": team_rows, "officials": [o for o in officials if o], "notes": sorted(set(notes)),
+    subs = [{"match_id": match_id, "source": SOURCE, "event_id": e["event_id"], "club_id": e["club_id"], "period": e["period"],
+             "minute": e["minute"], "player_on_id": e["player_id"], "player_off_id": e["player2_id"], "known_at": known_at}
+            for e in events if e["type"] == "sub"]
+    return {"fixture": fixture, "clubs": teams, "players": players, "lineups": lineups, "match_events": events,
+            "substitutions": subs, "player_match_stats": [{k: v for k, v in r.items() if not k.startswith("_")} for r in pm.values()],
+            "team_match_stats": team_rows, "officials": [o for o in officials if o], "notes": sorted(set(notes)),
             "names": {pid: r["_name"] for pid, r in pm.items()}}
 
 
@@ -272,3 +309,19 @@ def match(comp_id: str, match_id: int, root, cfg, max_age=None) -> dict:
 
 def today_utc() -> str:
     return datetime.now(timezone.utc).date().isoformat()
+
+
+def find_fixture(fixtures: list[dict], names: dict, kickoff_utc: str, home: str, away: str, floor: float = 0.6) -> int | None:
+    """The fixture another source means by a kick-off time and two club names spelled its own way: within 36 hours,
+    both names close enough to ours (`names` is {club id: name}). None when nothing is close."""
+    from difflib import SequenceMatcher
+    when = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
+    best, score = None, 0.0
+    for f in fixtures:
+        if abs((datetime.fromisoformat(f["kickoff_utc"].replace("Z", "+00:00")) - when).total_seconds()) > 36 * 3600:
+            continue
+        r = min(SequenceMatcher(None, norm(names.get(f["home_id"], "")), norm(home)).ratio(),
+                SequenceMatcher(None, norm(names.get(f["away_id"], "")), norm(away)).ratio())
+        if r > score:
+            best, score = f["match_id"], r
+    return best if score >= floor else None

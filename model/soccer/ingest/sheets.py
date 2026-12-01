@@ -3,7 +3,8 @@
 `data/manual/bet365/*.csv`          prices.      Columns: date, match, player, market, rung or line, price; optional side, seen_at.
 `data/manual/bet365_settled/*.csv`  settlements. Columns: date, match, player, market, rung or line, result (won, lost or void).
 
-`match` is "Home v Away". A rung is "2+"; a line is "o2.5" or "u2.5". Prices may be decimal, fractional or American.
+`match` is "Home v Away". A rung is "2+" and is stored as a milestone;
+a line is "o2.5" or "u2.5" and is stored as an over/under (offsides are listed both ways). Prices may be decimal, fractional or American.
 A row that does not validate is rejected and listed, never repaired.
 """
 import csv
@@ -13,12 +14,14 @@ from datetime import datetime, timezone
 
 from common.odds_math import parse_price, to_decimal
 from soccer.ingest.espn import norm
+from soccer.store import MAIN_MARKETS, price_row
 
 MARKETS = {"shots": "shots", "player shots": "shots", "shots on target": "sot", "player shots on target": "sot", "sot": "sot",
            "assists": "assists", "offsides": "offsides", "fouls": "fouls", "fouls committed": "fouls", "tackles": "tackles",
            "anytime scorer": "scorer", "anytime goalscorer": "scorer", "to score": "scorer", "scorer": "scorer", "goals": "scorer",
            "to be carded": "card", "to be booked": "card", "card": "card", "cards": "card", "score or assist": "score_or_assist",
-           "corners": "corners", "total goals": "total", "match total goals": "total", "double chance": "dc", "match result": "ml"}
+           "corners": "corners", "total goals": "total", "match total goals": "total", "double chance": "dc", "match result": "ml",
+           "btts": "btts", "both teams to score": "btts", "total cards": "cards", "match cards": "cards"}
 YES_MARKETS = {"scorer", "card", "score_or_assist"}
 # the player_match stat that settles each market; a card is a yellow or a red
 SETTLE_STAT = {"shots": ("shots",), "sot": ("sot",), "assists": ("assists",), "offsides": ("offsides",), "fouls": ("fouls",),
@@ -37,7 +40,7 @@ def find_match(fixtures: list[dict], teams: dict, day: str, text: str) -> int | 
 
     def ids(name):
         n = norm(name)
-        return {tid for tid, t in teams.items() if n in {norm(t.get("name") or ""), norm(t.get("short") or ""), norm(t.get("abbrev") or "")}}
+        return {tid for tid, t in teams.items() if n in {norm(t.get("name") or ""), norm(t.get("short") or ""), norm(t.get("abbrev") or "")}}   # teams: {club id: club row}
     home, away = ids(parts[0]), ids(parts[1])
     hits = [f["match_id"] for f in fixtures if f["kickoff_utc"][:10] == day and f["home_id"] in home and f["away_id"] in away]
     return hits[0] if len(hits) == 1 else None
@@ -72,7 +75,7 @@ def _leg(r, cols, line_col, n, fixtures, teams):
         side, line = ("over" if m.group(1).lower().startswith("o") else "under"), float(m.group(2))
     else:
         return f"row {n}: '{raw}' is not a rung such as 2+ or a line such as o2.5"
-    if market not in ("corners", "total", "dc", "ml") and not player:
+    if market not in MAIN_MARKETS and not player:
         return f"row {n}: player is blank"
     return mid, market, player or "match", side, line
 
@@ -94,8 +97,9 @@ def read_prices(text: str, fixtures: list[dict], teams: dict, known_at: str | No
             bad.append(f"row {n}: price '{r[cols['price']]}' is not a valid price"); continue
         mid, market, player, side, line = leg
         seen = (r.get(cols.get("seen_at", ""), "") or "").strip()
-        good.append({"known_at": seen or stamp, "source": "sheet", "book": "bet365", "match_id": mid, "market": market,
-                     "selection": player, "player_id": None, "side": side, "line": line, "price": price, "is_close": 0})
+        raw = (r[line_col] or "").strip()
+        good.append(price_row(seen or stamp, "sheet", "bet365", mid, market, player, side, line, price,
+                              fmt="ou" if LINE.match(raw) else None))
     return good, bad
 
 

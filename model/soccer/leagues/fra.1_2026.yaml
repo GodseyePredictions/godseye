@@ -1,0 +1,35 @@
+# Ligue 1 2026-27: this league-season's configuration. One file per league and season (soccer/leagues/).
+# `unverified` lists the keys written from memory and not yet checked against the 2026-27 rulebook or calendar.
+# Nothing may rely on an unverified key until it is checked and taken off that list.
+# Baselines (goals, shots, corners, offsides, cards, home advantage, substitution timing) are fitted in later
+# phases and are written here by the fit, never by hand.
+id: fra.1
+season: 2026
+name: Ligue 1
+country: France
+clubs: 18
+matches_per_club: 34
+understat: Ligue_1
+odds_api: soccer_france_ligue_one
+competitions:
+  fra.coupe_de_france:
+    name: Coupe de France
+    kind: cup
+  fra.super_cup:
+    name: Trophee des Champions
+    kind: supercup
+calendar:
+  winter_break: false
+  relegation_playoff: true
+  note: One single-leg cup. One dominant club skews totals. Longest domestic distances.
+    Relegation play-off.
+suspensions:
+  yellow_thresholds:
+  - every: 5
+    matches: 1
+  red_min_matches: 1
+  cards_carry_between_competitions: false
+baselines: null
+unverified:
+- suspensions
+- calendar

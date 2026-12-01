@@ -1,0 +1,34 @@
+# Bundesliga 2026-27: this league-season's configuration. One file per league and season (soccer/leagues/).
+# `unverified` lists the keys written from memory and not yet checked against the 2026-27 rulebook or calendar.
+# Nothing may rely on an unverified key until it is checked and taken off that list.
+# Baselines (goals, shots, corners, offsides, cards, home advantage, substitution timing) are fitted in later
+# phases and are written here by the fit, never by hand.
+id: ger.1
+season: 2026
+name: Bundesliga
+country: Germany
+clubs: 18
+matches_per_club: 34
+understat: Bundesliga
+odds_api: soccer_germany_bundesliga
+competitions:
+  ger.dfb_pokal:
+    name: DFB-Pokal
+    kind: cup
+  ger.super_cup:
+    name: DFL-Supercup
+    kind: supercup
+calendar:
+  winter_break: true
+  relegation_playoff: true
+  note: One single-leg cup. A proper winter break. Relegation play-off.
+suspensions:
+  yellow_thresholds:
+  - every: 5
+    matches: 1
+  red_min_matches: 1
+  cards_carry_between_competitions: false
+baselines: null
+unverified:
+- suspensions
+- calendar

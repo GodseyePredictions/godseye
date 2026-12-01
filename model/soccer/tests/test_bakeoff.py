@@ -64,11 +64,21 @@ def test_understat_match_is_found_by_day_and_club_names():
     assert bakeoff.map_understat(m, listing) == "1" and bakeoff.map_understat(m, listing[1:]) is None
 
 
-def test_price_archive_round_trip(tmp_path):
-    rows = [{"known_at": KNOWN, "source": "espn", "book": "bet365", "match_id": 5, "market": "ml", "selection": "home", "player_id": None,
-             "side": "win", "line": 0.0, "price": 1.5714, "is_close": 0},
-            {"known_at": KNOWN, "source": "espn", "book": "draftkings", "match_id": 5, "market": "shots", "selection": "João Gomes", "player_id": 301524,
-             "side": "over", "line": 1.5, "price": 2.2, "is_close": 0}]
+def test_price_archive_is_never_overwritten_and_reads_back(tmp_path):
+    from soccer import store
+    rows = [store.price_row(KNOWN, "espn", "bet365", 5, "ml", "home", "win", 0, 1.5714),
+            store.price_row(KNOWN, "espn", "draftkings", 5, "shots", "João Gomes", "over", 1.5, 2.2, 301524),
+            store.price_row(KNOWN, "sheet", "bet365", 5, "offsides", "João Gomes", "under", 0.5, 1.9, fmt="ou")]
     assert run_daily.archive(rows, "2026-11-28T2200Z", tmp_path) == "2026-11-28T2200Z.csv.gz"
-    assert run_daily.read_archive(tmp_path) == rows
+    assert run_daily.archive(rows[:1], "2026-11-28T2200Z", tmp_path) == "2026-11-28T2200Z-2.csv.gz"   # a second file, not a rewrite
+    back = run_daily.read_archive(tmp_path)
+    assert len(back) == 4 and all(r in back for r in rows) and back.count(rows[0]) == 2
     assert run_daily.archive([], "x", tmp_path) is None
+
+
+def test_first_archive_file_still_loads():
+    """The 1 December snapshot was written before the format and rung columns; its ambiguous corner rows are left out."""
+    rows = [r for r in run_daily.read_archive() if r["known_at"].startswith("2026-12-01T16:0")]
+    assert len(rows) > 8000 and not [r for r in rows if r["market"] in ("corners", "team_corners", "team_goals")]
+    assert {r["format"] for r in rows if r["market"] == "shots"} == {"milestone"}
+    assert {r["book"] for r in rows} == {"bet365", "draftkings"}

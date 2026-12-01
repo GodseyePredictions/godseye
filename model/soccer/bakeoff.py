@@ -28,7 +28,8 @@ NEEDS = ["shots", "shots on target", "goals and assists", "fouls", "offsides", "
 SUPPLIES = {
     "espn": {"shots": "yes", "shots on target": "yes", "goals and assists": "yes", "fouls": "yes", "offsides": "yes",
              "cards": "yes", "corners (team)": "yes", "minutes": "worked out from substitutions, added time not counted",
-             "lineups and formation": "yes", "substitutions with time": "yes", "referee": "no", "shot-level xG": "no",
+             "lineups and formation": "yes", "substitutions with time": "yes",
+             "referee": "only weeks after the match, never before kick-off", "shot-level xG": "no",
              "cups and Europe": "yes"},
     "understat": {"shots": "yes", "shots on target": "yes, from shot outcomes", "goals and assists": "yes", "fouls": "no",
                   "offsides": "no", "cards": "yes", "corners (team)": "no", "minutes": "yes", "lineups and formation": "positions only",
@@ -44,7 +45,7 @@ def pick_matches(cfg, root, today: str | None = None) -> list[dict]:
     out = []
     for comp in cfg["leagues"]:
         got = espn.fixtures_between(comp, first, today, root, cfg)
-        names = {t["team_id"]: t["name"] for t in got["teams"]}
+        names = {t["club_id"]: t["name"] for t in got["clubs"]}
         done = sorted((f for f in got["fixtures"] if f["state"] == "final"), key=lambda f: (f["kickoff_utc"], f["match_id"]))
         for f in done[-cfg["bakeoff"]["matches_per_league"]:]:
             out.append(f | {"home": names[f["home_id"]], "away": names[f["away_id"]]})
@@ -79,9 +80,9 @@ def event_counts(events: list[dict]) -> dict:
 
 def internal_check(parsed: dict) -> dict:
     """Box score against events for one match: per stat, players checked and players that differ."""
-    ev = event_counts(parsed["events"])
+    ev = event_counts(parsed["match_events"])
     res = {s: {"players": 0, "differ": 0} for s in ("shots", "shots_unblocked", "sot", "goals", "fouls", "offsides", "yellow")}
-    for r in parsed["player_match"]:
+    for r in parsed["player_match_stats"]:
         c = ev.get(r["player_id"], Counter())
         for s in res:
             box = r["shots" if s == "shots_unblocked" else s]
@@ -96,8 +97,8 @@ def internal_check(parsed: dict) -> dict:
 def espn_lines(parsed: dict) -> dict:
     """{(side, normalised name): stat line} for every player who played."""
     home = parsed["fixture"]["home_id"]
-    return {("h" if r["team_id"] == home else "a", espn.norm(parsed["names"][r["player_id"]])):
-            r | {"name": parsed["names"][r["player_id"]]} for r in parsed["player_match"] if r["minutes"]}
+    return {("h" if r["club_id"] == home else "a", espn.norm(parsed["names"][r["player_id"]])):
+            r | {"name": parsed["names"][r["player_id"]]} for r in parsed["player_match_stats"] if r["minutes"]}
 
 
 def understat_lines(parsed: dict) -> dict:
@@ -219,7 +220,7 @@ def run(cfg, root=None, today: str | None = None) -> dict:
     for m in matches:
         parsed = espn.match(m["comp_id"], m["match_id"], root, cfg)
         esp[m["match_id"]] = parsed
-        teams.update({t["team_id"]: t for t in parsed["teams"]})
+        teams.update({t["club_id"]: t for t in parsed["clubs"]})
         add(report["internal"]["espn"], internal_check(parsed))
         report["notes"] += [f"espn {m['home']} v {m['away']}: {n}" for n in parsed["notes"]]
         report["matches"].append({"match_id": m["match_id"], "comp_id": m["comp_id"], "kickoff_utc": m["kickoff_utc"],
@@ -235,7 +236,7 @@ def run(cfg, root=None, today: str | None = None) -> dict:
         for m, row in zip(matches, report["matches"]):
             key = cfg["leagues"][m["comp_id"]]["understat"]
             if key not in listings:
-                listings[key] = understat.league(key, cfg["sources"]["understat_season"], root, cfg)
+                listings[key] = understat.league(key, cfg["season"], root, cfg)
             uid = map_understat(m, listings[key])
             if uid is None:
                 report["notes"].append(f"understat: no match found for {m['home']} v {m['away']}"); continue

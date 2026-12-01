@@ -1,6 +1,6 @@
 # Soccer feed bake-off
 
-Run 2026-12-01T16:03:06+00:00 UTC by `python3 -m soccer.run_daily bakeoff`. This page is written by the run; do not edit it by hand.
+Run 2026-12-01T17:13:12+00:00 UTC by `python3 -m soccer.run_daily bakeoff`. This page is written by the run; do not edit it by hand.
 
 ## Result
 
@@ -22,6 +22,10 @@ Run 2026-12-01T16:03:06+00:00 UTC by `python3 -m soccer.run_daily bakeoff`. This
 | La Liga | 2026-11-29 17:30 | Celta Vigo v Villarreal | 1-2 | 401882795 | not read |
 | La Liga | 2026-11-29 20:00 | Real Sociedad v Sevilla | 2-4 | 401882788 | not read |
 | La Liga | 2026-11-30 20:00 | Espanyol v Getafe | 0-0 | 401882792 | not read |
+| Ligue 1 | 2026-11-28 19:45 | Le Havre AC v Strasbourg | 1-3 | 401876391 | not read |
+| Ligue 1 | 2026-11-29 14:00 | AJ Auxerre v Marseille | 0-2 | 401876393 | not read |
+| Ligue 1 | 2026-11-29 16:15 | Toulouse v Stade Rennais | 3-2 | 401876386 | not read |
+| Ligue 1 | 2026-11-29 19:45 | Lyon v AS Monaco | 1-3 | 401876389 | not read |
 | Bundesliga | 2026-11-28 17:30 | VfB Stuttgart v Eintracht Frankfurt | 2-2 | 401884726 | not read |
 | Bundesliga | 2026-11-29 14:30 | SC Freiburg v RB Leipzig | 2-2 | 401884724 | not read |
 | Bundesliga | 2026-11-29 16:30 | TSG Hoffenheim v FC Augsburg | 0-4 | 401884725 | not read |
@@ -30,10 +34,6 @@ Run 2026-12-01T16:03:06+00:00 UTC by `python3 -m soccer.run_daily bakeoff`. This
 | Serie A | 2026-11-29 19:45 | Como v Juventus | 3-0 | 401874994 | not read |
 | Serie A | 2026-11-30 17:30 | Lecce v Atalanta | 1-2 | 401875095 | not read |
 | Serie A | 2026-11-30 19:45 | Cagliari v AC Milan | 0-1 | 401875019 | not read |
-| Ligue 1 | 2026-11-28 19:45 | Le Havre AC v Strasbourg | 1-3 | 401876391 | not read |
-| Ligue 1 | 2026-11-29 14:00 | AJ Auxerre v Marseille | 0-2 | 401876393 | not read |
-| Ligue 1 | 2026-11-29 16:15 | Toulouse v Stade Rennais | 3-2 | 401876386 | not read |
-| Ligue 1 | 2026-11-29 19:45 | Lyon v AS Monaco | 1-3 | 401876389 | not read |
 
 ## What each feed supplies
 
@@ -49,7 +49,7 @@ Run 2026-12-01T16:03:06+00:00 UTC by `python3 -m soccer.run_daily bakeoff`. This
 | minutes | worked out from substitutions, added time not counted | yes |
 | lineups and formation | yes | positions only |
 | substitutions with time | yes | who replaced whom, no minute |
-| referee | no | no |
+| referee | only weeks after the match, never before kick-off | no |
 | shot-level xG | no | yes |
 | cups and Europe | yes | no, five leagues only |
 

@@ -47,7 +47,7 @@ def _page(path: str, root, cfg, max_age=None) -> tuple[str, str]:
 
 def available(cfg, root) -> tuple[bool, str]:
     try:
-        html, _ = _page(f"league/{next(iter(cfg['leagues'].values()))['understat']}/{cfg['sources']['understat_season']}", root, cfg, max_age=0)
+        html, _ = _page(f"league/{next(iter(cfg['leagues'].values()))['understat']}/{cfg['season']}", root, cfg, max_age=0)
         page_var(html, "datesData")
         return True, "ok"
     except Unavailable as e:

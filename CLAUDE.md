@@ -141,15 +141,19 @@ NHL engine spec lives in `model/nhl/SPEC.md` (the spec calls this `godseye/nhl/`
 
 ## Soccer engine: standing rules
 
-The spec is `docs/soccer-engine-spec.md`; read it before any soccer work. One engine, five league configurations, in `model/soccer/`. It is standalone: never import from NFL, NBA or NHL model code; reuse only `model/common/`. What is built and how it runs is in `model/soccer/README.md`.
+The spec is `docs/soccer-engine-spec.md`; read it before any soccer work. One engine, five leagues, in `model/soccer/`. It is standalone: never import from NFL, NBA or NHL model code; reuse only `model/common/`. What is built and how it runs is in `model/soccer/README.md`.
 
-- **Phase 1 of 8 is built** (owner, 1 December 2026: build only phase 1 and stop): schema, feed readers, the bake-off, the price log. There is no model and the engine makes no picks. Build the next phase only when the owner asks for it.
-- **Feed in use: ESPN, provisionally.** The bake-off (`docs/soccer_bakeoff.md`) is not complete: Understat was down on 1 December and no bet365 settlements are entered. Rerun it before the choice is called made.
-- **Price log.** `python3 -m soccer.run_daily pricelog` writes a snapshot to `model/soccer/data/prices/`, which is committed. bet365 match prices and DraftKings prop ladders come from ESPN; bet365 props are hand-entered (`model/soccer/data/manual/README.md`). A DraftKings price is never shown as bet365's.
-- **No referee source yet.** Neither feed names the referee, so no card leg can be built until one is found.
-- **Decisions in the spec (owner, 1 December):** milestone rungs; cups and Europe are intel only at launch; lean budget; offsides at 1, 2 and 3; double chance and match total goals added; scorer legs join an SGP only when they clear the 70% floor.
+- **Phase 1 of 8 is built** (owner, 1 December 2026: build only phase 1, then stop and report): the data foundation. There is no model and the engine makes no picks. Build the next phase only when the owner asks for it.
+- **Config:** engine settings in `model/soccer/config.yaml`; one file per league and season in `model/soccer/leagues/` (`eng.1_2026.yaml` ...). A key listed under `unverified` in a league file was written from memory (suspension thresholds, calendar notes); nothing may rely on it until it is checked against that season's rulebook and taken off the list.
+- **Budget is lean (owner, 1 December).** Free sources first. Show the owner the cost before adding anything paid.
+- **Sources:** ESPN's public API for fixtures in every competition, lineups, substitutions, events and player and team stats (the feed in use, provisionally); Understat for xG (down on 1 December, reader untested live); The Odds API for match result and totals (2 credits a league a run, stops at 200 credits left because NBA and NHL share the key); ESPN for bet365 match prices and DraftKings prop ladders; bet365 prop prices by hand-entered sheet (`model/soccer/data/manual/README.md`); OpenStreetMap for stadium coordinates (`model/soccer/data/stadiums.csv`).
+- **Fixture graph:** every competition for every club: the five leagues, domestic cups, super cups, the three European competitions with their qualifying rounds, and international windows. Cups, Europe and internationals are intel only: no tickets. Pre-season friendlies are left out.
+- **Prices.** Props are stored as milestone rungs (1+, 2+, 3+); offsides both as milestones 1, 2, 3 and as over/unders. Every imported price is archived in `model/soccer/data/prices/`, one timestamped file per run, committed and never overwritten. A DraftKings price is never shown as bet365's. A price whose side the source does not state is not read (ESPN's corners, team goals and BTTS rows).
+- **Bake-off not complete** (`docs/soccer_bakeoff.md`): no bet365 settlements are entered and Understat was down, so ESPN has not been checked against how bet365 settles. Rerun it before the feed choice is called made.
+- **Gaps, 1 December:** no source names the referee before kick-off (ESPN fills it in weeks later, so there is history but no assignment, and no card leg until a source is found); no source names the manager (the `managers` table is empty); suspensions are worked out from cards with unverified thresholds; 40 of 207 stadium coordinates are marked to look over (`check:` in `model/soccer/data/stadiums.csv`).
+- **Pipeline timing (owner, 1 December; designed for, built in phase 6):** picks set early, team-news check 90 minutes before kick-off, final automatic pass when official lineups publish (`pipeline` in config).
+- **Decisions in the spec (owner, 1 December):** milestone rungs; lean budget; offsides at 1, 2 and 3; double chance and match total goals added; scorer legs join an SGP only when they clear the 70% floor.
 - **Open:** the spec anchors team strength on the market, gates legs on beating the book's implied chance and ranks tickets against the book's price. "Odds never make a pick" forbids all three. Ask the owner which holds for soccer before building phase 3.
-- All settings live in `model/soccer/config.yaml`.
 - If a data source cannot supply something the spec asks for, say so. Do not substitute silently.
 
 ## NBA module: standing rules

@@ -1,0 +1,43 @@
+# Serie A 2026-27: this league-season's configuration. One file per league and season (soccer/leagues/).
+# `unverified` lists the keys written from memory and not yet checked against the 2026-27 rulebook or calendar.
+# Nothing may rely on an unverified key until it is checked and taken off that list.
+# Baselines (goals, shots, corners, offsides, cards, home advantage, substitution timing) are fitted in later
+# phases and are written here by the fit, never by hand.
+id: ita.1
+season: 2026
+name: Serie A
+country: Italy
+clubs: 20
+matches_per_club: 38
+understat: Serie_A
+odds_api: soccer_italy_serie_a
+competitions:
+  ita.coppa_italia:
+    name: Coppa Italia
+    kind: cup
+  ita.super_cup:
+    name: Supercoppa Italiana
+    kind: supercup
+calendar:
+  winter_break: false
+  relegation_playoff: false
+  note: One cup that top seeds enter late. Mid-season Super Cup played abroad in recent
+    years. Long north to south trips.
+suspensions:
+  yellow_thresholds:
+  - at: 5
+    matches: 1
+  - at: 10
+    matches: 1
+  - at: 14
+    matches: 1
+  - at: 17
+    matches: 1
+  - at: 19
+    matches: 1
+  red_min_matches: 1
+  cards_carry_between_competitions: false
+baselines: null
+unverified:
+- suspensions
+- calendar

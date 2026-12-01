@@ -1,27 +1,27 @@
-# Godseye soccer engine: every setting lives here. Spec: docs/soccer-engine-spec.md. Phase 1 only.
+# Godseye soccer engine: engine-wide settings. Spec: docs/soccer-engine-spec.md. Phase 1 only.
+# Each league-season has its own file in soccer/leagues/ (eng.1_2026.yaml ...); config.py loads them as `leagues`.
 
-# The five leagues. `id` is ESPN's league slug and is the competition id everywhere in the engine.
-leagues:
-  eng.1: {name: Premier League, country: England, clubs: 20, understat: EPL, odds_api: soccer_epl}
-  esp.1: {name: La Liga, country: Spain, clubs: 20, understat: La_liga, odds_api: soccer_spain_la_liga}
-  ger.1: {name: Bundesliga, country: Germany, clubs: 18, understat: Bundesliga, odds_api: soccer_germany_bundesliga}
-  ita.1: {name: Serie A, country: Italy, clubs: 20, understat: Serie_A, odds_api: soccer_italy_serie_a}
-  fra.1: {name: Ligue 1, country: France, clubs: 18, understat: Ligue_1, odds_api: soccer_france_ligue_one}
+season: 2026                       # the season by the year it starts
+season_window: ["2026-07-01", "2027-06-30"]   # fixtures outside these dates belong to another season
 
-# Cups and Europe: intel only at launch (owner, 1 December 2026). Listed so the competitions table is complete;
-# their fixtures are loaded by the fixture graph in phase 2. No tickets are issued on them.
-intel_competitions:
-  eng.fa: {name: FA Cup, country: England, kind: cup}
-  eng.league_cup: {name: EFL Cup, country: England, kind: cup}
-  esp.copa_del_rey: {name: Copa del Rey, country: Spain, kind: cup}
-  esp.super_cup: {name: Supercopa de Espana, country: Spain, kind: supercup}
-  ger.dfb_pokal: {name: DFB-Pokal, country: Germany, kind: cup}
-  ita.coppa_italia: {name: Coppa Italia, country: Italy, kind: cup}
-  ita.super_cup: {name: Supercoppa Italiana, country: Italy, kind: supercup}
-  fra.coupe_de_france: {name: Coupe de France, country: France, kind: cup}
+# Competitions more than one league's clubs play in, and the international windows. Intel only: no tickets
+# (owner, 1 December 2026). Each league's own cups are in its league file.
+shared_competitions:
   uefa.champions: {name: Champions League, country: Europe, kind: europe}
   uefa.europa: {name: Europa League, country: Europe, kind: europe}
   uefa.europa.conf: {name: Conference League, country: Europe, kind: europe}
+  uefa.super_cup: {name: UEFA Super Cup, country: Europe, kind: europe}
+  uefa.champions_qual: {name: Champions League qualifying, country: Europe, kind: europe}
+  uefa.europa_qual: {name: Europa League qualifying, country: Europe, kind: europe}
+  uefa.europa.conf_qual: {name: Conference League qualifying, country: Europe, kind: europe}
+  fifa.intercontinental_cup: {name: FIFA Intercontinental Cup, country: World, kind: europe}
+  uefa.nations: {name: UEFA Nations League, country: World, kind: international}
+  caf.nations_qual: {name: Africa Cup of Nations qualifying, country: World, kind: international}
+  fifa.friendly: {name: International friendlies, country: World, kind: international}
+
+# Left out of the fixture graph on purpose: pre-season friendlies and invitation trophies. The completeness check
+# names any other competition a club plays in that is not listed above.
+ignored_competitions: [club.friendly, friendly.emirates_cup, esp.joan_gamper]
 
 sources:
   stats_feed: espn                 # the feed the engine reads. Provisional until the bake-off has a second feed and
@@ -29,16 +29,24 @@ sources:
   bakeoff_feeds: [espn, understat]
   retries: 3
   min_interval:                    # seconds between requests, per host
-    site.api.espn.com: 0.4
-    sports.core.api.espn.com: 0.4
+    site.api.espn.com: 0.3
+    sports.core.api.espn.com: 0.3
     understat.com: 1.5
     api.the-odds-api.com: 1.0
-  understat_season: 2026           # Understat names a season by the year it starts
+    nominatim.openstreetmap.org: 1.1     # its usage policy: at most one request a second
 
 bakeoff:
   matches_per_league: 4            # 4 x 5 leagues = the spec's 20 matches
   stats: [shots, sot, goals, assists, yellow, red, offsides, fouls]
-  flip_markets: {shots: [1, 2, 3], sot: [1, 2], offsides: [1, 2], fouls: [1, 2], yellow: [1]}   # milestone rungs checked for flipped legs
+  flip_markets: {shots: [1, 2, 3], sot: [1, 2], offsides: [1, 2, 3], fouls: [1, 2], yellow: [1]}   # milestone rungs checked for flipped legs
+
+# Pipeline timing (owner, 1 December 2026). Designed for here; the runs themselves are built in phase 6.
+pipeline:
+  set_picks_hours_before: 48       # picks are set early, as provisional tickets on predicted lineups
+  team_news_check_minutes_before: 90   # recheck injuries, suspensions and team news; lineups are not out yet
+  final_pass: on_official_lineups  # the moment the official XI is published (about 60 to 75 minutes out): rerun, lock
+  lineup_poll_from_minutes_before: 80
+  lineup_poll_every_seconds: 60
 
 pricelog:
   days_ahead: 3                    # log every match that kicks off within this many days
@@ -57,11 +65,13 @@ pricelog:
     Anytime Goalscorer: scorer
     To Score 2+ Goals: scorer_2
     To Receive a Card: card
-  totals:                          # over price at a line; ESPN gives no under price for these
-    Total Corners: corners
-    Team Total Corners: team_corners
-    Team Total Goals: team_goals
-  odds_api:                        # optional, costs credits: off unless `pricelog --odds-api`
+  # Not read from ESPN: corners, team goals and both teams to score. ESPN lists the over and the under (or the yes
+  # and the no) as two rows that both say "over", so a price cannot be tied to its side. `totals` and `yes_no` stay
+  # empty until a source says which is which.
+  totals: {}
+  yes_no: {}
+  odds_api:                        # The Odds API: match result and totals from every book it lists
+    enabled: true                  # owner, 1 December 2026: main-market odds come from The Odds API
     regions: uk
-    markets: [h2h, totals]
-    min_credits_left: 300          # never spend below this; the NBA and NHL slates use the same key
+    markets: [h2h, totals]         # 2 credits a league a run; alternate totals, BTTS and double chance cost per match
+    min_credits_left: 200          # never spend below this; the NBA and NHL slates use the same key

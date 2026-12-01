@@ -1,0 +1,35 @@
+# La Liga 2026-27: this league-season's configuration. One file per league and season (soccer/leagues/).
+# `unverified` lists the keys written from memory and not yet checked against the 2026-27 rulebook or calendar.
+# Nothing may rely on an unverified key until it is checked and taken off that list.
+# Baselines (goals, shots, corners, offsides, cards, home advantage, substitution timing) are fitted in later
+# phases and are written here by the fit, never by hand.
+id: esp.1
+season: 2026
+name: La Liga
+country: Spain
+clubs: 20
+matches_per_club: 38
+understat: La_liga
+odds_api: soccer_spain_la_liga
+competitions:
+  esp.copa_del_rey:
+    name: Copa del Rey
+    kind: cup
+  esp.super_cup:
+    name: Supercopa de Espana
+    kind: supercup
+calendar:
+  winter_break: true
+  relegation_playoff: false
+  note: One cup with two-leg semi-finals. Mid-season Super Cup played abroad in recent
+    years. Island away trips.
+suspensions:
+  yellow_thresholds:
+  - every: 5
+    matches: 1
+  red_min_matches: 1
+  cards_carry_between_competitions: false
+baselines: null
+unverified:
+- suspensions
+- calendar
