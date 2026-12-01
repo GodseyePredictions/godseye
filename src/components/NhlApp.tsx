@@ -646,7 +646,7 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
             <a href="/nhl" aria-current="page">
               NHL
             </a>
-            <a href="/cross">Cross</a>
+            <a href="/cross">Parlays</a>
           </nav>
           <span className="livechip">
             <i></i> Model-only, no media picks
