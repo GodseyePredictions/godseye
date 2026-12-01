@@ -33,6 +33,8 @@ export type RatedLeg = {
   side: Side;
   /** The algorithm's chance that the leg hits. */
   prob: number;
+  /** The chance before the self-learning correction, when a slip builder applied one (src/lib/nfl-calibration.ts). */
+  probRaw?: number;
   /** True when the algorithm marks the player as a single only (not a parlay leg) this week. */
   singlesOnly?: boolean;
   /** The algorithm's own ids and context. Present for NFL, where the correlation engine needs them. */

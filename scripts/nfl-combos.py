@@ -1,11 +1,14 @@
-"""Cross-game SGP combos for the day's NFL slate (owner, 29 November 2026): lotto slips that join each game's own SGP pick.
+"""Cross-game SGP combos for the day's NFL slate (owner, 29 November 2026), and the day's one lotto (owner, 1 December 2026).
 
     python3 scripts/nfl-combos.py <game ids...>       adds "combos" to model/output/nfl_today.json
 
-Each combo joins the algorithm's pick in one SGP tier from several games. Games are independent, so a combo's chance is the
-product of each game's slip chance from the correlation engine (scripts/nfl-today.ts); nothing here rates a leg. Two windows:
-the full slate, and the early window (every game at the day's first kick-off time). For each window: every game's 4-leg pick
-joined, the three highest-chance 4-leg picks joined, and every game's 4-leg SGP + anytime TD pick joined.
+A combo joins the three highest-chance 4-leg SGP picks, the core slips, of a window. Games are independent, so a combo's
+chance is the product of each game's slip chance from the correlation engine (scripts/nfl-today.ts); nothing here rates a
+leg. Two windows: the full slate, and the early window (every game at the day's first kick-off time).
+
+Owner, 1 December (after grading Week 12): no slip under 5% is issued except one labelled lotto a day. So the combos that
+joined every game's pick are no longer built, a combo under 5% is dropped, and of the games' own lotto slips only the one
+with the highest chance is kept.
 """
 import json
 import re
@@ -13,6 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+MIN_CHANCE = 0.05          # no slip under this is issued, except the day's one lotto (owner, 1 December 2026)
 
 
 def pick(g, title):
@@ -29,6 +33,18 @@ def combo(title, group, games, title_in):
         p *= s["p"]
     legs = [{"text": l["text"], "p": l["p"], "listed": l.get("listed", ""), "game": g["game"]} for g, s in picks for l in s["legs"]]
     return {"title": title, "group": group, "p": p, "games": [g["game"] for g, _ in picks], "slips": [{"game": g["game"], "title": s["title"], "p": s["p"]} for g, s in picks], "legs": legs}
+
+
+def keep_one_lotto(games):
+    """One labelled lotto a day: of the games' own lotto slips, the one the algorithm gives the highest chance stays."""
+    lottos = [g for g in games if g.get("lotto")]
+    if len(lottos) < 2:
+        return
+    best = max(lottos, key=lambda g: g["lotto"]["p"])
+    for g in lottos:
+        if g is not best:
+            g["lotto"] = None
+    best["lotto"]["note"] = "The day's one lotto: the highest-chance lotto slip across today's games. " + (best["lotto"].get("note") or "")
 
 
 def main(gids):
@@ -49,13 +65,12 @@ def main(gids):
         if len(gs) < 2:
             continue
         top3 = sorted(gs, key=lambda g: -((pick(g, "4-leg SGP") or {}).get("p", 0)))[:3]
-        for c in (combo(f"Lotto · {name}: every game's 4-leg SGP", group, gs, "4-leg SGP"),
-                  combo(f"{name[0].upper() + name[1:]}: the three best 4-leg SGPs", group, top3, "4-leg SGP"),
-                  combo(f"Lotto · {name}: every game's 4-leg SGP + anytime TD", group, gs, "4-leg SGP + anytime TD")):
-            # skip a combo whose legs repeat one already made (a window can match the full slate)
-            if c and all(sorted(l["text"] for l in c["legs"]) != sorted(l["text"] for l in o["legs"]) for o in out):
+        for c in (combo(f"{name[0].upper() + name[1:]}: the three best 4-leg SGPs", group, top3, "4-leg SGP"),):
+            # skip a combo under the chance bar, or one whose legs repeat one already made (a window can match the full slate)
+            if c and c["p"] >= MIN_CHANCE and all(sorted(l["text"] for l in c["legs"]) != sorted(l["text"] for l in o["legs"]) for o in out):
                 out.append(c)
     T["combos"] = out
+    keep_one_lotto(T["games"])
     (ROOT / "model/output/nfl_today.json").write_text(json.dumps(T))
     for c in out:
         print(f"{c['title']}: {len(c['legs'])} legs over {len(c['games'])} games, {c['p'] * 100:.4f}%")

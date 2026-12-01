@@ -31,6 +31,14 @@ No slip for NFL, NBA or NHL is generated or published unless it goes through all
 3. **Set each rung by the mismatch.** A strong mismatch may take a higher rung; a neutral matchup takes a floor rung; a weak one stays conservative or comes off the slip. Not every leg is the lowest rung.
 4. **Price from the live feed.** Every leg carries the price a sportsbook lists for that exact rung (The Odds API, key in `ODDS_API_KEY`), and a leg with no listed rung is not used. Nothing public shows a price that did not come from a book. The algorithm's own fair price is never shown as a price.
 
+### Which slips are issued (owner, 1 December 2026)
+
+From the retrospective on every slip graded from 11 to 30 November. These hold in every sport; each sport's section says how it applies them.
+
+- **Core card.** Each game's core slip is its highest-chance 4-leg. It is shown first, in every sport.
+- **The long tail stops.** A slip type that grades far under its call is stopped, or shown after the core slips. No slip the algorithm gives under 5% is issued, except one labelled lotto a day in each sport.
+- **Self-learning on slip legs.** Each engine corrects its probabilities from graded results, fitted on the legs that made issued slips: those are the legs the builder liked best, which is where over-calling shows. One shift per market, shrunk by sample size and capped. The raw probability is kept beside the corrected one, and every update is logged with a timestamp.
+
 ### Staking
 
 - Users set a bankroll and a risk profile. Stakes are shown in units and dollars, e.g. "1.5u ($15)".
@@ -90,10 +98,25 @@ The day's slips are built by `scripts/nfl-slate.sh` (rungs, TD holds, matchups, 
 - **Matchup marks:** each player's index (`scripts/nfl-matchups.py`) is stepped toward how the opposing defence plays his position (stingy down, soft up). Strong may step a rung up (66%+), neutral takes a floor rung (75%+), weak stays conservative (80%+).
 - **Weather:** outdoors in rain, snow or wind of 15 mph or more, the passing game drops a step. A back rises a step only when his run matchup is not weak, both his own line-vs-front score and the mark after the defence step (DEN @ PIT, 27 November: against a stingy run front a team throws short in the rain; LV @ CLE, 29 November: Jeanty's weak line-vs-front score is not lifted to strong). A touchdown leg's breakdown carries no rung note. When the forecast feed lags the sky, the owner's own read sets a rain or snow game for a run (`NFL_WX=rain`, owner, 30 November: CAR @ TB); the weather note on the slips says so.
 - **Red zone (29 November):** each touchdown leg's mark is also stepped by how the opponent gives up that kind of touchdown, ranked league-wide from `attd/defense_report.py`: rushing TDs to backs, TDs to receivers, to tight ends, quarterback rushing TDs. A touchdown leg goes on a parlay only when that mark is not weak; a quarterback also needs a run defence that is not stingy. Several scorers from one game may share a slip.
-- **SGP + TD:** one anytime TD, and at 6 and 8 legs also two, from scorers who clear.
+- **SGP + TD:** one anytime TD, from a scorer who clears. (Two at 6 and 8 legs until 1 December; see below.)
 - **Second options:** at every size the next option differs by two legs or more and never carries the pick's weakest leg, so one miss cannot sink both.
-- **Combos (29 November):** `scripts/nfl-combos.py` joins each game's SGP pick across the full slate and across the early window (the day's first kick-off). The chance is the product of the games' slip chances. The TD-only slips run for the full slate and, with `NFL_EARLY`, for the early window (`model/output/nfl_atd_slips_early.json`).
+- **Combos (29 November):** `scripts/nfl-combos.py` joins the three highest-chance 4-leg SGP picks across the full slate and across the early window (the day's first kick-off), when the joined slip is 5% or better. The chance is the product of the games' slip chances. (Until 1 December it also joined every game's pick.) The TD-only slips run for the full slate and, with `NFL_EARLY`, for the early window (`model/output/nfl_atd_slips_early.json`).
 - **Prices:** The Odds API first. When it has no credits, `NFL_RUNGS=espn` reads the DraftKings rungs from ESPN (`scripts/nfl-espn-rungs.py`). ESPN carries no NFL prices, so every leg reads "DraftKings · price in app" and no price is shown (owner, 29 November). Receptions come from DraftKings' receptions milestone ladder when it posts one (owner, 29 November: add receptions); over/under-only markets (pass attempts) are not used then.
+
+### Core card, long tail and self-learning (owner, 1 December 2026)
+
+Set after grading the 339 slips that were live at kick-off in Week 12.
+
+- **Core slip:** each game's 4-leg props SGP pick. The site shows the core card first (`src/components/NflTonight.tsx`).
+- **One touchdown leg at most on an SGP.** SGP + 2 anytime TDs is no longer built.
+- **Touchdown parlays are doubles only.** Touchdown-only slips of three or more legs are not built, nor the touchdown lottos, nor each game's 3-leg and 4-leg TD slips. When the owner asks for longer ones: `NFL_ATD_SIZES="2,3,4"`.
+- **Nothing under 5%,** except one labelled lotto a day: of the games' own lotto slips, the one with the highest chance stays (`scripts/nfl-combos.py`).
+- **Self-learning** (`model/nfl/learning/`, `scripts/nfl-learn.py`):
+  - Every slate run starts by grading the slips whose games are final, from nflverse's official stats. A player with no stat line is a miss if he played and void if he did not. A slip waits when the stats or snap counts are not posted; nothing is guessed.
+  - It then refits one log-odds shift per market from the graded slip legs: shrunk by sample (n / (n + 150)), capped at 0.35, and only for a market with 30 or more samples. One player in one game is one sample. The fit uses the raw chance.
+  - The slate applies the shifts before rungs are set (`src/lib/nfl-calibration.ts`). A slip leg keeps its raw chance beside the corrected one, and its breakdown says so.
+  - The run ends by recording the slips it issued in `model/nfl/outputs/slip_ledger.json`. A game's slips lock at kick-off, so what is graded is what was live.
+  - The ledger and `model/nfl/outputs/slip_calibration.json` are private. The ledger is seeded with Week 12's graded slips.
 
 ### bet365 milestone format
 

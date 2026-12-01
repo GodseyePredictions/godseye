@@ -12,8 +12,13 @@
 #    combos (scripts/nfl-combos.py)
 # 5. anytime-TD-only slips across the day's games (scripts/nfl-atd-slips.ts): model/output/nfl_atd_slips.json, and with
 #    NFL_EARLY set, the same for the early-window games: model/output/nfl_atd_slips_early.json
+#
+# Self-learning (owner, 1 December 2026; scripts/nfl-learn.py): before anything is built, every slip whose games are final
+# is graded and each market's correction refitted, so the slate is built on what the graded slips have shown. After the
+# build, the slips issued are recorded in the private ledger (model/nfl/outputs/slip_ledger.json).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python3 scripts/nfl-learn.py grade
 if [ "${NFL_RUNGS:-}" = espn ]; then
   python3 scripts/nfl-espn-rungs.py ${NFL_DATES:?set NFL_DATES with NFL_RUNGS=espn}
 elif [ "${SKIP_LISTINGS:-}" != 1 ]; then
@@ -38,3 +43,4 @@ if [ -n "${NFL_EARLY:-}" ]; then
   NFL_ATD_OUT=model/output/nfl_atd_slips_early.json NFL_ATD_LABEL="${NFL_EARLY_LABEL:-Early window}" node scripts/nfl-atd-slips.ts
   python3 scripts/nfl-atd-versions.py --holds-only "$@" > /dev/null
 fi
+python3 scripts/nfl-learn.py record
