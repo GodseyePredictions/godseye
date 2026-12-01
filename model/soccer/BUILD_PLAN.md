@@ -51,7 +51,11 @@ the bake-off with fewer than 10% of team counts differing per stat (any stat ove
 the reason); no unmatched club names left (add them to `club_aliases`); every ESPN and Understat field that came back
 empty listed in the README's Gaps. Fix any wrong ESPN slug, Understat name or football-data code in `config.yaml`.
 
-## [ ] Phase 2: context (fixture congestion, travel, match importance)
+**First live run: done, 1 December 2026.** All five leagues, four seasons. The check passes (club and match counts right,
+every stat under 10% different, no unmatched club names). What is still missing is under Gaps in `README.md`: Understat
+is down and ClubElo cannot be reached from a cloud session.
+
+## [x] Phase 2: context (fixture congestion, travel, match importance) (built 1 December 2026)
 
 Build `features/schedule.py`, `features/importance.py`, `features/load.py`.
 
@@ -70,7 +74,14 @@ Build `features/schedule.py`, `features/importance.py`, `features/load.py`.
 **Checks:** tests on a made-up league; spot-check five real clubs' rest days against their fixture lists by hand in the
 README.
 
+Done: `python3 -m soccer.run_daily context` builds `schedule_spots`, `player_load`, `match_importance` and
+`manager_profile`. International minutes come from ESPN. Managers are a Gaps entry (`data/managers.csv` is empty).
+Team strength in the run-in simulation is points per game until Phase 3.
+
 ## [ ] Phase 3: team strength and score matrix
+
+**Blocked, 1 December 2026.** Understat is down (no xG at all) and ClubElo cannot be reached from a cloud session. Both
+are this phase's inputs. Do not start until Understat answers; then run `nightly` first and confirm `shots` fills.
 
 Build `sim/ratings.py`, `sim/score_matrix.py`.
 

@@ -8,6 +8,8 @@ Run from model/:
     python3 -m soccer.run_daily nightly --league epl   # one league (and its cups and Europe)
     python3 -m soccer.run_daily sheet [DATE]       # import the day's hand-entered bet365 board(s) into the price archive
     python3 -m soccer.run_daily check              # the phase 1 report: bake-off, fixture coverage, row counts, empty columns
+    python3 -m soccer.run_daily stadiums           # coordinates for venues that have none (writes data/stadiums.csv)
+    python3 -m soccer.run_daily context            # phase 2: rest and travel, player load, match importance, manager profiles
     python3 -m soccer.run_daily status
 """
 import json
@@ -18,7 +20,8 @@ from datetime import datetime, timedelta, timezone
 from common.http import FetchError
 from soccer import checks, store
 from soccer.config import CONFIG, all_slugs, league_of_slug
-from soccer.ingest import bet365_sheet, clubelo, espn, football_data, understat
+from soccer.features import importance, load, managers, schedule
+from soccer.ingest import bet365_sheet, clubelo, espn, football_data, geocode, understat
 
 
 def now_utc() -> datetime:
@@ -47,11 +50,15 @@ def setup(con, cfg):
                                  for k, v in cfg["leagues"].items() for s in seasons(cfg)])
     now = now_utc().isoformat(timespec="seconds")
     store.write(con, "league_config", [{"league": k, "data": json.dumps(v), "known_at": now} for k, v in cfg["leagues"].items()])
+    store.write(con, "competitions", [{"comp": s, "name": s, "kind": "international", "league": None, "tickets": 0}
+                                      for s in cfg["competitions"].get("international", [])])
+    store.write(con, "club_aliases", [{"source": src, "name": name, "club_id": cid}
+                                      for src, m in (cfg.get("club_aliases") or {}).items() for name, cid in (m or {}).items()])
 
 
 def wanted_slugs(cfg, only: str | None) -> list[str]:
     if not only:
-        return all_slugs(cfg)
+        return all_slugs(cfg) + list(cfg["competitions"].get("international", []))
     return [cfg["leagues"][only]["espn"], *cfg["competitions"]["cups"][only], *cfg["competitions"]["europe"]]
 
 
@@ -65,13 +72,15 @@ def ingest_fixtures(con, cfg, only=None) -> int:
             except FetchError as e:
                 log(f"fixtures {slug} {s}: {e}")
                 continue
+            store.write(con, "stadiums", [v | {"lat": None, "lon": None} for v in espn.venues(rows)], replace=False)
+            for v in espn.venues(rows):
+                con.execute("UPDATE stadiums SET city = COALESCE(?, city), country = COALESCE(?, country) WHERE venue = ?", [v["city"], v["country"], v["venue"]])
+            rows = espn.table_rows(rows)
             store.write(con, "fixtures", rows)
             if slug in leagues:
                 store.write(con, "clubs", [{"club_id": r[f"{h}_id"], "name": r[h], "short": None, "league": leagues[slug],
                                             "season": s, "venue": r["venue"] if h == "home" else None}
                                            for r in rows for h in ("home", "away")])
-            store.write(con, "stadiums", [{"venue": r["venue"], "city": None, "country": None, "lat": None, "lon": None}
-                                          for r in rows if r["venue"]], replace=False)
             total += len(rows)
             log(f"fixtures {slug} {s}: {len(rows)}")
     return total
@@ -104,9 +113,6 @@ def ingest_matches(con, cfg, workers=4, only=None) -> int:
                             [r["match_id"]])
                 store.write(con, t, out[t])
             store.write(con, "players", out["players"])
-            if r["league"]:
-                store.write(con, "referees", [{"name": o["name"], "league": r["league"], "last_date": r["date_utc"][:10]}
-                                              for o in out["officials"] if o["role"] in ("referee", "main referee")])
             n += 1
             if n % 250 == 0:
                 log(f"  built {n}")
@@ -165,6 +171,9 @@ def ingest_football_data(con, cfg, only=None) -> int:
 
 
 def ingest_elo(con, cfg) -> int:
+    if not cfg["sources"].get("clubelo_enabled"):
+        log("clubelo: off (sources.clubelo_enabled)")
+        return 0
     try:
         rows = clubelo.ratings(now_utc().date().isoformat(), store.RAW, cfg)
     except FetchError as e:
@@ -175,6 +184,91 @@ def ingest_elo(con, cfg) -> int:
     return len(rows)
 
 
+def build_referees(con) -> int:
+    """The referees table from the officials on file: each referee's league (where most of his league matches
+    are) and the last match he took. ESPN names one official per match without a role; that one is the referee."""
+    con.execute("DELETE FROM referees")
+    rows = store.read(con, """SELECT o.name, f.league, COUNT(*) n, MAX(substr(o.date_utc, 1, 10)) last_date FROM officials o
+                              LEFT JOIN fixtures f ON f.match_id = o.match_id
+                              WHERE o.role IN ('referee', 'main referee', 'official') GROUP BY o.name, f.league""")
+    out = {}
+    for r in rows.sort_values("n").itertuples():
+        cur = out.setdefault(r.name, {"name": r.name, "league": None, "last_date": r.last_date})
+        cur["last_date"] = max(cur["last_date"], r.last_date)
+        if isinstance(r.league, str):
+            cur["league"] = r.league
+    return store.write(con, "referees", list(out.values()))
+
+
+def load_stadiums(con) -> None:
+    """Coordinates from the committed table into the stadiums table."""
+    for venue, r in geocode.read_table().items():
+        if r.get("lat"):
+            con.execute("UPDATE stadiums SET lat = ?, lon = ? WHERE venue = ?", [float(r["lat"]), float(r["lon"]), venue])
+    con.commit()
+
+
+def stadiums(con, cfg) -> dict:
+    """Look up coordinates for every venue a five-league club plays at (home or away, any competition) that has
+    none in data/stadiums.csv. Writes the table and loads it."""
+    table = geocode.read_table()
+    want = con.execute("""SELECT DISTINCT s.venue, s.city, s.country FROM stadiums s JOIN fixtures f ON f.venue = s.venue
+                          JOIN competitions c ON c.comp = f.comp WHERE c.kind != 'international'
+                          AND (f.home_id IN (SELECT club_id FROM clubs) OR f.away_id IN (SELECT club_id FROM clubs))""").fetchall()
+    tried = 0
+    for venue, city, country in want:
+        if table.get(venue, {}).get("lat"):
+            continue
+        got = geocode.locate(venue, city, country, store.RAW, cfg)
+        tried += 1
+        table[venue] = {"venue": venue, "city": city, "country": country, "lat": got[0] if got else None,
+                        "lon": got[1] if got else None, "geocoded_as": got[2] if got else "not found"}
+    geocode.write_table(list(table.values()))
+    load_stadiums(con)
+    have = [r for r in table.values() if r.get("lat")]
+    return {"venues_wanted": len(want), "looked_up_now": tried, "with_coordinates": len(have),
+            "not_found": sorted(v for v, r in table.items() if not r.get("lat")),
+            "to_look_over": sum(1 for r in have if str(r.get("geocoded_as", "")).startswith("check:"))}
+
+
+def context(con, cfg) -> dict:
+    """Phase 2: rebuild the context tables (schedule_spots, player_load, match_importance, manager_profile)."""
+    load_stadiums(con)
+    not_played = cfg["context"]["importance"]["states_not_played"]
+    fx = store.read(con, "SELECT * FROM fixtures WHERE date_utc IS NOT NULL")
+    fx = fx[~fx.state.isin(not_played)]
+    intl = set(cfg["competitions"].get("international", []))
+    club_fx = fx[~fx.comp.isin(intl)]
+    where = {r.venue: {"lat": r.lat, "lon": r.lon} for r in store.read(con, "SELECT venue, lat, lon FROM stadiums WHERE lat IS NOT NULL").itertuples()}
+    spots = schedule.build(club_fx, where, set(cfg["competitions"]["europe"]), cfg)
+    imp, params = importance.build(club_fx, cfg)
+    key = imp.set_index(["match_id", "club_id"]).importance.to_dict()
+    spots["importance"] = [key.get((m, c)) for m, c in zip(spots.match_id, spots.club_id)]
+    spots["prev_importance"] = [key.get((m, c)) for m, c in zip(spots.prev_match_id, spots.club_id)]
+    spots["next_importance"] = [key.get((m, c)) for m, c in zip(spots.next_match_id, spots.club_id)]
+    squads = store.read(con, "SELECT match_id, club_id, player_id, date_utc FROM lineups")
+    squads = squads[squads.match_id.isin(set(club_fx.match_id))]
+    played = store.read(con, "SELECT player_id, date_utc, minutes, started FROM player_match_stats WHERE source = 'espn'")
+    pl = load.build(squads, played, cfg)
+    names = dict(con.execute("SELECT home_id, home FROM fixtures").fetchall())
+    lineups = store.read(con, "SELECT match_id, club_id, player_id, starter FROM lineups")
+    changes = managers.xi_changes(lineups, spots)
+    prof = managers.build(changes, store.read(con, "SELECT match_id, club_id, minute FROM substitutions"), names,
+                          {v["espn"] for v in cfg["leagues"].values()}, managers.read_table(), cfg)
+    stamp = now_utc().isoformat(timespec="seconds")
+    for name, df in (("schedule_spots", spots), ("match_importance", imp), ("player_load", pl), ("manager_profile", prof)):
+        df.assign(built_at=stamp).to_sql(name, con, if_exists="replace", index=False)
+    con.execute("CREATE INDEX IF NOT EXISTS spots_match ON schedule_spots(match_id, club_id)")
+    con.execute("CREATE INDEX IF NOT EXISTS load_match ON player_load(match_id, player_id)")
+    con.commit()
+    out = {"schedule_spots": len(spots), "match_importance": len(imp), "player_load": len(pl), "manager_profile": len(prof),
+           "outcome_settings": params, "venues_without_coordinates": schedule.missing_venues(club_fx, where),
+           "managers_on_file": len(managers.read_table())}
+    (checks.OUT).mkdir(exist_ok=True)
+    (checks.OUT / "context_report.json").write_text(json.dumps(out, indent=1, default=str))
+    return out
+
+
 def nightly(con, cfg, only=None):
     setup(con, cfg)
     ingest_fixtures(con, cfg, only)
@@ -182,6 +276,8 @@ def nightly(con, cfg, only=None):
     ingest_understat(con, cfg, only)
     ingest_football_data(con, cfg, only)
     ingest_elo(con, cfg)
+    build_referees(con)
+    load_stadiums(con)
 
 
 def import_sheets(con, cfg, day: str) -> dict:
@@ -220,6 +316,12 @@ def main(argv):
             log(f"no sheets for {day} in {store.MANUAL / 'bet365'}")
     elif cmd == "check":
         log(checks.summary(checks.run(con, CONFIG)))
+    elif cmd == "stadiums":
+        out = stadiums(con, CONFIG)
+        log(json.dumps({k: (v if k != "not_found" else v[:40]) for k, v in out.items()}, indent=1, ensure_ascii=False))
+    elif cmd == "context":
+        out = context(con, CONFIG)
+        log(json.dumps({k: (v if k != "venues_without_coordinates" else f"{len(v)} venues") for k, v in out.items()}, indent=1))
     elif cmd == "status":
         status(con)
     else:

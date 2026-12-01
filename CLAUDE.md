@@ -144,7 +144,7 @@ NHL engine spec lives in `model/nhl/SPEC.md` (the spec calls this `godseye/nhl/`
 The soccer engine covers the Premier League, La Liga, Bundesliga, Serie A and Ligue 1. Its design is `model/soccer/SPEC.md` and its order of work is `model/soccer/BUILD_PLAN.md`: always read both, and the build plan's owner decisions, before any soccer work. Work one phase at a time and tick it in the build plan when its checks pass. The engine is standalone: never import from NFL, NBA or NHL model code; reuse only `model/common/`.
 
 - **Owner decisions (1 December 2026):** scorer and score-or-assist legs go on an SGP or their own slip as the algorithm decides; picks are set early, checked 90 minutes before kick-off, and finalised automatically when the official XI publishes; bet365 milestone rungs; lean budget (free sources, bet365 by hand-entered CSV, cost shown to the owner before anything paid); offsides as over/unders and milestone rungs 1, 2, 3; double chance and match total goals added; cups and Europe are intel only, no tickets on them.
-- Phase 1 (data foundation) is built. Nothing is published for soccer until the owner has seen a full matchday of Phase 6 slips.
+- Phase 1 (data foundation) and Phase 2 (context) are built and run on live data. Phase 3 is blocked until Understat is back up (it was down on 1 December 2026) and ClubElo can be reached; see Gaps in `model/soccer/README.md`. Nothing is published for soccer until the owner has seen a full matchday of Phase 6 slips.
 - If a data source cannot supply something the spec asks for, say so and list it in the README's Gaps. Do not substitute silently.
 
 ## NBA module: standing rules
