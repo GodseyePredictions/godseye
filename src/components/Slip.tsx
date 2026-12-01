@@ -97,10 +97,10 @@ export const american = (a: number | null | undefined) => (a == null || !Number.
 
 /**
  * A winning algorithm slip, as every Cashed slips tab shows it (NFL, NBA, NHL): the game and slip type, the date and
- * "n-leg cashed", every leg with a green check, the model's chance and the price, then the example stake and what it cashed.
+ * "n-leg cashed", every leg with a green check, the model's chance and the price, then the wager (an example amount) and what it cashed.
  */
 export function CashedSlip({
-  title, pills, legs, model, price, priceLabel = "Price", stake, stakeLabel = "Example stake", cashed,
+  title, pills, legs, model, price, priceLabel = "Price", stake, stakeLabel = "Wager", cashed,
 }: {
   title: string;
   /** Short tags, such as the date or week and the slip type. "n-leg cashed" is added after them. */
@@ -110,7 +110,7 @@ export function CashedSlip({
   price: string | null;
   priceLabel?: string;
   stake: string | null;
-  /** "Example stake" by default; the NHL tab says "Wager". */
+  /** "Wager" in every sport (owner, 30 November 2026). */
   stakeLabel?: string;
   cashed: string | null;
 }) {

@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/Logo";
 import { CashedSlip, Slip, american, pct } from "@/components/Slip";
-import { NHL_CASHED_WAGER, cashedReturn, dollars } from "@/lib/cashed";
+import { CASHED_WAGER_RANGE, cashedReturn, cashedWager, dollars } from "@/lib/cashed";
 import raw from "../../model/nhl/output/nhl_site.json";
 
 /* The NHL side of the console. It mirrors the NBA console's layout and reads the latest slate written by
@@ -277,7 +277,7 @@ function CashedTab() {
         <div>
           <h2>Cashed slips</h2>
           <p className="sub">
-            Winning NHL algorithm slips only. Losing slips are not shown here. Each slip is shown at a {dollars(NHL_CASHED_WAGER)} wager,
+            Winning NHL algorithm slips only. Losing slips are not shown here. Each slip is shown with an example wager between ${CASHED_WAGER_RANGE[0]} and ${CASHED_WAGER_RANGE[1]},
             cashed at the algorithm&apos;s fair price for the slip; a sportsbook&apos;s price would differ. These were test slips: the rungs were
             not checked at a book and no bet was placed.
           </p>
@@ -293,8 +293,8 @@ function CashedTab() {
             ))}
           </div>
           <p className="sub" style={{ marginTop: 10 }}>
-            Wagered {dollars(NHL_CASHED_WAGER * shown.length)} · Total cashed{" "}
-            {dollars(shown.reduce((a, c) => a + (cashedReturn(NHL_CASHED_WAGER, c.fair_price) ?? 0), 0))}
+            Wagered {dollars(shown.reduce((a, c) => a + cashedWager(c.id), 0))} · Total cashed{" "}
+            {dollars(shown.reduce((a, c) => a + (cashedReturn(cashedWager(c.id), c.fair_price) ?? 0), 0))}
           </p>
           <div className="gs-slips ge-set">
           {shown.map((c) => (
@@ -306,10 +306,9 @@ function CashedTab() {
               model={pct(c.chance, 1)}
               price={american(c.fair_price)}
               priceLabel="Fair price"
-              stake={dollars(NHL_CASHED_WAGER)}
-              stakeLabel="Wager"
+              stake={dollars(cashedWager(c.id))}
               cashed={(() => {
-                const r = cashedReturn(NHL_CASHED_WAGER, c.fair_price);
+                const r = cashedReturn(cashedWager(c.id), c.fair_price);
                 return r == null ? null : dollars(r);
               })()}
             />

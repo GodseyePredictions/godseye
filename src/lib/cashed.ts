@@ -1,11 +1,24 @@
 /**
- * What a winning slip returns on a fixed wager at the slip's American odds (stake included).
- * Used by the Cashed slips tabs, which show the algorithm's winning slips with a set wager.
+ * What a winning slip returns on a wager at the slip's American odds (stake included), and the example wager each
+ * cashed slip is shown at. Used by the Cashed slips tabs of every sport.
  */
 import { toDecimal } from "./odds.ts";
 
-/** The NHL Cashed slips tab shows every slip at this wager (owner, 25 November 2026). */
-export const NHL_CASHED_WAGER = 125;
+/** Every cashed slip is shown with a "Wager": a random example amount in this range, in dollars (owner, 27 and
+ *  30 November 2026). No bet was placed; each Cashed slips tab says so. */
+export const CASHED_WAGER_RANGE: [number, number] = [53, 112];
+
+/** A slip's example wager: random within the range, and always the same for the same slip, so a tab's totals do
+ *  not move from one build to the next. */
+export function cashedWager(seed: string, range: [number, number] = CASHED_WAGER_RANGE): number {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const [lo, hi] = range;
+  return lo + ((h >>> 0) % (hi - lo + 1));
+}
 
 export function cashedReturn(wager: number, american: number | null | undefined): number | null {
   if (american == null || !Number.isFinite(american) || Math.abs(american) < 100 || !(wager > 0)) return null;

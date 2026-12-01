@@ -131,9 +131,9 @@ export function OwnerDashboard() {
             <Tile label="Slips issued" value={String(nba.issued)} sub={nba.from && nba.to ? `${nba.from} to ${nba.to}` : undefined} />
             <Tile label="Cashed" value={String(nba.cashed)} sub={nba.hitRate == null ? undefined : `${(nba.hitRate * 100).toFixed(1)}% of slips`} />
             <Tile label="Lost" value={String(nba.lost)} />
-            <Tile label="Example stakes, net" value={signed(nba.exampleNet)} sub={`on ${usd(nba.exampleStaked)} staked`} />
+            <Tile label="Wagers, net" value={signed(nba.exampleNet)} sub={`on ${usd(nba.exampleStaked)} wagered`} />
           </div>
-          <p className="own-note">Stakes are the example stakes from the Cashed slips tab applied to every slip issued, not bets placed. The public site shows winning slips only.</p>
+          <p className="own-note">Wagers are the NBA engine's fixed example amounts applied to every slip issued, not bets placed. The public site shows winning slips only.</p>
         </>
       ) : (
         <p className="own-note">No graded record file was found.</p>
