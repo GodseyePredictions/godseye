@@ -140,6 +140,12 @@ call stays off slips (config flag) and is reported.
 
 ## [ ] Phase 6: match simulator and slips
 
+**Written and running, not ticked (1 December 2026).** The check "simulated single-leg rates match the Phase 5 models
+within 1 point" failed twice: shots legs come out 1.06 points under the model (shots on target are inside, at 0.79). The
+build stopped there, as the rule at the top of this plan says. Cause and the proposed fix are in the README's Phase 6
+section. Tests for every ticket rule pass. The first slate (2 December) is in `output/soccer_slate.json`: no match made a
+4-leg or 6-leg slip under the rules on DraftKings' ladders; the owner has not yet seen a full matchday of slips.
+
 Build `sim/match_sim.py`, `correlation.py`, `tickets.py`, `explain.py`, `slate.py`, and the timing in `run_daily.py`.
 
 - Time-sliced simulation (5-minute slices, 20,000 runs): rates react to score and players on the pitch, substitutions from

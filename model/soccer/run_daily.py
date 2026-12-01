@@ -7,6 +7,8 @@ Run from model/:
                                                    # football-data.co.uk team stats, ClubElo
     python3 -m soccer.run_daily nightly --league epl   # one league (and its cups and Europe)
     python3 -m soccer.run_daily sheet [DATE]       # import the day's hand-entered bet365 board(s) into the price archive
+    python3 -m soccer.run_daily prices             # listed prices for the coming matches (bet365 match markets, DraftKings ladders, via ESPN)
+    python3 -m soccer.run_daily slate [DATE]       # the day's slips: provisional until the official XI is posted, then final
     python3 -m soccer.run_daily check              # the phase 1 report: bake-off, fixture coverage, row counts, empty columns
     python3 -m soccer.run_daily stadiums           # coordinates for venues that have none (writes data/stadiums.csv)
     python3 -m soccer.run_daily context            # phase 2: rest and travel, player load, match importance, manager profiles
@@ -21,7 +23,7 @@ from common.http import FetchError
 from soccer import checks, store
 from soccer.config import CONFIG, all_slugs, league_of_slug
 from soccer.features import importance, load, managers, schedule
-from soccer.ingest import bet365_sheet, clubelo, espn, espn_plays, football_data, geocode, understat
+from soccer.ingest import bet365_sheet, clubelo, espn, espn_odds, espn_plays, football_data, geocode, understat
 
 
 def now_utc() -> datetime:
@@ -317,6 +319,23 @@ def nightly(con, cfg, only=None):
     load_stadiums(con)
 
 
+def ingest_prices(con, cfg, days: int | None = None) -> dict:
+    """Listed prices (bet365 match markets, DraftKings match markets and ladders, via ESPN) for every league match
+    kicking off in the next `days` days, into the insert-only price tables."""
+    days = cfg["slips"]["price_days_ahead"] if days is None else days
+    now, until = now_utc(), now_utc() + timedelta(days=days)
+    fx = store.read(con, "SELECT * FROM fixtures WHERE league IS NOT NULL AND state != 'final' ORDER BY date_utc")
+    fx = fx[(fx.date_utc > now.isoformat()[:16]) & (fx.date_utc <= until.isoformat()[:16])]
+    out = {"matches": 0, "odds_main": 0, "odds_props": 0, "no_prop_board": 0}
+    for r in fx.to_dict("records"):
+        got = espn_odds.match_rows(r, store.RAW, cfg)
+        out["matches"] += 1
+        out["odds_main"] += store.write(con, "odds_main", got["odds_main"])
+        out["odds_props"] += store.write(con, "odds_props", got["odds_props"])
+        out["no_prop_board"] += int(not got["odds_props"])
+    return out
+
+
 def import_sheets(con, cfg, day: str) -> dict:
     """Every data/manual/bet365/{day}*.csv into the price archive. Insert-only: re-importing a sheet adds nothing."""
     folder = store.MANUAL / "bet365"
@@ -353,6 +372,21 @@ def main(argv):
             log(f"no sheets for {day} in {store.MANUAL / 'bet365'}")
     elif cmd == "check":
         log(checks.summary(checks.run(con, CONFIG)))
+    elif cmd == "effects":
+        from soccer import slate
+        log(json.dumps(slate.fit_effects(con, CONFIG)["state"]))
+    elif cmd == "slate":
+        from soccer import slate
+        day = next((x for x in argv[1:] if not x.startswith("--")), None)
+        if "--no-refresh" not in argv:
+            ingest_fixtures(con, CONFIG)        # kick-off changes; cheap, the season lists are cached for six hours
+            log(json.dumps(ingest_prices(con, CONFIG)))
+        out = slate.run(con, CONFIG, day)
+        for g in out["games"]:
+            log(f"{g['label']} ({g.get('status')}): " + "; ".join(f"{t['title']} {t['chance']:.0%}" for t in g["tickets"]))
+        log("sim against the Phase 5 models: " + json.dumps(out.get("sim_check", {})))
+    elif cmd == "prices":
+        log(json.dumps(ingest_prices(con, CONFIG)))
     elif cmd == "plays":
         log(json.dumps(ingest_plays(con, CONFIG)))
     elif cmd == "stadiums":

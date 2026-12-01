@@ -4,7 +4,8 @@ A standalone engine for the Premier League, La Liga, Bundesliga, Serie A and Lig
 NBA or NHL code; only `model/common/` is shared. Design: `SPEC.md`. Order of work and owner decisions: `BUILD_PLAN.md`.
 
 **Built so far: Phases 1 to 5 (1 December 2026):** the data foundation, context, team strength with the score matrix,
-lineups and minutes, and the market models. No simulator and no slips yet.
+lineups and minutes, and the market models. **Phase 6 (simulator and slips) is written and runs but is not signed
+off:** one of its two checks misses by a hair, and the build stopped there as the plan requires (see Phase 6 below).
 
 Run everything from `model/`.
 
@@ -20,6 +21,9 @@ Run everything from `model/`.
     python3 -m soccer.backtest [--no-tune]              # phase 3: fit xG, tune the ratings, score them; writes output/backtest_report.json
     python3 -m soccer.backtest_lineups                  # phase 4: start chances, substitution curves, roles; writes output/lineups_report.json
     python3 -m soccer.backtest_props                    # phase 5: every market model, walk-forward; writes output/props_report.json
+    python3 -m soccer.run_daily effects                 # phase 6: how the score and the clock change rates, measured from the store
+    python3 -m soccer.run_daily prices                  # listed prices for the coming matches (bet365 match markets, DraftKings ladders, via ESPN)
+    python3 -m soccer.run_daily slate [DATE]            # the day's slips; writes output/soccer_slate.json and output/soccer_site.json
     python3 -m soccer.run_daily status
     python3 -m pytest soccer/tests
 
@@ -225,6 +229,58 @@ and 2026-27 to date. A starter is taken as known (the confirmed-XI gate); how lo
   Their backtest uses the referee ESPN named after the fact (7,612 starters had none on file).
 - **Offsides** are held to a 75% floor (spec) and stay off slips.
 - Which markets may go on slips is written to `output/markets_status.json` by this run and read by the slip builder.
+
+## Phase 6: match simulator and slips (`sim/match_sim.py`, `correlation.py`, `tickets.py`, `explain.py`, `slate.py`)
+
+**Status: built and running, not ticked.** The plan's check "simulated single-leg rates match the Phase 5 models within
+1 point" failed twice, so the build stopped (plan: stop when a check fails twice). Nothing is published.
+
+| Check | Result |
+| --- | --- |
+| Tests for every ticket rule | Pass (`tests/test_slips.py`) |
+| Simulated shots legs against the Phase 5 model (213 legs, 2 December slate) | Simulated 31.5%, model 32.6%: -1.06 points. **Outside 1 point.** |
+| Simulated shots-on-target legs (159 legs) | Simulated 17.2%, model 17.9%: -0.79 points. Inside. |
+
+**Why the shots gap is there.** The simulator lowers a side's shot rate while it is ahead (measured: about 15% fewer) and
+raises it while behind. A favourite spends most of a match ahead, so its simulated shots come out about 8% under its
+pre-match number (Liverpool v Sunderland: 16.8 simulated against 18.2), while the underdog's match. But a team's
+pre-match volume already includes the time it usually spends ahead, so the favourite is being marked down twice. The
+fix that follows from this: scale each side's rates so that its simulated full-match total equals its pre-match
+expectation for that match (a short pilot run measures the factor). It has not been applied, because the check had
+already failed twice.
+
+**What the simulator does.** 20,000 runs of 18 five-minute slices. Each run draws the XI (or uses the confirmed one);
+every player on the pitch shoots, is caught offside or is booked at rates that follow the score and the clock; a shot
+becomes a goal at his own rate, else may be on target; a goal may carry one assist; from half-time starters come off
+on their Phase 4 curves (reacting to the score and a booking) and bench players come on, five changes a side; a second
+booking or straight red leaves a side a man down. A slip's chance is the share of runs in which every leg hits.
+Measured from 5,842 league matches: a side one goal down shoots about 15% more than average and one goal up about 15%
+less; blowouts cool cards (two up: about a quarter fewer); corners barely move with the score.
+
+**The four steps and the ticket rules** (`tickets.py`): matchup mark from tonight's team volume against its usual (7%
+either way); weak off, neutral the highest listed rung at or above the floor, strong one listed rung higher if the model
+still gives it 66%; every leg a rung a book lists at its price; one slip is one book; at most one leg under 65%; a 4-leg
+and a 6-leg per match; the scorer on his own slip unless he clears the floor and lifts the slip; slips across matches.
+Slips are ranked by simulated chance alone. Every leg carries its breakdown from `explain.py`.
+
+**Prices** (`ingest/espn_odds.py`): bet365's match result, double chance and goal line, and DraftKings' match result,
+total and prop ladders, both through ESPN at no cost. bet365 props still need the hand-entered sheet; none is entered,
+so every prop leg below is a DraftKings rung and says so.
+
+**First slate, 2 December 2026 (10 matches, all provisional: no XI is confirmed until about an hour before kick-off):**
+
+- **No match produced a 4-leg or 6-leg same-game slip.** Between 0 and 5 legs per match cleared every rule at one book.
+  Three things thin the pool: before the XI is confirmed only players with an 80% chance to start are used (about 8 a
+  side); DraftKings' ladders start at 2+ for the players who shoot most, and 2+ rarely reaches 70%; and the whole away
+  side is marked weak when it visits a much stronger team.
+- **Seven scorer slips**, each the likeliest listed scorer among likely starters (21% to 36%).
+- **A 2-match slip** (4 legs, 44% to hit) and **a 3-match slip** (6 legs, 27%).
+- **The prices on floor legs are very short** (-625 to -2500). The 2-match slip pays about 1.39 for a 44% chance. The
+  rules pick legs by chance alone, as they must; the owner should see that floor rungs at these prices do not pay for
+  the risk.
+
+Not done in Phase 6: the corner, BTTS and card legs (no listed price whose side can be read, or no referee); an 8-leg
+slip; grading (Phase 7); anything on the site (Phase 8).
 
 ## Gaps
 

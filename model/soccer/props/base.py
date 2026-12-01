@@ -107,3 +107,19 @@ def share(pre: pd.DataFrame, stat: str, team_stat: str, prior: dict, prior_match
     k = prior_matches * team_per_match
     base = pre.group.map(prior).fillna(np.mean(list(prior.values())) if prior else 0.0).to_numpy(float)
     return (pre[f"pre_{stat}"].to_numpy(float) + k * base) / (pre[f"pre_team_{team_stat}"].to_numpy(float) + k)
+
+
+def current(rows: pd.DataFrame, half_life: float, as_of: str, full: float = 90.0) -> pd.DataFrame:
+    """Every player's history as it stands at `as_of`: the same decayed sums as `running`, counting every match that
+    kicked off before `as_of`. One row per player with `pre_*` columns, for pricing a match not yet played."""
+    rows = rows[rows.date_utc < as_of].sort_values(["date_utc", "match_id"])
+    now = (pd.Timestamp(as_of) - pd.Timestamp("2000-01-01", tz="UTC")).total_seconds() / 86400.0
+    t = (pd.to_datetime(rows.date_utc, utc=True) - pd.Timestamp("2000-01-01", tz="UTC")).dt.total_seconds().to_numpy() / 86400.0
+    w = 0.5 ** ((now - t) / half_life)
+    on = np.clip(rows.minutes.fillna(0).to_numpy(float) / full, 0, 1)
+    data = {"player_id": rows.player_id.to_numpy(), "pre_minutes": rows.minutes.fillna(0).to_numpy(float) * w, "pre_matches": w}
+    for s in STATS:
+        data[f"pre_{s}"] = rows[s].fillna(0).to_numpy(float) * w
+    for s in TEAM_STATS:
+        data[f"pre_team_{s}"] = rows[f"team_{s}"].fillna(0).to_numpy(float) * on * w
+    return pd.DataFrame(data).groupby("player_id", as_index=False).sum()

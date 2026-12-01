@@ -99,6 +99,7 @@ sources:
     football-data.co.uk: 1.0
     api.clubelo.com: 1.0
     nominatim.openstreetmap.org: 1.1   # its usage policy: at most one request a second
+    sports.core.api.espn.com: 0.3
   retries: 4
   schedule_max_age_sec: 21600     # current-season fixture lists are re-read after 6 hours
   recent_match_max_age_sec: 3600  # matches from the last two days may still be corrected
@@ -236,3 +237,37 @@ props:
     closeness_mid: 0.7
   tune_seasons: [2023, 2024]      # spreads are fitted on these
   test_seasons: [2025, 2026]      # and every market is judged on these
+
+# ---------------------------------------------------------------- Phase 6: match simulator and slips
+slips:
+  price_days_ahead: 3             # `prices` reads listed prices for matches kicking off within this many days
+  book_priority: [bet365, draftkings]     # bet365 (hand-entered sheet, or its match markets via ESPN) first, then DraftKings via ESPN
+  book_names: {bet365: bet365, draftkings: DraftKings}
+  one_book_per_slip: true         # a same-game slip can only be placed at one book
+  price_max_age_hours: 36         # a listed price older than this is not used
+  sizes: [4, 6]                   # slips per match (owner: a 4-leg and a 6-leg; 8 is optional)
+  optional_sizes: [8]
+  candidate_pool: 14              # the likeliest legs searched for each slip
+  max_legs_per_player: 2
+  max_legs_per_team_by_size: {}   # no cap: the best legs from either team, no forced one-sided story (owner)
+  scorer_slip_min_prob: 0.20      # the scorer on his own slip must have at least this chance; otherwise there is no scorer slip
+  soft_leg_below: 0.65            # owner: at most one leg under 65% on any slip
+  max_soft_legs: 1
+  strong_rung_min_prob: 0.66      # a strong matchup may take one listed rung higher if the model still gives it this (as the NFL rule)
+  min_slip_chance: {}             # no minimum joint chance is set; the slip shows its chance to hit and to miss
+  min_start_prob: 0.80            # before the XI is confirmed, a leg needs this chance to start (and is void if he does not)
+  pool_min_start_prob: 0.02       # players under this are left out of the simulated squad
+  matchup: {strong: 0.07, weak: 0.07}     # tonight's team volume this far above or below its usual: strong or weak
+  multi_game: [{games: 2, legs_each: 2}, {games: 3, legs_each: 2}]
+  match_markets_on_slips: [ml, double_chance, total_goals]   # priced from the score matrix, which passed its Phase 3 check
+sim:
+  runs: 20000
+  seed: 20261201
+  max_subs: 5
+  tempo_shape: 40.0               # match pace shared by both sides (gamma shape; 40 is a spread of about 16%)
+  player_shape: {shots: 40.0, offsides: 3.0}    # each player's own run-to-run spread, set with the tempo to match the fitted market spreads
+  team_shape: {corners: 16.0}
+  max_conversion: 0.6             # no player scores from more than this share of his shots
+  assisted_share: 0.70            # share of goals with an assist; overwritten from output/prop_models.json
+  straight_red_share: 0.03        # share of cards that are straight reds
+  ten_men_factor: 0.85            # a side a man down does this much of what it did
