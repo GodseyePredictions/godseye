@@ -95,7 +95,9 @@ def bins_table(p: np.ndarray, y: np.ndarray, edges) -> list[dict]:
             for iv, g in pd.DataFrame({"p": p, "y": y}).groupby(cut, observed=True)]
 
 
-def run(con, cfg) -> dict:
+def prepare(con, cfg) -> dict:
+    """Everything the lineup and minutes models are fitted on, built once: the pool rows, league starters and bench
+    players, their person-stretch rows, and the stretch midpoints."""
     lc, mc = cfg["lineups"], cfg["minutes"]
     ends, full, edges = mc["slices"], float(mc["match_minutes"]), cfg["backtest"]["bins"]
     inp = load_inputs(con, cfg)
@@ -118,6 +120,15 @@ def run(con, cfg) -> dict:
     first_half_off = starters[(starters.min_off < ends[0]) & (starters.sent_off == 0)].min_off
     mids = [round(float(first_half_off.mean()), 1) if len(first_half_off) else ends[0] / 2] + [(a + b) / 2 for a, b in zip(ends[:-1], ends[1:])]
 
+    return {"inp": inp, "frame": frame, "starters": starters, "bench": bench, "off_rows": off_rows, "on_rows": on_rows, "mids": mids,
+            "habit_avg": habit_avg, "ends": ends, "full": full}
+
+
+def run(con, cfg) -> dict:
+    lc, mc = cfg["lineups"], cfg["minutes"]
+    edges = cfg["backtest"]["bins"]
+    d = prepare(con, cfg)
+    inp, frame, starters, bench, off_rows, on_rows, mids, habit_avg, ends, full = (d[k] for k in ("inp", "frame", "starters", "bench", "off_rows", "on_rows", "mids", "habit_avg", "ends", "full"))
     report = {"test_seasons": lc["test_seasons"], "leagues": {}, "stretch_midpoints": mids}
     per = {k: {"xi": [], "base": [], "p": [], "y": [], "st_pred": [], "st_act": [], "fin_p": [], "fin_y": [], "on_p": [], "on_y": [],
                "on_pred": [], "on_act": [], "grp": {}} for k in cfg["leagues"]}

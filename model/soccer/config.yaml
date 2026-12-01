@@ -211,3 +211,28 @@ minutes:
 roles:
   window_days: 365                # shares and set-piece duties are read from the last year
   min_minutes: 270                # a player with fewer minutes than this in the window is marked thin
+
+# ---------------------------------------------------------------- Phase 5: market models
+props:
+  half_life_days: 240             # a player's past matches lose half their weight in this long
+  team_half_life_days: 365        # the same for a team's volumes (shots, corners, fouls, offsides)
+  team_prior_matches: 6.0
+  share_prior_matches: 4.0        # a player's share is shrunk as if he had been on for this many more matches at his position's share
+  sot_prior_shots: 12.0           # his on-target rate is shrunk as if he had taken this many more shots at his position's rate
+  team_per_match: {shots: 12.5, sot: 4.3, xg: 1.35, fouls: 12.0, offsides: 1.8}   # rough per-match team counts: they only size the shrinkage
+  xa_share_of_xg: 0.70            # share of a team's xG that comes from a shot someone set up; refitted by the backtest
+  size_grid: [0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 12, 20, 40]   # negative-binomial sizes searched per market
+  rungs: {shots: [1, 2, 3, 4], sot: [1, 2, 3], goals: [1], assists: [1], score_or_assist: [1], offsides: [1, 2, 3], cards: [1]}
+  floor: {default: 0.70, offsides: 0.75}   # owner: SGP legs at 70%+; offsides held to a higher floor (SPEC.md)
+  off_slip_gap: 0.04              # a market whose 70%+ legs hit more than this under the call stays off slips
+  min_floor_legs: 100             # fewer 70%+ legs than this in the backtest: not enough to judge, stays off slips
+  corner_lines: {team: [3.5, 4.5, 5.5], match: [8.5, 9.5, 10.5]}
+  cards:
+    prior_minutes: 900.0          # a player's card rate is shrunk as if he had played this much more at his position's rate
+    referee_prior_matches: 10.0
+    importance_weight: 0.15
+    importance_mid: 0.3
+    closeness_weight: 0.2         # closeness = 1 - |home win chance - away win chance|
+    closeness_mid: 0.7
+  tune_seasons: [2023, 2024]      # spreads are fitted on these
+  test_seasons: [2025, 2026]      # and every market is judged on these

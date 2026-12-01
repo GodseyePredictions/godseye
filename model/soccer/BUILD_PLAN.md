@@ -119,7 +119,11 @@ Build `lineups.py`, `minutes.py`.
 **Checks:** backtest predicted XI against actual (share of starters correctly called at 24 hours out) and predicted against
 actual minutes, per league.
 
-## [ ] Phase 5: market models
+## [x] Phase 5: market models (built 1 December 2026)
+
+Done: `python3 -m soccer.backtest_props`. Shots, shots on target and corners clear the 70%+ check (within a point of the
+call) and are on slips. Scorer, assist, score-or-assist, offsides and cards never reach their floor, so they are off SGPs
+(`output/markets_status.json`); cards also lack a referee source. Table in the README.
 
 Build `props/shots.py`, `props/sot.py`, `props/goals.py`, `props/assists.py`, `props/corners.py`, `props/cards.py`,
 `props/offsides.py`, in that order.

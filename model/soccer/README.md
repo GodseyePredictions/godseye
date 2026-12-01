@@ -3,8 +3,8 @@
 A standalone engine for the Premier League, La Liga, Bundesliga, Serie A and Ligue 1. It imports nothing from the NFL,
 NBA or NHL code; only `model/common/` is shared. Design: `SPEC.md`. Order of work and owner decisions: `BUILD_PLAN.md`.
 
-**Built so far: Phases 1 to 4 (1 December 2026):** the data foundation, context, team strength with the score matrix,
-and lineups and minutes. No market models and no slips yet.
+**Built so far: Phases 1 to 5 (1 December 2026):** the data foundation, context, team strength with the score matrix,
+lineups and minutes, and the market models. No simulator and no slips yet.
 
 Run everything from `model/`.
 
@@ -19,6 +19,7 @@ Run everything from `model/`.
     python3 -m soccer.run_daily plays                   # shots (with pitch position), fouls, corners, offsides from ESPN's commentary
     python3 -m soccer.backtest [--no-tune]              # phase 3: fit xG, tune the ratings, score them; writes output/backtest_report.json
     python3 -m soccer.backtest_lineups                  # phase 4: start chances, substitution curves, roles; writes output/lineups_report.json
+    python3 -m soccer.backtest_props                    # phase 5: every market model, walk-forward; writes output/props_report.json
     python3 -m soccer.run_daily status
     python3 -m pytest soccer/tests
 
@@ -193,6 +194,38 @@ quarter of starters, because it knows nothing about injuries or team news. Start
 high, and the bench model is off by about 5 points in Serie A (high) and the Bundesliga (low). This is why no slip leg
 is final until the official XI is in (Stage B).
 
+## Phase 5: market models (`props/`, `python3 -m soccer.backtest_props`)
+
+Every player market is the team's expected volume tonight, times the player's share of it while he is on the pitch, times
+how long he is expected to be on (his substitution curve). Team volumes come from the rating machinery run on counts
+(shots, corners, fouls, offsides) instead of xG. A player's share is shrunk toward his position's until he has played
+enough, and recent matches weigh more. Shots, shots on target, corners and offsides are negative binomial with a spread
+fitted per market; goals, assists and cards are Poisson. Scorer and assist come from xG and xA shares of the team's
+expected goals, never from recent goals.
+
+**Walk-forward check.** Spreads fitted on 2023-24 and 2024-25; every market judged on every league starter of 2025-26
+and 2026-27 to date. A starter is taken as known (the confirmed-XI gate); how long he plays is not.
+
+| Market | Legs priced | Floor | Legs at or above the floor | Model said | Hit | Gap (points) | On slips |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Player shots | 206668 | 70% | 17916 | 81.2% | 80.3% | -0.9 | yes |
+| Shots on target | 155001 | 70% | 703 | 75.1% | 74.4% | -0.7 | yes |
+| Offsides | 140913 | 75% | 0 | - | - | - | no |
+| Anytime scorer | 50455 | 70% | 0 | - | - | - | no |
+| Assist | 50455 | 70% | 0 | - | - | - | no |
+| To be carded | 44055 | 70% | 0 | - | - | - | no |
+| Score or assist | 50455 | 70% | 1 | 70.2% | 0.0% | - | no |
+| Corners (team and match lines) | 42246 | 70% | 4885 | 76.8% | 76.0% | -0.8 | yes |
+
+- **Shots, shots on target and corners clear the check** and may be SGP legs.
+- **Scorer, assist, score-or-assist, offsides and cards never reach their floor**: the model does not give any player a
+  70% chance to score. So they are never SGP legs; per the owner's decision a scorer leg that does not clear the floor
+  goes on its own slip. Across their whole range they are honest: scorer 0% to 10%: said 5%, hit 4% (32085); 10% to 20%: said 14%, hit 14% (11250); 20% to 30%: said 24%, hit 24% (5176); 30% to 40%: said 34%, hit 33% (1520); 40% to 50%: said 44%, hit 44% (356).
+- **Cards** also need a referee assigned before kick-off, which no source supplies, so no card leg can be built.
+  Their backtest uses the referee ESPN named after the fact (7,612 starters had none on file).
+- **Offsides** are held to a 75% floor (spec) and stay off slips.
+- Which markets may go on slips is written to `output/markets_status.json` by this run and read by the slip builder.
+
 ## Gaps
 
 From the first live run of every source, 1 December 2026. The Phase 1 check passes: 96 clubs with the right league
@@ -225,6 +258,8 @@ differs in at most 2 of 40 team counts per stat (shots 1, shots on target 0, cor
 - **Injuries: no source.** The start model sees an injured player only as "not in the last squad". **Suspensions:** a
   sending-off last time out is in the model; yellow-card bans are not, because each league's thresholds have not been
   checked against its rulebook. `suspensions` is empty.
+- **Cards: the direct duel is not modelled** (a full-back against an elite dribbler): the feed does not say who marks whom.
+  The derby flag is replaced by match importance and how close the two sides are.
 - **Not in the minutes or role models, because the feed does not carry them:** player age, touches in the box, and who
   actually takes corners (the role table uses corner deliveries that led to a shot). Role shares count every match a
   player appeared in over the last year, including for a previous club or his country.
