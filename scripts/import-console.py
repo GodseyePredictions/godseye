@@ -85,7 +85,7 @@ function renderScriptSGP(){""",
 js = patch(
     js,
     """<div class="row" style="margin:10px 0 6px">${t.ladder.map(x=>`<button class="btn ${x.n===4?"primary":""}" data-script-load="${gi}|ladder|${x.n}">${x.n}-leg · ${pct(x.p)} · fair ${am(x.p)}</button>`).join("")}</div>""",
-    """<div class="gs-slips ge-set">${t.ladder.map(x=>geSlip(`${x.n}-leg SGP`,gameLabel(g),x.legs,x.p,`data-script-load="${gi}|ladder|${x.n}"`)).join("")}</div>""",
+    """<div class="gs-slips ge-set">${t.ladder.map(x=>geSlip(`${x.core?"Core slip · ":""}${x.n}-leg SGP`,gameLabel(g),x.legs,x.p,`data-script-load="${gi}|ladder|${x.n}"`)).join("")}</div>""",
 )
 js = patch(
     js,

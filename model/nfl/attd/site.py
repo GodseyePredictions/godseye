@@ -378,6 +378,10 @@ SITE_JSON = OUT / "site" / "nfl_site.json"
 def write_site(season: int, week: int) -> Path:
     data = build_data(season, week)
     # Nothing reaches the web app unless it is well-formed and inside the ticket rules.
+    from .issue_rules import apply as issue_rules
+    trimmed = issue_rules(data)                    # core slip first, long tail stopped (owner, 1 Dec 2026)
+    if trimmed:
+        print("issue rules removed: " + "; ".join(trimmed[:20]) + (f" ... and {len(trimmed) - 20} more" if len(trimmed) > 20 else ""))
     from .site_check import check
     errors, warnings = check(data, season, week)
     for w in warnings:

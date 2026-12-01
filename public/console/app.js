@@ -321,7 +321,7 @@ function renderScriptSGP(){
   return S.map((t,gi)=>{const g=G[t.game]; const top=t.ladder[t.ladder.length-1];
     return `<section class="panel"><div class="section-head"><div><h2>${gameLabel(g)}</h2><div class="envline">${envPills(g)}</div></div></div>
       <div class="scriptbox"><div class="lbl">Game script</div>${t.notes.map(n=>`<div class="sub">${esc(n)}</div>`).join("")}${t.reads?`<div class="sub" style="color:var(--warn,#c80)">${t.reads==="consensus"?"Agreed slip: every leg is priced by the model and was cleared by at least 60% of that role against this defence this season.":"Matchup reads on for this game: legs are steered by how each role has done against this defence this season."} Probabilities are the model's.</div>`:""}</div>
-      <div class="gs-slips ge-set">${t.ladder.map(x=>geSlip(`${x.n}-leg SGP`,gameLabel(g),x.legs,x.p,`data-script-load="${gi}|ladder|${x.n}"`)).join("")}</div>
+      <div class="gs-slips ge-set">${t.ladder.map(x=>geSlip(`${x.core?"Core slip · ":""}${x.n}-leg SGP`,gameLabel(g),x.legs,x.p,`data-script-load="${gi}|ladder|${x.n}"`)).join("")}</div>
       <p class="sub">Each longer ticket extends the shorter one. Legs ranked by probability with script fit as the tiebreaker; ≤2 legs per player.</p>
       ${top?`<h3 class="ge-set-title">Leg by leg: why each one is on the ${top.n}-leg</h3>`+top.legs.map(legrow).join(""):""}
       <div class="gs-slips ge-set" style="margin-top:14px">
