@@ -78,10 +78,12 @@ Done: `python3 -m soccer.run_daily context` builds `schedule_spots`, `player_loa
 `manager_profile`. International minutes come from ESPN. Managers are a Gaps entry (`data/managers.csv` is empty).
 Team strength in the run-in simulation is points per game until Phase 3.
 
-## [ ] Phase 3: team strength and score matrix
+## [x] Phase 3: team strength and score matrix (built 1 December 2026)
 
-**Blocked, 1 December 2026.** Understat is down (no xG at all) and ClubElo cannot be reached from a cloud session. Both
-are this phase's inputs. Do not start until Understat answers; then run `nightly` first and confirm `shots` fills.
+**Built with two substitutions, on the owner's instruction to continue (1 December 2026), both recorded in the README:**
+Understat was down, so xG comes from the engine's own shot model fitted on ESPN's shot positions (`sim/xg.py`); ClubElo
+cannot be reached from a cloud session, so cross-league strength is the engine's own Elo (`sim/elo.py`). The check
+passed: every league's 70% calls hit within 3 points (table in the README and `output/backtest_report.json`).
 
 Build `sim/ratings.py`, `sim/score_matrix.py`.
 

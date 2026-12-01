@@ -21,7 +21,7 @@ from common.http import FetchError
 from soccer import checks, store
 from soccer.config import CONFIG, all_slugs, league_of_slug
 from soccer.features import importance, load, managers, schedule
-from soccer.ingest import bet365_sheet, clubelo, espn, football_data, geocode, understat
+from soccer.ingest import bet365_sheet, clubelo, espn, espn_plays, football_data, geocode, understat
 
 
 def now_utc() -> datetime:
@@ -117,6 +117,42 @@ def ingest_matches(con, cfg, workers=4, only=None) -> int:
             if n % 250 == 0:
                 log(f"  built {n}")
     return n
+
+
+def ingest_plays(con, cfg, workers=4) -> dict:
+    """Shots (with pitch position), fouls, corners and offsides from the commentary of every match that has squads
+    on file and no plays yet. Reads the summaries already fetched; a match ESPN wrote no commentary for adds nothing."""
+    done = set(store.read(con, "SELECT DISTINCT match_id FROM plays").match_id) | \
+        set(store.read(con, "SELECT match_id FROM plays_none").match_id)
+    fx = store.read(con, "SELECT * FROM fixtures WHERE state='final' AND match_id IN (SELECT DISTINCT match_id FROM lineups)")
+    todo = [r for r in fx.to_dict("records") if r["match_id"] not in done]
+    log(f"plays to read: {len(todo)} matches")
+    squads: dict = {}
+    for mid, club, pid, name in con.execute("SELECT match_id, club_id, player_id, name FROM lineups"):
+        squads.setdefault(mid, {}).setdefault(club, {})[espn_plays.norm(name)] = pid
+
+    def pull(r):
+        try:
+            return r, espn.summary(r["comp"], r["match_id"].split(":")[1], store.RAW, cfg)
+        except FetchError as e:
+            return r, e
+
+    notes, n_rows, n = {}, 0, 0
+    with ThreadPoolExecutor(workers) as ex:
+        for r, doc in ex.map(pull, todo):
+            if isinstance(doc, Exception):
+                continue
+            rows, bad = espn_plays.parse(doc, r, squads.get(r["match_id"], {}))
+            if rows:
+                n_rows += store.write(con, "plays", rows)
+            else:
+                store.write(con, "plays_none", [{"match_id": r["match_id"]}])
+            for k, v in bad.items():
+                notes[k] = notes.get(k, 0) + v
+            n += 1
+            if n % 2000 == 0:
+                log(f"  plays read for {n} matches")
+    return {"matches": n, "plays": n_rows, **notes}
 
 
 def ingest_understat(con, cfg, only=None) -> int:
@@ -273,6 +309,7 @@ def nightly(con, cfg, only=None):
     setup(con, cfg)
     ingest_fixtures(con, cfg, only)
     ingest_matches(con, cfg, only=only)
+    log("plays: " + json.dumps(ingest_plays(con, cfg)))
     ingest_understat(con, cfg, only)
     ingest_football_data(con, cfg, only)
     ingest_elo(con, cfg)
@@ -316,6 +353,8 @@ def main(argv):
             log(f"no sheets for {day} in {store.MANUAL / 'bet365'}")
     elif cmd == "check":
         log(checks.summary(checks.run(con, CONFIG)))
+    elif cmd == "plays":
+        log(json.dumps(ingest_plays(con, CONFIG)))
     elif cmd == "stadiums":
         out = stadiums(con, CONFIG)
         log(json.dumps({k: (v if k != "not_found" else v[:40]) for k, v in out.items()}, indent=1, ensure_ascii=False))

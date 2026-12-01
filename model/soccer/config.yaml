@@ -159,3 +159,39 @@ context:
       importance_by_round_ties: [[1, 1.0], [2, 0.9], [4, 0.8], [8, 0.65], [16, 0.5], [32, 0.4], [100000, 0.3]]   # [ties in the round, importance]
       second_leg_by_margin: [[0, 1.0], [1, 0.9], [2, 0.6], [100, 0.3]]   # [first-leg lead up to, factor]: three goals or more is a rotation match
       lower_division_factor: 0.6  # a cup tie against a club outside the five leagues
+
+# ---------------------------------------------------------------- Phase 3: team strength and score matrix
+xg:                               # the engine's own expected goals, fitted on ESPN's shot positions (sim/xg.py)
+  ridge: 1.0                      # small penalty that keeps the fit steady
+  min_shots_to_fit: 20000         # a season with fewer earlier shots than this is scored by a model fitted on itself, and marked
+  min_penalties: 50
+  penalty_fallback: 0.78
+  penalty_spot_m: 11.0            # the penalty spot: each coordinate format's length scale is set from it
+  pitch_length_m: 105.0           # used only when a format has too few penalties to set its scale
+  old_format_half_pitch_m: 52.5
+  pitch_width_m: 68.0
+ratings:
+  rounds: 12                      # passes of the attack and defence adjustment
+  promoted_min_clubs: 3           # promoted clubs on file needed before their average is used as a prior
+  max_goals: 10                   # the score matrix runs to this many goals a side
+  total_lines: [0.5, 1.5, 2.5, 3.5, 4.5]
+  rho_grid: [-0.2, -0.16, -0.12, -0.08, -0.04, 0.0, 0.04, 0.08, 0.12, 0.16, 0.2]
+  # Searched by the backtest on the tuning seasons; the best by log loss is written back under `chosen`.
+  grid:
+    half_life_days: [120, 180, 270, 365, 540]
+    prior_matches: [3.0, 6.0, 10.0]
+    goal_mix: [0.0, 0.2, 0.4]     # share of real goals mixed into xG
+  chosen: {half_life_days: 540, prior_matches: 3.0, goal_mix: 0.4}   # backtest, 1 December 2026 (each is the end of its grid: widen the grid next time)
+backtest:
+  tune_seasons: [2023, 2024]      # settings are chosen on these ...
+  test_seasons: [2025, 2026]      # ... and judged on these, which they never saw
+  min_club_matches: 3             # a match is scored only when both clubs have this many league matches on file that season or before
+  call_band: [0.65, 0.75]         # "the model's 70% calls"
+  call_tolerance: 0.03            # they must hit within this of the average call
+  bins: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0001]
+elo:                              # the engine's own cross-league rating (sim/elo.py)
+  start_top: 1500.0               # a club of the five leagues starts here
+  start_other: 1350.0             # any other club starts here
+  k: 20.0
+  home_edge: 60.0
+  margin_bonus: 0.5               # each goal of margin beyond the first adds this share of k

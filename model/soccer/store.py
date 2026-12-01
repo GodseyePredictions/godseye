@@ -71,6 +71,12 @@ CREATE TABLE IF NOT EXISTS shots (
   understat_player TEXT, xg REAL, result TEXT, situation TEXT, shot_type TEXT, x REAL, y REAL, assisted_by TEXT,
   date_utc TEXT, known_at TEXT);
 CREATE INDEX IF NOT EXISTS shots_match ON shots(understat_match);
+CREATE TABLE IF NOT EXISTS plays (
+  match_id TEXT, play_id TEXT, comp TEXT, period INTEGER, second INTEGER, minute REAL, kind TEXT, club_id TEXT,
+  player_id TEXT, player2_id TEXT, x REAL, y REAL, result TEXT, body TEXT, situation TEXT, assist TEXT,
+  date_utc TEXT, known_at TEXT, PRIMARY KEY (match_id, play_id));
+CREATE INDEX IF NOT EXISTS plays_kind ON plays(kind, date_utc);
+CREATE TABLE IF NOT EXISTS plays_none (match_id TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS suspensions (
   player_id TEXT, club_id TEXT, comp TEXT, reason TEXT, from_date TEXT, matches INTEGER, known_at TEXT,
   PRIMARY KEY (player_id, comp, from_date));
@@ -93,7 +99,7 @@ CREATE TABLE IF NOT EXISTS league_config (
 """
 
 TABLES = ("competitions", "seasons", "clubs", "club_aliases", "stadiums", "managers", "players", "referees", "fixtures",
-          "lineups", "substitutions", "match_events", "player_match_stats", "team_match_stats", "officials", "shots",
+          "lineups", "substitutions", "match_events", "plays", "player_match_stats", "team_match_stats", "officials", "shots",
           "suspensions", "elo", "odds_main", "odds_props", "settlement", "league_config")
 
 
