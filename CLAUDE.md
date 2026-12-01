@@ -39,6 +39,16 @@ From the retrospective on every slip graded from 11 to 30 November. These hold i
 - **The long tail stops.** A slip type that grades far under its call is stopped, or shown after the core slips. No slip the algorithm gives under 5% is issued, except one labelled lotto a day in each sport.
 - **Self-learning on slip legs.** Each engine corrects its probabilities from graded results, fitted on the legs that made issued slips: those are the legs the builder liked best, which is where over-calling shows. One shift per market, shrunk by sample size and capped. The raw probability is kept beside the corrected one, and every update is logged with a timestamp.
 
+### Moneyline picks and cross-sport slips (owner, 1 December 2026)
+
+- **Moneyline picks (NBA and NHL).** A moneyline pick is the side the sport's own game simulation gives the higher win chance, issued as a single when that chance clears the sport's bar (NHL 70%, NBA 75%; each sport's config) and a book lists the moneyline. Odds never choose the side. Every game's moneyline read (side, chance, listed price, and pick or why not) is shown on the sport's "Moneylines" view, whether or not it is a pick. The NFL algorithm issues no moneyline pick.
+- **Cross-sport slips** (`model/cross/build.py`; `cd model && python3 -m cross.build`). A cross-sport slip joins slips each sport's own algorithm has already issued. The joiner rates nothing and imports no sport's code.
+  - **Multi-SGP:** each sport's highest-chance core slip (its best 4-leg) joined, two sports and then three.
+  - **Moneyline:** each sport's highest-chance moneyline pick joined. It needs a pick in at least two sports; otherwise none is issued and the page says why.
+  - The chance is the parts' own chances multiplied, because games in different sports do not affect each other. The price is the parts' listed prices multiplied; each sport prices its legs at its own book, and the slip says which.
+  - Only games that have not started are used, a slip locks at its first start, and nothing under 5% is issued.
+  - They are shown on their own page (`/cross`, `src/components/CrossApp.tsx`), never under a sport. Every slip issued is logged in `model/output/cross_sport_ledger.json`, which is private.
+
 ### Staking
 
 - Users set a bankroll and a risk profile. Stakes are shown in units and dollars, e.g. "1.5u ($15)".
@@ -55,7 +65,7 @@ From the retrospective on every slip graded from 11 to 30 November. These hold i
 
 The published site is https://claude.ai/artifact/SZGmtu64mAZsvzS7y2Hbxw. Every publish, from any session, for any sport, must be the same site with the same design:
 
-- **One build.** Pull main, then `node scripts/build-preview.mjs <file>` and publish that file to that link. Never publish an older saved file, a patched copy, or a page built some other way.
+- **One build.** Pull main, then `node scripts/build-preview.mjs <file>` and publish that file to that link. When a sport's slate has changed since the last build, run `cd model && python3 -m cross.build` first and commit its output, so the cross-sport page joins the slips now issued. Never publish an older saved file, a patched copy, or a page built some other way.
 - **One home page.** The landing page (`src/app/(site)/page.tsx`) is always the home page, refreshed with the latest algorithm output.
 - **One look.** The Godseye branding, the dark ground, and white slips with red titles and black type (`src/styles/slip.css`, `src/components/Slip.tsx`). New screens reuse these; they do not bring their own styles.
 - **Tickets are set slips.** Every algorithm ticket is shown as a slip with its legs, its chance to hit and its chance to miss. A button that only loads the bet slip is not a ticket. In the NFL console use `geSlip` (added by `scripts/import-console.py`).
@@ -163,6 +173,8 @@ NHL engine spec lives in `model/nhl/SPEC.md` (the spec calls this `godseye/nhl/`
 - **Goalie check (owner, 28 November).** After each grade, `grade.goalie_check` compares, per team, the goalie the slips were built on and the last confirmed goalie with the real starter. It is logged in `output/nhl_goalie_check.json` and carried on each graded ticket.
 - **Core card and the 5% bar (owner, 1 December).** Each game's 4-leg is its core slip and is shown first: the site's NHL slips view opens on the core card (one 4-leg per game) and gives every game its own tab. No slip the model gives under 5% is issued (`tickets.min_chance`), except the day's one lotto ticket, which is labelled as a longshot. The self-learning fit uses only legs that made issued slips: the ledger it reads holds nothing else.
 - **bet365 ladders first (owner, 1 December).** Blocks and hits are the engine's best legs and the feed's books list few of them, so before a slate the owner is asked for bet365 ladder screenshots. A game they are sent for is built on that board alone (the 30 November rule above).
+- **Moneyline pick (owner, 1 December).** The side the simulation gives the higher win chance is issued as a single (`ml`) when that chance is 70% or better (`tickets.moneyline_min_prob`), a book lists it and both starting goalies are confirmed. It is logged, graded and calibrated like any slip. Every game's read is exported as `moneyline` for the site's Moneylines view; a pick held back for an unconfirmed goalie says so there and in the game's notes.
+- **The Odds API is metered (1 December).** One pull of a nine-game night costs about a quarter of the month's credits, and every refresh used to pull again. A pull is now reused for 12 hours (`sources.odds_api_reuse_sec`): later refreshes re-read goalies, lines, ESPN and the partner feed and keep the stored prices. `NHL_ODDS_API_FORCE=1` asks again.
 - All thresholds live in `model/nhl/config.yaml`.
 - If a data source cannot supply something the spec asks for, say so. Do not substitute silently.
 

@@ -52,6 +52,8 @@ type Player = {
   inout_notes: string;
   adjustments: string[];
 };
+/** The game's moneyline read (owner, 1 December): the side the engine's own simulation gives the higher win chance. */
+type Moneyline = { side: string; p: number; p_raw?: number; price: number | null; book?: string | null; pick: boolean; why?: string | null };
 type Three = { ours: number; market: number | null; blend: number };
 type Game = {
   id: string;
@@ -61,6 +63,7 @@ type Game = {
   preview: boolean;
   notes: string[];
   tickets: Ticket[];
+  moneyline?: Moneyline | null;
   singles: Leg[];
   players: Player[];
   availability: { name: string; status: string; reason: string | null }[];
@@ -99,7 +102,7 @@ const track = rawTrack as unknown as {
 };
 const BOOK = slate.book === "draftkings" ? "DraftKings" : slate.book === "bet365" ? "bet365" : "the book";
 
-const TABS = ["home", "sgp", "multi", "lotto", "strategy", "cashed", "advisor", "shot", "paste", "track", "board", "scripts", "avail", "model"] as const;
+const TABS = ["home", "sgp", "ml", "multi", "lotto", "strategy", "cashed", "advisor", "shot", "paste", "track", "board", "scripts", "avail", "model"] as const;
 type Tab = (typeof TABS)[number];
 
 const TICKET_NAMES: Record<string, string> = {
@@ -117,6 +120,7 @@ const TICKET_NAMES: Record<string, string> = {
   star_8: "Star 8-leg SGP",
   value_locks: "Locks parlay",
   lotto: "Lotto slip",
+  moneyline: "Moneyline",
   game_script: "Game-script SGP",
   double_double: "Double-double ticket",
 };
@@ -175,8 +179,11 @@ const reasons = (r: string | null | undefined) => (r ?? "").split(";").map((x) =
 /** One algorithm ticket, drawn as the Godseye slip: the same slip as on the landing page, NFL and NHL. */
 function TicketCard({ t, game, lock, when }: { t: Ticket; game: Game; lock?: boolean; when?: boolean }) {
   const kind = t.type.replace("preview_", "");
-  const notes: string[] = [`Multiplying the legs would say ${pct(t.naive, 1)}.`];
-  if (t.ev != null) notes.push(`Expected value at this price: ${signed(t.ev * 100)}%.`);
+  const single = kind === "moneyline";
+  const notes: string[] = single
+    ? ["The algorithm's own pick: the side its simulated games give the higher win chance. The price is not an input to the pick."]
+    : [`Multiplying the legs would say ${pct(t.naive, 1)}.`];
+  if (t.ev != null && !single) notes.push(`Expected value at this price: ${signed(t.ev * 100)}%.`);
   if (!game.preview && t.price_is_estimate) notes.push(`The price is ${BOOK}'s leg prices multiplied together. Its same-game price will be lower.`);
   if (!game.preview && t.ev != null && t.ev < 0) notes.push(`The model rates this below ${BOOK}'s price. On the first graded slate the book's prices were the more accurate.`);
   return (
@@ -398,7 +405,11 @@ const kindOf = (t: Ticket) => t.type.replace("preview_", "");
 const CORE_KINDS = ["props_4", "props_4b"];
 const NEXT_KINDS = ["props_4", "props_4b", "star_6", "star_8"];
 const REST_KINDS = ["props_6", "props_8", "band_up6", "band_safe6", "band_real6", "game_script", "double_double"];
-const tiersOf = (g: Game) => tierSlips(g.tickets, kindOf, (t) => t.joint, CORE_KINDS, NEXT_KINDS, REST_KINDS);
+const isMl = (t: Ticket) => kindOf(t) === "moneyline";
+const tiersOf = (g: Game) => tierSlips(g.tickets.filter((t) => !isMl(t)), kindOf, (t) => t.joint, CORE_KINDS, NEXT_KINDS, REST_KINDS);
+/** The read for the board. Until the engine's own line is in the output, the side and chance come from its game card. */
+const moneylineOf = (g: Game): Moneyline =>
+  g.moneyline ?? { side: g.card.win_prob_home >= 0.5 ? g.home : g.away, p: Math.max(g.card.win_prob_home, 1 - g.card.win_prob_home), price: null, pick: false };
 const matchup = (g: Game) => `${g.away} @ ${g.home}`;
 const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
 
@@ -445,6 +456,16 @@ function GameSlips({ g, base, tabs }: { g: Game; base: string; tabs: GameTab[] }
               <h3 className="ge-set-title">More slips for this game</h3>
               <div className="gs-slips ge-set">
                 {next.map((t) => (
+                  <TicketCard t={t} game={g} key={t.id} />
+                ))}
+              </div>
+            </>
+          )}
+          {g.tickets.some(isMl) && (
+            <>
+              <h3 className="ge-set-title">Moneyline</h3>
+              <div className="gs-slips ge-set">
+                {g.tickets.filter(isMl).map((t) => (
                   <TicketCard t={t} game={g} key={t.id} />
                 ))}
               </div>
@@ -539,6 +560,71 @@ function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
         </section>
       )}
       {open ? <GameSlips g={open} base={base} tabs={tabs} key={open.id} /> : <CoreCard />}
+    </>
+  );
+}
+
+/** Moneylines (owner, 1 December): the picks that clear the bar as slips, then every game's read on one board. */
+function MoneylineTab() {
+  const picks = slate.games.flatMap((g) => g.tickets.filter(isMl).map((t) => ({ g, t })));
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Moneyline picks</h2>
+            <p className="sub">
+              The side the algorithm&apos;s own simulated games give the higher win chance, issued as a single when that chance clears the bar. Odds never
+              choose the side.
+            </p>
+          </div>
+        </div>
+        {picks.length ? (
+          <div className="gs-slips ge-set">
+            {picks.map(({ g, t }) => (
+              <TicketCard t={t} game={g} when key={t.id} />
+            ))}
+          </div>
+        ) : (
+          <p className="empty">No moneyline pick tonight: no side clears the bar.</p>
+        )}
+      </section>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Moneyline board</h2>
+            <p className="sub">Every game: the algorithm&apos;s side, its win chance and the price {BOOK} lists for it.</p>
+          </div>
+        </div>
+        <div className="scroll">
+          <table className="tbl">
+            <thead>
+              <tr>
+                {["Game", "Tip", "Algorithm's side", "Win chance", "Listed", "Status"].map((h) => (
+                  <th key={h}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {slate.games.map((g) => {
+                const m = moneylineOf(g);
+                return (
+                  <tr key={g.id}>
+                    <td>
+                      <b>{matchup(g)}</b>
+                    </td>
+                    <td>{tipTime(g.tip_utc)}</td>
+                    <td>{m.side}</td>
+                    <td className="num">{pct(m.p, 1)}</td>
+                    <td className="num">{m.price == null ? "not listed" : `${BOOK} ${american(m.price)}`}</td>
+                    <td>{m.pick ? <span className="pill good">Pick</span> : "under the bar a moneyline pick needs"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </>
   );
 }
@@ -1249,6 +1335,7 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
   const all: [Tab, string, string, string?][] = [
     ["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
     ["sgp", "Game SGPs", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "Picks"],
+    ["ml", "Moneylines", "M4 18l5-6 4 3 7-9M15 6h5v5"],
     ["multi", "Multi-game slips", "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"],
     ["lotto", "Lotto ticket", "M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM10 8v10"],
     ["strategy", "Bankroll Strategy", "M4 19h16M6 16V8M11 16V5M16 16v-6"],
@@ -1283,6 +1370,7 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
               NBA
             </a>
             <a href="/nhl">NHL</a>
+            <a href="/cross">Cross</a>
           </nav>
           <span className="livechip">
             <i></i> Model-only, no media picks
@@ -1304,6 +1392,7 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
         <div style={{ minWidth: 0 }}>
           {tab === "home" && <HomeTab prefix={prefix} />}
           {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
+          {tab === "ml" && <MoneylineTab />}
           {tab === "multi" && <MultiTab />}
           {tab === "lotto" && <LottoTab />}
           {tab === "strategy" && <StrategyTab />}

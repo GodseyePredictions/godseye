@@ -32,6 +32,8 @@ sources:
   odds_regions: us,us2,uk,eu,au
   odds_books: [fanduel, betmgm, draftkings]   # in order of preference. bet365 is not in The Odds API's NHL feed. DraftKings only through
                                   # ESPN while The Odds API key has no credits (owner, 28 November; on 24 November it was "not DraftKings")
+  odds_api_reuse_sec: 43200       # 1 December 2026: The Odds API is metered (a pull of a 9-game night costs about a quarter of the
+                                  # month's credits), so one pull is reused for 12 hours; goalies, lines and the free feeds still refresh
   espn_props: true                # read DraftKings milestone ladders from ESPN's odds API (ingest/espn_odds.py)
   espn_props_max_age_sec: 600
   hand_board_only: true           # owner, 30 November: a game with a hand-entered bet365 board is built on that board alone (one book per slip)
@@ -197,6 +199,8 @@ tickets:
   totals_on_slips: false          # owner, 28 November: totals stay off every slip until a backtest shows skill over the base rate
   plus_spread_min_prob: {1.5: 0.80}   # owner, 28 November: +1.5 legs ran 64% against a 77% call; they need 80%+
   closer_min_prob: 0.70          # the closer is the listed moneyline or puck line the model rates most likely, at 70%+ (odds never pick it)
+  moneyline_min_prob: 0.70       # owner, 1 December 2026: a moneyline pick is the side the model gives 70%+ to win, as a single;
+                                 # every game's moneyline read goes on the site's board whether or not it is a pick
   closer_spreads: [1.5]           # the closer is a moneyline or the standard puck line, never an alternate
   closer_markets: [ml, spread]    # totals are left out: in backtest the model's totals did not beat the base rate
   paper_ladders:                  # used only when no book ladder is in hand; legs are marked "rung not verified"

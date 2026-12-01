@@ -205,6 +205,14 @@ def nightly(con, cfg, force: bool = False):
 
 
 # ------------------------------------------------------------------ game day
+def api_pull_due(last_known_at: str | None, now: datetime, reuse_sec: float) -> bool:
+    """True when The Odds API should be asked again: never pulled for these games, or the last pull is older than
+    `reuse_sec`."""
+    if not last_known_at or not reuse_sec:
+        return True
+    return (now - datetime.fromisoformat(last_known_at.replace("Z", "+00:00"))).total_seconds() >= reuse_sec
+
+
 def gameday(con, cfg, date_et: str | None = None) -> dict:
     """Goalies, lines and PP units, referees, odds and ladders for one date. Returns what is confirmed."""
     date_et = date_et or today_et()
@@ -239,7 +247,14 @@ def gameday(con, cfg, date_et: str | None = None) -> dict:
         report["notes"].append(f"referee assignments not read: {e}")
     prices, rejected = [], []
     key = os.environ.get(cfg["sources"]["odds_api_key_env"])
-    if key or cfg["sources"].get("odds_via_proxy"):
+    # The Odds API is a metered feed, and a pull costs credits for every game. Prices only confirm a rung is listed and
+    # say what it pays (odds never make a pick), so a pull is reused for `sources.odds_api_reuse_sec`: later refreshes
+    # re-read goalies, lines and the free feeds, and keep the prices already stored. NHL_ODDS_API_FORCE=1 asks again.
+    gids = [r["game_id"] for r in games]
+    last = con.execute(f"SELECT MAX(known_at) FROM odds WHERE source = 'the-odds-api' AND game_id IN ({','.join('?' * len(gids))})", gids).fetchone()[0]
+    if not api_pull_due(last, now_utc(), cfg["sources"].get("odds_api_reuse_sec", 0)) and not os.environ.get("NHL_ODDS_API_FORCE"):
+        report["notes"].append(f"The Odds API not asked again: the pull of {last} is reused (metered feed; prices only confirm a rung and say what it pays)")
+    elif key or cfg["sources"].get("odds_via_proxy"):
         try:
             tag = now_utc().strftime("%Y%m%dT%H%M")
             wanted = {(r["away"], r["home"]) for r in games}

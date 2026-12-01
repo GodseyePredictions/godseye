@@ -47,6 +47,8 @@ type Game = {
   game_lines: { book: string; market: string; side: string; line: number; price: number; model_prob: number; implied_prob: number; edge: number; tier: string | null }[];
   saves: Record<string, { name: string | null; expected: number | null; pull_prob: number | null }>;
   tickets: Ticket[];
+  /** The game's moneyline read (owner, 1 December): the side the model gives the higher win chance, pick or not. */
+  moneyline?: { side: string; p: number; p_raw: number; price: number | null; book: string | null; pick: boolean; status: string } | null;
   removed_count: number;
   projections: Projection[];
 };
@@ -56,7 +58,7 @@ type Slate = {
 };
 
 const slate = raw as unknown as Slate;
-const TABS = ["home", "sgp", "multi", "cashed", "board", "model"] as const;
+const TABS = ["home", "sgp", "ml", "multi", "cashed", "board", "model"] as const;
 type Tab = (typeof TABS)[number];
 
 function subscribeHash(cb: () => void) {
@@ -77,9 +79,12 @@ function Icon({ d }: { d: string }) {
   );
 }
 
+const BOOKS: Record<string, string> = { fanduel: "FanDuel", betmgm: "BetMGM", draftkings: "DraftKings", bet365: "bet365" };
+const bookName = (b: string | null | undefined) => (b ? BOOKS[b.toLowerCase()] ?? b : "book");
+
 function legSub(l: Leg) {
   const m = l.matchup ? ` · ${l.matchup} matchup` : "";
-  return l.price == null ? `model ${pct(l.prob)}${m} · no listed price` : `model ${pct(l.prob)}${m} · ${l.book ?? "book"} ${american(l.price)}`;
+  return l.price == null ? `model ${pct(l.prob)}${m} · no listed price` : `model ${pct(l.prob)}${m} · ${bookName(l.book)} ${american(l.price)}`;
 }
 
 function TicketSlip({ t, g }: { t: Ticket; g: Game }) {
@@ -121,8 +126,10 @@ function TicketSlip({ t, g }: { t: Ticket; g: Game }) {
       }
       note={
         t.kind === "closer"
-          ? `The algorithm's own pick: the listed line it rates most likely. ${t.book ?? "The book"} lists it at ${american(t.legs[0].price)}; the price is not an input to the pick.`
-          : undefined
+          ? `The algorithm's own pick: the listed line it rates most likely. ${t.book ? bookName(t.book) : "The book"} lists it at ${american(t.legs[0].price)}; the price is not an input to the pick.`
+          : t.kind === "ml"
+            ? `The algorithm's own pick: the side its simulated games give the higher win chance. ${t.book ? bookName(t.book) : "The book"} lists it at ${american(t.legs[0].price)}; the price is not an input to the pick.`
+            : undefined
       }
     />
   );
@@ -160,7 +167,7 @@ function GameHead({ g }: { g: Game }) {
 
 /* Slips by game (owner, 1 December 2026). The core card is one slip per game, its 4-leg. On a game's own tab the
    4-leg comes first, then the 6-leg and 8-leg, then the game-line pick and the scorer slip. */
-const tiersOf = (g: Game) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4"], ["sgp6", "sgp8"], ["closer", "atg"]);
+const tiersOf = (g: Game) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4"], ["sgp6", "sgp8"], ["ml", "closer", "atg"]);
 const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
 
 function SlipSet({ title, sub, tickets, g }: { title: string; sub?: string; tickets: Ticket[]; g: Game }) {
@@ -249,6 +256,76 @@ function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
       </section>
       {slate.prop_prices_unavailable && <PricesUnavailable />}
       {open ? <GamePanel g={open} base={base} tabs={tabs} key={open.id} /> : <CoreCard />}
+    </>
+  );
+}
+
+/** Moneylines (owner, 1 December): the picks that clear the bar as slips, then every game's read on one board. */
+function MoneylineTab() {
+  const picks = slate.games.flatMap((g) => g.tickets.filter((t) => t.kind === "ml").map((t) => ({ g, t })));
+  const rows = slate.games.filter((g) => g.moneyline);
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Moneyline picks</h2>
+            <p className="sub">
+              The side the algorithm&apos;s own simulated games give the higher win chance, issued as a single when that chance clears the bar and both
+              starting goalies are confirmed. Odds never choose the side.
+            </p>
+          </div>
+        </div>
+        {picks.length ? (
+          <div className="nba-tickets">
+            {picks.map(({ g, t }) => (
+              <TicketSlip t={t} g={g} key={t.id} />
+            ))}
+          </div>
+        ) : (
+          <p className="sub">No moneyline pick right now: no side clears the bar on confirmed goalies.</p>
+        )}
+      </section>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Moneyline board</h2>
+            <p className="sub">Every game: the algorithm&apos;s side, its win chance and the price a book lists for it.</p>
+          </div>
+        </div>
+        <div className="scroll">
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th>Game</th>
+                <th>Puck drop</th>
+                <th>Algorithm&apos;s side</th>
+                <th>Win chance</th>
+                <th>Listed</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((g) => {
+                const m = g.moneyline!;
+                return (
+                  <tr key={g.id}>
+                    <td>
+                      <b>{g.label}</b>
+                    </td>
+                    <td>{dropTime(g.start_utc)}</td>
+                    <td>{m.side}</td>
+                    <td className="num">{pct(m.p, 1)}</td>
+                    <td className="num">{m.price == null ? "not listed" : `${bookName(m.book)} ${american(m.price)}`}</td>
+                    <td>{m.pick ? <span className="pill good">Pick</span> : m.status}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {rows.length === 0 && <p className="sub">No moneyline read yet for this slate.</p>}
+      </section>
     </>
   );
 }
@@ -545,6 +622,7 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
   const nav: [Tab, string, string][] = [
     ["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
     ["sgp", "Game slips", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"],
+    ["ml", "Moneylines", "M4 18l5-6 4 3 7-9M15 6h5v5"],
     ["multi", "Multi-game & lotto", "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"],
     ["cashed", "Cashed slips", "M5 12l4 4 10-10M4 20h16"],
     ["board", "Projection board", "M4 6h16M4 12h16M4 18h10"],
@@ -568,6 +646,7 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
             <a href="/nhl" aria-current="page">
               NHL
             </a>
+            <a href="/cross">Cross</a>
           </nav>
           <span className="livechip">
             <i></i> Model-only, no media picks
@@ -586,6 +665,7 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
         <div style={{ minWidth: 0 }}>
           {tab === "home" && <HomeTab prefix={prefix} />}
           {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
+          {tab === "ml" && <MoneylineTab />}
           {tab === "multi" && <MultiTab />}
           {tab === "cashed" && <CashedTab />}
           {tab === "board" && <BoardTab />}

@@ -126,6 +126,7 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
                      "regulation": {home: fair(("ml3", home, 0.0)), "draw": fair(("ml3", "draw", 0.0)), away: fair(("ml3", away, 0.0))}},
             "game_lines": lines_priced,
             "goalies": {t: {k: v for k, v in PS.goalies[t].items() if k not in ("saves", "pulled")} for t in (home, away)},
+            "moneyline": T.get("moneyline"),
             "tickets": T["tickets"], "pool": T["pool"], "removed": T["removed"][:60], "removed_count": len(T["removed"]),
             "notes": G["notes"] + T.get("notes", []), "projections": sorted(proj, key=lambda x: -x["toi_min"]),
             "paper": paper, "sims": S.n, "gates_ok": bool(gates_ok), "preview": bool(cfg["gates"].get("preview")),
@@ -153,6 +154,7 @@ def site_export(slate: dict, cfg) -> dict:
                            for l in g["game_lines"]],
             "saves": {t: {"name": v.get("name"), "expected": v.get("expected_saves"), "pull_prob": v.get("pull_prob")}
                       for t, v in g["goalies"].items()},
+            "moneyline": g.get("moneyline"),
             "tickets": [{"id": t["id"], "kind": t["kind"], "title": t["title"], "chance": t["chance"], "miss": t["miss"],
                          "book_price": t.get("book_price"), "lift": t["lift"], "priced": t["priced"], "rungs_verified": t["rungs_verified"],
                          "edge": t.get("edge"), "book": t.get("book"), "kelly_stake": t.get("kelly_stake"),
@@ -260,6 +262,11 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     fresh = {t["id"] for t, *_ in entries}
     for tid in [i for i, t in by_id.items() if t.get("game_id") in reissued and i not in fresh and not t.get("graded")]:
         del by_id[tid]                                            # a slip this run no longer issues for an open game is withdrawn
+    # the same for the slips across games (2-game, 3-game, lotto): one this run no longer issues, whose first game has not
+    # started, is withdrawn too, so the ledger never grades a slip the site stopped showing
+    for tid in [i for i, t in by_id.items() if t.get("game_ids") and str(i).startswith(date_et) and i not in fresh and not t.get("graded")
+                and t["start_utc"].replace("Z", "+00:00") > as_of]:
+        del by_id[tid]
     for t, paper, late, is_early in entries:
         old = by_id.get(t["id"])
         if old and (old.get("graded") or old["start_utc"].replace("Z", "+00:00") <= as_of):

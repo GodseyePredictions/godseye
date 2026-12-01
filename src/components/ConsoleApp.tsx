@@ -140,6 +140,7 @@ export default function ConsoleApp({ eyeSrc, homeHref }: { eyeSrc?: string; home
             </a>
             <a href="/nba">NBA</a>
             <a href="/nhl">NHL</a>
+            <a href="/cross">Cross</a>
           </nav>
           <span className="livechip">
             <i></i> Model-only, no media picks

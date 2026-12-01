@@ -551,9 +551,15 @@ def test_a_reissued_game_withdraws_slips_it_no_longer_issues(tmp_path, monkeypat
     (tmp_path / "LEDGER.json").write_text(json.dumps({"tickets": [stale]}))
     cfg["sim"]["n_sims"] = 400
     cfg["props"]["min_toi_sec"] = 60
+    # a lotto an earlier run issued, which this run does not issue: withdrawn if its first game is still to come, kept if it has started
+    open_lotto = {"id": f"{g[1]}-lotto", "kind": "lotto", "game_ids": [g[0]], "start_utc": g[2], "made_at": "x", "graded": False, "legs": []}
+    under_way = {"id": f"{g[1]}-multi2", "kind": "multi2", "game_ids": [g[0]], "start_utc": "2026-10-23T11:00:00Z", "made_at": "x", "graded": False, "legs": []}
+    (tmp_path / "LEDGER.json").write_text(json.dumps({"tickets": [stale, open_lotto, under_way]}))
     slate.run(db, cfg, g[1], as_of="2026-10-23T12:00:00+00:00")
     ids = {t["id"] for t in json.loads((tmp_path / "LEDGER.json").read_text())["tickets"]}
     assert stale["id"] not in ids
+    issued = {t["id"] for t in json.loads((tmp_path / "SLATE.json").read_text())["multi"]}
+    assert (open_lotto["id"] in ids) == (open_lotto["id"] in issued) and under_way["id"] in ids
 
 
 def test_latest_prices_keep_each_line_across_pulls(db):
@@ -712,3 +718,51 @@ def test_no_slip_under_the_chance_bar_except_the_lotto(world):
     games = [{"game_id": i, "label": f"G{i}", "legs": usual["legs"], "multi_part": usual["multi_part"], "gates_ok": True} for i in range(3)]
     assert [t["kind"] for t in tickets.multi_game(games, cfg)] == ["multi2", "multi3"]
     assert tickets.multi_game(games, {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999}}) == []
+
+
+def test_moneyline_pick_is_the_models_side_at_the_bar_and_the_price_never_chooses(world):
+    """Owner, 1 December: a moneyline pick is the side the model gives the higher win chance, as a single, when it clears
+    `tickets.moneyline_min_prob`, a book lists it and both goalies are confirmed. Every game gets the read for the board."""
+    S, PS, cfg = world["S"], world["PS"], world["cfg"]
+    assert cfg["tickets"]["moneyline_min_prob"] == 0.70
+    summ = {**game_sim.summary(S, cfg), "blowout_flag": False}
+    p = {t: float(game_sim.hits_for(S, "ml", t, 0.0).mean()) for t in (S.home, S.away)}
+    fav, dog = max(p, key=p.get), min(p, key=p.get)
+    low = {**cfg, "tickets": {**cfg["tickets"], "moneyline_min_prob": p[fav] - 0.01}}       # a bar the favourite clears
+    for fav_price, dog_price in ((-150.0, +130.0), (+400.0, -600.0)):                       # the prices change nothing about the side
+        rows = [{"market": "ml", "player_name": fav, "side": "team", "line": 0.0, "price": fav_price, "book": "fanduel"},
+                {"market": "ml", "player_name": dog, "side": "team", "line": 0.0, "price": dog_price, "book": "fanduel"}]
+        out = tickets.build(PS, S, open_gates(), {}, rows, summ, [], low)
+        assert out["moneyline"] == {"side": fav, "p": round(p[fav], 4), "p_raw": round(p[fav], 4), "price": fav_price, "book": "fanduel",
+                                    "pick": True, "status": "pick"}
+        ml = [t for t in out["tickets"] if t["kind"] == "ml"]
+        assert len(ml) == 1 and ml[0]["title"] == "Moneyline" and ml[0]["chance"] == pytest.approx(p[fav], abs=1e-4)
+        assert [(l["label"], l["market"], l["price"]) for l in ml[0]["legs"]] == [(f"{fav} moneyline", "ml", fav_price)]
+        assert ml[0]["rungs_verified"] and ml[0]["priced"] and ml[0]["book_price"] == pytest.approx(fav_price, abs=1)
+    # under the bar: the read is still there for the board, but no pick is issued
+    high = {**cfg, "tickets": {**cfg["tickets"], "moneyline_min_prob": p[fav] + 0.01}}
+    out = tickets.build(PS, S, open_gates(), {}, rows, summ, [], high)
+    assert out["moneyline"]["side"] == fav and not out["moneyline"]["pick"] and "under the" in out["moneyline"]["status"]
+    assert not any(t["kind"] == "ml" for t in out["tickets"])
+    # a goalie not confirmed: the read stays, the pick is withheld and the game's notes say so
+    shut = open_gates(); shut["goalies_ok"] = False
+    out = tickets.build(PS, S, shut, {}, rows, summ, [], low)
+    assert out["moneyline"]["side"] == fav and out["moneyline"]["price"] == rows[0]["price"] and not out["moneyline"]["pick"]
+    assert "withheld" in out["moneyline"]["status"] and any("moneyline pick" in n and "withheld" in n for n in out["notes"])
+    assert not any(t["kind"] == "ml" for t in out["tickets"])
+    # no listed moneyline: nothing is issued, and the board says why
+    out = tickets.build(PS, S, open_gates(), {}, [], summ, [], low)
+    assert out["moneyline"]["side"] == fav and out["moneyline"]["price"] is None and out["moneyline"]["status"] == "no listed price"
+    assert not any(t["kind"] == "ml" for t in out["tickets"])
+
+
+def test_the_metered_odds_feed_is_reused_between_refreshes(cfg):
+    """A pull of The Odds API is reused for `sources.odds_api_reuse_sec`; goalies, lines and the free feeds still refresh."""
+    from datetime import datetime, timezone
+    from nhl.run_daily import api_pull_due
+    now = datetime(2026, 12, 1, 23, 0, tzinfo=timezone.utc)
+    assert cfg["sources"]["odds_api_reuse_sec"] == 43200
+    assert api_pull_due(None, now, 43200)                                          # never pulled for these games
+    assert not api_pull_due("2026-12-01T20:57:29+00:00", now, 43200)               # two hours old: reused
+    assert api_pull_due("2026-12-01T10:59:59+00:00", now, 43200)                   # older than the window: asked again
+    assert api_pull_due("2026-12-01T20:57:29+00:00", now, 0)                       # no window set: always asked
