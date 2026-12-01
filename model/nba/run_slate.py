@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from nba import audit_export, availability, grading, ledger, refresh, sgp, sources
-from nba import bands, calibrate
+from nba import bands, calibrate, moneyline
 from nba import player_sim as ps
 from nba import props
 from nba.config import CONFIG
@@ -204,6 +204,7 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
         gp = float(inputs["pred"].model_poss)
         pace = {t: gp / team_pace[t] for t in (g.home_id, g.away_id) if t in team_pace.index and team_pace[t] > 0}
         legs = sgp.build_legs(offers, sims, players, gg, names, cfg, cal, pace)
+        ml_line = None
         preview = False
         if offers.empty and cfg["preview_tickets_without_prices"]:
             # model-only tickets: standard thresholds for confirmed players, no price, not checked against the book
@@ -229,6 +230,12 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
             star, star_notes = bands.star_tickets(legs, players, cfg)
             built["tickets"] += star
             built["notes"] += star_notes
+            ml_line, ml_ticket = moneyline.pick(card, legs, g.home_id, g.away_id, names, cal, cfg)
+            if ml_ticket:
+                built["tickets"].append(ml_ticket)
+            else:
+                built["notes"].append(f"moneyline: no pick ({ml_line['side']} {ml_line['p']:.0%}"
+                                      + (", no listed price)" if ml_line["price"] is None else f", under the {cfg['moneyline_min_prob']:.0%} bar)"))
             band_by_game[g.game_id] = (card["matchup"], band)
             value_by_game[g.game_id] = (card["matchup"], bands.value_locks(legs, cfg))
             if cal:
@@ -256,7 +263,9 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
                 audit = audit_export.block(legs, players, cfg)
             except Exception as e:               # noqa: BLE001
                 built["notes"].append(f"audit export skipped: {type(e).__name__}: {e}")
-        slate.append({"card": card, "projections": prow, "preview": preview, "tip_utc": g.tip_utc, "home": g.home, "away": g.away, "audit": audit,
+        if ml_line is None:                      # no prices loaded: the line still shows the engine's side and chance, never a pick
+            ml_line = moneyline.pick(card, [], g.home_id, g.away_id, names, cal, cfg)[0]
+        slate.append({"moneyline": ml_line, "card": card, "projections": prow, "preview": preview, "tip_utc": g.tip_utc, "home": g.home, "away": g.away, "audit": audit,
                       "home_id": g.home_id, "away_id": g.away_id,
                       "tickets": [{"id": tid, "type": t["type"], "joint": t["joint"], "book_price": t["book_price"],
                                    "fair_price": t["fair_price"], "ev": t["ev"], "price_is_estimate": bool(t.get("price_is_estimate")),
@@ -341,7 +350,7 @@ def write_site_file(payload: dict) -> None:
         abbr = {g["home_id"]: g["home"], g["away_id"]: g["away"]}
         games.append({
             "id": g["card"]["game_id"], "home": g["home"], "away": g["away"], "tip_utc": g["tip_utc"], "preview": g["preview"],
-            "card": g["card"], "notes": g["notes"],
+            "card": g["card"], "notes": g["notes"], "moneyline": g.get("moneyline"),
             "tickets": [{"id": t["id"], "type": t["type"], "joint": t["joint"], "book_price": t["book_price"], "fair_price": t["fair_price"],
                          "ev": t["ev"], "price_is_estimate": t["price_is_estimate"],
                          "naive": float(np.prod([l["p"] for l in t["legs"]])),

@@ -41,7 +41,7 @@ def fit(con, cfg=CONFIG, before: str | None = None) -> dict:
     if not cfg.get("calibration_on"):
         return {}
     L = pd.read_sql("SELECT run_id, run_at, game_id, leg_id, player_id, market, side, COALESCE(model_prob_raw, model_prob) p, result, graded_at "
-                    "FROM nba_legs WHERE kind='prop' AND side='over' AND result IN ('won','lost')", con)
+                    "FROM nba_legs WHERE (kind='prop' OR (kind='game' AND market='ml')) AND side='over' AND result IN ('won','lost')", con)
     if before:
         L = L[L.graded_at < before]
     if cfg.get("cal_fit_on", "all_legs") == "slip_legs":
@@ -73,7 +73,7 @@ def describe(cal: dict) -> str:
     """One line for the slip notes: what the step does to a 75% forecast in each market."""
     if not cal:
         return ""
-    words = {"pts": "points", "reb": "rebounds", "ast": "assists", "fg3m": "threes"}
+    words = {"pts": "points", "reb": "rebounds", "ast": "assists", "fg3m": "threes", "ml": "moneyline"}
     parts = [f"{words.get(m, m)} 75% reads {apply(0.75, c['shift']):.0%} ({c['samples']} graded samples)" for m, c in sorted(cal.items())]
     return "Calibration from graded slates (fitted on legs that made issued slips): " + "; ".join(parts)
 

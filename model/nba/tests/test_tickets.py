@@ -366,3 +366,23 @@ def test_core_card_settings_owner_1_december():
     assert CONFIG["multi_legs_per_game"] == [] and CONFIG["lotto_slip"] is False
     assert CONFIG["star_slip_sizes"] == [6, 8] and 6 in CONFIG["sgp_sizes"] and CONFIG["second_four_leg"]
     assert CONFIG["cal_fit_on"] == "slip_legs"
+
+
+def test_moneyline_pick_is_the_engine_side_and_needs_the_bar_and_a_listed_price():
+    from nba import moneyline
+    card = {"win_prob_home": 0.22, "margin_home": {"blend": -7.5}}
+    ml = lambda team, price: {"kind": "game", "market": "ml", "team_id": team, "price": price, "book": "draftkings", "id": f"g|ml|{team}",
+                              "player_id": None, "label": f"{team} Money Line", "p": 0.78, "side": "over"}
+    legs = [ml("H", 180.0), ml("A", -230.0)]
+    line, t = moneyline.pick(card, legs, "H", "A", {"H": "HOU", "A": "LAL"}, None, CONFIG)
+    assert line["side"] == "LAL" and abs(line["p"] - 0.78) < 1e-9 and line["price"] == -230 and line["pick"]      # the away side, 78%
+    assert t["type"] == "moneyline" and t["legs"][0]["label"] == "LAL moneyline" and t["book_price"] == -230 and not t["price_is_estimate"]
+    # odds never choose the side: a longer price on the other team changes nothing
+    line2, _ = moneyline.pick(card, [ml("H", 500.0), ml("A", -230.0)], "H", "A", {"H": "HOU", "A": "LAL"}, None, CONFIG)
+    assert line2["side"] == "LAL"
+    under, t2 = moneyline.pick({"win_prob_home": 0.30, "margin_home": {"blend": -4.0}}, legs, "H", "A", {"H": "HOU", "A": "LAL"}, None, CONFIG)
+    assert not under["pick"] and t2 is None                                                # 70% is under the 75% bar
+    noprice, t3 = moneyline.pick(card, [], "H", "A", {"H": "HOU", "A": "LAL"}, None, CONFIG)
+    assert noprice["price"] is None and not noprice["pick"] and t3 is None                 # no listed price, no pick
+    cal, t4 = moneyline.pick(card, legs, "H", "A", {"H": "HOU", "A": "LAL"}, {"ml": {"shift": -0.5}}, CONFIG)
+    assert cal["p_raw"] == 0.78 and cal["p"] < 0.75 and t4 is None                         # its own calibration market applies

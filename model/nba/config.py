@@ -171,7 +171,9 @@ CONFIG = {
     # Calibration from graded slates: per market, a shift on the log-odds scale fitted on legs the model called
     # between cal_min_prob and cal_max_prob, shrunk toward zero by sample size and capped.
     "calibration_on": True,
-    "calibration_markets": ["pts", "reb", "ast", "fg3m"],
+    "calibration_markets": ["pts", "reb", "ast", "fg3m", "ml"],   # "ml": the moneyline pick's own market, once it has graded samples
+    # Moneyline pick (owner, 1 December): the side the engine's own simulation favours; issued as a single only at this chance
+    "moneyline_min_prob": 0.75,
     "cal_fit_on": "slip_legs",           # owner, 1 December: fit on legs that made issued slips (they are the over-called ones); "all_legs" was the old fit
     "cal_min_prob": 0.60, "cal_max_prob": 0.97,
     "cal_shrink_n": 150,                 # player-game-market samples at which half the measured shift is applied
