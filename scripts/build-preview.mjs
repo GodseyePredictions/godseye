@@ -1,15 +1,27 @@
 // Builds the app as one self-contained HTML file, for sharing as a preview
 // (for example as a Claude artifact). The real site is the Next.js app.
 //
-// Usage: node scripts/build-preview.mjs <output.html>
+// Usage: node scripts/build-preview.mjs <output.html>                 the PUBLIC build: the only one that is ever published
+//        node scripts/build-preview.mjs --internal <output.html>      the INTERNAL build: grading and records, never published
+//        ... --react-umd <dir>                                        inline React from <dir> (a file that opens with no network)
+//
+// Two builds (owner, 1 December 2026). The public build is stripped of everything internal (src/lib/public-build.ts says
+// what that is) and is checked before it is written: if anything internal is left in it, no file is written. The internal
+// build keeps all of it, adds the grading view (src/components/InternalApp.tsx) and is marked so that the pre-publish
+// check (scripts/check-preview.cjs) refuses it.
 import { build } from "esbuild";
 import { readFileSync, writeFileSync, mkdtempSync, existsSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { leaks, publicConsoleApp, publicConsoleData, publicJson } from "../src/lib/public-build.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
-const out = process.argv[2];
-if (!out) throw new Error("Usage: node scripts/build-preview.mjs <output.html>");
+const argv = process.argv.slice(2);
+const INTERNAL = argv.includes("--internal");
+const umdAt = argv.indexOf("--react-umd");
+const reactUmd = umdAt >= 0 ? argv[umdAt + 1] : null;
+const out = argv.filter((a, i) => !a.startsWith("--") && !(umdAt >= 0 && i === umdAt + 1))[0];
+if (!out) throw new Error("Usage: node scripts/build-preview.mjs [--internal] [--react-umd <dir>] <output.html>");
 const tmp = mkdtempSync(path.join(tmpdir(), "ge-preview-"));
 // The NFL console's own script draws into the element with id "main". In this file every view shares one
 // document, so no other view may use that id, or the console is drawn over it.
@@ -31,6 +43,7 @@ import ConsoleApp from "${path.join(root, "src/components/ConsoleApp.tsx")}";
 import NbaApp from "${path.join(root, "src/components/NbaApp.tsx")}";
 import NhlApp from "${path.join(root, "src/components/NhlApp.tsx")}";
 import CrossApp from "${path.join(root, "src/components/CrossApp.tsx")}";
+${INTERNAL ? `import InternalApp from "${path.join(root, "src/components/InternalApp.tsx")}";` : ""}
 import Home from "${path.join(root, "src/app/(site)/page.tsx")}";
 import { ContactPage, PrivacyPage, ResponsibleGamblingPage, TermsPage } from "${path.join(root, "src/components/InfoPages.tsx")}";
 window.GE_INLINE = true;
@@ -40,7 +53,7 @@ window.GE_INLINE = true;
 // NFL console tab.
 const LANDING = ["", "how", "locks", "sports", "nfl", "nba"];
 const INFO = { "terms": TermsPage, "privacy": PrivacyPage, "responsible-gambling": ResponsibleGamblingPage, "contact": ContactPage };
-const viewOf = (h) => (h.startsWith("nba-") ? "nba" : h.startsWith("nhl-") ? "nhl" : h === "cross-sport" ? "cross" : INFO[h] ? "info" : LANDING.includes(h) ? "site" : "nfl");
+const viewOf = (h) => (${INTERNAL ? 'h === "internal" ? "internal" : ' : ""}h.startsWith("nba-") ? "nba" : h.startsWith("nhl-") ? "nhl" : h === "cross-sport" ? "cross" : INFO[h] ? "info" : LANDING.includes(h) ? "site" : "nfl");
 const siteCss = (view) => view === "site" || view === "info";
 const sub = (cb) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 function applyStyles(view) {
@@ -78,6 +91,8 @@ function Shell() {
       <div hidden={view !== "nba"}><NbaApp prefix="nba-" /></div>
       <div hidden={view !== "nhl"}><NhlApp prefix="nhl-" /></div>
       <div hidden={view !== "cross"}><CrossApp /></div>
+      ${INTERNAL ? `<div hidden={view !== "internal"}><InternalApp /></div>
+      <a href="#internal" onClick={() => window.scrollTo(0, 0)} style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 9999, background: "#d6192b", color: "#fff", font: "600 12px/1.2 system-ui", padding: "7px 12px", textAlign: "center", textDecoration: "none" }}>INTERNAL BUILD: grading and records. Never publish or share this file. Open the grading view</a>` : ""}
     </>
   );
 }
@@ -87,6 +102,16 @@ ReactDOM.flushSync(() => rootEl.render(<Shell />));
 `,
 );
 
+// The public build bundles each data file as the public may see it: winners only, no records, no ledger references.
+const publicData = {
+  name: "public-data",
+  setup(b) {
+    b.onLoad({ filter: /\.json$/ }, (args) => ({
+      contents: JSON.stringify(publicJson(path.basename(args.path), JSON.parse(readFileSync(args.path, "utf8")))),
+      loader: "json",
+    }));
+  },
+};
 const js = await build({
   entryPoints: [path.join(tmp, "entry.jsx")],
   bundle: true,
@@ -96,6 +121,7 @@ const js = await build({
   jsx: "transform",
   tsconfigRaw: { compilerOptions: { jsx: "react" } },
   loader: { ".json": "json" },
+  plugins: INTERNAL ? [] : [publicData],
   alias: {
     react: path.join(tmp, "react.js"),
     "react-dom": path.join(tmp, "react-dom.js"),
@@ -130,7 +156,12 @@ const photoDir = path.join(root, "public/players");
 const photos = Object.fromEntries(
   (existsSync(photoDir) ? readdirSync(photoDir) : []).filter((f) => f.endsWith(".jpg")).map((f) => [f.slice(0, -4), b64("public/players/" + f)]),
 );
-const html = `<title>Godseye App Preview</title>
+// The NFL console's own data and script: whole in the internal build, stripped of the internal panels in the public one.
+const consoleData = readFileSync(path.join(root, "public/console/data.js"), "utf8");
+const consoleApp = readFileSync(path.join(root, "public/console/app.js"), "utf8");
+const umd = (f) => (reactUmd ? `<script>\n${safe(readFileSync(path.join(reactUmd, f), "utf8"))}\n</script>` : `<script src="https://cdnjs.cloudflare.com/ajax/libs/${f.startsWith("react-dom") ? "react-dom" : "react"}/18.3.1/umd/${f}"></script>`);
+const html = `<title>${INTERNAL ? "Godseye INTERNAL (do not publish)" : "Godseye App Preview"}</title>
+<meta name="godseye-build" content="${INTERNAL ? "internal" : "public"}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -145,17 +176,17 @@ ${siteText}
 ${cssText}
 </style>
 <div id="root"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+${umd("react.production.min.js")}
+${umd("react-dom.production.min.js")}
 <script>window.GE_EYE=${JSON.stringify(b64("public/brand/eye.jpg"))};window.GE_BANNER=${JSON.stringify(b64("public/brand/banner.jpg"))};window.GE_PHOTOS=${JSON.stringify(photos)};window.GE_EXTRA_TABS=["tonight","atd","markets","hybrids","paste","bets","report","scripts","games"];</script>
 <script>
-${safe(readFileSync(path.join(root, "public/console/data.js"), "utf8"))}
+${safe(INTERNAL ? consoleData : publicConsoleData(consoleData))}
 </script>
 <script>
 ${safe(js.outputFiles[0].text)}
 </script>
 <script>
-${safe(readFileSync(path.join(root, "public/console/app.js"), "utf8"))}
+${safe(INTERNAL ? consoleApp : publicConsoleApp(consoleApp))}
 </script>
 `;
 // The published site always has the same parts (CLAUDE.md, "Publishing the site"). Refuse to write a file without them.
@@ -165,5 +196,12 @@ for (const [what, found] of [
   ["the white slip styles in the consoles", cssText.includes(".gs-slip")],
   ["set slips in the NFL console", readFileSync(path.join(root, "public/console/app.js"), "utf8").includes("function geSlip(")],
 ]) if (!found) throw new Error(`The build is missing ${what}`);
+if (INTERNAL) {
+  if (!html.includes("GE_INTERNAL_VIEW")) throw new Error("The internal build is missing its grading view");
+} else {
+  // The public build is the one whose link is shared. Anything internal left in it stops the build: no file is written.
+  const found = leaks(html);
+  if (found.length) throw new Error(`The public build holds internal content and was NOT written:\n  - ${found.join("\n  - ")}`);
+}
 writeFileSync(out, html);
-console.log(`${out}: ${(html.length / 1e6).toFixed(2)} MB`);
+console.log(`${out}: ${(html.length / 1e6).toFixed(2)} MB${INTERNAL ? "  INTERNAL BUILD: never publish this file" : "  (public build, checked for internal content)"}`);

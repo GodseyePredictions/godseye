@@ -12,7 +12,6 @@ import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
 import { splitView, tierSlips } from "@/lib/gameTabs";
 import { CASHED_WAGER_RANGE, cashedReturn, cashedWager } from "@/lib/cashed";
 import raw from "../../model/nba/output/nba_site.json";
-import rawTrack from "../../model/nba/output/nba_track.json";
 import rawStrategy from "../../model/nba/output/nba_strategy.json";
 import rawCashed from "../../model/nba/output/nba_cashed.json";
 
@@ -93,16 +92,9 @@ const slate = raw as unknown as {
   run_at: string; n_sims: number; games: Game[]; book: string | null; multi: Multi[];
   value_locks?: { matchup: string; legs: Leg[] }[];
 };
-type TrackLeg = { label: string; p: number; price: number | null; result: string; actual: number | null };
-type TrackTicket = { id: string; game: string; type: string; result: string; joint: number; price: number | null; hit: number; n: number; legs: TrackLeg[] };
-const track = rawTrack as unknown as {
-  made_at: string;
-  slates: { date: string; issued_at: string; graded: number; won: number; tickets: TrackTicket[] }[];
-  totals: Record<string, { tickets: number; won: number; expected: number; units: number }>;
-};
 const BOOK = slate.book === "draftkings" ? "DraftKings" : slate.book === "bet365" ? "bet365" : "the book";
 
-const TABS = ["home", "sgp", "ml", "multi", "lotto", "strategy", "cashed", "advisor", "shot", "paste", "track", "board", "scripts", "avail", "model"] as const;
+const TABS = ["home", "sgp", "ml", "multi", "lotto", "strategy", "cashed", "advisor", "shot", "paste", "board", "scripts", "avail", "model"] as const;
 type Tab = (typeof TABS)[number];
 
 const TICKET_NAMES: Record<string, string> = {
@@ -185,7 +177,7 @@ function TicketCard({ t, game, lock, when }: { t: Ticket; game: Game; lock?: boo
     : [`Multiplying the legs would say ${pct(t.naive, 1)}.`];
   if (t.ev != null && !single) notes.push(`Expected value at this price: ${signed(t.ev * 100)}%.`);
   if (!game.preview && t.price_is_estimate) notes.push(`The price is ${BOOK}'s leg prices multiplied together. Its same-game price will be lower.`);
-  if (!game.preview && t.ev != null && t.ev < 0) notes.push(`The model rates this below ${BOOK}'s price. On the first graded slate the book's prices were the more accurate.`);
+  if (!game.preview && t.ev != null && t.ev < 0) notes.push(`The model rates this below ${BOOK}'s price.`);
   return (
     <Slip
       title={`${lock ? "Lock · " : ""}${TICKET_NAMES[kind] ?? kind}`}
@@ -704,11 +696,6 @@ function MultiSlip({ m }: { m: Multi }) {
   );
 }
 
-function ResultPill({ r }: { r: string }) {
-  const cls = r === "won" ? "good" : r === "lost" ? "bad" : r === "pending" ? "gold" : "neutral";
-  return <span className={`pill ${cls}`}>{r === "won" ? "Cashed" : r === "lost" ? "Lost" : r === "pending" ? "Pending" : "Void"}</span>;
-}
-
 type StrategyRow = { slip: string; type: string; stake: number; chance: number; price: number; profit: number };
 type Strategy = {
   date: string;
@@ -855,17 +842,10 @@ function StrategyTab() {
   );
 }
 
-type CashedSlip = {
-  id: string; date: string; game: string; type: string; n_legs: number; price: number; chance: number;
-  stake: number; returned: number; profit: number; legs: { label: string; actual: number | null }[];
-};
-type Cashed = {
-  made_at: string; from: string | null; to: string | null; issued: number; cashed: number;
-  all_staked: number; all_net: number;
-  nights: { date: string; issued: number; cashed: number }[];
-  stake_rule: { long_price: number; long: number; short: number };
-  slips: CashedSlip[];
-};
+/* Winning slips only. The engine's own record (slips issued, stakes, net) is internal and is not part of the public
+   build (src/lib/public-build.ts). */
+type CashedSlip = { id: string; date: string; game: string; type: string; n_legs: number; price: number; chance: number; legs: { label: string }[] };
+type Cashed = { made_at: string; from: string | null; to: string | null; slips: CashedSlip[] };
 const cashed = rawCashed as unknown as Cashed;
 const money = (v: number) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const longDate = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
@@ -909,19 +889,19 @@ function CashedTab() {
           the official box score.
         </p>
       </section>
-      {cashed.nights
-        .filter((n) => n.cashed > 0)
-        .sort((a, b) => (a.date < b.date ? 1 : -1))
-        .map((n) => (
-          <section className="panel" key={n.date}>
-            <StrategyHead title={longDate(n.date)} />
+      {[...new Set(cashed.slips.map((s) => s.date))]
+        .sort()
+        .reverse()
+        .map((date) => (
+          <section className="panel" key={date}>
+            <StrategyHead title={longDate(date)} />
             <div className="gs-slips ge-set">
               {cashed.slips
-                .filter((s) => s.date === n.date)
+                .filter((s) => s.date === date)
                 .map((s) => (
                   <CashedSlip
                     key={s.id}
-                    title={`${s.game} · ${s.type}`}
+                    title={`${s.game} · ${TICKET_NAMES[s.type] ?? s.type}`}
                     pills={[shortDate(s.date)]}
                     legs={s.legs.map((l) => l.label)}
                     model={pct(s.chance, 1)}
@@ -933,119 +913,6 @@ function CashedTab() {
             </div>
           </section>
         ))}
-    </>
-  );
-}
-
-function TrackTab() {
-  const [open, setOpen] = useState<string | null>(null);
-  const order = ["props_4", "props_6", "props_8", "multi_12", "multi_15", "multi_all"];
-  const rows = order.filter((k) => track.totals[k]).map((k) => ({ k, ...track.totals[k] }));
-  const all = rows.reduce((a, r) => ({ tickets: a.tickets + r.tickets, won: a.won + r.won, expected: a.expected + r.expected, units: a.units + r.units }), { tickets: 0, won: 0, expected: 0, units: 0 });
-  return (
-    <>
-      <section className="panel">
-        <div className="section-head">
-          <div>
-            <h2>Track record</h2>
-            <p className="sub">Every slip issued here, graded from the official box score. Updated {builtAt(track.made_at)}.</p>
-          </div>
-        </div>
-        {rows.length === 0 ? (
-          <p className="empty">Nothing graded yet.</p>
-        ) : (
-          <div className="scroll">
-            <table className="tbl">
-              <thead>
-                <tr>
-                  <th>Slip</th>
-                  <th>Graded</th>
-                  <th>Cashed</th>
-                  <th>Model expected</th>
-                  <th>Units at 1 per slip</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[...rows, { k: "all", ...all }].map((r) => (
-                  <tr key={r.k}>
-                    <td>{r.k === "all" ? <b>All slips</b> : (TICKET_NAMES[r.k] ?? r.k)}</td>
-                    <td className="num">{r.tickets}</td>
-                    <td className="num">{r.won}</td>
-                    <td className="num">{r.expected.toFixed(1)}</td>
-                    <td className="num">{signed(r.units)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        <p className="sub">
-          Units use {BOOK}&apos;s leg prices multiplied together; a real same-game price pays less. A short record like this one is mostly
-          luck in either direction.
-        </p>
-      </section>
-      {track.slates.map((sl) => (
-        <section className="panel" key={sl.date}>
-          <div className="section-head">
-            <div>
-              <h2>{new Date(sl.date + "T12:00:00Z").toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })}</h2>
-              <p className="sub">
-                Issued {builtAt(sl.issued_at)} · {sl.graded ? `${sl.won} of ${sl.graded} cashed` : `${sl.tickets.length} slips pending`}
-              </p>
-            </div>
-          </div>
-          <div className="scroll">
-            <table className="tbl">
-              <thead>
-                <tr>
-                  <th>Game</th>
-                  <th>Slip</th>
-                  <th>Result</th>
-                  <th>Legs hit</th>
-                  <th>Model chance</th>
-                  <th>Price</th>
-                </tr>
-              </thead>
-              <tbody>
-                {sl.tickets.map((t) => (
-                  <TrackRow key={t.id} t={t} open={open === t.id} toggle={() => setOpen(open === t.id ? null : t.id)} />
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      ))}
-    </>
-  );
-}
-
-function TrackRow({ t, open, toggle }: { t: TrackTicket; open: boolean; toggle: () => void }) {
-  return (
-    <>
-      <tr onClick={toggle} style={{ cursor: "pointer" }}>
-        <td>{t.game}</td>
-        <td>{TICKET_NAMES[t.type] ?? t.type}</td>
-        <td>
-          <ResultPill r={t.result} />
-        </td>
-        <td className="num">{t.result === "pending" ? `${t.n} legs` : `${t.hit} of ${t.n}`}</td>
-        <td className="num">{pct(t.joint, 1)}</td>
-        <td className="num">{american(t.price)}</td>
-      </tr>
-      {open && (
-        <tr>
-          <td colSpan={6}>
-            <ul className="why">
-              {t.legs.map((l) => (
-                <li key={l.label}>
-                  {l.label} · model {pct(l.p)} · {american(l.price)} · <ResultPill r={l.result} />
-                  {l.actual != null && l.result !== "void" ? ` (finished with ${l.actual})` : ""}
-                </li>
-              ))}
-            </ul>
-          </td>
-        </tr>
-      )}
     </>
   );
 }
@@ -1400,7 +1267,6 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
           {tab === "advisor" && <AdvisorChat sport="NBA" />}
           {tab === "shot" && <ScreenshotAudit defaultSport="NBA" />}
           {tab === "paste" && <NbaPaste />}
-          {tab === "track" && <TrackTab />}
           {tab === "board" && <BoardTab />}
           {tab === "scripts" && slate.games.map((g) => <ScriptCard g={g} key={g.id} />)}
           {tab === "avail" && <AvailTab />}
