@@ -4,8 +4,8 @@ corners, fouls, cards), the referee (Premier League file only) and opening and c
 Used for three things: a second, independent count of team stats for the settlement check, referee history, and
 closing prices kept as an after-the-fact diagnostic. Prices are never a model input (platform rule, 25 November 2026).
 
-URL: https://www.football-data.co.uk/mmz4281/{yy}{yy+1}/{code}.csv   (2025-26 Premier League: mmz4281/2526/E0.csv)
-Not run live from this project yet (no network route during the build, 1 December 2026).
+URL: https://football-data.co.uk/mmz4281/{yy}{yy+1}/{code}.csv   (2025-26 Premier League: mmz4281/2526/E0.csv)
+First run live on 1 December 2026 (the www address redirects to the bare domain, which is the one read).
 """
 import csv
 import io
@@ -13,7 +13,7 @@ from datetime import datetime
 
 from common.http import get
 
-URL = "https://www.football-data.co.uk/mmz4281/{a:02d}{b:02d}/{code}.csv"
+URL = "https://football-data.co.uk/mmz4281/{a:02d}{b:02d}/{code}.csv"
 TEAM_COLS = {"shots": ("HS", "AS"), "sot": ("HST", "AST"), "corners": ("HC", "AC"), "fouls": ("HF", "AF"),
              "yellow": ("HY", "AY"), "red": ("HR", "AR"), "offsides": ("HO", "AO")}
 # closing 1X2 and over/under 2.5 from bet365 and Pinnacle, when the file carries them
@@ -28,7 +28,7 @@ def url(code: str, season: int) -> str:
 
 
 def season_csv(code: str, season: int, root, cfg, current: bool) -> str:
-    body, _ = get(url(code, season), root, min_interval=cfg["sources"]["min_interval"]["www.football-data.co.uk"],
+    body, _ = get(url(code, season), root, min_interval=cfg["sources"]["min_interval"]["football-data.co.uk"],
                   retries=cfg["sources"]["retries"], max_age=cfg["sources"]["schedule_max_age_sec"] if current else None)
     return body.decode("utf-8-sig", "replace")
 

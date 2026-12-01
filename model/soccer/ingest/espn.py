@@ -3,13 +3,13 @@ events, officials and the player and team box score (shots, shots on target, off
 
 This is the lean build's main stats source (owner, 1 December 2026: start lean). Hosts: site.api.espn.com only.
 
-    scoreboard  /apis/site/v2/sports/soccer/{slug}/scoreboard?dates=YYYYMMDD-YYYYMMDD&limit=500
+    scoreboard  /apis/site/v2/sports/soccer/{slug}/scoreboard?dates=YYYYMM&limit=500   (a month; a day range is refused)
     summary     /apis/site/v2/sports/soccer/{slug}/summary?event={id}
 
-The shapes read here follow ESPN's public soccer JSON as it was understood when this was written (1 December 2026).
-It has NOT been run against the live service from this project yet: the build session had no network route to ESPN.
-The first `python3 -m soccer.run_daily nightly` is the test. Every field is read defensively; a field ESPN does not
-send stays empty and the `check` report lists the empty columns. Nothing is filled in by guesswork.
+First run against the live service on 1 December 2026. What that run showed: a scoreboard takes a month (YYYYMM)
+or a year, not a day range; the referee is named only on matches some weeks old; `keyEvents` carries goals, cards
+and substitutions (shots are in `commentary`, which is not read here: shot detail comes from Understat). A field
+ESPN does not send stays empty and the `check` report lists the empty columns. Nothing is filled in by guesswork.
 
 Ids: our ids are the source's own, prefixed: match "espn:740123", club "espn:359", player "espn:149945".
 """
@@ -43,17 +43,10 @@ def known_at(date_utc: str, cfg) -> str:
     return (t + timedelta(hours=cfg["result_known_after_hours"])).isoformat(timespec="seconds")
 
 
-def season_windows(season: int, cfg) -> list[tuple[str, str]]:
-    """Date windows (YYYYMMDD, YYYYMMDD) covering 1 July of `season` to 30 June of the next year."""
-    start = date(season, cfg["sources"]["season_start_month"], 1)
-    end = date(season + 1, cfg["sources"]["season_start_month"], 1) - timedelta(days=1)
-    step = timedelta(days=cfg["sources"]["espn_scoreboard_days"])
-    out, d = [], start
-    while d <= end:
-        e = min(d + step - timedelta(days=1), end)
-        out.append((d.strftime("%Y%m%d"), e.strftime("%Y%m%d")))
-        d = e + timedelta(days=1)
-    return out
+def season_windows(season: int, cfg) -> list[str]:
+    """The months (YYYYMM) from the season's first month to the month before it a year later (July to June)."""
+    first = cfg["sources"]["season_start_month"]
+    return [f"{season + (first + i - 1) // 12}{(first + i - 1) % 12 + 1:02d}" for i in range(12)]
 
 
 # ------------------------------------------------------------------ fixtures
@@ -73,6 +66,9 @@ def parse_scoreboard(doc: dict, slug: str, league: str | None, season: int, cfg)
             "home_id": f"espn:{h['team']['id']}", "away_id": f"espn:{a['team']['id']}",
             "home": h["team"].get("displayName"), "away": a["team"].get("displayName"),
             "venue": ((comp.get("venue") or {}).get("fullName")), "state": "final" if final else st.get("state", name),
+            "_venue_city": ((comp.get("venue") or {}).get("address") or {}).get("city"),
+            "_venue_country": ((comp.get("venue") or {}).get("address") or {}).get("country"),
+            "_neutral": int(bool(comp.get("neutralSite"))),
             "home_goals": int(h["score"]) if final and str(h.get("score", "")).isdigit() else None,
             "away_goals": int(a["score"]) if final and str(a.get("score", "")).isdigit() else None,
             "decided": ("ET" if name in EXTRA_TIME else "REG") if final else None,
@@ -83,12 +79,23 @@ def parse_scoreboard(doc: dict, slug: str, league: str | None, season: int, cfg)
 def fixtures(slug: str, league: str | None, season: int, root, cfg, current: bool) -> list[dict]:
     """Every fixture of one competition in one season. Past seasons are read once; the current one is refreshed."""
     rows = {}
-    for a, b in season_windows(season, cfg):
-        url = f"{SITE}/{slug}/scoreboard?dates={a}-{b}&limit=500"
+    for month in season_windows(season, cfg):
+        url = f"{SITE}/{slug}/scoreboard?dates={month}&limit=500"
         doc = _json(url, root, cfg, max_age=cfg["sources"]["schedule_max_age_sec"] if current else None)
         for r in parse_scoreboard(doc, slug, league, season, cfg):
             rows[r["match_id"]] = r
     return list(rows.values())
+
+
+def venues(rows: list[dict]) -> list[dict]:
+    """Stadium rows (venue, city, country) from fixture rows."""
+    return list({r["venue"]: {"venue": r["venue"], "city": r.get("_venue_city"), "country": r.get("_venue_country")}
+                 for r in rows if r.get("venue")}.values())
+
+
+def table_rows(rows: list[dict]) -> list[dict]:
+    """Fixture rows without the working fields (those that start with an underscore), ready for the fixtures table."""
+    return [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]
 
 
 # ------------------------------------------------------------------ one finished match

@@ -14,11 +14,9 @@ def test_every_competition_is_read_and_only_the_five_leagues_take_tickets(cfg):
     assert set(cfg["competitions"]["ticket_competitions"]) == set(league_of_slug(cfg))
 
 
-def test_season_windows_cover_july_to_june_without_gaps(cfg):
+def test_season_windows_are_the_twelve_months_july_to_june(cfg):
     w = espn.season_windows(2026, cfg)
-    assert w[0][0] == "20260701" and w[-1][1] == "20270630"
-    for (a, b), (c, _) in zip(w, w[1:]):
-        assert int(c) > int(b)
+    assert w == ["202607", "202608", "202609", "202610", "202611", "202612", "202701", "202702", "202703", "202704", "202705", "202706"]
 
 
 # ------------------------------------------------------------------ ESPN
@@ -102,7 +100,7 @@ def test_football_data_rows():
 
 
 def test_football_data_url():
-    assert football_data.url("E0", 2025) == "https://www.football-data.co.uk/mmz4281/2526/E0.csv"
+    assert football_data.url("E0", 2025) == "https://football-data.co.uk/mmz4281/2526/E0.csv"
 
 
 # ------------------------------------------------------------------ ClubElo

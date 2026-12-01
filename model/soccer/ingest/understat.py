@@ -13,7 +13,7 @@ import codecs
 import json
 import re
 
-from common.http import FetchError, get
+from common.http import FetchError, cache_path, get
 
 BASE = "https://understat.com"
 EMBED = re.compile(r"var\s+(\w+)\s*=\s*JSON\.parse\('(.*?)'\)", re.S)
@@ -29,14 +29,26 @@ def embedded(html: str) -> dict:
     return out
 
 
+DOWN = "We will come back soon"
+
+
+def _get(url: str, root, cfg, max_age):
+    """One Understat response. The site answers 200 with a holding page when it is down; that page must not be
+    kept as if it were data, so it is dropped from the cache and reported as a failed fetch."""
+    body, _ = get(url, root, min_interval=cfg["sources"]["min_interval"]["understat.com"], retries=cfg["sources"]["retries"], max_age=max_age)
+    if DOWN.encode() in body:
+        path = cache_path(root, url)
+        for f in (path, path.with_suffix(".json")):
+            f.unlink(missing_ok=True)
+        raise FetchError("understat.com is down (its pages say 'We will come back soon')")
+    return body
+
+
 def _fetch(api_path: str, page_path: str, root, cfg, max_age=None) -> dict:
-    kw = dict(min_interval=cfg["sources"]["min_interval"]["understat.com"], retries=cfg["sources"]["retries"], max_age=max_age)
     try:
-        body, _ = get(f"{BASE}/{api_path}", root, **kw)
-        return json.loads(body)
-    except (FetchError, ValueError):
-        body, _ = get(f"{BASE}/{page_path}", root, **kw)
-        return embedded(body.decode("utf-8", "replace"))
+        return json.loads(_get(f"{BASE}/{api_path}", root, cfg, max_age))
+    except ValueError:
+        return embedded(_get(f"{BASE}/{page_path}", root, cfg, max_age).decode("utf-8", "replace"))
 
 
 def league_matches(league: str, season: int, root, cfg, current: bool) -> list[dict]:

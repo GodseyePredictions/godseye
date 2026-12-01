@@ -112,7 +112,7 @@ def write(con, table: str, rows: list[dict], *, replace: bool = True) -> int:
         return 0
     if table in PRICE_TABLES:
         replace = False
-    cols = list(rows[0])
+    cols = [c for c in rows[0] if not c.startswith("_")]     # a key that starts with an underscore is a working field, not a column
     sql = f"INSERT OR {'REPLACE' if replace else 'IGNORE'} INTO {table} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})"
     before_n = con.total_changes
     con.executemany(sql, [[r.get(c) for c in cols] for r in rows])
