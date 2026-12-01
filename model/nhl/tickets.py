@@ -285,6 +285,12 @@ def _ticket(kind, title, legs, cfg, extra=None) -> dict:
             "priced": all(p is not None for p in prices), "rungs_verified": all(l.get("rung_verified", True) for l in legs), **(extra or {})}
 
 
+def issuable(ticket: dict, cfg) -> bool:
+    """Owner, 1 December 2026: no slip the model gives less than `tickets.min_chance` is issued, except the day's one
+    lotto ticket, which is a longshot by design and labelled as one."""
+    return ticket["kind"] == "lotto" or ticket["chance"] >= cfg["tickets"].get("min_chance", 0.0)
+
+
 def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_lines: list, cfg, explain=None) -> dict:
     """All of one game's slips, what was removed and why, and the legs the multi-game slips draw on.
     `explain(leg)` returns the reasons for a leg; it is called only for legs that make a slip or the pool."""
@@ -320,6 +326,10 @@ def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_
         out["tickets"].append(_ticket("closer", "Game-line closer", [leg], cfg, {"book": leg.get("book")}))
     elif closers:
         out.setdefault("notes", []).append("game-line closer withheld: starting goalie not confirmed")
+    for t in [t for t in out["tickets"] if not issuable(t, cfg)]:
+        out["tickets"].remove(t)
+        out.setdefault("notes", []).append(f"no {t['title'].lower()}: the model gives it {t['chance']:.1%}, "
+                                           f"under the {c.get('min_chance', 0):.0%} a slip needs")
     return out
 
 
@@ -345,8 +355,10 @@ def multi_game(games: list, cfg) -> list:
     for n in c["games"]:
         if len(ranked) >= n:
             parts = [(g, g["multi_part"]["legs"]) for g in ranked[:n]]
-            out.append(_multi_ticket(f"multi{n}", f"{n}-game slip", parts,
-                                     {"how_chosen": f"the {n} games whose best {c['legs_per_game']}-leg combination has the highest counted chance"}))
+            t = _multi_ticket(f"multi{n}", f"{n}-game slip", parts,
+                              {"how_chosen": f"the {n} games whose best {c['legs_per_game']}-leg combination has the highest counted chance"})
+            if issuable(t, cfg):
+                out.append(t)
     return out
 
 
