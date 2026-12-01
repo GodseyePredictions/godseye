@@ -57,3 +57,15 @@ def test_nothing_under_5_percent_except_the_lotto():
     assert "h81" not in s
     assert "lotto" in s
     assert [t["p"] for t in d["algo"]["props"]] == [0.5]
+
+
+def test_one_lotto_per_game_day():
+    def game(gid, p):
+        return {"game": gid, "ladder": [{"n": 4, "p": 0.45, "legs": [leg(i) for i in range(4)]}],
+                "lotto": {"p": p, "legs": [leg(i) for i in range(7)]}}
+    d = {"games": [{"id": "a", "day": "2026-12-06"}, {"id": "b", "day": "2026-12-06"}, {"id": "c", "day": "2026-12-07"}],
+         "script_sgp": [game("a", 0.06), game("b", 0.09), game("c", 0.03)], "algo": {}, "crossgame": {}, "early": None}
+    apply(d)
+    has = {s["game"]: "lotto" in s for s in d["script_sgp"]}
+    assert has == {"a": False, "b": True, "c": True}
+    assert d["script_sgp"][1]["lotto"]["day_lotto"] is True

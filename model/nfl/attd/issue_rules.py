@@ -5,7 +5,8 @@
   - each game's 4-leg props SGP is its core slip (flagged `core`; the console shows it first)
   - no SGP carries two anytime TDs (script_sgp `hybrid2` and `h82`, early per-game `h82`)
   - touchdown-only parlays are doubles only (slate ATD tickets, ATD styles, combos, early window ATD and hedges)
-  - no ticket under MIN_P, except each game's labelled lotto slip
+  - no ticket under MIN_P, except one labelled lotto a game day: of the games' own lotto slips on each date, the one
+    with the highest chance stays (the same rule as scripts/nfl-combos.py keep_one_lotto)
 It returns a short list of what it removed, for the build log.
 """
 MIN_P = 0.05        # no slip under 5% is issued, except a labelled lotto
@@ -42,6 +43,21 @@ def apply(data: dict) -> list[str]:
         for k in [k for k, v in s.items() if isinstance(v, dict) and "legs" in v and k != "lotto"]:
             if not _keep(s[k]):
                 s.pop(k); removed.append(f"{s.get('game')} {k} under 5%")
+
+    # one labelled lotto a game day: the highest-chance lotto among each date's games stays
+    day = {g.get("id"): g.get("day") for g in data.get("games") or []}
+    best = {}
+    for sg in data.get("script_sgp") or []:
+        lt = sg.get("lotto")
+        if lt:
+            d = day.get(sg.get("game"), sg.get("game"))
+            if d not in best or lt.get("p", 0) > best[d].get("lotto", {}).get("p", 0):
+                best[d] = sg
+    for sg in data.get("script_sgp") or []:
+        if sg.get("lotto") and best.get(day.get(sg.get("game"), sg.get("game"))) is not sg:
+            sg.pop("lotto"); removed.append(f"{sg.get('game')} lotto (one a game day)")
+    for sg in best.values():
+        sg["lotto"]["day_lotto"] = True
 
     A = data.get("algo") or {}
     for k in ("atd", "atd_combos"):
