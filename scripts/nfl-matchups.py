@@ -37,11 +37,16 @@ tag = lambda r: "stingy" if r <= 8 else "soft" if r >= n - 7 else "average"  # n
 
 g0 = W.iloc[0]
 outdoor = str(g0.get("roof_type", "")) in ("outdoors", "open")
-bad = outdoor and (str(g0.get("wx_cat", "")) in ("rain", "snow") or float(g0.get("wind", 0) or 0) >= WIND_FROM)
-weather = {"roof": str(g0.get("roof_type", "")), "surface": "turf" if int(g0.get("is_turf", 0) or 0) else "grass", "sky": str(g0.get("wx_cat", "")),
+# NFL_WX=rain (or snow): the owner's own read of the weather for this run, when the forecast feed lags the sky
+forced = __import__("os").environ.get("NFL_WX", "").strip().lower()
+sky = forced if forced in ("rain", "snow") else str(g0.get("wx_cat", ""))
+bad = outdoor and (sky in ("rain", "snow") or float(g0.get("wind", 0) or 0) >= WIND_FROM)
+weather = {"roof": str(g0.get("roof_type", "")), "surface": "turf" if int(g0.get("is_turf", 0) or 0) else "grass", "sky": sky,
            "temp": float(g0.get("temp", 0) or 0), "wind": float(g0.get("wind", 0) or 0), "bad": bool(bad)}
 weather["note"] = (f"{weather['sky']}, {weather['temp']:.0f}°F, wind {weather['wind']:.0f} mph: backs up a step, passing game down a step" if bad
                    else f"{weather['sky']}, {weather['temp']:.0f}°F, wind {weather['wind']:.0f} mph: no weather step")
+if forced in ("rain", "snow"):
+    weather["note"] += " (the owner's read of the weather)"
 out = {"game_id": gid, "weather": weather, "made_by": "scripts/nfl-matchups.py from attd/atd_versions.py", "strong": STRONG, "weak": WEAK, "players": {}, "defences": {}}
 for t in W.opp.unique():
     r = D.loc[t]
