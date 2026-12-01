@@ -7,6 +7,7 @@ import nba from "../../../model/nba/output/nba_site.json";
 import nbaCashedJson from "../../../model/nba/output/nba_cashed.json";
 import nhl from "../../../model/nhl/output/nhl_site.json";
 import { CashedSlip, Slip, american, pct as pc } from "@/components/Slip";
+import { CASHED_WAGER_RANGE, cashedReturn, cashedWager } from "@/lib/cashed";
 import { nbaPicks } from "@/lib/advisor/picks";
 import { nbaWhy, nhlTopSlips } from "@/lib/lock-intel";
 import { picksOfTheDay } from "@/lib/picks-of-day";
@@ -32,7 +33,7 @@ const locks = locksJson as unknown as { stars: NflStar[]; photos: string[]; seas
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 
 /* Every NBA slip the algorithm issued that cashed (model/nba/output/nba_cashed.json), newest night first. Winners only,
-   with an example stake; the page says losing slips are not shown (NBA amendments, 24 November). */
+   with a wager (an example amount); the page says losing slips are not shown (NBA amendments, 24 November). */
 type NbaCashed = {
   from: string | null;
   to: string | null;
@@ -611,8 +612,7 @@ export default function Home() {
               <p className="lp-intro">
                 Every NBA slip the algorithm issued that cashed
                 {nbaCashed.from && nbaCashed.to ? `, ${nightLabel(nbaCashed.from)} to ${nightLabel(nbaCashed.to)}` : ""}. Winners only: slips that
-                lost are not shown. Stakes are examples, not bets that were placed: ${nbaCashed.stake_rule.long} on a slip listed at{" "}
-                {american(nbaCashed.stake_rule.long_price)} or longer, ${nbaCashed.stake_rule.short} on a shorter one. Returns use the book&apos;s leg
+                lost are not shown. Wagers are example amounts between ${CASHED_WAGER_RANGE[0]} and ${CASHED_WAGER_RANGE[1]}, not bets that were placed. Returns use the book&apos;s leg
                 prices multiplied together; a real same-game price pays less. Every slip was issued before tip-off and graded from the official
                 box score.
               </p>
@@ -630,8 +630,8 @@ export default function Home() {
                         legs={x.legs.map((l) => l.label)}
                         model={pc(x.chance, 1)}
                         price={american(x.price)}
-                        stake={usd(x.stake)}
-                        cashed={usd(x.returned)}
+                        stake={usd(cashedWager(x.id))}
+                        cashed={usd(cashedReturn(cashedWager(x.id), x.price) ?? 0)}
                       />
                     ))}
                   </div>

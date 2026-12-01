@@ -267,8 +267,16 @@ test("accounts saved before custom profiles keep working", () => {
 });
 
 test("a cashed slip's return is the wager times the slip's decimal odds", async () => {
-  const { cashedReturn, dollars, NHL_CASHED_WAGER } = await import("./cashed.ts");
-  assert.equal(NHL_CASHED_WAGER, 125);
+  const { cashedReturn, cashedWager, dollars, CASHED_WAGER_RANGE } = await import("./cashed.ts");
+  assert.deepEqual(CASHED_WAGER_RANGE, [53, 112]);
+  // a slip's wager is random within the range, and the same every time for the same slip
+  const ids = Array.from({ length: 400 }, (_, i) => `2026-11-30-GAME-${i}-sgp4`);
+  const wagers = ids.map((id) => cashedWager(id));
+  assert.ok(wagers.every((w) => Number.isInteger(w) && w >= 53 && w <= 112));
+  assert.ok(new Set(wagers).size >= 40, "the amounts vary from slip to slip");
+  assert.deepEqual(ids.map((id) => cashedWager(id)), wagers, "stable for the same slip");
+  assert.notEqual(cashedWager("2026-11-30-OTT-NSH-sgp4"), cashedWager("2026-11-30-CBJ-PIT-sgp4"));
+  assert.ok(cashedWager("x", [10, 10]) === 10);
   assert.equal(cashedReturn(125, 251), 438.75);
   assert.equal(cashedReturn(125, 114), 267.5);
   assert.equal(cashedReturn(125, -150), 208.33);

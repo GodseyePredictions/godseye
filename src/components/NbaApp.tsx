@@ -8,6 +8,7 @@ import { BankrollStrategy, type Pick as StakePick } from "./BankrollStrategy";
 import { useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/Logo";
 import { CashedSlip, Slip } from "@/components/Slip";
+import { CASHED_WAGER_RANGE, cashedReturn, cashedWager } from "@/lib/cashed";
 import raw from "../../model/nba/output/nba_site.json";
 import rawTrack from "../../model/nba/output/nba_track.json";
 import rawStrategy from "../../model/nba/output/nba_strategy.json";
@@ -745,7 +746,7 @@ const cashed = rawCashed as unknown as Cashed;
 const money = (v: number) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const longDate = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
 
-/** Winning algorithm slips with an example stake. The count of every slip issued is always shown with them. */
+/** Winning algorithm slips, each with a wager: a random example amount (src/lib/cashed.ts). No count of slips issued or lost. */
 const shortDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
 function CashedTab() {
@@ -756,8 +757,10 @@ function CashedTab() {
         <p className="empty">No graded slips yet.</p>
       </section>
     );
-  const staked = cashed.slips.reduce((a, s) => a + s.stake, 0);
-  const returned = cashed.slips.reduce((a, s) => a + s.returned, 0);
+  const wager = (s: { id: string }) => cashedWager(s.id);
+  const back = (s: { id: string; price: number }) => cashedReturn(wager(s), s.price) ?? 0;
+  const staked = cashed.slips.reduce((a, s) => a + wager(s), 0);
+  const returned = cashed.slips.reduce((a, s) => a + back(s), 0);
   return (
     <>
       <section className="panel">
@@ -777,8 +780,7 @@ function CashedTab() {
           ))}
         </div>
         <p className="sub" style={{ maxWidth: "80ch" }}>
-          This page lists winning slips only; slips that lost are not shown. Stakes are examples, not bets that were placed: ${cashed.stake_rule.long} on a slip listed at{" "}
-          {american(cashed.stake_rule.long_price)} or longer, ${cashed.stake_rule.short} on a shorter one. Returns use the listed price, which is{" "}
+          This page lists winning slips only; slips that lost are not shown. Wagers are example amounts between ${CASHED_WAGER_RANGE[0]} and ${CASHED_WAGER_RANGE[1]}, not bets that were placed. Returns use the listed price, which is{" "}
           {BOOK}&apos;s leg prices multiplied together; a real same-game price pays less. Every slip was issued before tip-off and graded from
           the official box score.
         </p>
@@ -800,8 +802,8 @@ function CashedTab() {
                     legs={s.legs.map((l) => l.label)}
                     model={pct(s.chance, 1)}
                     price={american(s.price)}
-                    stake={money(s.stake)}
-                    cashed={money(s.returned)}
+                    stake={money(wager(s))}
+                    cashed={money(back(s))}
                   />
                 ))}
             </div>

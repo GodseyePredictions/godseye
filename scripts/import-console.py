@@ -120,7 +120,7 @@ js = patch(
 #     Cashed slips (owner, 24 November): the same white slip, NFL slips only (NBA and NHL have their own tabs)
 _a = js.index("const card=(title,pills,legs,meta,stake,ret)=>")
 _b = js.index("const grid=cards=>", _a)
-js = js[:_a] + """const card=(title,pills,legs,meta,stake,ret,stakeLabel="Example stake")=>`<article class="gs-slip gs-cashed"><header class="gs-slip-head"><h3 class="gs-slip-title">${esc(title)}</h3></header><div class="gs-cashed-pills">${pills}</div><ul class="gs-slip-legs gs-checks">${legs}</ul><p class="gs-cashed-meta">${meta}</p><dl class="gs-slip-foot gs-cashed-foot">${stake?`<div><dt>${stakeLabel}</dt><dd>${money(stake)}</dd></div>`:""}<div><dt>Cashed</dt><dd class="red">${stake?money(ret):"✓"}</dd></div></dl></article>`;
+js = js[:_a] + """const card=(title,pills,legs,meta,stake,ret,stakeLabel="Wager")=>`<article class="gs-slip gs-cashed"><header class="gs-slip-head"><h3 class="gs-slip-title">${esc(title)}</h3></header><div class="gs-cashed-pills">${pills}</div><ul class="gs-slip-legs gs-checks">${legs}</ul><p class="gs-cashed-meta">${meta}</p><dl class="gs-slip-foot gs-cashed-foot">${stake?`<div><dt>${stakeLabel}</dt><dd>${money(stake)}</dd></div>`:""}<div><dt>Cashed</dt><dd class="red">${stake?money(ret):"✓"}</dd></div></dl></article>`;
   """ + js[_b:]
 js = patch(js, """const grid=cards=>`<div class="cgrid">${cards||""", """const grid=cards=>`<div class="gs-slips ge-set">${cards||""")
 _a = js.index("const lgbar=`<div class=\"lgbar\">")
@@ -135,8 +135,9 @@ js = patch(js, '''s.legs.map(l=>`<li>${esc(l.t)} <span class="cact">(${esc(l.r)}
 js = patch(js, """`<span>Model ${s.p?pct(s.p):"–"}</span><span>Fair price <b>${amS(s.fair)}</b></span>`""",
                """`<span>Model ${s.p?pct(s.p):"–"}</span>${s.price!=null?`<span>Price <b>${amS(s.price)}</b></span>`:`<span>Fair price <b>${amS(s.fair)}</b></span>`}`""")
 js = patch(js, "sort((a,b)=>b.week-a.week||(b.fair||0)-(a.fair||0))", "sort((a,b)=>b.week-a.week||((b.price??b.fair)||0)-((a.price??a.fair)||0))")
-#     Week 12 NFL cashed slips show a "Wager" (owner, 27 November) instead of "Example stake"
-js = patch(js, "s.stake,s.ret)).join(\"\");\n  const aw=", "s.wager||s.stake,s.ret,s.wager?\"Wager\":\"Example stake\")).join(\"\");\n  const aw=")
+#     every cashed slip shows a "Wager", a random example amount (owner, 27 and 30 November), never "Example stake"
+js = patch(js, "s.stake,s.ret)).join(\"\");\n  const aw=", "s.wager||s.stake,s.ret)).join(\"\");\n  const aw=")
+js = patch(js, "<b>Stakes and returns are examples", "<b>Wagers and returns are examples", 2)
 #     cashed tabs show only the total wagered and the total cashed (owner, 27 November): no slip count, no "example stakes", no "fair prices"
 js = patch(js, '<p class="sub" style="margin-top:10px">${S.length} slips shown · example stakes ${money(tot.st)} · cashed ${money(tot.rt)}</p></section>${grid(cards)}`;', '<p class="sub" style="margin-top:10px">Wagered ${money(tot.st)} · Total cashed ${money(tot.rt)}</p></section>${grid(cards)}`;')
 js = patch(js, '<p class="sub" style="margin-top:10px">${S.length} slips shown · example stakes ${money(tot.st)} · cashed ${money(tot.rt)} at fair prices</p></section>', '<p class="sub" style="margin-top:10px">Wagered ${money(tot.st)} · Total cashed ${money(tot.rt)}</p></section>')
@@ -221,7 +222,7 @@ out_public.mkdir(parents=True, exist_ok=True)
 if data_line is not None:
     (out_public / "data.js").write_text(data_line + "\n", encoding="utf8")
 
-# The Cashed slips showcase (owner, 24 November): winning NFL slips only, with example stakes. The counts of slips
+# The Cashed slips showcase (owner, 24 November): winning NFL slips only, each with a wager (a random example amount). The counts of slips
 # issued and lost ("weeks", "excluded") are never put on the site. It is added to whatever data.js now holds, so
 # it is there whether or not this run rewrote the week's data.
 cashed_file = NFL / "outputs" / "cashed_slips.json"
