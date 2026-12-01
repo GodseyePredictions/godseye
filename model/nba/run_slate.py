@@ -263,9 +263,17 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
                 audit = audit_export.block(legs, players, cfg)
             except Exception as e:               # noqa: BLE001
                 built["notes"].append(f"audit export skipped: {type(e).__name__}: {e}")
+        # every listed moneyline and spread with the engine's own chance (owner, 1 December: game-line parlays);
+        # odds never choose a line: the chance is the share of this game's simulations in which it wins
+        gl_shift = (cal or {}).get("ml", {}).get("shift", 0.0)
+        game_lines = [{"market": l["market"], "side": names.get(l["team_id"], str(l["team_id"])),
+                       "line": 0.0 if l["market"] == "ml" else float(l["line"]), "price": int(l["price"]), "book": l.get("book"),
+                       "p": round(calibrate.apply(l["p"], gl_shift) if (gl_shift and l["market"] == "ml") else l["p"], 4),
+                       "p_raw": round(l["p"], 4)}
+                      for l in legs if l["kind"] == "game" and l["market"] in ("ml", "spread") and l.get("price") is not None]
         if ml_line is None:                      # no prices loaded: the line still shows the engine's side and chance, never a pick
             ml_line = moneyline.pick(card, [], g.home_id, g.away_id, names, cal, cfg)[0]
-        slate.append({"moneyline": ml_line, "card": card, "projections": prow, "preview": preview, "tip_utc": g.tip_utc, "home": g.home, "away": g.away, "audit": audit,
+        slate.append({"moneyline": ml_line, "game_lines": game_lines, "card": card, "projections": prow, "preview": preview, "tip_utc": g.tip_utc, "home": g.home, "away": g.away, "audit": audit,
                       "home_id": g.home_id, "away_id": g.away_id,
                       "tickets": [{"id": tid, "type": t["type"], "joint": t["joint"], "book_price": t["book_price"],
                                    "fair_price": t["fair_price"], "ev": t["ev"], "price_is_estimate": bool(t.get("price_is_estimate")),
@@ -350,7 +358,7 @@ def write_site_file(payload: dict) -> None:
         abbr = {g["home_id"]: g["home"], g["away_id"]: g["away"]}
         games.append({
             "id": g["card"]["game_id"], "home": g["home"], "away": g["away"], "tip_utc": g["tip_utc"], "preview": g["preview"],
-            "card": g["card"], "notes": g["notes"], "moneyline": g.get("moneyline"),
+            "card": g["card"], "notes": g["notes"], "moneyline": g.get("moneyline"), "game_lines": g.get("game_lines", []),
             "tickets": [{"id": t["id"], "type": t["type"], "joint": t["joint"], "book_price": t["book_price"], "fair_price": t["fair_price"],
                          "ev": t["ev"], "price_is_estimate": t["price_is_estimate"],
                          "naive": float(np.prod([l["p"] for l in t["legs"]])),
