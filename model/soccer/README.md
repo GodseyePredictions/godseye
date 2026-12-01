@@ -3,9 +3,9 @@
 A standalone engine for the Premier League, La Liga, Bundesliga, Serie A and Ligue 1. It imports nothing from the NFL,
 NBA or NHL code; only `model/common/` is shared. Design: `SPEC.md`. Order of work and owner decisions: `BUILD_PLAN.md`.
 
-**Built so far: Phases 1 to 5 (1 December 2026):** the data foundation, context, team strength with the score matrix,
-lineups and minutes, and the market models. **Phase 6 (simulator and slips) is written and runs but is not signed
-off:** one of its two checks misses by a hair, and the build stopped there as the plan requires (see Phase 6 below).
+**Built so far: Phases 1 to 6 (1 December 2026):** the data foundation, context, team strength with the score matrix,
+lineups and minutes, the market models, and the match simulator with slips. Slips are test slips and nothing is
+published: the owner has to see a full matchday of them first. Grading (Phase 7) and the site (Phase 8) are not built.
 
 Run everything from `model/`.
 
@@ -232,22 +232,25 @@ and 2026-27 to date. A starter is taken as known (the confirmed-XI gate); how lo
 
 ## Phase 6: match simulator and slips (`sim/match_sim.py`, `correlation.py`, `tickets.py`, `explain.py`, `slate.py`)
 
-**Status: built and running, not ticked.** The plan's check "simulated single-leg rates match the Phase 5 models within
-1 point" failed twice, so the build stopped (plan: stop when a check fails twice). Nothing is published.
+**Status: both checks pass (1 December 2026). Nothing is published; the owner sees the slips first.**
 
 | Check | Result |
 | --- | --- |
 | Tests for every ticket rule | Pass (`tests/test_slips.py`) |
-| Simulated shots legs against the Phase 5 model (213 legs, 2 December slate) | Simulated 31.5%, model 32.6%: -1.06 points. **Outside 1 point.** |
-| Simulated shots-on-target legs (159 legs) | Simulated 17.2%, model 17.9%: -0.79 points. Inside. |
+| Simulated shots legs against the Phase 5 model (213 legs, 2 December slate) | Simulated 31.8%, model 32.6%: -0.76 points. Inside 1 point. |
+| Simulated shots-on-target legs (159 legs) | Simulated 17.6%, model 17.9%: -0.30 points. Inside. |
 
-**Why the shots gap is there.** The simulator lowers a side's shot rate while it is ahead (measured: about 15% fewer) and
-raises it while behind. A favourite spends most of a match ahead, so its simulated shots come out about 8% under its
-pre-match number (Liverpool v Sunderland: 16.8 simulated against 18.2), while the underdog's match. But a team's
-pre-match volume already includes the time it usually spends ahead, so the favourite is being marked down twice. The
-fix that follows from this: scale each side's rates so that its simulated full-match total equals its pre-match
-expectation for that match (a short pilot run measures the factor). It has not been applied, because the check had
-already failed twice.
+**How the check came to pass.** It failed three times first (1.41, 1.06 and 1.44 points under on shots), and the build
+stopped after the second, as the plan requires; the owner then asked for the fix. Two things were marking players down
+twice. The larger was the clock: shot rates rise late in a match (added time is folded into the last slice of each
+half) and a starter is often off by then, so his simulated rate ran about 5% under his own per-90 rate, which was
+measured over the minutes he really plays. The smaller was the score: a favourite spends most of a match ahead, where
+rates are lower, though its pre-match volume was earned in matches it mostly led. The fix (`match_sim.scale_from`): a
+pilot of 4,000 runs measures the average multiplier each player's rate met while he was on the pitch, and the main run
+divides by it; each side's goals and corners are set to their expected totals the same way. The score and the clock
+still move rates within a run; they no longer move the average over runs. A first version that scaled whole sides
+rather than players did not pass, because it missed the clock effect. What is left (0.76 of a point) is mostly minutes:
+the simulator takes a booked player off sooner, which the Phase 5 minutes curve does not know about.
 
 **What the simulator does.** 20,000 runs of 18 five-minute slices. Each run draws the XI (or uses the confirmed one);
 every player on the pitch shoots, is caught offside or is booked at rates that follow the score and the clock; a shot
@@ -267,15 +270,19 @@ Slips are ranked by simulated chance alone. Every leg carries its breakdown from
 total and prop ladders, both through ESPN at no cost. bet365 props still need the hand-entered sheet; none is entered,
 so every prop leg below is a DraftKings rung and says so.
 
-**First slate, 2 December 2026 (10 matches, all provisional: no XI is confirmed until about an hour before kick-off):**
+**First slate, 2 December 2026 (10 matches, all provisional: no XI is confirmed until about an hour before kick-off).**
+Made 2026-12-01 20:18 UTC; full detail in `output/soccer_slate.json`.
 
-- **No match produced a 4-leg or 6-leg same-game slip.** Between 0 and 5 legs per match cleared every rule at one book.
-  Three things thin the pool: before the XI is confirmed only players with an 80% chance to start are used (about 8 a
-  side); DraftKings' ladders start at 2+ for the players who shoot most, and 2+ rarely reaches 70%; and the whole away
-  side is marked weak when it visits a much stronger team.
-- **Seven scorer slips**, each the likeliest listed scorer among likely starters (21% to 36%).
-- **A 2-match slip** (4 legs, 44% to hit) and **a 3-match slip** (6 legs, 27%).
-- **The prices on floor legs are very short** (-625 to -2500). The 2-match slip pays about 1.39 for a 44% chance. The
+- **2 of 10 matches produced a 4-leg same-game slip; none produced a 6-leg.**
+  - Liverpool v Sunderland: 47% to hit, 53% to miss, legs' prices multiplied 1.469: Dominik Szoboszlai 1+ shots (87%, DraftKings -2500); Alexis Mac Allister 1+ shots (83%, DraftKings -1000); Alexander Isak 2+ shots (79%, DraftKings -1429); Alexander Isak 1+ shots on target (71%, DraftKings -500)
+  - Barcelona v Atlético Madrid: 43% to hit, 57% to miss, legs' prices multiplied 1.457: Lamine Yamal 2+ shots (85%, DraftKings -2500); Raphinha 2+ shots (77%, DraftKings -2000); Raphinha 1+ shots on target (72%, DraftKings -625); Lamine Yamal 1+ shots on target (70%, DraftKings -667)
+- **8 scorer slips**, each the likeliest listed scorer among likely starters (21% to 39%). Two matches had no likely starter with a 20% chance and a listed price.
+- **2-match slip** (4 legs): 48% to hit, legs' prices multiplied 1.368. Dominik Szoboszlai 1+ shots (87%, -2500); Alexis Mac Allister 1+ shots (83%, -1000); Lamine Yamal 2+ shots (85%, -2500); Lamine Yamal 1+ shots on target (70%, -667)
+- **3-match slip** (6 legs): 30% to hit, legs' prices multiplied 1.566. Dominik Szoboszlai 1+ shots (87%, -2500); Alexis Mac Allister 1+ shots (83%, -1000); Lamine Yamal 2+ shots (85%, -2500); Lamine Yamal 1+ shots on target (70%, -667); Morgan Gibbs-White 1+ shots (82%, -2000); Oliver McBurnie 1+ shots (75%, -1111)
+- **Why so few same-game slips.** Between 0 and 6 legs per match cleared every rule at one book. Before the XI is
+  confirmed only players with an 80% chance to start are used (about 8 a side); DraftKings' ladders start at 2+ for the
+  players who shoot most, and 2+ rarely reaches 70%; and a whole side is marked weak when it visits a much stronger team.
+- **The prices on floor legs are very short** (-600 to -2500). The 2-match slip pays about 1.37 for a 48% chance. The
   rules pick legs by chance alone, as they must; the owner should see that floor rungs at these prices do not pay for
   the risk.
 

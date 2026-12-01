@@ -62,8 +62,8 @@ def _linear(weights: dict, cols: list[str]) -> np.ndarray:
     return np.array([weights.get(c, 0.0) for c in cols])
 
 
-def simulate(match: dict, models: dict, effects: dict, cfg, seed: int | None = None) -> dict:
-    """Play one match `sim.runs` times.
+def _play(match: dict, models: dict, effects: dict, cfg, rng, R: int, scale: dict | None = None) -> dict:
+    """Play one match `R` times. `scale`: per side, a factor on each rate (see `simulate`).
 
     `match`: {"home": side, "away": side}; a side is {"goals": expected goals, "corners": expected corners,
     "confirmed": bool, "players": [ {player_id, group, p_start, shots, sot_rate, goals, xa_weight, offsides, cards,
@@ -73,8 +73,8 @@ def simulate(match: dict, models: dict, effects: dict, cfg, seed: int | None = N
     [runs] for team goals and corners.
     """
     c = cfg["sim"]
-    rng = np.random.default_rng(c["seed"] if seed is None else seed)
-    R, S = c["runs"], len(effects["time"]["shots"])
+    S = len(effects["time"]["shots"])
+    scale = scale or {}
     ends = models["slices"]
     off_cols, on_cols = mn.columns(ends, "off"), mn.columns(ends, "on")
     w_off, w_on = models["off"]["weights"], models["on"]["weights"]
@@ -101,15 +101,21 @@ def simulate(match: dict, models: dict, effects: dict, cfg, seed: int | None = N
             + w_off.get("load_7", 0.0) * arr("load_7") + w_off.get("long_layoff", 0.0) * arr("long_layoff")
         const_on = sum(w_on.get(f"grp_{g}", 0.0) * (grp == g) for g in mn.GRP[1:]) + w_on.get("club_habit", 0.0) * arr("club_habit", models["club_habit_average"]) \
             + w_on.get("regular", 0.0) * arr("regular")
+        k = scale.get(name, {})
+        one = np.ones(n)
+        shots90 = shots90 * k.get("shots", one)
+        conv = np.clip(conv * k.get("conversion", 1.0), 0.0, c["max_conversion"])
         sides[name] = {"n": n, "grp": grp, "f": f, "d": d, "shots90": shots90, "conv": conv, "rest_on_target": rest_on_target,
-                       "xa": arr("xa_weight"), "off90": arr("offsides"), "cards90": arr("cards"), "const_off": const_off, "const_on": const_on,
-                       "corners": float(s["corners"]), "started": started, "on": started.copy(), "used": np.zeros((R, n), bool) | started,
+                       "xa": arr("xa_weight"), "off90": arr("offsides") * k.get("offsides", one), "cards90": arr("cards") * k.get("cards", one),
+                       "const_off": const_off, "const_on": const_on, "corners": float(s["corners"]) * k.get("corners", 1.0), "started": started, "on": started.copy(), "used": np.zeros((R, n), bool) | started,
                        "booked": np.zeros((R, n), bool), "subs": np.zeros(R, int), "men_off": np.zeros(R, int),
                        "g_shots": rng.gamma(c["player_shape"]["shots"], 1.0 / c["player_shape"]["shots"], (R, n)),
                        "g_off": rng.gamma(c["player_shape"]["offsides"], 1.0 / c["player_shape"]["offsides"], (R, n)),
                        "g_corners": rng.gamma(c["team_shape"]["corners"], 1.0 / c["team_shape"]["corners"], R)}
         out[name] = {k: np.zeros((R, n), np.int16) for k in ("shots", "sot", "goals", "assists", "offsides", "cards")}
         out[name] |= {"minutes": np.zeros((R, n), np.float32), "started": started, "team_goals": np.zeros(R, np.int16), "corners": np.zeros(R, np.int16)}
+        # what each player's rate was multiplied by, summed over the slices he was on (for `scale_from`)
+        out[name] |= {f"expo_{k2}": np.zeros(n) for k2 in ("shots", "offsides", "cards")} | {"slices_on": np.zeros(n)}
     eff = {k: lookup(effects, k) for k in ("shots", "goals", "corners", "offsides", "cards")}
     slice_min = effects["slice_minutes"]
     first_half = ends[0] // slice_min
@@ -155,7 +161,10 @@ def simulate(match: dict, models: dict, effects: dict, cfg, seed: int | None = N
             base = (tempo * ten * up)[:, None] * on
             # ---- shots, goals, shots on target
             sm, tm = eff["shots"]
-            shots = rng.poisson(sd["shots90"][None, :] / S * tm[j] * sm[st][:, None] * sd["g_shots"] * base)
+            mult = tm[j] * sm[st][:, None] * base
+            shots = rng.poisson(sd["shots90"][None, :] / S * mult * sd["g_shots"])
+            o["expo_shots"] += mult.sum(axis=0)
+            o["slices_on"] += on.sum(axis=0)
             gm, _ = eff["goals"]
             q = np.clip(sd["conv"][None, :] * (gm[st] / sm[st])[:, None], 0.0, c["max_conversion"])
             goals = rng.binomial(shots, q)
@@ -170,9 +179,13 @@ def simulate(match: dict, models: dict, effects: dict, cfg, seed: int | None = N
             assists = rng.multinomial(assisted, pv)
             # ---- offsides, cards, corners
             om, otm = eff["offsides"]
-            offs = rng.poisson(sd["off90"][None, :] / S * otm[j] * om[st][:, None] * sd["g_off"] * on)
+            omult = otm[j] * om[st][:, None] * on
+            offs = rng.poisson(sd["off90"][None, :] / S * omult * sd["g_off"])
+            o["expo_offsides"] += omult.sum(axis=0)
             cm, ctm = eff["cards"]
-            card = rng.poisson(sd["cards90"][None, :] / S * ctm[j] * cm[st][:, None] * on) > 0
+            cmult = ctm[j] * cm[st][:, None] * on
+            card = rng.poisson(sd["cards90"][None, :] / S * cmult) > 0
+            o["expo_cards"] += cmult.sum(axis=0)
             red = card & (sd["booked"] | (rng.random(card.shape) < c["straight_red_share"]))
             sd["booked"] |= card
             km, ktm = eff["corners"]
@@ -186,4 +199,42 @@ def simulate(match: dict, models: dict, effects: dict, cfg, seed: int | None = N
             new_goals[name] = team_goals
         score["home"] += new_goals["home"]
         score["away"] += new_goals["away"]
+    return out
+
+
+def _ratio(target: float, got: float) -> float:
+    return float(target / got) if got > 0 and target > 0 else 1.0
+
+
+def scale_from(pilot: dict, match: dict) -> dict:
+    """The factors that make simulated totals equal what was expected before kick-off, measured on a short pilot run.
+
+    A player's count over a full match (Phase 5) is a rate over the minutes he actually plays. Inside a run that rate
+    is moved by the clock (everything picks up late on, and added time is folded into the last slice of each half) and
+    by the score. Left alone, that marks players down twice over: a starter is often off before the busy late slices,
+    so his simulated rate would sit under his own; and a favourite, ahead for most of the match, would have its
+    volume cut again for leading, though that volume was earned in matches it mostly led. So each player's shot,
+    offside and card rate is divided by the average multiplier it met while he was on the pitch, and each side's
+    goals and corners are set to their expected totals. The score and the clock still move rates within a run; they
+    no longer move the average over runs."""
+    out = {}
+    for name in ("home", "away"):
+        o = pilot[name]
+        per = {k: np.divide(o["slices_on"], o[f"expo_{k}"], out=np.ones_like(o["slices_on"]), where=o[f"expo_{k}"] > 0) for k in ("shots", "offsides", "cards")}
+        goals_by = o["goals"].sum(axis=0).astype(float)
+        shot_lift = float((per["shots"] * goals_by).sum() / goals_by.sum()) if goals_by.sum() > 0 else 1.0     # how much the shot scaling alone lifts goals
+        out[name] = {"shots": per["shots"], "offsides": per["offsides"], "cards": per["cards"],
+                     "conversion": _ratio(float(match[name]["goals"]), float(o["team_goals"].mean())) / shot_lift,
+                     "corners": _ratio(float(match[name]["corners"]), float(o["corners"].mean()))}
+    return out
+
+
+def simulate(match: dict, models: dict, effects: dict, cfg, seed: int | None = None) -> dict:
+    """Play one match `sim.runs` times, after a pilot of `sim.pilot_runs` that sets each side's totals to its
+    pre-match expectation (`scale_from`). The factors used are returned under "scale"."""
+    c = cfg["sim"]
+    rng = np.random.default_rng(c["seed"] if seed is None else seed)
+    scale = scale_from(_play(match, models, effects, cfg, rng, c["pilot_runs"]), match) if c.get("pilot_runs") else None
+    out = _play(match, models, effects, cfg, rng, c["runs"], scale)
+    out["scale"] = scale
     return out

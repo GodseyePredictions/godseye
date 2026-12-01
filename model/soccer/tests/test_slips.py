@@ -214,3 +214,38 @@ def test_listed_prices_are_read_as_listed():
     got, skipped = espn_odds.parse_props(props, fx, {"7": "A Striker"}, "t")
     assert [(r["market"], r["rung"], r["line"], r["price"], r["book"], r["player_id"]) for r in got] == [("shots", 2, 1.5, -200.0, "draftkings", "espn:7"), ("goals", 1, 0.5, 200.0, "draftkings", "espn:7")]
     assert len(skipped) == 1 and "neither squad" in skipped[0]                                                  # corners are not read; an unknown player gets no row
+
+
+def test_a_favourite_is_not_marked_down_twice(cfg):
+    """Rates fall for a side in front. Without the pilot scaling a strong favourite's totals drift under its pre-match
+    numbers; with it they match, while the score still moves rates inside each run."""
+    eff = effects()
+    eff["state"]["shots"] |= {"lead1": 0.7, "lead2": 0.7, "trail1": 1.3, "trail2": 1.3}
+    eff["state"]["goals"] |= {"lead1": 0.7, "lead2": 0.7, "trail1": 1.3, "trail2": 1.3}
+    match = {"home": side(2.6, confirmed=True), "away": side(0.6, confirmed=True)}
+    cfg["sim"]["runs"], cfg["sim"]["pilot_runs"] = 20000, 0
+    raw = match_sim.simulate(match, models(), eff, cfg, seed=3)
+    cfg["sim"]["pilot_runs"] = 6000
+    fixed = match_sim.simulate(match, models(), eff, cfg, seed=3)
+    assert raw["home"]["team_goals"].mean() < 2.6 * 0.93 and raw["scale"] is None
+    assert fixed["home"]["team_goals"].mean() == pytest.approx(2.6, rel=0.04) and fixed["away"]["team_goals"].mean() == pytest.approx(0.6, rel=0.06)
+    assert fixed["scale"]["home"]["shots"][1] > 1.0 > fixed["scale"]["away"]["shots"][1]          # the favourite's striker is lifted, the underdog's eased
+    for s_ in ("home", "away"):                                                                   # each starter's simulated shots match his own rate over the minutes he played
+        on = fixed[s_]["minutes"].mean(axis=0) / 90.0
+        for i in (1, 2, 5):
+            assert fixed[s_]["shots"][:, i].mean() == pytest.approx(match[s_]["players"][i]["shots"] * on[i], rel=0.05)
+    behind = fixed["home"]["team_goals"] < fixed["away"]["team_goals"]
+    assert fixed["home"]["shots"].sum(axis=1)[behind].mean() > fixed["home"]["shots"].sum(axis=1)[~behind].mean()   # the score still moves rates within a run
+
+
+def test_a_starter_is_not_marked_down_for_leaving_before_the_busy_late_slices(cfg):
+    eff = effects()
+    eff["time"]["shots"] = [0.7] * 9 + [0.8] * 8 + [3.3]                                          # everything happens late on (mean 1.0)
+    match = {"home": side(1.5, confirmed=True), "away": side(1.5, confirmed=True)}
+    cfg["sim"]["runs"], cfg["sim"]["pilot_runs"] = 20000, 0
+    raw = match_sim.simulate(match, models(), eff, cfg, seed=5)["home"]
+    cfg["sim"]["pilot_runs"] = 6000
+    fixed = match_sim.simulate(match, models(), eff, cfg, seed=5)["home"]
+    rate = lambda o, i: o["shots"][:, i].mean() / (o["minutes"][:, i].mean() / 90.0)
+    assert rate(raw, 1) < 3.5 * 0.97                                                              # the striker, often off late, falls short of his 3.5 a match
+    assert rate(fixed, 1) == pytest.approx(3.5, rel=0.03)

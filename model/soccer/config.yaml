@@ -262,6 +262,7 @@ slips:
   match_markets_on_slips: [ml, double_chance, total_goals]   # priced from the score matrix, which passed its Phase 3 check
 sim:
   runs: 20000
+  pilot_runs: 4000                # a short first pass that sets each side's totals to its pre-match expectation (sim/match_sim.py scale_from)
   seed: 20261201
   max_subs: 5
   tempo_shape: 40.0               # match pace shared by both sides (gamma shape; 40 is a spread of about 16%)
