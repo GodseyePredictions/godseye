@@ -402,7 +402,8 @@ function ScorerProps() {
           <h2>Anytime goal scorers</h2>
           <p className="sub">
             Singles, doubles, triples and quadruples of the algorithm&apos;s most likely listed anytime goal scorers, most likely first. Every player is different,
-            and scorers in the same game are counted together from that game&apos;s simulated games.
+            and scorers in the same game are counted together from that game&apos;s simulated games. A scorer goes in about one game in three, so a triple or a
+            quadruple is a longshot and is labelled as one.
           </p>
         </div>
       </div>
@@ -443,7 +444,8 @@ function AnytimeTab() {
             <h2>Anytime Props</h2>
             <p className="sub">
               Anytime goal scorer singles to quadruples, then parlays of scorers, points and assists. A scorer needs 30% from the algorithm, a point or assist leg
-              60%; weak matchups stay off, and every leg is one a book lists. No slip under 5% is issued, except the day&apos;s one labelled longshot.
+              60%; weak matchups stay off, and every leg is one a book lists. Scorer triples and quadruples under 5% are shown labelled as longshots; no other slip under
+              5% is issued, except the day&apos;s one labelled longshot.
             </p>
           </div>
         </div>

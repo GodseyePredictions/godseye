@@ -1368,9 +1368,9 @@
     "NBA",
     "NHL"
    ],
-   "chance": 0.35438,
-   "miss": 0.64562,
-   "book_price": 141,
+   "chance": 0.3717,
+   "miss": 0.6283,
+   "book_price": 136,
    "start_utc": "2026-12-03T01:00:00+00:00",
    "how_chosen": "each sport's highest-chance core slip (its best 4-leg), joined; chosen by the algorithms' chance alone",
    "parts": [
@@ -1423,17 +1423,23 @@
      "kind": "core",
      "id": "2026-12-02-PIT-STL-sgp4",
      "title": "4-leg slip",
-     "chance": 0.5644,
-     "price": -144,
+     "chance": 0.592,
+     "price": -151,
      "books": [
       "DraftKings"
      ],
      "early": true,
      "legs": [
       {
-       "label": "Bryan Rust 1+ shots on goal",
-       "p": 0.8753,
+       "label": "Sidney Crosby 1+ shots on goal",
+       "p": 0.8912,
        "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ben Kindel 1+ shots on goal",
+       "p": 0.8823,
+       "price": -750.0,
        "book": "DraftKings"
       },
       {
@@ -1443,21 +1449,15 @@
        "book": "DraftKings"
       },
       {
-       "label": "Tommy Novak 1+ shots on goal",
-       "p": 0.8554,
-       "price": -650.0,
-       "book": "DraftKings"
-      },
-      {
        "label": "Joel Hofer 20+ saves",
-       "p": 0.8547,
+       "p": 0.8548,
        "price": -575.0,
        "book": "DraftKings"
       }
      ]
     }
    ],
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-band-100-160",
@@ -1544,7 +1544,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-band-180-250",
@@ -1677,7 +1677,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-band-300-500",
@@ -1817,7 +1817,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-band-600-1000",
@@ -1957,7 +1957,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-band-1200+",
@@ -2150,7 +2150,107 @@
      ]
     }
    ],
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
+  },
+  {
+   "id": "2026-12-02-nhl-band-180-250",
+   "kind": "nhl-band-180-250",
+   "title": "NHL parlay \u00b7 +180 to +250",
+   "date": "2026-12-02",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.19879,
+   "miss": 0.80121,
+   "book_price": 244,
+   "start_utc": "2026-12-03T01:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +180 to +250",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "PIT @ STL",
+     "game_id": "2026020446",
+     "start_utc": "2026-12-03T01:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-02-PIT-STL-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.592,
+     "price": -151,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Sidney Crosby 1+ shots on goal",
+       "p": 0.8912,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ben Kindel 1+ shots on goal",
+       "p": 0.8823,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mason McTavish 1+ shots on goal",
+       "p": 0.8559,
+       "price": -800.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Joel Hofer 20+ saves",
+       "p": 0.8548,
+       "price": -575.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "WPG @ UTA",
+     "game_id": "2026020447",
+     "start_utc": "2026-12-03T02:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-02-WPG-UTA-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.3358,
+     "price": 107,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Lawson Crouse 1+ shots on goal",
+       "p": 0.8105,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "MacKenzie Weegar 1+ shots on goal",
+       "p": 0.8001,
+       "price": -575.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Clayton Keller 1+ points",
+       "p": 0.713,
+       "price": -275.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zac Jones 1+ shots on goal",
+       "p": 0.7034,
+       "price": -700.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nhl-band-300-500",
@@ -2160,9 +2260,9 @@
    "sports": [
     "NHL"
    ],
-   "chance": 0.1273,
-   "miss": 0.8727,
-   "book_price": 393,
+   "chance": 0.13365,
+   "miss": 0.86635,
+   "book_price": 384,
    "start_utc": "2026-12-03T01:00:00+00:00",
    "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +300 to +500",
    "lotto": false,
@@ -2175,17 +2275,23 @@
      "kind": "slip",
      "id": "2026-12-02-PIT-STL-sgp6",
      "title": "6-leg slip",
-     "chance": 0.3791,
-     "price": 138,
+     "chance": 0.398,
+     "price": 134,
      "books": [
       "DraftKings"
      ],
      "early": true,
      "legs": [
       {
-       "label": "Bryan Rust 1+ shots on goal",
-       "p": 0.8753,
+       "label": "Sidney Crosby 1+ shots on goal",
+       "p": 0.8912,
        "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ben Kindel 1+ shots on goal",
+       "p": 0.8823,
+       "price": -750.0,
        "book": "DraftKings"
       },
       {
@@ -2195,14 +2301,8 @@
        "book": "DraftKings"
       },
       {
-       "label": "Tommy Novak 1+ shots on goal",
-       "p": 0.8554,
-       "price": -650.0,
-       "book": "DraftKings"
-      },
-      {
        "label": "Joel Hofer 20+ saves",
-       "p": 0.8547,
+       "p": 0.8548,
        "price": -575.0,
        "book": "DraftKings"
       },
@@ -2262,7 +2362,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nhl-band-1200+",
@@ -2272,9 +2372,9 @@
    "sports": [
     "NHL"
    ],
-   "chance": 0.05469,
-   "miss": 0.94531,
-   "book_price": 1561,
+   "chance": 0.05736,
+   "miss": 0.94264,
+   "book_price": 1529,
    "start_utc": "2026-12-03T01:00:00+00:00",
    "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +1200 and longer",
    "lotto": false,
@@ -2287,17 +2387,23 @@
      "kind": "slip",
      "id": "2026-12-02-PIT-STL-sgp4",
      "title": "4-leg slip",
-     "chance": 0.5644,
-     "price": -144,
+     "chance": 0.592,
+     "price": -151,
      "books": [
       "DraftKings"
      ],
      "early": true,
      "legs": [
       {
-       "label": "Bryan Rust 1+ shots on goal",
-       "p": 0.8753,
+       "label": "Sidney Crosby 1+ shots on goal",
+       "p": 0.8912,
        "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ben Kindel 1+ shots on goal",
+       "p": 0.8823,
+       "price": -750.0,
        "book": "DraftKings"
       },
       {
@@ -2307,14 +2413,8 @@
        "book": "DraftKings"
       },
       {
-       "label": "Tommy Novak 1+ shots on goal",
-       "p": 0.8554,
-       "price": -650.0,
-       "book": "DraftKings"
-      },
-      {
        "label": "Joel Hofer 20+ saves",
-       "p": 0.8547,
+       "p": 0.8548,
        "price": -575.0,
        "book": "DraftKings"
       }
@@ -2350,7 +2450,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-all-150",
@@ -2455,7 +2555,7 @@
    "scope": "all",
    "tier": 150,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-all-250",
@@ -2580,7 +2680,7 @@
    "scope": "all",
    "tier": 250,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-all-350",
@@ -2675,7 +2775,7 @@
    "scope": "all",
    "tier": 350,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-all-450",
@@ -2791,7 +2891,7 @@
    "scope": "all",
    "tier": 450,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-all-600",
@@ -2928,7 +3028,7 @@
    "scope": "all",
    "tier": 600,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-all-1000",
@@ -3106,7 +3206,7 @@
    "scope": "all",
    "tier": 1000,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-early-150",
@@ -3231,7 +3331,7 @@
    "scope": "early",
    "tier": 150,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-early-250",
@@ -3326,7 +3426,7 @@
    "scope": "early",
    "tier": 250,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-early-350",
@@ -3442,7 +3542,7 @@
    "scope": "early",
    "tier": 350,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-early-450",
@@ -3579,7 +3679,7 @@
    "scope": "early",
    "tier": 450,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-early-600",
@@ -3736,7 +3836,7 @@
    "scope": "early",
    "tier": 600,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-early-1000",
@@ -3896,7 +3996,7 @@
    "scope": "early",
    "tier": 1000,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-late-150",
@@ -4001,7 +4101,7 @@
    "scope": "late",
    "tier": 150,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-late-250",
@@ -4126,7 +4226,7 @@
    "scope": "late",
    "tier": 250,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-late-350",
@@ -4221,7 +4321,7 @@
    "scope": "late",
    "tier": 350,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-late-450",
@@ -4337,7 +4437,7 @@
    "scope": "late",
    "tier": 450,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-late-600",
@@ -4474,7 +4574,7 @@
    "scope": "late",
    "tier": 600,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-tier-late-1000",
@@ -4643,7 +4743,7 @@
    "scope": "late",
    "tier": 1000,
    "sport": "NBA",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-lines-3",
@@ -4726,7 +4826,7 @@
    ],
    "sport": "NBA",
    "legs_n": 3,
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-lines-4",
@@ -4830,7 +4930,7 @@
    ],
    "sport": "NBA",
    "legs_n": 4,
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nba-lines-5",
@@ -4955,21 +5055,21 @@
    ],
    "sport": "NBA",
    "legs_n": 5,
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
-   "id": "2026-12-02-nhl-tier-all-250",
-   "kind": "nhl-tier-all-250",
-   "title": "NHL Algo Pick \u00b7 All games \u00b7 +250",
+   "id": "2026-12-02-nhl-tier-all-150",
+   "kind": "nhl-tier-all-150",
+   "title": "NHL Algo Pick \u00b7 All games \u00b7 +150",
    "date": "2026-12-02",
    "sports": [
     "NHL"
    ],
-   "chance": 0.18953,
-   "miss": 0.81047,
-   "book_price": 251,
+   "chance": 0.19879,
+   "miss": 0.80121,
+   "book_price": 244,
    "start_utc": "2026-12-03T01:00:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +250 to +349",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +150 to +249",
    "lotto": false,
    "parts": [
     {
@@ -4980,17 +5080,23 @@
      "kind": "slip",
      "id": "2026-12-02-PIT-STL-sgp4",
      "title": "4-leg slip",
-     "chance": 0.5644,
-     "price": -144,
+     "chance": 0.592,
+     "price": -151,
      "books": [
       "DraftKings"
      ],
      "early": true,
      "legs": [
       {
-       "label": "Bryan Rust 1+ shots on goal",
-       "p": 0.8753,
+       "label": "Sidney Crosby 1+ shots on goal",
+       "p": 0.8912,
        "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ben Kindel 1+ shots on goal",
+       "p": 0.8823,
+       "price": -750.0,
        "book": "DraftKings"
       },
       {
@@ -5000,14 +5106,8 @@
        "book": "DraftKings"
       },
       {
-       "label": "Tommy Novak 1+ shots on goal",
-       "p": 0.8554,
-       "price": -650.0,
-       "book": "DraftKings"
-      },
-      {
        "label": "Joel Hofer 20+ saves",
-       "p": 0.8547,
+       "p": 0.8548,
        "price": -575.0,
        "book": "DraftKings"
       }
@@ -5056,9 +5156,9 @@
     }
    ],
    "scope": "all",
-   "tier": 250,
+   "tier": 150,
    "sport": "NHL",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nhl-tier-all-350",
@@ -5068,9 +5168,9 @@
    "sports": [
     "NHL"
    ],
-   "chance": 0.1273,
-   "miss": 0.8727,
-   "book_price": 393,
+   "chance": 0.13365,
+   "miss": 0.86635,
+   "book_price": 384,
    "start_utc": "2026-12-03T01:00:00+00:00",
    "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +350 to +449",
    "lotto": false,
@@ -5083,17 +5183,23 @@
      "kind": "slip",
      "id": "2026-12-02-PIT-STL-sgp6",
      "title": "6-leg slip",
-     "chance": 0.3791,
-     "price": 138,
+     "chance": 0.398,
+     "price": 134,
      "books": [
       "DraftKings"
      ],
      "early": true,
      "legs": [
       {
-       "label": "Bryan Rust 1+ shots on goal",
-       "p": 0.8753,
+       "label": "Sidney Crosby 1+ shots on goal",
+       "p": 0.8912,
        "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ben Kindel 1+ shots on goal",
+       "p": 0.8823,
+       "price": -750.0,
        "book": "DraftKings"
       },
       {
@@ -5103,14 +5209,8 @@
        "book": "DraftKings"
       },
       {
-       "label": "Tommy Novak 1+ shots on goal",
-       "p": 0.8554,
-       "price": -650.0,
-       "book": "DraftKings"
-      },
-      {
        "label": "Joel Hofer 20+ saves",
-       "p": 0.8547,
+       "p": 0.8548,
        "price": -575.0,
        "book": "DraftKings"
       },
@@ -5173,7 +5273,7 @@
    "scope": "all",
    "tier": 350,
    "sport": "NHL",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   },
   {
    "id": "2026-12-02-nhl-tier-all-1000",
@@ -5183,9 +5283,9 @@
    "sports": [
     "NHL"
    ],
-   "chance": 0.05469,
-   "miss": 0.94531,
-   "book_price": 1561,
+   "chance": 0.05736,
+   "miss": 0.94264,
+   "book_price": 1529,
    "start_utc": "2026-12-03T01:00:00+00:00",
    "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +1000 and longer",
    "lotto": false,
@@ -5198,17 +5298,23 @@
      "kind": "slip",
      "id": "2026-12-02-PIT-STL-sgp4",
      "title": "4-leg slip",
-     "chance": 0.5644,
-     "price": -144,
+     "chance": 0.592,
+     "price": -151,
      "books": [
       "DraftKings"
      ],
      "early": true,
      "legs": [
       {
-       "label": "Bryan Rust 1+ shots on goal",
-       "p": 0.8753,
+       "label": "Sidney Crosby 1+ shots on goal",
+       "p": 0.8912,
        "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ben Kindel 1+ shots on goal",
+       "p": 0.8823,
+       "price": -750.0,
        "book": "DraftKings"
       },
       {
@@ -5218,14 +5324,8 @@
        "book": "DraftKings"
       },
       {
-       "label": "Tommy Novak 1+ shots on goal",
-       "p": 0.8554,
-       "price": -650.0,
-       "book": "DraftKings"
-      },
-      {
        "label": "Joel Hofer 20+ saves",
-       "p": 0.8547,
+       "p": 0.8548,
        "price": -575.0,
        "book": "DraftKings"
       }
@@ -5264,7 +5364,7 @@
    "scope": "all",
    "tier": 1000,
    "sport": "NHL",
-   "made_at": "2026-12-02T23:53:58+00:00"
+   "made_at": "2026-12-02T23:57:01+00:00"
   }
  ],
  "note": "private: every cross-sport slip issued, with the time it was made; never shown on the site"
