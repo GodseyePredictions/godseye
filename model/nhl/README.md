@@ -39,6 +39,9 @@ night is a few dozen requests. `data/nhl.sqlite` and `data/raw/` are not committ
 5. `tickets.py` - floor rungs at 70%+ (saves 85%+). Per game a 4-leg, a 6-leg and an 8-leg slip that mix props and game
    lines, an anytime-scorer slip, and a game-line closer: the listed side the model rates most likely, at 70%+. Across games
    a 2-game slip, a 3-game slip and a lotto ticket at +5000 or longer. `explain.py` writes the breakdown of every pick.
+   Also across games: the scorer and the points & assists single-to-quadruple (one player a game), and the 2- to 6-leg
+   anytime props and points & assists parlays (`anytime_props`, owner, 2 December 2026: several players a game allowed,
+   a game's legs counted together from its simulations; the site's "Anytime Props" tab).
 6. `grade.py` - grades the ledger from the NHL's play-by-play and writes the private report card. It also checks that the
    goalie each slip was built on actually started (`output/nhl_goalie_check.json`), then refits the calibration.
 7. `calibrate.py` - self-learning (owner, 28 November 2026). After every grade, each market's probabilities are shifted on

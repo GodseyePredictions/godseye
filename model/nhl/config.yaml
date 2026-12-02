@@ -217,7 +217,7 @@ tickets:
   anytime_props:                  # owner, 2 December 2026: 2- to 6-leg anytime-scorer, points and assists parlays (the "Anytime Props" tab)
     sizes: [2, 3, 4, 5, 6]
     max_legs_per_game: 3          # several players may come from one game; a game's legs are counted together from its simulations
-    pool_per_game: 10             # the search looks at each game's ten most likely qualifying legs
+    pool_per_game: 10             # the search looks at each game's ten most likely point and assist legs, and its five most likely scorers
   multi:                          # owner, 24 November 2026: one 2-game slip, one 3-game slip, one lotto ticket
     games: [2, 3]
     legs_per_game: 3
