@@ -378,11 +378,13 @@ function MultiSlip({ t }: { t: Multi }) {
 
 /** Anytime Props (owner, 2 December 2026): the anytime-scorer, points and assists parlays. */
 const ANYTIME = /^((anyx|pax|atgx|ptsx)\d|sc\d-.+)$/;
-const ANYTIME_SETS: [RegExp, string, string][] = [
-  [/^anyx\d$/, "Anytime props · 2 to 6 legs", "Every slip carries at least one anytime goal scorer. The other legs are the anytime scorer, 1+ point or 1+ assist legs the algorithm rates highest, on different players."],
-  [/^pax\d$/, "Points & assists · 2 to 6 legs", "The 1+ point and 1+ assist legs the algorithm rates highest, on different players."],
-  [/^ptsx\d$/, "Points & assists · one a game", "Each game's most likely 1+ point or 1+ assist leg: a single, then a double, triple and quadruple across games."],
+/* [kinds, title, what it is, the words the engine's notes use for it (a size not issued says why)] */
+const ANYTIME_SETS: [RegExp, string, string, string | null][] = [
+  [/^anyx\d$/, "Anytime props · 2 to 6 legs", "Every slip carries at least one anytime goal scorer. The other legs are the anytime scorer, 1+ point or 1+ assist legs the algorithm rates highest, on different players.", "anytime props"],
+  [/^pax\d$/, "Points & assists · 2 to 6 legs", "The 1+ point and 1+ assist legs the algorithm rates highest, on different players.", "points & assists"],
+  [/^ptsx\d$/, "Points & assists · one a game", "Each game's most likely 1+ point or 1+ assist leg: a single, then a double, triple and quadruple across games.", null],
 ];
+const setNote = (n: string) => ANYTIME_SETS.find(([, , , words]) => words && n.toLowerCase().includes(words))?.[3] ?? null;
 
 /* Anytime goal scorer props (owner, 2 December 2026: "Any Time Goal Scorer Props for NHL: singles doubles triples
    quadruples"). The engine names each slip sc<size>-<player ids> (`tickets.scorer_props`) and its notes say why a size is
@@ -431,7 +433,8 @@ function ScorerProps() {
 }
 
 function AnytimeTab() {
-  const notes = (slate.multi_notes ?? []).filter((n) => !isScorerNote(n));
+  const all = (slate.multi_notes ?? []).filter((n) => !isScorerNote(n));
+  const notes = all.filter((n) => !setNote(n));                  // a note that names no ladder stays at the top
   return (
     <>
       <section className="panel">
@@ -453,8 +456,9 @@ function AnytimeTab() {
         )}
       </section>
       <ScorerProps />
-      {ANYTIME_SETS.map(([match, title, sub]) => {
+      {ANYTIME_SETS.map(([match, title, sub, words]) => {
         const set = slate.multi.filter((t) => match.test(t.kind)).sort((a, b) => a.legs.length - b.legs.length);
+        const why = all.filter((n) => words && setNote(n) === words);
         return (
           <section className="panel" key={title}>
             <div className="section-head">
@@ -471,6 +475,13 @@ function AnytimeTab() {
               </div>
             ) : (
               <p className="sub">None tonight: too few legs clear the bars, or the best one is under the 5% a slip needs.</p>
+            )}
+            {why.length > 0 && (
+              <ul className="why" style={{ marginTop: 12 }}>
+                {why.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
             )}
           </section>
         );
