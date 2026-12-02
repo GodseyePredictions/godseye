@@ -275,6 +275,12 @@ slips:
     max_legs_per_match: 3
     leagues_required: [epl, laliga]
     min_chance: 0.05              # nothing under 5% is issued
+  lotto:                          # owner, 2 December 2026 (relayed by the master session): one lotto parlay from match markets
+    markets: [ml, double_chance, total_goals]     # BTTS cannot be priced: the feed does not say which side a price is for
+    min_fair_decimal: 11.0        # +1000 or longer on the model's own fair price (the NHL lotto's rule); the book's price never sets it
+    min_chance: 0.05              # nothing under 5%
+    min_matches: 4
+    leagues_required: [epl, laliga]
   match_markets_on_slips: [ml, double_chance, total_goals]   # priced from the score matrix, which passed its Phase 3 check
 sim:
   runs: 20000
