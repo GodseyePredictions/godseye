@@ -243,7 +243,9 @@ test("get_algo_picks returns the algorithm's tickets, or nothing with the reason
 });
 
 test("get_odds gives the prices the output carries and says when it has none", () => {
-  const g = algo.picks.NBA.games[0];
+  // a game with an issued slip carries prop prices; early in the day some games have none yet (players not confirmed)
+  const withPick = new Set(algo.picks.NBA.picks.map((p) => p.game));
+  const g = algo.picks.NBA.games.find((x) => withPick.has(x.game)) ?? algo.picks.NBA.games[0];
   const nba = oddsFor(algo.picks.NBA, g.game, null);
   assert.equal(nba.found, true);
   assert.ok((nba.prop_prices ?? []).length > 0);
