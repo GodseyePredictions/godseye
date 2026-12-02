@@ -250,6 +250,7 @@ slips:
   candidate_pool: 14              # the likeliest legs searched for each slip
   max_legs_per_player: 2
   max_legs_per_team_by_size: {}   # no cap: the best legs from either team, no forced one-sided story (owner)
+  scorer_reads_per_side: 3        # the likeliest scorers shown per side as a model read (not a slip), listed by a book or not
   scorer_slip_min_prob: 0.20      # the scorer on his own slip must have at least this chance; otherwise there is no scorer slip
   soft_leg_below: 0.65            # owner: at most one leg under 65% on any slip
   max_soft_legs: 1
