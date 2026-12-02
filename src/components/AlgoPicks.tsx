@@ -155,7 +155,7 @@ export function LineParlays({ sport }: { sport: Sport }) {
   );
 }
 
-export type CoreRead = { title: string; chance: number; price: number | null };
+export type CoreRead = { title: string; chance: number; price: number | null; none?: boolean; ml?: { side: string; chance: number; price: number | null } };
 
 /** GodsEye betting strategy by start window (owner, 2 December 2026): the early games, the middle of the night and the
     late games, each with its games' core slips and the cross-game picks that fit it. Every number is the algorithm's;
@@ -184,8 +184,8 @@ export function WindowStrategy({ sport, base, core }: { sport: Sport; base: stri
         const early = new Date(games[0].start_utc).getTime() < cut;
         const picks = tierSlipsOf(sport, early ? "early" : "late");
         const starts = new Date(w.from_utc).getTime();
-        // a later pick is listed under a window only when it has a game in it or after it
-        const fit = early ? picks : picks.filter((s) => s.parts.some((p) => new Date(p.start_utc).getTime() >= starts));
+        // a later pick is listed under a window only while it is still open there: its first game starts in the window or after it
+        const fit = early ? picks : picks.filter((s) => new Date(s.start_utc).getTime() >= starts);
         return (
           <div key={w.key} style={{ marginBottom: 18 }}>
             <h3 style={{ margin: "0 0 6px" }}>
@@ -195,7 +195,7 @@ export function WindowStrategy({ sport, base, core }: { sport: Sport; base: stri
               <table className="tbl">
                 <thead>
                   <tr>
-                    {["Game", "Start", "Core slip", "Chance", "Listed price"].map((h) => (
+                    {["Game", "Start", "Core slip", "Chance", "Listed price", "Moneyline pick"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -211,9 +211,10 @@ export function WindowStrategy({ sport, base, core }: { sport: Sport; base: stri
                           </a>
                         </td>
                         <td>{et(g.start_utc)}</td>
-                        <td>{c ? c.title : "No core slip"}</td>
-                        <td className="num">{c ? pct(c.chance) : ""}</td>
-                        <td className="num">{c ? (c.price == null ? "check the app" : american(c.price)) : ""}</td>
+                        <td>{c && !c.none ? c.title : "No core slip"}</td>
+                        <td className="num">{c && !c.none ? pct(c.chance) : ""}</td>
+                        <td className="num">{c && !c.none ? (c.price == null ? "check the app" : american(c.price)) : ""}</td>
+                        <td>{c?.ml ? `${c.ml.side} ${pct(c.ml.chance)}${c.ml.price == null ? "" : ` · ${american(c.ml.price)}`}` : "none"}</td>
                       </tr>
                     );
                   })}
@@ -223,7 +224,7 @@ export function WindowStrategy({ sport, base, core }: { sport: Sport; base: stri
             <p className="sub" style={{ margin: "10px 0 6px" }}>
               {early
                 ? "Cross-game picks for this window: the early picks. Each carries a game from this window and may add games from the next start time."
-                : "Cross-game picks for this window: the later picks that carry a game from this window or after it."}
+                : "Cross-game picks still open in this window: the later picks whose first game starts here or after."}
             </p>
             {fit.length ? (
               <div className="scroll">
@@ -252,7 +253,9 @@ export function WindowStrategy({ sport, base, core }: { sport: Sport; base: stri
               </div>
             ) : (
               <p className="empty">
-                {games.length < 2 && !early ? "One game in this window: play its own slips. A cross-game pick needs two games." : "No cross-game pick fits this window right now."}
+                {early
+                  ? "No early pick right now."
+                  : "No cross-game pick starts in this window: the later picks lock at their first game. Play this window's own slips."}
               </p>
             )}
           </div>

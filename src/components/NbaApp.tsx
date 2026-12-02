@@ -743,7 +743,8 @@ const stakePicks: StakePick[] = slate.games
 const coreReads: Record<string, CoreRead | undefined> = Object.fromEntries(
   slate.games.map((g) => {
     const t = tiersOf(g).core;
-    return [g.id, t ? { title: "Lock · 4-leg props SGP", chance: t.joint, price: t.book_price } : undefined];
+    const m = g.moneyline?.pick ? { side: g.moneyline.side, chance: g.moneyline.p, price: g.moneyline.price } : undefined;
+    return [g.id, t || m ? { title: t ? "Lock · 4-leg props SGP" : "No core slip", chance: t ? t.joint : 0, price: t ? t.book_price : null, ml: m, none: !t } : undefined];
   }),
 );
 

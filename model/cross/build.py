@@ -70,7 +70,7 @@ def _part(sport, game, game_id, start, kind, slip_id, title, chance, price, legs
             "legs": legs}
 
 
-NBA_NAMES = {"props_4": "Lock · 4-leg props SGP", "props_4b": "Second 4-leg props SGP", "props_6": "6-leg props SGP", "band_up6": "Upside 6-leg SGP",
+NBA_NAMES = {"props_4": "Lock · 4-leg props SGP", "props_4b": "Second 4-leg props SGP", "props_6": "6-leg props SGP", "props_8": "8-leg props SGP", "band_up6": "Upside 6-leg SGP",
              "star_6": "Star 6-leg SGP", "star_8": "Star 8-leg SGP", "moneyline": "Moneyline"}
 
 
