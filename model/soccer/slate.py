@@ -384,6 +384,62 @@ def owner_parlays(games: list[dict], cfg) -> list[dict]:
     return out
 
 
+def long_parlays(games: list[dict], cfg) -> list[dict]:
+    """Longer parlays across leagues at one book (`slips.long_parlay` in config): for each size, the allocation of
+    legs to matches with the highest chance. Inside a match the legs are counted together from that match's
+    simulation; across matches the chances multiply. Every leg already passed the floor with a listed price. A size
+    that cannot be built, or falls under the minimum chance, is reported with the reason."""
+    spec = cfg["slips"].get("long_parlay")
+    if not spec:
+        return []
+    book, cap = spec["book"], spec["max_legs_per_match"]
+    quiet = cfg | {"slips": cfg["slips"] | {"min_slip_chance": {}}}
+    per = []                                             # per match: {k legs: best sub-slip}
+    for g in games:
+        pool = [l for l in g["pool"] if l["book"] == book and l["market"] in spec["markets"]]
+        best = {}
+        for k in range(1, cap + 1):
+            sub = tickets.best_slip(pool, k, quiet)
+            if sub:
+                best[k] = sub
+        if best:
+            per.append({"label": g["label"], "league": g["league"], "start_utc": g["start_utc"], "confirmed": bool(g.get("lineups_confirmed")), "best": best})
+    out = []
+    leagues = sorted({m["league"] for m in per})
+    for size in spec["sizes"]:
+        # best[(legs used, leagues covered)] = (chance, picks)
+        state = {(0, frozenset()): (1.0, [])}
+        for m in per:
+            nxt = dict(state)
+            for (n, cov), (ch, picks) in state.items():
+                for k, sub in m["best"].items():
+                    if n + k > size:
+                        continue
+                    key = (n + k, cov | {m["league"]})
+                    val = ch * sub["chance"]
+                    if key not in nxt or val > nxt[key][0]:
+                        nxt[key] = (val, picks + [(m, sub)])
+            state = nxt
+        need = frozenset(spec["leagues_required"])
+        hits = [(v, k) for k, v in state.items() if k[0] == size and need <= k[1]]
+        if not hits:
+            most = max((k[0] for k in state if need <= k[1]), default=0)
+            out.append({"name": f"long{size}", "book": book, "size": size, "legs": [],
+                        "note": f"cannot be built: only {sum(max(m['best']) for m in per)} legs clear the rules at {cfg['slips']['book_names'].get(book, book)} "
+                                f"({cap} a match at most); the longest slip spanning the required leagues is {most} legs"})
+            continue
+        (chance, picks), _ = max(hits, key=lambda h: h[0][0])
+        legs = [l | {"match": m["label"], "lineup_confirmed": m["confirmed"]} for m, sub in picks for l in sub["legs"]]
+        row = {"name": f"long{size}", "title": f"{size}-leg parlay across leagues", "book": book, "size": size, "matches": len(picks), "chance": float(chance),
+               "price_decimal": tickets.product_decimal(legs), "locks_at": min(m["start_utc"] for m, _ in picks),
+               "legs": [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in legs]}
+        if chance < spec["min_chance"]:
+            row["note"] = f"under the {spec['min_chance']:.0%} minimum: not issued, shown for information"
+        out.append(row)
+    out.append({"name": "long_pool", "book": book, "legs_available_by_match": {m["label"]: max(m["best"]) for m in per}, "leagues_with_legs": leagues})
+    return out
+
+
 def espn_norm(name: str) -> str:
     from soccer.ingest.espn_plays import norm
     return norm(name or "")
@@ -425,7 +481,7 @@ def run(con, cfg, day: str | None = None) -> dict:
         m = tickets.multi_game([g for g in games if g["pool"]], spec["games"], spec["legs_each"], cfg)
         if m:
             out["multi"].append(clean_ticket(m | {"kind": f"multi{spec['games']}", "title": f"{spec['games']}-match slip"}))
-    out["parlays"] = owner_parlays(games, cfg)
+    out["parlays"] = owner_parlays(games, cfg) + long_parlays(games, cfg)
     return write(out, games)
 
 

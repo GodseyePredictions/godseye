@@ -268,6 +268,13 @@ slips:
   parlays:                        # owner, 2 December 2026 (relayed by the master session): two multi-match parlays, "see what passes"
     - {name: A, title: "Match markets across the day", markets: [total_goals, double_chance, btts, ml]}
     - {name: B, title: "Scorers, shots on target and results across the day", markets: [goals, sot, double_chance, ml, btts]}
+  long_parlay:                    # owner, 2 December 2026 (relayed): a longer parlay across the Premier League and La Liga
+    book: draftkings
+    markets: [shots, sot]
+    sizes: [6, 8, 10]
+    max_legs_per_match: 3
+    leagues_required: [epl, laliga]
+    min_chance: 0.05              # nothing under 5% is issued
   match_markets_on_slips: [ml, double_chance, total_goals]   # priced from the score matrix, which passed its Phase 3 check
 sim:
   runs: 20000
