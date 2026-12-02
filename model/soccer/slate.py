@@ -467,7 +467,7 @@ def long_parlays(games: list[dict], cfg) -> list[dict]:
     return out
 
 
-def lotto(games: list[dict], cfg) -> dict | None:
+def lotto(games: list[dict], cfg, day: str) -> dict | None:
     """The day's one longshot (`slips.lotto` in config): match markets only, one leg a match, at one book, each leg the
     side the simulation rates likeliest in its market. It is the only slip allowed legs under the floor. Among every
     such combination it is the likeliest one whose FAIR price, from the model's own chance, is at least the set length
@@ -477,6 +477,9 @@ def lotto(games: list[dict], cfg) -> dict | None:
     spec = cfg["slips"].get("lotto")
     if not spec:
         return None
+    pin = OUT / f"soccer_lotto_{day}.json"
+    if pin.exists():
+        return pinned_lotto(json.loads(pin.read_text()), games, cfg)
     ceiling = 1.0 / spec["min_fair_decimal"]
     best = None
     notes = []
@@ -487,8 +490,8 @@ def lotto(games: list[dict], cfg) -> dict | None:
             for market in spec["markets"]:
                 c = [l for l in g.get("match_reads", []) if l["market"] == market and l["book"] == book]
                 if c:
-                    mine.append(max(c, key=lambda l: l["p"]) | {"match": g["label"], "league": g["league"], "lineup_confirmed": bool(g.get("lineups_confirmed")),
-                                                                "start_utc": g["start_utc"]})
+                    mine.append(max(c, key=lambda l: l["p"]) | {"match": g["label"], "match_id": g["match_id"], "league": g["league"],
+                                                                "lineup_confirmed": bool(g.get("lineups_confirmed")), "start_utc": g["start_utc"]})
             options.append(mine)
         if not all(any(o is not None and o["league"] == lg for opts in options for o in opts) for lg in spec["leagues_required"]):
             notes.append(f"{cfg['slips']['book_names'].get(book, book)} lists no usable match market in every required league today")
@@ -505,12 +508,39 @@ def lotto(games: list[dict], cfg) -> dict | None:
     if not best:
         return {"name": "lotto", "legs": [], "note": "no lotto today: " + ("; ".join(notes) or "no combination lands between the minimum chance and the set length")}
     legs = sorted(best["legs"], key=lambda l: l["start_utc"])
+    OUT.mkdir(exist_ok=True)
+    pin.write_text(json.dumps({"issued_at": now_utc().isoformat(timespec="seconds"), "book": best["book"], "legs": [
+        {"match_id": l["match_id"], "match": l["match"], "market": l["market"], "side": l["side"], "line": l["line"], "label": l["label"], "p": l["p"],
+         "price": l["price"], "book": l["book"], "book_name": l["book_name"], "start_utc": l["start_utc"]} for l in legs]}, indent=1))
     return {"name": "lotto", "title": "Lotto parlay", "book": best["book"], "size": len(legs), "matches": len(legs), "chance": best["chance"],
             "price_decimal": tickets.product_decimal(legs), "locks_at": legs[0]["start_utc"],
             "legs": [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in legs],
             "how_chosen": f"A longshot, and the only slip with legs under the floor. Match markets only, one leg a match, each the side the simulation rates likeliest. "
                           f"The likeliest such combination whose fair price from the model's own chance is {spec['min_fair_decimal'] - 1:.0f} to 1 or longer. "
                           "Both teams to score is left off: the feed does not say which price is yes and which is no. " + " ".join(notes)}
+
+
+def pinned_lotto(pin: dict, games: list[dict], cfg) -> dict:
+    """The day's lotto once issued: the same legs for the rest of the day. A later run only refreshes each leg's
+    chance and listed price while its match has not started; a leg whose match has kicked off keeps the numbers it
+    was issued with. The slip is locked from its first kick-off."""
+    live = {(g["match_id"], r["market"], r["side"], r["line"], r["book"]): (r, g) for g in games for r in g.get("match_reads", [])}
+    now, legs = now_utc().isoformat(timespec="seconds"), []
+    for l in pin["legs"]:
+        hit = live.get((l["match_id"], l["market"], l["side"], l["line"], l["book"]))
+        cur = dict(l)
+        if hit:
+            cur |= {"p": hit[0]["p"], "price": hit[0]["price"], "breakdown": hit[0].get("breakdown", [])}
+        legs.append(cur | {"kind": "match", "lineup_confirmed": bool(hit and hit[1].get("lineups_confirmed")), "why": "the side the simulation rates likeliest",
+                           "refreshed": bool(hit)})
+    first = min(l["start_utc"] for l in legs)
+    return {"name": "lotto", "title": "Lotto parlay", "book": pin["book"], "size": len(legs), "matches": len(legs), "chance": float(np.prod([l["p"] for l in legs])),
+            "price_decimal": tickets.product_decimal(legs), "locks_at": first, "locked": now[:16] >= first[:16], "issued_at": pin["issued_at"],
+            "legs": [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in legs],
+            "how_chosen": f"A longshot, and the only slip with legs under the floor. Match markets only, one leg a match, each the side the simulation rates likeliest. "
+                          f"Chosen once for the day at {pin['issued_at'][11:16]} UTC as the likeliest such combination whose fair price from the model's own chance was "
+                          f"{cfg['slips']['lotto']['min_fair_decimal'] - 1:.0f} to 1 or longer; it is not re-chosen on later runs, which only refresh its chances and prices. "
+                          "Both teams to score is left off: the feed does not say which price is yes and which is no."}
 
 
 def espn_norm(name: str) -> str:
@@ -555,7 +585,7 @@ def run(con, cfg, day: str | None = None) -> dict:
         if m:
             out["multi"].append(clean_ticket(m | {"kind": f"multi{spec['games']}", "title": f"{spec['games']}-match slip"}))
     out["parlays"] = owner_parlays(games, cfg) + long_parlays(games, cfg)
-    lot = lotto(games, cfg)
+    lot = lotto(games, cfg, day)
     if lot:
         out["parlays"].append(lot)
     return write(out, games)
