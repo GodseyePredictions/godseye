@@ -319,6 +319,7 @@ export default function Home() {
             <Link href="/nfl">NFL</Link>
             <Link href="/nba">NBA</Link>
             <Link href="/nhl">NHL</Link>
+            <Link href="/soccer">Soccer</Link>
             <Link href="/cross">Parlays</Link>
           </div>
         </div>
@@ -838,6 +839,7 @@ export default function Home() {
         <Link href="/nfl">NFL</Link>
         <Link href="/nba">NBA</Link>
         <Link href="/nhl">NHL</Link>
+        <Link href="/soccer">Soccer</Link>
         <Link href="/cross">Parlays</Link>
         <a href="#picks">Algo Locks</a>
         <a href="#how">How it works</a>

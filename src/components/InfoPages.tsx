@@ -60,7 +60,9 @@ function Frame({ title, lede, children }: { title: string; lede: string; childre
             <Link href="/nfl">NFL</Link>
             <Link href="/nba">NBA</Link>
         <Link href="/nhl">NHL</Link>
+        <Link href="/soccer">Soccer</Link>
             <Link href="/nhl">NHL</Link>
+            <Link href="/soccer">Soccer</Link>
           </div>
         </div>
       </header>

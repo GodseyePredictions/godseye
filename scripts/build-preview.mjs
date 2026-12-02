@@ -25,7 +25,7 @@ if (!out) throw new Error("Usage: node scripts/build-preview.mjs [--internal] [-
 const tmp = mkdtempSync(path.join(tmpdir(), "ge-preview-"));
 // The NFL console's own script draws into the element with id "main". In this file every view shares one
 // document, so no other view may use that id, or the console is drawn over it.
-for (const f of ["src/app/(site)/page.tsx", "src/components/InfoPages.tsx", "src/components/NbaApp.tsx", "src/components/NhlApp.tsx"]) {
+for (const f of ["src/app/(site)/page.tsx", "src/components/InfoPages.tsx", "src/components/NbaApp.tsx", "src/components/NhlApp.tsx", "src/components/SoccerApp.tsx"]) {
   if (/id="main"/.test(readFileSync(path.join(root, f), "utf8"))) throw new Error(`${f} uses id="main", which belongs to the NFL console`);
 }
 
@@ -42,6 +42,7 @@ import ReactDOM from "react-dom";
 import ConsoleApp from "${path.join(root, "src/components/ConsoleApp.tsx")}";
 import NbaApp from "${path.join(root, "src/components/NbaApp.tsx")}";
 import NhlApp from "${path.join(root, "src/components/NhlApp.tsx")}";
+import SoccerApp from "${path.join(root, "src/components/SoccerApp.tsx")}";
 import CrossApp from "${path.join(root, "src/components/CrossApp.tsx")}";
 ${INTERNAL ? `import InternalApp from "${path.join(root, "src/components/InternalApp.tsx")}";` : ""}
 import Home from "${path.join(root, "src/app/(site)/page.tsx")}";
@@ -53,7 +54,7 @@ window.GE_INLINE = true;
 // NFL console tab.
 const LANDING = ["", "how", "locks", "sports", "nfl", "nba"];
 const INFO = { "terms": TermsPage, "privacy": PrivacyPage, "responsible-gambling": ResponsibleGamblingPage, "contact": ContactPage };
-const viewOf = (h) => (${INTERNAL ? 'h === "internal" ? "internal" : ' : ""}h.startsWith("nba-") ? "nba" : h.startsWith("nhl-") ? "nhl" : h === "cross-sport" ? "cross" : INFO[h] ? "info" : LANDING.includes(h) ? "site" : "nfl");
+const viewOf = (h) => (${INTERNAL ? 'h === "internal" ? "internal" : ' : ""}h.startsWith("nba-") ? "nba" : h.startsWith("nhl-") ? "nhl" : h.startsWith("soccer-") ? "soccer" : h === "cross-sport" ? "cross" : INFO[h] ? "info" : LANDING.includes(h) ? "site" : "nfl");
 const siteCss = (view) => view === "site" || view === "info";
 const sub = (cb) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 function applyStyles(view) {
@@ -74,7 +75,7 @@ document.addEventListener("click", (e) => {
   if (!href.startsWith("/")) return;
   e.preventDefault();
   const [path, tab] = href.split("#");
-  const next = path === "/nba" ? "nba-" + (tab || "home") : path === "/nhl" ? "nhl-" + (tab || "home") : path === "/cross" ? "cross-sport" : path === "/nfl" || path === "/app" ? tab || "home" : INFO[path.slice(1)] ? path.slice(1) : "";
+  const next = path === "/nba" ? "nba-" + (tab || "home") : path === "/nhl" ? "nhl-" + (tab || "home") : path === "/soccer" ? "soccer-" + (tab || "home") : path === "/cross" ? "cross-sport" : path === "/nfl" || path === "/app" ? tab || "home" : INFO[path.slice(1)] ? path.slice(1) : "";
   if (next) location.hash = next;
   else { history.replaceState(null, "", location.pathname + location.search); window.dispatchEvent(new HashChangeEvent("hashchange")); }
   window.scrollTo(0, 0);
@@ -90,6 +91,7 @@ function Shell() {
       <div hidden={view !== "nfl"}><ConsoleApp eyeSrc={window.GE_EYE} homeHref="/" /></div>
       <div hidden={view !== "nba"}><NbaApp prefix="nba-" /></div>
       <div hidden={view !== "nhl"}><NhlApp prefix="nhl-" /></div>
+      <div hidden={view !== "soccer"}><SoccerApp prefix="soccer-" /></div>
       <div hidden={view !== "cross"}><CrossApp /></div>
       ${INTERNAL ? `<div hidden={view !== "internal"}><InternalApp /></div>
       <a href="#internal" onClick={() => window.scrollTo(0, 0)} style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 9999, background: "#d6192b", color: "#fff", font: "600 12px/1.2 system-ui", padding: "7px 12px", textAlign: "center", textDecoration: "none" }}>INTERNAL BUILD: grading and records. Never publish or share this file. Open the grading view</a>` : ""}

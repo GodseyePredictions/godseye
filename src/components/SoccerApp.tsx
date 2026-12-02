@@ -1,0 +1,384 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { Logo } from "@/components/Logo";
+import { Slip, american, pct } from "@/components/Slip";
+import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
+import { splitView, tierSlips } from "@/lib/gameTabs";
+import raw from "../../model/soccer/output/soccer_site.json";
+
+/* The soccer side of the console (owner, 2 December 2026: Premier League and La Liga, a test build). It follows the NHL
+   console's layout and reads the slate written by `python3 -m soccer.run_daily` (model/soccer/output/soccer_site.json).
+   Every ticket is shown as a set slip. Soccer picks come only from the soccer engine. */
+
+type Leg = { label: string; market: string; team?: string | null; prob: number; price: number | null; book?: string | null; matchup?: string | null; why?: string[] };
+type Ticket = { id: string; kind: string; title: string; chance: number; miss?: number; book_price: number | null; book?: string | null; lift?: number | null; legs: Leg[] };
+type Read = { side: string; p: number; price: number | null; book: string | null; pick: boolean; status: string };
+type Game = {
+  id: string; league?: string; label: string; home: string; away: string; start_utc: string; early?: boolean; notes?: string[];
+  lineups_ok?: Record<string, boolean>;
+  sim?: { home_goals: number; away_goals: number; home_win: number; draw: number; away_win: number } | null;
+  moneyline?: Read | null; double_chance?: Read | null; tickets?: Ticket[];
+};
+type Multi = Ticket & { games?: string[] };
+type Slate = { date: string; made_at: string; status: string; early?: boolean; sims?: number; notes?: string[]; games: Game[]; multi?: Multi[]; skipped?: string[] };
+
+const slate = raw as unknown as Slate;
+const games = slate.games.map((g) => ({ ...g, id: String(g.id), tickets: g.tickets ?? [], notes: g.notes ?? [] }));
+type G = (typeof games)[number];
+const TABS = ["home", "sgp", "ml", "model"] as const;
+type Tab = (typeof TABS)[number];
+
+function subscribeHash(cb: () => void) {
+  window.addEventListener("hashchange", cb);
+  return () => window.removeEventListener("hashchange", cb);
+}
+const readHash = () => window.location.hash.slice(1);
+const kickOff = (iso: string) =>
+  new Date(iso).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
+const builtAt = (iso: string) =>
+  new Date(iso).toLocaleString("en-CA", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
+const BOOKS: Record<string, string> = { draftkings: "DraftKings", bet365: "bet365", fanduel: "FanDuel" };
+const bookName = (b: string | null | undefined) => (b ? BOOKS[b.toLowerCase()] ?? b : "book");
+const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
+const tiersOf = (g: G) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4"], ["sgp6"], ["ml", "dc", "atg"]);
+/** The engine writes a slip's price as the legs' decimal prices multiplied; slips show American prices. */
+const slipPrice = (d: number | null | undefined) => (d == null || d <= 1 ? null : d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)));
+const TEST = "Test slip: the soccer algorithm is new and has not been checked against closing prices. No stake is suggested.";
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+function TicketSlip({ t, g }: { t: Ticket; g: G }) {
+  const intel: string[] = [];
+  if (g.sim) {
+    intel.push(`${g.home} ${g.sim.home_goals.toFixed(2)}, ${g.away} ${g.sim.away_goals.toFixed(2)} goals on average over the simulated matches`);
+    intel.push(`${g.home} win ${pct(g.sim.home_win)}, draw ${pct(g.sim.draw)}, ${g.away} win ${pct(g.sim.away_win)}`);
+  }
+  if (t.legs.length > 1) intel.push("The chance is counted from the same simulated matches, not from the legs multiplied");
+  return (
+    <Slip
+      title={t.title}
+      meta={`${g.label} · ${kickOff(g.start_utc)}`}
+      legs={t.legs.map((l) => ({
+        text: l.label,
+        sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${l.price == null ? "no listed price" : `${bookName(l.book)} ${american(l.price)}`}`,
+        value: l.price == null ? pct(l.prob) : american(l.price),
+      }))}
+      stats={[
+        { label: "Chance to hit", value: pct(t.chance, 1), tone: "good" },
+        { label: "Chance to miss", value: pct(t.miss ?? 1 - t.chance, 1), tone: "bad" },
+        { label: "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
+      ]}
+      why={{ intel, legs: t.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
+      warn={g.early ? `Early test slip: this match's line-ups were not confirmed when it was made. It is re-run once they are. ${TEST}` : TEST}
+      note={
+        t.kind === "ml" || t.kind === "dc"
+          ? `The algorithm's own pick: the side its simulated matches rate most likely. ${bookName(t.book ?? t.legs[0]?.book)} lists it at ${american(t.legs[0]?.price)}; the price is not an input to the pick.`
+          : undefined
+      }
+    />
+  );
+}
+
+function SlipSet({ title, sub, tickets, g }: { title: string; sub?: string; tickets: Ticket[]; g: G }) {
+  if (!tickets.length) return null;
+  return (
+    <>
+      <h3 className="ge-set-title">{title}</h3>
+      {sub && <p className="sub" style={{ margin: 0 }}>{sub}</p>}
+      <div className="nba-tickets" style={{ marginTop: 8 }}>
+        {tickets.map((t) => <TicketSlip t={t} g={g} key={t.id} />)}
+      </div>
+    </>
+  );
+}
+
+function GamePanel({ g, base, tabs }: { g: G; base: string; tabs: GameTab[] }) {
+  const { core, next, rest } = tiersOf(g);
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>{g.label}</h2>
+          <p className="sub">{g.league ? `${g.league} · ` : ""}Kick-off {kickOff(g.start_utc)}</p>
+        </div>
+      </div>
+      <div className="envline">
+        {g.sim && <span className="pill gold">{g.home} {pct(g.sim.home_win)} · draw {pct(g.sim.draw)} · {g.away} {pct(g.sim.away_win)}</span>}
+        {g.sim && <span className="pill">Goals {(g.sim.home_goals + g.sim.away_goals).toFixed(1)}</span>}
+        <span className={`pill ${g.early ? "warn" : "good"}`}>{g.early ? "Line-ups not confirmed" : "Line-ups confirmed"}</span>
+      </div>
+      {g.notes.length > 0 && (
+        <ul className="sub" style={{ margin: "10px 0 0", paddingLeft: 18 }}>
+          {g.notes.map((n) => <li key={n}>{n}</li>)}
+        </ul>
+      )}
+      {g.tickets.length > 0 ? (
+        <>
+          <SlipSet title="Core slip" tickets={core ? [core] : []} g={g} />
+          <SlipSet title="More slips for this match" sub="More legs, so a lower chance than the core slip." tickets={next} g={g} />
+          <SlipSet title={core || next.length ? "Match result and scorers" : "Slips for this match"} tickets={rest} g={g} />
+        </>
+      ) : (
+        <p className="sub" style={{ marginTop: 12 }}>No slip: not enough legs passed the gates.</p>
+      )}
+      <GameStep base={base} current={g.id} games={tabs} />
+    </section>
+  );
+}
+
+function CoreCard() {
+  const cores = games.map((g) => ({ g, t: tiersOf(g).core }));
+  const none = cores.filter((c) => !c.t).map((c) => c.g.label);
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Core card</h2>
+          <p className="sub">One slip per match: its 4-leg. Each match&apos;s other slips are on its own tab.</p>
+        </div>
+      </div>
+      {cores.some((c) => c.t) ? (
+        <div className="nba-tickets">{cores.map(({ g, t }) => t && <TicketSlip t={t} g={g} key={t.id} />)}</div>
+      ) : (
+        <p className="sub">No core slip yet: no match has a 4-leg that passed the gates.</p>
+      )}
+      {none.length > 0 && cores.some((c) => c.t) && <p className="sub" style={{ marginTop: 12 }}>No 4-leg passed the gates in: {none.join(", ")}.</p>}
+    </section>
+  );
+}
+
+function MultiSlips() {
+  const multi = slate.multi ?? [];
+  if (!multi.length) return null;
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Multi-match slips</h2>
+          <p className="sub">Legs from more than one match, chosen by the algorithm&apos;s chance alone.</p>
+        </div>
+      </div>
+      <div className="nba-tickets">
+        {multi.map((t) => (
+          <Slip
+            key={t.id}
+            title={t.title}
+            meta={`${(t.games ?? []).length} matches`}
+            legs={t.legs.map((l) => ({
+              text: l.label,
+              sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${l.price == null ? "no listed price" : `${bookName(l.book)} ${american(l.price)}`}`,
+              value: l.price == null ? pct(l.prob) : american(l.price),
+            }))}
+            stats={[
+              { label: "Chance to hit", value: pct(t.chance, 1), tone: "good" },
+              { label: "Chance to miss", value: pct(t.miss ?? 1 - t.chance, 1), tone: "bad" },
+              { label: "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
+            ]}
+            why={{ legs: t.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
+            warn={TEST}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
+  const base = `${prefix}sgp`;
+  const open = games.find((g) => g.id === game) ?? null;
+  const tabs: GameTab[] = games.map((g) => ({ id: g.id, label: g.label, sub: `${kickOff(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Match slips</h2>
+            <p className="sub">Each match has its own tab. The core card comes first: one slip per match.</p>
+          </div>
+        </div>
+        <GameTabs base={base} current={open ? open.id : null} coreSub={`${slips(games.filter((g) => tiersOf(g).core).length)} · one per match`} games={tabs} />
+      </section>
+      {open ? <GamePanel g={open} base={base} tabs={tabs} key={open.id} /> : <CoreCard />}
+      {!open && <MultiSlips />}
+    </>
+  );
+}
+
+function ReadBoard({ title, sub, pick, empty }: { title: string; sub: string; pick: (g: G) => Read | null | undefined; empty: string }) {
+  const rows = games.filter((g) => pick(g));
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>{title}</h2>
+          <p className="sub">{sub}</p>
+        </div>
+      </div>
+      <div className="scroll">
+        <table className="tbl">
+          <thead>
+            <tr><th>Match</th><th>Kick-off</th><th>Algorithm&apos;s side</th><th>Chance</th><th>Listed</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((g) => {
+              const m = pick(g)!;
+              return (
+                <tr key={g.id}>
+                  <td><b>{g.label}</b></td>
+                  <td>{kickOff(g.start_utc)}</td>
+                  <td>{m.side}</td>
+                  <td className="num">{pct(m.p, 1)}</td>
+                  <td className="num">{m.price == null ? "not listed" : `${bookName(m.book)} ${american(m.price)}`}</td>
+                  <td>{m.pick ? <span className="pill good">Pick</span> : m.status}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {rows.length === 0 && <p className="sub">{empty}</p>}
+    </section>
+  );
+}
+
+function LinesTab() {
+  const picks = games.flatMap((g) => g.tickets.filter((t) => t.kind === "ml" || t.kind === "dc").map((t) => ({ g, t })));
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Match result and double chance picks</h2>
+            <p className="sub">The side the algorithm&apos;s own simulated matches rate most likely, issued as a single when its chance clears the bar. Odds never choose the side.</p>
+          </div>
+        </div>
+        {picks.length ? (
+          <div className="nba-tickets">{picks.map(({ g, t }) => <TicketSlip t={t} g={g} key={t.id} />)}</div>
+        ) : (
+          <p className="sub">No pick right now: no side clears the bar.</p>
+        )}
+      </section>
+      <ReadBoard title="Match result board" sub="Every match: the algorithm's side to win, its chance and the price a book lists for it." pick={(g) => g.moneyline} empty="No match result read yet for this slate." />
+      <ReadBoard title="Double chance board" sub="Every match: the algorithm's double chance side, its chance and the listed price." pick={(g) => g.double_chance} empty="No double chance read yet for this slate." />
+    </>
+  );
+}
+
+function HomeTab({ prefix }: { prefix: string }) {
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Soccer: Premier League and La Liga</h2>
+            <p className="sub">Test build. {games.length} {games.length === 1 ? "match" : "matches"} · {slips(games.reduce((n, g) => n + g.tickets.length, 0))} · built {builtAt(slate.made_at)}</p>
+          </div>
+        </div>
+        <p className="sub">{TEST} Bet smarter, survive the variance.</p>
+        {(slate.notes ?? []).length > 0 && (
+          <ul className="sub" style={{ margin: "10px 0 0", paddingLeft: 18 }}>
+            {(slate.notes ?? []).map((n) => <li key={n}>{n}</li>)}
+          </ul>
+        )}
+      </section>
+      <section className="panel">
+        <div className="section-head"><div><h2>Matches</h2></div></div>
+        <div className="scroll">
+          <table className="tbl">
+            <thead><tr><th>Match</th><th>League</th><th>Kick-off</th><th>Line-ups</th><th>Slips</th></tr></thead>
+            <tbody>
+              {games.map((g) => (
+                <tr key={g.id}>
+                  <td><a href={`#${prefix}sgp.${g.id}`}><b>{g.label}</b></a></td>
+                  <td>{g.league ?? ""}</td>
+                  <td>{kickOff(g.start_utc)}</td>
+                  <td>{g.early ? "not confirmed" : "confirmed"}</td>
+                  <td className="num">{g.tickets.length || "none"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ModelTab() {
+  return (
+    <section className="panel">
+      <div className="section-head"><div><h2>Model &amp; rules</h2></div></div>
+      <ul className="sub" style={{ paddingLeft: 18 }}>
+        <li>Every pick comes from the soccer algorithm alone: its own simulated matches, built from each club&apos;s and each player&apos;s numbers this season.</li>
+        <li>Odds never make a pick. A price only confirms a book lists the leg and says what the slip pays.</li>
+        <li>Each player leg is marked strong, neutral or weak from what tonight&apos;s opponent concedes. Weak legs stay off.</li>
+        <li>Markets: match result, double chance, shots on target, anytime goal scorer.</li>
+        <li>No slip the algorithm gives under 5% is issued.</li>
+        {(slate.notes ?? []).map((n) => <li key={n}>{n}</li>)}
+      </ul>
+    </section>
+  );
+}
+
+export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
+  const rawHash = useSyncExternalStore(subscribeHash, readHash, () => "");
+  const hash = rawHash.startsWith(prefix) ? rawHash.slice(prefix.length) : "";
+  const { view, game } = splitView(hash);
+  const tab: Tab = (TABS as readonly string[]).includes(view) ? (view as Tab) : "home";
+  const nav: [Tab, string, string][] = [
+    ["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
+    ["sgp", "Match slips", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"],
+    ["ml", "Result & double chance", "M4 18l5-6 4 3 7-9M15 6h5v5"],
+    ["model", "Model & rules", "M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"],
+  ];
+  return (
+    <div className="wrap">
+      <header className="mast">
+        <div className="brand">
+          <Logo />
+          <p id="meta">Soccer · {games.length} matches · built {builtAt(slate.made_at)}</p>
+        </div>
+        <div className="topright">
+          <nav className="sports" aria-label="Sport">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/">Home</a>
+            <a href="/nfl">NFL</a>
+            <a href="/nba">NBA</a>
+            <a href="/nhl">NHL</a>
+            <a href="/soccer" aria-current="page">Soccer</a>
+            <a href="/cross">Parlays</a>
+          </nav>
+          <span className="livechip"><i></i> Model-only, no media picks</span>
+        </div>
+      </header>
+      <div className="layout">
+        <nav className="tabs" aria-label="Views">
+          {nav.map(([id, label, d]) => (
+            <a href={`#${prefix}${id}`} aria-current={tab === id ? "page" : "false"} key={id}>
+              <Icon d={d} />
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div style={{ minWidth: 0 }}>
+          {tab === "home" && <HomeTab prefix={prefix} />}
+          {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
+          {tab === "ml" && <LinesTab />}
+          {tab === "model" && <ModelTab />}
+        </div>
+      </div>
+      <footer className="foot">
+        For adults of legal betting age in their province. Model output is information, not a promise: most bettors lose over time. If
+        gambling is causing you harm, free and confidential help is available in every province:{" "}
+        <a href="/responsible-gambling">where to get help</a>. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a>
+      </footer>
+    </div>
+  );
+}
