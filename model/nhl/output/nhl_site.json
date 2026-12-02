@@ -1,6 +1,6 @@
 {
  "date": "2026-12-01",
- "made_at": "2026-12-01T23:26:09+00:00",
+ "made_at": "2026-12-02T00:58:34+00:00",
  "status": "gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop",
  "preview": false,
  "early": false,
@@ -7054,7 +7054,7 @@
     "side": "COL",
     "p": 0.507,
     "p_raw": 0.507,
-    "price": -120.0,
+    "price": -118.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -7918,13 +7918,9 @@
    "start_utc": "2026-12-02T01:00:00Z",
    "venue": "Rogers Place",
    "paper": false,
-   "early": true,
+   "early": false,
    "made_after_start": false,
-   "notes": [
-    "EDM lines are stale: legs that depend on it are re-run once it is confirmed",
-    "BUF starting goalie is likely: legs that depend on it are re-run once it is confirmed",
-    "BUF lines are stale: legs that depend on it are re-run once it is confirmed"
-   ],
+   "notes": [],
    "prop_prices": true,
    "goalies": {
     "EDM": {
@@ -7934,13 +7930,13 @@
     },
     "BUF": {
      "name": "Colten Ellis",
-     "status": "Likely",
-     "ok": false
+     "status": "Confirmed",
+     "ok": true
     }
    },
    "lines_ok": {
-    "EDM": false,
-    "BUF": false
+    "EDM": true,
+    "BUF": true
    },
    "referees": [
     "Cody Beach",
@@ -7949,23 +7945,23 @@
    "sim": {
     "home": "EDM",
     "away": "BUF",
-    "home_goals": 3.155,
-    "away_goals": 2.93,
-    "total": 6.085,
-    "home_win": 0.5353,
-    "overtime": 0.2273,
-    "shootout": 0.0732,
-    "home_sog": 25.56,
-    "away_sog": 25.21,
-    "empty_net_goals": 0.381,
-    "blowout_prob": 0.1782,
+    "home_goals": 3.022,
+    "away_goals": 2.765,
+    "total": 5.786,
+    "home_win": 0.5423,
+    "overtime": 0.2431,
+    "shootout": 0.0797,
+    "home_sog": 25.59,
+    "away_sog": 25.22,
+    "empty_net_goals": 0.385,
+    "blowout_prob": 0.162,
     "favourite": "EDM",
-    "favourite_blowout_prob": 0.1024,
+    "favourite_blowout_prob": 0.0956,
     "blowout_flag": false
    },
    "expected": {
     "EDM": {
-     "goals": 2.875,
+     "goals": 2.729,
      "sog": 25.2,
      "pp_min": 5.78,
      "steps": [
@@ -8000,11 +7996,15 @@
       {
        "what": "2 time zones since last game",
        "factor": 0.992
+      },
+      {
+       "what": "out: Zach Hyman, Jason Dickinson, Filip Hallander",
+       "factor": 0.9491
       }
      ]
     },
     "BUF": {
-     "goals": 2.656,
+     "goals": 2.485,
      "sog": 24.7,
      "pp_min": 5.38,
      "steps": [
@@ -8039,6 +8039,10 @@
       {
        "what": "1 time zones since last game",
        "factor": 0.996
+      },
+      {
+       "what": "out: Zach Benson, Noah Ostlund, Tyson Kozak, Zach Metsa",
+       "factor": 0.9355
       }
      ]
     }
@@ -8046,54 +8050,54 @@
    "fair": {
     "moneyline": {
      "EDM": {
-      "prob": 0.5353,
-      "fair_price": -115
+      "prob": 0.5423,
+      "fair_price": -118
      },
      "BUF": {
-      "prob": 0.4647,
-      "fair_price": 115
+      "prob": 0.4577,
+      "fair_price": 118
      }
     },
     "puck_line": {
      "EDM -1.5": {
-      "prob": 0.3401,
-      "fair_price": 194
+      "prob": 0.3333,
+      "fair_price": 200
      },
      "BUF +1.5": {
-      "prob": 0.6599,
-      "fair_price": -194
+      "prob": 0.6667,
+      "fair_price": -200
      },
      "BUF -1.5": {
-      "prob": 0.2761,
-      "fair_price": 262
+      "prob": 0.2644,
+      "fair_price": 278
      },
      "EDM +1.5": {
-      "prob": 0.7239,
-      "fair_price": -262
+      "prob": 0.7356,
+      "fair_price": -278
      }
     },
     "totals": {
      "over 5.5": {
-      "prob": 0.5379,
-      "fair_price": -116
+      "prob": 0.482,
+      "fair_price": 107
      },
      "over 6.5": {
-      "prob": 0.4335,
-      "fair_price": 131
+      "prob": 0.3816,
+      "fair_price": 162
      }
     },
     "regulation": {
      "EDM": {
-      "prob": 0.4199,
-      "fair_price": 138
+      "prob": 0.4172,
+      "fair_price": 140
      },
      "draw": {
-      "prob": 0.2273,
-      "fair_price": 340
+      "prob": 0.2431,
+      "fair_price": 311
      },
      "BUF": {
-      "prob": 0.3528,
-      "fair_price": 183
+      "prob": 0.3397,
+      "fair_price": 194
      }
     }
    },
@@ -8102,23 +8106,12 @@
      "book": "draftkings",
      "market": "total",
      "side": "under",
-     "line": 7.5,
-     "price": -290.0,
-     "model_prob": 0.765,
-     "implied_prob": 0.6974,
-     "edge": 0.0675,
-     "tier": "play"
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "under",
      "line": 5.5,
      "price": 135.0,
-     "model_prob": 0.4622,
+     "model_prob": 0.518,
      "implied_prob": 0.4007,
-     "edge": 0.0614,
-     "tier": "play"
+     "edge": 0.1172,
+     "tier": "strong"
     },
     {
      "book": "fanduel",
@@ -8126,10 +8119,21 @@
      "side": "under",
      "line": 5.5,
      "price": 134.0,
-     "model_prob": 0.4622,
+     "model_prob": 0.518,
      "implied_prob": 0.4033,
-     "edge": 0.0589,
-     "tier": "play"
+     "edge": 0.1147,
+     "tier": "strong"
+    },
+    {
+     "book": "draftkings",
+     "market": "total",
+     "side": "under",
+     "line": 7.5,
+     "price": -290.0,
+     "model_prob": 0.8054,
+     "implied_prob": 0.6974,
+     "edge": 0.1079,
+     "tier": "strong"
     },
     {
      "book": "betmgm",
@@ -8137,10 +8141,10 @@
      "side": "under",
      "line": 6.5,
      "price": -115.0,
-     "model_prob": 0.5665,
+     "model_prob": 0.6185,
      "implied_prob": 0.5108,
-     "edge": 0.0556,
-     "tier": "play"
+     "edge": 0.1076,
+     "tier": "strong"
     },
     {
      "book": "draftkings",
@@ -8148,10 +8152,10 @@
      "side": "under",
      "line": 6.5,
      "price": -115.0,
-     "model_prob": 0.5665,
+     "model_prob": 0.6185,
      "implied_prob": 0.5108,
-     "edge": 0.0556,
-     "tier": "play"
+     "edge": 0.1076,
+     "tier": "strong"
     },
     {
      "book": "fanduel",
@@ -8159,10 +8163,10 @@
      "side": "under",
      "line": 7.5,
      "price": -310.0,
-     "model_prob": 0.765,
+     "model_prob": 0.8054,
      "implied_prob": 0.7108,
-     "edge": 0.0542,
-     "tier": "play"
+     "edge": 0.0946,
+     "tier": "strong"
     },
     {
      "book": "draftkings",
@@ -8170,21 +8174,10 @@
      "side": "under",
      "line": 8.5,
      "price": -485.0,
-     "model_prob": 0.829,
+     "model_prob": 0.8639,
      "implied_prob": 0.7769,
-     "edge": 0.0521,
-     "tier": "play"
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "under",
-     "line": 9.5,
-     "price": -1350.0,
-     "model_prob": 0.9264,
-     "implied_prob": 0.8783,
-     "edge": 0.0482,
-     "tier": "play"
+     "edge": 0.087,
+     "tier": "strong"
     },
     {
      "book": "fanduel",
@@ -8192,10 +8185,10 @@
      "side": "under",
      "line": 4.5,
      "price": 380.0,
-     "model_prob": 0.2356,
+     "model_prob": 0.2702,
      "implied_prob": 0.1955,
-     "edge": 0.0401,
-     "tier": "play"
+     "edge": 0.0747,
+     "tier": "strong"
     },
     {
      "book": "fanduel",
@@ -8203,54 +8196,21 @@
      "side": "under",
      "line": 8.5,
      "price": -550.0,
-     "model_prob": 0.829,
+     "model_prob": 0.8639,
      "implied_prob": 0.792,
-     "edge": 0.037,
-     "tier": "lean"
-    },
-    {
-     "book": "fanduel",
-     "market": "total",
-     "side": "under",
-     "line": 9.5,
-     "price": -1600.0,
-     "model_prob": 0.9264,
-     "implied_prob": 0.8965,
-     "edge": 0.03,
-     "tier": "lean"
+     "edge": 0.0718,
+     "tier": "strong"
     },
     {
      "book": "draftkings",
-     "market": "ml",
-     "side": "BUF",
-     "line": 0.0,
-     "price": 120.0,
-     "model_prob": 0.4647,
-     "implied_prob": 0.4365,
-     "edge": 0.0282,
-     "tier": "lean"
-    },
-    {
-     "book": "betmgm",
-     "market": "ml",
-     "side": "BUF",
-     "line": 0.0,
-     "price": 118.0,
-     "model_prob": 0.4647,
-     "implied_prob": 0.4366,
-     "edge": 0.0281,
-     "tier": "lean"
-    },
-    {
-     "book": "fanduel",
      "market": "total",
      "side": "under",
-     "line": 3.5,
-     "price": 630.0,
-     "model_prob": 0.1563,
-     "implied_prob": 0.1289,
-     "edge": 0.0275,
-     "tier": "lean"
+     "line": 9.5,
+     "price": -1350.0,
+     "model_prob": 0.9463,
+     "implied_prob": 0.8783,
+     "edge": 0.068,
+     "tier": "play"
     },
     {
      "book": "draftkings",
@@ -8258,10 +8218,43 @@
      "side": "under",
      "line": 4.5,
      "price": 340.0,
-     "model_prob": 0.2356,
+     "model_prob": 0.2702,
      "implied_prob": 0.2129,
-     "edge": 0.0227,
-     "tier": "lean"
+     "edge": 0.0573,
+     "tier": "play"
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "under",
+     "line": 3.5,
+     "price": 630.0,
+     "model_prob": 0.1834,
+     "implied_prob": 0.1289,
+     "edge": 0.0545,
+     "tier": "play"
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "under",
+     "line": 9.5,
+     "price": -1600.0,
+     "model_prob": 0.9463,
+     "implied_prob": 0.8965,
+     "edge": 0.0498,
+     "tier": "play"
+    },
+    {
+     "book": "draftkings",
+     "market": "total",
+     "side": "under",
+     "line": 3.5,
+     "price": 575.0,
+     "model_prob": 0.1834,
+     "implied_prob": 0.1396,
+     "edge": 0.0438,
+     "tier": "play"
     },
     {
      "book": "fanduel",
@@ -8269,9 +8262,9 @@
      "side": "under",
      "line": 10.5,
      "price": -3000.0,
-     "model_prob": 0.954,
+     "model_prob": 0.9658,
      "implied_prob": 0.9313,
-     "edge": 0.0227,
+     "edge": 0.0345,
      "tier": "lean"
     },
     {
@@ -8280,43 +8273,32 @@
      "side": "BUF",
      "line": 1.5,
      "price": -200.0,
-     "model_prob": 0.6599,
+     "model_prob": 0.6667,
      "implied_prob": 0.6386,
-     "edge": 0.0213,
+     "edge": 0.0281,
      "tier": "lean"
     },
     {
-     "book": "betmgm",
-     "market": "ml3",
+     "book": "draftkings",
+     "market": "ml",
      "side": "BUF",
      "line": 0.0,
-     "price": 180.0,
-     "model_prob": 0.3528,
-     "implied_prob": 0.3315,
+     "price": 120.0,
+     "model_prob": 0.4577,
+     "implied_prob": 0.4365,
      "edge": 0.0212,
      "tier": "lean"
     },
     {
-     "book": "draftkings",
-     "market": "total",
-     "side": "under",
-     "line": 3.5,
-     "price": 575.0,
-     "model_prob": 0.1563,
-     "implied_prob": 0.1396,
-     "edge": 0.0167,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "ml3",
+     "book": "betmgm",
+     "market": "ml",
      "side": "BUF",
      "line": 0.0,
-     "price": 175.0,
-     "model_prob": 0.3528,
-     "implied_prob": 0.3363,
-     "edge": 0.0165,
-     "tier": null
+     "price": 118.0,
+     "model_prob": 0.4577,
+     "implied_prob": 0.4366,
+     "edge": 0.0211,
+     "tier": "lean"
     },
     {
      "book": "fanduel",
@@ -8324,20 +8306,9 @@
      "side": "under",
      "line": 11.5,
      "price": -8000.0,
-     "model_prob": 0.9849,
+     "model_prob": 0.9886,
      "implied_prob": 0.9693,
-     "edge": 0.0156,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "total",
-     "side": "over",
-     "line": 2.5,
-     "price": -6000.0,
-     "model_prob": 0.9659,
-     "implied_prob": 0.9624,
-     "edge": 0.0035,
+     "edge": 0.0193,
      "tier": null
     },
     {
@@ -8346,20 +8317,20 @@
      "side": "draw",
      "line": 0.0,
      "price": 310.0,
-     "model_prob": 0.2273,
+     "model_prob": 0.2431,
      "implied_prob": 0.2264,
-     "edge": 0.0009,
+     "edge": 0.0167,
      "tier": null
     },
     {
-     "book": "draftkings",
+     "book": "betmgm",
      "market": "ml3",
-     "side": "EDM",
+     "side": "BUF",
      "line": 0.0,
-     "price": 120.0,
-     "model_prob": 0.4199,
-     "implied_prob": 0.4204,
-     "edge": -0.0004,
+     "price": 180.0,
+     "model_prob": 0.3397,
+     "implied_prob": 0.3315,
+     "edge": 0.0082,
      "tier": null
     },
     {
@@ -8368,20 +8339,20 @@
      "side": "under",
      "line": 2.5,
      "price": 2500.0,
-     "model_prob": 0.0341,
+     "model_prob": 0.0418,
      "implied_prob": 0.0376,
-     "edge": -0.0035,
+     "edge": 0.0041,
      "tier": null
     },
     {
-     "book": "fanduel",
-     "market": "total",
-     "side": "over",
-     "line": 11.5,
-     "price": 3100.0,
-     "model_prob": 0.0151,
-     "implied_prob": 0.0307,
-     "edge": -0.0156,
+     "book": "draftkings",
+     "market": "ml3",
+     "side": "BUF",
+     "line": 0.0,
+     "price": 175.0,
+     "model_prob": 0.3397,
+     "implied_prob": 0.3363,
+     "edge": 0.0035,
      "tier": null
     },
     {
@@ -8390,75 +8361,42 @@
      "side": "draw",
      "line": 0.0,
      "price": 280.0,
-     "model_prob": 0.2273,
+     "model_prob": 0.2431,
      "implied_prob": 0.2434,
-     "edge": -0.0161,
+     "edge": -0.0003,
      "tier": null
     },
     {
      "book": "draftkings",
-     "market": "total",
-     "side": "over",
-     "line": 3.5,
-     "price": -1050.0,
-     "model_prob": 0.8437,
-     "implied_prob": 0.8604,
-     "edge": -0.0167,
-     "tier": null
-    },
-    {
-     "book": "betmgm",
-     "market": "spread",
-     "side": "EDM",
-     "line": -1.5,
-     "price": 165.0,
-     "model_prob": 0.3401,
-     "implied_prob": 0.3614,
-     "edge": -0.0213,
-     "tier": null
-    },
-    {
-     "book": "betmgm",
      "market": "ml3",
      "side": "EDM",
      "line": 0.0,
-     "price": 110.0,
-     "model_prob": 0.4199,
-     "implied_prob": 0.442,
-     "edge": -0.0221,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "over",
-     "line": 4.5,
-     "price": -525.0,
-     "model_prob": 0.7644,
-     "implied_prob": 0.7871,
-     "edge": -0.0227,
+     "price": 120.0,
+     "model_prob": 0.4172,
+     "implied_prob": 0.4204,
+     "edge": -0.0032,
      "tier": null
     },
     {
      "book": "fanduel",
      "market": "total",
      "side": "over",
-     "line": 10.5,
-     "price": 1300.0,
-     "model_prob": 0.046,
-     "implied_prob": 0.0687,
-     "edge": -0.0227,
+     "line": 2.5,
+     "price": -6000.0,
+     "model_prob": 0.9583,
+     "implied_prob": 0.9624,
+     "edge": -0.0041,
      "tier": null
     },
     {
      "book": "fanduel",
      "market": "total",
      "side": "over",
-     "line": 3.5,
-     "price": -1250.0,
-     "model_prob": 0.8437,
-     "implied_prob": 0.8711,
-     "edge": -0.0275,
+     "line": 11.5,
+     "price": 3100.0,
+     "model_prob": 0.0114,
+     "implied_prob": 0.0307,
+     "edge": -0.0193,
      "tier": null
     },
     {
@@ -8467,9 +8405,9 @@
      "side": "EDM",
      "line": 0.0,
      "price": -145.0,
-     "model_prob": 0.5353,
+     "model_prob": 0.5423,
      "implied_prob": 0.5634,
-     "edge": -0.0281,
+     "edge": -0.0211,
      "tier": null
     },
     {
@@ -8478,9 +8416,53 @@
      "side": "EDM",
      "line": 0.0,
      "price": -142.0,
-     "model_prob": 0.5353,
+     "model_prob": 0.5423,
      "implied_prob": 0.5635,
-     "edge": -0.0282,
+     "edge": -0.0212,
+     "tier": null
+    },
+    {
+     "book": "betmgm",
+     "market": "ml3",
+     "side": "EDM",
+     "line": 0.0,
+     "price": 110.0,
+     "model_prob": 0.4172,
+     "implied_prob": 0.442,
+     "edge": -0.0249,
+     "tier": null
+    },
+    {
+     "book": "betmgm",
+     "market": "spread",
+     "side": "EDM",
+     "line": -1.5,
+     "price": 165.0,
+     "model_prob": 0.3333,
+     "implied_prob": 0.3614,
+     "edge": -0.0281,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "over",
+     "line": 10.5,
+     "price": 1300.0,
+     "model_prob": 0.0342,
+     "implied_prob": 0.0687,
+     "edge": -0.0345,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "total",
+     "side": "over",
+     "line": 3.5,
+     "price": -1050.0,
+     "model_prob": 0.8166,
+     "implied_prob": 0.8604,
+     "edge": -0.0438,
      "tier": null
     },
     {
@@ -8489,31 +8471,31 @@
      "side": "over",
      "line": 9.5,
      "price": 820.0,
-     "model_prob": 0.0736,
+     "model_prob": 0.0537,
      "implied_prob": 0.1035,
-     "edge": -0.03,
+     "edge": -0.0498,
      "tier": null
     },
     {
      "book": "fanduel",
      "market": "total",
      "side": "over",
-     "line": 8.5,
-     "price": 350.0,
-     "model_prob": 0.171,
-     "implied_prob": 0.208,
-     "edge": -0.037,
+     "line": 3.5,
+     "price": -1250.0,
+     "model_prob": 0.8166,
+     "implied_prob": 0.8711,
+     "edge": -0.0545,
      "tier": null
     },
     {
-     "book": "fanduel",
+     "book": "draftkings",
      "market": "total",
      "side": "over",
      "line": 4.5,
-     "price": -600.0,
-     "model_prob": 0.7644,
-     "implied_prob": 0.8045,
-     "edge": -0.0401,
+     "price": -525.0,
+     "model_prob": 0.7298,
+     "implied_prob": 0.7871,
+     "edge": -0.0573,
      "tier": null
     },
     {
@@ -8522,9 +8504,31 @@
      "side": "over",
      "line": 9.5,
      "price": 675.0,
-     "model_prob": 0.0736,
+     "model_prob": 0.0537,
      "implied_prob": 0.1217,
-     "edge": -0.0482,
+     "edge": -0.068,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "over",
+     "line": 8.5,
+     "price": 350.0,
+     "model_prob": 0.1361,
+     "implied_prob": 0.208,
+     "edge": -0.0718,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "over",
+     "line": 4.5,
+     "price": -600.0,
+     "model_prob": 0.7298,
+     "implied_prob": 0.8045,
+     "edge": -0.0747,
      "tier": null
     },
     {
@@ -8533,9 +8537,9 @@
      "side": "over",
      "line": 8.5,
      "price": 320.0,
-     "model_prob": 0.171,
+     "model_prob": 0.1361,
      "implied_prob": 0.2231,
-     "edge": -0.0521,
+     "edge": -0.087,
      "tier": null
     },
     {
@@ -8544,9 +8548,9 @@
      "side": "over",
      "line": 7.5,
      "price": 225.0,
-     "model_prob": 0.2351,
+     "model_prob": 0.1946,
      "implied_prob": 0.2892,
-     "edge": -0.0542,
+     "edge": -0.0946,
      "tier": null
     },
     {
@@ -8555,9 +8559,9 @@
      "side": "over",
      "line": 6.5,
      "price": -105.0,
-     "model_prob": 0.4335,
+     "model_prob": 0.3816,
      "implied_prob": 0.4892,
-     "edge": -0.0556,
+     "edge": -0.1076,
      "tier": null
     },
     {
@@ -8566,31 +8570,9 @@
      "side": "over",
      "line": 6.5,
      "price": -105.0,
-     "model_prob": 0.4335,
+     "model_prob": 0.3816,
      "implied_prob": 0.4892,
-     "edge": -0.0556,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "total",
-     "side": "over",
-     "line": 5.5,
-     "price": -172.0,
-     "model_prob": 0.5379,
-     "implied_prob": 0.5967,
-     "edge": -0.0589,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "over",
-     "line": 5.5,
-     "price": -175.0,
-     "model_prob": 0.5379,
-     "implied_prob": 0.5993,
-     "edge": -0.0614,
+     "edge": -0.1076,
      "tier": null
     },
     {
@@ -8599,29 +8581,51 @@
      "side": "over",
      "line": 7.5,
      "price": 210.0,
-     "model_prob": 0.2351,
+     "model_prob": 0.1946,
      "implied_prob": 0.3026,
-     "edge": -0.0675,
+     "edge": -0.1079,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "over",
+     "line": 5.5,
+     "price": -172.0,
+     "model_prob": 0.482,
+     "implied_prob": 0.5967,
+     "edge": -0.1147,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "total",
+     "side": "over",
+     "line": 5.5,
+     "price": -175.0,
+     "model_prob": 0.482,
+     "implied_prob": 0.5993,
+     "edge": -0.1172,
      "tier": null
     }
    ],
    "saves": {
     "EDM": {
      "name": "Devon Levi",
-     "expected": 22.25,
-     "pull_prob": 0.036
+     "expected": 22.48,
+     "pull_prob": 0.0293
     },
     "BUF": {
      "name": "Colten Ellis",
-     "expected": 22.32,
-     "pull_prob": 0.0459
+     "expected": 22.51,
+     "pull_prob": 0.0425
     }
    },
    "moneyline": {
     "side": "EDM",
-    "p": 0.5353,
-    "p_raw": 0.5353,
-    "price": -142.0,
+    "p": 0.5423,
+    "p_raw": 0.5423,
+    "price": -134.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -8631,10 +8635,10 @@
      "id": "2026-12-01-BUF-EDM-sgp4",
      "kind": "sgp4",
      "title": "4-leg slip",
-     "chance": 0.5175,
-     "miss": 0.4825,
-     "book_price": -160,
-     "lift": 1.031,
+     "chance": 0.5338,
+     "miss": 0.4662,
+     "book_price": -158,
+     "lift": 1.016,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -8645,44 +8649,63 @@
        "label": "Vasily Podkolzin 1+ shots on goal",
        "market": "sog",
        "team": "EDM",
-       "prob": 0.8861,
+       "prob": 0.8814,
        "price": -1000.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.30 shots on goal in 18.9 minutes: 16.5 even strength, 2.3 power play, PP2, 0.0 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "Projected 2.23 shots on goal in 18.9 minutes: 16.5 even strength, 2.3 power play, PP2, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.0 at even strength, 12.3 on the power play, 3.5 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.96",
+        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
         "Tonight's deployment: pp2: 38% of 308s team PP, plus part of his surplus",
         "Reached 1+ in 9 of his last 10 games (most recent first: 3, 0, 2, 1, 3, 1, 2, 3, 2, 3)",
         "Script: EDM project for 25.6 shots on goal against BUF",
-        "Hit in 89.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.7% raw reads 88.6% (this market's graded legs hit under the model's call)",
+        "Hit in 89.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.3% raw reads 88.1% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -1000 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
       },
       {
-       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "label": "Jiri Kulich 1+ shots on goal",
        "market": "sog",
-       "team": "EDM",
-       "prob": 0.8328,
-       "price": -850.0,
+       "team": "BUF",
+       "prob": 0.8741,
+       "price": -800.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.87 shots on goal in 18.0 minutes: 14.4 even strength, 3.4 power play, PP1, 0.2 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
-        "His rates per 60 minutes: 5.0 at even strength, 9.1 on the power play, 4.0 shorthanded (15 games this season, shrunk toward his position's rate)",
-        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.96",
-        "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 1, 1, 1, 1, 0, 1, 1, 0)",
-        "Script: EDM project for 25.6 shots on goal against BUF",
-        "Hit in 84.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.8% raw reads 83.3% (this market's graded legs hit under the model's call)",
+        "Projected 2.21 shots on goal in 18.2 minutes: 15.1 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.9 at even strength, 9.2 on the power play, 3.4 shorthanded (18 games this season, shrunk toward his position's rate)",
+        "Adjustments: EDM shots allowed index x0.99; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
+        "Tonight's deployment: f1 tonight, usually f2 minutes: +52s EV, pp1: 62% of 296s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 5, 2, 6, 0, 1, 1, 1, 1, 4)",
+        "Script: BUF project for 25.2 shots on goal against EDM",
+        "Hit in 88.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.6% raw reads 87.4% (this market's graded legs hit under the model's call)",
+        "Listed at fanduel at -800 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ EDM"
+      },
+      {
+       "label": "EDM +2.5 puck line",
+       "market": "spread",
+       "team": "EDM",
+       "prob": 0.8321,
+       "price": -850.0,
+       "book": "fanduel",
+       "matchup": null,
+       "rung_verified": true,
+       "why": [
+        "Simulated score: BUF 2.77, EDM 3.02 (total 5.79); EDM win 54%, overtime 24%",
+        "BUF: 1.79 expected goals at 5v5, 0.65 on 5.4 power-play minutes; this season's goals per expected goal x1.024; facing Devon Levi (GSAx/60 -0.02) x1.007; road x0.967; rest differential +1 days x1.005; 1 time zones since last game x0.996; out: Zach Benson, Noah Ostlund, Tyson Kozak, Zach Metsa x0.935",
+        "EDM: 1.60 expected goals at 5v5, 1.03 on 5.8 power-play minutes; this season's goals per expected goal x1.024; home ice x1.034; rest differential -1 days x0.995; 2 time zones since last game x0.992; out: Zach Hyman, Jason Dickinson, Filip Hallander x0.949",
+        "EDM win by two or more in 33% of games, by exactly one in 21%, lose in 46%; empty-net goals (0.39 a game) are in the margin",
+        "Hit in 83.2% of 20,000 simulated games",
         "Listed at fanduel at -850 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
@@ -8691,41 +8714,22 @@
        "label": "Kasperi Kapanen 1+ shots on goal",
        "market": "sog",
        "team": "EDM",
-       "prob": 0.8262,
+       "prob": 0.8193,
        "price": -550.0,
        "book": "betmgm",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.86 shots on goal in 18.7 minutes: 13.7 even strength, 2.9 power play, PP1, 2.1 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "Projected 1.82 shots on goal in 19.0 minutes: 13.7 even strength, 3.2 power play, PP1, 2.1 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
         "His rates per 60 minutes: 4.9 at even strength, 9.5 on the power play, 3.0 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.96",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 175s until lines are confirmed",
+        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
+        "Tonight's deployment: pp1: 62% of 308s team PP",
         "Reached 1+ in 5 of his last 10 games (most recent first: 0, 4, 0, 1, 0, 2, 1, 0, 0, 1)",
         "Script: EDM project for 25.6 shots on goal against BUF",
-        "Hit in 84.2% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.2% raw reads 82.6% (this market's graded legs hit under the model's call)",
+        "Hit in 83.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.5% raw reads 81.9% (this market's graded legs hit under the model's call)",
         "Listed at betmgm at -550 for this rung; the price is not an input to the pick"
-       ],
-       "game": "BUF @ EDM"
-      },
-      {
-       "label": "EDM +2.5 puck line",
-       "market": "spread",
-       "team": "EDM",
-       "prob": 0.8234,
-       "price": -850.0,
-       "book": "fanduel",
-       "matchup": null,
-       "rung_verified": true,
-       "why": [
-        "Simulated score: BUF 2.93, EDM 3.15 (total 6.08); EDM win 54%, overtime 23%",
-        "BUF: 1.92 expected goals at 5v5, 0.69 on 5.4 power-play minutes; this season's goals per expected goal x1.024; facing Devon Levi (GSAx/60 -0.02) x1.007; road x0.967; rest differential +1 days x1.005; 1 time zones since last game x0.996",
-        "EDM: 1.68 expected goals at 5v5, 1.09 on 5.8 power-play minutes; this season's goals per expected goal x1.024; home ice x1.034; rest differential -1 days x0.995; 2 time zones since last game x0.992",
-        "EDM win by two or more in 34% of games, by exactly one in 20%, lose in 46%; empty-net goals (0.38 a game) are in the margin",
-        "Hit in 82.3% of 20,000 simulated games",
-        "Listed at fanduel at -850 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
       }
@@ -8735,10 +8739,10 @@
      "id": "2026-12-01-BUF-EDM-sgp6",
      "kind": "sgp6",
      "title": "6-leg slip",
-     "chance": 0.3583,
-     "miss": 0.6418,
-     "book_price": 108,
-     "lift": 1.112,
+     "chance": 0.3678,
+     "miss": 0.6322,
+     "book_price": 115,
+     "lift": 1.038,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -8749,21 +8753,21 @@
        "label": "Vasily Podkolzin 1+ shots on goal",
        "market": "sog",
        "team": "EDM",
-       "prob": 0.8861,
+       "prob": 0.8814,
        "price": -1000.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.30 shots on goal in 18.9 minutes: 16.5 even strength, 2.3 power play, PP2, 0.0 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "Projected 2.23 shots on goal in 18.9 minutes: 16.5 even strength, 2.3 power play, PP2, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.0 at even strength, 12.3 on the power play, 3.5 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.96",
+        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
         "Tonight's deployment: pp2: 38% of 308s team PP, plus part of his surplus",
         "Reached 1+ in 9 of his last 10 games (most recent first: 3, 0, 2, 1, 3, 1, 2, 3, 2, 3)",
         "Script: EDM project for 25.6 shots on goal against BUF",
-        "Hit in 89.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.7% raw reads 88.6% (this market's graded legs hit under the model's call)",
+        "Hit in 89.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.3% raw reads 88.1% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -1000 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
@@ -8772,68 +8776,22 @@
        "label": "Jiri Kulich 1+ shots on goal",
        "market": "sog",
        "team": "BUF",
-       "prob": 0.838,
+       "prob": 0.8741,
        "price": -800.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.92 shots on goal in 15.5 minutes: 14.3 even strength, 1.2 power play, PP1, 0.0 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "Projected 2.21 shots on goal in 18.2 minutes: 15.1 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.9 at even strength, 9.2 on the power play, 3.4 shorthanded (18 games this season, shrunk toward his position's rate)",
-        "Adjustments: EDM shots allowed index x0.99; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.99",
-        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 72s until lines are confirmed",
+        "Adjustments: EDM shots allowed index x0.99; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
+        "Tonight's deployment: f1 tonight, usually f2 minutes: +52s EV, pp1: 62% of 296s team PP",
         "Reached 1+ in 9 of his last 10 games (most recent first: 2, 5, 2, 6, 0, 1, 1, 1, 1, 4)",
         "Script: BUF project for 25.2 shots on goal against EDM",
-        "Hit in 85.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 85.3% raw reads 83.8% (this market's graded legs hit under the model's call)",
+        "Hit in 88.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.6% raw reads 87.4% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -800 for this rung; the price is not an input to the pick"
-       ],
-       "game": "BUF @ EDM"
-      },
-      {
-       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
-       "market": "sog",
-       "team": "EDM",
-       "prob": 0.8328,
-       "price": -850.0,
-       "book": "fanduel",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.87 shots on goal in 18.0 minutes: 14.4 even strength, 3.4 power play, PP1, 0.2 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
-        "His rates per 60 minutes: 5.0 at even strength, 9.1 on the power play, 4.0 shorthanded (15 games this season, shrunk toward his position's rate)",
-        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.96",
-        "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 1, 1, 1, 1, 0, 1, 1, 0)",
-        "Script: EDM project for 25.6 shots on goal against BUF",
-        "Hit in 84.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.8% raw reads 83.3% (this market's graded legs hit under the model's call)",
-        "Listed at fanduel at -850 for this rung; the price is not an input to the pick"
-       ],
-       "game": "BUF @ EDM"
-      },
-      {
-       "label": "Kasperi Kapanen 1+ shots on goal",
-       "market": "sog",
-       "team": "EDM",
-       "prob": 0.8262,
-       "price": -550.0,
-       "book": "betmgm",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.86 shots on goal in 18.7 minutes: 13.7 even strength, 2.9 power play, PP1, 2.1 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
-        "His rates per 60 minutes: 4.9 at even strength, 9.5 on the power play, 3.0 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.96",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 175s until lines are confirmed",
-        "Reached 1+ in 5 of his last 10 games (most recent first: 0, 4, 0, 1, 0, 2, 1, 0, 0, 1)",
-        "Script: EDM project for 25.6 shots on goal against BUF",
-        "Hit in 84.2% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.2% raw reads 82.6% (this market's graded legs hit under the model's call)",
-        "Listed at betmgm at -550 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
       },
@@ -8841,39 +8799,87 @@
        "label": "EDM +2.5 puck line",
        "market": "spread",
        "team": "EDM",
-       "prob": 0.8234,
+       "prob": 0.8321,
        "price": -850.0,
        "book": "fanduel",
        "matchup": null,
        "rung_verified": true,
        "why": [
-        "Simulated score: BUF 2.93, EDM 3.15 (total 6.08); EDM win 54%, overtime 23%",
-        "BUF: 1.92 expected goals at 5v5, 0.69 on 5.4 power-play minutes; this season's goals per expected goal x1.024; facing Devon Levi (GSAx/60 -0.02) x1.007; road x0.967; rest differential +1 days x1.005; 1 time zones since last game x0.996",
-        "EDM: 1.68 expected goals at 5v5, 1.09 on 5.8 power-play minutes; this season's goals per expected goal x1.024; home ice x1.034; rest differential -1 days x0.995; 2 time zones since last game x0.992",
-        "EDM win by two or more in 34% of games, by exactly one in 20%, lose in 46%; empty-net goals (0.38 a game) are in the margin",
-        "Hit in 82.3% of 20,000 simulated games",
+        "Simulated score: BUF 2.77, EDM 3.02 (total 5.79); EDM win 54%, overtime 24%",
+        "BUF: 1.79 expected goals at 5v5, 0.65 on 5.4 power-play minutes; this season's goals per expected goal x1.024; facing Devon Levi (GSAx/60 -0.02) x1.007; road x0.967; rest differential +1 days x1.005; 1 time zones since last game x0.996; out: Zach Benson, Noah Ostlund, Tyson Kozak, Zach Metsa x0.935",
+        "EDM: 1.60 expected goals at 5v5, 1.03 on 5.8 power-play minutes; this season's goals per expected goal x1.024; home ice x1.034; rest differential -1 days x0.995; 2 time zones since last game x0.992; out: Zach Hyman, Jason Dickinson, Filip Hallander x0.949",
+        "EDM win by two or more in 33% of games, by exactly one in 21%, lose in 46%; empty-net goals (0.39 a game) are in the margin",
+        "Hit in 83.2% of 20,000 simulated games",
         "Listed at fanduel at -850 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
       },
       {
-       "label": "Connor McDavid 1+ points",
-       "market": "pts",
-       "team": "EDM",
-       "prob": 0.7661,
-       "price": -720.0,
+       "label": "Josh Doan 1+ shots on goal",
+       "market": "sog",
+       "team": "BUF",
+       "prob": 0.8255,
+       "price": -560.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.46 points in 23.4 minutes: 17.9 even strength, 3.7 power play, PP1, 1.8 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-        "EDM expected goals 2.88 before empty net and overtime (1.09 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
-        "His share: 0.94 expected goals and 1.88 assists per 60 at even strength, 2.21 and 8.48 on the power play; on the ice for 3.5 team expected goals per 60",
+        "Projected 1.87 shots on goal in 15.7 minutes: 12.1 even strength, 3.1 power play, PP1, 0.6 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.6 at even strength, 10.4 on the power play, 3.0 shorthanded (26 games this season, shrunk toward his position's rate)",
+        "Adjustments: EDM shots allowed index x0.99; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
+        "Tonight's deployment: pp1: 62% of 296s team PP",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 2, 1, 1, 1, 2, 1, 1, 1, 1, 2)",
+        "Script: BUF project for 25.2 shots on goal against EDM",
+        "Hit in 84.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 84.1% raw reads 82.5% (this market's graded legs hit under the model's call)",
+        "Listed at fanduel at -560 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ EDM"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "market": "sog",
+       "team": "EDM",
+       "prob": 0.8193,
+       "price": -550.0,
+       "book": "betmgm",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.82 shots on goal in 19.0 minutes: 13.7 even strength, 3.2 power play, PP1, 2.1 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.9 at even strength, 9.5 on the power play, 3.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
+        "Tonight's deployment: pp1: 62% of 308s team PP",
+        "Reached 1+ in 5 of his last 10 games (most recent first: 0, 4, 0, 1, 0, 2, 1, 0, 0, 1)",
+        "Script: EDM project for 25.6 shots on goal against BUF",
+        "Hit in 83.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.5% raw reads 81.9% (this market's graded legs hit under the model's call)",
+        "Listed at betmgm at -550 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ EDM"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "market": "sog",
+       "team": "EDM",
+       "prob": 0.8173,
+       "price": -850.0,
+       "book": "fanduel",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.79 shots on goal in 18.0 minutes: 14.4 even strength, 3.4 power play, PP1, 0.2 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.0 at even strength, 9.1 on the power play, 4.0 shorthanded (15 games this season, shrunk toward his position's rate)",
+        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
         "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 1, 1, 2, 0, 2, 3, 1, 1)",
-        "Hit in 76.6% of 20,000 simulated games",
-        "Listed at fanduel at -720 for this rung; the price is not an input to the pick"
+        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 1, 1, 1, 1, 0, 1, 1, 0)",
+        "Script: EDM project for 25.6 shots on goal against BUF",
+        "Hit in 83.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.4% raw reads 81.7% (this market's graded legs hit under the model's call)",
+        "Listed at fanduel at -850 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
       }
@@ -8883,10 +8889,10 @@
      "id": "2026-12-01-BUF-EDM-sgp8",
      "kind": "sgp8",
      "title": "8-leg slip",
-     "chance": 0.2486,
-     "miss": 0.7514,
-     "book_price": 192,
-     "lift": 1.292,
+     "chance": 0.242,
+     "miss": 0.758,
+     "book_price": 180,
+     "lift": 1.183,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -8897,21 +8903,21 @@
        "label": "Vasily Podkolzin 1+ shots on goal",
        "market": "sog",
        "team": "EDM",
-       "prob": 0.8861,
+       "prob": 0.8814,
        "price": -1000.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.30 shots on goal in 18.9 minutes: 16.5 even strength, 2.3 power play, PP2, 0.0 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "Projected 2.23 shots on goal in 18.9 minutes: 16.5 even strength, 2.3 power play, PP2, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.0 at even strength, 12.3 on the power play, 3.5 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.96",
+        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
         "Tonight's deployment: pp2: 38% of 308s team PP, plus part of his surplus",
         "Reached 1+ in 9 of his last 10 games (most recent first: 3, 0, 2, 1, 3, 1, 2, 3, 2, 3)",
         "Script: EDM project for 25.6 shots on goal against BUF",
-        "Hit in 89.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.7% raw reads 88.6% (this market's graded legs hit under the model's call)",
+        "Hit in 89.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.3% raw reads 88.1% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -1000 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
@@ -8920,91 +8926,22 @@
        "label": "Jiri Kulich 1+ shots on goal",
        "market": "sog",
        "team": "BUF",
-       "prob": 0.838,
+       "prob": 0.8741,
        "price": -800.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.92 shots on goal in 15.5 minutes: 14.3 even strength, 1.2 power play, PP1, 0.0 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "Projected 2.21 shots on goal in 18.2 minutes: 15.1 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.9 at even strength, 9.2 on the power play, 3.4 shorthanded (18 games this season, shrunk toward his position's rate)",
-        "Adjustments: EDM shots allowed index x0.99; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.99",
-        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 72s until lines are confirmed",
+        "Adjustments: EDM shots allowed index x0.99; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
+        "Tonight's deployment: f1 tonight, usually f2 minutes: +52s EV, pp1: 62% of 296s team PP",
         "Reached 1+ in 9 of his last 10 games (most recent first: 2, 5, 2, 6, 0, 1, 1, 1, 1, 4)",
         "Script: BUF project for 25.2 shots on goal against EDM",
-        "Hit in 85.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 85.3% raw reads 83.8% (this market's graded legs hit under the model's call)",
+        "Hit in 88.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.6% raw reads 87.4% (this market's graded legs hit under the model's call)",
         "Listed at fanduel at -800 for this rung; the price is not an input to the pick"
-       ],
-       "game": "BUF @ EDM"
-      },
-      {
-       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
-       "market": "sog",
-       "team": "EDM",
-       "prob": 0.8328,
-       "price": -850.0,
-       "book": "fanduel",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.87 shots on goal in 18.0 minutes: 14.4 even strength, 3.4 power play, PP1, 0.2 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
-        "His rates per 60 minutes: 5.0 at even strength, 9.1 on the power play, 4.0 shorthanded (15 games this season, shrunk toward his position's rate)",
-        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.96",
-        "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 1, 1, 1, 1, 0, 1, 1, 0)",
-        "Script: EDM project for 25.6 shots on goal against BUF",
-        "Hit in 84.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.8% raw reads 83.3% (this market's graded legs hit under the model's call)",
-        "Listed at fanduel at -850 for this rung; the price is not an input to the pick"
-       ],
-       "game": "BUF @ EDM"
-      },
-      {
-       "label": "Kasperi Kapanen 1+ shots on goal",
-       "market": "sog",
-       "team": "EDM",
-       "prob": 0.8262,
-       "price": -550.0,
-       "book": "betmgm",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.86 shots on goal in 18.7 minutes: 13.7 even strength, 2.9 power play, PP1, 2.1 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
-        "His rates per 60 minutes: 4.9 at even strength, 9.5 on the power play, 3.0 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.96",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 175s until lines are confirmed",
-        "Reached 1+ in 5 of his last 10 games (most recent first: 0, 4, 0, 1, 0, 2, 1, 0, 0, 1)",
-        "Script: EDM project for 25.6 shots on goal against BUF",
-        "Hit in 84.2% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.2% raw reads 82.6% (this market's graded legs hit under the model's call)",
-        "Listed at betmgm at -550 for this rung; the price is not an input to the pick"
-       ],
-       "game": "BUF @ EDM"
-      },
-      {
-       "label": "Josh Doan 1+ shots on goal",
-       "market": "sog",
-       "team": "BUF",
-       "prob": 0.8241,
-       "price": -560.0,
-       "book": "fanduel",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.84 shots on goal in 14.8 minutes: 12.1 even strength, 2.2 power play, PP1, 0.6 penalty kill (line 3)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.6 at even strength, 10.4 on the power play, 3.0 shorthanded (26 games this season, shrunk toward his position's rate)",
-        "Adjustments: EDM shots allowed index x0.99; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.99",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 130s until lines are confirmed",
-        "Reached 1+ in 10 of his last 10 games (most recent first: 2, 1, 1, 1, 2, 1, 1, 1, 1, 2)",
-        "Script: BUF project for 25.2 shots on goal against EDM",
-        "Hit in 84.0% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.0% raw reads 82.4% (this market's graded legs hit under the model's call)",
-        "Listed at fanduel at -560 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
       },
@@ -9012,18 +8949,108 @@
        "label": "EDM +2.5 puck line",
        "market": "spread",
        "team": "EDM",
-       "prob": 0.8234,
+       "prob": 0.8321,
        "price": -850.0,
        "book": "fanduel",
        "matchup": null,
        "rung_verified": true,
        "why": [
-        "Simulated score: BUF 2.93, EDM 3.15 (total 6.08); EDM win 54%, overtime 23%",
-        "BUF: 1.92 expected goals at 5v5, 0.69 on 5.4 power-play minutes; this season's goals per expected goal x1.024; facing Devon Levi (GSAx/60 -0.02) x1.007; road x0.967; rest differential +1 days x1.005; 1 time zones since last game x0.996",
-        "EDM: 1.68 expected goals at 5v5, 1.09 on 5.8 power-play minutes; this season's goals per expected goal x1.024; home ice x1.034; rest differential -1 days x0.995; 2 time zones since last game x0.992",
-        "EDM win by two or more in 34% of games, by exactly one in 20%, lose in 46%; empty-net goals (0.38 a game) are in the margin",
-        "Hit in 82.3% of 20,000 simulated games",
+        "Simulated score: BUF 2.77, EDM 3.02 (total 5.79); EDM win 54%, overtime 24%",
+        "BUF: 1.79 expected goals at 5v5, 0.65 on 5.4 power-play minutes; this season's goals per expected goal x1.024; facing Devon Levi (GSAx/60 -0.02) x1.007; road x0.967; rest differential +1 days x1.005; 1 time zones since last game x0.996; out: Zach Benson, Noah Ostlund, Tyson Kozak, Zach Metsa x0.935",
+        "EDM: 1.60 expected goals at 5v5, 1.03 on 5.8 power-play minutes; this season's goals per expected goal x1.024; home ice x1.034; rest differential -1 days x0.995; 2 time zones since last game x0.992; out: Zach Hyman, Jason Dickinson, Filip Hallander x0.949",
+        "EDM win by two or more in 33% of games, by exactly one in 21%, lose in 46%; empty-net goals (0.39 a game) are in the margin",
+        "Hit in 83.2% of 20,000 simulated games",
         "Listed at fanduel at -850 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ EDM"
+      },
+      {
+       "label": "Josh Doan 1+ shots on goal",
+       "market": "sog",
+       "team": "BUF",
+       "prob": 0.8255,
+       "price": -560.0,
+       "book": "fanduel",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.87 shots on goal in 15.7 minutes: 12.1 even strength, 3.1 power play, PP1, 0.6 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.6 at even strength, 10.4 on the power play, 3.0 shorthanded (26 games this season, shrunk toward his position's rate)",
+        "Adjustments: EDM shots allowed index x0.99; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
+        "Tonight's deployment: pp1: 62% of 296s team PP",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 2, 1, 1, 1, 2, 1, 1, 1, 1, 2)",
+        "Script: BUF project for 25.2 shots on goal against EDM",
+        "Hit in 84.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 84.1% raw reads 82.5% (this market's graded legs hit under the model's call)",
+        "Listed at fanduel at -560 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ EDM"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "market": "sog",
+       "team": "EDM",
+       "prob": 0.8193,
+       "price": -550.0,
+       "book": "betmgm",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.82 shots on goal in 19.0 minutes: 13.7 even strength, 3.2 power play, PP1, 2.1 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.9 at even strength, 9.5 on the power play, 3.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
+        "Tonight's deployment: pp1: 62% of 308s team PP",
+        "Reached 1+ in 5 of his last 10 games (most recent first: 0, 4, 0, 1, 0, 2, 1, 0, 0, 1)",
+        "Script: EDM project for 25.6 shots on goal against BUF",
+        "Hit in 83.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.5% raw reads 81.9% (this market's graded legs hit under the model's call)",
+        "Listed at betmgm at -550 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ EDM"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "market": "sog",
+       "team": "EDM",
+       "prob": 0.8173,
+       "price": -850.0,
+       "book": "fanduel",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.79 shots on goal in 18.0 minutes: 14.4 even strength, 3.4 power play, PP1, 0.2 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.0 at even strength, 9.1 on the power play, 4.0 shorthanded (15 games this season, shrunk toward his position's rate)",
+        "Adjustments: BUF shots allowed index x1.04; EDM rink SOG bias x1.02; scaled toward the team's simulated shots x0.93",
+        "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 1, 1, 1, 1, 0, 1, 1, 0)",
+        "Script: EDM project for 25.6 shots on goal against BUF",
+        "Hit in 83.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.4% raw reads 81.7% (this market's graded legs hit under the model's call)",
+        "Listed at fanduel at -850 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ EDM"
+      },
+      {
+       "label": "Connor Murphy 1+ blocked shots",
+       "market": "blk",
+       "team": "EDM",
+       "prob": 0.7968,
+       "price": -700.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.00 blocked shots in 20.3 minutes: 16.8 even strength, 0.0 power play, 3.4 penalty kill (pair 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.7 at even strength, 0.8 on the power play, 7.6 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: BUF shot attempts index x0.94; EDM rink blocks bias x1.02",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 6, 1, 1, 0, 5, 1, 0, 1, 1, 3)",
+        "Script: when EDM lead after two periods the score moves its blocked shots +9%, when it trails -9% (EDM lead after two in 42% of games)",
+        "Hit in 79.7% of 20,000 simulated games",
+        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
       },
@@ -9031,41 +9058,20 @@
        "label": "Connor McDavid 1+ points",
        "market": "pts",
        "team": "EDM",
-       "prob": 0.7661,
+       "prob": 0.7246,
        "price": -720.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.46 points in 23.4 minutes: 17.9 even strength, 3.7 power play, PP1, 1.8 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-        "EDM expected goals 2.88 before empty net and overtime (1.09 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
+        "Projected 1.32 points in 23.4 minutes: 17.9 even strength, 3.7 power play, PP1, 1.8 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+        "EDM expected goals 2.73 before empty net and overtime (1.03 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
         "His share: 0.94 expected goals and 1.88 assists per 60 at even strength, 2.21 and 8.48 on the power play; on the ice for 3.5 team expected goals per 60",
         "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
         "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 1, 1, 2, 0, 2, 3, 1, 1)",
-        "Hit in 76.6% of 20,000 simulated games",
-        "Listed at fanduel at -720 for this rung; the price is not an input to the pick"
-       ],
-       "game": "BUF @ EDM"
-      },
-      {
-       "label": "Leon Draisaitl 1+ points",
-       "market": "pts",
-       "team": "EDM",
-       "prob": 0.7248,
-       "price": -520.0,
-       "book": "fanduel",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.30 points in 22.3 minutes: 17.8 even strength, 3.7 power play, PP1, 0.8 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-        "EDM expected goals 2.88 before empty net and overtime (1.09 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
-        "His share: 0.87 expected goals and 1.78 assists per 60 at even strength, 2.65 and 4.22 on the power play; on the ice for 3.3 team expected goals per 60",
-        "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 0, 1, 2, 0, 3, 3, 1, 1)",
         "Hit in 72.5% of 20,000 simulated games",
-        "Listed at fanduel at -520 for this rung; the price is not an input to the pick"
+        "Listed at fanduel at -720 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
       }
@@ -9075,10 +9081,10 @@
      "id": "2026-12-01-BUF-EDM-atg",
      "kind": "atg",
      "title": "Anytime goal scorer",
-     "chance": 0.1766,
-     "miss": 0.8235,
+     "chance": 0.147,
+     "miss": 0.853,
      "book_price": 351,
-     "lift": 1.019,
+     "lift": 0.989,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -9089,21 +9095,21 @@
        "label": "Leon Draisaitl anytime goal scorer",
        "market": "goals",
        "team": "EDM",
-       "prob": 0.4323,
+       "prob": 0.3984,
        "price": 105.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 0.55 goals in 22.3 minutes: 17.8 even strength, 3.7 power play, PP1, 0.8 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-        "EDM expected goals 2.88 before empty net and overtime (1.09 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
+        "Projected 0.50 goals in 22.3 minutes: 17.8 even strength, 3.7 power play, PP1, 0.8 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+        "EDM expected goals 2.73 before empty net and overtime (1.03 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
         "His share: 0.87 expected goals and 1.78 assists per 60 at even strength, 2.65 and 4.22 on the power play; on the ice for 3.3 team expected goals per 60",
         "Finishing 1.16 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
         "Reached 1+ in 6 of his last 10 games (most recent first: 1, 1, 0, 1, 1, 0, 1, 2, 0, 0)",
-        "Hit in 42.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 42.6% raw reads 43.2% (this market's graded legs hit over the model's call)",
+        "Hit in 39.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 39.2% raw reads 39.8% (this market's graded legs hit over the model's call)",
         "Listed at fanduel at +105 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
@@ -9112,21 +9118,21 @@
        "label": "Connor McDavid anytime goal scorer",
        "market": "goals",
        "team": "EDM",
-       "prob": 0.4008,
+       "prob": 0.3733,
        "price": 120.0,
        "book": "fanduel",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 0.50 goals in 23.4 minutes: 17.9 even strength, 3.7 power play, PP1, 1.8 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-        "EDM expected goals 2.88 before empty net and overtime (1.09 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
+        "Projected 0.46 goals in 23.4 minutes: 17.9 even strength, 3.7 power play, PP1, 1.8 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+        "EDM expected goals 2.73 before empty net and overtime (1.03 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
         "His share: 0.94 expected goals and 1.88 assists per 60 at even strength, 2.21 and 8.48 on the power play; on the ice for 3.5 team expected goals per 60",
         "Finishing 1.08 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
         "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 1, 0, 0, 0, 1, 1, 0, 0)",
-        "Hit in 39.5% of 20,000 simulated games",
-        "Calibrated from graded legs: 39.5% raw reads 40.1% (this market's graded legs hit over the model's call)",
+        "Hit in 36.7% of 20,000 simulated games",
+        "Calibrated from graded legs: 36.7% raw reads 37.3% (this market's graded legs hit over the model's call)",
         "Listed at fanduel at +120 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ EDM"
@@ -9134,7 +9140,7 @@
      ]
     }
    ],
-   "removed_count": 509,
+   "removed_count": 507,
    "projections": [
     {
      "player": "Evan Bouchard",
@@ -9143,13 +9149,13 @@
      "toi_min": 25.4,
      "line": "d1",
      "pp": "pp1",
-     "sog": 2.69,
-     "pts": 0.99,
-     "goals": 0.21,
-     "ast": 0.78,
-     "hits": 0.53,
+     "sog": 2.6,
+     "pts": 0.89,
+     "goals": 0.19,
+     "ast": 0.7,
+     "hits": 0.54,
      "blk": 1.15,
-     "atg": 0.1906
+     "atg": 0.1703
     },
     {
      "player": "Rasmus Dahlin",
@@ -9158,13 +9164,28 @@
      "toi_min": 24.6,
      "line": "d1",
      "pp": "pp1",
-     "sog": 2.49,
-     "pts": 0.81,
-     "goals": 0.2,
-     "ast": 0.61,
-     "hits": 1.11,
-     "blk": 0.93,
-     "atg": 0.1787
+     "sog": 2.34,
+     "pts": 0.65,
+     "goals": 0.16,
+     "ast": 0.49,
+     "hits": 1.12,
+     "blk": 0.94,
+     "atg": 0.1464
+    },
+    {
+     "player": "Mattias Samuelsson",
+     "team": "BUF",
+     "pos": "D",
+     "toi_min": 24.5,
+     "line": "d1",
+     "pp": null,
+     "sog": 1.53,
+     "pts": 0.36,
+     "goals": 0.08,
+     "ast": 0.28,
+     "hits": 1.73,
+     "blk": 1.88,
+     "atg": 0.0793
     },
     {
      "player": "Connor McDavid",
@@ -9173,28 +9194,58 @@
      "toi_min": 23.4,
      "line": "f1",
      "pp": "pp1",
-     "sog": 3.2,
-     "pts": 1.46,
-     "goals": 0.5,
-     "ast": 0.96,
-     "hits": 0.79,
-     "blk": 0.5,
-     "atg": 0.3946
+     "sog": 3.13,
+     "pts": 1.32,
+     "goals": 0.46,
+     "ast": 0.86,
+     "hits": 0.78,
+     "blk": 0.49,
+     "atg": 0.3671
     },
     {
-     "player": "Mattias Samuelsson",
+     "player": "Mattias Ekholm",
+     "team": "EDM",
+     "pos": "D",
+     "toi_min": 23.1,
+     "line": "d1",
+     "pp": "pp2",
+     "sog": 1.69,
+     "pts": 0.44,
+     "goals": 0.09,
+     "ast": 0.36,
+     "hits": 1.06,
+     "blk": 1.43,
+     "atg": 0.0832
+    },
+    {
+     "player": "Ryan Shea",
+     "team": "EDM",
+     "pos": "D",
+     "toi_min": 22.6,
+     "line": "d2",
+     "pp": "pp2",
+     "sog": 1.18,
+     "pts": 0.33,
+     "goals": 0.07,
+     "ast": 0.26,
+     "hits": 0.61,
+     "blk": 1.39,
+     "atg": 0.0629
+    },
+    {
+     "player": "Owen Power",
      "team": "BUF",
      "pos": "D",
-     "toi_min": 22.7,
-     "line": "d1",
-     "pp": null,
-     "sog": 1.48,
-     "pts": 0.39,
-     "goals": 0.09,
-     "ast": 0.3,
-     "hits": 1.62,
-     "blk": 1.76,
-     "atg": 0.0829
+     "toi_min": 22.4,
+     "line": "d2",
+     "pp": "pp2",
+     "sog": 1.34,
+     "pts": 0.36,
+     "goals": 0.08,
+     "ast": 0.28,
+     "hits": 0.43,
+     "blk": 1.0,
+     "atg": 0.079
     },
     {
      "player": "Leon Draisaitl",
@@ -9203,58 +9254,13 @@
      "toi_min": 22.3,
      "line": "f1",
      "pp": "pp1",
-     "sog": 3.27,
-     "pts": 1.3,
-     "goals": 0.55,
-     "ast": 0.75,
+     "sog": 3.17,
+     "pts": 1.18,
+     "goals": 0.5,
+     "ast": 0.68,
      "hits": 0.69,
      "blk": 0.37,
-     "atg": 0.4259
-    },
-    {
-     "player": "Owen Power",
-     "team": "BUF",
-     "pos": "D",
-     "toi_min": 22.1,
-     "line": "d2",
-     "pp": "pp2",
-     "sog": 1.38,
-     "pts": 0.41,
-     "goals": 0.09,
-     "ast": 0.32,
-     "hits": 0.43,
-     "blk": 0.99,
-     "atg": 0.09
-    },
-    {
-     "player": "Ryan Shea",
-     "team": "EDM",
-     "pos": "D",
-     "toi_min": 21.5,
-     "line": "d2",
-     "pp": "pp2",
-     "sog": 1.12,
-     "pts": 0.3,
-     "goals": 0.06,
-     "ast": 0.24,
-     "hits": 0.6,
-     "blk": 1.38,
-     "atg": 0.0571
-    },
-    {
-     "player": "Mattias Ekholm",
-     "team": "EDM",
-     "pos": "D",
-     "toi_min": 20.4,
-     "line": "d1",
-     "pp": "pp2",
-     "sog": 1.51,
-     "pts": 0.35,
-     "goals": 0.07,
-     "ast": 0.28,
-     "hits": 0.99,
-     "blk": 1.35,
-     "atg": 0.0692
+     "atg": 0.3921
     },
     {
      "player": "Connor Murphy",
@@ -9263,13 +9269,13 @@
      "toi_min": 20.3,
      "line": "d2",
      "pp": null,
-     "sog": 1.11,
-     "pts": 0.17,
+     "sog": 1.08,
+     "pts": 0.16,
      "goals": 0.04,
-     "ast": 0.13,
-     "hits": 1.36,
+     "ast": 0.12,
+     "hits": 1.35,
      "blk": 2.0,
-     "atg": 0.0356
+     "atg": 0.0377
     },
     {
      "player": "Tage Thompson",
@@ -9278,13 +9284,43 @@
      "toi_min": 19.9,
      "line": "f1",
      "pp": "pp1",
-     "sog": 3.41,
-     "pts": 1.02,
-     "goals": 0.47,
-     "ast": 0.55,
-     "hits": 0.99,
+     "sog": 3.23,
+     "pts": 0.84,
+     "goals": 0.39,
+     "ast": 0.45,
+     "hits": 1.0,
      "blk": 0.5,
-     "atg": 0.3747
+     "atg": 0.3226
+    },
+    {
+     "player": "Conor Timmins",
+     "team": "BUF",
+     "pos": "D",
+     "toi_min": 19.3,
+     "line": "d2",
+     "pp": null,
+     "sog": 1.07,
+     "pts": 0.19,
+     "goals": 0.04,
+     "ast": 0.15,
+     "hits": 0.69,
+     "blk": 2.17,
+     "atg": 0.0376
+    },
+    {
+     "player": "Kasperi Kapanen",
+     "team": "EDM",
+     "pos": "F",
+     "toi_min": 19.0,
+     "line": "f2",
+     "pp": "pp1",
+     "sog": 1.82,
+     "pts": 0.57,
+     "goals": 0.23,
+     "ast": 0.34,
+     "hits": 2.13,
+     "blk": 0.38,
+     "atg": 0.2067
     },
     {
      "player": "Vasily Podkolzin",
@@ -9293,43 +9329,28 @@
      "toi_min": 18.9,
      "line": "f1",
      "pp": "pp2",
-     "sog": 2.3,
-     "pts": 0.7,
-     "goals": 0.37,
-     "ast": 0.33,
+     "sog": 2.23,
+     "pts": 0.66,
+     "goals": 0.34,
+     "ast": 0.32,
      "hits": 3.79,
-     "blk": 0.52,
-     "atg": 0.311
+     "blk": 0.54,
+     "atg": 0.2918
     },
     {
-     "player": "Kasperi Kapanen",
-     "team": "EDM",
-     "pos": "F",
-     "toi_min": 18.7,
-     "line": "f2",
-     "pp": "pp1",
-     "sog": 1.86,
-     "pts": 0.61,
-     "goals": 0.25,
-     "ast": 0.36,
-     "hits": 2.14,
-     "blk": 0.39,
-     "atg": 0.2243
-    },
-    {
-     "player": "Conor Timmins",
+     "player": "Jiri Kulich",
      "team": "BUF",
-     "pos": "D",
-     "toi_min": 18.1,
-     "line": "d2",
-     "pp": null,
-     "sog": 1.06,
-     "pts": 0.2,
-     "goals": 0.04,
-     "ast": 0.16,
-     "hits": 0.66,
-     "blk": 2.08,
-     "atg": 0.0435
+     "pos": "F",
+     "toi_min": 18.2,
+     "line": "f1",
+     "pp": "pp1",
+     "sog": 2.21,
+     "pts": 0.62,
+     "goals": 0.29,
+     "ast": 0.33,
+     "hits": 1.57,
+     "blk": 0.55,
+     "atg": 0.2473
     },
     {
      "player": "Jack Quinn",
@@ -9338,13 +9359,13 @@
      "toi_min": 18.1,
      "line": "f2",
      "pp": "pp1",
-     "sog": 2.82,
-     "pts": 0.83,
-     "goals": 0.36,
-     "ast": 0.47,
+     "sog": 2.65,
+     "pts": 0.7,
+     "goals": 0.29,
+     "ast": 0.41,
      "hits": 0.8,
-     "blk": 0.34,
-     "atg": 0.3034
+     "blk": 0.32,
+     "atg": 0.2544
     },
     {
      "player": "Ryan Nugent-Hopkins",
@@ -9353,13 +9374,13 @@
      "toi_min": 18.0,
      "line": "f2",
      "pp": "pp1",
-     "sog": 1.87,
-     "pts": 0.77,
-     "goals": 0.29,
-     "ast": 0.47,
-     "hits": 0.48,
-     "blk": 0.47,
-     "atg": 0.2498
+     "sog": 1.79,
+     "pts": 0.68,
+     "goals": 0.26,
+     "ast": 0.42,
+     "hits": 0.49,
+     "blk": 0.48,
+     "atg": 0.2304
     },
     {
      "player": "Olen Zellweger",
@@ -9368,28 +9389,43 @@
      "toi_min": 16.1,
      "line": "d3",
      "pp": null,
-     "sog": 1.33,
-     "pts": 0.22,
-     "goals": 0.08,
-     "ast": 0.14,
-     "hits": 0.39,
-     "blk": 0.97,
-     "atg": 0.0741
+     "sog": 1.26,
+     "pts": 0.18,
+     "goals": 0.06,
+     "ast": 0.11,
+     "hits": 0.4,
+     "blk": 0.98,
+     "atg": 0.0623
     },
     {
-     "player": "Jiri Kulich",
+     "player": "Ryan McLeod",
      "team": "BUF",
      "pos": "F",
-     "toi_min": 15.5,
-     "line": "f1",
+     "toi_min": 15.9,
+     "line": "f3",
+     "pp": "pp2",
+     "sog": 1.19,
+     "pts": 0.44,
+     "goals": 0.12,
+     "ast": 0.32,
+     "hits": 0.32,
+     "blk": 0.33,
+     "atg": 0.1151
+    },
+    {
+     "player": "Josh Doan",
+     "team": "BUF",
+     "pos": "F",
+     "toi_min": 15.7,
+     "line": "f3",
      "pp": "pp1",
-     "sog": 1.92,
-     "pts": 0.6,
-     "goals": 0.28,
-     "ast": 0.33,
-     "hits": 1.47,
-     "blk": 0.48,
-     "atg": 0.2417
+     "sog": 1.87,
+     "pts": 0.53,
+     "goals": 0.24,
+     "ast": 0.29,
+     "hits": 0.92,
+     "blk": 0.38,
+     "atg": 0.21
     },
     {
      "player": "Peyton Krebs",
@@ -9398,13 +9434,28 @@
      "toi_min": 15.4,
      "line": "f1",
      "pp": null,
-     "sog": 1.26,
-     "pts": 0.6,
-     "goals": 0.15,
-     "ast": 0.45,
+     "sog": 1.18,
+     "pts": 0.51,
+     "goals": 0.13,
+     "ast": 0.38,
      "hits": 2.5,
      "blk": 0.49,
-     "atg": 0.1429
+     "atg": 0.1239
+    },
+    {
+     "player": "Josh Norris",
+     "team": "BUF",
+     "pos": "F",
+     "toi_min": 15.2,
+     "line": "f2",
+     "pp": "pp2",
+     "sog": 1.4,
+     "pts": 0.46,
+     "goals": 0.2,
+     "ast": 0.26,
+     "hits": 1.15,
+     "blk": 0.68,
+     "atg": 0.1837
     },
     {
      "player": "Shakir Mukhamadullin",
@@ -9413,73 +9464,88 @@
      "toi_min": 15.1,
      "line": "d3",
      "pp": null,
-     "sog": 0.84,
-     "pts": 0.12,
+     "sog": 0.81,
+     "pts": 0.11,
      "goals": 0.03,
      "ast": 0.08,
      "hits": 0.78,
-     "blk": 1.05,
-     "atg": 0.0343
+     "blk": 1.06,
+     "atg": 0.0306
     },
     {
-     "player": "Josh Doan",
+     "player": "Konsta Helenius",
      "team": "BUF",
      "pos": "F",
-     "toi_min": 14.8,
-     "line": "f3",
-     "pp": "pp1",
-     "sog": 1.84,
-     "pts": 0.6,
-     "goals": 0.26,
-     "ast": 0.34,
-     "hits": 0.92,
-     "blk": 0.37,
-     "atg": 0.2272
-    },
-    {
-     "player": "Ryan McLeod",
-     "team": "BUF",
-     "pos": "F",
-     "toi_min": 14.4,
-     "line": "f3",
+     "toi_min": 15.1,
+     "line": "f2",
      "pp": "pp2",
-     "sog": 1.12,
-     "pts": 0.43,
-     "goals": 0.12,
-     "ast": 0.31,
-     "hits": 0.29,
-     "blk": 0.33,
-     "atg": 0.1169
+     "sog": 1.62,
+     "pts": 0.46,
+     "goals": 0.17,
+     "ast": 0.29,
+     "hits": 1.28,
+     "blk": 0.41,
+     "atg": 0.1562
     },
     {
-     "player": "Josh Norris",
-     "team": "BUF",
+     "player": "Jake Walman",
+     "team": "EDM",
+     "pos": "D",
+     "toi_min": 13.9,
+     "line": null,
+     "pp": null,
+     "sog": 1.2,
+     "pts": 0.15,
+     "goals": 0.05,
+     "ast": 0.1,
+     "hits": 0.28,
+     "blk": 1.3,
+     "atg": 0.0495
+    },
+    {
+     "player": "Colton Dach",
+     "team": "EDM",
      "pos": "F",
      "toi_min": 13.8,
      "line": "f2",
-     "pp": "pp2",
-     "sog": 1.32,
-     "pts": 0.47,
-     "goals": 0.21,
-     "ast": 0.26,
-     "hits": 1.05,
-     "blk": 0.64,
-     "atg": 0.1924
+     "pp": null,
+     "sog": 1.51,
+     "pts": 0.27,
+     "goals": 0.14,
+     "ast": 0.12,
+     "hits": 3.95,
+     "blk": 0.49,
+     "atg": 0.1326
     },
     {
-     "player": "Jason Dickinson",
+     "player": "Jason Zucker",
+     "team": "BUF",
+     "pos": "F",
+     "toi_min": 13.1,
+     "line": "f3",
+     "pp": "pp2",
+     "sog": 1.58,
+     "pts": 0.4,
+     "goals": 0.2,
+     "ast": 0.2,
+     "hits": 0.88,
+     "blk": 0.33,
+     "atg": 0.1819
+    },
+    {
+     "player": "Mathieu Joseph",
      "team": "EDM",
      "pos": "F",
      "toi_min": 12.9,
      "line": "f3",
      "pp": null,
-     "sog": 1.14,
-     "pts": 0.26,
+     "sog": 0.98,
+     "pts": 0.27,
      "goals": 0.11,
-     "ast": 0.15,
-     "hits": 1.49,
-     "blk": 0.71,
-     "atg": 0.1063
+     "ast": 0.17,
+     "hits": 2.7,
+     "blk": 0.61,
+     "atg": 0.1022
     },
     {
      "player": "Ty Emberson",
@@ -9488,73 +9554,28 @@
      "toi_min": 12.7,
      "line": "d3",
      "pp": null,
-     "sog": 0.69,
-     "pts": 0.11,
+     "sog": 0.67,
+     "pts": 0.1,
      "goals": 0.02,
-     "ast": 0.09,
-     "hits": 1.39,
-     "blk": 0.93,
-     "atg": 0.0203
-    },
-    {
-     "player": "Zach Metsa",
-     "team": "BUF",
-     "pos": "D",
-     "toi_min": 12.3,
-     "line": "d3",
-     "pp": null,
-     "sog": 0.72,
-     "pts": 0.15,
-     "goals": 0.04,
-     "ast": 0.12,
-     "hits": 0.24,
-     "blk": 0.82,
-     "atg": 0.0357
-    },
-    {
-     "player": "Jason Zucker",
-     "team": "BUF",
-     "pos": "F",
-     "toi_min": 12.2,
-     "line": "f3",
-     "pp": "pp2",
-     "sog": 1.56,
-     "pts": 0.44,
-     "goals": 0.22,
-     "ast": 0.21,
-     "hits": 0.85,
-     "blk": 0.31,
-     "atg": 0.2005
-    },
-    {
-     "player": "Mathieu Joseph",
-     "team": "EDM",
-     "pos": "F",
-     "toi_min": 12.1,
-     "line": "f3",
-     "pp": null,
-     "sog": 0.95,
-     "pts": 0.28,
-     "goals": 0.11,
-     "ast": 0.17,
-     "hits": 2.51,
-     "blk": 0.58,
-     "atg": 0.1047
+     "ast": 0.08,
+     "hits": 1.38,
+     "blk": 0.95,
+     "atg": 0.0202
     },
     {
      "player": "Alex Formenton",
      "team": "EDM",
      "pos": "F",
-     "toi_min": 11.7,
+     "toi_min": 12.5,
      "line": "f3",
      "pp": null,
-     "sog": 1.03,
+     "sog": 1.06,
      "pts": 0.23,
      "goals": 0.12,
      "ast": 0.11,
-     "hits": 2.4,
-     "blk": 0.42,
-     "atg": 0.1088
+     "hits": 2.62,
+     "blk": 0.45,
+     "atg": 0.1091
     },
     {
      "player": "Beck Malenstyn",
@@ -9563,43 +9584,73 @@
      "toi_min": 11.3,
      "line": "f4",
      "pp": null,
-     "sog": 0.87,
-     "pts": 0.19,
-     "goals": 0.09,
-     "ast": 0.1,
+     "sog": 0.81,
+     "pts": 0.16,
+     "goals": 0.07,
+     "ast": 0.08,
      "hits": 3.07,
-     "blk": 0.79,
-     "atg": 0.0853
+     "blk": 0.78,
+     "atg": 0.0715
+    },
+    {
+     "player": "Louis Crevier",
+     "team": "BUF",
+     "pos": "D",
+     "toi_min": 10.9,
+     "line": "d3",
+     "pp": null,
+     "sog": 0.82,
+     "pts": 0.12,
+     "goals": 0.03,
+     "ast": 0.09,
+     "hits": 1.13,
+     "blk": 0.76,
+     "atg": 0.0278
     },
     {
      "player": "Trent Frederic",
      "team": "EDM",
      "pos": "F",
-     "toi_min": 9.4,
+     "toi_min": 10.6,
      "line": "f4",
      "pp": "pp2",
-     "sog": 1.02,
-     "pts": 0.19,
-     "goals": 0.11,
-     "ast": 0.08,
-     "hits": 2.51,
-     "blk": 0.25,
-     "atg": 0.1055
+     "sog": 1.17,
+     "pts": 0.23,
+     "goals": 0.14,
+     "ast": 0.09,
+     "hits": 2.61,
+     "blk": 0.26,
+     "atg": 0.128
     },
     {
      "player": "Owen Michaels",
      "team": "EDM",
      "pos": "F",
-     "toi_min": 9.3,
-     "line": "f4",
+     "toi_min": 10.1,
+     "line": "f3",
      "pp": null,
-     "sog": 0.79,
-     "pts": 0.16,
+     "sog": 0.83,
+     "pts": 0.17,
      "goals": 0.07,
-     "ast": 0.09,
-     "hits": 0.97,
-     "blk": 0.45,
-     "atg": 0.0679
+     "ast": 0.1,
+     "hits": 1.05,
+     "blk": 0.49,
+     "atg": 0.0691
+    },
+    {
+     "player": "Isaac Howard",
+     "team": "EDM",
+     "pos": "F",
+     "toi_min": 9.8,
+     "line": "f4",
+     "pp": "pp2",
+     "sog": 1.22,
+     "pts": 0.27,
+     "goals": 0.13,
+     "ast": 0.14,
+     "hits": 0.47,
+     "blk": 0.22,
+     "atg": 0.1235
     },
     {
      "player": "Justin Danforth",
@@ -9608,13 +9659,13 @@
      "toi_min": 9.2,
      "line": "f4",
      "pp": null,
-     "sog": 0.81,
-     "pts": 0.21,
-     "goals": 0.1,
-     "ast": 0.11,
+     "sog": 0.78,
+     "pts": 0.18,
+     "goals": 0.08,
+     "ast": 0.1,
      "hits": 0.88,
      "blk": 0.38,
-     "atg": 0.0905
+     "atg": 0.0778
     },
     {
      "player": "Sam Carrick",
@@ -9623,43 +9674,13 @@
      "toi_min": 8.9,
      "line": "f4",
      "pp": null,
-     "sog": 0.93,
-     "pts": 0.21,
-     "goals": 0.09,
-     "ast": 0.12,
+     "sog": 0.88,
+     "pts": 0.18,
+     "goals": 0.08,
+     "ast": 0.1,
      "hits": 1.46,
      "blk": 0.33,
-     "atg": 0.0852
-    },
-    {
-     "player": "Isaac Howard",
-     "team": "EDM",
-     "pos": "F",
-     "toi_min": 8.7,
-     "line": "f2",
-     "pp": "pp2",
-     "sog": 1.06,
-     "pts": 0.25,
-     "goals": 0.11,
-     "ast": 0.14,
-     "hits": 0.46,
-     "blk": 0.21,
-     "atg": 0.107
-    },
-    {
-     "player": "Max Jones",
-     "team": "EDM",
-     "pos": "F",
-     "toi_min": 7.4,
-     "line": "f4",
-     "pp": null,
-     "sog": 0.81,
-     "pts": 0.15,
-     "goals": 0.08,
-     "ast": 0.07,
-     "hits": 2.03,
-     "blk": 0.22,
-     "atg": 0.0769
+     "atg": 0.0804
     }
    ]
   },
@@ -10347,7 +10368,7 @@
     "side": "DAL",
     "p": 0.6411,
     "p_raw": 0.6411,
-    "price": -200.0,
+    "price": -205.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -12104,7 +12125,7 @@
     "side": "MIN",
     "p": 0.5853,
     "p_raw": 0.5853,
-    "price": -162.0,
+    "price": -150.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -13557,7 +13578,7 @@
     "side": "VGK",
     "p": 0.5035,
     "p_raw": 0.5035,
-    "price": -122.0,
+    "price": -125.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -14569,6 +14590,500 @@
       "Listed at fanduel at -670 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ NYI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-atgx1",
+   "kind": "atgx1",
+   "title": "Anytime scorer single",
+   "chance": 0.3984,
+   "miss": 0.6016,
+   "book_price": 105,
+   "games": [
+    "BUF @ EDM"
+   ],
+   "how_chosen": "the 1 most likely anytime scorers on the board, one per game, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-02T01:00:00Z",
+   "includes_early": [],
+   "legs": [
+    {
+     "label": "Leon Draisaitl anytime goal scorer",
+     "market": "goals",
+     "team": "EDM",
+     "prob": 0.3984,
+     "price": 105.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.50 goals in 22.3 minutes: 17.8 even strength, 3.7 power play, PP1, 0.8 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "EDM expected goals 2.73 before empty net and overtime (1.03 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
+      "His share: 0.87 expected goals and 1.78 assists per 60 at even strength, 2.65 and 4.22 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 1.16 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 1, 1, 0, 1, 1, 0, 1, 2, 0, 0)",
+      "Hit in 39.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 39.2% raw reads 39.8% (this market's graded legs hit over the model's call)",
+      "Listed at fanduel at +105 for this rung; the price is not an input to the pick"
+     ],
+     "game": "BUF @ EDM"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-ptsx1",
+   "kind": "ptsx1",
+   "title": "Points & assists single",
+   "chance": 0.72455,
+   "miss": 0.27545,
+   "book_price": -720,
+   "games": [
+    "BUF @ EDM"
+   ],
+   "how_chosen": "the 1 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-02T01:00:00Z",
+   "includes_early": [],
+   "legs": [
+    {
+     "label": "Connor McDavid 1+ points",
+     "market": "pts",
+     "team": "EDM",
+     "prob": 0.7246,
+     "price": -720.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.32 points in 23.4 minutes: 17.9 even strength, 3.7 power play, PP1, 1.8 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "EDM expected goals 2.73 before empty net and overtime (1.03 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
+      "His share: 0.94 expected goals and 1.88 assists per 60 at even strength, 2.21 and 8.48 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 1, 1, 2, 0, 2, 3, 1, 1)",
+      "Hit in 72.5% of 20,000 simulated games",
+      "Listed at fanduel at -720 for this rung; the price is not an input to the pick"
+     ],
+     "game": "BUF @ EDM"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-atgx2",
+   "kind": "atgx2",
+   "title": "Anytime scorer double",
+   "chance": 0.15193,
+   "miss": 0.84807,
+   "book_price": 402,
+   "games": [
+    "BUF @ EDM",
+    "DAL @ SEA"
+   ],
+   "how_chosen": "the 2 most likely anytime scorers on the board, one per game, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-02T01:00:00Z",
+   "includes_early": [
+    "DAL @ SEA"
+   ],
+   "legs": [
+    {
+     "label": "Leon Draisaitl anytime goal scorer",
+     "market": "goals",
+     "team": "EDM",
+     "prob": 0.3984,
+     "price": 105.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.50 goals in 22.3 minutes: 17.8 even strength, 3.7 power play, PP1, 0.8 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "EDM expected goals 2.73 before empty net and overtime (1.03 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
+      "His share: 0.87 expected goals and 1.78 assists per 60 at even strength, 2.65 and 4.22 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 1.16 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 1, 1, 0, 1, 1, 0, 1, 2, 0, 0)",
+      "Hit in 39.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 39.2% raw reads 39.8% (this market's graded legs hit over the model's call)",
+      "Listed at fanduel at +105 for this rung; the price is not an input to the pick"
+     ],
+     "game": "BUF @ EDM"
+    },
+    {
+     "label": "Jason Robertson anytime goal scorer",
+     "market": "goals",
+     "team": "DAL",
+     "prob": 0.3814,
+     "price": 145.0,
+     "book": "fanduel",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.47 goals in 19.6 minutes: 16.4 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "DAL expected goals 3.08 before empty net and overtime (0.90 of it on the power play), against Joey Daccord (GSAx -0.09 per 60)",
+      "His share: 1.00 expected goals and 1.37 assists per 60 at even strength, 2.25 and 4.31 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.08 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 245s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 2, 2, 0, 0, 0, 0, 1, 0, 0, 1)",
+      "Hit in 37.5% of 20,000 simulated games",
+      "Calibrated from graded legs: 37.5% raw reads 38.1% (this market's graded legs hit over the model's call)",
+      "Listed at fanduel at +145 for this rung; the price is not an input to the pick"
+     ],
+     "game": "DAL @ SEA"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-atgx3",
+   "kind": "atgx3",
+   "title": "Anytime scorer triple",
+   "chance": 0.05367,
+   "miss": 0.94633,
+   "book_price": 904,
+   "games": [
+    "BUF @ EDM",
+    "DAL @ SEA",
+    "MIN @ ANA"
+   ],
+   "how_chosen": "the 3 most likely anytime scorers on the board, one per game, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-02T01:00:00Z",
+   "includes_early": [
+    "DAL @ SEA",
+    "MIN @ ANA"
+   ],
+   "legs": [
+    {
+     "label": "Leon Draisaitl anytime goal scorer",
+     "market": "goals",
+     "team": "EDM",
+     "prob": 0.3984,
+     "price": 105.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.50 goals in 22.3 minutes: 17.8 even strength, 3.7 power play, PP1, 0.8 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "EDM expected goals 2.73 before empty net and overtime (1.03 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
+      "His share: 0.87 expected goals and 1.78 assists per 60 at even strength, 2.65 and 4.22 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 1.16 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 1, 1, 0, 1, 1, 0, 1, 2, 0, 0)",
+      "Hit in 39.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 39.2% raw reads 39.8% (this market's graded legs hit over the model's call)",
+      "Listed at fanduel at +105 for this rung; the price is not an input to the pick"
+     ],
+     "game": "BUF @ EDM"
+    },
+    {
+     "label": "Jason Robertson anytime goal scorer",
+     "market": "goals",
+     "team": "DAL",
+     "prob": 0.3814,
+     "price": 145.0,
+     "book": "fanduel",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.47 goals in 19.6 minutes: 16.4 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "DAL expected goals 3.08 before empty net and overtime (0.90 of it on the power play), against Joey Daccord (GSAx -0.09 per 60)",
+      "His share: 1.00 expected goals and 1.37 assists per 60 at even strength, 2.25 and 4.31 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.08 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 245s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 2, 2, 0, 0, 0, 0, 1, 0, 0, 1)",
+      "Hit in 37.5% of 20,000 simulated games",
+      "Calibrated from graded legs: 37.5% raw reads 38.1% (this market's graded legs hit over the model's call)",
+      "Listed at fanduel at +145 for this rung; the price is not an input to the pick"
+     ],
+     "game": "DAL @ SEA"
+    },
+    {
+     "label": "Kirill Kaprizov anytime goal scorer",
+     "market": "goals",
+     "team": "MIN",
+     "prob": 0.3533,
+     "price": 100.0,
+     "book": "fanduel",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.43 goals in 21.8 minutes: 17.5 even strength, 4.2 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+      "MIN expected goals 2.77 before empty net and overtime (0.52 of it on the power play), against Laurent Brossoit (too few starts to rate, priced as league average)",
+      "His share: 1.01 expected goals and 2.04 assists per 60 at even strength, 2.67 and 2.82 on the power play; on the ice for 3.4 team expected goals per 60",
+      "Finishing 1.06 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 0, 0, 1)",
+      "Hit in 34.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 34.7% raw reads 35.3% (this market's graded legs hit over the model's call)",
+      "Listed at fanduel at +100 for this rung; the price is not an input to the pick"
+     ],
+     "game": "MIN @ ANA"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-ptsx2",
+   "kind": "ptsx2",
+   "title": "Points & assists double",
+   "chance": 0.48809,
+   "miss": 0.51191,
+   "book_price": -183,
+   "games": [
+    "BUF @ EDM",
+    "DAL @ SEA"
+   ],
+   "how_chosen": "the 2 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-02T01:00:00Z",
+   "includes_early": [
+    "DAL @ SEA"
+   ],
+   "legs": [
+    {
+     "label": "Connor McDavid 1+ points",
+     "market": "pts",
+     "team": "EDM",
+     "prob": 0.7246,
+     "price": -720.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.32 points in 23.4 minutes: 17.9 even strength, 3.7 power play, PP1, 1.8 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "EDM expected goals 2.73 before empty net and overtime (1.03 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
+      "His share: 0.94 expected goals and 1.88 assists per 60 at even strength, 2.21 and 8.48 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 1, 1, 2, 0, 2, 3, 1, 1)",
+      "Hit in 72.5% of 20,000 simulated games",
+      "Listed at fanduel at -720 for this rung; the price is not an input to the pick"
+     ],
+     "game": "BUF @ EDM"
+    },
+    {
+     "label": "Jason Robertson 1+ points",
+     "market": "pts",
+     "team": "DAL",
+     "prob": 0.6736,
+     "price": -280.0,
+     "book": "fanduel",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.10 points in 19.6 minutes: 16.4 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "DAL expected goals 3.08 before empty net and overtime (0.90 of it on the power play), against Joey Daccord (GSAx -0.09 per 60)",
+      "His share: 1.00 expected goals and 1.37 assists per 60 at even strength, 2.25 and 4.31 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 245s team PP, plus part of his surplus",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 4, 3, 0, 0, 2, 2, 2, 0, 1, 1)",
+      "Hit in 67.4% of 20,000 simulated games",
+      "Listed at fanduel at -280 for this rung; the price is not an input to the pick"
+     ],
+     "game": "DAL @ SEA"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-ptsx3",
+   "kind": "ptsx3",
+   "title": "Points & assists triple",
+   "chance": 0.32307,
+   "miss": 0.67693,
+   "book_price": -117,
+   "games": [
+    "BUF @ EDM",
+    "DAL @ SEA",
+    "MIN @ ANA"
+   ],
+   "how_chosen": "the 3 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-02T01:00:00Z",
+   "includes_early": [
+    "DAL @ SEA",
+    "MIN @ ANA"
+   ],
+   "legs": [
+    {
+     "label": "Connor McDavid 1+ points",
+     "market": "pts",
+     "team": "EDM",
+     "prob": 0.7246,
+     "price": -720.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.32 points in 23.4 minutes: 17.9 even strength, 3.7 power play, PP1, 1.8 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "EDM expected goals 2.73 before empty net and overtime (1.03 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
+      "His share: 0.94 expected goals and 1.88 assists per 60 at even strength, 2.21 and 8.48 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 1, 1, 2, 0, 2, 3, 1, 1)",
+      "Hit in 72.5% of 20,000 simulated games",
+      "Listed at fanduel at -720 for this rung; the price is not an input to the pick"
+     ],
+     "game": "BUF @ EDM"
+    },
+    {
+     "label": "Jason Robertson 1+ points",
+     "market": "pts",
+     "team": "DAL",
+     "prob": 0.6736,
+     "price": -280.0,
+     "book": "fanduel",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.10 points in 19.6 minutes: 16.4 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "DAL expected goals 3.08 before empty net and overtime (0.90 of it on the power play), against Joey Daccord (GSAx -0.09 per 60)",
+      "His share: 1.00 expected goals and 1.37 assists per 60 at even strength, 2.25 and 4.31 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 245s team PP, plus part of his surplus",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 4, 3, 0, 0, 2, 2, 2, 0, 1, 1)",
+      "Hit in 67.4% of 20,000 simulated games",
+      "Listed at fanduel at -280 for this rung; the price is not an input to the pick"
+     ],
+     "game": "DAL @ SEA"
+    },
+    {
+     "label": "Kirill Kaprizov 1+ points",
+     "market": "pts",
+     "team": "MIN",
+     "prob": 0.6619,
+     "price": -500.0,
+     "book": "fanduel",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.08 points in 21.8 minutes: 17.5 even strength, 4.2 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+      "MIN expected goals 2.77 before empty net and overtime (0.52 of it on the power play), against Laurent Brossoit (too few starts to rate, priced as league average)",
+      "His share: 1.01 expected goals and 2.04 assists per 60 at even strength, 2.67 and 2.82 on the power play; on the ice for 3.4 team expected goals per 60",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 0, 0, 0, 4, 2, 3, 3, 2, 3, 1)",
+      "Hit in 66.2% of 20,000 simulated games",
+      "Listed at fanduel at -500 for this rung; the price is not an input to the pick"
+     ],
+     "game": "MIN @ ANA"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-ptsx4",
+   "kind": "ptsx4",
+   "title": "Points & assists quadruple",
+   "chance": 0.20009,
+   "miss": 0.79991,
+   "book_price": 148,
+   "games": [
+    "BUF @ EDM",
+    "DAL @ SEA",
+    "MIN @ ANA",
+    "VGK @ LAK"
+   ],
+   "how_chosen": "the 4 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-02T01:00:00Z",
+   "includes_early": [
+    "DAL @ SEA",
+    "MIN @ ANA",
+    "VGK @ LAK"
+   ],
+   "legs": [
+    {
+     "label": "Connor McDavid 1+ points",
+     "market": "pts",
+     "team": "EDM",
+     "prob": 0.7246,
+     "price": -720.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.32 points in 23.4 minutes: 17.9 even strength, 3.7 power play, PP1, 1.8 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "EDM expected goals 2.73 before empty net and overtime (1.03 of it on the power play), against Colten Ellis (GSAx -0.01 per 60)",
+      "His share: 0.94 expected goals and 1.88 assists per 60 at even strength, 2.21 and 8.48 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 308s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 1, 1, 2, 0, 2, 3, 1, 1)",
+      "Hit in 72.5% of 20,000 simulated games",
+      "Listed at fanduel at -720 for this rung; the price is not an input to the pick"
+     ],
+     "game": "BUF @ EDM"
+    },
+    {
+     "label": "Jason Robertson 1+ points",
+     "market": "pts",
+     "team": "DAL",
+     "prob": 0.6736,
+     "price": -280.0,
+     "book": "fanduel",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.10 points in 19.6 minutes: 16.4 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "DAL expected goals 3.08 before empty net and overtime (0.90 of it on the power play), against Joey Daccord (GSAx -0.09 per 60)",
+      "His share: 1.00 expected goals and 1.37 assists per 60 at even strength, 2.25 and 4.31 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 245s team PP, plus part of his surplus",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 4, 3, 0, 0, 2, 2, 2, 0, 1, 1)",
+      "Hit in 67.4% of 20,000 simulated games",
+      "Listed at fanduel at -280 for this rung; the price is not an input to the pick"
+     ],
+     "game": "DAL @ SEA"
+    },
+    {
+     "label": "Kirill Kaprizov 1+ points",
+     "market": "pts",
+     "team": "MIN",
+     "prob": 0.6619,
+     "price": -500.0,
+     "book": "fanduel",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.08 points in 21.8 minutes: 17.5 even strength, 4.2 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+      "MIN expected goals 2.77 before empty net and overtime (0.52 of it on the power play), against Laurent Brossoit (too few starts to rate, priced as league average)",
+      "His share: 1.01 expected goals and 2.04 assists per 60 at even strength, 2.67 and 2.82 on the power play; on the ice for 3.4 team expected goals per 60",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 0, 0, 0, 4, 2, 3, 3, 2, 3, 1)",
+      "Hit in 66.2% of 20,000 simulated games",
+      "Listed at fanduel at -500 for this rung; the price is not an input to the pick"
+     ],
+     "game": "MIN @ ANA"
+    },
+    {
+     "label": "Jack Eichel 1+ points",
+     "market": "pts",
+     "team": "VGK",
+     "prob": 0.6193,
+     "price": -295.0,
+     "book": "fanduel",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.96 points in 20.7 minutes: 15.6 even strength, 3.7 power play, PP1, 1.4 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
+      "VGK expected goals 2.67 before empty net and overtime (0.68 of it on the power play), against Darcy Kuemper (GSAx -0.13 per 60)",
+      "His share: 0.84 expected goals and 1.42 assists per 60 at even strength, 1.17 and 6.22 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 304s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 3, 1, 2, 2, 1, 1, 1, 0, 2, 1)",
+      "Hit in 61.9% of 20,000 simulated games",
+      "Listed at fanduel at -295 for this rung; the price is not an input to the pick"
+     ],
+     "game": "VGK @ LAK"
     }
    ]
   }

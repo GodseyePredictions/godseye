@@ -216,6 +216,7 @@ tickets:
   multi:                          # owner, 24 November 2026: one 2-game slip, one 3-game slip, one lotto ticket
     games: [2, 3]
     legs_per_game: 3
+    points_min_prob: 0.60         # owner, 1 December 2026: a 1+ point or 1+ assist leg on the points & assists single-to-quadruple needs this
     lotto_min_decimal: 51.0       # +5000 or longer, on the book's leg prices multiplied (odds keep a slip in its range; they never pick a leg)
     lotto_max_decimal: 151.0      # ... and not so long it is a throwaway
     lotto_leg_prob: [0.33, 0.60]  # each lotto leg's own chance: real longshot rungs, not floor rungs

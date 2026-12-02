@@ -766,3 +766,27 @@ def test_the_metered_odds_feed_is_reused_between_refreshes(cfg):
     assert not api_pull_due("2026-12-01T20:57:29+00:00", now, 43200)               # two hours old: reused
     assert api_pull_due("2026-12-01T10:59:59+00:00", now, 43200)                   # older than the window: asked again
     assert api_pull_due("2026-12-01T20:57:29+00:00", now, 0)                       # no window set: always asked
+
+
+def test_scorer_and_points_single_to_quadruple(world):
+    """Owner, 1 December: an anytime-scorer and a points & assists single, double, triple and quadruple, one player per game,
+    ordered by the model's chance alone; nothing under the chance bar except the scorer quadruple as the day's longshot."""
+    S, PS, cfg = world["S"], world["PS"], world["cfg"]
+    cfg = {**cfg, "tickets": {**cfg["tickets"], "atg_min_prob": 0.05, "multi": {**cfg["tickets"]["multi"], "points_min_prob": 0.3}}}
+    out = tickets.build(PS, S, open_gates(), {}, [], {**game_sim.summary(S, cfg), "blowout_flag": False}, [], cfg)
+    games = [{"game_id": i, "label": f"G{i}", "legs": out["legs"], "multi_part": out["multi_part"], "gates_ok": i != 4} for i in range(5)]
+    pp = tickets.player_parlays(games, cfg, longshot_quad=True)
+    by = {t["kind"]: t for t in pp}
+    assert {"atgx1", "atgx2", "ptsx1", "ptsx2"} <= set(by)
+    for k, t in by.items():
+        n = int(k[-1])
+        assert len(t["legs"]) == n and len(set(t["game_ids"])) == n and 4 not in t["game_ids"]          # one player per game; a gated game is out
+        chance = 1.0
+        for l in t["legs"]:
+            chance *= l["prob"]
+        assert t["chance"] == pytest.approx(chance, abs=1e-4)                                            # games are independent
+        assert all(l["market"] == "goals" for l in t["legs"]) if k.startswith("atg") else all(l["market"] in ("pts", "ast") for l in t["legs"])
+        assert t["chance"] >= cfg["tickets"]["min_chance"] or (k == "atgx4" and t.get("longshot"))
+    assert by["atgx1"]["legs"][0]["prob"] == max(l["prob"] for l in by["atgx2"]["legs"])               # the most likely first
+    strict = tickets.player_parlays(games, cfg)
+    assert all(t["chance"] >= cfg["tickets"]["min_chance"] for t in strict)

@@ -394,6 +394,39 @@ def multi_game(games: list, cfg) -> list:
     return out
 
 
+def player_parlays(games: list, cfg, longshot_quad: bool = False) -> list:
+    """Owner, 1 December 2026: an anytime-scorer single, double, triple and quadruple, and the same four from points
+    and assists. One player per game, so the games are independent; players are ordered by the model's chance alone.
+    Scorers: each game's most likely listed anytime scorer at `atg_min_prob`. Points and assists: each game's most
+    likely listed 1+ point or 1+ assist leg at `multi.points_min_prob`. Weak matchups stay off; the price only has to be
+    listed and no shorter than the leg price floor."""
+    c, m = cfg["tickets"], cfg["tickets"]["multi"]
+    out = []
+    for kind, name, markets, bar in (("atg", "Anytime scorer", ("goals",), c["atg_min_prob"]), ("pts", "Points & assists", ("pts", "ast"), m["points_min_prob"])):
+        best = []
+        for g in games:
+            if not g.get("gates_ok"):
+                continue
+            cands = [l for l in g["legs"] if l["market"] in markets and l.get("rung") == 1 and l.get("matchup") != "weak" and l["p"] >= bar
+                     and (l.get("price") is not None or not cfg["gates"].get("require_book_rung"))
+                     and (l.get("price") is None or l["price"] >= c.get("leg_price_floor", -1e9))]
+            if cands:
+                l = max(cands, key=lambda l: l["p"])
+                best.append((g, {**l, "label": f"{l['player']} anytime goal scorer"} if kind == "atg" else l))
+        best.sort(key=lambda x: -x[1]["p"])
+        for n, word in ((1, "single"), (2, "double"), (3, "triple"), (4, "quadruple")):
+            if len(best) >= n:
+                t = _multi_ticket(f"{kind}x{n}", f"{name} {word}", [(g, [l]) for g, l in best[:n]],
+                                  {"how_chosen": f"the {n} most likely {'anytime scorers' if kind == 'atg' else '1+ point or 1+ assist legs'} on the board, one per game, by the model's chance alone"})
+                if issuable(t, cfg):
+                    out.append(t)
+                elif longshot_quad and kind == "atg" and n == 4:
+                    # the owner asked for a scorer quadruple; under the chance bar it is the day's one labelled longshot,
+                    # so it is issued only when no lotto ticket is (slate.py passes longshot_quad)
+                    out.append({**t, "title": f"{name} {word} · lotto", "longshot": True})
+    return out
+
+
 def _decimal(price) -> float:
     return 1 + price / 100 if price > 0 else 1 + 100 / -price
 
