@@ -1,0 +1,933 @@
+{
+ "tune_seasons": [
+  2023,
+  2024
+ ],
+ "test_seasons": [
+  2025,
+  2026
+ ],
+ "markets": {
+  "shots": {
+   "size": 20.0,
+   "all_leagues": {
+    "legs": 206668,
+    "table": [
+     {
+      "band": "0% to 10%",
+      "legs": 93534,
+      "model": 0.0249,
+      "hit": 0.0259
+     },
+     {
+      "band": "10% to 20%",
+      "legs": 24783,
+      "model": 0.146,
+      "hit": 0.1411
+     },
+     {
+      "band": "20% to 30%",
+      "legs": 17882,
+      "model": 0.2487,
+      "hit": 0.2377
+     },
+     {
+      "band": "30% to 40%",
+      "legs": 15949,
+      "model": 0.3491,
+      "hit": 0.3333
+     },
+     {
+      "band": "40% to 50%",
+      "legs": 14439,
+      "model": 0.449,
+      "hit": 0.4332
+     },
+     {
+      "band": "50% to 60%",
+      "legs": 12365,
+      "model": 0.5486,
+      "hit": 0.5304
+     },
+     {
+      "band": "60% to 70%",
+      "legs": 9800,
+      "model": 0.6475,
+      "hit": 0.633
+     },
+     {
+      "band": "70% to 80%",
+      "legs": 8104,
+      "model": 0.7494,
+      "hit": 0.7382
+     },
+     {
+      "band": "80% to 90%",
+      "legs": 7690,
+      "model": 0.8478,
+      "hit": 0.839
+     },
+     {
+      "band": "90% to 100%",
+      "legs": 2122,
+      "model": 0.9259,
+      "hit": 0.9241
+     }
+    ],
+    "floor": {
+     "floor": 0.7,
+     "legs": 17916,
+     "model": 0.8125,
+     "hit": 0.8035,
+     "gap": -0.0091
+    }
+   },
+   "by_rung": {
+    "1+": {
+     "floor": 0.7,
+     "legs": 15840,
+     "model": 0.8191,
+     "hit": 0.8091,
+     "gap": -0.01,
+     "base_rate": 0.5168
+    },
+    "2+": {
+     "floor": 0.7,
+     "legs": 1957,
+     "model": 0.7636,
+     "hit": 0.7588,
+     "gap": -0.0048,
+     "base_rate": 0.2568
+    },
+    "3+": {
+     "floor": 0.7,
+     "legs": 116,
+     "model": 0.7472,
+     "hit": 0.7845,
+     "gap": 0.0373,
+     "base_rate": 0.1202
+    },
+    "4+": {
+     "floor": 0.7,
+     "legs": 3,
+     "model": 0.7351,
+     "hit": 1.0,
+     "gap": 0.2649,
+     "base_rate": 0.0526
+    }
+   },
+   "by_league": {
+    "epl": {
+     "floor": 0.7,
+     "legs": 3935,
+     "model": 0.8124,
+     "hit": 0.8066,
+     "gap": -0.0058
+    },
+    "laliga": {
+     "floor": 0.7,
+     "legs": 3882,
+     "model": 0.8132,
+     "hit": 0.8094,
+     "gap": -0.0038
+    },
+    "bundesliga": {
+     "floor": 0.7,
+     "legs": 3371,
+     "model": 0.816,
+     "hit": 0.806,
+     "gap": -0.01
+    },
+    "seriea": {
+     "floor": 0.7,
+     "legs": 3766,
+     "model": 0.8112,
+     "hit": 0.804,
+     "gap": -0.0072
+    },
+    "ligue1": {
+     "floor": 0.7,
+     "legs": 2962,
+     "model": 0.8096,
+     "hit": 0.788,
+     "gap": -0.0216
+    }
+   }
+  },
+  "sot": {
+   "size": 40.0,
+   "all_leagues": {
+    "legs": 155001,
+    "table": [
+     {
+      "band": "0% to 10%",
+      "legs": 99653,
+      "model": 0.0196,
+      "hit": 0.0194
+     },
+     {
+      "band": "10% to 20%",
+      "legs": 23071,
+      "model": 0.1463,
+      "hit": 0.1433
+     },
+     {
+      "band": "20% to 30%",
+      "legs": 12895,
+      "model": 0.2432,
+      "hit": 0.2287
+     },
+     {
+      "band": "30% to 40%",
+      "legs": 6731,
+      "model": 0.346,
+      "hit": 0.3375
+     },
+     {
+      "band": "40% to 50%",
+      "legs": 5285,
+      "model": 0.4492,
+      "hit": 0.449
+     },
+     {
+      "band": "50% to 60%",
+      "legs": 4384,
+      "model": 0.5474,
+      "hit": 0.5178
+     },
+     {
+      "band": "60% to 70%",
+      "legs": 2279,
+      "model": 0.6419,
+      "hit": 0.6323
+     },
+     {
+      "band": "70% to 80%",
+      "legs": 610,
+      "model": 0.7378,
+      "hit": 0.7262
+     },
+     {
+      "band": "80% to 90%",
+      "legs": 91,
+      "model": 0.8346,
+      "hit": 0.8571
+     },
+     {
+      "band": "90% to 100%",
+      "legs": 2,
+      "model": 0.9105,
+      "hit": 1.0
+     }
+    ],
+    "floor": {
+     "floor": 0.7,
+     "legs": 703,
+     "model": 0.7508,
+     "hit": 0.744,
+     "gap": -0.0069
+    }
+   },
+   "by_rung": {
+    "1+": {
+     "floor": 0.7,
+     "legs": 702,
+     "model": 0.7509,
+     "hit": 0.7436,
+     "gap": -0.0073,
+     "base_rate": 0.2515
+    },
+    "2+": {
+     "floor": 0.7,
+     "legs": 1,
+     "model": 0.7381,
+     "hit": 1.0,
+     "gap": 0.2619,
+     "base_rate": 0.0635
+    },
+    "3+": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null,
+     "base_rate": 0.0154
+    }
+   },
+   "by_league": {
+    "epl": {
+     "floor": 0.7,
+     "legs": 138,
+     "model": 0.7456,
+     "hit": 0.6957,
+     "gap": -0.05
+    },
+    "laliga": {
+     "floor": 0.7,
+     "legs": 188,
+     "model": 0.7618,
+     "hit": 0.7606,
+     "gap": -0.0011
+    },
+    "bundesliga": {
+     "floor": 0.7,
+     "legs": 168,
+     "model": 0.7563,
+     "hit": 0.7619,
+     "gap": 0.0056
+    },
+    "seriea": {
+     "floor": 0.7,
+     "legs": 99,
+     "model": 0.7439,
+     "hit": 0.7677,
+     "gap": 0.0237
+    },
+    "ligue1": {
+     "floor": 0.7,
+     "legs": 110,
+     "model": 0.7366,
+     "hit": 0.7273,
+     "gap": -0.0094
+    }
+   }
+  },
+  "offsides": {
+   "size": 1.5,
+   "all_leagues": {
+    "legs": 140913,
+    "table": [
+     {
+      "band": "0% to 10%",
+      "legs": 115665,
+      "model": 0.0202,
+      "hit": 0.0188
+     },
+     {
+      "band": "10% to 20%",
+      "legs": 18524,
+      "model": 0.1398,
+      "hit": 0.1272
+     },
+     {
+      "band": "20% to 30%",
+      "legs": 4841,
+      "model": 0.2389,
+      "hit": 0.2512
+     },
+     {
+      "band": "30% to 40%",
+      "legs": 1402,
+      "model": 0.3398,
+      "hit": 0.4244
+     },
+     {
+      "band": "40% to 50%",
+      "legs": 408,
+      "model": 0.4388,
+      "hit": 0.5049
+     },
+     {
+      "band": "50% to 60%",
+      "legs": 65,
+      "model": 0.5367,
+      "hit": 0.6923
+     },
+     {
+      "band": "60% to 70%",
+      "legs": 8,
+      "model": 0.6295,
+      "hit": 0.75
+     }
+    ],
+    "floor": {
+     "floor": 0.75,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    }
+   },
+   "by_rung": {
+    "1+": {
+     "floor": 0.75,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null,
+     "base_rate": 0.1161
+    },
+    "2+": {
+     "floor": 0.75,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null,
+     "base_rate": 0.0205
+    },
+    "3+": {
+     "floor": 0.75,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null,
+     "base_rate": 0.004
+    }
+   },
+   "by_league": {
+    "epl": {
+     "floor": 0.75,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "laliga": {
+     "floor": 0.75,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "bundesliga": {
+     "floor": 0.75,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "seriea": {
+     "floor": 0.75,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "ligue1": {
+     "floor": 0.75,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    }
+   }
+  },
+  "goals": {
+   "size": null,
+   "all_leagues": {
+    "legs": 50455,
+    "table": [
+     {
+      "band": "0% to 10%",
+      "legs": 32085,
+      "model": 0.048,
+      "hit": 0.0376
+     },
+     {
+      "band": "10% to 20%",
+      "legs": 11250,
+      "model": 0.1427,
+      "hit": 0.1397
+     },
+     {
+      "band": "20% to 30%",
+      "legs": 5176,
+      "model": 0.2419,
+      "hit": 0.2386
+     },
+     {
+      "band": "30% to 40%",
+      "legs": 1520,
+      "model": 0.3385,
+      "hit": 0.3263
+     },
+     {
+      "band": "40% to 50%",
+      "legs": 356,
+      "model": 0.4373,
+      "hit": 0.4438
+     },
+     {
+      "band": "50% to 60%",
+      "legs": 63,
+      "model": 0.5377,
+      "hit": 0.5714
+     },
+     {
+      "band": "60% to 70%",
+      "legs": 5,
+      "model": 0.6209,
+      "hit": 0.2
+     }
+    ],
+    "floor": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    }
+   },
+   "by_rung": {
+    "1+": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null,
+     "base_rate": 0.0932
+    }
+   },
+   "by_league": {
+    "epl": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "laliga": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "bundesliga": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "seriea": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "ligue1": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    }
+   }
+  },
+  "assists": {
+   "size": null,
+   "all_leagues": {
+    "legs": 50455,
+    "table": [
+     {
+      "band": "0% to 10%",
+      "legs": 37013,
+      "model": 0.0463,
+      "hit": 0.0447
+     },
+     {
+      "band": "10% to 20%",
+      "legs": 12115,
+      "model": 0.135,
+      "hit": 0.1275
+     },
+     {
+      "band": "20% to 30%",
+      "legs": 1247,
+      "model": 0.2293,
+      "hit": 0.1941
+     },
+     {
+      "band": "30% to 40%",
+      "legs": 79,
+      "model": 0.3311,
+      "hit": 0.3291
+     },
+     {
+      "band": "40% to 50%",
+      "legs": 1,
+      "model": 0.4069,
+      "hit": 1.0
+     }
+    ],
+    "floor": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    }
+   },
+   "by_rung": {
+    "1+": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null,
+     "base_rate": 0.0688
+    }
+   },
+   "by_league": {
+    "epl": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "laliga": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "bundesliga": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "seriea": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "ligue1": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    }
+   }
+  },
+  "cards": {
+   "size": null,
+   "all_leagues": {
+    "legs": 44055,
+    "table": [
+     {
+      "band": "0% to 10%",
+      "legs": 9895,
+      "model": 0.0691,
+      "hit": 0.0758
+     },
+     {
+      "band": "10% to 20%",
+      "legs": 26312,
+      "model": 0.1474,
+      "hit": 0.1543
+     },
+     {
+      "band": "20% to 30%",
+      "legs": 7304,
+      "model": 0.2323,
+      "hit": 0.2174
+     },
+     {
+      "band": "30% to 40%",
+      "legs": 531,
+      "model": 0.3299,
+      "hit": 0.2825
+     },
+     {
+      "band": "40% to 50%",
+      "legs": 13,
+      "model": 0.4203,
+      "hit": 0.3846
+     }
+    ],
+    "floor": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    }
+   },
+   "by_rung": {
+    "1+": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null,
+     "base_rate": 0.1487
+    }
+   },
+   "by_league": {
+    "epl": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "laliga": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "bundesliga": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "seriea": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "ligue1": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    }
+   },
+   "starters_without_a_referee_on_file": 7612
+  },
+  "score_or_assist": {
+   "size": null,
+   "all_leagues": {
+    "legs": 50455,
+    "table": [
+     {
+      "band": "0% to 10%",
+      "legs": 17547,
+      "model": 0.0534,
+      "hit": 0.045
+     },
+     {
+      "band": "10% to 20%",
+      "legs": 16658,
+      "model": 0.1439,
+      "hit": 0.1257
+     },
+     {
+      "band": "20% to 30%",
+      "legs": 9261,
+      "model": 0.2465,
+      "hit": 0.2372
+     },
+     {
+      "band": "30% to 40%",
+      "legs": 5033,
+      "model": 0.3413,
+      "hit": 0.3294
+     },
+     {
+      "band": "40% to 50%",
+      "legs": 1546,
+      "model": 0.4389,
+      "hit": 0.434
+     },
+     {
+      "band": "50% to 60%",
+      "legs": 357,
+      "model": 0.536,
+      "hit": 0.5658
+     },
+     {
+      "band": "60% to 70%",
+      "legs": 52,
+      "model": 0.6314,
+      "hit": 0.6538
+     },
+     {
+      "band": "70% to 80%",
+      "legs": 1,
+      "model": 0.7019,
+      "hit": 0.0
+     }
+    ],
+    "floor": {
+     "floor": 0.7,
+     "legs": 1,
+     "model": 0.7019,
+     "hit": 0.0,
+     "gap": -0.7019
+    }
+   },
+   "by_rung": {
+    "1+": {
+     "floor": 0.7,
+     "legs": 1,
+     "model": 0.7019,
+     "hit": 0.0,
+     "gap": -0.7019,
+     "base_rate": 0.1515
+    }
+   },
+   "by_league": {
+    "epl": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "laliga": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "bundesliga": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "seriea": {
+     "floor": 0.7,
+     "legs": 0,
+     "model": null,
+     "hit": null,
+     "gap": null
+    },
+    "ligue1": {
+     "floor": 0.7,
+     "legs": 1,
+     "model": 0.7019,
+     "hit": 0.0,
+     "gap": -0.7019
+    }
+   }
+  },
+  "corners": {
+   "size": 8.0,
+   "all_leagues": {
+    "legs": 42246,
+    "table": [
+     {
+      "band": "0% to 10%",
+      "legs": 76,
+      "model": 0.0836,
+      "hit": 0.0921
+     },
+     {
+      "band": "10% to 20%",
+      "legs": 1163,
+      "model": 0.1635,
+      "hit": 0.1745
+     },
+     {
+      "band": "20% to 30%",
+      "legs": 3646,
+      "model": 0.2573,
+      "hit": 0.2641
+     },
+     {
+      "band": "30% to 40%",
+      "legs": 6955,
+      "model": 0.3542,
+      "hit": 0.3603
+     },
+     {
+      "band": "40% to 50%",
+      "legs": 9283,
+      "model": 0.4514,
+      "hit": 0.4544
+     },
+     {
+      "band": "50% to 60%",
+      "legs": 9283,
+      "model": 0.5486,
+      "hit": 0.5456
+     },
+     {
+      "band": "60% to 70%",
+      "legs": 6955,
+      "model": 0.6458,
+      "hit": 0.6397
+     },
+     {
+      "band": "70% to 80%",
+      "legs": 3646,
+      "model": 0.7427,
+      "hit": 0.7359
+     },
+     {
+      "band": "80% to 90%",
+      "legs": 1163,
+      "model": 0.8365,
+      "hit": 0.8255
+     },
+     {
+      "band": "90% to 100%",
+      "legs": 76,
+      "model": 0.9164,
+      "hit": 0.9079
+     }
+    ],
+    "floor": {
+     "floor": 0.7,
+     "legs": 4885,
+     "model": 0.7677,
+     "hit": 0.7599,
+     "gap": -0.0079
+    }
+   },
+   "matches": 2347
+  }
+ },
+ "leagues": [
+  "epl",
+  "laliga",
+  "bundesliga",
+  "seriea",
+  "ligue1"
+ ],
+ "status": {
+  "shots": {
+   "on_slips": true,
+   "reason": "17916 floor legs, called 81.2%, hit 80.3%"
+  },
+  "sot": {
+   "on_slips": true,
+   "reason": "703 floor legs, called 75.1%, hit 74.4%"
+  },
+  "offsides": {
+   "on_slips": false,
+   "reason": "only 0 legs at or above the floor in the backtest: too few to judge"
+  },
+  "goals": {
+   "on_slips": false,
+   "reason": "only 0 legs at or above the floor in the backtest: too few to judge"
+  },
+  "assists": {
+   "on_slips": false,
+   "reason": "only 0 legs at or above the floor in the backtest: too few to judge"
+  },
+  "cards": {
+   "on_slips": false,
+   "reason": "only 0 legs at or above the floor in the backtest: too few to judge",
+   "needs": "a referee assigned before kick-off: no source supplies one, so no card leg can be built whatever the backtest says"
+  },
+  "score_or_assist": {
+   "on_slips": false,
+   "reason": "only 1 legs at or above the floor in the backtest: too few to judge"
+  },
+  "corners": {
+   "on_slips": true,
+   "reason": "4885 floor legs, called 76.8%, hit 76.0%"
+  }
+ }
+}

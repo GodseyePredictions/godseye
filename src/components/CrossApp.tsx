@@ -100,6 +100,7 @@ export default function CrossApp() {
             <a href="/nfl">NFL</a>
             <a href="/nba">NBA</a>
             <a href="/nhl">NHL</a>
+            <a href="/soccer">Soccer</a>
             <a href="/cross" aria-current="page">
               Parlays
             </a>
