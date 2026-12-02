@@ -20,7 +20,8 @@ type Game = {
   sim?: { home_goals: number; away_goals: number; home_win: number; draw: number; away_win: number } | null;
   moneyline?: Read | null; double_chance?: Read | null; tickets?: Ticket[];
 };
-type Slate = { date: string; made_at: string; status: string; early?: boolean; sims?: number; notes?: string[]; games: Game[]; skipped?: string[] };
+type Multi = Ticket & { games?: string[] };
+type Slate = { date: string; made_at: string; status: string; early?: boolean; sims?: number; notes?: string[]; games: Game[]; multi?: Multi[]; skipped?: string[] };
 
 const slate = raw as unknown as Slate;
 const games = slate.games.map((g) => ({ ...g, id: String(g.id), tickets: g.tickets ?? [], notes: g.notes ?? [] }));
@@ -41,6 +42,8 @@ const BOOKS: Record<string, string> = { draftkings: "DraftKings", bet365: "bet36
 const bookName = (b: string | null | undefined) => (b ? BOOKS[b.toLowerCase()] ?? b : "book");
 const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
 const tiersOf = (g: G) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4"], ["sgp6"], ["ml", "dc", "atg"]);
+/** The engine writes a slip's price as the legs' decimal prices multiplied; slips show American prices. */
+const slipPrice = (d: number | null | undefined) => (d == null || d <= 1 ? null : d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)));
 const TEST = "Test slip: the soccer algorithm is new and has not been checked against closing prices. No stake is suggested.";
 
 function Icon({ d }: { d: string }) {
@@ -70,7 +73,7 @@ function TicketSlip({ t, g }: { t: Ticket; g: G }) {
       stats={[
         { label: "Chance to hit", value: pct(t.chance, 1), tone: "good" },
         { label: "Chance to miss", value: pct(t.miss ?? 1 - t.chance, 1), tone: "bad" },
-        { label: "Price", value: t.book_price == null ? "not listed" : american(t.book_price), tone: "red" },
+        { label: "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
       ]}
       why={{ intel, legs: t.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
       warn={g.early ? `Early test slip: this match's line-ups were not confirmed when it was made. It is re-run once they are. ${TEST}` : TEST}
@@ -151,6 +154,42 @@ function CoreCard() {
   );
 }
 
+function MultiSlips() {
+  const multi = slate.multi ?? [];
+  if (!multi.length) return null;
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Multi-match slips</h2>
+          <p className="sub">Legs from more than one match, chosen by the algorithm&apos;s chance alone.</p>
+        </div>
+      </div>
+      <div className="nba-tickets">
+        {multi.map((t) => (
+          <Slip
+            key={t.id}
+            title={t.title}
+            meta={`${(t.games ?? []).length} matches`}
+            legs={t.legs.map((l) => ({
+              text: l.label,
+              sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${l.price == null ? "no listed price" : `${bookName(l.book)} ${american(l.price)}`}`,
+              value: l.price == null ? pct(l.prob) : american(l.price),
+            }))}
+            stats={[
+              { label: "Chance to hit", value: pct(t.chance, 1), tone: "good" },
+              { label: "Chance to miss", value: pct(t.miss ?? 1 - t.chance, 1), tone: "bad" },
+              { label: "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
+            ]}
+            why={{ legs: t.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
+            warn={TEST}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
   const base = `${prefix}sgp`;
   const open = games.find((g) => g.id === game) ?? null;
@@ -167,6 +206,7 @@ function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
         <GameTabs base={base} current={open ? open.id : null} coreSub={`${slips(games.filter((g) => tiersOf(g).core).length)} · one per match`} games={tabs} />
       </section>
       {open ? <GamePanel g={open} base={base} tabs={tabs} key={open.id} /> : <CoreCard />}
+      {!open && <MultiSlips />}
     </>
   );
 }
