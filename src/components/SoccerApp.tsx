@@ -20,7 +20,7 @@ type Game = {
   sim?: { home_goals: number; away_goals: number; home_win: number; draw: number; away_win: number } | null;
   moneyline?: Read | null; double_chance?: Read | null; tickets?: Ticket[];
 };
-type Multi = Ticket & { games?: string[] };
+type Multi = Ticket & { games?: string[]; how_chosen?: string | null };
 type Slate = { date: string; made_at: string; status: string; early?: boolean; sims?: number; notes?: string[]; games: Game[]; multi?: Multi[]; skipped?: string[] };
 
 const slate = raw as unknown as Slate;
@@ -172,7 +172,7 @@ function MultiSlips() {
             title={t.title}
             meta={`${(t.games ?? []).length} matches`}
             legs={t.legs.map((l) => ({
-              text: l.label,
+              text: (l as Leg & { game?: string }).game ? `${l.label} · ${(l as Leg & { game?: string }).game}` : l.label,
               sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${l.price == null ? "no listed price" : `${bookName(l.book)} ${american(l.price)}`}`,
               value: l.price == null ? pct(l.prob) : american(l.price),
             }))}
@@ -182,7 +182,9 @@ function MultiSlips() {
               { label: "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
             ]}
             why={{ legs: t.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
-            warn={TEST}
+            badge={t.kind === "lotto" ? "Longshot" : undefined}
+            note={t.how_chosen ?? undefined}
+            warn={`Early: line-ups are not confirmed, and a player leg is void if he does not start. ${TEST}`}
           />
         ))}
       </div>
