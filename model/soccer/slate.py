@@ -310,6 +310,7 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
     scorers = [x for x in scorers if x["p"] >= sc["scorer_slip_min_prob"]]
     if not scorers:
         game["notes"].append(f"No scorer slip: no likely starter with a listed price has a {sc['scorer_slip_min_prob']:.0%} chance to score.")
+    game["scorers"] = sorted(scorers, key=lambda l: -l["p"])
     if scorers:
         top = max(scorers, key=lambda l: l["p"])
         top["breakdown"] = [f"His share of {top['team_name']}'s chances gives {top['mean90']:.2f} expected goals over a full match "
@@ -326,6 +327,61 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
     game["sim_check"] = check
     game["sims"] = cfg["sim"]["runs"]
     return game
+
+
+def owner_parlays(games: list[dict], cfg) -> list[dict]:
+    """Parlays across the day's matches from named sets of markets (`slips.parlays` in config): for each set and each
+    book, the likeliest passing leg from every match that has one. One leg a match, so the matches being independent
+    the slip's chance is the legs' chances multiplied. Nothing is added that did not pass the floor with a listed price;
+    a market with nothing to offer says why. A scorer never clears the floor, so where a set names scorers the slip is
+    shown without one and, separately, what it would be with the day's likeliest listed scorer added."""
+    out = []
+    floor = cfg["props"]["floor"]["default"]
+    for spec in cfg["slips"].get("parlays", []):
+        passed = {m: 0 for m in spec["markets"]}
+        for g in games:
+            for l in g["pool"]:
+                if l["market"] in passed:
+                    passed[l["market"]] += 1
+        why = {}
+        for m in spec["markets"]:
+            if m == "btts":
+                why[m] = "no leg: the feed lists both sides of this market without saying which is which, so no price can be tied to a side"
+            elif m == "goals":
+                best = max((sc["p"] for g in games for sc in g.get("scorers", [])), default=None)
+                why[m] = f"no leg at the {floor:.0%} floor: the likeliest listed scorer today is at {best:.0%}" if best is not None else "no scorer has a listed price"
+            elif passed[m] == 0:
+                why[m] = f"no leg: nothing cleared the {floor:.0%} floor with a listed price"
+        for book in cfg["slips"]["book_priority"]:
+            legs = []
+            for g in games:
+                mine = [l for l in g["pool"] if l["market"] in spec["markets"] and l["book"] == book]
+                if mine:
+                    best = max(mine, key=lambda l: l["p"])
+                    legs.append(best | {"match": g["label"], "lineup_confirmed": bool(g.get("lineups_confirmed"))})
+            if not legs:
+                out.append({"name": spec["name"], "book": book, "legs": [], "note": "no passing leg at this book", "not_passed": why})
+                continue
+            legs.sort(key=lambda l: -l["p"])
+            slip = {"name": spec["name"], "title": spec["title"], "book": book, "matches": len(legs), "chance": float(np.prod([l["p"] for l in legs])),
+                    "price_decimal": tickets.product_decimal(legs), "legs": [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in legs],
+                    "not_passed": why, "passed_by_market": passed}
+            top4 = legs[:4]
+            slip["best_four"] = {"chance": float(np.prod([l["p"] for l in top4])), "price_decimal": tickets.product_decimal(top4), "legs": [l["label"] for l in top4]}
+            if "goals" in spec["markets"]:
+                used = {l["match"] for l in legs}
+                sc = [x | {"match": g["label"]} for g in games for x in g.get("scorers", []) if x["book"] == book]
+                free = [x for x in sc if x["match"] not in used] or sc
+                if free:
+                    top = max(free, key=lambda l: l["p"])
+                    same = [l for l in legs if l["match"] == top["match"]]
+                    rest = float(np.prod([l["p"] for l in legs if l["match"] != top["match"]]))
+                    joint_here = tickets.joint(same + [top]) if same else top["p"]
+                    slip["with_scorer"] = {"scorer": clean_leg(top) | {"match": top["match"]}, "chance": rest * joint_here,
+                                           "price_decimal": tickets.product_decimal(legs + [top]),
+                                           "note": f"the scorer leg is under the {floor:.0%} floor; shown so the owner can choose"}
+            out.append(slip)
+    return out
 
 
 def espn_norm(name: str) -> str:
@@ -369,6 +425,7 @@ def run(con, cfg, day: str | None = None) -> dict:
         m = tickets.multi_game([g for g in games if g["pool"]], spec["games"], spec["legs_each"], cfg)
         if m:
             out["multi"].append(clean_ticket(m | {"kind": f"multi{spec['games']}", "title": f"{spec['games']}-match slip"}))
+    out["parlays"] = owner_parlays(games, cfg)
     return write(out, games)
 
 

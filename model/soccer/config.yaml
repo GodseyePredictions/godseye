@@ -265,6 +265,9 @@ slips:
     - "Player legs are DraftKings rungs and say so; bet365 player prices are not in any feed in use."
     - "Not in the engine: the referee before kick-off (so no card legs), injury and team news, manager data, and a test against closing prices."
     - "Expected goals are the engine's own, from shot positions."
+  parlays:                        # owner, 2 December 2026 (relayed by the master session): two multi-match parlays, "see what passes"
+    - {name: A, title: "Match markets across the day", markets: [total_goals, double_chance, btts, ml]}
+    - {name: B, title: "Scorers, shots on target and results across the day", markets: [goals, sot, double_chance, ml, btts]}
   match_markets_on_slips: [ml, double_chance, total_goals]   # priced from the score matrix, which passed its Phase 3 check
 sim:
   runs: 20000
