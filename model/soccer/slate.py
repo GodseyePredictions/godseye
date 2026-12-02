@@ -269,7 +269,7 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
     for side in ("home", "away"):
         rows = []
         for i, p in enumerate(sides[side]):
-            if not (p["p_start"] >= sc["min_start_prob"]):
+            if not (p["p_start"] >= sc["min_start_prob"]) or p["group"] == "G":
                 continue
             started = sim[side]["started"][:, i]
             if not started.any():
