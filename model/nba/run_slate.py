@@ -224,6 +224,20 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
                      "(set ODDS_API_KEY or load a bet365 sheet with: python3 -m nba.refresh csv FILE " + g.game_id + ")"]}
         else:
             built = sgp.build_tickets(legs, sims, card, cfg, require_price=True)
+            ov = (cfg.get("owner_floor_override") or {}).get(str(g.game_id))
+            if ov and not any(t["type"] in ("props_4", "props_4b") for t in built["tickets"]):
+                # owner's request for this game only: when nothing clears the standing floor, the slips are built from legs
+                # at the override floor with every other rule kept, and each slip says so
+                fl = ov["floor"]
+                gcfg = {**cfg, "sgp_leg_floor": fl, "strong_rung_prob": fl,
+                        "sgp_leg_floor_by_market": {m: fl for m in cfg.get("sgp_leg_floor_by_market", {})}}
+                built = sgp.build_tickets(legs, sims, card, gcfg, require_price=True)
+                note = ov["note"]
+                for t in built["tickets"]:
+                    t["note"] = note
+                    for l in t["legs"]:
+                        l["reason"] = f"{note}. {l.get('reason') or ''}"
+                built["notes"].insert(0, f"{note}: nothing cleared the {cfg['sgp_leg_floor']:.0%} floor in this game")
             band, band_notes = bands.band_tickets(legs, cfg)
             built["tickets"] += band
             built["notes"] += band_notes
@@ -276,6 +290,7 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
         slate.append({"moneyline": ml_line, "game_lines": game_lines, "card": card, "projections": prow, "preview": preview, "tip_utc": g.tip_utc, "home": g.home, "away": g.away, "audit": audit,
                       "home_id": g.home_id, "away_id": g.away_id,
                       "tickets": [{"id": tid, "type": t["type"], "joint": t["joint"], "book_price": t["book_price"],
+                                   **({"note": t["note"]} if t.get("note") else {}),
                                    "fair_price": t["fair_price"], "ev": t["ev"], "price_is_estimate": bool(t.get("price_is_estimate")),
                                    "legs": [{k: v for k, v in l.items() if k not in ("hits", "active")} for l in t["legs"]]}
                                   for t, tid in zip(built["tickets"], tids)],
@@ -359,7 +374,7 @@ def write_site_file(payload: dict) -> None:
         games.append({
             "id": g["card"]["game_id"], "home": g["home"], "away": g["away"], "tip_utc": g["tip_utc"], "preview": g["preview"],
             "card": g["card"], "notes": g["notes"], "moneyline": g.get("moneyline"), "game_lines": g.get("game_lines", []),
-            "tickets": [{"id": t["id"], "type": t["type"], "joint": t["joint"], "book_price": t["book_price"], "fair_price": t["fair_price"],
+            "tickets": [{"id": t["id"], "type": t["type"], "joint": t["joint"], **({"note": t["note"]} if t.get("note") else {}), "book_price": t["book_price"], "fair_price": t["fair_price"],
                          "ev": t["ev"], "price_is_estimate": t["price_is_estimate"],
                          "naive": float(np.prod([l["p"] for l in t["legs"]])),
                          "legs": [{k: l.get(k) for k in keep_leg} for l in t["legs"]]} for t in g["tickets"]],
