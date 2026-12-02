@@ -17,7 +17,7 @@ type Read = { side: string; p: number; price: number | null; book: string | null
 type ScorerRead = { player: string; team: string; start: number; score: number; score_or_assist: number; listed?: boolean; price: number | null; book: string | null };
 type Game = {
   scorer_reads?: ScorerRead[];
-  id: string; league?: string; label: string; home: string; away: string; start_utc: string; early?: boolean; notes?: string[];
+  id: string; league?: string; label: string; home: string; away: string; start_utc: string; early?: boolean; started?: boolean; locked?: boolean; notes?: string[];
   lineups_ok?: Record<string, boolean>;
   sim?: { home_goals: number; away_goals: number; home_win: number; draw: number; away_win: number } | null;
   moneyline?: Read | null; double_chance?: Read | null; tickets?: Ticket[];
@@ -149,6 +149,7 @@ function GamePanel({ g, base, tabs }: { g: G; base: string; tabs: GameTab[] }) {
         {g.sim && <span className="pill gold">{g.home} {pct(g.sim.home_win)} · draw {pct(g.sim.draw)} · {g.away} {pct(g.sim.away_win)}</span>}
         {g.sim && <span className="pill">Goals {(g.sim.home_goals + g.sim.away_goals).toFixed(1)}</span>}
         <span className={`pill ${g.early ? "warn" : "good"}`}>{g.early ? "Line-ups not confirmed" : "Line-ups confirmed"}</span>
+        {g.started && <span className="pill">Kicked off: slips locked as issued</span>}
       </div>
       {g.notes.length > 0 && (
         <ul className="sub" style={{ margin: "10px 0 0", paddingLeft: 18 }}>
@@ -232,7 +233,7 @@ function MultiSlips() {
 function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
   const base = `${prefix}sgp`;
   const open = games.find((g) => g.id === game) ?? null;
-  const tabs: GameTab[] = games.map((g) => ({ id: g.id, label: g.label, sub: `${kickOff(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
+  const tabs: GameTab[] = games.map((g) => ({ id: g.id, label: g.label, sub: `${g.started ? "kicked off" : kickOff(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
   return (
     <>
       <section className="panel">
