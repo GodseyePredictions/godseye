@@ -394,37 +394,103 @@ def multi_game(games: list, cfg) -> list:
     return out
 
 
-def player_parlays(games: list, cfg, longshot_quad: bool = False) -> list:
-    """Owner, 1 December 2026: an anytime-scorer single, double, triple and quadruple, and the same four from points
-    and assists. One player per game, so the games are independent; players are ordered by the model's chance alone.
-    Scorers: each game's most likely listed anytime scorer at `atg_min_prob`. Points and assists: each game's most
-    likely listed 1+ point or 1+ assist leg at `multi.points_min_prob`. Weak matchups stay off; the price only has to be
-    listed and no shorter than the leg price floor."""
+SCORER_WORDS = {1: "single", 2: "double", 3: "triple", 4: "quadruple"}
+
+
+def player_parlays(games: list, cfg) -> list:
+    """Owner, 1 December 2026: a points & assists single, double, triple and quadruple. One player per game, so the
+    games are independent; players are ordered by the model's chance alone: each game's most likely listed 1+ point or
+    1+ assist leg at `multi.points_min_prob`. Weak matchups stay off; the price only has to be listed and no shorter
+    than the leg price floor. (The anytime-scorer single to quadruple that was built here is `scorer_props` since
+    2 December.)"""
     c, m = cfg["tickets"], cfg["tickets"]["multi"]
-    out = []
-    for kind, name, markets, bar in (("atg", "Anytime scorer", ("goals",), c["atg_min_prob"]), ("pts", "Points & assists", ("pts", "ast"), m["points_min_prob"])):
-        best = []
-        for g in games:
-            if not g.get("gates_ok"):
-                continue
-            cands = [l for l in g["legs"] if l["market"] in markets and l.get("rung") == 1 and l.get("matchup") != "weak" and l["p"] >= bar
-                     and (l.get("price") is not None or not cfg["gates"].get("require_book_rung"))
-                     and (l.get("price") is None or l["price"] >= c.get("leg_price_floor", -1e9))]
-            if cands:
-                l = max(cands, key=lambda l: l["p"])
-                best.append((g, {**l, "label": f"{l['player']} anytime goal scorer"} if kind == "atg" else l))
-        best.sort(key=lambda x: -x[1]["p"])
-        for n, word in ((1, "single"), (2, "double"), (3, "triple"), (4, "quadruple")):
-            if len(best) >= n:
-                t = _multi_ticket(f"{kind}x{n}", f"{name} {word}", [(g, [l]) for g, l in best[:n]],
-                                  {"how_chosen": f"the {n} most likely {'anytime scorers' if kind == 'atg' else '1+ point or 1+ assist legs'} on the board, one per game, by the model's chance alone"})
-                if issuable(t, cfg):
-                    out.append(t)
-                elif longshot_quad and kind == "atg" and n == 4:
-                    # the owner asked for a scorer quadruple; under the chance bar it is the day's one labelled longshot,
-                    # so it is issued only when no lotto ticket is (slate.py passes longshot_quad)
-                    out.append({**t, "title": f"{name} {word} · lotto", "longshot": True})
+    out, best = [], []
+    for g in games:
+        if not g.get("gates_ok"):
+            continue
+        cands = [l for l in g["legs"] if l["market"] in ("pts", "ast") and l.get("rung") == 1 and l.get("matchup") != "weak" and l["p"] >= m["points_min_prob"]
+                 and (l.get("price") is not None or not cfg["gates"].get("require_book_rung"))
+                 and (l.get("price") is None or l["price"] >= c.get("leg_price_floor", -1e9))]
+        if cands:
+            best.append((g, max(cands, key=lambda l: l["p"])))
+    best.sort(key=lambda x: -x[1]["p"])
+    for n, word in SCORER_WORDS.items():
+        if len(best) >= n:
+            t = _multi_ticket(f"ptsx{n}", f"Points & assists {word}", [(g, [l]) for g, l in best[:n]],
+                              {"how_chosen": f"the {n} most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone"})
+            if issuable(t, cfg):
+                out.append(t)
     return out
+
+
+def scorer_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]:
+    """Owner, 2 December 2026: "Any Time Goal Scorer Props for NHL: singles doubles triples quadruples."
+
+    The board's most likely listed anytime goal scorers as singles, doubles, triples and quadruples: several of each,
+    most likely first (`scorer_props.counts`). Every scorer clears `atg_min_prob`, is not a weak matchup and has a listed
+    price no shorter than the leg price floor. A set is different players; up to `max_legs_per_game` may share a game,
+    and those are counted together from that game's simulations before the games are multiplied. Sets are ranked by the
+    model's chance alone.
+
+    Sets on confirmed games come first. A game flagged `early` (goalies or lines not confirmed) only fills what is left
+    of a size, and a slip that uses one says so (`includes_early`).
+
+    Nothing under the chance bar is issued. `longshot`: the day's one labelled longshot is still free (no lotto ticket),
+    so the most likely set of the first size in `scorer_props.longshot_sizes` that is under the bar is issued, labelled
+    a longshot; the quadruple comes first there (owner, 1 December). Returns (slips, why a size is short)."""
+    from itertools import combinations
+    c, a = cfg["tickets"], cfg["tickets"].get("scorer_props") or {}
+    counts = {int(k): int(v) for k, v in (a.get("counts") or {}).items()}
+    if not counts:
+        return [], []
+    per_game, width, bar = a.get("max_legs_per_game", 3), a.get("pool", 8), c.get("min_chance", 0.0)
+    firm, soft = [], []
+    for g in games:
+        if not g.get("gates_ok"):
+            continue
+        best = {}                                                 # one anytime-scorer leg a player
+        for l in g["legs"]:
+            if (l["market"] == "goals" and l.get("rung") == 1 and l.get("matchup") != "weak" and l["p"] >= c["atg_min_prob"]
+                    and (l.get("price") is not None or not cfg["gates"].get("require_book_rung"))
+                    and (l.get("price") is None or l["price"] >= c.get("leg_price_floor", -1e9))
+                    and l["p"] > best.get(l["player_id"], {"p": 0.0})["p"]):
+                best[l["player_id"]] = l
+        (soft if g.get("early") else firm).extend((g, {**l, "label": f"{l['player']} anytime goal scorer"}) for l in best.values())
+    cands = sorted(firm, key=lambda x: -x[1]["p"])[:width] + sorted(soft, key=lambda x: -x[1]["p"])[:width]
+    out, notes, under = [], [], {}
+    for k in sorted(counts):
+        word, ranked = SCORER_WORDS.get(k, f"{k}-leg"), []
+        for combo in combinations(cands, k):
+            by_game = {}
+            for g, l in combo:
+                by_game.setdefault(g["game_id"], (g, []))[1].append(l)
+            if any(len(ls) > per_game for _, ls in by_game.values()):
+                continue
+            ids = "-".join(str(x) for x in sorted(l["player_id"] for _, l in combo))
+            how = ("the board's most likely listed anytime goal scorers" if k == 1 else
+                   f"the most likely sets of {k} listed anytime goal scorers; scorers in one game are counted together from its simulations")
+            t = _multi_ticket(f"sc{k}-{ids}", f"Anytime scorer {word}", list(by_game.values()),
+                              {"how_chosen": f"{how}, by the model's chance alone", "size": k})
+            early = sorted({g["label"] for g, _ in combo if g.get("early")})
+            ranked.append({**t, "includes_early": early} if early else t)
+        ranked.sort(key=lambda t: (bool(t.get("includes_early")), -t["chance"]))          # confirmed games first
+        good = [t for t in ranked if t["chance"] >= bar][:counts[k]]
+        out += good
+        if not ranked:
+            notes.append(f"No anytime scorer {word}: fewer than {k} scorers clear {c['atg_min_prob']:.0%} at a listed price tonight"
+                         + (f", with at most {per_game} from one game." if k > 1 else "."))
+        elif not good:
+            under[k] = ranked[0]
+    took = next((k for k in a.get("longshot_sizes", []) if k in under), None) if longshot else None
+    for k, t in sorted(under.items()):
+        word = SCORER_WORDS.get(k, f"{k}-leg")
+        if k == took:
+            out.append({**t, "title": f"{t['title']} · lotto", "longshot": True})
+            notes.append(f"The most likely anytime scorer {word} is {t['chance']:.1%}, under the {bar:.0%} a slip needs: "
+                         "it is issued as the day's one labelled longshot.")
+        else:
+            notes.append(f"No anytime scorer {word}: the most likely one is {t['chance']:.1%}, under the {bar:.0%} a slip needs.")
+    return out, notes
 
 
 def anytime_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]:

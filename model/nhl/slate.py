@@ -237,18 +237,28 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
         if lot:
             lot["includes_early"] = sorted({l["game"] for l in lot["legs"]} & {g["label"] for g in live if g.get("early")})
     multis += [lot] if lot else []
-    # the scorer and the points & assists single, double, triple and quadruple (owner, 1 December); confirmed games first,
-    # early games may join when there are too few, labelled
-    pp = tickets.player_parlays(ready, cfg, longshot_quad=lot is None)
+    kept_multi = prev.get("multi", []) if prev.get("date") == date_et else []
+    locked = {t["kind"]: t for t in kept_multi if t["start_utc"].replace("Z", "+00:00") <= as_of}   # its first game is under way
+    early_games = {g["label"] for g in live if g.get("early")}
+    # the day's one labelled longshot (owner, 1 December): the lotto ticket; else a scorer quadruple or triple; else the
+    # first anytime props size under the bar. One that is already locked keeps the place.
+    free = lot is None and not any(t.get("longshot") or t["kind"] == "lotto" for t in locked.values())
+    # the anytime goal scorer singles, doubles, triples and quadruples (owner, 2 December): confirmed games first; early
+    # games fill what is left of a size, labelled
+    sp, sp_notes = tickets.scorer_props([{**r, "gates_ok": True, "early": not r["gates_ok"]} for r in ready] if fallback else ready, cfg, longshot=free)
+    multis += sp
+    # the points & assists single, double, triple and quadruple (owner, 1 December); confirmed games first, early games
+    # may join when there are too few, labelled
+    pp = tickets.player_parlays(ready, cfg)
     if fallback:
         have = {t["kind"] for t in pp}
-        for t in tickets.player_parlays([{**r, "gates_ok": True} for r in ready], cfg, longshot_quad=lot is None):
+        for t in tickets.player_parlays([{**r, "gates_ok": True} for r in ready], cfg):
             if t["kind"] not in have:
-                t["includes_early"] = sorted({l["game"] for l in t["legs"]} & {g["label"] for g in live if g.get("early")})
+                t["includes_early"] = sorted({l["game"] for l in t["legs"]} & early_games)
                 pp.append(t)
     multis += pp
     # the 2- to 6-leg anytime props (owner, 2 December): confirmed games first; early games may join, labelled
-    one_longshot = lot is None and not any(t.get("longshot") for t in pp)      # the day's one labelled longshot is still free
+    one_longshot = free and not any(t.get("longshot") for t in sp)             # the day's one labelled longshot is still free
     ap, ap_notes = tickets.anytime_props(ready, cfg, longshot=one_longshot)
     if fallback:
         have = {t["kind"] for t in ap}
@@ -256,20 +266,18 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
                                                longshot=one_longshot and not any(t.get("longshot") for t in ap))
         for t in more:
             if t["kind"] not in have:
-                t["includes_early"] = sorted({l["game"] for l in t["legs"]} & {g["label"] for g in live if g.get("early")})
+                t["includes_early"] = sorted({l["game"] for l in t["legs"]} & early_games)
                 ap.append(t)
     multis += ap
     starts = {g["game_id"]: g["start_utc"] for g in games}
     for t in multis:
         t["id"] = f"{date_et}-{t['kind']}"
         t["made_at"], t["start_utc"] = as_of, min(starts[i] for i in t["game_ids"])
-    kept_multi = prev.get("multi", []) if prev.get("date") == date_et else []
-    locked = {t["kind"]: t for t in kept_multi if t["start_utc"].replace("Z", "+00:00") <= as_of}   # its first game is under way
     multis = [locked.get(t["kind"], t) for t in multis] + [t for k, t in locked.items() if k not in {m["kind"] for m in multis}]
     for g in games:
         g.pop("_legs", None); g.pop("_multi_part", None)
     mixed = any(g.get("early") for g in games) and not early
-    slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "multi_notes": ap_notes, "skipped": skipped, "preview": preview and not early,
+    slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "multi_notes": sp_notes + ap_notes, "skipped": skipped, "preview": preview and not early,
              "early": early, "mixed": mixed, "calibration": calibrate.describe(cal),
              "status": ("gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop"
                         if mixed else"early card: issued before goalies and lines were confirmed; each game is re-issued once they are" if early else
