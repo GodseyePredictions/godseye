@@ -235,3 +235,25 @@ def test_draftkings_rungs_feed_the_ladder_behind_fanduel_and_betmgm():
     lad = tickets.ladders(rows, cfg)
     assert sorted(lad[("sog", 5)]) == [(2, -200.0, "draftkings"), (3, 150.0, "fanduel")]
     assert lad[("goals", 5)] == [(1, 400.0, "draftkings")]
+
+
+def test_espn_game_lines_moneyline_and_main_puck_line():
+    """2 December 2026: DraftKings' moneyline and main puck line from ESPN. The flagged favourite takes the minus line;
+    with no favourite flagged the puck line is not read; other providers are ignored."""
+    from nhl.ingest import espn_odds
+    item = {"provider": {"name": "DraftKings"}, "spread": -1.5,
+            "homeTeamOdds": {"moneyLine": -142, "favorite": True, "spreadOdds": 185.0},
+            "awayTeamOdds": {"moneyLine": 120, "favorite": False, "spreadOdds": -225.0}}
+    rows = espn_odds.parse_game_lines({"items": [item]}, "MTL", "TBL", "2026-12-03T00:30Z", "2026-12-02T23:00:00+00:00")
+    got = {(r["market"], r["player_name"], r["line"]): r["price"] for r in rows}
+    assert got == {("ml", "MTL", 0.0): -142.0, ("ml", "TBL", 0.0): 120.0, ("spread", "MTL", -1.5): 185.0, ("spread", "TBL", 1.5): -225.0}
+    assert all(r["book"] == "draftkings" and r["source"] == "espn" and r["side"] == "team" and r["_home"] == "MTL" for r in rows)
+    # the away side favoured: it takes the minus line even though ESPN's spread figure keeps its sign
+    away_fav = {**item, "spread": 1.5, "homeTeamOdds": {"moneyLine": 130, "favorite": False, "spreadOdds": -210.0},
+                "awayTeamOdds": {"moneyLine": -155, "favorite": True, "spreadOdds": 170.0}}
+    got = {(r["market"], r["player_name"], r["line"]): r["price"] for r in espn_odds.parse_game_lines({"items": [away_fav]}, "MTL", "TBL", "x", "y")}
+    assert got[("spread", "TBL", -1.5)] == 170.0 and got[("spread", "MTL", 1.5)] == -210.0
+    # no favourite flagged: moneylines only
+    flat = {**item, "homeTeamOdds": {"moneyLine": -110, "spreadOdds": 200.0}, "awayTeamOdds": {"moneyLine": -110, "spreadOdds": -250.0}}
+    assert {r["market"] for r in espn_odds.parse_game_lines({"items": [flat]}, "MTL", "TBL", "x", "y")} == {"ml"}
+    assert espn_odds.parse_game_lines({"items": [{**item, "provider": {"name": "ESPN BET"}}]}, "MTL", "TBL", "x", "y") == []

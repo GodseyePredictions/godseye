@@ -461,8 +461,9 @@ def anytime_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]
         scorers = [{**l, "label": f"{l['player']} anytime goal scorer", "_scorer": True} for l in ok
                    if l["market"] == "goals" and l["p"] >= c["atg_min_prob"]]
         points = [{**l, "_scorer": False} for l in ok if l["market"] in ("pts", "ast") and l["p"] >= m["points_min_prob"]]
-        for name, cands in (("any", scorers + points), ("pa", points)):
-            cands = sorted(cands, key=lambda l: -l["p"])[:width]
+        top = lambda ls, n: sorted(ls, key=lambda l: -l["p"])[:n]  # noqa: E731
+        # scorers are kept beside the point and assist legs, which are the more likely and would otherwise fill the pool
+        for name, cands in (("any", top(scorers, max(per_game, width // 2)) + top(points, width)), ("pa", top(points, width))):
             best = {}
             for k in range(1, per_game + 1):
                 for combo in combinations(cands, k):

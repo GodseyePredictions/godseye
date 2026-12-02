@@ -790,3 +790,40 @@ def test_scorer_and_points_single_to_quadruple(world):
     assert by["atgx1"]["legs"][0]["prob"] == max(l["prob"] for l in by["atgx2"]["legs"])               # the most likely first
     strict = tickets.player_parlays(games, cfg)
     assert all(t["chance"] >= cfg["tickets"]["min_chance"] for t in strict)
+
+
+def test_anytime_props_two_to_six_legs(world):
+    """Owner, 2 December: 2- to 6-leg anytime props (each with an anytime scorer) and points & assists parlays. Different
+    players, several a game allowed, a game's legs counted together from its simulations; nothing under the chance bar
+    except one labelled longshot when the day has no lotto ticket."""
+    S, PS, cfg = world["S"], world["PS"], world["cfg"]
+    cfg = {**cfg, "tickets": {**cfg["tickets"], "atg_min_prob": 0.05, "multi": {**cfg["tickets"]["multi"], "points_min_prob": 0.3}}}
+    out = tickets.build(PS, S, open_gates(), {}, [], {**game_sim.summary(S, cfg), "blowout_flag": False}, [], cfg)
+    games = [{"game_id": i, "label": f"G{i}", "legs": out["legs"], "multi_part": out["multi_part"], "gates_ok": i != 2} for i in range(3)]
+    slips, notes = tickets.anytime_props(games, cfg)
+    by = {t["kind"]: t for t in slips}
+    assert {"anyx2", "pax2"} <= set(by)
+    per_game = cfg["tickets"]["anytime_props"]["max_legs_per_game"]
+    for k, t in by.items():
+        n = int(k[-1])
+        assert len(t["legs"]) == n and 2 not in t["game_ids"]                                             # a gated game is out
+        assert t["chance"] >= cfg["tickets"]["min_chance"]
+        for gid in set(t["game_ids"]):
+            mine = [l for l in t["legs"] if l["game_id"] == gid]
+            assert len(mine) <= per_game and len({l["player_id"] for l in mine}) == len(mine)            # different players in a game
+        if k.startswith("any"):
+            assert any(l["market"] == "goals" for l in t["legs"])                                         # carries an anytime scorer
+            assert all(l["market"] in ("goals", "pts", "ast") for l in t["legs"])
+        else:
+            assert all(l["market"] in ("pts", "ast") for l in t["legs"])
+    # two legs in one game are counted together, not multiplied: the 2-leg is at least as likely as any split across games
+    two = by["pax2"]
+    assert two["chance"] >= max(l["prob"] for l in two["legs"]) * min(l["prob"] for l in two["legs"]) - 1e-9 or len(set(two["game_ids"])) == 2
+    assert all(n.startswith("No ") for n in notes)                                                        # every size not issued says why
+    # with the day's longshot free, the first size under the bar is issued once, labelled
+    hard = {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999}}
+    lot, why = tickets.anytime_props(games, hard, longshot=True)
+    assert [t["kind"] for t in lot if t.get("longshot")] == ["anyx2"] and lot[0]["title"].endswith("· lotto")
+    assert sum(1 for t in lot if t.get("longshot")) == 1 and any("one labelled longshot" in n for n in why)
+    assert tickets.anytime_props(games, hard)[0] == []
+    assert tickets.anytime_props(games, {**cfg, "tickets": {**cfg["tickets"], "anytime_props": {}}}) == ([], [])
