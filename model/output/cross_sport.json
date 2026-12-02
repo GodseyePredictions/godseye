@@ -1,1380 +1,397 @@
 {
- "made_at": "2026-12-02T08:04:46+00:00",
+ "made_at": "2026-12-02T17:00:48+00:00",
  "slips": [
   {
-   "id": "2026-12-01-cross-sgp-nhl-nba",
-   "kind": "sgp",
-   "title": "Cross-sport multi-SGP \u00b7 NHL + NBA",
-   "date": "2026-12-01",
-   "sports": [
-    "NHL",
-    "NBA"
-   ],
-   "chance": 0.38964,
-   "miss": 0.61036,
-   "book_price": -111,
-   "start_utc": "2026-12-02T00:00:00+00:00",
-   "how_chosen": "each sport's highest-chance core slip (its best 4-leg), joined; chosen by the algorithms' chance alone",
-   "parts": [
-    {
-     "sport": "NHL",
-     "game": "VAN @ WSH",
-     "game_id": "2026020439",
-     "start_utc": "2026-12-02T00:00:00+00:00",
-     "kind": "core",
-     "id": "2026-12-01-VAN-WSH-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.6363,
-     "price": -203,
-     "books": [
-      "BetMGM",
-      "FanDuel"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "WSH +1.5 puck line",
-       "p": 0.9091,
-       "price": -1300.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Tom Wilson 1+ shots on goal",
-       "p": 0.8857,
-       "price": -900.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Boone Jenner 1+ shots on goal",
-       "p": 0.8851,
-       "price": -750.0,
-       "book": "BetMGM"
-      },
-      {
-       "label": "Alex Ovechkin 1+ shots on goal",
-       "p": 0.8776,
-       "price": -1000.0,
-       "book": "FanDuel"
-      }
-     ]
-    },
-    {
-     "sport": "NBA",
-     "game": "NY @ CHI",
-     "game_id": "401910071",
-     "start_utc": "2026-12-02T01:00:00+00:00",
-     "kind": "core",
-     "id": "020c8bc1e76f",
-     "title": "Lock \u00b7 4-leg props SGP",
-     "chance": 0.61235,
-     "price": -363,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Buddy Hield 1+ Threes Made",
-       "p": 0.9347,
-       "price": -3600.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Matas Buzelis 1+ Threes Made",
-       "p": 0.8671,
-       "price": -1200.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jalen Brunson 1+ Threes Made",
-       "p": 0.8987,
-       "price": -2300.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Mikal Bridges 6+ Points",
-       "p": 0.8434,
-       "price": -1020.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
-  },
-  {
-   "id": "2026-12-01-nba-band-100-160",
-   "kind": "nba-band-100-160",
-   "title": "NBA parlay \u00b7 +100 to +160",
-   "date": "2026-12-01",
-   "sports": [
-    "NBA"
-   ],
-   "chance": 0.33421,
-   "miss": 0.66579,
-   "book_price": 115,
-   "start_utc": "2026-12-02T00:30:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +100 to +160",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NBA",
-     "game": "ATL @ MIA",
-     "game_id": "401910070",
-     "start_utc": "2026-12-02T00:30:00+00:00",
-     "kind": "slip",
-     "id": "1dad84d59571",
-     "title": "Lock \u00b7 4-leg props SGP",
-     "chance": 0.58959,
-     "price": -204,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Dyson Daniels 4+ Assists",
-       "p": 0.8539,
-       "price": -586.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Nickeil Alexander-Walker 12+ Points",
-       "p": 0.888,
-       "price": -1140.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jalen Johnson 12+ Points",
-       "p": 0.8978,
-       "price": -1400.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Bam Adebayo 12+ Points",
-       "p": 0.8673,
-       "price": -1080.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NBA",
-     "game": "MIN @ POR",
-     "game_id": "401910074",
-     "start_utc": "2026-12-02T04:00:00+00:00",
-     "kind": "slip",
-     "id": "61b27765c7a7",
-     "title": "Lock \u00b7 4-leg props SGP",
-     "chance": 0.56685,
-     "price": -227,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Jonathan Kuminga 8+ Points",
-       "p": 0.8647,
-       "price": -830.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Ayo Dosunmu 1+ Threes Made",
-       "p": 0.8929,
-       "price": -1260.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Bones Hyland 1+ Threes Made",
-       "p": 0.8711,
-       "price": -1020.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jaden McDaniels 10+ Points",
-       "p": 0.8726,
-       "price": -1180.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
-  },
-  {
-   "id": "2026-12-01-nba-band-180-250",
-   "kind": "nba-band-180-250",
-   "title": "NBA parlay \u00b7 +180 to +250",
-   "date": "2026-12-01",
-   "sports": [
-    "NBA"
-   ],
-   "chance": 0.27253,
-   "miss": 0.72747,
-   "book_price": 191,
-   "start_utc": "2026-12-02T00:30:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +180 to +250",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NBA",
-     "game": "ATL @ MIA",
-     "game_id": "401910070",
-     "start_utc": "2026-12-02T00:30:00+00:00",
-     "kind": "slip",
-     "id": "1dad84d59571",
-     "title": "Lock \u00b7 4-leg props SGP",
-     "chance": 0.58959,
-     "price": -204,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Dyson Daniels 4+ Assists",
-       "p": 0.8539,
-       "price": -586.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Nickeil Alexander-Walker 12+ Points",
-       "p": 0.888,
-       "price": -1140.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jalen Johnson 12+ Points",
-       "p": 0.8978,
-       "price": -1400.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Bam Adebayo 12+ Points",
-       "p": 0.8673,
-       "price": -1080.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NBA",
-     "game": "NY @ CHI",
-     "game_id": "401910071",
-     "start_utc": "2026-12-02T01:00:00+00:00",
-     "kind": "slip",
-     "id": "da190314e814",
-     "title": "Second 4-leg props SGP",
-     "chance": 0.46223,
-     "price": -105,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Tre Jones 8+ Points",
-       "p": 0.8068,
-       "price": -352.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Karl-Anthony Towns 15+ Points",
-       "p": 0.8315,
-       "price": -557.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Landry Shamet 6+ Points",
-       "p": 0.8366,
-       "price": -720.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jalen Smith 1+ Threes Made",
-       "p": 0.8256,
-       "price": -770.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
-  },
-  {
-   "id": "2026-12-01-nba-band-300-500",
-   "kind": "nba-band-300-500",
-   "title": "NBA parlay \u00b7 +300 to +500",
-   "date": "2026-12-01",
-   "sports": [
-    "NBA"
-   ],
-   "chance": 0.19054,
-   "miss": 0.80946,
-   "book_price": 320,
-   "start_utc": "2026-12-02T00:00:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +300 to +500",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NBA",
-     "game": "IND @ CLE",
-     "game_id": "401910068",
-     "start_utc": "2026-12-02T00:00:00+00:00",
-     "kind": "slip",
-     "id": "4496efd0f8d9",
-     "title": "6-leg props SGP",
-     "chance": 0.37251,
-     "price": 150,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Andrew Nembhard 5+ Assists",
-       "p": 0.8026,
-       "price": -290.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Andrew Nembhard 10+ Points",
-       "p": 0.8042,
-       "price": -452.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jarrett Allen 8+ Points",
-       "p": 0.8689,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Donovan Mitchell 20+ Points",
-       "p": 0.8461,
-       "price": -730.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Donovan Mitchell 4+ Assists",
-       "p": 0.8226,
-       "price": -630.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Pascal Siakam 3+ Rebounds",
-       "p": 0.8848,
-       "price": -2400.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NBA",
-     "game": "NY @ CHI",
-     "game_id": "401910071",
-     "start_utc": "2026-12-02T01:00:00+00:00",
-     "kind": "slip",
-     "id": "175bc1b2bf9b",
-     "title": "6-leg props SGP",
-     "chance": 0.51149,
-     "price": -147,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "OG Anunoby 4+ Rebounds",
-       "p": 0.8666,
-       "price": -516.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jalen Brunson 4+ Assists",
-       "p": 0.8922,
-       "price": -1160.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Buddy Hield 1+ Threes Made",
-       "p": 0.9347,
-       "price": -3600.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Matas Buzelis 1+ Threes Made",
-       "p": 0.8671,
-       "price": -1200.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jalen Brunson 1+ Threes Made",
-       "p": 0.8987,
-       "price": -2300.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Matas Buzelis 10+ Points",
-       "p": 0.8365,
-       "price": -870.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
-  },
-  {
-   "id": "2026-12-01-nba-band-600-1000",
-   "kind": "nba-band-600-1000",
-   "title": "NBA parlay \u00b7 +600 to +1000",
-   "date": "2026-12-01",
-   "sports": [
-    "NBA"
-   ],
-   "chance": 0.10152,
-   "miss": 0.89848,
-   "book_price": 627,
-   "start_utc": "2026-12-02T00:00:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +600 to +1000",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NBA",
-     "game": "IND @ CLE",
-     "game_id": "401910068",
-     "start_utc": "2026-12-02T00:00:00+00:00",
-     "kind": "slip",
-     "id": "4496efd0f8d9",
-     "title": "6-leg props SGP",
-     "chance": 0.37251,
-     "price": 150,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Andrew Nembhard 5+ Assists",
-       "p": 0.8026,
-       "price": -290.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Andrew Nembhard 10+ Points",
-       "p": 0.8042,
-       "price": -452.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jarrett Allen 8+ Points",
-       "p": 0.8689,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Donovan Mitchell 20+ Points",
-       "p": 0.8461,
-       "price": -730.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Donovan Mitchell 4+ Assists",
-       "p": 0.8226,
-       "price": -630.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Pascal Siakam 3+ Rebounds",
-       "p": 0.8848,
-       "price": -2400.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NBA",
-     "game": "ATL @ MIA",
-     "game_id": "401910070",
-     "start_utc": "2026-12-02T00:30:00+00:00",
-     "kind": "slip",
-     "id": "1dad84d59571",
-     "title": "Lock \u00b7 4-leg props SGP",
-     "chance": 0.58959,
-     "price": -204,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Dyson Daniels 4+ Assists",
-       "p": 0.8539,
-       "price": -586.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Nickeil Alexander-Walker 12+ Points",
-       "p": 0.888,
-       "price": -1140.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jalen Johnson 12+ Points",
-       "p": 0.8978,
-       "price": -1400.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Bam Adebayo 12+ Points",
-       "p": 0.8673,
-       "price": -1080.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NBA",
-     "game": "NY @ CHI",
-     "game_id": "401910071",
-     "start_utc": "2026-12-02T01:00:00+00:00",
-     "kind": "slip",
-     "id": "da190314e814",
-     "title": "Second 4-leg props SGP",
-     "chance": 0.46223,
-     "price": -105,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Tre Jones 8+ Points",
-       "p": 0.8068,
-       "price": -352.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Karl-Anthony Towns 15+ Points",
-       "p": 0.8315,
-       "price": -557.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Landry Shamet 6+ Points",
-       "p": 0.8366,
-       "price": -720.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jalen Smith 1+ Threes Made",
-       "p": 0.8256,
-       "price": -770.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
-  },
-  {
-   "id": "2026-12-01-nba-band-1200+",
-   "kind": "nba-band-1200+",
-   "title": "NBA parlay \u00b7 +1200 and longer \u00b7 lotto",
-   "date": "2026-12-01",
-   "sports": [
-    "NBA"
-   ],
-   "chance": 0.04145,
-   "miss": 0.95855,
-   "book_price": 1254,
-   "start_utc": "2026-12-02T00:00:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +1200 and longer",
-   "lotto": true,
-   "parts": [
-    {
-     "sport": "NBA",
-     "game": "IND @ CLE",
-     "game_id": "401910068",
-     "start_utc": "2026-12-02T00:00:00+00:00",
-     "kind": "slip",
-     "id": "4496efd0f8d9",
-     "title": "6-leg props SGP",
-     "chance": 0.37251,
-     "price": 150,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Andrew Nembhard 5+ Assists",
-       "p": 0.8026,
-       "price": -290.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Andrew Nembhard 10+ Points",
-       "p": 0.8042,
-       "price": -452.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jarrett Allen 8+ Points",
-       "p": 0.8689,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Donovan Mitchell 20+ Points",
-       "p": 0.8461,
-       "price": -730.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Donovan Mitchell 4+ Assists",
-       "p": 0.8226,
-       "price": -630.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Pascal Siakam 3+ Rebounds",
-       "p": 0.8848,
-       "price": -2400.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NBA",
-     "game": "ATL @ MIA",
-     "game_id": "401910070",
-     "start_utc": "2026-12-02T00:30:00+00:00",
-     "kind": "slip",
-     "id": "1dad84d59571",
-     "title": "Lock \u00b7 4-leg props SGP",
-     "chance": 0.58959,
-     "price": -204,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Dyson Daniels 4+ Assists",
-       "p": 0.8539,
-       "price": -586.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Nickeil Alexander-Walker 12+ Points",
-       "p": 0.888,
-       "price": -1140.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jalen Johnson 12+ Points",
-       "p": 0.8978,
-       "price": -1400.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Bam Adebayo 12+ Points",
-       "p": 0.8673,
-       "price": -1080.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NBA",
-     "game": "NY @ CHI",
-     "game_id": "401910071",
-     "start_utc": "2026-12-02T01:00:00+00:00",
-     "kind": "slip",
-     "id": "da190314e814",
-     "title": "Second 4-leg props SGP",
-     "chance": 0.46223,
-     "price": -105,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Tre Jones 8+ Points",
-       "p": 0.8068,
-       "price": -352.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Karl-Anthony Towns 15+ Points",
-       "p": 0.8315,
-       "price": -557.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Landry Shamet 6+ Points",
-       "p": 0.8366,
-       "price": -720.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jalen Smith 1+ Threes Made",
-       "p": 0.8256,
-       "price": -770.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NBA",
-     "game": "MIN @ POR",
-     "game_id": "401910074",
-     "start_utc": "2026-12-02T04:00:00+00:00",
-     "kind": "slip",
-     "id": "74f863ad0bb0",
-     "title": "6-leg props SGP",
-     "chance": 0.40831,
-     "price": -116,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Toumani Camara 3+ Rebounds",
-       "p": 0.8489,
-       "price": -660.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Ayo Dosunmu 1+ Threes Made",
-       "p": 0.8929,
-       "price": -1260.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Bones Hyland 1+ Threes Made",
-       "p": 0.8711,
-       "price": -1020.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Donovan Clingan 6+ Points",
-       "p": 0.84,
-       "price": -940.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Ayo Dosunmu 12+ Points",
-       "p": 0.8359,
-       "price": -910.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Toumani Camara 6+ Points",
-       "p": 0.8325,
-       "price": -910.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
-  },
-  {
-   "id": "2026-12-01-nhl-band-100-160",
-   "kind": "nhl-band-100-160",
-   "title": "NHL parlay \u00b7 +100 to +160",
-   "date": "2026-12-01",
-   "sports": [
-    "NHL"
-   ],
-   "chance": 0.51173,
-   "miss": 0.48827,
-   "book_price": 101,
-   "start_utc": "2026-12-02T00:00:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +100 to +160",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NHL",
-     "game": "VAN @ WSH",
-     "game_id": "2026020439",
-     "start_utc": "2026-12-02T00:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-01-VAN-WSH-closer",
-     "title": "Game-line closer",
-     "chance": 0.9091,
-     "price": -1300,
-     "books": [
-      "FanDuel"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "WSH +1.5 puck line",
-       "p": 0.9091,
-       "price": -1300.0,
-       "book": "FanDuel"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "COL @ BOS",
-     "game_id": "2026020440",
-     "start_utc": "2026-12-02T01:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-01-COL-BOS-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.5629,
-     "price": -116,
-     "books": [
-      "FanDuel"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Mackenzie Blackwood 19+ saves",
-       "p": 0.8763,
-       "price": -420.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Pavel Zacha 1+ shots on goal",
-       "p": 0.8744,
-       "price": -780.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Gabriel Landeskog 1+ shots on goal",
-       "p": 0.8546,
-       "price": -850.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Fraser Minten 1+ shots on goal",
-       "p": 0.8332,
-       "price": -520.0,
-       "book": "FanDuel"
-      }
-     ]
-    }
-   ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
-  },
-  {
-   "id": "2026-12-01-nhl-band-180-250",
+   "id": "2026-12-02-nhl-band-180-250",
    "kind": "nhl-band-180-250",
    "title": "NHL parlay \u00b7 +180 to +250",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "sports": [
     "NHL"
    ],
-   "chance": 0.34573,
-   "miss": 0.65427,
-   "book_price": 190,
-   "start_utc": "2026-12-02T00:00:00+00:00",
+   "chance": 0.23106,
+   "miss": 0.76894,
+   "book_price": 237,
+   "start_utc": "2026-12-03T01:00:00+00:00",
    "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +180 to +250",
    "lotto": false,
    "parts": [
     {
      "sport": "NHL",
-     "game": "VAN @ WSH",
-     "game_id": "2026020439",
-     "start_utc": "2026-12-02T00:00:00+00:00",
+     "game": "PIT @ STL",
+     "game_id": "2026020446",
+     "start_utc": "2026-12-03T01:00:00+00:00",
      "kind": "slip",
-     "id": "2026-12-01-VAN-WSH-closer",
-     "title": "Game-line closer",
-     "chance": 0.9091,
-     "price": -1300,
+     "id": "2026-12-02-PIT-STL-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5121,
+     "price": -141,
      "books": [
-      "FanDuel"
+      "DraftKings"
      ],
      "early": true,
      "legs": [
       {
-       "label": "WSH +1.5 puck line",
-       "p": 0.9091,
-       "price": -1300.0,
-       "book": "FanDuel"
+       "label": "Bryan Rust 1+ shots on goal",
+       "p": 0.8717,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tommy Novak 1+ shots on goal",
+       "p": 0.855,
+       "price": -650.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mason McTavish 1+ shots on goal",
+       "p": 0.8415,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Robert Thomas 1+ shots on goal",
+       "p": 0.808,
+       "price": -475.0,
+       "book": "DraftKings"
       }
      ]
     },
     {
      "sport": "NHL",
-     "game": "COL @ BOS",
-     "game_id": "2026020440",
-     "start_utc": "2026-12-02T01:00:00+00:00",
+     "game": "WPG @ UTA",
+     "game_id": "2026020447",
+     "start_utc": "2026-12-03T02:30:00+00:00",
      "kind": "slip",
-     "id": "2026-12-01-COL-BOS-sgp6",
-     "title": "6-leg slip",
-     "chance": 0.3803,
-     "price": 169,
+     "id": "2026-12-02-WPG-UTA-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.4512,
+     "price": -103,
      "books": [
-      "FanDuel"
+      "DraftKings"
      ],
-     "early": false,
+     "early": true,
      "legs": [
       {
-       "label": "Mackenzie Blackwood 19+ saves",
-       "p": 0.8763,
-       "price": -420.0,
-       "book": "FanDuel"
+       "label": "Vincent Trocheck 1+ shots on goal",
+       "p": 0.8844,
+       "price": -1000.0,
+       "book": "DraftKings"
       },
       {
-       "label": "Pavel Zacha 1+ shots on goal",
-       "p": 0.8744,
-       "price": -780.0,
-       "book": "FanDuel"
+       "label": "Lawson Crouse 1+ shots on goal",
+       "p": 0.8189,
+       "price": -600.0,
+       "book": "DraftKings"
       },
       {
-       "label": "Gabriel Landeskog 1+ shots on goal",
-       "p": 0.8546,
-       "price": -850.0,
-       "book": "FanDuel"
+       "label": "MacKenzie Weegar 1+ shots on goal",
+       "p": 0.8004,
+       "price": -650.0,
+       "book": "DraftKings"
       },
       {
-       "label": "Nicolas Roy 1+ shots on goal",
-       "p": 0.835,
-       "price": -440.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Fraser Minten 1+ shots on goal",
-       "p": 0.8332,
-       "price": -520.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Devon Toews 1+ shots on goal",
-       "p": 0.7937,
-       "price": -560.0,
-       "book": "FanDuel"
+       "label": "Clayton Keller 1+ points",
+       "p": 0.7504,
+       "price": -300.0,
+       "book": "DraftKings"
       }
      ]
     }
    ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
+   "made_at": "2026-12-02T17:00:48+00:00"
   },
   {
-   "id": "2026-12-01-nhl-band-300-500",
+   "id": "2026-12-02-nhl-band-300-500",
    "kind": "nhl-band-300-500",
    "title": "NHL parlay \u00b7 +300 to +500",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "sports": [
     "NHL"
    ],
-   "chance": 0.25372,
-   "miss": 0.74628,
-   "book_price": 303,
-   "start_utc": "2026-12-02T00:00:00+00:00",
+   "chance": 0.14935,
+   "miss": 0.85065,
+   "book_price": 389,
+   "start_utc": "2026-12-03T01:00:00+00:00",
    "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +300 to +500",
    "lotto": false,
    "parts": [
     {
      "sport": "NHL",
-     "game": "VAN @ WSH",
-     "game_id": "2026020439",
-     "start_utc": "2026-12-02T00:00:00+00:00",
+     "game": "PIT @ STL",
+     "game_id": "2026020446",
+     "start_utc": "2026-12-03T01:00:00+00:00",
      "kind": "slip",
-     "id": "2026-12-01-VAN-WSH-ml",
-     "title": "Moneyline",
-     "chance": 0.8182,
-     "price": -375,
+     "id": "2026-12-02-PIT-STL-sgp6",
+     "title": "6-leg slip",
+     "chance": 0.331,
+     "price": 148,
      "books": [
-      "FanDuel"
+      "DraftKings"
      ],
      "early": true,
      "legs": [
       {
-       "label": "WSH moneyline",
-       "p": 0.8182,
-       "price": -375.0,
-       "book": "FanDuel"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "FLA @ NYI",
-     "game_id": "2026020438",
-     "start_utc": "2026-12-02T00:00:00Z",
-     "kind": "line",
-     "title": "NYI +2.5 puck line",
-     "chance": 0.8154,
-     "price": -550.0,
-     "books": [
-      "fanduel"
-     ],
-     "legs": [
+       "label": "Bryan Rust 1+ shots on goal",
+       "p": 0.8717,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
       {
-       "label": "NYI +2.5 puck line",
-       "p": 0.8154,
-       "price": -550.0,
-       "book": "fanduel"
+       "label": "Tommy Novak 1+ shots on goal",
+       "p": 0.855,
+       "price": -650.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mason McTavish 1+ shots on goal",
+       "p": 0.8415,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Robert Thomas 1+ shots on goal",
+       "p": 0.808,
+       "price": -475.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jake Neighbours 1+ shots on goal",
+       "p": 0.7951,
+       "price": -475.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kris Letang 1+ shots on goal",
+       "p": 0.7886,
+       "price": -500.0,
+       "book": "DraftKings"
       }
      ]
     },
     {
      "sport": "NHL",
-     "game": "COL @ BOS",
-     "game_id": "2026020440",
-     "start_utc": "2026-12-02T01:00:00+00:00",
+     "game": "WPG @ UTA",
+     "game_id": "2026020447",
+     "start_utc": "2026-12-03T02:30:00+00:00",
      "kind": "slip",
-     "id": "2026-12-01-COL-BOS-sgp6",
-     "title": "6-leg slip",
-     "chance": 0.3803,
-     "price": 169,
+     "id": "2026-12-02-WPG-UTA-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.4512,
+     "price": -103,
      "books": [
-      "FanDuel"
+      "DraftKings"
      ],
-     "early": false,
+     "early": true,
      "legs": [
       {
-       "label": "Mackenzie Blackwood 19+ saves",
-       "p": 0.8763,
-       "price": -420.0,
-       "book": "FanDuel"
+       "label": "Vincent Trocheck 1+ shots on goal",
+       "p": 0.8844,
+       "price": -1000.0,
+       "book": "DraftKings"
       },
       {
-       "label": "Pavel Zacha 1+ shots on goal",
-       "p": 0.8744,
-       "price": -780.0,
-       "book": "FanDuel"
+       "label": "Lawson Crouse 1+ shots on goal",
+       "p": 0.8189,
+       "price": -600.0,
+       "book": "DraftKings"
       },
       {
-       "label": "Gabriel Landeskog 1+ shots on goal",
-       "p": 0.8546,
-       "price": -850.0,
-       "book": "FanDuel"
+       "label": "MacKenzie Weegar 1+ shots on goal",
+       "p": 0.8004,
+       "price": -650.0,
+       "book": "DraftKings"
       },
       {
-       "label": "Nicolas Roy 1+ shots on goal",
-       "p": 0.835,
-       "price": -440.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Fraser Minten 1+ shots on goal",
-       "p": 0.8332,
-       "price": -520.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Devon Toews 1+ shots on goal",
-       "p": 0.7937,
-       "price": -560.0,
-       "book": "FanDuel"
+       "label": "Clayton Keller 1+ points",
+       "p": 0.7504,
+       "price": -300.0,
+       "book": "DraftKings"
       }
      ]
     }
    ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
+   "made_at": "2026-12-02T17:00:48+00:00"
   },
   {
-   "id": "2026-12-01-nhl-band-600-1000",
+   "id": "2026-12-02-nhl-band-600-1000",
    "kind": "nhl-band-600-1000",
    "title": "NHL parlay \u00b7 +600 to +1000",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "sports": [
     "NHL"
    ],
-   "chance": 0.12709,
-   "miss": 0.87291,
-   "book_price": 613,
-   "start_utc": "2026-12-02T00:00:00+00:00",
+   "chance": 0.07185,
+   "miss": 0.92815,
+   "book_price": 985,
+   "start_utc": "2026-12-03T01:00:00+00:00",
    "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +600 to +1000",
    "lotto": false,
    "parts": [
     {
      "sport": "NHL",
-     "game": "VAN @ WSH",
-     "game_id": "2026020439",
-     "start_utc": "2026-12-02T00:00:00+00:00",
+     "game": "PIT @ STL",
+     "game_id": "2026020446",
+     "start_utc": "2026-12-03T01:00:00+00:00",
      "kind": "slip",
-     "id": "2026-12-01-VAN-WSH-closer",
-     "title": "Game-line closer",
-     "chance": 0.9091,
-     "price": -1300,
+     "id": "2026-12-02-PIT-STL-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5121,
+     "price": -141,
      "books": [
-      "FanDuel"
+      "DraftKings"
      ],
      "early": true,
      "legs": [
       {
-       "label": "WSH +1.5 puck line",
-       "p": 0.9091,
-       "price": -1300.0,
-       "book": "FanDuel"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "DAL @ SEA",
-     "game_id": "2026020442",
-     "start_utc": "2026-12-02T02:40:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-01-DAL-SEA-atg",
-     "title": "Anytime goal scorer",
-     "chance": 0.1398,
-     "price": 562,
-     "books": [
-      "FanDuel"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Jason Robertson anytime goal scorer",
-       "p": 0.3814,
-       "price": 145.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Wyatt Johnston anytime goal scorer",
-       "p": 0.375,
-       "price": 170.0,
-       "book": "FanDuel"
-      }
-     ]
-    }
-   ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
-  },
-  {
-   "id": "2026-12-01-nhl-band-1200+",
-   "kind": "nhl-band-1200+",
-   "title": "NHL parlay \u00b7 +1200 and longer",
-   "date": "2026-12-01",
-   "sports": [
-    "NHL"
-   ],
-   "chance": 0.07566,
-   "miss": 0.92434,
-   "book_price": 1285,
-   "start_utc": "2026-12-02T00:00:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +1200 and longer",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NHL",
-     "game": "VAN @ WSH",
-     "game_id": "2026020439",
-     "start_utc": "2026-12-02T00:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-01-VAN-WSH-ml",
-     "title": "Moneyline",
-     "chance": 0.8182,
-     "price": -375,
-     "books": [
-      "FanDuel"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "WSH moneyline",
-       "p": 0.8182,
-       "price": -375.0,
-       "book": "FanDuel"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "FLA @ NYI",
-     "game_id": "2026020438",
-     "start_utc": "2026-12-02T00:00:00Z",
-     "kind": "line",
-     "title": "NYI +2.5 puck line",
-     "chance": 0.8154,
-     "price": -550.0,
-     "books": [
-      "fanduel"
-     ],
-     "legs": [
-      {
-       "label": "NYI +2.5 puck line",
-       "p": 0.8154,
-       "price": -550.0,
-       "book": "fanduel"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "SJS @ NJD",
-     "game_id": "2026020437",
-     "start_utc": "2026-12-02T00:30:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-01-SJS-NJD-atg",
-     "title": "Anytime goal scorer",
-     "chance": 0.1134,
-     "price": 825,
-     "books": [
-      "FanDuel"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Nico Hischier anytime goal scorer",
-       "p": 0.3581,
-       "price": 150.0,
-       "book": "FanDuel"
-      },
-      {
-       "label": "Connor Brown anytime goal scorer",
-       "p": 0.3224,
-       "price": 270.0,
-       "book": "FanDuel"
-      }
-     ]
-    }
-   ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
-  },
-  {
-   "id": "2026-12-01-nhl-lines",
-   "kind": "nhl-lines",
-   "title": "NHL moneyline & spread parlay",
-   "date": "2026-12-01",
-   "sports": [
-    "NHL"
-   ],
-   "chance": 0.39147,
-   "miss": 0.60853,
-   "book_price": 108,
-   "start_utc": "2026-12-02T00:00:00Z",
-   "how_chosen": "the highest-chance set of NHL moneylines and spreads (alternates included) that clear the NHL bar, one per game, priced +100 to +250",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NHL",
-     "game": "CGY @ DET",
-     "game_id": "2026020436",
-     "start_utc": "2026-12-02T00:00:00Z",
-     "kind": "line",
-     "title": "DET +2.5 puck line",
-     "chance": 0.8345,
-     "price": -950.0,
-     "books": [
-      "fanduel"
-     ],
-     "legs": [
-      {
-       "label": "DET +2.5 puck line",
-       "p": 0.8345,
-       "price": -950.0,
-       "book": "fanduel"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "FLA @ NYI",
-     "game_id": "2026020438",
-     "start_utc": "2026-12-02T00:00:00Z",
-     "kind": "line",
-     "title": "NYI +2.5 puck line",
-     "chance": 0.8154,
-     "price": -550.0,
-     "books": [
-      "fanduel"
-     ],
-     "legs": [
-      {
-       "label": "NYI +2.5 puck line",
-       "p": 0.8154,
-       "price": -550.0,
-       "book": "fanduel"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "VAN @ WSH",
-     "game_id": "2026020439",
-     "start_utc": "2026-12-02T00:00:00Z",
-     "kind": "line",
-     "title": "WSH moneyline",
-     "chance": 0.8182,
-     "price": -375.0,
-     "books": [
-      "fanduel"
-     ],
-     "legs": [
-      {
-       "label": "WSH moneyline",
-       "p": 0.8182,
-       "price": -375.0,
-       "book": "fanduel"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "COL @ BOS",
-     "game_id": "2026020440",
-     "start_utc": "2026-12-02T01:00:00Z",
-     "kind": "line",
-     "title": "COL +2.5 puck line",
-     "chance": 0.8141,
-     "price": -700.0,
-     "books": [
-      "fanduel"
-     ],
-     "legs": [
-      {
-       "label": "COL +2.5 puck line",
-       "p": 0.8141,
-       "price": -700.0,
-       "book": "fanduel"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "MIN @ ANA",
-     "game_id": "2026020443",
-     "start_utc": "2026-12-02T03:00:00Z",
-     "kind": "line",
-     "title": "MIN +2.5 puck line",
-     "chance": 0.8637,
-     "price": -1000.0,
-     "books": [
-      "fanduel"
-     ],
-     "legs": [
-      {
-       "label": "MIN +2.5 puck line",
-       "p": 0.8637,
+       "label": "Bryan Rust 1+ shots on goal",
+       "p": 0.8717,
        "price": -1000.0,
-       "book": "fanduel"
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tommy Novak 1+ shots on goal",
+       "p": 0.855,
+       "price": -650.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mason McTavish 1+ shots on goal",
+       "p": 0.8415,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Robert Thomas 1+ shots on goal",
+       "p": 0.808,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "WPG @ UTA",
+     "game_id": "2026020447",
+     "start_utc": "2026-12-03T02:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-02-WPG-UTA-atg",
+     "title": "Anytime goal scorer",
+     "chance": 0.1403,
+     "price": 535,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Dylan Guenther anytime goal scorer",
+       "p": 0.3881,
+       "price": 135.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Clayton Keller anytime goal scorer",
+       "p": 0.3579,
+       "price": 170.0,
+       "book": "DraftKings"
       }
      ]
     }
    ],
-   "made_at": "2026-12-01T23:36:34+00:00",
-   "locked": true
+   "made_at": "2026-12-02T17:00:48+00:00"
+  },
+  {
+   "id": "2026-12-02-nhl-band-1200+",
+   "kind": "nhl-band-1200+",
+   "title": "NHL parlay \u00b7 +1200 and longer \u00b7 lotto",
+   "date": "2026-12-02",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.0467,
+   "miss": 0.9533,
+   "book_price": 1500,
+   "start_utc": "2026-12-03T01:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +1200 and longer",
+   "lotto": true,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "PIT @ STL",
+     "game_id": "2026020446",
+     "start_utc": "2026-12-03T01:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-02-PIT-STL-atg",
+     "title": "Anytime goal scorer",
+     "chance": 0.1035,
+     "price": 712,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Rickard Rakell anytime goal scorer",
+       "p": 0.3317,
+       "price": 180.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Dylan Holloway anytime goal scorer",
+       "p": 0.3245,
+       "price": 190.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "WPG @ UTA",
+     "game_id": "2026020447",
+     "start_utc": "2026-12-03T02:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-02-WPG-UTA-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.4512,
+     "price": -103,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vincent Trocheck 1+ shots on goal",
+       "p": 0.8844,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Lawson Crouse 1+ shots on goal",
+       "p": 0.8189,
+       "price": -600.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "MacKenzie Weegar 1+ shots on goal",
+       "p": 0.8004,
+       "price": -650.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Clayton Keller 1+ points",
+       "p": 0.7504,
+       "price": -300.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-02T17:00:48+00:00"
   }
  ],
  "notes": [
-  "No cross-sport multi-SGP: it needs a core slip in at least 2 sports that have not started, and no sport has one.",
+  "No cross-sport multi-SGP: it needs a core slip in at least 2 sports that have not started, and NHL has one.",
   "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and no sport has one that has not started.",
   "No NBA parlay at +100 to +160: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +180 to +250: no set of tonight's NBA slips and lines from different games lands there.",
@@ -1383,10 +400,6 @@
   "No NBA parlay at +1200 and longer: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA moneyline & spread parlay: fewer than two games have a line that clears the NBA bar and fits +100 to +250.",
   "No NHL parlay at +100 to +160: no set of tonight's NHL slips and lines from different games lands there.",
-  "No NHL parlay at +180 to +250: no set of tonight's NHL slips and lines from different games lands there.",
-  "No NHL parlay at +300 to +500: no set of tonight's NHL slips and lines from different games lands there.",
-  "No NHL parlay at +600 to +1000: no set of tonight's NHL slips and lines from different games lands there.",
-  "No NHL parlay at +1200 and longer: no set of tonight's NHL slips and lines from different games lands there.",
   "No NHL moneyline & spread parlay: fewer than two games have a line that clears the NHL bar and fits +100 to +250.",
   "No cross-sport moneyline & spread parlay: it needs a qualifying line in both the NBA and the NHL."
  ]
