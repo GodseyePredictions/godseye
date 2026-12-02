@@ -801,7 +801,7 @@ def test_anytime_scorer_singles_to_quadruples(world):
               "legs": [{**l, "player_id": l["player_id"] * 10 + i} if l.get("player_id") else l for l in out["legs"]]} for i in range(5)]
     src = {(g["game_id"], l["player_id"]): l for g in games for l in g["legs"] if l["market"] == "goals" and l.get("rung") == 1}
     a = cfg["tickets"]["scorer_props"]
-    assert a["counts"] == {1: 6, 2: 4, 3: 3, 4: 2} and a["longshot_sizes"][0] == 4
+    assert a["counts"] == {1: 6, 2: 4, 3: 3, 4: 2} and a["shown_under_bar"] == [3, 4]
     slips, notes = tickets.scorer_props(games, cfg)
     assert slips and len({t["kind"] for t in slips}) == len(slips)                                     # a kind names its players, so it is stable between runs
     best = max(l["p"] for (gid, _), l in src.items() if gid != 4 and l["p"] >= 0.05 and l.get("matchup") != "weak")
@@ -820,18 +820,21 @@ def test_anytime_scorer_singles_to_quadruples(world):
             for ls in by_game.values():
                 chance *= joint(ls)                                                                    # same-game scorers counted together
             assert t["chance"] == pytest.approx(chance, abs=1e-4)
-            assert t["chance"] >= cfg["tickets"]["min_chance"] and not t.get("longshot")               # nothing under the bar
+            under = t["chance"] < cfg["tickets"]["min_chance"]
+            assert not under or k in (3, 4)                                                             # a single or double under the bar is never issued
+            assert bool(t.get("longshot")) == under and t["title"].endswith("· longshot") == under    # under the bar: labelled, every time
     assert [t for t in slips if t["size"] == 1][0]["legs"][0]["prob"] == pytest.approx(best, abs=1e-4)  # the most likely scorer first
-    # every size under the bar: nothing is issued and each size says why
+    # every size under the bar (owner, 2 December: "yes show the triples and quadruples as longshots"): the triples and
+    # quadruples are still issued, each labelled a longshot; singles and doubles are not, and say why
     high = {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999}}
-    none, why = tickets.scorer_props(games, high)
-    assert none == [] and len(why) == 4 and all("under the" in n for n in why)
-    # the day's one labelled longshot is free: the quadruple takes it, and only one slip does
-    one, why = tickets.scorer_props(games, high, longshot=True)
-    assert len(one) == 1 and one[0]["longshot"] and one[0]["size"] == 4 and one[0]["title"].endswith("· lotto")
-    assert sum("labelled longshot" in n for n in why) == 1 and sum(n.startswith("No anytime scorer") for n in why) == 3
-    trip = {**high, "tickets": {**high["tickets"], "scorer_props": {**a, "longshot_sizes": [3]}}}
-    assert [t["size"] for t in tickets.scorer_props(games, trip, longshot=True)[0]] == [3]
+    long, why = tickets.scorer_props(games, high)
+    assert sorted(t["size"] for t in long) == [3, 3, 3, 4, 4] and all(t["longshot"] and t["title"].endswith("· longshot") for t in long)
+    assert sum(n.startswith("No anytime scorer") for n in why) == 2 and sum("labelled as a longshot" in n for n in why) == 2
+    # a size not named in shown_under_bar keeps the bar
+    strict = {**high, "tickets": {**high["tickets"], "scorer_props": {**a, "shown_under_bar": [4]}}}
+    only, why = tickets.scorer_props(games, strict)
+    assert [t["size"] for t in only] == [4, 4] and sum(n.startswith("No anytime scorer") for n in why) == 3
+    assert tickets.scorer_props(games, {**high, "tickets": {**high["tickets"], "scorer_props": {**a, "shown_under_bar": []}}})[0] == []
     # confirmed games first: an early game only fills what is left of a size, and the slip says which game
     few = {**cfg, "tickets": {**cfg["tickets"], "scorer_props": {**a, "counts": {1: 3}, "pool": 2}}}
     mixed = [{**g, "early": g["game_id"] in (2, 3)} for g in games]

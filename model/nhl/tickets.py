@@ -423,7 +423,7 @@ def player_parlays(games: list, cfg) -> list:
     return out
 
 
-def scorer_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]:
+def scorer_props(games: list, cfg) -> tuple[list, list]:
     """Owner, 2 December 2026: "Any Time Goal Scorer Props for NHL: singles doubles triples quadruples."
 
     The board's most likely listed anytime goal scorers as singles, doubles, triples and quadruples: several of each,
@@ -435,15 +435,17 @@ def scorer_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]:
     Sets on confirmed games come first. A game flagged `early` (goalies or lines not confirmed) only fills what is left
     of a size, and a slip that uses one says so (`includes_early`).
 
-    Nothing under the chance bar is issued. `longshot`: the day's one labelled longshot is still free (no lotto ticket),
-    so the most likely set of the first size in `scorer_props.longshot_sizes` that is under the bar is issued, labelled
-    a longshot; the quadruple comes first there (owner, 1 December). Returns (slips, why a size is short)."""
+    The chance bar: a single or double under `min_chance` is not issued. A scorer goes in about one game in three, so
+    triples and quadruples sit under the bar; the owner asked for them all the same (2 December: "yes show the triples
+    and quadruples as longshots"), so a size in `scorer_props.shown_under_bar` is issued under the bar too, each slip
+    labelled a longshot. These do not use the day's one labelled-longshot place. Returns (slips, notes on each size)."""
     from itertools import combinations
     c, a = cfg["tickets"], cfg["tickets"].get("scorer_props") or {}
     counts = {int(k): int(v) for k, v in (a.get("counts") or {}).items()}
     if not counts:
         return [], []
     per_game, width, bar = a.get("max_legs_per_game", 3), a.get("pool", 8), c.get("min_chance", 0.0)
+    shown = set(a.get("shown_under_bar") or [])
     firm, soft = [], []
     for g in games:
         if not g.get("gates_ok"):
@@ -457,7 +459,7 @@ def scorer_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]:
                 best[l["player_id"]] = l
         (soft if g.get("early") else firm).extend((g, {**l, "label": f"{l['player']} anytime goal scorer"}) for l in best.values())
     cands = sorted(firm, key=lambda x: -x[1]["p"])[:width] + sorted(soft, key=lambda x: -x[1]["p"])[:width]
-    out, notes, under = [], [], {}
+    out, notes = [], []
     for k in sorted(counts):
         word, ranked = SCORER_WORDS.get(k, f"{k}-leg"), []
         for combo in combinations(cands, k):
@@ -474,22 +476,19 @@ def scorer_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]:
             early = sorted({g["label"] for g, _ in combo if g.get("early")})
             ranked.append({**t, "includes_early": early} if early else t)
         ranked.sort(key=lambda t: (bool(t.get("includes_early")), -t["chance"]))          # confirmed games first
-        good = [t for t in ranked if t["chance"] >= bar][:counts[k]]
-        out += good
         if not ranked:
             notes.append(f"No anytime scorer {word}: fewer than {k} scorers clear {c['atg_min_prob']:.0%} at a listed price tonight"
                          + (f", with at most {per_game} from one game." if k > 1 else "."))
-        elif not good:
-            under[k] = ranked[0]
-    took = next((k for k in a.get("longshot_sizes", []) if k in under), None) if longshot else None
-    for k, t in sorted(under.items()):
-        word = SCORER_WORDS.get(k, f"{k}-leg")
-        if k == took:
-            out.append({**t, "title": f"{t['title']} · lotto", "longshot": True})
-            notes.append(f"The most likely anytime scorer {word} is {t['chance']:.1%}, under the {bar:.0%} a slip needs: "
-                         "it is issued as the day's one labelled longshot.")
-        else:
-            notes.append(f"No anytime scorer {word}: the most likely one is {t['chance']:.1%}, under the {bar:.0%} a slip needs.")
+            continue
+        take = [t for t in ranked if t["chance"] >= bar or k in shown][:counts[k]]
+        long = [t for t in take if t["chance"] < bar]
+        out += [{**t, "title": f"{t['title']} · longshot", "longshot": True} if t["chance"] < bar else t for t in take]
+        if long:
+            top = max(t["chance"] for t in long)
+            notes.append(f"{'Every' if len(long) == len(take) else 'Some'} anytime scorer {word} tonight is under the {bar:.0%} a slip needs "
+                         f"(the most likely of those is {top:.1%}): each is shown labelled as a longshot.")
+        elif not take:
+            notes.append(f"No anytime scorer {word}: the most likely one is {ranked[0]['chance']:.1%}, under the {bar:.0%} a slip needs.")
     return out, notes
 
 

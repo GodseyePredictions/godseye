@@ -218,7 +218,7 @@ tickets:
     counts: {1: 6, 2: 4, 3: 3, 4: 2}   # how many of each size are issued, most likely first
     max_legs_per_game: 3          # scorers from one game on a slip; they are counted together from its simulations
     pool: 8                       # the eight most likely qualifying scorers are searched (confirmed games; early games have their own eight)
-    longshot_sizes: [4, 3]        # a size under min_chance is not issued; the first of these that is under it is the day's one labelled longshot when no lotto ticket is issued
+    shown_under_bar: [3, 4]       # owner, 2 December 2026: "yes show the triples and quadruples as longshots". These sizes are issued under min_chance too, each labelled a longshot; singles and doubles are not
   anytime_props:                  # owner, 2 December 2026: 2- to 6-leg anytime-scorer, points and assists parlays (the "Anytime Props" tab)
     sizes: [2, 3, 4, 5, 6]
     max_legs_per_game: 3          # several players may come from one game; a game's legs are counted together from its simulations
