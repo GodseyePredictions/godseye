@@ -410,3 +410,27 @@ def test_candidates_are_the_most_likely_legs_when_ranked_by_chance():
     long_ = [leg(p, "pts", 0.81, seed=90 + i, price=-150) for i, p in enumerate("efghijklmnop")]
     t = tk.best_ticket(long_ + likely, 4, dict(CONFIG, sgp_candidate_pool=4, ticket_min_joint={4: 0.0}))
     assert {l["player_id"] for l in t["legs"]} == set("abcd")
+
+
+def test_every_size_is_filled_with_a_labelled_slip_when_the_standing_rules_build_none():
+    # owner, 2 December: every game carries a 4, 6 and 8-leg
+    legs = [leg(f"p{i}", "pts", 0.77, seed=i, team_id="A" if i % 2 else "B", min_mean=30) for i in range(5)]
+    assert sgp.fill_ticket(legs, 4, {**CONFIG, "sgp_fill_ladder": []}) is None
+    t = sgp.fill_ticket(legs, 4, CONFIG)
+    assert t is not None and len(t["legs"]) == 4 and t["fill_step"] == 1 and "leg floor 75%" in t["note"]
+    # a weak leg comes back only on a later step, at the safer chance that step names
+    weak = [leg(f"w{i}", "ast", 0.86, seed=10 + i, matchup="weak", team_id="A", min_mean=30) for i in range(4)]
+    assert all(not sgp.sgp_eligible(l, CONFIG)[0] for l in weak)
+    t = sgp.fill_ticket(weak, 4, CONFIG)
+    assert t["fill_step"] == 2 and "weak-matchup legs allowed at 85%" in t["note"]
+    low_weak = [leg(f"w{i}", "ast", 0.78, seed=20 + i, matchup="weak", team_id="A") for i in range(4)]
+    assert sgp.fill_ticket(low_weak, 4, {**CONFIG, "sgp_fill_ladder": CONFIG["sgp_fill_ladder"][:3]}) is None
+    # kept on every step: confirmed players, a listed price, the slip minimum
+    out = [leg(f"o{i}", "pts", 0.90, seed=30 + i, eligible_player=False) for i in range(4)]
+    assert sgp.fill_ticket(out, 4, CONFIG) is None
+    assert sgp.fill_ticket([leg(f"n{i}", "pts", 0.90, seed=40 + i, price=None) for i in range(4)], 4, CONFIG) is None
+    # build_tickets keeps a standing-rule slip untouched and labels a filled one
+    good = [leg(f"g{i}", "pts", 0.90, seed=50 + i, team_id="A" if i % 2 else "B", min_mean=30) for i in range(4)]
+    res = sgp.build_tickets(good + legs, None, {"blowout_prob": 0.1, "matchup": "A @ B"}, CONFIG)
+    by = {t["type"]: t for t in res["tickets"]}
+    assert "note" not in by["props_4"] and "note" in by["props_6"] and "note" in by["props_8"]
