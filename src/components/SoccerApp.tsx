@@ -14,7 +14,9 @@ import raw from "../../model/soccer/output/soccer_site.json";
 type Leg = { label: string; market: string; team?: string | null; prob: number; price: number | null; book?: string | null; matchup?: string | null; why?: string[] };
 type Ticket = { id: string; kind: string; title: string; chance: number; miss?: number; book_price: number | null; book?: string | null; lift?: number | null; legs: Leg[] };
 type Read = { side: string; p: number; price: number | null; book: string | null; pick: boolean; status: string };
+type ScorerRead = { player: string; team: string; start: number; score: number; score_or_assist: number; listed?: boolean; price: number | null; book: string | null };
 type Game = {
+  scorer_reads?: ScorerRead[];
   id: string; league?: string; label: string; home: string; away: string; start_utc: string; early?: boolean; notes?: string[];
   lineups_ok?: Record<string, boolean>;
   sim?: { home_goals: number; away_goals: number; home_win: number; draw: number; away_win: number } | null;
@@ -99,6 +101,39 @@ function SlipSet({ title, sub, tickets, g }: { title: string; sub?: string; tick
   );
 }
 
+function ScorerReads({ g }: { g: G }) {
+  const rows = g.scorer_reads ?? [];
+  if (!rows.length) return null;
+  return (
+    <>
+      <h3 className="ge-set-title">Scorer reads</h3>
+      <p className="sub" style={{ margin: 0 }}>
+        Model read: not a slip. The chances are if he starts; void if he does not. &quot;Not listed&quot; means no book in our feeds lists him, so he
+        cannot be a leg.
+      </p>
+      <div className="scroll" style={{ marginTop: 8 }}>
+        <table className="tbl">
+          <thead>
+            <tr><th>Player</th><th>Team</th><th>To start</th><th>To score</th><th>Score or assist</th><th>Listed to score</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={`${r.team}-${r.player}`}>
+                <td><b>{r.player}</b></td>
+                <td>{r.team}</td>
+                <td className="num">{pct(r.start)}</td>
+                <td className="num">{pct(r.score, 1)}</td>
+                <td className="num">{pct(r.score_or_assist, 1)}</td>
+                <td className="num">{r.price == null ? "not listed" : `${bookName(r.book)} ${american(r.price)}`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
 function GamePanel({ g, base, tabs }: { g: G; base: string; tabs: GameTab[] }) {
   const { core, next, rest } = tiersOf(g);
   return (
@@ -128,6 +163,7 @@ function GamePanel({ g, base, tabs }: { g: G; base: string; tabs: GameTab[] }) {
       ) : (
         <p className="sub" style={{ marginTop: 12 }}>No slip: not enough legs passed the gates.</p>
       )}
+      <ScorerReads g={g} />
       <GameStep base={base} current={g.id} games={tabs} />
     </section>
   );
