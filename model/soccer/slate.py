@@ -356,6 +356,33 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
     return game
 
 
+def keep_issued(site: dict, path) -> dict:
+    """A slip locks at its first start (platform rule). The site file is rebuilt on every run from matches still to
+    start, so what was issued for a match that has since kicked off is carried over from the previous file, unchanged
+    and marked started and locked; and a multi-match slip with a match that has kicked off stays exactly as it was
+    issued, marked locked, instead of being rebuilt from the later matches under the same name."""
+    for g in site["games"]:
+        g["started"] = g["locked"] = False
+    for m in site["multi"]:
+        m.setdefault("locked", False)
+    if not path.exists():
+        return site
+    prev = json.loads(path.read_text())
+    if prev.get("date") != site["date"]:
+        return site
+    now = site["made_at"][:16]
+    current = {g["id"] for g in site["games"]}
+    started = {g["label"] for g in prev.get("games", []) if g["start_utc"][:16] <= now}
+    for g in prev.get("games", []):
+        if g["id"] not in current:
+            site["games"].append(g | {"started": True, "locked": True})
+    site["games"].sort(key=lambda g: (g["start_utc"], g["label"]))
+    held = [m | {"locked": True} for m in prev.get("multi", []) if m.get("locked") or any(x in started for x in (m.get("games") or []))]
+    kinds = {m["kind"] for m in held}
+    site["multi"] = held + [m for m in site["multi"] if m["kind"] not in kinds]
+    return site
+
+
 def owner_parlays(games: list[dict], cfg) -> list[dict]:
     """Parlays across the day's matches from named sets of markets (`slips.parlays` in config): for each set and each
     book, the likeliest passing leg from every match that has one. One leg a match, so the matches being independent
@@ -649,5 +676,6 @@ def write(out: dict, games: list[dict]) -> dict:
             "multi": [site_ticket(t, "multi") | {"how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best."} for t in out["multi"]] + extra,
             "cashed": [],
             "skipped": [f"{g['label']}: {n}" for g in out["games"] for n in g["notes"] if n.startswith("no ") or n.startswith("No ")]}
+    site = keep_issued(site, OUT / "soccer_site.json")
     (OUT / "soccer_site.json").write_text(json.dumps(site, indent=1, default=float))
     return out
