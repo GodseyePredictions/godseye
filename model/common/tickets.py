@@ -87,7 +87,10 @@ def score(combo, sgp_price_decimal=None) -> dict:
 def best_ticket(pool: list, size: int, cfg: dict, require_price: bool = True, extra: list | None = None) -> dict | None:
     """Best `size`-leg ticket from the pool: highest expected value among combinations whose joint chance
     clears the configured minimum. With no prices (backtest only) the highest joint chance wins."""
-    pool = sorted(pool, key=lambda l: -(l["p"] * to_decimal(l["price"]) if l.get("price") else l["p"]))[:cfg["sgp_candidate_pool"]]
+    if cfg.get("ticket_rank") == "joint":            # odds never choose a leg: the candidates are the most likely legs
+        pool = sorted(pool, key=lambda l: -l["p"])[:cfg["sgp_candidate_pool"]]
+    else:
+        pool = sorted(pool, key=lambda l: -(l["p"] * to_decimal(l["price"]) if l.get("price") else l["p"]))[:cfg["sgp_candidate_pool"]]
     floor = cfg["ticket_min_joint"].get(size + (1 if extra else 0), 0.0)
     best, best_key = None, None
     # a combo may sit with its own component only when prices show it adds value; without prices it never does

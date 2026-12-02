@@ -402,3 +402,11 @@ def test_eight_leg_is_built_for_every_game_and_a_missing_size_says_how_many_legs
     assert max(teams.count("H"), teams.count("A")) <= 4                          # at most 4 from one team on an 8-leg
     few = sgp.build_tickets(pool[:5], S(), {"scripts": []}, cfg, True)
     assert any(n.startswith("props_8: no bet") and "5 legs on 5 players" in n for n in few["notes"])
+
+
+def test_candidates_are_the_most_likely_legs_when_ranked_by_chance():
+    # odds never choose a leg (owner, 25 November): with ticket_rank "joint" the price does not decide which legs are searched
+    likely = [leg(p, "pts", 0.95, seed=80 + i, price=-2000) for i, p in enumerate("abcd")]
+    long_ = [leg(p, "pts", 0.81, seed=90 + i, price=-150) for i, p in enumerate("efghijklmnop")]
+    t = tk.best_ticket(long_ + likely, 4, dict(CONFIG, sgp_candidate_pool=4, ticket_min_joint={4: 0.0}))
+    assert {l["player_id"] for l in t["legs"]} == set("abcd")
