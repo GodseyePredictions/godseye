@@ -1,6 +1,6 @@
 {
  "date": "2026-12-02",
- "made_at": "2026-12-02T15:51:21+00:00",
+ "made_at": "2026-12-02T17:06:51+00:00",
  "status": "test slips",
  "games": [
   {
@@ -11,8 +11,8 @@
    "away": "Real Madrid",
    "start_utc": "2026-12-02T18:00Z",
    "venue": "Reale Arena",
-   "status": "provisional",
-   "lineups_confirmed": false,
+   "status": "final",
+   "lineups_confirmed": true,
    "expected_goals": {
     "home": 1.26,
     "away": 1.89
@@ -20,72 +20,152 @@
    "notes": [
     "no 4-leg slip: not enough legs clear the rules at one book",
     "no 6-leg slip: not enough legs clear the rules at one book",
-    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+    "Scorer leg: scorer leg at 24% is under the 70% floor: on its own slip."
    ],
    "sim": {
-    "home_goals": 1.27,
-    "away_goals": 1.87,
-    "home_win": 0.2455,
-    "draw": 0.2487,
-    "away_win": 0.5059
+    "home_goals": 1.23,
+    "away_goals": 1.89,
+    "home_win": 0.2321,
+    "draw": 0.2458,
+    "away_win": 0.5221
    },
    "moneyline": {
     "side": "Real Madrid to win",
-    "p": 0.5059,
-    "price": -238.0,
+    "p": 0.5221,
+    "price": -250.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
    },
    "double_chance": {
     "side": "Draw or Real Madrid",
-    "p": 0.7546,
+    "p": 0.7679,
     "price": null,
     "book": null,
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine; no listed price"
    },
    "lineups_ok": {
-    "home": false,
-    "away": false
+    "home": true,
+    "away": true
    },
    "scorer_reads": [
     {
+     "player": "Mikel Oyarzabal",
+     "team": "Real Sociedad",
+     "start": 1.0,
+     "score": 0.2428,
+     "score_or_assist": 0.3103,
+     "listed": true,
+     "price": 260.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Luka Sucic",
+     "team": "Real Sociedad",
+     "start": 1.0,
+     "score": 0.1308,
+     "score_or_assist": 0.1969,
+     "listed": true,
+     "price": 275.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Job Ochieng",
+     "team": "Real Sociedad",
+     "start": 1.0,
+     "score": 0.1174,
+     "score_or_assist": 0.2188,
+     "listed": true,
+     "price": 425.0,
+     "book": "DraftKings"
+    },
+    {
      "player": "Kylian Mbapp\u00e9",
      "team": "Real Madrid",
-     "start": 0.8646,
-     "score": 0.4169,
-     "score_or_assist": 0.4772,
+     "start": 1.0,
+     "score": 0.4289,
+     "score_or_assist": 0.4883,
      "listed": false,
      "price": null,
      "book": null
     },
     {
-     "player": "Dean Huijsen",
+     "player": "Vin\u00edcius J\u00fanior",
      "team": "Real Madrid",
-     "start": 0.8589,
-     "score": 0.0607,
-     "score_or_assist": 0.0919,
-     "listed": true,
-     "price": 1100.0,
-     "book": "DraftKings"
+     "start": 1.0,
+     "score": 0.2843,
+     "score_or_assist": 0.3804,
+     "listed": false,
+     "price": null,
+     "book": null
     },
     {
-     "player": "Ibrahima Konat\u00e9",
+     "player": "Arda G\u00fcler",
      "team": "Real Madrid",
-     "start": 0.8589,
-     "score": 0.049,
-     "score_or_assist": 0.0649,
+     "start": 1.0,
+     "score": 0.179,
+     "score_or_assist": 0.3626,
      "listed": false,
      "price": null,
      "book": null
     }
    ],
-   "tickets": [],
-   "legs_in_pool": 0,
+   "tickets": [
+    {
+     "kind": "scorer",
+     "title": "Anytime scorer",
+     "size": 1,
+     "chance": 0.2428,
+     "miss": 0.7572,
+     "book": "draftkings",
+     "price_decimal": 3.6,
+     "price_note": "leg prices multiplied; the book's own same-game price will differ",
+     "games": null,
+     "legs": [
+      {
+       "label": "Mikel Oyarzabal to score",
+       "market": "goals",
+       "rung": 1,
+       "p": 0.2428,
+       "price": 260.0,
+       "book": "draftkings",
+       "book_name": "DraftKings",
+       "mark": "neutral",
+       "why": "the likeliest scorer the book lists",
+       "breakdown": [
+        "His share of Real Sociedad's chances gives 0.31 expected goals over a full match (Real Sociedad expected 1.26).",
+        "Simulated chance to score: 24.3%.",
+        "Listed by DraftKings at +260."
+       ],
+       "player": "Mikel Oyarzabal",
+       "team_name": "Real Sociedad",
+       "confirmed": true,
+       "p_start": 1.0,
+       "kind": "prop"
+      }
+     ]
+    }
+   ],
+   "legs_in_pool": 3,
    "skipped": [
+    "Carlos Soler shots (DraftKings): no listed rung at or above the 70% floor",
+    "Carlos Soler sot (DraftKings): no listed rung at or above the 70% floor",
+    "Luka Sucic sot (DraftKings): no listed rung at or above the 70% floor",
+    "Mamadou Sarr shots (DraftKings): no listed rung at or above the 70% floor",
+    "Mamadou Sarr sot (DraftKings): no listed rung at or above the 70% floor",
+    "Job Ochieng sot (DraftKings): no listed rung at or above the 70% floor",
+    "Mikel Oyarzabal sot (DraftKings): no listed rung at or above the 70% floor",
     "Dean Huijsen shots (DraftKings): weak matchup: off the slip",
-    "Dean Huijsen sot (DraftKings): weak matchup: off the slip"
+    "Dean Huijsen sot (DraftKings): weak matchup: off the slip",
+    "Eduardo Camavinga shots (DraftKings): weak matchup: off the slip",
+    "Eduardo Camavinga sot (DraftKings): weak matchup: off the slip",
+    "Yan Diomande shots (DraftKings): weak matchup: off the slip",
+    "Yan Diomande sot (DraftKings): weak matchup: off the slip",
+    "Federico Valverde shots (DraftKings): weak matchup: off the slip",
+    "Federico Valverde sot (DraftKings): weak matchup: off the slip",
+    "Marc Cucurella shots (DraftKings): weak matchup: off the slip",
+    "Marc Cucurella sot (DraftKings): weak matchup: off the slip"
    ]
   },
   {
@@ -108,23 +188,23 @@
     "Scorer leg: scorer leg at 32% is under the 70% floor: on its own slip."
    ],
    "sim": {
-    "home_goals": 1.94,
-    "away_goals": 1.21,
-    "home_win": 0.537,
-    "draw": 0.2432,
-    "away_win": 0.2198
+    "home_goals": 1.91,
+    "away_goals": 1.22,
+    "home_win": 0.5294,
+    "draw": 0.2442,
+    "away_win": 0.2265
    },
    "moneyline": {
     "side": "Chelsea to win",
-    "p": 0.537,
-    "price": -167.0,
+    "p": 0.5294,
+    "price": -175.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
    },
    "double_chance": {
     "side": "Chelsea or draw",
-    "p": 0.7802,
+    "p": 0.7735,
     "price": -600.0,
     "book": "bet365",
     "pick": false,
@@ -139,8 +219,8 @@
      "player": "Cole Palmer",
      "team": "Chelsea",
      "start": 0.8711,
-     "score": 0.3231,
-     "score_or_assist": 0.4237,
+     "score": 0.3164,
+     "score_or_assist": 0.4148,
      "listed": true,
      "price": 200.0,
      "book": "DraftKings"
@@ -149,8 +229,8 @@
      "player": "Morgan Rogers",
      "team": "Chelsea",
      "start": 0.922,
-     "score": 0.2459,
-     "score_or_assist": 0.3568,
+     "score": 0.2396,
+     "score_or_assist": 0.3486,
      "listed": true,
      "price": 165.0,
      "book": "DraftKings"
@@ -159,8 +239,8 @@
      "player": "Pedro Neto",
      "team": "Chelsea",
      "start": 0.8355,
-     "score": 0.179,
-     "score_or_assist": 0.3168,
+     "score": 0.1759,
+     "score_or_assist": 0.3069,
      "listed": true,
      "price": 250.0,
      "book": "DraftKings"
@@ -169,8 +249,8 @@
      "player": "Daichi Kamada",
      "team": "Crystal Palace",
      "start": 0.821,
-     "score": 0.0961,
-     "score_or_assist": 0.1661,
+     "score": 0.0915,
+     "score_or_assist": 0.1605,
      "listed": true,
      "price": 700.0,
      "book": "DraftKings"
@@ -179,8 +259,8 @@
      "player": "Axel Disasi",
      "team": "Crystal Palace",
      "start": 0.8155,
-     "score": 0.0668,
-     "score_or_assist": 0.0872,
+     "score": 0.0666,
+     "score_or_assist": 0.0857,
      "listed": false,
      "price": null,
      "book": null
@@ -189,8 +269,8 @@
      "player": "Chris Richards",
      "team": "Crystal Palace",
      "start": 0.8547,
-     "score": 0.0588,
-     "score_or_assist": 0.075,
+     "score": 0.0615,
+     "score_or_assist": 0.0775,
      "listed": true,
      "price": 2500.0,
      "book": "DraftKings"
@@ -201,8 +281,8 @@
      "kind": "scorer",
      "title": "Anytime scorer",
      "size": 1,
-     "chance": 0.3231,
-     "miss": 0.6769,
+     "chance": 0.3164,
+     "miss": 0.6836,
      "book": "draftkings",
      "price_decimal": 3.0,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
@@ -212,7 +292,7 @@
        "label": "Cole Palmer to score",
        "market": "goals",
        "rung": 1,
-       "p": 0.3231,
+       "p": 0.3164,
        "price": 200.0,
        "book": "draftkings",
        "book_name": "DraftKings",
@@ -220,7 +300,7 @@
        "why": "the likeliest scorer the book lists",
        "breakdown": [
         "His share of Chelsea's chances gives 0.42 expected goals over a full match (Chelsea expected 1.92).",
-        "Simulated chance to score: 32.3%.",
+        "Simulated chance to score: 31.6%.",
         "Listed by DraftKings at +200."
        ],
        "player": "Cole Palmer",
@@ -234,24 +314,24 @@
    ],
    "legs_in_pool": 4,
    "skipped": [
-    "Wesley Fofana shots (DraftKings): no listed rung at or above the 70% floor",
-    "Wesley Fofana sot (DraftKings): no listed rung at or above the 70% floor",
     "Romeo Lavia shots (DraftKings): no listed rung at or above the 70% floor",
     "Romeo Lavia sot (DraftKings): no listed rung at or above the 70% floor",
-    "Josh Acheampong shots (DraftKings): no listed rung at or above the 70% floor",
-    "Josh Acheampong sot (DraftKings): no listed rung at or above the 70% floor",
-    "Cole Palmer sot (DraftKings): no listed rung at or above the 70% floor",
     "Pedro Neto sot (DraftKings): no listed rung at or above the 70% floor",
-    "Jordan Henderson shots (DraftKings): no listed rung at or above the 70% floor",
-    "Jordan Henderson sot (DraftKings): no listed rung at or above the 70% floor",
+    "Cole Palmer sot (DraftKings): no listed rung at or above the 70% floor",
+    "Wesley Fofana shots (DraftKings): no listed rung at or above the 70% floor",
+    "Wesley Fofana sot (DraftKings): no listed rung at or above the 70% floor",
     "Morgan Rogers shots (DraftKings): no listed rung at or above the 70% floor",
     "Morgan Rogers sot (DraftKings): no listed rung at or above the 70% floor",
-    "Tyrick Mitchell shots (DraftKings): weak matchup: off the slip",
-    "Tyrick Mitchell sot (DraftKings): weak matchup: off the slip",
+    "Jordan Henderson shots (DraftKings): no listed rung at or above the 70% floor",
+    "Jordan Henderson sot (DraftKings): no listed rung at or above the 70% floor",
+    "Josh Acheampong shots (DraftKings): no listed rung at or above the 70% floor",
+    "Josh Acheampong sot (DraftKings): no listed rung at or above the 70% floor",
+    "Chris Richards shots (DraftKings): weak matchup: off the slip",
+    "Chris Richards sot (DraftKings): weak matchup: off the slip",
     "Daichi Kamada shots (DraftKings): weak matchup: off the slip",
     "Daichi Kamada sot (DraftKings): weak matchup: off the slip",
-    "Chris Richards shots (DraftKings): weak matchup: off the slip",
-    "Chris Richards sot (DraftKings): weak matchup: off the slip"
+    "Tyrick Mitchell shots (DraftKings): weak matchup: off the slip",
+    "Tyrick Mitchell sot (DraftKings): weak matchup: off the slip"
    ]
   },
   {
@@ -271,26 +351,26 @@
    "notes": [
     "no 4-leg slip: not enough legs clear the rules at one book",
     "no 6-leg slip: not enough legs clear the rules at one book",
-    "Scorer leg: scorer leg at 27% is under the 70% floor: on its own slip."
+    "Scorer leg: scorer leg at 26% is under the 70% floor: on its own slip."
    ],
    "sim": {
-    "home_goals": 1.24,
+    "home_goals": 1.25,
     "away_goals": 1.16,
-    "home_win": 0.3701,
-    "draw": 0.3018,
-    "away_win": 0.3281
+    "home_win": 0.3751,
+    "draw": 0.2975,
+    "away_win": 0.3274
    },
    "moneyline": {
     "side": "Hull City to win",
-    "p": 0.3701,
-    "price": 300.0,
+    "p": 0.3751,
+    "price": 310.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
    },
    "double_chance": {
     "side": "Hull City or Nottingham Forest",
-    "p": 0.6982,
+    "p": 0.7025,
     "price": -350.0,
     "book": "bet365",
     "pick": false,
@@ -305,8 +385,8 @@
      "player": "Oliver McBurnie",
      "team": "Hull City",
      "start": 0.8309,
-     "score": 0.2662,
-     "score_or_assist": 0.3136,
+     "score": 0.2636,
+     "score_or_assist": 0.3086,
      "listed": true,
      "price": 255.0,
      "book": "DraftKings"
@@ -315,8 +395,8 @@
      "player": "Semi Ajayi",
      "team": "Hull City",
      "start": 0.8134,
-     "score": 0.0713,
-     "score_or_assist": 0.0935,
+     "score": 0.0762,
+     "score_or_assist": 0.1014,
      "listed": true,
      "price": 2200.0,
      "book": "DraftKings"
@@ -325,38 +405,38 @@
      "player": "Regan Slater",
      "team": "Hull City",
      "start": 0.8431,
-     "score": 0.0604,
-     "score_or_assist": 0.1581,
+     "score": 0.0613,
+     "score_or_assist": 0.1595,
      "listed": true,
      "price": 1600.0,
-     "book": "DraftKings"
-    },
-    {
-     "player": "Liam Delap",
-     "team": "Nottingham Forest",
-     "start": 0.8846,
-     "score": 0.1896,
-     "score_or_assist": 0.2255,
-     "listed": true,
-     "price": 195.0,
      "book": "DraftKings"
     },
     {
      "player": "Morgan Gibbs-White",
      "team": "Nottingham Forest",
      "start": 0.9173,
-     "score": 0.1852,
-     "score_or_assist": 0.2758,
+     "score": 0.1842,
+     "score_or_assist": 0.2762,
      "listed": true,
-     "price": 250.0,
+     "price": 240.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Liam Delap",
+     "team": "Nottingham Forest",
+     "start": 0.8846,
+     "score": 0.1789,
+     "score_or_assist": 0.2116,
+     "listed": true,
+     "price": 190.0,
      "book": "DraftKings"
     },
     {
      "player": "James McAtee",
      "team": "Nottingham Forest",
      "start": 0.8738,
-     "score": 0.0988,
-     "score_or_assist": 0.1606,
+     "score": 0.0987,
+     "score_or_assist": 0.1596,
      "listed": true,
      "price": 700.0,
      "book": "DraftKings"
@@ -367,8 +447,8 @@
      "kind": "scorer",
      "title": "Anytime scorer",
      "size": 1,
-     "chance": 0.2662,
-     "miss": 0.7338,
+     "chance": 0.2636,
+     "miss": 0.7364,
      "book": "draftkings",
      "price_decimal": 3.55,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
@@ -378,7 +458,7 @@
        "label": "Oliver McBurnie to score",
        "market": "goals",
        "rung": 1,
-       "p": 0.2662,
+       "p": 0.2636,
        "price": 255.0,
        "book": "draftkings",
        "book_name": "DraftKings",
@@ -386,7 +466,7 @@
        "why": "the likeliest scorer the book lists",
        "breakdown": [
         "His share of Hull City's chances gives 0.33 expected goals over a full match (Hull City expected 1.27).",
-        "Simulated chance to score: 26.6%.",
+        "Simulated chance to score: 26.4%.",
         "Listed by DraftKings at +255."
        ],
        "player": "Oliver McBurnie",
@@ -398,25 +478,25 @@
      ]
     }
    ],
-   "legs_in_pool": 3,
+   "legs_in_pool": 4,
    "skipped": [
+    "Oliver McBurnie sot (DraftKings): no listed rung at or above the 70% floor",
     "Regan Slater shots (DraftKings): no listed rung at or above the 70% floor",
     "Regan Slater sot (DraftKings): no listed rung at or above the 70% floor",
-    "Oliver McBurnie sot (DraftKings): no listed rung at or above the 70% floor",
     "Semi Ajayi shots (DraftKings): no listed rung at or above the 70% floor",
     "Semi Ajayi sot (DraftKings): no listed rung at or above the 70% floor",
-    "James McAtee sot (DraftKings): no listed rung at or above the 70% floor",
+    "Morgan Gibbs-White sot (DraftKings): no listed rung at or above the 70% floor",
     "Xaver Schlager shots (DraftKings): no listed rung at or above the 70% floor",
     "Xaver Schlager sot (DraftKings): no listed rung at or above the 70% floor",
     "Nikola Milenkovic shots (DraftKings): no listed rung at or above the 70% floor",
     "Nikola Milenkovic sot (DraftKings): no listed rung at or above the 70% floor",
-    "Jair Cunha shots (DraftKings): no listed rung at or above the 70% floor",
-    "Jair Cunha sot (DraftKings): no listed rung at or above the 70% floor",
-    "Morgan Gibbs-White sot (DraftKings): no listed rung at or above the 70% floor",
     "Neco Williams shots (DraftKings): no listed rung at or above the 70% floor",
     "Neco Williams sot (DraftKings): no listed rung at or above the 70% floor",
+    "James McAtee sot (DraftKings): no listed rung at or above the 70% floor",
     "Liam Delap shots (DraftKings): no listed rung at or above the 70% floor",
-    "Liam Delap sot (DraftKings): no listed rung at or above the 70% floor"
+    "Liam Delap sot (DraftKings): no listed rung at or above the 70% floor",
+    "Jair Cunha shots (DraftKings): no listed rung at or above the 70% floor",
+    "Jair Cunha sot (DraftKings): no listed rung at or above the 70% floor"
    ]
   },
   {
@@ -435,18 +515,18 @@
    },
    "notes": [
     "no 6-leg slip: not enough legs clear the rules at one book",
-    "Scorer leg: scorer leg at 37% is under the 70% floor: on its own slip."
+    "Scorer leg: scorer leg at 36% is under the 70% floor: on its own slip."
    ],
    "sim": {
-    "home_goals": 2.01,
-    "away_goals": 0.84,
-    "home_win": 0.6413,
-    "draw": 0.2202,
-    "away_win": 0.1386
+    "home_goals": 2.02,
+    "away_goals": 0.87,
+    "home_win": 0.6402,
+    "draw": 0.2182,
+    "away_win": 0.1416
    },
    "moneyline": {
     "side": "Liverpool to win",
-    "p": 0.6413,
+    "p": 0.6402,
     "price": -350.0,
     "book": "bet365",
     "pick": false,
@@ -454,8 +534,8 @@
    },
    "double_chance": {
     "side": "Liverpool or draw",
-    "p": 0.8615,
-    "price": -1400.0,
+    "p": 0.8585,
+    "price": -1600.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -469,8 +549,8 @@
      "player": "Alexander Isak",
      "team": "Liverpool",
      "start": 0.8557,
-     "score": 0.3682,
-     "score_or_assist": 0.4144,
+     "score": 0.363,
+     "score_or_assist": 0.4106,
      "listed": true,
      "price": -135.0,
      "book": "DraftKings"
@@ -479,8 +559,8 @@
      "player": "Florian Wirtz",
      "team": "Liverpool",
      "start": 0.8678,
-     "score": 0.2216,
-     "score_or_assist": 0.3729,
+     "score": 0.2214,
+     "score_or_assist": 0.3721,
      "listed": true,
      "price": 265.0,
      "book": "DraftKings"
@@ -489,8 +569,8 @@
      "player": "Dominik Szoboszlai",
      "team": "Liverpool",
      "start": 0.8383,
-     "score": 0.1698,
-     "score_or_assist": 0.3249,
+     "score": 0.167,
+     "score_or_assist": 0.3253,
      "listed": true,
      "price": 340.0,
      "book": "DraftKings"
@@ -499,18 +579,18 @@
      "player": "Chemsdine Talbi",
      "team": "Sunderland",
      "start": 0.8043,
-     "score": 0.1205,
-     "score_or_assist": 0.152,
+     "score": 0.1241,
+     "score_or_assist": 0.1592,
      "listed": true,
-     "price": 850.0,
+     "price": 950.0,
      "book": "DraftKings"
     },
     {
      "player": "Enzo Le F\u00e9e",
      "team": "Sunderland",
      "start": 0.8348,
-     "score": 0.1068,
-     "score_or_assist": 0.2078,
+     "score": 0.1122,
+     "score_or_assist": 0.2229,
      "listed": false,
      "price": null,
      "book": null
@@ -519,10 +599,10 @@
      "player": "Jules Ahoka",
      "team": "Sunderland",
      "start": 0.8494,
-     "score": 0.0637,
-     "score_or_assist": 0.086,
+     "score": 0.0659,
+     "score_or_assist": 0.0882,
      "listed": true,
-     "price": 1700.0,
+     "price": 1900.0,
      "book": "DraftKings"
     }
    ],
@@ -531,8 +611,8 @@
      "kind": "sgp4",
      "title": "4-leg same-game slip",
      "size": 4,
-     "chance": 0.4842,
-     "miss": 0.5158,
+     "chance": 0.474,
+     "miss": 0.526,
      "book": "draftkings",
      "price_decimal": 1.483,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
@@ -542,7 +622,7 @@
        "label": "Dominik Szoboszlai 1+ shots",
        "market": "shots",
        "rung": 1,
-       "p": 0.8698,
+       "p": 0.8718,
        "price": -2500.0,
        "book": "draftkings",
        "book_name": "DraftKings",
@@ -552,7 +632,7 @@
         "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
         "His share while on the pitch: 13% of the team's shots, so 2.52 shots over a full match.",
         "Expected on the pitch for 81 minutes (chance to start 84%; void if he does not).",
-        "Simulated chance of 1+: 87.0%. Rung: floor rung.",
+        "Simulated chance of 1+: 87.2%. Rung: floor rung.",
         "Listed by DraftKings at -2500."
        ],
        "player": "Dominik Szoboszlai",
@@ -565,7 +645,7 @@
        "label": "Alexis Mac Allister 1+ shots",
        "market": "shots",
        "rung": 1,
-       "p": 0.8323,
+       "p": 0.8337,
        "price": -1000.0,
        "book": "draftkings",
        "book_name": "DraftKings",
@@ -575,7 +655,7 @@
         "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
         "His share while on the pitch: 12% of the team's shots, so 2.22 shots over a full match.",
         "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-        "Simulated chance of 1+: 83.2%. Rung: floor rung.",
+        "Simulated chance of 1+: 83.4%. Rung: floor rung.",
         "Listed by DraftKings at -1000."
        ],
        "player": "Alexis Mac Allister",
@@ -588,7 +668,7 @@
        "label": "Alexander Isak 2+ shots",
        "market": "shots",
        "rung": 2,
-       "p": 0.7909,
+       "p": 0.7842,
        "price": -1250.0,
        "book": "draftkings",
        "book_name": "DraftKings",
@@ -598,7 +678,7 @@
         "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
         "His share while on the pitch: 19% of the team's shots, so 3.68 shots over a full match.",
         "Expected on the pitch for 79 minutes (chance to start 86%; void if he does not).",
-        "Simulated chance of 2+: 79.1%. Rung: floor rung.",
+        "Simulated chance of 2+: 78.4%. Rung: floor rung.",
         "Listed by DraftKings at -1250."
        ],
        "player": "Alexander Isak",
@@ -611,7 +691,7 @@
        "label": "Alexander Isak 1+ shots on target",
        "market": "sot",
        "rung": 1,
-       "p": 0.7189,
+       "p": 0.7113,
        "price": -500.0,
        "book": "draftkings",
        "book_name": "DraftKings",
@@ -621,7 +701,7 @@
         "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
         "His share while on the pitch: 19% of the team's shots, so 1.51 shots on target over a full match.",
         "Expected on the pitch for 79 minutes (chance to start 86%; void if he does not).",
-        "Simulated chance of 1+: 71.9%. Rung: floor rung.",
+        "Simulated chance of 1+: 71.1%. Rung: floor rung.",
         "Listed by DraftKings at -500."
        ],
        "player": "Alexander Isak",
@@ -636,8 +716,8 @@
      "kind": "scorer",
      "title": "Anytime scorer",
      "size": 1,
-     "chance": 0.3682,
-     "miss": 0.6318,
+     "chance": 0.363,
+     "miss": 0.637,
      "book": "draftkings",
      "price_decimal": 1.741,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
@@ -647,7 +727,7 @@
        "label": "Alexander Isak to score",
        "market": "goals",
        "rung": 1,
-       "p": 0.3682,
+       "p": 0.363,
        "price": -135.0,
        "book": "draftkings",
        "book_name": "DraftKings",
@@ -655,7 +735,7 @@
        "why": "the likeliest scorer the book lists",
        "breakdown": [
         "His share of Liverpool's chances gives 0.57 expected goals over a full match (Liverpool expected 2.01).",
-        "Simulated chance to score: 36.8%.",
+        "Simulated chance to score: 36.3%.",
         "Listed by DraftKings at -135."
        ],
        "player": "Alexander Isak",
@@ -669,25 +749,25 @@
    ],
    "legs_in_pool": 7,
    "skipped": [
-    "Alexis Mac Allister sot (DraftKings): no listed rung at or above the 70% floor",
     "Florian Wirtz sot (DraftKings): no listed rung at or above the 70% floor",
-    "Virgil van Dijk shots (DraftKings): no listed rung at or above the 70% floor",
-    "Virgil van Dijk sot (DraftKings): no listed rung at or above the 70% floor",
+    "Alexis Mac Allister sot (DraftKings): no listed rung at or above the 70% floor",
+    "Dominik Szoboszlai sot (DraftKings): no listed rung at or above the 70% floor",
     "Milos Kerkez shots (DraftKings): no listed rung at or above the 70% floor",
     "Milos Kerkez sot (DraftKings): no listed rung at or above the 70% floor",
-    "Dominik Szoboszlai sot (DraftKings): no listed rung at or above the 70% floor",
-    "Luke O'Nien shots (DraftKings): weak matchup: off the slip",
-    "Luke O'Nien sot (DraftKings): weak matchup: off the slip",
-    "Chemsdine Talbi shots (DraftKings): weak matchup: off the slip",
-    "Chemsdine Talbi sot (DraftKings): weak matchup: off the slip",
-    "Reinildo Mandava shots (DraftKings): weak matchup: off the slip",
-    "Reinildo Mandava sot (DraftKings): weak matchup: off the slip",
+    "Virgil van Dijk shots (DraftKings): no listed rung at or above the 70% floor",
+    "Virgil van Dijk sot (DraftKings): no listed rung at or above the 70% floor",
     "Noah Sadiki shots (DraftKings): weak matchup: off the slip",
     "Noah Sadiki sot (DraftKings): weak matchup: off the slip",
-    "Trai Hume shots (DraftKings): weak matchup: off the slip",
-    "Trai Hume sot (DraftKings): weak matchup: off the slip",
+    "Chemsdine Talbi shots (DraftKings): weak matchup: off the slip",
+    "Chemsdine Talbi sot (DraftKings): weak matchup: off the slip",
     "Jules Ahoka shots (DraftKings): weak matchup: off the slip",
-    "Jules Ahoka sot (DraftKings): weak matchup: off the slip"
+    "Jules Ahoka sot (DraftKings): weak matchup: off the slip",
+    "Reinildo Mandava shots (DraftKings): weak matchup: off the slip",
+    "Reinildo Mandava sot (DraftKings): weak matchup: off the slip",
+    "Luke O'Nien shots (DraftKings): weak matchup: off the slip",
+    "Luke O'Nien sot (DraftKings): weak matchup: off the slip",
+    "Trai Hume shots (DraftKings): weak matchup: off the slip",
+    "Trai Hume sot (DraftKings): weak matchup: off the slip"
    ]
   },
   {
@@ -710,15 +790,15 @@
     "Scorer leg: scorer leg at 25% is under the 70% floor: on its own slip."
    ],
    "sim": {
-    "home_goals": 1.92,
-    "away_goals": 1.08,
-    "home_win": 0.5655,
-    "draw": 0.2366,
-    "away_win": 0.1978
+    "home_goals": 1.98,
+    "away_goals": 1.09,
+    "home_win": 0.5761,
+    "draw": 0.2334,
+    "away_win": 0.1905
    },
    "moneyline": {
     "side": "Manchester City to win",
-    "p": 0.5655,
+    "p": 0.5761,
     "price": -162.0,
     "book": "bet365",
     "pick": false,
@@ -726,7 +806,7 @@
    },
    "double_chance": {
     "side": "Manchester City or draw",
-    "p": 0.8022,
+    "p": 0.8095,
     "price": -600.0,
     "book": "bet365",
     "pick": false,
@@ -741,8 +821,8 @@
      "player": "Erling Haaland",
      "team": "Manchester City",
      "start": 0.8503,
-     "score": 0.4173,
-     "score_or_assist": 0.4579,
+     "score": 0.4294,
+     "score_or_assist": 0.4687,
      "listed": false,
      "price": null,
      "book": null
@@ -751,8 +831,8 @@
      "player": "J\u00e9r\u00e9my Doku",
      "team": "Manchester City",
      "start": 0.8283,
-     "score": 0.1472,
-     "score_or_assist": 0.3166,
+     "score": 0.157,
+     "score_or_assist": 0.323,
      "listed": false,
      "price": null,
      "book": null
@@ -761,8 +841,8 @@
      "player": "Elliot Anderson",
      "team": "Manchester City",
      "start": 0.8394,
-     "score": 0.1385,
-     "score_or_assist": 0.2588,
+     "score": 0.1476,
+     "score_or_assist": 0.2643,
      "listed": true,
      "price": 550.0,
      "book": "DraftKings"
@@ -771,18 +851,18 @@
      "player": "Dominic Calvert-Lewin",
      "team": "Leeds United",
      "start": 0.9045,
-     "score": 0.2451,
-     "score_or_assist": 0.2835,
+     "score": 0.247,
+     "score_or_assist": 0.2894,
      "listed": true,
-     "price": 225.0,
+     "price": 215.0,
      "book": "DraftKings"
     },
     {
      "player": "Ao Tanaka",
      "team": "Leeds United",
      "start": 0.8454,
-     "score": 0.0977,
-     "score_or_assist": 0.1387,
+     "score": 0.0933,
+     "score_or_assist": 0.1352,
      "listed": true,
      "price": 1000.0,
      "book": "DraftKings"
@@ -791,8 +871,8 @@
      "player": "Jayden Bogle",
      "team": "Leeds United",
      "start": 0.9224,
-     "score": 0.0732,
-     "score_or_assist": 0.1311,
+     "score": 0.0707,
+     "score_or_assist": 0.1332,
      "listed": false,
      "price": null,
      "book": null
@@ -803,10 +883,10 @@
      "kind": "scorer",
      "title": "Anytime scorer",
      "size": 1,
-     "chance": 0.2451,
-     "miss": 0.7549,
+     "chance": 0.247,
+     "miss": 0.753,
      "book": "draftkings",
-     "price_decimal": 3.25,
+     "price_decimal": 3.15,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -814,16 +894,16 @@
        "label": "Dominic Calvert-Lewin to score",
        "market": "goals",
        "rung": 1,
-       "p": 0.2451,
-       "price": 225.0,
+       "p": 0.247,
+       "price": 215.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "weak",
        "why": "the likeliest scorer the book lists",
        "breakdown": [
         "His share of Leeds United's chances gives 0.32 expected goals over a full match (Leeds United expected 1.06).",
-        "Simulated chance to score: 24.5%.",
-        "Listed by DraftKings at +225."
+        "Simulated chance to score: 24.7%.",
+        "Listed by DraftKings at +215."
        ],
        "player": "Dominic Calvert-Lewin",
        "team_name": "Leeds United",
@@ -836,23 +916,23 @@
    ],
    "legs_in_pool": 3,
    "skipped": [
-    "Elliot Anderson sot (DraftKings): no listed rung at or above the 70% floor",
     "Abdukodir Khusanov shots (DraftKings): no listed rung at or above the 70% floor",
     "Abdukodir Khusanov sot (DraftKings): no listed rung at or above the 70% floor",
+    "Elliot Anderson sot (DraftKings): no listed rung at or above the 70% floor",
     "Nico Elvedi shots (DraftKings): weak matchup: off the slip",
     "Nico Elvedi sot (DraftKings): weak matchup: off the slip",
-    "Ao Tanaka shots (DraftKings): weak matchup: off the slip",
-    "Ao Tanaka sot (DraftKings): weak matchup: off the slip",
-    "Tarik Muharemovic shots (DraftKings): weak matchup: off the slip",
-    "Tarik Muharemovic sot (DraftKings): weak matchup: off the slip",
+    "James Justin shots (DraftKings): weak matchup: off the slip",
+    "James Justin sot (DraftKings): weak matchup: off the slip",
     "Ethan Ampadu shots (DraftKings): weak matchup: off the slip",
     "Ethan Ampadu sot (DraftKings): weak matchup: off the slip",
+    "Ao Tanaka shots (DraftKings): weak matchup: off the slip",
+    "Ao Tanaka sot (DraftKings): weak matchup: off the slip",
     "Gabriel Gudmundsson shots (DraftKings): weak matchup: off the slip",
     "Gabriel Gudmundsson sot (DraftKings): weak matchup: off the slip",
+    "Tarik Muharemovic shots (DraftKings): weak matchup: off the slip",
+    "Tarik Muharemovic sot (DraftKings): weak matchup: off the slip",
     "Dominic Calvert-Lewin shots (DraftKings): weak matchup: off the slip",
-    "Dominic Calvert-Lewin sot (DraftKings): weak matchup: off the slip",
-    "James Justin shots (DraftKings): weak matchup: off the slip",
-    "James Justin sot (DraftKings): weak matchup: off the slip"
+    "Dominic Calvert-Lewin sot (DraftKings): weak matchup: off the slip"
    ]
   },
   {
@@ -876,22 +956,22 @@
    ],
    "sim": {
     "home_goals": 1.63,
-    "away_goals": 1.4,
-    "home_win": 0.4245,
-    "draw": 0.2579,
-    "away_win": 0.3175
+    "away_goals": 1.41,
+    "home_win": 0.4187,
+    "draw": 0.2621,
+    "away_win": 0.3193
    },
    "moneyline": {
     "side": "AFC Bournemouth to win",
-    "p": 0.4245,
-    "price": 115.0,
+    "p": 0.4187,
+    "price": 110.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
    },
    "double_chance": {
     "side": "AFC Bournemouth or Brighton & Hove Albion",
-    "p": 0.7421,
+    "p": 0.7379,
     "price": -350.0,
     "book": "bet365",
     "pick": false,
@@ -906,8 +986,8 @@
      "player": "Evanilson",
      "team": "AFC Bournemouth",
      "start": 0.8254,
-     "score": 0.2465,
-     "score_or_assist": 0.3054,
+     "score": 0.2533,
+     "score_or_assist": 0.3131,
      "listed": false,
      "price": null,
      "book": null
@@ -916,8 +996,8 @@
      "player": "Rayan",
      "team": "AFC Bournemouth",
      "start": 0.8326,
-     "score": 0.2196,
-     "score_or_assist": 0.2953,
+     "score": 0.2169,
+     "score_or_assist": 0.2927,
      "listed": false,
      "price": null,
      "book": null
@@ -926,8 +1006,8 @@
      "player": "Marcus Tavernier",
      "team": "AFC Bournemouth",
      "start": 0.8794,
-     "score": 0.2122,
-     "score_or_assist": 0.3322,
+     "score": 0.2084,
+     "score_or_assist": 0.3305,
      "listed": true,
      "price": 215.0,
      "book": "DraftKings"
@@ -936,8 +1016,8 @@
      "player": "Yasin Ayari",
      "team": "Brighton & Hove Albion",
      "start": 0.822,
-     "score": 0.1404,
-     "score_or_assist": 0.1832,
+     "score": 0.1441,
+     "score_or_assist": 0.188,
      "listed": true,
      "price": 400.0,
      "book": "DraftKings"
@@ -948,8 +1028,8 @@
      "kind": "scorer",
      "title": "Anytime scorer",
      "size": 1,
-     "chance": 0.2122,
-     "miss": 0.7878,
+     "chance": 0.2084,
+     "miss": 0.7916,
      "book": "draftkings",
      "price_decimal": 3.15,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
@@ -959,7 +1039,7 @@
        "label": "Marcus Tavernier to score",
        "market": "goals",
        "rung": 1,
-       "p": 0.2122,
+       "p": 0.2084,
        "price": 215.0,
        "book": "draftkings",
        "book_name": "DraftKings",
@@ -967,7 +1047,7 @@
        "why": "the likeliest scorer the book lists",
        "breakdown": [
         "His share of AFC Bournemouth's chances gives 0.26 expected goals over a full match (AFC Bournemouth expected 1.61).",
-        "Simulated chance to score: 21.2%.",
+        "Simulated chance to score: 20.8%.",
         "Listed by DraftKings at +215."
        ],
        "player": "Marcus Tavernier",
@@ -981,13 +1061,13 @@
    ],
    "legs_in_pool": 2,
    "skipped": [
-    "Tyler Adams shots (DraftKings): no listed rung at or above the 70% floor",
-    "Tyler Adams sot (DraftKings): no listed rung at or above the 70% floor",
-    "Adrien Truffert shots (DraftKings): no listed rung at or above the 70% floor",
-    "Adrien Truffert sot (DraftKings): no listed rung at or above the 70% floor",
     "Marcus Tavernier sot (DraftKings): no listed rung at or above the 70% floor",
     "James Hill shots (DraftKings): no listed rung at or above the 70% floor",
     "James Hill sot (DraftKings): no listed rung at or above the 70% floor",
+    "Adrien Truffert shots (DraftKings): no listed rung at or above the 70% floor",
+    "Adrien Truffert sot (DraftKings): no listed rung at or above the 70% floor",
+    "Tyler Adams shots (DraftKings): no listed rung at or above the 70% floor",
+    "Tyler Adams sot (DraftKings): no listed rung at or above the 70% floor",
     "Yasin Ayari shots (DraftKings): weak matchup: off the slip",
     "Yasin Ayari sot (DraftKings): weak matchup: off the slip"
    ]
@@ -1009,18 +1089,18 @@
    "notes": [
     "no 4-leg slip: not enough legs clear the rules at one book",
     "no 6-leg slip: not enough legs clear the rules at one book",
-    "Scorer leg: scorer leg at 29% is under the 70% floor: on its own slip."
+    "Scorer leg: scorer leg at 30% is under the 70% floor: on its own slip."
    ],
    "sim": {
-    "home_goals": 1.61,
+    "home_goals": 1.56,
     "away_goals": 1.04,
-    "home_win": 0.4985,
-    "draw": 0.2704,
-    "away_win": 0.2311
+    "home_win": 0.4828,
+    "draw": 0.2757,
+    "away_win": 0.2415
    },
    "moneyline": {
     "side": "Aston Villa to win",
-    "p": 0.4985,
+    "p": 0.4828,
     "price": -110.0,
     "book": "bet365",
     "pick": false,
@@ -1028,7 +1108,7 @@
    },
    "double_chance": {
     "side": "Aston Villa or draw",
-    "p": 0.7689,
+    "p": 0.7585,
     "price": -400.0,
     "book": "bet365",
     "pick": false,
@@ -1043,8 +1123,8 @@
      "player": "Nicolas Jackson",
      "team": "Aston Villa",
      "start": 0.8604,
-     "score": 0.278,
-     "score_or_assist": 0.352,
+     "score": 0.2755,
+     "score_or_assist": 0.3482,
      "listed": true,
      "price": 105.0,
      "book": "DraftKings"
@@ -1053,8 +1133,8 @@
      "player": "Taylor Harwood-Bellis",
      "team": "Aston Villa",
      "start": 0.8494,
-     "score": 0.1036,
-     "score_or_assist": 0.1379,
+     "score": 0.1,
+     "score_or_assist": 0.1335,
      "listed": true,
      "price": 1600.0,
      "book": "DraftKings"
@@ -1063,8 +1143,8 @@
      "player": "Pau Torres",
      "team": "Aston Villa",
      "start": 0.8844,
-     "score": 0.0759,
-     "score_or_assist": 0.107,
+     "score": 0.0745,
+     "score_or_assist": 0.1039,
      "listed": true,
      "price": 2200.0,
      "book": "DraftKings"
@@ -1073,8 +1153,8 @@
      "player": "Thierno Barry",
      "team": "Everton",
      "start": 0.8143,
-     "score": 0.2936,
-     "score_or_assist": 0.3227,
+     "score": 0.2997,
+     "score_or_assist": 0.3288,
      "listed": true,
      "price": 180.0,
      "book": "DraftKings"
@@ -1083,8 +1163,8 @@
      "player": "Kiernan Dewsbury-Hall",
      "team": "Everton",
      "start": 0.8167,
-     "score": 0.1073,
-     "score_or_assist": 0.1935,
+     "score": 0.1103,
+     "score_or_assist": 0.1993,
      "listed": false,
      "price": null,
      "book": null
@@ -1093,7 +1173,7 @@
      "player": "James Garner",
      "team": "Everton",
      "start": 0.8515,
-     "score": 0.0614,
+     "score": 0.0604,
      "score_or_assist": 0.1357,
      "listed": true,
      "price": 1300.0,
@@ -1105,8 +1185,8 @@
      "kind": "scorer",
      "title": "Anytime scorer",
      "size": 1,
-     "chance": 0.2936,
-     "miss": 0.7064,
+     "chance": 0.2997,
+     "miss": 0.7003,
      "book": "draftkings",
      "price_decimal": 2.8,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
@@ -1116,7 +1196,7 @@
        "label": "Thierno Barry to score",
        "market": "goals",
        "rung": 1,
-       "p": 0.2936,
+       "p": 0.2997,
        "price": 180.0,
        "book": "draftkings",
        "book_name": "DraftKings",
@@ -1124,7 +1204,7 @@
        "why": "the likeliest scorer the book lists",
        "breakdown": [
         "His share of Everton's chances gives 0.39 expected goals over a full match (Everton expected 1.06).",
-        "Simulated chance to score: 29.4%.",
+        "Simulated chance to score: 30.0%.",
         "Listed by DraftKings at +180."
        ],
        "player": "Thierno Barry",
@@ -1138,24 +1218,24 @@
    ],
    "legs_in_pool": 2,
    "skipped": [
-    "Nicolas Jackson shots (DraftKings): no listed rung at or above the 70% floor",
-    "Nicolas Jackson sot (DraftKings): no listed rung at or above the 70% floor",
-    "Boubacar Kamara shots (DraftKings): no listed rung at or above the 70% floor",
-    "Boubacar Kamara sot (DraftKings): no listed rung at or above the 70% floor",
-    "Pau Torres shots (DraftKings): no listed rung at or above the 70% floor",
-    "Pau Torres sot (DraftKings): no listed rung at or above the 70% floor",
-    "Ian Maatsen shots (DraftKings): no listed rung at or above the 70% floor",
-    "Ian Maatsen sot (DraftKings): no listed rung at or above the 70% floor",
     "Taylor Harwood-Bellis shots (DraftKings): no listed rung at or above the 70% floor",
     "Taylor Harwood-Bellis sot (DraftKings): no listed rung at or above the 70% floor",
+    "Nicolas Jackson shots (DraftKings): no listed rung at or above the 70% floor",
+    "Nicolas Jackson sot (DraftKings): no listed rung at or above the 70% floor",
+    "Pau Torres shots (DraftKings): no listed rung at or above the 70% floor",
+    "Pau Torres sot (DraftKings): no listed rung at or above the 70% floor",
+    "Boubacar Kamara shots (DraftKings): no listed rung at or above the 70% floor",
+    "Boubacar Kamara sot (DraftKings): no listed rung at or above the 70% floor",
+    "Ian Maatsen shots (DraftKings): no listed rung at or above the 70% floor",
+    "Ian Maatsen sot (DraftKings): no listed rung at or above the 70% floor",
+    "Jarrad Branthwaite shots (DraftKings): weak matchup: off the slip",
+    "Jarrad Branthwaite sot (DraftKings): weak matchup: off the slip",
     "Thierno Barry shots (DraftKings): weak matchup: off the slip",
     "Thierno Barry sot (DraftKings): weak matchup: off the slip",
     "James Garner shots (DraftKings): weak matchup: off the slip",
     "James Garner sot (DraftKings): weak matchup: off the slip",
     "Vitaliy Mykolenko shots (DraftKings): weak matchup: off the slip",
-    "Vitaliy Mykolenko sot (DraftKings): weak matchup: off the slip",
-    "Jarrad Branthwaite shots (DraftKings): weak matchup: off the slip",
-    "Jarrad Branthwaite sot (DraftKings): weak matchup: off the slip"
+    "Vitaliy Mykolenko sot (DraftKings): weak matchup: off the slip"
    ]
   },
   {
@@ -1178,15 +1258,15 @@
     "No scorer slip: no likely starter with a listed price has a 20% chance to score."
    ],
    "sim": {
-    "home_goals": 1.01,
-    "away_goals": 1.58,
-    "home_win": 0.2313,
-    "draw": 0.2727,
-    "away_win": 0.496
+    "home_goals": 1.05,
+    "away_goals": 1.57,
+    "home_win": 0.24,
+    "draw": 0.2746,
+    "away_win": 0.4854
    },
    "moneyline": {
     "side": "Arsenal to win",
-    "p": 0.496,
+    "p": 0.4854,
     "price": -105.0,
     "book": "bet365",
     "pick": false,
@@ -1194,7 +1274,7 @@
    },
    "double_chance": {
     "side": "Draw or Arsenal",
-    "p": 0.7688,
+    "p": 0.76,
     "price": -350.0,
     "book": "bet365",
     "pick": false,
@@ -1209,8 +1289,8 @@
      "player": "Dango Ouattara",
      "team": "Brentford",
      "start": 0.8208,
-     "score": 0.1258,
-     "score_or_assist": 0.1894,
+     "score": 0.1333,
+     "score_or_assist": 0.1979,
      "listed": true,
      "price": 500.0,
      "book": "DraftKings"
@@ -1219,8 +1299,8 @@
      "player": "Keane Lewis-Potter",
      "team": "Brentford",
      "start": 0.8416,
-     "score": 0.0868,
-     "score_or_assist": 0.1388,
+     "score": 0.0916,
+     "score_or_assist": 0.1444,
      "listed": true,
      "price": 550.0,
      "book": "DraftKings"
@@ -1229,8 +1309,8 @@
      "player": "Sepp van den Berg",
      "team": "Brentford",
      "start": 0.8799,
-     "score": 0.0574,
-     "score_or_assist": 0.0785,
+     "score": 0.0578,
+     "score_or_assist": 0.0781,
      "listed": true,
      "price": 2500.0,
      "book": "DraftKings"
@@ -1239,8 +1319,8 @@
      "player": "Noni Madueke",
      "team": "Arsenal",
      "start": 0.8458,
-     "score": 0.1664,
-     "score_or_assist": 0.255,
+     "score": 0.1678,
+     "score_or_assist": 0.2558,
      "listed": true,
      "price": 275.0,
      "book": "DraftKings"
@@ -1249,8 +1329,8 @@
      "player": "Gabriel Magalh\u00e3es",
      "team": "Arsenal",
      "start": 0.8587,
-     "score": 0.1089,
-     "score_or_assist": 0.139,
+     "score": 0.1096,
+     "score_or_assist": 0.1379,
      "listed": false,
      "price": null,
      "book": null
@@ -1259,8 +1339,8 @@
      "player": "Jurri\u00ebn Timber",
      "team": "Arsenal",
      "start": 0.842,
-     "score": 0.099,
-     "score_or_assist": 0.1551,
+     "score": 0.0965,
+     "score_or_assist": 0.1523,
      "listed": false,
      "price": null,
      "book": null
@@ -1269,18 +1349,18 @@
    "tickets": [],
    "legs_in_pool": 3,
    "skipped": [
-    "Kristoffer Ajer shots (DraftKings): weak matchup: off the slip",
-    "Kristoffer Ajer sot (DraftKings): weak matchup: off the slip",
-    "Sepp van den Berg shots (DraftKings): weak matchup: off the slip",
-    "Sepp van den Berg sot (DraftKings): weak matchup: off the slip",
-    "Keane Lewis-Potter shots (DraftKings): weak matchup: off the slip",
-    "Keane Lewis-Potter sot (DraftKings): weak matchup: off the slip",
-    "Dango Ouattara shots (DraftKings): weak matchup: off the slip",
-    "Dango Ouattara sot (DraftKings): weak matchup: off the slip",
     "Michael Kayode shots (DraftKings): weak matchup: off the slip",
     "Michael Kayode sot (DraftKings): weak matchup: off the slip",
     "Vitaly Janelt shots (DraftKings): weak matchup: off the slip",
     "Vitaly Janelt sot (DraftKings): weak matchup: off the slip",
+    "Dango Ouattara shots (DraftKings): weak matchup: off the slip",
+    "Dango Ouattara sot (DraftKings): weak matchup: off the slip",
+    "Sepp van den Berg shots (DraftKings): weak matchup: off the slip",
+    "Sepp van den Berg sot (DraftKings): weak matchup: off the slip",
+    "Kristoffer Ajer shots (DraftKings): weak matchup: off the slip",
+    "Kristoffer Ajer sot (DraftKings): weak matchup: off the slip",
+    "Keane Lewis-Potter shots (DraftKings): weak matchup: off the slip",
+    "Keane Lewis-Potter sot (DraftKings): weak matchup: off the slip",
     "Noni Madueke sot (DraftKings): no listed rung at or above the 70% floor"
    ]
   },
@@ -1304,15 +1384,15 @@
     "Scorer leg: scorer leg at 23% is under the 70% floor: on its own slip."
    ],
    "sim": {
-    "home_goals": 1.82,
-    "away_goals": 1.41,
-    "home_win": 0.4666,
-    "draw": 0.2473,
-    "away_win": 0.2861
+    "home_goals": 1.84,
+    "away_goals": 1.4,
+    "home_win": 0.4698,
+    "draw": 0.2469,
+    "away_win": 0.2833
    },
    "moneyline": {
     "side": "Newcastle United to win",
-    "p": 0.4666,
+    "p": 0.4698,
     "price": 138.0,
     "book": "bet365",
     "pick": false,
@@ -1320,7 +1400,7 @@
    },
    "double_chance": {
     "side": "Newcastle United or Manchester United",
-    "p": 0.7527,
+    "p": 0.7531,
     "price": -400.0,
     "book": "bet365",
     "pick": false,
@@ -1335,8 +1415,8 @@
      "player": "Dan Burn",
      "team": "Newcastle United",
      "start": 0.8672,
-     "score": 0.0765,
-     "score_or_assist": 0.1306,
+     "score": 0.0788,
+     "score_or_assist": 0.1323,
      "listed": true,
      "price": 1600.0,
      "book": "DraftKings"
@@ -1345,8 +1425,8 @@
      "player": "Lewis Hall",
      "team": "Newcastle United",
      "start": 0.8699,
-     "score": 0.0551,
-     "score_or_assist": 0.1494,
+     "score": 0.0549,
+     "score_or_assist": 0.1503,
      "listed": true,
      "price": 1200.0,
      "book": "DraftKings"
@@ -1355,8 +1435,8 @@
      "player": "Bruno Fernandes",
      "team": "Manchester United",
      "start": 0.9198,
-     "score": 0.2313,
-     "score_or_assist": 0.3481,
+     "score": 0.2264,
+     "score_or_assist": 0.3436,
      "listed": true,
      "price": 215.0,
      "book": "DraftKings"
@@ -1365,8 +1445,8 @@
      "player": "Harry Maguire",
      "team": "Manchester United",
      "start": 0.8504,
-     "score": 0.0779,
-     "score_or_assist": 0.1138,
+     "score": 0.0783,
+     "score_or_assist": 0.1143,
      "listed": false,
      "price": null,
      "book": null
@@ -1375,8 +1455,8 @@
      "player": "Youri Tielemans",
      "team": "Manchester United",
      "start": 0.878,
-     "score": 0.0754,
-     "score_or_assist": 0.1829,
+     "score": 0.0744,
+     "score_or_assist": 0.1792,
      "listed": true,
      "price": 1000.0,
      "book": "DraftKings"
@@ -1387,8 +1467,8 @@
      "kind": "scorer",
      "title": "Anytime scorer",
      "size": 1,
-     "chance": 0.2313,
-     "miss": 0.7687,
+     "chance": 0.2264,
+     "miss": 0.7736,
      "book": "draftkings",
      "price_decimal": 3.15,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
@@ -1398,7 +1478,7 @@
        "label": "Bruno Fernandes to score",
        "market": "goals",
        "rung": 1,
-       "p": 0.2313,
+       "p": 0.2264,
        "price": 215.0,
        "book": "draftkings",
        "book_name": "DraftKings",
@@ -1406,7 +1486,7 @@
        "why": "the likeliest scorer the book lists",
        "breakdown": [
         "His share of Manchester United's chances gives 0.27 expected goals over a full match (Manchester United expected 1.40).",
-        "Simulated chance to score: 23.1%.",
+        "Simulated chance to score: 22.6%.",
         "Listed by DraftKings at +215."
        ],
        "player": "Bruno Fernandes",
@@ -1424,12 +1504,12 @@
     "Dan Burn sot (DraftKings): no listed rung at or above the 70% floor",
     "Lewis Hall shots (DraftKings): no listed rung at or above the 70% floor",
     "Lewis Hall sot (DraftKings): no listed rung at or above the 70% floor",
+    "Kobbie Mainoo shots (DraftKings): weak matchup: off the slip",
+    "Kobbie Mainoo sot (DraftKings): weak matchup: off the slip",
     "Leny Yoro shots (DraftKings): weak matchup: off the slip",
     "Leny Yoro sot (DraftKings): weak matchup: off the slip",
     "Bruno Fernandes shots (DraftKings): weak matchup: off the slip",
     "Bruno Fernandes sot (DraftKings): weak matchup: off the slip",
-    "Kobbie Mainoo shots (DraftKings): weak matchup: off the slip",
-    "Kobbie Mainoo sot (DraftKings): weak matchup: off the slip",
     "Youri Tielemans shots (DraftKings): weak matchup: off the slip",
     "Youri Tielemans sot (DraftKings): weak matchup: off the slip",
     "Diogo Dalot shots (DraftKings): weak matchup: off the slip",
@@ -1453,18 +1533,18 @@
    "notes": [
     "no 4-leg slip: not enough legs clear the rules at one book",
     "no 6-leg slip: not enough legs clear the rules at one book",
-    "Scorer leg: scorer leg at 39% is under the 70% floor: on its own slip."
+    "Scorer leg: scorer leg at 38% is under the 70% floor: on its own slip."
    ],
    "sim": {
-    "home_goals": 2.26,
-    "away_goals": 1.21,
-    "home_win": 0.6033,
-    "draw": 0.2127,
-    "away_win": 0.184
+    "home_goals": 2.24,
+    "away_goals": 1.2,
+    "home_win": 0.5997,
+    "draw": 0.2161,
+    "away_win": 0.1842
    },
    "moneyline": {
     "side": "Barcelona to win",
-    "p": 0.6033,
+    "p": 0.5997,
     "price": -250.0,
     "book": "DraftKings",
     "pick": false,
@@ -1472,7 +1552,7 @@
    },
    "double_chance": {
     "side": "Barcelona or draw",
-    "p": 0.8159,
+    "p": 0.8158,
     "price": null,
     "book": null,
     "pick": false,
@@ -1487,18 +1567,18 @@
      "player": "Raphinha",
      "team": "Barcelona",
      "start": 0.8055,
-     "score": 0.3857,
-     "score_or_assist": 0.4868,
+     "score": 0.3831,
+     "score_or_assist": 0.488,
      "listed": true,
-     "price": -175.0,
+     "price": -172.0,
      "book": "DraftKings"
     },
     {
      "player": "Lamine Yamal",
      "team": "Barcelona",
      "start": 0.8165,
-     "score": 0.3472,
-     "score_or_assist": 0.4837,
+     "score": 0.3441,
+     "score_or_assist": 0.4763,
      "listed": true,
      "price": 135.0,
      "book": "DraftKings"
@@ -1507,8 +1587,8 @@
      "player": "Gerard Mart\u00edn",
      "team": "Barcelona",
      "start": 0.8555,
-     "score": 0.0369,
-     "score_or_assist": 0.0758,
+     "score": 0.0365,
+     "score_or_assist": 0.0759,
      "listed": false,
      "price": null,
      "book": null
@@ -1517,30 +1597,30 @@
      "player": "Juli\u00e1n \u00c1lvarez",
      "team": "Atl\u00e9tico Madrid",
      "start": 0.8447,
-     "score": 0.2517,
-     "score_or_assist": 0.3148,
+     "score": 0.2501,
+     "score_or_assist": 0.3114,
      "listed": true,
-     "price": 350.0,
+     "price": 330.0,
      "book": "DraftKings"
     },
     {
      "player": "Alejandro Grimaldo",
      "team": "Atl\u00e9tico Madrid",
      "start": 0.9201,
-     "score": 0.1336,
-     "score_or_assist": 0.2123,
+     "score": 0.132,
+     "score_or_assist": 0.2103,
      "listed": true,
-     "price": 600.0,
+     "price": 550.0,
      "book": "DraftKings"
     },
     {
      "player": "Giuliano Simeone",
      "team": "Atl\u00e9tico Madrid",
      "start": 0.9228,
-     "score": 0.1006,
-     "score_or_assist": 0.1555,
+     "score": 0.095,
+     "score_or_assist": 0.1504,
      "listed": true,
-     "price": 500.0,
+     "price": 475.0,
      "book": "DraftKings"
     }
    ],
@@ -1549,10 +1629,10 @@
      "kind": "scorer",
      "title": "Anytime scorer",
      "size": 1,
-     "chance": 0.3857,
-     "miss": 0.6143,
+     "chance": 0.3831,
+     "miss": 0.6169,
      "book": "draftkings",
-     "price_decimal": 1.571,
+     "price_decimal": 1.581,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -1560,16 +1640,16 @@
        "label": "Raphinha to score",
        "market": "goals",
        "rung": 1,
-       "p": 0.3857,
-       "price": -175.0,
+       "p": 0.3831,
+       "price": -172.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "neutral",
        "why": "the likeliest scorer the book lists",
        "breakdown": [
         "His share of Barcelona's chances gives 0.54 expected goals over a full match (Barcelona expected 2.25).",
-        "Simulated chance to score: 38.6%.",
-        "Listed by DraftKings at -175."
+        "Simulated chance to score: 38.3%.",
+        "Listed by DraftKings at -172."
        ],
        "player": "Raphinha",
        "team_name": "Barcelona",
@@ -1585,10 +1665,10 @@
     "Lamine Yamal sot (DraftKings): no listed rung at or above the 70% floor",
     "Juli\u00e1n \u00c1lvarez shots (DraftKings): weak matchup: off the slip",
     "Juli\u00e1n \u00c1lvarez sot (DraftKings): weak matchup: off the slip",
-    "Alejandro Grimaldo shots (DraftKings): weak matchup: off the slip",
-    "Alejandro Grimaldo sot (DraftKings): weak matchup: off the slip",
     "Giuliano Simeone shots (DraftKings): weak matchup: off the slip",
     "Giuliano Simeone sot (DraftKings): weak matchup: off the slip",
+    "Alejandro Grimaldo shots (DraftKings): weak matchup: off the slip",
+    "Alejandro Grimaldo sot (DraftKings): weak matchup: off the slip",
     "Pablo Barrios shots (DraftKings): weak matchup: off the slip",
     "Pablo Barrios sot (DraftKings): weak matchup: off the slip",
     "Marcos Llorente shots (DraftKings): weak matchup: off the slip",
@@ -1601,21 +1681,21 @@
    "kind": "multi2",
    "title": "2-match slip",
    "size": 4,
-   "chance": 0.4804,
-   "miss": 0.5196,
+   "chance": 0.4955,
+   "miss": 0.5045,
    "book": "draftkings",
-   "price_decimal": 1.249,
+   "price_decimal": 1.333,
    "price_note": "leg prices multiplied; the book's own same-game price will differ",
    "games": [
     "Liverpool v Sunderland",
-    "Barcelona v Atl\u00e9tico Madrid"
+    "Real Sociedad v Real Madrid"
    ],
    "legs": [
     {
      "label": "Dominik Szoboszlai 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8698,
+     "p": 0.8718,
      "price": -2500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -1625,7 +1705,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 13% of the team's shots, so 2.52 shots over a full match.",
       "Expected on the pitch for 81 minutes (chance to start 84%; void if he does not).",
-      "Simulated chance of 1+: 87.0%. Rung: floor rung.",
+      "Simulated chance of 1+: 87.2%. Rung: floor rung.",
       "Listed by DraftKings at -2500."
      ],
      "player": "Dominik Szoboszlai",
@@ -1638,7 +1718,7 @@
      "label": "Alexis Mac Allister 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8323,
+     "p": 0.8337,
      "price": -1000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -1648,7 +1728,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 12% of the team's shots, so 2.22 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 1+: 83.2%. Rung: floor rung.",
+      "Simulated chance of 1+: 83.4%. Rung: floor rung.",
       "Listed by DraftKings at -1000."
      ],
      "player": "Alexis Mac Allister",
@@ -1658,49 +1738,49 @@
      "kind": "prop"
     },
     {
-     "label": "Lamine Yamal 2+ shots",
+     "label": "Mikel Oyarzabal 1+ shots",
      "market": "shots",
-     "rung": 2,
-     "p": 0.8518,
-     "price": -2500.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "neutral",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
-      "His share while on the pitch: 24% of the team's shots, so 4.33 shots over a full match.",
-      "Expected on the pitch for 79 minutes (chance to start 82%; void if he does not).",
-      "Simulated chance of 2+: 85.2%. Rung: floor rung.",
-      "Listed by DraftKings at -2500."
-     ],
-     "player": "Lamine Yamal",
-     "team_name": "Barcelona",
-     "confirmed": false,
-     "p_start": 0.8165,
-     "kind": "prop"
-    },
-    {
-     "label": "Raphinha 2+ shots",
-     "market": "shots",
-     "rung": 2,
-     "p": 0.7773,
+     "rung": 1,
+     "p": 0.8361,
      "price": -2000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "mark": "neutral",
      "why": "floor rung",
      "breakdown": [
-      "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
-      "His share while on the pitch: 20% of the team's shots, so 3.58 shots over a full match.",
-      "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 2+: 77.7%. Rung: floor rung.",
+      "Matchup neutral: Real Sociedad are expected 12.7 shots at home against Real Madrid, 3% below their usual 13.0.",
+      "His share while on the pitch: 19% of the team's shots, so 2.36 shots over a full match.",
+      "Expected on the pitch for 78 minutes (confirmed starter).",
+      "Simulated chance of 1+: 83.6%. Rung: floor rung.",
       "Listed by DraftKings at -2000."
      ],
-     "player": "Raphinha",
-     "team_name": "Barcelona",
-     "confirmed": false,
-     "p_start": 0.8055,
+     "player": "Mikel Oyarzabal",
+     "team_name": "Real Sociedad",
+     "confirmed": true,
+     "p_start": 1.0,
+     "kind": "prop"
+    },
+    {
+     "label": "Luka Sucic 1+ shots",
+     "market": "shots",
+     "rung": 1,
+     "p": 0.8142,
+     "price": -909.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Real Sociedad are expected 12.7 shots at home against Real Madrid, 3% below their usual 13.0.",
+      "His share while on the pitch: 17% of the team's shots, so 2.11 shots over a full match.",
+      "Expected on the pitch for 79 minutes (confirmed starter).",
+      "Simulated chance of 1+: 81.4%. Rung: floor rung.",
+      "Listed by DraftKings at -909."
+     ],
+     "player": "Luka Sucic",
+     "team_name": "Real Sociedad",
+     "confirmed": true,
+     "p_start": 1.0,
      "kind": "prop"
     }
    ]
@@ -1709,22 +1789,22 @@
    "kind": "multi3",
    "title": "3-match slip",
    "size": 6,
-   "chance": 0.2966,
-   "miss": 0.7034,
+   "chance": 0.3308,
+   "miss": 0.6692,
    "book": "draftkings",
-   "price_decimal": 1.43,
+   "price_decimal": 1.456,
    "price_note": "leg prices multiplied; the book's own same-game price will differ",
    "games": [
     "Liverpool v Sunderland",
-    "Barcelona v Atl\u00e9tico Madrid",
-    "Hull City v Nottingham Forest"
+    "Real Sociedad v Real Madrid",
+    "Barcelona v Atl\u00e9tico Madrid"
    ],
    "legs": [
     {
      "label": "Dominik Szoboszlai 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8698,
+     "p": 0.8718,
      "price": -2500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -1734,7 +1814,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 13% of the team's shots, so 2.52 shots over a full match.",
       "Expected on the pitch for 81 minutes (chance to start 84%; void if he does not).",
-      "Simulated chance of 1+: 87.0%. Rung: floor rung.",
+      "Simulated chance of 1+: 87.2%. Rung: floor rung.",
       "Listed by DraftKings at -2500."
      ],
      "player": "Dominik Szoboszlai",
@@ -1747,7 +1827,7 @@
      "label": "Alexis Mac Allister 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8323,
+     "p": 0.8337,
      "price": -1000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -1757,7 +1837,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 12% of the team's shots, so 2.22 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 1+: 83.2%. Rung: floor rung.",
+      "Simulated chance of 1+: 83.4%. Rung: floor rung.",
       "Listed by DraftKings at -1000."
      ],
      "player": "Alexis Mac Allister",
@@ -1767,10 +1847,56 @@
      "kind": "prop"
     },
     {
+     "label": "Mikel Oyarzabal 1+ shots",
+     "market": "shots",
+     "rung": 1,
+     "p": 0.8361,
+     "price": -2000.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Real Sociedad are expected 12.7 shots at home against Real Madrid, 3% below their usual 13.0.",
+      "His share while on the pitch: 19% of the team's shots, so 2.36 shots over a full match.",
+      "Expected on the pitch for 78 minutes (confirmed starter).",
+      "Simulated chance of 1+: 83.6%. Rung: floor rung.",
+      "Listed by DraftKings at -2000."
+     ],
+     "player": "Mikel Oyarzabal",
+     "team_name": "Real Sociedad",
+     "confirmed": true,
+     "p_start": 1.0,
+     "kind": "prop"
+    },
+    {
+     "label": "Luka Sucic 1+ shots",
+     "market": "shots",
+     "rung": 1,
+     "p": 0.8142,
+     "price": -909.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Real Sociedad are expected 12.7 shots at home against Real Madrid, 3% below their usual 13.0.",
+      "His share while on the pitch: 17% of the team's shots, so 2.11 shots over a full match.",
+      "Expected on the pitch for 79 minutes (confirmed starter).",
+      "Simulated chance of 1+: 81.4%. Rung: floor rung.",
+      "Listed by DraftKings at -909."
+     ],
+     "player": "Luka Sucic",
+     "team_name": "Real Sociedad",
+     "confirmed": true,
+     "p_start": 1.0,
+     "kind": "prop"
+    },
+    {
      "label": "Lamine Yamal 2+ shots",
      "market": "shots",
      "rung": 2,
-     "p": 0.8518,
+     "p": 0.8515,
      "price": -2500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -1780,7 +1906,7 @@
       "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
       "His share while on the pitch: 24% of the team's shots, so 4.33 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 82%; void if he does not).",
-      "Simulated chance of 2+: 85.2%. Rung: floor rung.",
+      "Simulated chance of 2+: 85.1%. Rung: floor rung.",
       "Listed by DraftKings at -2500."
      ],
      "player": "Lamine Yamal",
@@ -1793,7 +1919,7 @@
      "label": "Raphinha 2+ shots",
      "market": "shots",
      "rung": 2,
-     "p": 0.7773,
+     "p": 0.7798,
      "price": -2000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -1803,59 +1929,13 @@
       "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
       "His share while on the pitch: 20% of the team's shots, so 3.58 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 2+: 77.7%. Rung: floor rung.",
+      "Simulated chance of 2+: 78.0%. Rung: floor rung.",
       "Listed by DraftKings at -2000."
      ],
      "player": "Raphinha",
      "team_name": "Barcelona",
      "confirmed": false,
      "p_start": 0.8055,
-     "kind": "prop"
-    },
-    {
-     "label": "Morgan Gibbs-White 1+ shots",
-     "market": "shots",
-     "rung": 1,
-     "p": 0.8171,
-     "price": -2000.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "neutral",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup neutral: Nottingham Forest are expected 13.1 shots away against Hull City, 4% below their usual 13.6.",
-      "His share while on the pitch: 16% of the team's shots, so 2.10 shots over a full match.",
-      "Expected on the pitch for 80 minutes (chance to start 92%; void if he does not).",
-      "Simulated chance of 1+: 81.7%. Rung: floor rung.",
-      "Listed by DraftKings at -2000."
-     ],
-     "player": "Morgan Gibbs-White",
-     "team_name": "Nottingham Forest",
-     "confirmed": false,
-     "p_start": 0.9173,
-     "kind": "prop"
-    },
-    {
-     "label": "Oliver McBurnie 1+ shots",
-     "market": "shots",
-     "rung": 1,
-     "p": 0.7494,
-     "price": -1111.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "neutral",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup neutral: Hull City are expected 11.9 shots at home against Nottingham Forest, 5% above their usual 11.3.",
-      "His share while on the pitch: 15% of the team's shots, so 1.77 shots over a full match.",
-      "Expected on the pitch for 76 minutes (chance to start 83%; void if he does not).",
-      "Simulated chance of 1+: 74.9%. Rung: floor rung.",
-      "Listed by DraftKings at -1111."
-     ],
-     "player": "Oliver McBurnie",
-     "team_name": "Hull City",
-     "confirmed": false,
-     "p_start": 0.8309,
      "kind": "prop"
     }
    ]
@@ -1886,24 +1966,24 @@
    "name": "A",
    "title": "Match markets across the day",
    "book": "bet365",
-   "matches": 7,
-   "chance": 0.17801589324670658,
-   "price_decimal": 3.767,
+   "matches": 8,
+   "chance": 0.12098049000195722,
+   "price_decimal": 4.803,
    "legs": [
     {
      "label": "Liverpool or draw",
      "market": "double_chance",
      "side": "1X",
      "line": 0.0,
-     "p": 0.8615,
-     "price": -1400.0,
+     "p": 0.8585,
+     "price": -1600.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Liverpool 2.01, Sunderland 0.84, from the engine's own ratings.",
-      "Simulated chance: 86.1%.",
-      "Listed by bet365 at -1400."
+      "Simulated chance: 85.8%.",
+      "Listed by bet365 at -1600."
      ],
      "kind": "match",
      "match": "Liverpool v Sunderland",
@@ -1914,14 +1994,14 @@
      "market": "double_chance",
      "side": "1X",
      "line": 0.0,
-     "p": 0.8022,
+     "p": 0.8095,
      "price": -600.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Manchester City 1.93, Leeds United 1.06, from the engine's own ratings.",
-      "Simulated chance: 80.2%.",
+      "Simulated chance: 81.0%.",
       "Listed by bet365 at -600."
      ],
      "kind": "match",
@@ -1933,14 +2013,14 @@
      "market": "double_chance",
      "side": "1X",
      "line": 0.0,
-     "p": 0.7802,
+     "p": 0.7735,
      "price": -600.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Chelsea 1.92, Crystal Palace 1.22, from the engine's own ratings.",
-      "Simulated chance: 78.0%.",
+      "Simulated chance: 77.4%.",
       "Listed by bet365 at -600."
      ],
      "kind": "match",
@@ -1948,37 +2028,18 @@
      "lineup_confirmed": false
     },
     {
-     "label": "Aston Villa or draw",
-     "market": "double_chance",
-     "side": "1X",
-     "line": 0.0,
-     "p": 0.7689,
-     "price": -400.0,
-     "book": "bet365",
-     "book_name": "bet365",
-     "why": "floor: the model's chance clears it",
-     "breakdown": [
-      "Expected goals: Aston Villa 1.58, Everton 1.06, from the engine's own ratings.",
-      "Simulated chance: 76.9%.",
-      "Listed by bet365 at -400."
-     ],
-     "kind": "match",
-     "match": "Aston Villa v Everton",
-     "lineup_confirmed": false
-    },
-    {
      "label": "Draw or Arsenal",
      "market": "double_chance",
      "side": "X2",
      "line": 0.0,
-     "p": 0.7688,
+     "p": 0.76,
      "price": -350.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Brentford 1.04, Arsenal 1.58, from the engine's own ratings.",
-      "Simulated chance: 76.9%.",
+      "Simulated chance: 76.0%.",
       "Listed by bet365 at -350."
      ],
      "kind": "match",
@@ -1986,11 +2047,30 @@
      "lineup_confirmed": false
     },
     {
+     "label": "Aston Villa or draw",
+     "market": "double_chance",
+     "side": "1X",
+     "line": 0.0,
+     "p": 0.7585,
+     "price": -400.0,
+     "book": "bet365",
+     "book_name": "bet365",
+     "why": "floor: the model's chance clears it",
+     "breakdown": [
+      "Expected goals: Aston Villa 1.58, Everton 1.06, from the engine's own ratings.",
+      "Simulated chance: 75.8%.",
+      "Listed by bet365 at -400."
+     ],
+     "kind": "match",
+     "match": "Aston Villa v Everton",
+     "lineup_confirmed": false
+    },
+    {
      "label": "Newcastle United or Manchester United",
      "market": "double_chance",
      "side": "12",
      "line": 0.0,
-     "p": 0.7527,
+     "p": 0.7531,
      "price": -400.0,
      "book": "bet365",
      "book_name": "bet365",
@@ -2009,18 +2089,37 @@
      "market": "double_chance",
      "side": "12",
      "line": 0.0,
-     "p": 0.7421,
+     "p": 0.7379,
      "price": -350.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: AFC Bournemouth 1.61, Brighton & Hove Albion 1.41, from the engine's own ratings.",
-      "Simulated chance: 74.2%.",
+      "Simulated chance: 73.8%.",
       "Listed by bet365 at -350."
      ],
      "kind": "match",
      "match": "AFC Bournemouth v Brighton & Hove Albion",
+     "lineup_confirmed": false
+    },
+    {
+     "label": "Hull City or Nottingham Forest",
+     "market": "double_chance",
+     "side": "12",
+     "line": 0.0,
+     "p": 0.7025,
+     "price": -350.0,
+     "book": "bet365",
+     "book_name": "bet365",
+     "why": "floor: the model's chance clears it",
+     "breakdown": [
+      "Expected goals: Hull City 1.27, Nottingham Forest 1.15, from the engine's own ratings.",
+      "Simulated chance: 70.2%.",
+      "Listed by bet365 at -350."
+     ],
+     "kind": "match",
+     "match": "Hull City v Nottingham Forest",
      "lineup_confirmed": false
     }
    ],
@@ -2031,18 +2130,18 @@
    },
    "passed_by_market": {
     "total_goals": 0,
-    "double_chance": 13,
+    "double_chance": 14,
     "btts": 0,
     "ml": 0
    },
    "best_four": {
-    "chance": 0.41456181917797147,
-    "price_decimal": 1.823,
+    "chance": 0.40853930034195,
+    "price_decimal": 1.859,
     "legs": [
      "Liverpool or draw",
      "Manchester City or draw",
      "Chelsea or draw",
-     "Aston Villa or draw"
+     "Draw or Arsenal"
     ]
    }
   },
@@ -2061,24 +2160,24 @@
    "name": "B",
    "title": "Scorers, shots on target and results across the day",
    "book": "bet365",
-   "matches": 7,
-   "chance": 0.17801589324670658,
-   "price_decimal": 3.767,
+   "matches": 8,
+   "chance": 0.12098049000195722,
+   "price_decimal": 4.803,
    "legs": [
     {
      "label": "Liverpool or draw",
      "market": "double_chance",
      "side": "1X",
      "line": 0.0,
-     "p": 0.8615,
-     "price": -1400.0,
+     "p": 0.8585,
+     "price": -1600.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Liverpool 2.01, Sunderland 0.84, from the engine's own ratings.",
-      "Simulated chance: 86.1%.",
-      "Listed by bet365 at -1400."
+      "Simulated chance: 85.8%.",
+      "Listed by bet365 at -1600."
      ],
      "kind": "match",
      "match": "Liverpool v Sunderland",
@@ -2089,14 +2188,14 @@
      "market": "double_chance",
      "side": "1X",
      "line": 0.0,
-     "p": 0.8022,
+     "p": 0.8095,
      "price": -600.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Manchester City 1.93, Leeds United 1.06, from the engine's own ratings.",
-      "Simulated chance: 80.2%.",
+      "Simulated chance: 81.0%.",
       "Listed by bet365 at -600."
      ],
      "kind": "match",
@@ -2108,14 +2207,14 @@
      "market": "double_chance",
      "side": "1X",
      "line": 0.0,
-     "p": 0.7802,
+     "p": 0.7735,
      "price": -600.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Chelsea 1.92, Crystal Palace 1.22, from the engine's own ratings.",
-      "Simulated chance: 78.0%.",
+      "Simulated chance: 77.4%.",
       "Listed by bet365 at -600."
      ],
      "kind": "match",
@@ -2123,37 +2222,18 @@
      "lineup_confirmed": false
     },
     {
-     "label": "Aston Villa or draw",
-     "market": "double_chance",
-     "side": "1X",
-     "line": 0.0,
-     "p": 0.7689,
-     "price": -400.0,
-     "book": "bet365",
-     "book_name": "bet365",
-     "why": "floor: the model's chance clears it",
-     "breakdown": [
-      "Expected goals: Aston Villa 1.58, Everton 1.06, from the engine's own ratings.",
-      "Simulated chance: 76.9%.",
-      "Listed by bet365 at -400."
-     ],
-     "kind": "match",
-     "match": "Aston Villa v Everton",
-     "lineup_confirmed": false
-    },
-    {
      "label": "Draw or Arsenal",
      "market": "double_chance",
      "side": "X2",
      "line": 0.0,
-     "p": 0.7688,
+     "p": 0.76,
      "price": -350.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Brentford 1.04, Arsenal 1.58, from the engine's own ratings.",
-      "Simulated chance: 76.9%.",
+      "Simulated chance: 76.0%.",
       "Listed by bet365 at -350."
      ],
      "kind": "match",
@@ -2161,11 +2241,30 @@
      "lineup_confirmed": false
     },
     {
+     "label": "Aston Villa or draw",
+     "market": "double_chance",
+     "side": "1X",
+     "line": 0.0,
+     "p": 0.7585,
+     "price": -400.0,
+     "book": "bet365",
+     "book_name": "bet365",
+     "why": "floor: the model's chance clears it",
+     "breakdown": [
+      "Expected goals: Aston Villa 1.58, Everton 1.06, from the engine's own ratings.",
+      "Simulated chance: 75.8%.",
+      "Listed by bet365 at -400."
+     ],
+     "kind": "match",
+     "match": "Aston Villa v Everton",
+     "lineup_confirmed": false
+    },
+    {
      "label": "Newcastle United or Manchester United",
      "market": "double_chance",
      "side": "12",
      "line": 0.0,
-     "p": 0.7527,
+     "p": 0.7531,
      "price": -400.0,
      "book": "bet365",
      "book_name": "bet365",
@@ -2184,41 +2283,60 @@
      "market": "double_chance",
      "side": "12",
      "line": 0.0,
-     "p": 0.7421,
+     "p": 0.7379,
      "price": -350.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: AFC Bournemouth 1.61, Brighton & Hove Albion 1.41, from the engine's own ratings.",
-      "Simulated chance: 74.2%.",
+      "Simulated chance: 73.8%.",
       "Listed by bet365 at -350."
      ],
      "kind": "match",
      "match": "AFC Bournemouth v Brighton & Hove Albion",
      "lineup_confirmed": false
+    },
+    {
+     "label": "Hull City or Nottingham Forest",
+     "market": "double_chance",
+     "side": "12",
+     "line": 0.0,
+     "p": 0.7025,
+     "price": -350.0,
+     "book": "bet365",
+     "book_name": "bet365",
+     "why": "floor: the model's chance clears it",
+     "breakdown": [
+      "Expected goals: Hull City 1.27, Nottingham Forest 1.15, from the engine's own ratings.",
+      "Simulated chance: 70.2%.",
+      "Listed by bet365 at -350."
+     ],
+     "kind": "match",
+     "match": "Hull City v Nottingham Forest",
+     "lineup_confirmed": false
     }
    ],
    "not_passed": {
-    "goals": "no leg at the 70% floor: the likeliest listed scorer today is at 39%",
+    "goals": "no leg at the 70% floor: the likeliest listed scorer today is at 38%",
     "ml": "no leg: nothing cleared the 70% floor with a listed price",
     "btts": "no leg: the feed lists both sides of this market without saying which is which, so no price can be tied to a side"
    },
    "passed_by_market": {
     "goals": 0,
     "sot": 2,
-    "double_chance": 13,
+    "double_chance": 14,
     "ml": 0,
     "btts": 0
    },
    "best_four": {
-    "chance": 0.41456181917797147,
-    "price_decimal": 1.823,
+    "chance": 0.40853930034195,
+    "price_decimal": 1.859,
     "legs": [
      "Liverpool or draw",
      "Manchester City or draw",
      "Chelsea or draw",
-     "Aston Villa or draw"
+     "Draw or Arsenal"
     ]
    }
   },
@@ -2227,14 +2345,14 @@
    "title": "Scorers, shots on target and results across the day",
    "book": "draftkings",
    "matches": 2,
-   "chance": 0.5238226593407193,
+   "chance": 0.5179079429128651,
    "price_decimal": 1.392,
    "legs": [
     {
      "label": "Raphinha 1+ shots on target",
      "market": "sot",
      "rung": 1,
-     "p": 0.7286,
+     "p": 0.7282,
      "price": -625.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2244,7 +2362,7 @@
       "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
       "His share while on the pitch: 20% of the team's shots, so 1.56 shots on target over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 1+: 72.9%. Rung: floor rung.",
+      "Simulated chance of 1+: 72.8%. Rung: floor rung.",
       "Listed by DraftKings at -625."
      ],
      "player": "Raphinha",
@@ -2259,7 +2377,7 @@
      "label": "Alexander Isak 1+ shots on target",
      "market": "sot",
      "rung": 1,
-     "p": 0.7189,
+     "p": 0.7113,
      "price": -500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2269,7 +2387,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 19% of the team's shots, so 1.51 shots on target over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 86%; void if he does not).",
-      "Simulated chance of 1+: 71.9%. Rung: floor rung.",
+      "Simulated chance of 1+: 71.1%. Rung: floor rung.",
       "Listed by DraftKings at -500."
      ],
      "player": "Alexander Isak",
@@ -2282,19 +2400,19 @@
     }
    ],
    "not_passed": {
-    "goals": "no leg at the 70% floor: the likeliest listed scorer today is at 39%",
+    "goals": "no leg at the 70% floor: the likeliest listed scorer today is at 38%",
     "ml": "no leg: nothing cleared the 70% floor with a listed price",
     "btts": "no leg: the feed lists both sides of this market without saying which is which, so no price can be tied to a side"
    },
    "passed_by_market": {
     "goals": 0,
     "sot": 2,
-    "double_chance": 13,
+    "double_chance": 14,
     "ml": 0,
     "btts": 0
    },
    "best_four": {
-    "chance": 0.5238226593407193,
+    "chance": 0.5179079429128651,
     "price_decimal": 1.392,
     "legs": [
      "Raphinha 1+ shots on target",
@@ -2306,7 +2424,7 @@
      "label": "Cole Palmer to score",
      "market": "goals",
      "rung": 1,
-     "p": 0.3231,
+     "p": 0.3164,
      "price": 200.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2314,7 +2432,7 @@
      "why": "the likeliest scorer the book lists",
      "breakdown": [
       "His share of Chelsea's chances gives 0.42 expected goals over a full match (Chelsea expected 1.92).",
-      "Simulated chance to score: 32.3%.",
+      "Simulated chance to score: 31.6%.",
       "Listed by DraftKings at +200."
      ],
      "player": "Cole Palmer",
@@ -2324,7 +2442,7 @@
      "kind": "prop",
      "match": "Chelsea v Crystal Palace"
     },
-    "chance": 0.16922621747632197,
+    "chance": 0.16387960295161005,
     "price_decimal": 4.176,
     "note": "the scorer leg is under the 70% floor; shown so the owner can choose"
    }
@@ -2335,15 +2453,40 @@
    "book": "draftkings",
    "size": 6,
    "matches": 5,
-   "chance": 0.34965767713202967,
+   "chance": 0.3681824950805583,
    "price_decimal": 1.417,
-   "locks_at": "2026-12-02T19:30Z",
+   "locks_at": "2026-12-02T18:00Z",
    "legs": [
+    {
+     "label": "Mikel Oyarzabal 1+ shots",
+     "market": "shots",
+     "rung": 1,
+     "p": 0.8361,
+     "price": -2000.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Real Sociedad are expected 12.7 shots at home against Real Madrid, 3% below their usual 13.0.",
+      "His share while on the pitch: 19% of the team's shots, so 2.36 shots over a full match.",
+      "Expected on the pitch for 78 minutes (confirmed starter).",
+      "Simulated chance of 1+: 83.6%. Rung: floor rung.",
+      "Listed by DraftKings at -2000."
+     ],
+     "player": "Mikel Oyarzabal",
+     "team_name": "Real Sociedad",
+     "confirmed": true,
+     "p_start": 1.0,
+     "kind": "prop",
+     "match": "Real Sociedad v Real Madrid",
+     "lineup_confirmed": true
+    },
     {
      "label": "Morgan Gibbs-White 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8171,
+     "p": 0.8216,
      "price": -2000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2353,7 +2496,7 @@
       "Matchup neutral: Nottingham Forest are expected 13.1 shots away against Hull City, 4% below their usual 13.6.",
       "His share while on the pitch: 16% of the team's shots, so 2.10 shots over a full match.",
       "Expected on the pitch for 80 minutes (chance to start 92%; void if he does not).",
-      "Simulated chance of 1+: 81.7%. Rung: floor rung.",
+      "Simulated chance of 1+: 82.2%. Rung: floor rung.",
       "Listed by DraftKings at -2000."
      ],
      "player": "Morgan Gibbs-White",
@@ -2368,7 +2511,7 @@
      "label": "Dominik Szoboszlai 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8698,
+     "p": 0.8718,
      "price": -2500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2378,7 +2521,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 13% of the team's shots, so 2.52 shots over a full match.",
       "Expected on the pitch for 81 minutes (chance to start 84%; void if he does not).",
-      "Simulated chance of 1+: 87.0%. Rung: floor rung.",
+      "Simulated chance of 1+: 87.2%. Rung: floor rung.",
       "Listed by DraftKings at -2500."
      ],
      "player": "Dominik Szoboszlai",
@@ -2393,7 +2536,7 @@
      "label": "Alexis Mac Allister 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8323,
+     "p": 0.8337,
      "price": -1000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2403,7 +2546,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 12% of the team's shots, so 2.22 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 1+: 83.2%. Rung: floor rung.",
+      "Simulated chance of 1+: 83.4%. Rung: floor rung.",
       "Listed by DraftKings at -1000."
      ],
      "player": "Alexis Mac Allister",
@@ -2415,35 +2558,10 @@
      "lineup_confirmed": false
     },
     {
-     "label": "Marcus Tavernier 1+ shots",
-     "market": "shots",
-     "rung": 1,
-     "p": 0.8064,
-     "price": -2000.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "neutral",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup neutral: AFC Bournemouth are expected 13.7 shots at home against Brighton & Hove Albion, 6% below their usual 14.6.",
-      "His share while on the pitch: 15% of the team's shots, so 2.05 shots over a full match.",
-      "Expected on the pitch for 80 minutes (chance to start 88%; void if he does not).",
-      "Simulated chance of 1+: 80.6%. Rung: floor rung.",
-      "Listed by DraftKings at -2000."
-     ],
-     "player": "Marcus Tavernier",
-     "team_name": "AFC Bournemouth",
-     "confirmed": false,
-     "p_start": 0.8794,
-     "kind": "prop",
-     "match": "AFC Bournemouth v Brighton & Hove Albion",
-     "lineup_confirmed": false
-    },
-    {
      "label": "Noni Madueke 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8572,
+     "p": 0.8655,
      "price": -1250.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2453,7 +2571,7 @@
       "Matchup neutral: Arsenal are expected 14.3 shots away against Brentford, 2% below their usual 14.6.",
       "His share while on the pitch: 17% of the team's shots, so 2.48 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 85%; void if he does not).",
-      "Simulated chance of 1+: 85.7%. Rung: floor rung.",
+      "Simulated chance of 1+: 86.6%. Rung: floor rung.",
       "Listed by DraftKings at -1250."
      ],
      "player": "Noni Madueke",
@@ -2468,7 +2586,7 @@
      "label": "Lamine Yamal 2+ shots",
      "market": "shots",
      "rung": 2,
-     "p": 0.8518,
+     "p": 0.8515,
      "price": -2500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2478,7 +2596,7 @@
       "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
       "His share while on the pitch: 24% of the team's shots, so 4.33 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 82%; void if he does not).",
-      "Simulated chance of 2+: 85.2%. Rung: floor rung.",
+      "Simulated chance of 2+: 85.1%. Rung: floor rung.",
       "Listed by DraftKings at -2500."
      ],
      "player": "Lamine Yamal",
@@ -2497,15 +2615,40 @@
    "book": "draftkings",
    "size": 8,
    "matches": 5,
-   "chance": 0.22966236805264667,
+   "chance": 0.24339336910043724,
    "price_decimal": 1.725,
-   "locks_at": "2026-12-02T19:30Z",
+   "locks_at": "2026-12-02T18:00Z",
    "legs": [
+    {
+     "label": "Mikel Oyarzabal 1+ shots",
+     "market": "shots",
+     "rung": 1,
+     "p": 0.8361,
+     "price": -2000.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Real Sociedad are expected 12.7 shots at home against Real Madrid, 3% below their usual 13.0.",
+      "His share while on the pitch: 19% of the team's shots, so 2.36 shots over a full match.",
+      "Expected on the pitch for 78 minutes (confirmed starter).",
+      "Simulated chance of 1+: 83.6%. Rung: floor rung.",
+      "Listed by DraftKings at -2000."
+     ],
+     "player": "Mikel Oyarzabal",
+     "team_name": "Real Sociedad",
+     "confirmed": true,
+     "p_start": 1.0,
+     "kind": "prop",
+     "match": "Real Sociedad v Real Madrid",
+     "lineup_confirmed": true
+    },
     {
      "label": "Morgan Gibbs-White 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8171,
+     "p": 0.8216,
      "price": -2000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2515,7 +2658,7 @@
       "Matchup neutral: Nottingham Forest are expected 13.1 shots away against Hull City, 4% below their usual 13.6.",
       "His share while on the pitch: 16% of the team's shots, so 2.10 shots over a full match.",
       "Expected on the pitch for 80 minutes (chance to start 92%; void if he does not).",
-      "Simulated chance of 1+: 81.7%. Rung: floor rung.",
+      "Simulated chance of 1+: 82.2%. Rung: floor rung.",
       "Listed by DraftKings at -2000."
      ],
      "player": "Morgan Gibbs-White",
@@ -2530,7 +2673,7 @@
      "label": "Dominik Szoboszlai 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8698,
+     "p": 0.8718,
      "price": -2500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2540,7 +2683,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 13% of the team's shots, so 2.52 shots over a full match.",
       "Expected on the pitch for 81 minutes (chance to start 84%; void if he does not).",
-      "Simulated chance of 1+: 87.0%. Rung: floor rung.",
+      "Simulated chance of 1+: 87.2%. Rung: floor rung.",
       "Listed by DraftKings at -2500."
      ],
      "player": "Dominik Szoboszlai",
@@ -2555,7 +2698,7 @@
      "label": "Alexis Mac Allister 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8323,
+     "p": 0.8337,
      "price": -1000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2565,7 +2708,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 12% of the team's shots, so 2.22 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 1+: 83.2%. Rung: floor rung.",
+      "Simulated chance of 1+: 83.4%. Rung: floor rung.",
       "Listed by DraftKings at -1000."
      ],
      "player": "Alexis Mac Allister",
@@ -2577,35 +2720,10 @@
      "lineup_confirmed": false
     },
     {
-     "label": "Marcus Tavernier 1+ shots",
-     "market": "shots",
-     "rung": 1,
-     "p": 0.8064,
-     "price": -2000.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "neutral",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup neutral: AFC Bournemouth are expected 13.7 shots at home against Brighton & Hove Albion, 6% below their usual 14.6.",
-      "His share while on the pitch: 15% of the team's shots, so 2.05 shots over a full match.",
-      "Expected on the pitch for 80 minutes (chance to start 88%; void if he does not).",
-      "Simulated chance of 1+: 80.6%. Rung: floor rung.",
-      "Listed by DraftKings at -2000."
-     ],
-     "player": "Marcus Tavernier",
-     "team_name": "AFC Bournemouth",
-     "confirmed": false,
-     "p_start": 0.8794,
-     "kind": "prop",
-     "match": "AFC Bournemouth v Brighton & Hove Albion",
-     "lineup_confirmed": false
-    },
-    {
      "label": "Noni Madueke 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8572,
+     "p": 0.8655,
      "price": -1250.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2615,7 +2733,7 @@
       "Matchup neutral: Arsenal are expected 14.3 shots away against Brentford, 2% below their usual 14.6.",
       "His share while on the pitch: 17% of the team's shots, so 2.48 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 85%; void if he does not).",
-      "Simulated chance of 1+: 85.7%. Rung: floor rung.",
+      "Simulated chance of 1+: 86.6%. Rung: floor rung.",
       "Listed by DraftKings at -1250."
      ],
      "player": "Noni Madueke",
@@ -2630,7 +2748,7 @@
      "label": "Lamine Yamal 2+ shots",
      "market": "shots",
      "rung": 2,
-     "p": 0.8518,
+     "p": 0.8515,
      "price": -2500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2640,7 +2758,7 @@
       "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
       "His share while on the pitch: 24% of the team's shots, so 4.33 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 82%; void if he does not).",
-      "Simulated chance of 2+: 85.2%. Rung: floor rung.",
+      "Simulated chance of 2+: 85.1%. Rung: floor rung.",
       "Listed by DraftKings at -2500."
      ],
      "player": "Lamine Yamal",
@@ -2655,7 +2773,7 @@
      "label": "Raphinha 2+ shots",
      "market": "shots",
      "rung": 2,
-     "p": 0.7773,
+     "p": 0.7798,
      "price": -2000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2665,7 +2783,7 @@
       "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
       "His share while on the pitch: 20% of the team's shots, so 3.58 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 2+: 77.7%. Rung: floor rung.",
+      "Simulated chance of 2+: 78.0%. Rung: floor rung.",
       "Listed by DraftKings at -2000."
      ],
      "player": "Raphinha",
@@ -2680,7 +2798,7 @@
      "label": "Raphinha 1+ shots on target",
      "market": "sot",
      "rung": 1,
-     "p": 0.7286,
+     "p": 0.7282,
      "price": -625.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2690,7 +2808,7 @@
       "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
       "His share while on the pitch: 20% of the team's shots, so 1.56 shots on target over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 1+: 72.9%. Rung: floor rung.",
+      "Simulated chance of 1+: 72.8%. Rung: floor rung.",
       "Listed by DraftKings at -625."
      ],
      "player": "Raphinha",
@@ -2709,40 +2827,65 @@
    "book": "draftkings",
    "size": 10,
    "matches": 6,
-   "chance": 0.14584469963116678,
-   "price_decimal": 1.938,
-   "locks_at": "2026-12-02T19:30Z",
+   "chance": 0.1599810824054926,
+   "price_decimal": 2.011,
+   "locks_at": "2026-12-02T18:00Z",
    "legs": [
     {
-     "label": "Pedro Neto 1+ shots",
+     "label": "Mikel Oyarzabal 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.7973,
-     "price": -2500.0,
+     "p": 0.8361,
+     "price": -2000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "mark": "neutral",
      "why": "floor rung",
      "breakdown": [
-      "Matchup neutral: Chelsea are expected 15.2 shots at home against Crystal Palace, 7% above their usual 14.2.",
-      "His share while on the pitch: 13% of the team's shots, so 1.99 shots over a full match.",
-      "Expected on the pitch for 80 minutes (chance to start 84%; void if he does not).",
-      "Simulated chance of 1+: 79.7%. Rung: floor rung.",
-      "Listed by DraftKings at -2500."
+      "Matchup neutral: Real Sociedad are expected 12.7 shots at home against Real Madrid, 3% below their usual 13.0.",
+      "His share while on the pitch: 19% of the team's shots, so 2.36 shots over a full match.",
+      "Expected on the pitch for 78 minutes (confirmed starter).",
+      "Simulated chance of 1+: 83.6%. Rung: floor rung.",
+      "Listed by DraftKings at -2000."
      ],
-     "player": "Pedro Neto",
-     "team_name": "Chelsea",
-     "confirmed": false,
-     "p_start": 0.8355,
+     "player": "Mikel Oyarzabal",
+     "team_name": "Real Sociedad",
+     "confirmed": true,
+     "p_start": 1.0,
      "kind": "prop",
-     "match": "Chelsea v Crystal Palace",
-     "lineup_confirmed": false
+     "match": "Real Sociedad v Real Madrid",
+     "lineup_confirmed": true
+    },
+    {
+     "label": "Luka Sucic 1+ shots",
+     "market": "shots",
+     "rung": 1,
+     "p": 0.8142,
+     "price": -909.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Real Sociedad are expected 12.7 shots at home against Real Madrid, 3% below their usual 13.0.",
+      "His share while on the pitch: 17% of the team's shots, so 2.11 shots over a full match.",
+      "Expected on the pitch for 79 minutes (confirmed starter).",
+      "Simulated chance of 1+: 81.4%. Rung: floor rung.",
+      "Listed by DraftKings at -909."
+     ],
+     "player": "Luka Sucic",
+     "team_name": "Real Sociedad",
+     "confirmed": true,
+     "p_start": 1.0,
+     "kind": "prop",
+     "match": "Real Sociedad v Real Madrid",
+     "lineup_confirmed": true
     },
     {
      "label": "Morgan Gibbs-White 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8171,
+     "p": 0.8216,
      "price": -2000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2752,7 +2895,7 @@
       "Matchup neutral: Nottingham Forest are expected 13.1 shots away against Hull City, 4% below their usual 13.6.",
       "His share while on the pitch: 16% of the team's shots, so 2.10 shots over a full match.",
       "Expected on the pitch for 80 minutes (chance to start 92%; void if he does not).",
-      "Simulated chance of 1+: 81.7%. Rung: floor rung.",
+      "Simulated chance of 1+: 82.2%. Rung: floor rung.",
       "Listed by DraftKings at -2000."
      ],
      "player": "Morgan Gibbs-White",
@@ -2767,7 +2910,7 @@
      "label": "Dominik Szoboszlai 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8698,
+     "p": 0.8718,
      "price": -2500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2777,7 +2920,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 13% of the team's shots, so 2.52 shots over a full match.",
       "Expected on the pitch for 81 minutes (chance to start 84%; void if he does not).",
-      "Simulated chance of 1+: 87.0%. Rung: floor rung.",
+      "Simulated chance of 1+: 87.2%. Rung: floor rung.",
       "Listed by DraftKings at -2500."
      ],
      "player": "Dominik Szoboszlai",
@@ -2792,7 +2935,7 @@
      "label": "Alexis Mac Allister 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8323,
+     "p": 0.8337,
      "price": -1000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2802,7 +2945,7 @@
       "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
       "His share while on the pitch: 12% of the team's shots, so 2.22 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 1+: 83.2%. Rung: floor rung.",
+      "Simulated chance of 1+: 83.4%. Rung: floor rung.",
       "Listed by DraftKings at -1000."
      ],
      "player": "Alexis Mac Allister",
@@ -2814,35 +2957,10 @@
      "lineup_confirmed": false
     },
     {
-     "label": "Alexander Isak 2+ shots",
-     "market": "shots",
-     "rung": 2,
-     "p": 0.7909,
-     "price": -1250.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "strong",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup strong: Liverpool are expected 18.9 shots at home against Sunderland, 12% above their usual 16.8.",
-      "His share while on the pitch: 19% of the team's shots, so 3.68 shots over a full match.",
-      "Expected on the pitch for 79 minutes (chance to start 86%; void if he does not).",
-      "Simulated chance of 2+: 79.1%. Rung: floor rung.",
-      "Listed by DraftKings at -1250."
-     ],
-     "player": "Alexander Isak",
-     "team_name": "Liverpool",
-     "confirmed": false,
-     "p_start": 0.8557,
-     "kind": "prop",
-     "match": "Liverpool v Sunderland",
-     "lineup_confirmed": false
-    },
-    {
      "label": "Marcus Tavernier 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8064,
+     "p": 0.8066,
      "price": -2000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2852,7 +2970,7 @@
       "Matchup neutral: AFC Bournemouth are expected 13.7 shots at home against Brighton & Hove Albion, 6% below their usual 14.6.",
       "His share while on the pitch: 15% of the team's shots, so 2.05 shots over a full match.",
       "Expected on the pitch for 80 minutes (chance to start 88%; void if he does not).",
-      "Simulated chance of 1+: 80.6%. Rung: floor rung.",
+      "Simulated chance of 1+: 80.7%. Rung: floor rung.",
       "Listed by DraftKings at -2000."
      ],
      "player": "Marcus Tavernier",
@@ -2867,7 +2985,7 @@
      "label": "Noni Madueke 1+ shots",
      "market": "shots",
      "rung": 1,
-     "p": 0.8572,
+     "p": 0.8655,
      "price": -1250.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2877,7 +2995,7 @@
       "Matchup neutral: Arsenal are expected 14.3 shots away against Brentford, 2% below their usual 14.6.",
       "His share while on the pitch: 17% of the team's shots, so 2.48 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 85%; void if he does not).",
-      "Simulated chance of 1+: 85.7%. Rung: floor rung.",
+      "Simulated chance of 1+: 86.6%. Rung: floor rung.",
       "Listed by DraftKings at -1250."
      ],
      "player": "Noni Madueke",
@@ -2892,7 +3010,7 @@
      "label": "Lamine Yamal 2+ shots",
      "market": "shots",
      "rung": 2,
-     "p": 0.8518,
+     "p": 0.8515,
      "price": -2500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2902,7 +3020,7 @@
       "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
       "His share while on the pitch: 24% of the team's shots, so 4.33 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 82%; void if he does not).",
-      "Simulated chance of 2+: 85.2%. Rung: floor rung.",
+      "Simulated chance of 2+: 85.1%. Rung: floor rung.",
       "Listed by DraftKings at -2500."
      ],
      "player": "Lamine Yamal",
@@ -2917,7 +3035,7 @@
      "label": "Raphinha 2+ shots",
      "market": "shots",
      "rung": 2,
-     "p": 0.7773,
+     "p": 0.7798,
      "price": -2000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2927,7 +3045,7 @@
       "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
       "His share while on the pitch: 20% of the team's shots, so 3.58 shots over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 2+: 77.7%. Rung: floor rung.",
+      "Simulated chance of 2+: 78.0%. Rung: floor rung.",
       "Listed by DraftKings at -2000."
      ],
      "player": "Raphinha",
@@ -2942,7 +3060,7 @@
      "label": "Raphinha 1+ shots on target",
      "market": "sot",
      "rung": 1,
-     "p": 0.7286,
+     "p": 0.7282,
      "price": -625.0,
      "book": "draftkings",
      "book_name": "DraftKings",
@@ -2952,7 +3070,7 @@
       "Matchup neutral: Barcelona are expected 18.1 shots at home against Atl\u00e9tico Madrid, 0% above their usual 18.1.",
       "His share while on the pitch: 20% of the team's shots, so 1.56 shots on target over a full match.",
       "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
-      "Simulated chance of 1+: 72.9%. Rung: floor rung.",
+      "Simulated chance of 1+: 72.8%. Rung: floor rung.",
       "Listed by DraftKings at -625."
      ],
      "player": "Raphinha",
@@ -2969,6 +3087,7 @@
    "name": "long_pool",
    "book": "draftkings",
    "legs_available_by_match": {
+    "Real Sociedad v Real Madrid": 3,
     "Chelsea v Crystal Palace": 2,
     "Hull City v Nottingham Forest": 3,
     "Liverpool v Sunderland": 3,
@@ -2988,65 +3107,65 @@
    "book": "draftkings",
    "size": 4,
    "matches": 4,
-   "chance": 0.0908794466959275,
-   "price_decimal": 7.525,
-   "locks_at": "2026-12-02T19:30Z",
+   "chance": 0.09087938316710506,
+   "price_decimal": 14.112,
+   "locks_at": "2026-12-02T18:00Z",
    "legs": [
     {
-     "label": "Chelsea to win",
-     "market": "ml",
-     "side": "home",
-     "line": 0.0,
-     "p": 0.537,
-     "price": -161.0,
+     "label": "Under 3.5 goals",
+     "market": "total_goals",
+     "side": "under",
+     "line": 3.5,
+     "p": 0.619,
+     "price": 110.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the side the simulation rates likeliest",
      "breakdown": [
-      "Expected goals: Chelsea 1.92, Crystal Palace 1.22.",
-      "Simulated chance: 53.7%.",
-      "Listed by DraftKings at -161."
+      "Expected goals: Real Sociedad 1.26, Real Madrid 1.89.",
+      "Simulated chance: 61.9%.",
+      "Listed by DraftKings at +110."
      ],
      "kind": "match",
-     "match": "Chelsea v Crystal Palace",
-     "lineup_confirmed": false
+     "match": "Real Sociedad v Real Madrid",
+     "lineup_confirmed": true
     },
     {
-     "label": "Manchester City to win",
-     "market": "ml",
-     "side": "home",
-     "line": 0.0,
-     "p": 0.5655,
-     "price": -152.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "why": "the side the simulation rates likeliest",
-     "breakdown": [
-      "Expected goals: Manchester City 1.93, Leeds United 1.06.",
-      "Simulated chance: 56.5%.",
-      "Listed by DraftKings at -152."
-     ],
-     "kind": "match",
-     "match": "Manchester City v Leeds United",
-     "lineup_confirmed": false
-    },
-    {
-     "label": "Arsenal to win",
-     "market": "ml",
-     "side": "away",
-     "line": 0.0,
-     "p": 0.496,
+     "label": "Under 2.5 goals",
+     "market": "total_goals",
+     "side": "under",
+     "line": 2.5,
+     "p": 0.5212,
      "price": 100.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the side the simulation rates likeliest",
      "breakdown": [
-      "Expected goals: Brentford 1.04, Arsenal 1.58.",
-      "Simulated chance: 49.6%.",
+      "Expected goals: Aston Villa 1.58, Everton 1.06.",
+      "Simulated chance: 52.1%.",
       "Listed by DraftKings at +100."
      ],
      "kind": "match",
-     "match": "Brentford v Arsenal",
+     "match": "Aston Villa v Everton",
+     "lineup_confirmed": false
+    },
+    {
+     "label": "Newcastle United to win",
+     "market": "ml",
+     "side": "home",
+     "line": 0.0,
+     "p": 0.4698,
+     "price": 140.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "why": "the side the simulation rates likeliest",
+     "breakdown": [
+      "Expected goals: Newcastle United 1.83, Manchester United 1.40.",
+      "Simulated chance: 47.0%.",
+      "Listed by DraftKings at +140."
+     ],
+     "kind": "match",
+     "match": "Newcastle United v Manchester United",
      "lineup_confirmed": false
     },
     {
@@ -3054,14 +3173,14 @@
      "market": "ml",
      "side": "home",
      "line": 0.0,
-     "p": 0.6033,
+     "p": 0.5997,
      "price": -250.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the side the simulation rates likeliest",
      "breakdown": [
       "Expected goals: Barcelona 2.25, Atl\u00e9tico Madrid 1.17.",
-      "Simulated chance: 60.3%.",
+      "Simulated chance: 60.0%.",
       "Listed by DraftKings at -250."
      ],
      "kind": "match",
@@ -3074,16 +3193,16 @@
  ],
  "sim_check": {
   "shots": {
-   "legs": 214,
-   "simulated": 0.3207,
-   "phase_5_model": 0.3283,
-   "gap_points": -0.76,
+   "legs": 241,
+   "simulated": 0.3255,
+   "phase_5_model": 0.3332,
+   "gap_points": -0.77,
    "within_1_point": true
   },
   "sot": {
-   "legs": 160,
-   "simulated": 0.1762,
-   "phase_5_model": 0.1785,
+   "legs": 183,
+   "simulated": 0.1746,
+   "phase_5_model": 0.1769,
    "gap_points": -0.23,
    "within_1_point": true
   }
