@@ -128,6 +128,17 @@ CONFIG = {
     # hit 71% (110 legs) against 84% for legs at 74 to 82% (220 legs).
     "sgp_leg_floor": 0.80,               # owner, 1 December: 75-80% slip legs hit 74.6% over 11-30 November
     "sgp_sizes": [4, 6, 8],              # the 8-leg returns for every game (owner, 2 December)
+    # every game carries each size (owner, 2 December): when the standing rules build none, the first step that builds one
+    # is used and the slip says what was relaxed. Confirmed players, listed rungs, rebound rules and big-slip guards stay.
+    "sgp_fill_every_size": True,
+    "sgp_fill_ladder": [
+        {"floor": 0.75, "weak_min_prob": None, "team_cap": True},
+        {"floor": 0.75, "weak_min_prob": 0.85, "team_cap": True},
+        {"floor": 0.70, "weak_min_prob": 0.85, "team_cap": False},
+        {"floor": 0.70, "weak_min_prob": 0.80, "team_cap": False},
+        {"floor": 0.65, "weak_min_prob": 0.75, "team_cap": False},
+    ],
+    "sgp_fill_min_joint": 0.05,
     # A second 4-leg slip on four players who are not on the first one, in place of the 8-leg: the 4-, 6- and
     # 8-leg slips shared their core legs, so one miss lost all three.
     "second_four_leg": True,
