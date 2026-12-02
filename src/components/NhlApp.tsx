@@ -362,8 +362,12 @@ function MultiSlip({ t }: { t: Multi }) {
           ? "Preview: goalies and lines are not all confirmed. This slip is re-run before puck drop and is not final."
           : t.kind === "lotto" && (t.includes_early ?? []).length
             ? `A longshot by design, and it uses games whose goalies or lines were not all confirmed (${(t.includes_early ?? []).join(", ")}). It misses far more often than it hits. Fair price, not a book's. No stake is suggested.`
+          : t.longshot && (t.includes_early ?? []).length
+            ? `A longshot by design, and it uses games whose goalies or lines were not all confirmed (${(t.includes_early ?? []).join(", ")}). It misses far more often than it hits. Price: the book's leg prices multiplied. No stake is suggested.`
           : t.kind === "lotto" || t.longshot
             ? "A longshot by design: it misses far more often than it hits. Price: the book's leg prices multiplied; its same-game price will differ. No stake is suggested."
+          : (t.includes_early ?? []).length
+            ? `Early slip: goalies or lines were not all confirmed in ${(t.includes_early ?? []).join(", ")} when it was made. It is re-run before puck drop. No stake is suggested.`
             : !t.rungs_verified
               ? "Test slip: rungs and prices are not checked at the book. No stake is suggested."
               : undefined
@@ -373,16 +377,61 @@ function MultiSlip({ t }: { t: Multi }) {
 }
 
 /** Anytime Props (owner, 2 December 2026): the anytime-scorer, points and assists parlays. */
-const ANYTIME = /^(anyx|pax|atgx|ptsx)\d$/;
+const ANYTIME = /^((anyx|pax|atgx|ptsx)\d|sc\d-.+)$/;
 const ANYTIME_SETS: [RegExp, string, string][] = [
   [/^anyx\d$/, "Anytime props · 2 to 6 legs", "Every slip carries at least one anytime goal scorer. The other legs are the anytime scorer, 1+ point or 1+ assist legs the algorithm rates highest, on different players."],
   [/^pax\d$/, "Points & assists · 2 to 6 legs", "The 1+ point and 1+ assist legs the algorithm rates highest, on different players."],
-  [/^atgx\d$/, "Anytime scorers · one a game", "Each game's most likely listed anytime scorer: a single, then a double, triple and quadruple across games."],
   [/^ptsx\d$/, "Points & assists · one a game", "Each game's most likely 1+ point or 1+ assist leg: a single, then a double, triple and quadruple across games."],
 ];
 
+/* Anytime goal scorer props (owner, 2 December 2026: "Any Time Goal Scorer Props for NHL: singles doubles triples
+   quadruples"). The engine names each slip sc<size>-<player ids> (`tickets.scorer_props`) and its notes say why a size is
+   short; atgx is the one-a-game ladder it replaced, kept so a slip already locked under that name still shows. */
+const SCORER_SIZES: [number, string, string][] = [[1, "Singles", "single"], [2, "Doubles", "double"], [3, "Triples", "triple"], [4, "Quadruples", "quadruple"]];
+const scorerSize = (kind: string) => Number(/^(?:sc|atgx)(\d)/.exec(kind)?.[1] ?? 0);
+const isScorerNote = (n: string) => /anytime scorer (single|double|triple|quadruple)/.test(n);
+
+function ScorerProps() {
+  const notes = (slate.multi_notes ?? []).filter(isScorerNote);
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Anytime goal scorers</h2>
+          <p className="sub">
+            Singles, doubles, triples and quadruples of the algorithm&apos;s most likely listed anytime goal scorers, most likely first. Every player is different,
+            and scorers in the same game are counted together from that game&apos;s simulated games.
+          </p>
+        </div>
+      </div>
+      {SCORER_SIZES.map(([size, title, word]) => {
+        const set = slate.multi.filter((t) => scorerSize(t.kind) === size).sort((a, b) => b.chance - a.chance);
+        const why = notes.filter((n) => n.includes(`anytime scorer ${word}`));
+        return (
+          <div key={title} style={{ marginBottom: 18 }}>
+            <h3 style={{ margin: "0 0 8px" }}>{title}</h3>
+            {set.length > 0 && (
+              <div className="nba-tickets">
+                {set.map((t) => (
+                  <MultiSlip t={t} key={t.id} />
+                ))}
+              </div>
+            )}
+            {why.map((n) => (
+              <p className="sub" style={{ margin: set.length ? "8px 0 0" : 0 }} key={n}>
+                {n}
+              </p>
+            ))}
+            {!set.length && !why.length && <p className="sub">None tonight.</p>}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
 function AnytimeTab() {
-  const notes = slate.multi_notes ?? [];
+  const notes = (slate.multi_notes ?? []).filter((n) => !isScorerNote(n));
   return (
     <>
       <section className="panel">
@@ -390,8 +439,8 @@ function AnytimeTab() {
           <div>
             <h2>Anytime Props</h2>
             <p className="sub">
-              Parlays of anytime goal scorers, points and assists. A scorer needs 30% from the algorithm, a point or assist leg 60%; weak matchups stay off, and every
-              leg is one a book lists. Legs in one game are counted together from that game&apos;s simulated games.
+              Anytime goal scorer singles to quadruples, then parlays of scorers, points and assists. A scorer needs 30% from the algorithm, a point or assist leg
+              60%; weak matchups stay off, and every leg is one a book lists. No slip under 5% is issued, except the day&apos;s one labelled longshot.
             </p>
           </div>
         </div>
@@ -403,6 +452,7 @@ function AnytimeTab() {
           </ul>
         )}
       </section>
+      <ScorerProps />
       {ANYTIME_SETS.map(([match, title, sub]) => {
         const set = slate.multi.filter((t) => match.test(t.kind)).sort((a, b) => a.legs.length - b.legs.length);
         return (

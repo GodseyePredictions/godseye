@@ -768,16 +768,15 @@ def test_the_metered_odds_feed_is_reused_between_refreshes(cfg):
     assert api_pull_due("2026-12-01T20:57:29+00:00", now, 0)                       # no window set: always asked
 
 
-def test_scorer_and_points_single_to_quadruple(world):
-    """Owner, 1 December: an anytime-scorer and a points & assists single, double, triple and quadruple, one player per game,
-    ordered by the model's chance alone; nothing under the chance bar except the scorer quadruple as the day's longshot."""
+def test_points_single_to_quadruple(world):
+    """Owner, 1 December: a points & assists single, double, triple and quadruple, one player per game, ordered by the
+    model's chance alone; nothing under the chance bar. (The scorer ladder is `scorer_props` since 2 December.)"""
     S, PS, cfg = world["S"], world["PS"], world["cfg"]
-    cfg = {**cfg, "tickets": {**cfg["tickets"], "atg_min_prob": 0.05, "multi": {**cfg["tickets"]["multi"], "points_min_prob": 0.3}}}
+    cfg = {**cfg, "tickets": {**cfg["tickets"], "multi": {**cfg["tickets"]["multi"], "points_min_prob": 0.3}}}
     out = tickets.build(PS, S, open_gates(), {}, [], {**game_sim.summary(S, cfg), "blowout_flag": False}, [], cfg)
     games = [{"game_id": i, "label": f"G{i}", "legs": out["legs"], "multi_part": out["multi_part"], "gates_ok": i != 4} for i in range(5)]
-    pp = tickets.player_parlays(games, cfg, longshot_quad=True)
-    by = {t["kind"]: t for t in pp}
-    assert {"atgx1", "atgx2", "ptsx1", "ptsx2"} <= set(by)
+    by = {t["kind"]: t for t in tickets.player_parlays(games, cfg)}
+    assert {"ptsx1", "ptsx2"} <= set(by) and all(k.startswith("ptsx") for k in by)
     for k, t in by.items():
         n = int(k[-1])
         assert len(t["legs"]) == n and len(set(t["game_ids"])) == n and 4 not in t["game_ids"]          # one player per game; a gated game is out
@@ -785,11 +784,62 @@ def test_scorer_and_points_single_to_quadruple(world):
         for l in t["legs"]:
             chance *= l["prob"]
         assert t["chance"] == pytest.approx(chance, abs=1e-4)                                            # games are independent
-        assert all(l["market"] == "goals" for l in t["legs"]) if k.startswith("atg") else all(l["market"] in ("pts", "ast") for l in t["legs"])
-        assert t["chance"] >= cfg["tickets"]["min_chance"] or (k == "atgx4" and t.get("longshot"))
-    assert by["atgx1"]["legs"][0]["prob"] == max(l["prob"] for l in by["atgx2"]["legs"])               # the most likely first
-    strict = tickets.player_parlays(games, cfg)
-    assert all(t["chance"] >= cfg["tickets"]["min_chance"] for t in strict)
+        assert all(l["market"] in ("pts", "ast") for l in t["legs"]) and t["chance"] >= cfg["tickets"]["min_chance"]
+    assert by["ptsx1"]["legs"][0]["prob"] == max(l["prob"] for l in by["ptsx2"]["legs"])               # the most likely first
+
+
+def test_anytime_scorer_singles_to_quadruples(world):
+    """Owner, 2 December: anytime goal scorer singles, doubles, triples and quadruples, several of each, most likely
+    first. Different players; scorers in one game are counted together from its simulations. Nothing under the chance
+    bar, except one labelled longshot when the day's place for one is free. Confirmed games first; early games fill."""
+    from common.tickets import joint
+    S, PS, cfg = world["S"], world["PS"], world["cfg"]
+    cfg = {**cfg, "tickets": {**cfg["tickets"], "atg_min_prob": 0.05}}
+    out = tickets.build(PS, S, open_gates(), {}, [], {**game_sim.summary(S, cfg), "blowout_flag": False}, [], cfg)
+    # five games with their own players; the fifth has failed a gate
+    games = [{"game_id": i, "label": f"G{i}", "gates_ok": i != 4, "multi_part": out["multi_part"],
+              "legs": [{**l, "player_id": l["player_id"] * 10 + i} if l.get("player_id") else l for l in out["legs"]]} for i in range(5)]
+    src = {(g["game_id"], l["player_id"]): l for g in games for l in g["legs"] if l["market"] == "goals" and l.get("rung") == 1}
+    a = cfg["tickets"]["scorer_props"]
+    assert a["counts"] == {1: 6, 2: 4, 3: 3, 4: 2} and a["longshot_sizes"][0] == 4
+    slips, notes = tickets.scorer_props(games, cfg)
+    assert slips and len({t["kind"] for t in slips}) == len(slips)                                     # a kind names its players, so it is stable between runs
+    best = max(l["p"] for (gid, _), l in src.items() if gid != 4 and l["p"] >= 0.05 and l.get("matchup") != "weak")
+    for k, n in a["counts"].items():
+        mine = [t for t in slips if t["size"] == k]
+        assert len(mine) <= n and [t["chance"] for t in mine] == sorted((t["chance"] for t in mine), reverse=True)
+        for t in mine:
+            assert t["kind"].startswith(f"sc{k}-") and len(t["legs"]) == k and 4 not in t["game_ids"]
+            assert all(l["market"] == "goals" and l["label"].endswith("anytime goal scorer") and l["prob"] >= 0.05 for l in t["legs"])
+            assert len({(l["game_id"], l["player_id"]) for l in t["legs"]}) == k                       # different players
+            by_game = {}
+            for l in t["legs"]:
+                by_game.setdefault(l["game_id"], []).append(src[(l["game_id"], l["player_id"])])
+            assert max(len(v) for v in by_game.values()) <= a["max_legs_per_game"]
+            chance = 1.0
+            for ls in by_game.values():
+                chance *= joint(ls)                                                                    # same-game scorers counted together
+            assert t["chance"] == pytest.approx(chance, abs=1e-4)
+            assert t["chance"] >= cfg["tickets"]["min_chance"] and not t.get("longshot")               # nothing under the bar
+    assert [t for t in slips if t["size"] == 1][0]["legs"][0]["prob"] == pytest.approx(best, abs=1e-4)  # the most likely scorer first
+    # every size under the bar: nothing is issued and each size says why
+    high = {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999}}
+    none, why = tickets.scorer_props(games, high)
+    assert none == [] and len(why) == 4 and all("under the" in n for n in why)
+    # the day's one labelled longshot is free: the quadruple takes it, and only one slip does
+    one, why = tickets.scorer_props(games, high, longshot=True)
+    assert len(one) == 1 and one[0]["longshot"] and one[0]["size"] == 4 and one[0]["title"].endswith("· lotto")
+    assert sum("labelled longshot" in n for n in why) == 1 and sum(n.startswith("No anytime scorer") for n in why) == 3
+    trip = {**high, "tickets": {**high["tickets"], "scorer_props": {**a, "longshot_sizes": [3]}}}
+    assert [t["size"] for t in tickets.scorer_props(games, trip, longshot=True)[0]] == [3]
+    # confirmed games first: an early game only fills what is left of a size, and the slip says which game
+    few = {**cfg, "tickets": {**cfg["tickets"], "scorer_props": {**a, "counts": {1: 3}, "pool": 2}}}
+    mixed = [{**g, "early": g["game_id"] in (2, 3)} for g in games]
+    singles, _ = tickets.scorer_props(mixed, few)
+    assert [bool(t.get("includes_early")) for t in singles] == [False, False, True]
+    assert singles[2]["includes_early"][0] in ("G2", "G3") and set(singles[0]["game_ids"] + singles[1]["game_ids"]) <= {0, 1}
+    # not configured: nothing is built
+    assert tickets.scorer_props(games, {**cfg, "tickets": {**cfg["tickets"], "scorer_props": {}}}) == ([], [])
 
 
 def test_anytime_props_two_to_six_legs(world):
