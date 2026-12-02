@@ -276,6 +276,27 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
                "active": None, "home": fx["home"], "away": fx["away"], "lam_home": team["goals"]["home"], "lam_away": team["goals"]["away"], "why": "floor: the model's chance clears it"}
         leg["breakdown"] = explain.match_breakdown(leg)
         game["pool"].append(leg)
+    # the simulation's read of the match result and double chance, with the listed price: shown for every match
+    h_goals, a_goals = sim["home"]["team_goals"], sim["away"]["team_goals"]
+    game["sim"] = {"home_goals": round(float(h_goals.mean()), 2), "away_goals": round(float(a_goals.mean()), 2),
+                   "home_win": round(correlation.chance(ml[("ml", "home", 0.0)]), 4), "draw": round(correlation.chance(ml[("ml", "draw", 0.0)]), 4),
+                   "away_win": round(correlation.chance(ml[("ml", "away", 0.0)]), 4)}
+
+    def read(market: str, sides: dict) -> dict:
+        side = max(sides, key=lambda k: correlation.chance(ml[(market, k, 0.0)]))
+        pr = correlation.chance(ml[(market, side, 0.0)])
+        row = None
+        for book in sc["book_priority"]:
+            hit = main[(main.market == market) & (main.side == side) & (main.book == book)] if len(main) else main
+            if len(hit):
+                row = hit.iloc[0]
+                break
+        return {"side": sides[side], "p": round(pr, 4), "price": None if row is None else float(row.price), "book": None if row is None else names.get(row.book, row.book),
+                "pick": False, "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+                + ("" if row is not None else "; no listed price")}
+    game["moneyline"] = read("ml", {"home": f"{fx['home']} to win", "draw": "Draw", "away": f"{fx['away']} to win"})
+    game["double_chance"] = read("double_chance", {"1X": f"{fx['home']} or draw", "X2": f"Draw or {fx['away']}", "12": f"{fx['home']} or {fx['away']}"})
+    game["lineups_ok"] = {"home": bool(conf["home"]), "away": bool(conf["away"])}
     for size in sc["sizes"] + sc["optional_sizes"]:
         slip = None
         for book in sc["book_priority"]:
@@ -332,7 +353,8 @@ def run(con, cfg, day: str | None = None) -> dict:
     models = load_models(con, cfg)
     fx = store.read(con, "SELECT * FROM fixtures WHERE league IS NOT NULL AND state != 'final' AND substr(date_utc, 1, 10) = ? ORDER BY date_utc", [day])
     fx = fx[fx.date_utc > now[:16]]
-    out = {"date": day, "made_at": now, "status": "test slips", "games": [], "multi": [], "sims": cfg["sim"]["runs"], "floor": cfg["props"]["floor"]["default"]}
+    out = {"date": day, "made_at": now, "status": "test slips", "games": [], "multi": [], "sims": cfg["sim"]["runs"], "floor": cfg["props"]["floor"]["default"],
+           "book_names": cfg["slips"]["book_names"], "league_names": {k: v["name"] for k, v in cfg["leagues"].items()}, "build_notes": cfg["slips"]["site_notes"]}
     if fx.empty:
         out["notes"] = [f"no league match still to kick off on {day}"]
         return write(out, [])
@@ -359,14 +381,27 @@ def write(out: dict, games: list[dict]) -> dict:
         out["sim_check"][mk] = {"legs": len(rows), "simulated": round(sim_avg, 4), "phase_5_model": round(model_avg, 4), "gap_points": round((sim_avg - model_avg) * 100, 2),
                                 "within_1_point": bool(abs(sim_avg - model_avg) <= 0.01)}
     for g in games:
-        out["games"].append({k: g.get(k) for k in ("match_id", "label", "league", "home", "away", "start_utc", "venue", "status", "lineups_confirmed", "expected_goals", "notes")}
+        out["games"].append({k: g.get(k) for k in ("match_id", "label", "league", "home", "away", "start_utc", "venue", "status", "lineups_confirmed", "expected_goals", "notes",
+                                                   "sim", "moneyline", "double_chance", "lineups_ok")}
                             | {"tickets": [clean_ticket(t) for t in g["tickets"]], "legs_in_pool": len(g["pool"]), "skipped": g["skipped"][:40]})
     OUT.mkdir(exist_ok=True)
     (OUT / "soccer_slate.json").write_text(json.dumps(out, indent=1, default=float))
-    site = {"date": out["date"], "made_at": out["made_at"], "status": out["status"], "preview": False, "sims": out["sims"], "floor": out["floor"],
-            "games": [{"id": g["match_id"], "label": g["label"], "league": g["league"], "home": g["home"], "away": g["away"], "start_utc": g["start_utc"],
-                       "venue": g["venue"], "provisional": g.get("status") != "final", "lineups_confirmed": bool(g.get("lineups_confirmed")), "referees": [],
-                       "notes": g["notes"], "tickets": g["tickets"]} for g in out["games"]],
-            "multi": out["multi"], "cashed": [], "skipped": [f"{g['label']}: {n}" for g in out["games"] for n in g["notes"]]}
+    site_market = {"goals": "atg", "double_chance": "dc"}
+    site_kind = {"scorer": "atg", "sgp4_scorer": "sgp4"}
+
+    def site_ticket(t: dict, gid: str) -> dict:
+        return {"id": f"{gid}:{t['kind']}", "kind": site_kind.get(t["kind"], t["kind"]), "title": t["title"], "chance": t["chance"], "miss": t["miss"],
+                "book_price": t["price_decimal"], "book": out["book_names"].get(t["book"], t["book"]), "lift": None, "games": t.get("games"),
+                "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), "prob": l["p"], "price": l["price"],
+                          "book": l["book_name"], "matchup": l.get("mark"), "why": l.get("breakdown", [])} for l in t["legs"]]}
+    early = any(g.get("status") != "final" for g in out["games"])
+    site = {"date": out["date"], "made_at": out["made_at"], "status": out["status"], "early": early, "sims": out["sims"], "floor": out["floor"],
+            "notes": out["build_notes"],
+            "games": [{"id": g["match_id"], "league": out["league_names"].get(g["league"], g["league"]), "label": g["label"], "home": g["home"], "away": g["away"],
+                       "start_utc": g["start_utc"], "early": g.get("status") != "final", "lineups_ok": g.get("lineups_ok") or {"home": False, "away": False},
+                       "notes": g["notes"], "sim": g.get("sim"), "moneyline": g.get("moneyline"), "double_chance": g.get("double_chance"),
+                       "tickets": [site_ticket(t, g["match_id"]) for t in g["tickets"]]} for g in out["games"]],
+            "multi": [site_ticket(t, "multi") for t in out["multi"]], "cashed": [],
+            "skipped": [f"{g['label']}: {n}" for g in out["games"] for n in g["notes"] if n.startswith("no ") or n.startswith("No ")]}
     (OUT / "soccer_site.json").write_text(json.dumps(site, indent=1, default=float))
     return out

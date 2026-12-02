@@ -4,7 +4,7 @@
   "prior_matches": 3.0,
   "goal_mix": 0.4
  },
- "tuned": true,
+ "tuned": false,
  "tune_seasons": [
   2023,
   2024
@@ -26,80 +26,80 @@
  "leagues": {
   "epl": {
    "rho": -0.04,
-   "test_matches": 488,
-   "result_log_loss": 1.028,
-   "goals_per_match": 2.783,
+   "test_matches": 489,
+   "result_log_loss": 1.0275,
+   "goals_per_match": 2.781,
    "expected_goals_per_match": 2.902,
-   "home_rate": 1.585,
-   "away_rate": 1.307,
+   "home_rate": 1.586,
+   "away_rate": 1.305,
    "calibration": {
     "table": [
      {
       "band": "0% to 10%",
-      "selections": 508,
+      "selections": 509,
       "model": 0.0619,
-      "hit": 0.0669
+      "hit": 0.0668
      },
      {
       "band": "10% to 20%",
-      "selections": 694,
+      "selections": 695,
       "model": 0.1623,
-      "hit": 0.147
+      "hit": 0.1468
      },
      {
       "band": "20% to 30%",
-      "selections": 1215,
+      "selections": 1218,
       "model": 0.2472,
-      "hit": 0.2494
+      "hit": 0.2488
      },
      {
       "band": "30% to 40%",
-      "selections": 866,
+      "selections": 867,
       "model": 0.3576,
-      "hit": 0.3441
+      "hit": 0.3437
      },
      {
       "band": "40% to 50%",
-      "selections": 1109,
+      "selections": 1112,
       "model": 0.4503,
-      "hit": 0.4337
+      "hit": 0.4353
      },
      {
       "band": "50% to 60%",
-      "selections": 1109,
+      "selections": 1112,
       "model": 0.5497,
-      "hit": 0.5663
+      "hit": 0.5647
      },
      {
       "band": "60% to 70%",
-      "selections": 866,
+      "selections": 867,
       "model": 0.6424,
-      "hit": 0.6559
+      "hit": 0.6563
      },
      {
       "band": "70% to 80%",
-      "selections": 1215,
+      "selections": 1218,
       "model": 0.7528,
-      "hit": 0.7506
+      "hit": 0.7512
      },
      {
       "band": "80% to 90%",
-      "selections": 694,
+      "selections": 695,
       "model": 0.8377,
-      "hit": 0.853
+      "hit": 0.8532
      },
      {
       "band": "90% to 100%",
-      "selections": 508,
+      "selections": 509,
       "model": 0.9381,
-      "hit": 0.9331
+      "hit": 0.9332
      }
     ],
     "calls_70": {
-     "selections": 879,
+     "selections": 882,
      "model": 0.7089,
-     "hit": 0.7008,
-     "gap": -0.0081,
+     "hit": 0.7018,
+     "gap": -0.0071,
      "pass": true
     }
    },
@@ -112,10 +112,10 @@
      "pass": false
     },
     "double_chance": {
-     "selections": 455,
-     "model": 0.7159,
-     "hit": 0.7055,
-     "gap": -0.0105,
+     "selections": 457,
+     "model": 0.716,
+     "hit": 0.7068,
+     "gap": -0.0093,
      "pass": true
     },
     "result": {
@@ -126,10 +126,10 @@
      "pass": false
     },
     "total_goals": {
-     "selections": 390,
-     "model": 0.7029,
-     "hit": 0.6974,
-     "gap": -0.0054,
+     "selections": 391,
+     "model": 0.7028,
+     "hit": 0.6982,
+     "gap": -0.0046,
      "pass": true
     }
    },
@@ -142,102 +142,102 @@
     "espn:359": {
      "attack": 1.256,
      "defence": 0.59,
-     "weight": 61.76
+     "weight": 61.591
     },
     "espn:382": {
-     "attack": 1.346,
+     "attack": 1.347,
      "defence": 0.766,
-     "weight": 61.861
+     "weight": 61.69
     },
     "espn:364": {
      "attack": 1.339,
-     "defence": 0.799,
-     "weight": 61.814
+     "defence": 0.8,
+     "weight": 61.644
     },
     "espn:331": {
      "attack": 1.118,
-     "defence": 0.902,
-     "weight": 61.79
+     "defence": 0.903,
+     "weight": 61.62
     },
     "espn:363": {
      "attack": 1.165,
-     "defence": 0.95,
-     "weight": 61.816
+     "defence": 0.951,
+     "weight": 61.646
     },
     "espn:357": {
-     "attack": 1.063,
+     "attack": 1.064,
      "defence": 0.905,
-     "weight": 36.252
+     "weight": 36.152
     },
     "espn:361": {
      "attack": 1.131,
      "defence": 0.967,
-     "weight": 61.815
+     "weight": 61.645
     },
     "espn:349": {
      "attack": 1.126,
-     "defence": 0.968,
-     "weight": 61.806
+     "defence": 0.969,
+     "weight": 61.636
     },
     "espn:337": {
      "attack": 1.109,
      "defence": 0.964,
-     "weight": 61.793
+     "weight": 61.623
     },
     "espn:362": {
-     "attack": 1.077,
+     "attack": 1.076,
      "defence": 0.949,
-     "weight": 61.751
+     "weight": 61.581
     },
     "espn:360": {
-     "attack": 1.109,
-     "defence": 1.02,
-     "weight": 61.125
+     "attack": 1.108,
+     "defence": 1.021,
+     "weight": 60.957
     },
     "espn:367": {
      "attack": 1.0,
-     "defence": 0.978,
-     "weight": 61.814
+     "defence": 0.979,
+     "weight": 61.644
     },
     "espn:370": {
      "attack": 0.936,
      "defence": 0.918,
-     "weight": 61.763
+     "weight": 61.593
     },
     "espn:393": {
-     "attack": 0.941,
-     "defence": 0.935,
-     "weight": 61.769
+     "attack": 0.942,
+     "defence": 0.936,
+     "weight": 61.599
     },
     "espn:384": {
-     "attack": 0.981,
+     "attack": 0.982,
      "defence": 1.038,
-     "weight": 61.861
+     "weight": 61.691
     },
     "espn:368": {
-     "attack": 0.856,
-     "defence": 0.923,
-     "weight": 61.818
+     "attack": 0.857,
+     "defence": 0.924,
+     "weight": 61.648
     },
     "espn:306": {
-     "attack": 0.853,
+     "attack": 0.854,
      "defence": 0.934,
-     "weight": 11.236
+     "weight": 11.205
     },
     "espn:366": {
-     "attack": 0.809,
+     "attack": 0.81,
      "defence": 0.947,
-     "weight": 36.254
+     "weight": 36.154
     },
     "espn:388": {
-     "attack": 0.781,
-     "defence": 1.205,
-     "weight": 11.236
+     "attack": 0.793,
+     "defence": 1.175,
+     "weight": 12.203
     },
     "espn:373": {
-     "attack": 0.768,
-     "defence": 1.334,
-     "weight": 26.95
+     "attack": 0.753,
+     "defence": 1.339,
+     "weight": 27.875
     }
    }
   },
@@ -1090,78 +1090,7 @@
    }
   }
  },
- "search": [
-  {
-   "half_life_days": 540,
-   "prior_matches": 3.0,
-   "goal_mix": 0.4,
-   "matches": 3316,
-   "log_loss": 0.98399
-  },
-  {
-   "half_life_days": 365,
-   "prior_matches": 3.0,
-   "goal_mix": 0.4,
-   "matches": 3316,
-   "log_loss": 0.98402
-  },
-  {
-   "half_life_days": 270,
-   "prior_matches": 3.0,
-   "goal_mix": 0.4,
-   "matches": 3316,
-   "log_loss": 0.98414
-  },
-  {
-   "half_life_days": 180,
-   "prior_matches": 3.0,
-   "goal_mix": 0.4,
-   "matches": 3316,
-   "log_loss": 0.98464
-  },
-  {
-   "half_life_days": 540,
-   "prior_matches": 3.0,
-   "goal_mix": 0.2,
-   "matches": 3316,
-   "log_loss": 0.98516
-  },
-  {
-   "half_life_days": 365,
-   "prior_matches": 3.0,
-   "goal_mix": 0.2,
-   "matches": 3316,
-   "log_loss": 0.98521
-  },
-  {
-   "half_life_days": 270,
-   "prior_matches": 3.0,
-   "goal_mix": 0.2,
-   "matches": 3316,
-   "log_loss": 0.98537
-  },
-  {
-   "half_life_days": 180,
-   "prior_matches": 3.0,
-   "goal_mix": 0.2,
-   "matches": 3316,
-   "log_loss": 0.98591
-  },
-  {
-   "half_life_days": 120,
-   "prior_matches": 3.0,
-   "goal_mix": 0.4,
-   "matches": 3316,
-   "log_loss": 0.98592
-  },
-  {
-   "half_life_days": 120,
-   "prior_matches": 3.0,
-   "goal_mix": 0.2,
-   "matches": 3316,
-   "log_loss": 0.98724
-  }
- ],
+ "search": [],
  "xg": {
   "seasons": {
    "2023": {
@@ -1343,166 +1272,166 @@
    },
    "2026": {
     "fitted_on": "earlier seasons",
-    "shots": 34772,
-    "goals": 4571,
-    "xg_total": 4406.7,
+    "shots": 35088,
+    "goals": 4641,
+    "xg_total": 4454.0,
     "penalty_rate": 0.7554,
     "by_tenth": [
      {
-      "shots": 3478,
+      "shots": 3509,
       "xg": 0.016,
       "scored": 0.016
      },
      {
-      "shots": 3477,
+      "shots": 3509,
       "xg": 0.027,
       "scored": 0.026
      },
      {
-      "shots": 3477,
+      "shots": 3509,
       "xg": 0.037,
-      "scored": 0.026
+      "scored": 0.027
      },
      {
-      "shots": 3477,
+      "shots": 3508,
       "xg": 0.048,
       "scored": 0.039
      },
      {
-      "shots": 3477,
+      "shots": 3509,
       "xg": 0.062,
       "scored": 0.051
      },
      {
-      "shots": 3477,
+      "shots": 3510,
       "xg": 0.08,
       "scored": 0.083
      },
      {
-      "shots": 3477,
-      "xg": 0.105,
-      "scored": 0.26
+      "shots": 3508,
+      "xg": 0.106,
+      "scored": 0.266
      },
      {
-      "shots": 3477,
+      "shots": 3508,
       "xg": 0.141,
       "scored": 0.132
      },
      {
-      "shots": 3477,
+      "shots": 3509,
       "xg": 0.225,
       "scored": 0.198
      },
      {
-      "shots": 3478,
-      "xg": 0.526,
-      "scored": 0.483
+      "shots": 3509,
+      "xg": 0.528,
+      "scored": 0.485
      }
     ]
    }
   },
   "latest_model": {
    "weights": {
-    "one": -1.89113,
-    "dist": -1.20514,
-    "angle": 1.22137,
-    "dist_x_angle": 1.52053,
-    "head": -0.35705,
-    "head_x_dist": -1.17566,
-    "other_body": -1.25364,
-    "corner": 0.52852,
-    "set_piece": 0.73301,
-    "fast_break": 1.57434,
-    "direct_free_kick": 2.73348,
-    "cross": -0.41713,
-    "through_ball": 0.91252,
-    "unassisted": -0.15872
+    "one": -1.88987,
+    "dist": -1.20619,
+    "angle": 1.2196,
+    "dist_x_angle": 1.52247,
+    "head": -0.3595,
+    "head_x_dist": -1.17142,
+    "other_body": -1.2548,
+    "corner": 0.5289,
+    "set_piece": 0.73009,
+    "fast_break": 1.57375,
+    "direct_free_kick": 2.73519,
+    "cross": -0.417,
+    "through_ball": 0.91251,
+    "unassisted": -0.15902
    },
-   "penalty": 0.7528,
+   "penalty": 0.7526,
    "mean": 0.1103,
-   "shots": 244069,
-   "penalties": 6185
+   "shots": 244337,
+   "penalties": 6205
   },
-  "shots": 259201,
-  "team_rows": 22622
+  "shots": 259517,
+  "team_rows": 22654
  },
  "all_leagues": {
   "table": [
    {
     "band": "0% to 10%",
-    "selections": 2463,
+    "selections": 2464,
     "model": 0.0679,
     "hit": 0.0666
    },
    {
     "band": "10% to 20%",
-    "selections": 3343,
+    "selections": 3344,
     "model": 0.1533,
     "hit": 0.1376
    },
    {
     "band": "20% to 30%",
-    "selections": 5678,
+    "selections": 5681,
     "model": 0.2512,
-    "hit": 0.2492
+    "hit": 0.2491
    },
    {
     "band": "30% to 40%",
-    "selections": 3921,
+    "selections": 3922,
     "model": 0.3521,
-    "hit": 0.3374
+    "hit": 0.3373
    },
    {
     "band": "40% to 50%",
-    "selections": 5223,
+    "selections": 5226,
     "model": 0.4519,
-    "hit": 0.4605
+    "hit": 0.4608
    },
    {
     "band": "50% to 60%",
-    "selections": 5223,
+    "selections": 5226,
     "model": 0.5481,
-    "hit": 0.5395
+    "hit": 0.5392
    },
    {
     "band": "60% to 70%",
-    "selections": 3921,
+    "selections": 3922,
     "model": 0.6479,
-    "hit": 0.6626
+    "hit": 0.6627
    },
    {
     "band": "70% to 80%",
-    "selections": 5678,
+    "selections": 5681,
     "model": 0.7488,
-    "hit": 0.7508
+    "hit": 0.7509
    },
    {
     "band": "80% to 90%",
-    "selections": 3343,
+    "selections": 3344,
     "model": 0.8467,
     "hit": 0.8624
    },
    {
     "band": "90% to 100%",
-    "selections": 2463,
+    "selections": 2464,
     "model": 0.9321,
     "hit": 0.9334
    }
   ],
   "calls_70": {
-   "selections": 4759,
+   "selections": 4762,
    "model": 0.7073,
-   "hit": 0.7176,
-   "gap": 0.0103,
+   "hit": 0.7178,
+   "gap": 0.0104,
    "pass": true
   }
  },
  "check": {
   "epl": {
-   "selections": 879,
+   "selections": 882,
    "model": 0.7089,
-   "hit": 0.7008,
-   "gap": -0.0081,
+   "hit": 0.7018,
+   "gap": -0.0071,
    "pass": true
   },
   "laliga": {

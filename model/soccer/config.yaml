@@ -259,6 +259,12 @@ slips:
   pool_min_start_prob: 0.02       # players under this are left out of the simulated squad
   matchup: {strong: 0.07, weak: 0.07}     # tonight's team volume this far above or below its usual: strong or weak
   multi_game: [{games: 2, legs_each: 2}, {games: 3, legs_each: 2}]
+  site_notes:                     # what the slate says about itself on every run
+    - "Test slips: the soccer engine has not been graded on a live slate yet. No stake is suggested."
+    - "Before the official XI is posted a slip is early: only likely starters are used, and a leg is void if the player does not start."
+    - "Player legs are DraftKings rungs and say so; bet365 player prices are not in any feed in use."
+    - "Not in the engine: the referee before kick-off (so no card legs), injury and team news, manager data, and a test against closing prices."
+    - "Expected goals are the engine's own, from shot positions."
   match_markets_on_slips: [ml, double_chance, total_goals]   # priced from the score matrix, which passed its Phase 3 check
 sim:
   runs: 20000
