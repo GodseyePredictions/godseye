@@ -1,0 +1,34 @@
+{"boxscore": {"teams": [
+  {"team": {"id": "364"}, "statistics": [{"name": "totalShots", "displayValue": "17"}, {"name": "shotsOnTarget", "displayValue": "7"},
+    {"name": "wonCorners", "displayValue": "8"}, {"name": "offsides", "displayValue": "3"}, {"name": "foulsCommitted", "displayValue": "11"},
+    {"name": "yellowCards", "displayValue": "2"}, {"name": "redCards", "displayValue": "0"}, {"name": "saves", "displayValue": "2"},
+    {"name": "possessionPct", "displayValue": "58.4"}]},
+  {"team": {"id": "367"}, "statistics": [{"name": "totalShots", "displayValue": "9"}, {"name": "shotsOnTarget", "displayValue": "3"},
+    {"name": "wonCorners", "displayValue": "4"}, {"name": "offsides", "displayValue": "1"}, {"name": "foulsCommitted", "displayValue": "14"},
+    {"name": "yellowCards", "displayValue": "3"}, {"name": "redCards", "displayValue": "1"}, {"name": "saves", "displayValue": "5"},
+    {"name": "possessionPct", "displayValue": "41.6"}]}]},
+ "rosters": [
+  {"homeAway": "home", "team": {"id": "364"}, "formation": "4-3-3", "roster": [
+    {"starter": true, "formationPlace": "9", "athlete": {"id": "1001", "displayName": "Home Striker"}, "position": {"abbreviation": "F"},
+     "subbedOut": true, "plays": [{"substitution": true, "clock": {"displayValue": "72'"}}],
+     "stats": [{"name": "totalShots", "value": 5}, {"name": "shotsOnTarget", "value": 3}, {"name": "totalGoals", "value": 2},
+               {"name": "offsides", "value": 2}, {"name": "foulsCommitted", "value": 1}, {"name": "yellowCards", "value": 0}]},
+    {"starter": false, "athlete": {"id": "1002", "displayName": "Home Sub"}, "position": {"abbreviation": "F"},
+     "subbedIn": true, "plays": [{"substitution": true, "clock": {"displayValue": "72'"}}],
+     "stats": [{"name": "totalShots", "value": 1}, {"name": "shotsOnTarget", "value": 0}]},
+    {"starter": true, "formationPlace": "1", "captain": true, "athlete": {"id": "1003", "displayName": "Home Keeper"}, "position": {"abbreviation": "G"},
+     "stats": [{"name": "saves", "value": 2}]},
+    {"starter": false, "athlete": {"id": "1004", "displayName": "Unused Sub"}, "position": {"abbreviation": "D"}}
+  ]},
+  {"homeAway": "away", "team": {"id": "367"}, "formation": "4-2-3-1", "roster": [
+    {"starter": true, "formationPlace": "4", "athlete": {"id": "2001", "displayName": "Away Defender"}, "position": {"abbreviation": "D"},
+     "plays": [{"yellowCard": true, "clock": {"displayValue": "30'"}}, {"redCard": true, "clock": {"displayValue": "90'+3'"}}],
+     "stats": [{"name": "foulsCommitted", "value": 4}, {"name": "yellowCards", "value": 1}, {"name": "redCards", "value": 1}]}
+  ]}
+ ],
+ "keyEvents": [
+  {"type": {"type": "goal"}, "clock": {"displayValue": "12'"}, "team": {"id": "364"}, "participants": [{"athlete": {"id": "1001"}}], "text": "Goal!"},
+  {"type": {"type": "substitution"}, "clock": {"displayValue": "72'"}, "team": {"id": "364"},
+   "participants": [{"athlete": {"id": "1002"}}, {"athlete": {"id": "1001"}}]}
+ ],
+ "gameInfo": {"officials": [{"displayName": "Anthony Taylor", "position": {"displayName": "Referee"}}]}}

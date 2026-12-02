@@ -1,0 +1,520 @@
+"""The day's slips: every league match not yet started, from data to priced slips, in the order the platform sets.
+
+For one match:
+1. Team strength and volumes as of today (Phase 3 ratings; shots, corners, fouls and offsides from the same machinery).
+2. The squad: start chances from Phase 4, or the official XI if ESPN has posted it (then the slip is final).
+3. Each player's expected counts over a full match (Phase 5), and his substitution curve.
+4. The match is simulated (`sim/match_sim.py`).
+5. Matchups, marks, rungs and prices (`tickets.py`): a leg is a rung a book lists, at its price.
+6. A 4-leg and a 6-leg slip, the likeliest scorer on his own slip, and slips across matches.
+
+Timing (owner, 1 December 2026): picks are set early and are provisional (drawn lineups, legs only on likely
+starters, void if he does not start); the same command run 90 minutes before kick-off picks up team news through
+refreshed data; and once the official XI is posted the match's slips are rebuilt on it and marked final. A leg on
+a player not in the XI cannot be built then.
+
+Writes output/soccer_slate.json (everything) and output/soccer_site.json (the site's shape, as the NHL engine's).
+Soccer slips are test slips until validated, as NHL: no stake is suggested.
+"""
+import json
+from datetime import datetime, timedelta, timezone
+
+import numpy as np
+import pandas as pd
+
+from common.http import FetchError
+from soccer import backtest, backtest_lineups as bl, backtest_props as bp, correlation, explain, lineups, minutes, store, tickets
+from soccer.ingest import espn
+from soccer.props import base, cards, goals, offsides, shots, sot
+from soccer.sim import match_sim, ratings, state_fit
+
+OUT = store.HERE / "output"
+PROP_MARKETS = ("shots", "sot", "offsides", "assists", "cards")      # markets a book lists as rungs; which may go on slips is decided by the backtest
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def now_utc() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+# ------------------------------------------------------------------ models
+def fit_effects(con, cfg) -> dict:
+    """Score and clock multipliers from the store (sim/state_fit.py); written to output/sim_effects.json."""
+    fx = store.read(con, "SELECT match_id, home_id, away_id FROM fixtures WHERE league IS NOT NULL AND state = 'final'")
+    pl = store.read(con, "SELECT match_id, minute, kind, club_id, result FROM plays")
+    cd = store.read(con, "SELECT match_id, minute, 'card' kind, club_id, NULL result FROM match_events WHERE kind IN ('yellow-card', 'red-card') AND minute IS NOT NULL")
+    cd["minute"] = cd.minute.clip(upper=89.9)
+    n = cfg["minutes"]["match_minutes"] // 5
+    counts = state_fit.slice_counts(pd.concat([pl, cd]), fx, n, 5)
+    exp = {}
+    for s in ("shots", "corners", "fouls", "offsides"):
+        v = bp.team_volumes(con, cfg, s)
+        exp[s] = {r.match_id: (r.exp_home, r.exp_away) for r in v.itertuples()}
+    pred = store.read(con, "SELECT match_id, lam_home, lam_away FROM backtest_predictions")
+    exp["goals"] = {r.match_id: (r.lam_home, r.lam_away) for r in pred.itertuples()}
+    avg = float(store.read(con, "SELECT AVG(COALESCE(yellow, 0) + COALESCE(red, 0)) a FROM team_match_stats t JOIN fixtures f ON f.match_id = t.match_id "
+                                "WHERE t.source = 'espn' AND f.league IS NOT NULL").a[0])
+    exp["cards"] = {m: (avg, avg) for m in counts}
+    eff = state_fit.fit(counts, exp, n)
+    OUT.mkdir(exist_ok=True)
+    (OUT / "sim_effects.json").write_text(json.dumps(eff, indent=1))
+    return eff
+
+
+def load_models(con, cfg) -> dict:
+    need = ["lineup_models.json", "prop_models.json", "markets_status.json", "backtest_report.json"]
+    missing = [f for f in need if not (OUT / f).exists()]
+    if missing:
+        raise SystemExit(f"missing {missing}: run the phase 3, 4 and 5 backtests first")
+    m = {f.split(".")[0]: json.loads((OUT / f).read_text()) for f in need}
+    m["effects"] = json.loads((OUT / "sim_effects.json").read_text()) if (OUT / "sim_effects.json").exists() else fit_effects(con, cfg)
+    return m
+
+
+def stat_frame(con, slug: str, stat: str) -> pd.DataFrame:
+    t = store.read(con, f"SELECT t.match_id, t.is_home, t.{stat} v, f.season, f.date_utc, f.home_id, f.away_id FROM team_match_stats t "
+                        "JOIN fixtures f ON f.match_id = t.match_id WHERE t.source = 'espn' AND f.comp = ? AND f.state = 'final'", [slug]).dropna(subset=["v"])
+    h, a = t[t.is_home == 1], t[t.is_home == 0]
+    m = h.merge(a[["match_id", "v"]].rename(columns={"v": "va"}), on="match_id").rename(columns={"v": "vh"})
+    return m.assign(xg_home=m.vh, xg_away=m.va, goals_home=m.vh, goals_away=m.va, date=pd.to_datetime(m.date_utc, utc=True)).sort_values("date")
+
+
+def prepare(con, cfg, as_of: str) -> dict:
+    """Everything shared by the day's matches: each player's history as it stands, the pool rows, habits, names."""
+    rows = bp.player_rows(con, cfg)
+    cur = base.current(rows, cfg["props"]["half_life_days"], as_of, float(cfg["minutes"]["match_minutes"])).set_index("player_id")
+    d = bl.prepare(con, cfg)
+    subs = store.read(con, "SELECT match_id, club_id, minute FROM substitutions")
+    habit, habit_avg = bl.club_habit(subs, d["inp"]["spots"], cfg["minutes"]["club_sub_window"], d["full"])
+    names = dict(con.execute("SELECT player_id, name FROM players").fetchall())
+    return {"cur": cur, "frame": d["frame"], "habit": habit, "habit_avg": habit_avg, "names": names, "ends": d["ends"], "full": d["full"], "mids": d["mids"],
+            "frames": {}, "xg": {}}
+
+
+# ------------------------------------------------------------------ one match
+def team_numbers(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
+    """Expected goals and volumes for both sides tonight, and each side's usual level (against an average opponent)."""
+    slug, day = fx["comp"], pd.Timestamp(fx["date_utc"]).normalize()
+    rc, pc = cfg["ratings"], cfg["props"]
+    rep = models["backtest_report"]
+    if slug not in prep["xg"]:
+        prep["xg"][slug] = backtest.league_matches(con, slug)
+    m = prep["xg"][slug]
+    p = {"rounds": rc["rounds"], "promoted_min_clubs": rc["promoted_min_clubs"]} | rep["settings"]
+    clubs = backtest.season_clubs(m)
+    pooled = rep["promoted_prior_by_season"].get(str(fx["season"]))
+    pri = backtest.priors_for(int(fx["season"]), m, clubs | {int(fx["season"]): clubs.get(int(fx["season"]), set()) | {fx["home_id"], fx["away_id"]}},
+                              tuple(pooled) if pooled else None, p)
+    r = ratings.fit(m, day, p, pri)
+    lam = ratings.expected_goals(r, fx["home_id"], fx["away_id"], pri)
+    out = {"goals": {"home": lam[0], "away": lam[1]}, "rho": rep["leagues"][fx["league"]]["rho"], "usual": {}, "vol": {}}
+    vp = {"half_life_days": pc["team_half_life_days"], "prior_matches": pc["team_prior_matches"], "goal_mix": 0.0, "rounds": rc["rounds"]}
+    for stat in ("shots", "corners", "fouls", "offsides"):
+        key = (slug, stat)
+        if key not in prep["frames"]:
+            prep["frames"][key] = stat_frame(con, slug, stat)
+        rr = ratings.fit(prep["frames"][key], day, vp)
+        e = ratings.expected_goals(rr, fx["home_id"], fx["away_id"])
+        mid = (rr["home"] + rr["away"]) / 2
+        att = lambda c: rr["clubs"].get(c, {"attack": 1.0})["attack"]
+        out["vol"][stat] = {"home": e[0], "away": e[1]}
+        out["usual"][stat] = {"home": mid * att(fx["home_id"]), "away": mid * att(fx["away_id"])}
+        out.setdefault("league_avg", {})[stat] = mid
+    return out
+
+
+def side_players(con, cfg, prep: dict, models: dict, fx: dict, side: str, team: dict, xi: dict) -> tuple[list[dict], bool]:
+    """The squad of one side with everything the simulator needs. Returns (players, whether the XI is confirmed)."""
+    club = fx[f"{side}_id"]
+    pc, sc = cfg["props"], cfg["slips"]
+    f = prep["frame"]
+    pool = f[(f.match_id == fx["match_id"]) & (f.club_id == club)]
+    if pool.empty and club not in xi:
+        return [], False
+    probs = lineups.start_probs(pool, models["lineup_models"]["start"]) if len(pool) else pool.assign(p_start=[])
+    confirmed = club in xi
+    if confirmed:
+        probs = lineups.apply_confirmed(probs, {club: xi[club]})
+        probs = probs[probs.club_id == club]
+    probs = probs[(probs.p_start >= sc["pool_min_start_prob"]) | (probs.get("regular", 0) > 0)].copy() if not confirmed else probs.copy()
+    probs["group"] = probs.group.fillna("M")
+    pre = prep["cur"].reindex(probs.player_id).fillna(0.0).reset_index()
+    pre["group"] = probs.group.to_numpy()
+    pri = models["prop_models"]["priors"]
+    n = len(pre)
+    vol_shots = np.full(n, team["vol"]["shots"][side])
+    cfg["props"]["xa_share_of_xg"] = pri["xa_share_of_xg"]
+    means = {"shots": shots.mean90(pre, vol_shots, pri["shots"], cfg), "sot_rate": sot.on_target_rate(pre, pri["sot_rate"], pc["sot_prior_shots"]),
+             "goals": goals.mean90(pre, np.full(n, team["goals"][side]), pri["xg"], cfg),
+             "xa_weight": base.share(pre, "xa", "xg", pri["xa"], pc["share_prior_matches"], pc["team_per_match"]["xg"]),
+             "offsides": offsides.mean90(pre, np.full(n, team["vol"]["offsides"][side]), pri["offsides"], cfg),
+             "cards": cards.mean90(pre, 1.0, 1.0, team["vol"]["fouls"][side] / max(team["league_avg"]["fouls"], 1e-9), pri["card_rate"], cfg),
+             "shot_share": base.share(pre, "shots", "shots", pri["shots"], pc["share_prior_matches"], pc["team_per_match"]["shots"])}
+    lm = models["lineup_models"]
+    cur = probs.assign(club_habit=prep["habit"].get((fx["match_id"], club), prep["habit_avg"]),
+                       load_7=probs.get("load_7", pd.Series(0.0, index=probs.index)).fillna(0.0),
+                       long_layoff=probs.get("long_layoff", pd.Series(0, index=probs.index)).fillna(0),
+                       regular=probs.get("start_share", pd.Series(0.0, index=probs.index)).fillna(0.0)).reset_index(drop=True)
+    ends, mids, full = prep["ends"], lm["stretch_midpoints"], prep["full"]
+    curves = bl.all_curves(cur, lm["off"], ends, lm["state_mix"])
+    exp_start, _ = bl.summarise(curves, ends, "off", mids, full)
+    leave, finish = base.leave_probs(curves)
+    sizes = models["prop_models"]["sizes"]
+    model_p = {(mk, k): base.leg_prob(k, means["shots"] * (means["sot_rate"] if mk == "sot" else 1.0), sizes.get(mk), leave, finish, mids, full)
+               for mk in ("shots", "sot") for k in (1, 2, 3)}
+    on_min, _ = bl.summarise(bl.all_curves(cur, lm["on"], ends, lm["state_mix"]), ends, "on", mids, full)
+    players = []
+    for i, r in enumerate(cur.itertuples()):
+        players.append({"player_id": r.player_id, "name": prep["names"].get(r.player_id, r.player_id), "club_id": club, "group": r.group,
+                        "p_start": float(r.p_start), "club_habit": float(r.club_habit), "load_7": float(r.load_7), "long_layoff": float(r.long_layoff),
+                        "regular": float(r.regular), "exp_minutes_start": float(exp_start[i]), "exp_minutes_bench": float(on_min[i]),
+                        "model_p": {f"{mk}:{k}": float(v[i]) for (mk, k), v in model_p.items()},
+                        **{k: float(v[i]) for k, v in means.items()}})
+    return players, confirmed
+
+
+def latest_prices(con, fx: dict, cfg) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The most recent listed price for every rung and match market of this match, per book, no older than allowed."""
+    cut = (now_utc() - timedelta(hours=cfg["slips"]["price_max_age_hours"])).isoformat(timespec="seconds")
+    where = "(match_id = ? OR (match_id IS NULL AND home = ? AND away = ?)) AND known_at >= ? AND is_close = 0"
+    args = [fx["match_id"], fx["home"], fx["away"], cut]
+    props = store.read(con, f"SELECT * FROM odds_props WHERE {where}", args)
+    main = store.read(con, f"SELECT * FROM odds_main WHERE {where}", args)
+    props = props.sort_values("known_at").groupby(["book", "market", "player", "line"], as_index=False).last() if len(props) else props
+    main = main.sort_values("known_at").groupby(["book", "market", "side", "line"], as_index=False).last() if len(main) else main
+    return props, main
+
+
+def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
+    sc = cfg["slips"]
+    label = f"{fx['home']} v {fx['away']}"
+    game = {"match_id": fx["match_id"], "label": label, "league": fx["league"], "home": fx["home"], "away": fx["away"], "start_utc": fx["date_utc"],
+            "venue": fx.get("venue"), "notes": [], "tickets": [], "pool": [], "skipped": []}
+    try:
+        xi = lineups.confirmed_xi(espn.summary(fx["comp"], fx["match_id"].split(":")[1], store.RAW, cfg, recent=True))
+    except FetchError as e:
+        xi = {}
+        game["notes"].append(f"official lineups could not be checked ({e})")
+    team = team_numbers(con, cfg, prep, models, fx)
+    sides, conf = {}, {}
+    for side in ("home", "away"):
+        sides[side], conf[side] = side_players(con, cfg, prep, models, fx, side, team, xi)
+    if not sides["home"] or not sides["away"]:
+        game["notes"].append("no squad on file for one side: no slips")
+        return game
+    game["lineups_confirmed"] = bool(conf["home"] and conf["away"])
+    game["status"] = "final" if game["lineups_confirmed"] else "provisional"
+    game["expected_goals"] = {k: round(v, 2) for k, v in team["goals"].items()}
+    cfg["sim"]["assisted_share"] = models["prop_models"]["priors"]["assisted_share"]
+    match = {s: {"goals": team["goals"][s], "corners": team["vol"]["corners"][s], "confirmed": conf[s], "players": sides[s]} for s in ("home", "away")}
+    sim = match_sim.simulate(match, models["lineup_models"], models["effects"], cfg)
+    props, main = latest_prices(con, fx, cfg)
+    status = models["markets_status"]
+    floor_of = lambda mk: cfg["props"]["floor"].get(mk, cfg["props"]["floor"]["default"])
+    names = sc["book_names"]
+    scorers, check = [], []
+    for side, opp in (("home", "away"), ("away", "home")):
+        ratio = team["vol"]["shots"][side] / max(team["usual"]["shots"][side], 1e-9)
+        the_mark = tickets.mark(ratio, cfg)
+        for i, p in enumerate(sides[side]):
+            if not (p["p_start"] >= sc["min_start_prob"]):
+                continue
+            mine = props[props.player_id == p["player_id"]] if len(props) else props
+            if mine.empty and len(props):
+                mine = props[props.player.map(espn_norm) == espn_norm(p["name"])]
+            started = sim[side]["started"][:, i]
+            exp_min = float(sim[side]["minutes"][:, i][started].mean()) if started.any() else 0.0
+            common = {"player_id": p["player_id"], "club_id": p["club_id"], "player": p["name"], "team_name": fx[side], "opponent": fx[opp],
+                      "venue": "at home" if side == "home" else "away", "mark": the_mark, "mark_ratio": ratio, "team_volume": team["vol"]["shots"][side],
+                      "team_usual": team["usual"]["shots"][side], "volume_of": "shots", "share": p["shot_share"], "exp_minutes": exp_min,
+                      "p_start": p["p_start"], "confirmed": conf[side], "kind": "prop"}
+            for market in ("shots", "sot"):
+                hits_of = {}
+                ladders = mine[mine.market == market]
+                for rung in sorted({int(r) for r in ladders.rung.dropna()}):
+                    hits_of[rung] = correlation.player_leg(sim[side], i, market, rung)
+                probs = {r: correlation.chance(h, a) for r, (h, a) in hits_of.items()}
+                check += [{"market": market, "rung": r, "sim": pr, "model": p["model_p"][f"{market}:{r}"]} for r, pr in probs.items() if r <= 3]
+                if not status.get(market, {}).get("on_slips"):
+                    continue
+                for book in sc["book_priority"]:
+                    ladder = [{"rung": int(r.rung), "price": float(r.price), "book": book} for r in ladders[ladders.book == book].itertuples() if r.rung == r.rung]
+                    if not ladder:
+                        continue
+                    pick, why = tickets.choose_rung(ladder, probs, the_mark, floor_of(market), cfg)
+                    if pick is None:
+                        game["skipped"].append(f"{p['name']} {market} ({names.get(book, book)}): {why}")
+                        continue
+                    h, a = hits_of[pick["rung"]]
+                    leg = common | {"market": market, "rung": pick["rung"], "p": pick["p"], "why": pick["why"], "price": pick["price"], "book": book,
+                                    "book_name": names.get(book, book), "label": explain.player_label(p["name"], market, pick["rung"]),
+                                    "mean90": p["shots"] * (p["sot_rate"] if market == "sot" else 1.0), "hits": h, "active": a}
+                    leg["breakdown"] = explain.player_breakdown(leg)
+                    game["pool"].append(leg)
+            g = mine[mine.market == "goals"] if len(mine) else mine
+            for book in sc["book_priority"]:
+                row = g[g.book == book]
+                if len(row):
+                    h, a = correlation.player_leg(sim[side], i, "goals", 1)
+                    scorers.append(common | {"market": "goals", "rung": 1, "p": correlation.chance(h, a), "why": "the likeliest scorer the book lists", "price": float(row.price.iloc[0]),
+                                             "book": book, "book_name": names.get(book, book), "label": explain.player_label(p["name"], "goals", 1), "hits": h, "active": a,
+                                             "mean90": p["goals"], "volume_of": "expected goals", "team_volume": team["goals"][side], "team_usual": team["goals"][side], "share": 0.0})
+                    break
+    ml = correlation.match_legs(sim, cfg["ratings"]["total_lines"])
+    for r in (main.itertuples() if len(main) else []):
+        key = (r.market, r.side, float(r.line))
+        if r.market not in sc["match_markets_on_slips"] or key not in ml:
+            continue
+        pr = correlation.chance(ml[key])
+        if pr < floor_of(r.market):
+            continue
+        leg = {"kind": "match", "market": r.market, "side": r.side, "line": float(r.line), "p": pr, "price": float(r.price), "book": r.book,
+               "book_name": names.get(r.book, r.book), "label": explain.match_label(r.market, r.side, float(r.line), fx["home"], fx["away"]), "hits": ml[key],
+               "active": None, "home": fx["home"], "away": fx["away"], "lam_home": team["goals"]["home"], "lam_away": team["goals"]["away"], "why": "floor: the model's chance clears it"}
+        leg["breakdown"] = explain.match_breakdown(leg)
+        game["pool"].append(leg)
+    # the simulation's read of the match result and double chance, with the listed price: shown for every match
+    h_goals, a_goals = sim["home"]["team_goals"], sim["away"]["team_goals"]
+    game["sim"] = {"home_goals": round(float(h_goals.mean()), 2), "away_goals": round(float(a_goals.mean()), 2),
+                   "home_win": round(correlation.chance(ml[("ml", "home", 0.0)]), 4), "draw": round(correlation.chance(ml[("ml", "draw", 0.0)]), 4),
+                   "away_win": round(correlation.chance(ml[("ml", "away", 0.0)]), 4)}
+
+    def read(market: str, sides: dict) -> dict:
+        side = max(sides, key=lambda k: correlation.chance(ml[(market, k, 0.0)]))
+        pr = correlation.chance(ml[(market, side, 0.0)])
+        row = None
+        for book in sc["book_priority"]:
+            hit = main[(main.market == market) & (main.side == side) & (main.book == book)] if len(main) else main
+            if len(hit):
+                row = hit.iloc[0]
+                break
+        return {"side": sides[side], "p": round(pr, 4), "price": None if row is None else float(row.price), "book": None if row is None else names.get(row.book, row.book),
+                "pick": False, "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+                + ("" if row is not None else "; no listed price")}
+    game["moneyline"] = read("ml", {"home": f"{fx['home']} to win", "draw": "Draw", "away": f"{fx['away']} to win"})
+    game["double_chance"] = read("double_chance", {"1X": f"{fx['home']} or draw", "X2": f"Draw or {fx['away']}", "12": f"{fx['home']} or {fx['away']}"})
+    game["lineups_ok"] = {"home": bool(conf["home"]), "away": bool(conf["away"])}
+    for size in sc["sizes"] + sc["optional_sizes"]:
+        slip = None
+        for book in sc["book_priority"]:
+            slip = tickets.best_slip([l for l in game["pool"] if l["book"] == book], size, cfg)
+            if slip:
+                break
+        if slip:
+            game["tickets"].append({"kind": f"sgp{size}", "title": f"{size}-leg same-game slip", **slip})
+        elif size in sc["sizes"]:
+            game["notes"].append(f"no {size}-leg slip: not enough legs clear the rules at one book")
+    scorers = [x for x in scorers if x["p"] >= sc["scorer_slip_min_prob"]]
+    if not scorers:
+        game["notes"].append(f"No scorer slip: no likely starter with a listed price has a {sc['scorer_slip_min_prob']:.0%} chance to score.")
+    game["scorers"] = sorted(scorers, key=lambda l: -l["p"])
+    if scorers:
+        top = max(scorers, key=lambda l: l["p"])
+        top["breakdown"] = [f"His share of {top['team_name']}'s chances gives {top['mean90']:.2f} expected goals over a full match "
+                            f"({top['team_name']} expected {top['team_volume']:.2f}).", f"Simulated chance to score: {top['p']:.1%}.",
+                            f"Listed by {top['book_name']} at {top['price']:+.0f}."]
+        four = next((t for t in game["tickets"] if t["size"] == 4), None)
+        joined, why = tickets.with_scorer(four, top, floor_of("goals"), cfg)
+        game["notes"].append(f"Scorer leg: {why}.")
+        if joined:
+            game["tickets"].append({"kind": "sgp4_scorer", "title": "4-leg same-game slip with a scorer", **joined})
+        else:
+            game["tickets"].append({"kind": "scorer", "title": "Anytime scorer", "legs": [top], "chance": top["p"], "size": 1, "book": top["book"],
+                                    "price_decimal": tickets.product_decimal([top])})
+    game["sim_check"] = check
+    game["sims"] = cfg["sim"]["runs"]
+    return game
+
+
+def owner_parlays(games: list[dict], cfg) -> list[dict]:
+    """Parlays across the day's matches from named sets of markets (`slips.parlays` in config): for each set and each
+    book, the likeliest passing leg from every match that has one. One leg a match, so the matches being independent
+    the slip's chance is the legs' chances multiplied. Nothing is added that did not pass the floor with a listed price;
+    a market with nothing to offer says why. A scorer never clears the floor, so where a set names scorers the slip is
+    shown without one and, separately, what it would be with the day's likeliest listed scorer added."""
+    out = []
+    floor = cfg["props"]["floor"]["default"]
+    for spec in cfg["slips"].get("parlays", []):
+        passed = {m: 0 for m in spec["markets"]}
+        for g in games:
+            for l in g["pool"]:
+                if l["market"] in passed:
+                    passed[l["market"]] += 1
+        why = {}
+        for m in spec["markets"]:
+            if m == "btts":
+                why[m] = "no leg: the feed lists both sides of this market without saying which is which, so no price can be tied to a side"
+            elif m == "goals":
+                best = max((sc["p"] for g in games for sc in g.get("scorers", [])), default=None)
+                why[m] = f"no leg at the {floor:.0%} floor: the likeliest listed scorer today is at {best:.0%}" if best is not None else "no scorer has a listed price"
+            elif passed[m] == 0:
+                why[m] = f"no leg: nothing cleared the {floor:.0%} floor with a listed price"
+        for book in cfg["slips"]["book_priority"]:
+            legs = []
+            for g in games:
+                mine = [l for l in g["pool"] if l["market"] in spec["markets"] and l["book"] == book]
+                if mine:
+                    best = max(mine, key=lambda l: l["p"])
+                    legs.append(best | {"match": g["label"], "lineup_confirmed": bool(g.get("lineups_confirmed"))})
+            if not legs:
+                out.append({"name": spec["name"], "book": book, "legs": [], "note": "no passing leg at this book", "not_passed": why})
+                continue
+            legs.sort(key=lambda l: -l["p"])
+            slip = {"name": spec["name"], "title": spec["title"], "book": book, "matches": len(legs), "chance": float(np.prod([l["p"] for l in legs])),
+                    "price_decimal": tickets.product_decimal(legs), "legs": [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in legs],
+                    "not_passed": why, "passed_by_market": passed}
+            top4 = legs[:4]
+            slip["best_four"] = {"chance": float(np.prod([l["p"] for l in top4])), "price_decimal": tickets.product_decimal(top4), "legs": [l["label"] for l in top4]}
+            if "goals" in spec["markets"]:
+                used = {l["match"] for l in legs}
+                sc = [x | {"match": g["label"]} for g in games for x in g.get("scorers", []) if x["book"] == book]
+                free = [x for x in sc if x["match"] not in used] or sc
+                if free:
+                    top = max(free, key=lambda l: l["p"])
+                    same = [l for l in legs if l["match"] == top["match"]]
+                    rest = float(np.prod([l["p"] for l in legs if l["match"] != top["match"]]))
+                    joint_here = tickets.joint(same + [top]) if same else top["p"]
+                    slip["with_scorer"] = {"scorer": clean_leg(top) | {"match": top["match"]}, "chance": rest * joint_here,
+                                           "price_decimal": tickets.product_decimal(legs + [top]),
+                                           "note": f"the scorer leg is under the {floor:.0%} floor; shown so the owner can choose"}
+            out.append(slip)
+    return out
+
+
+def long_parlays(games: list[dict], cfg) -> list[dict]:
+    """Longer parlays across leagues at one book (`slips.long_parlay` in config): for each size, the allocation of
+    legs to matches with the highest chance. Inside a match the legs are counted together from that match's
+    simulation; across matches the chances multiply. Every leg already passed the floor with a listed price. A size
+    that cannot be built, or falls under the minimum chance, is reported with the reason."""
+    spec = cfg["slips"].get("long_parlay")
+    if not spec:
+        return []
+    book, cap = spec["book"], spec["max_legs_per_match"]
+    quiet = cfg | {"slips": cfg["slips"] | {"min_slip_chance": {}}}
+    per = []                                             # per match: {k legs: best sub-slip}
+    for g in games:
+        pool = [l for l in g["pool"] if l["book"] == book and l["market"] in spec["markets"]]
+        best = {}
+        for k in range(1, cap + 1):
+            sub = tickets.best_slip(pool, k, quiet)
+            if sub:
+                best[k] = sub
+        if best:
+            per.append({"label": g["label"], "league": g["league"], "start_utc": g["start_utc"], "confirmed": bool(g.get("lineups_confirmed")), "best": best})
+    out = []
+    leagues = sorted({m["league"] for m in per})
+    for size in spec["sizes"]:
+        # best[(legs used, leagues covered)] = (chance, picks)
+        state = {(0, frozenset()): (1.0, [])}
+        for m in per:
+            nxt = dict(state)
+            for (n, cov), (ch, picks) in state.items():
+                for k, sub in m["best"].items():
+                    if n + k > size:
+                        continue
+                    key = (n + k, cov | {m["league"]})
+                    val = ch * sub["chance"]
+                    if key not in nxt or val > nxt[key][0]:
+                        nxt[key] = (val, picks + [(m, sub)])
+            state = nxt
+        need = frozenset(spec["leagues_required"])
+        hits = [(v, k) for k, v in state.items() if k[0] == size and need <= k[1]]
+        if not hits:
+            most = max((k[0] for k in state if need <= k[1]), default=0)
+            out.append({"name": f"long{size}", "book": book, "size": size, "legs": [],
+                        "note": f"cannot be built: only {sum(max(m['best']) for m in per)} legs clear the rules at {cfg['slips']['book_names'].get(book, book)} "
+                                f"({cap} a match at most); the longest slip spanning the required leagues is {most} legs"})
+            continue
+        (chance, picks), _ = max(hits, key=lambda h: h[0][0])
+        legs = [l | {"match": m["label"], "lineup_confirmed": m["confirmed"]} for m, sub in picks for l in sub["legs"]]
+        row = {"name": f"long{size}", "title": f"{size}-leg parlay across leagues", "book": book, "size": size, "matches": len(picks), "chance": float(chance),
+               "price_decimal": tickets.product_decimal(legs), "locks_at": min(m["start_utc"] for m, _ in picks),
+               "legs": [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in legs]}
+        if chance < spec["min_chance"]:
+            row["note"] = f"under the {spec['min_chance']:.0%} minimum: not issued, shown for information"
+        out.append(row)
+    out.append({"name": "long_pool", "book": book, "legs_available_by_match": {m["label"]: max(m["best"]) for m in per}, "leagues_with_legs": leagues})
+    return out
+
+
+def espn_norm(name: str) -> str:
+    from soccer.ingest.espn_plays import norm
+    return norm(name or "")
+
+
+# ------------------------------------------------------------------ the day
+def clean_leg(l: dict) -> dict:
+    keep = ("label", "market", "rung", "side", "line", "p", "price", "book", "book_name", "mark", "why", "breakdown", "player", "team_name", "confirmed", "p_start", "kind")
+    out = {k: (round(float(l[k]), 4) if k in ("p", "p_start") and l.get(k) is not None else l[k]) for k in keep if k in l}
+    return out
+
+
+def clean_ticket(t: dict) -> dict:
+    dec = t.get("price_decimal")
+    return {"kind": t["kind"], "title": t.get("title"), "size": t["size"], "chance": round(float(t["chance"]), 4), "miss": round(1 - float(t["chance"]), 4),
+            "book": t["book"], "price_decimal": dec, "price_note": "leg prices multiplied; the book's own same-game price will differ",
+            "games": t.get("games"), "legs": [clean_leg(l) for l in t["legs"]]}
+
+
+def run(con, cfg, day: str | None = None) -> dict:
+    day = day or now_utc().date().isoformat()
+    now = now_utc().isoformat(timespec="seconds")
+    models = load_models(con, cfg)
+    fx = store.read(con, "SELECT * FROM fixtures WHERE league IS NOT NULL AND state != 'final' AND substr(date_utc, 1, 10) = ? ORDER BY date_utc", [day])
+    fx = fx[fx.date_utc > now[:16]]
+    out = {"date": day, "made_at": now, "status": "test slips", "games": [], "multi": [], "sims": cfg["sim"]["runs"], "floor": cfg["props"]["floor"]["default"],
+           "book_names": cfg["slips"]["book_names"], "league_names": {k: v["name"] for k, v in cfg["leagues"].items()}, "build_notes": cfg["slips"]["site_notes"]}
+    if fx.empty:
+        out["notes"] = [f"no league match still to kick off on {day}"]
+        return write(out, [])
+    log(f"slate {day}: {len(fx)} matches; preparing player histories and squads")
+    prep = prepare(con, cfg, now)
+    games = []
+    for r in fx.to_dict("records"):
+        g = build_match(con, cfg, prep, models, r)
+        games.append(g)
+        log(f"  {g['label']}: {g.get('status', 'no slips')}, {len(g['pool'])} legs in the pool, {len(g['tickets'])} slips")
+    for spec in cfg["slips"]["multi_game"]:
+        m = tickets.multi_game([g for g in games if g["pool"]], spec["games"], spec["legs_each"], cfg)
+        if m:
+            out["multi"].append(clean_ticket(m | {"kind": f"multi{spec['games']}", "title": f"{spec['games']}-match slip"}))
+    out["parlays"] = owner_parlays(games, cfg) + long_parlays(games, cfg)
+    return write(out, games)
+
+
+def write(out: dict, games: list[dict]) -> dict:
+    check = [c for g in games for c in g.get("sim_check", [])]
+    out["sim_check"] = {}
+    for mk in sorted({c["market"] for c in check}):
+        rows = [c for c in check if c["market"] == mk]
+        sim_avg, model_avg = float(np.mean([c["sim"] for c in rows])), float(np.mean([c["model"] for c in rows]))
+        out["sim_check"][mk] = {"legs": len(rows), "simulated": round(sim_avg, 4), "phase_5_model": round(model_avg, 4), "gap_points": round((sim_avg - model_avg) * 100, 2),
+                                "within_1_point": bool(abs(sim_avg - model_avg) <= 0.01)}
+    for g in games:
+        out["games"].append({k: g.get(k) for k in ("match_id", "label", "league", "home", "away", "start_utc", "venue", "status", "lineups_confirmed", "expected_goals", "notes",
+                                                   "sim", "moneyline", "double_chance", "lineups_ok")}
+                            | {"tickets": [clean_ticket(t) for t in g["tickets"]], "legs_in_pool": len(g["pool"]), "skipped": g["skipped"][:40]})
+    OUT.mkdir(exist_ok=True)
+    (OUT / "soccer_slate.json").write_text(json.dumps(out, indent=1, default=float))
+    site_market = {"goals": "atg", "double_chance": "dc"}
+    site_kind = {"scorer": "atg", "sgp4_scorer": "sgp4"}
+
+    def site_ticket(t: dict, gid: str) -> dict:
+        return {"id": f"{gid}:{t['kind']}", "kind": site_kind.get(t["kind"], t["kind"]), "title": t["title"], "chance": t["chance"], "miss": t["miss"],
+                "book_price": t["price_decimal"], "book": out["book_names"].get(t["book"], t["book"]), "lift": None, "games": t.get("games"),
+                "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), "prob": l["p"], "price": l["price"],
+                          "book": l["book_name"], "matchup": l.get("mark"), "why": l.get("breakdown", [])} for l in t["legs"]]}
+    early = any(g.get("status") != "final" for g in out["games"])
+    site = {"date": out["date"], "made_at": out["made_at"], "status": out["status"], "early": early, "sims": out["sims"], "floor": out["floor"],
+            "notes": out["build_notes"],
+            "games": [{"id": g["match_id"], "league": out["league_names"].get(g["league"], g["league"]), "label": g["label"], "home": g["home"], "away": g["away"],
+                       "start_utc": g["start_utc"], "early": g.get("status") != "final", "lineups_ok": g.get("lineups_ok") or {"home": False, "away": False},
+                       "notes": g["notes"], "sim": g.get("sim"), "moneyline": g.get("moneyline"), "double_chance": g.get("double_chance"),
+                       "tickets": [site_ticket(t, g["match_id"]) for t in g["tickets"]]} for g in out["games"]],
+            "multi": [site_ticket(t, "multi") for t in out["multi"]], "cashed": [],
+            "skipped": [f"{g['label']}: {n}" for g in out["games"] for n in g["notes"] if n.startswith("no ") or n.startswith("No ")]}
+    (OUT / "soccer_site.json").write_text(json.dumps(site, indent=1, default=float))
+    return out

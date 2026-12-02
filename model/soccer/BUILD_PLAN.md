@@ -1,0 +1,178 @@
+# Soccer engine build plan
+
+The order of work for `model/soccer/`. Read `SPEC.md` (the design) and the platform rules in the root `CLAUDE.md` before
+any phase. Work one phase at a time, top to bottom. A phase is done only when its checks pass; then tick it here, commit,
+and start the next. Stop and report to the owner when a phase says so, when a data source cannot supply what the phase
+needs, or when a check fails twice.
+
+Rules that hold in every phase:
+
+- **Standalone.** Import nothing from `model/*.py`, `model/nfl/`, `model/nba/` or `model/nhl/`. Only `model/common/` is shared.
+  NHL is the pattern to copy for layout, naming, config and tests (`model/nhl/`).
+- **Odds never make a pick.** No price feeds a probability or a pick. Prices confirm a rung is listed, keep a slip in its
+  price range and say what a slip pays. Slips are ranked by the model's chance alone.
+- **Point-in-time.** Every feature for a match uses only rows with `known_at` before kick-off (`store.before`).
+- **Every threshold in `config.yaml`.** Nothing hard-coded.
+- **Tests for all maths.** `python3 -m pytest soccer/tests` and `python3 -m pytest nhl/tests` both pass before every commit.
+- **Say what is missing.** If a source cannot supply something, record it in the README's "Gaps" list. Never substitute silently.
+- **Leagues:** Premier League, La Liga, Bundesliga, Serie A, Ligue 1. Cups and Europe are intel only (fatigue, rotation,
+  minutes): no tickets on them (`competitions.ticket_competitions`).
+
+## Owner decisions (1 December 2026)
+
+- Scorer and score-or-assist legs: the algorithm decides. One joins an SGP when it clears the floor and the simulation
+  shows it lifts the slip's chance; otherwise it goes on its own slip.
+- Pick timing: picks set early, a team-news check 90 minutes before kick-off, and a final automatic pass when the
+  official XI publishes (usually 60 to 75 minutes before kick-off).
+- Prop format: bet365 milestone rungs (1+, 2+, 3+), same as the NFL ladders. Only rungs the book lists.
+- Budget: lean. Free sources first (ESPN, Understat, football-data.co.uk, ClubElo), bet365 prices by hand-entered CSV.
+  Show the owner the cost before adding anything paid.
+- Offsides: in, as over/under lines and as milestone rungs 1, 2, 3.
+- Added markets: double chance, match total goals (and alternate totals).
+- Ticket rules from the NFL algorithm carry over unless the owner changes them: SGP legs at 70%+ (floor rungs), edge rungs
+  for singles only, at most one leg under 65%, best legs from both teams, 4-leg and 6-leg slips per match (8-leg optional).
+
+---
+
+## [x] Phase 1: data foundation (built 1 December 2026)
+
+Store, config, ingest from ESPN, Understat, football-data.co.uk, ClubElo and the bet365 sheet, the price archive and the
+phase 1 check. See `README.md`.
+
+**Owner's first live run (needs a network):**
+
+    cd model
+    python3 -m soccer.run_daily nightly --league epl     # one league first
+    python3 -m soccer.run_daily check
+    python3 -m soccer.run_daily nightly                  # then all five
+
+Before phase 2 starts, the `check` report must show: fixtures for all five leagues with the right club and match counts;
+the bake-off with fewer than 10% of team counts differing per stat (any stat over that is written up in the README with
+the reason); no unmatched club names left (add them to `club_aliases`); every ESPN and Understat field that came back
+empty listed in the README's Gaps. Fix any wrong ESPN slug, Understat name or football-data code in `config.yaml`.
+
+**First live run: done, 1 December 2026.** All five leagues, four seasons. The check passes (club and match counts right,
+every stat under 10% different, no unmatched club names). What is still missing is under Gaps in `README.md`: Understat
+is down and ClubElo cannot be reached from a cloud session.
+
+## [x] Phase 2: context (fixture congestion, travel, match importance) (built 1 December 2026)
+
+Build `features/schedule.py`, `features/importance.py`, `features/load.py`.
+
+- Per club per match: days since and until the neighbouring matches in any competition; matches in the last 7, 14, 30 days;
+  whether the previous match was a European away trip; travel distance (needs `stadiums` lat/lon: fill from a static
+  `data/stadiums.csv`, one row per venue in the five leagues, and list any venue still missing).
+- Per player: minutes in the last 7, 14, 30 days, all competitions. International minutes only if a free source has them;
+  otherwise add to Gaps.
+- Match importance: a season simulation per league per matchday (team strength from Phase 3 once it exists; until then
+  points-per-game) giving each club's swing in title, top-four (league's Champions League places), Europe and relegation
+  odds from a win against a loss. Cup and European leverage rules from SPEC.md Layer 2 (two-leg ties, league phase,
+  dead rubbers).
+- Manager profile: changes to the XI per match by rest gap, cup rotation, substitution timing. Needs manager history: ESPN
+  if it carries it; otherwise a hand-kept `data/managers.csv` and a Gaps entry.
+
+**Checks:** tests on a made-up league; spot-check five real clubs' rest days against their fixture lists by hand in the
+README.
+
+Done: `python3 -m soccer.run_daily context` builds `schedule_spots`, `player_load`, `match_importance` and
+`manager_profile`. International minutes come from ESPN. Managers are a Gaps entry (`data/managers.csv` is empty).
+Team strength in the run-in simulation is points per game until Phase 3.
+
+## [x] Phase 3: team strength and score matrix (built 1 December 2026)
+
+**Built with two substitutions, on the owner's instruction to continue (1 December 2026), both recorded in the README:**
+Understat was down, so xG comes from the engine's own shot model fitted on ESPN's shot positions (`sim/xg.py`); ClubElo
+cannot be reached from a cloud session, so cross-league strength is the engine's own Elo (`sim/elo.py`). The check
+passed: every league's 70% calls hit within 3 points (table in the README and `output/backtest_report.json`).
+
+Build `sim/ratings.py`, `sim/score_matrix.py`.
+
+- Attack and defence ratings per club per league from Understat xG for and against, recency-weighted (decay in config,
+  tuned by backtest), shrunk toward league average early in a season and for promoted clubs (prior from ClubElo).
+- Home advantage fitted per league.
+- Cross-league and lower-division strength from ClubElo for European and cup matches.
+- Score matrix: bivariate Poisson with a Dixon-Coles low-score correction. Prices moneyline, draw, double chance, match total
+  goals (and alternates), BTTS. No market blend.
+- Walk-forward backtest on three seasons: log loss and calibration of 1X2 and total goals against results. Closing prices
+  from football-data.co.uk logged beside as a diagnostic only.
+
+**Checks:** calibration table per league in `output/backtest_report.json`; the model's 70% calls hit within 3 points of 70%.
+Stop and report to the owner with the table.
+
+## [x] Phase 4: lineups and minutes (built 1 December 2026)
+
+Done: `python3 -m soccer.backtest_lineups`. The predicted XI calls 74 to 79% of actual starters per league, against 66 to
+77% for "same XI as last time"; starter minutes are within about a minute or two of actual on average (table in the README). No
+injury source, no verified yellow-card thresholds, no player age: all in Gaps.
+
+Build `lineups.py`, `minutes.py`.
+
+- Start probability per squad player (Stage A, from 48 hours out): recent starts, depth, suspensions (per-league
+  yellow-card rules in `config.yaml`, checked against each rulebook), minutes load and rest from Phase 2, manager rotation
+  profile, match leverage. Injury news only from official club or league sources; none available means Gaps.
+- Stage B: when ESPN posts the confirmed XI, start probability becomes 1 or 0.
+- Sub-off time curve for each starter (position, age, manager timing, load, game state, booked or not) and entry curve for
+  bench players. Fitted from `player_match_stats` min_on and min_off.
+- Role table: position in the day's formation, penalty and set-piece duties (from events and shots), share of team shots,
+  key passes and box touches while on the pitch.
+
+**Checks:** backtest predicted XI against actual (share of starters correctly called at 24 hours out) and predicted against
+actual minutes, per league.
+
+## [x] Phase 5: market models (built 1 December 2026)
+
+Done: `python3 -m soccer.backtest_props`. Shots, shots on target and corners clear the 70%+ check (within a point of the
+call) and are on slips. Scorer, assist, score-or-assist, offsides and cards never reach their floor, so they are off SGPs
+(`output/markets_status.json`); cards also lack a referee source. Table in the README.
+
+Build `props/shots.py`, `props/sot.py`, `props/goals.py`, `props/assists.py`, `props/corners.py`, `props/cards.py`,
+`props/offsides.py`, in that order.
+
+- Skeleton: team expected volume x player share on the pitch x expected minutes, adjusted for opponent and game state.
+- Shots, corners, fouls: negative binomial. Shots on target: thinned shots. Goals and assists from xG and xA share of the
+  team's expected goals (never recent goals). Score or assist from the joint draw.
+- Cards: referee card rate (no referee assigned, no card leg), fixture heat, team foul rates, player fouls per 90, the
+  direct duel. Offsides: attacker runs against the opponent's line height, league-season baseline; higher floor in config.
+- Small samples shrunk toward position and role averages; new signings from previous-league rates.
+
+**Checks:** walk-forward calibration per market per league; any market whose 70%+ legs hit more than 4 points under the
+call stays off slips (config flag) and is reported.
+
+## [x] Phase 6: match simulator and slips (built 1 December 2026)
+
+**Both checks pass.** Tests for every ticket rule pass, and simulated single-leg rates sit within 1 point of the Phase 5
+models (shots 0.76 under, shots on target 0.30 under). The simulator check failed three times before a per-player
+scaling for the clock and the score fixed it; the story is in the README's Phase 6 section. **Stopped here, as this
+phase says: the owner has not yet seen a full matchday of slips, and nothing is published.** The first slate (2 December,
+`output/soccer_slate.json`) made a 4-leg slip in 2 of 10 matches and no 6-leg slip under the rules on DraftKings' ladders.
+
+Build `sim/match_sim.py`, `correlation.py`, `tickets.py`, `explain.py`, `slate.py`, and the timing in `run_daily.py`.
+
+- Time-sliced simulation (5-minute slices, 20,000 runs): rates react to score and players on the pitch, substitutions from
+  the curves, red cards. Every player and team stat recorded per run.
+- A slip's chance is the share of runs in which every leg hits. Never multiply legs.
+- The four-step slip rule from `CLAUDE.md`: matchup marks (strong, neutral, weak) from how far the opponent and script
+  move each player's baseline; weak off, neutral floor rung, strong one listed rung up; every leg priced from a listed
+  rung (bet365 sheet first; The Odds API or DraftKings via ESPN for main markets where they list it).
+- Per match: a 4-leg and a 6-leg SGP (8-leg optional), scorer legs placed by the algorithm (owner decision above).
+  Multi-game slips across the day's five-league matches. Every pick carries its breakdown from `explain.py`.
+- Timing: early card, team-news run at 90 minutes, final automatic pass when the XI publishes; a leg on a player not in
+  the XI is removed.
+- Site output `output/soccer_site.json` in the same shape as the NHL engine's `nhl_site.json`. Test slips until validated,
+  as NHL.
+
+**Checks:** simulated single-leg rates match the Phase 5 models within 1 point; tests for every ticket rule. Stop and show
+the owner one full matchday of slips before anything is published.
+
+## [ ] Phase 7: grading and self-learning
+
+Build `grade.py`, `calibrate.py`: grade every slip from ESPN results, weekly report card (hit rate by market and league,
+calibration drift, closing-line value as a diagnostic, misses tagged by cause: early sub, lineup surprise, red card,
+variance). Per-market log-odds calibration shrunk by sample and capped, as NHL. Results are not posted on the site; the
+Cashed slips tab follows the platform rules in `CLAUDE.md`.
+
+## [ ] Phase 8: Godseye integration
+
+Soccer tab on the site using the shared slip design (`src/components/Slip.tsx`, `src/styles/slip.css`), chat advisor
+access to the engine's output, slip audit support, lineup-lock alerts. Publish only by the one-build rule in `CLAUDE.md`,
+and only after the owner has seen the Phase 6 slips.
