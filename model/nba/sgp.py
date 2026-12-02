@@ -299,7 +299,10 @@ def build_tickets(legs: list, sims, card: dict, cfg=CONFIG, require_price=True, 
 
     four = None
     for size in cfg["sgp_sizes"]:
-        use = [l for l in pool if big_slip_ok(l, cfg)[0]] if size >= cfg["big_slip_size"] else pool
+        # big slips: the guards apply before the floor rung is chosen (as on the star slips), so a rung that fails the
+        # blowout check gives way to the player's lower rung that passes, instead of dropping the player
+        use = (floor_rungs([l for l in legs if sgp_eligible(l, cfg, require_price)[0] and big_slip_ok(l, cfg)[0]], cfg)
+               if size >= cfg["big_slip_size"] else pool)
         if size >= cfg["big_slip_size"]:
             pool_for[f"props_{size}"] = use
         t = finish(f"props_{size}", tk.best_ticket(use, size, cfg, require_price) if len(use) >= size else None)
