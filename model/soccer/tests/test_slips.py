@@ -249,3 +249,26 @@ def test_a_starter_is_not_marked_down_for_leaving_before_the_busy_late_slices(cf
     rate = lambda o, i: o["shots"][:, i].mean() / (o["minutes"][:, i].mean() / 90.0)
     assert rate(raw, 1) < 3.5 * 0.97                                                              # the striker, often off late, falls short of his 3.5 a match
     assert rate(fixed, 1) == pytest.approx(3.5, rel=0.03)
+
+
+def test_what_was_issued_stays_after_kick_off(tmp_path):
+    import json
+    from soccer import slate
+    prev = {"date": "2026-12-02", "made_at": "2026-12-02T19:26:00+00:00",
+            "games": [{"id": "a", "label": "A v B", "start_utc": "2026-12-02T19:30Z", "tickets": [{"kind": "sgp4", "chance": 0.5}]},
+                      {"id": "c", "label": "C v D", "start_utc": "2026-12-02T20:15Z", "tickets": [{"kind": "atg", "chance": 0.2}]}],
+            "multi": [{"kind": "long6", "games": ["A v B", "C v D"], "chance": 0.37}, {"kind": "late", "games": ["C v D"], "chance": 0.6}]}
+    path = tmp_path / "site.json"
+    path.write_text(json.dumps(prev))
+    new = {"date": "2026-12-02", "made_at": "2026-12-02T19:56:00+00:00",
+           "games": [{"id": "c", "label": "C v D", "start_utc": "2026-12-02T20:15Z", "tickets": [{"kind": "atg", "chance": 0.3}]}],
+           "multi": [{"kind": "long6", "games": ["C v D"], "chance": 0.9}, {"kind": "late", "games": ["C v D"], "chance": 0.7}]}
+    out = slate.keep_issued(new, path)
+    a, c = out["games"]
+    assert a["id"] == "a" and a["started"] and a["locked"] and a["tickets"] == [{"kind": "sgp4", "chance": 0.5}]     # kicked off: kept as issued
+    assert c["tickets"][0]["chance"] == 0.3 and not c["started"]                                                   # still to start: refreshed
+    multi = {m["kind"]: m for m in out["multi"]}
+    assert multi["long6"]["chance"] == 0.37 and multi["long6"]["locked"] and multi["long6"]["games"] == ["A v B", "C v D"]   # not rebuilt from the late match
+    assert multi["late"]["chance"] == 0.7 and not multi["late"]["locked"]
+    other_day = slate.keep_issued({"date": "2026-12-03", "made_at": "2026-12-03T10:00:00+00:00", "games": [], "multi": []}, path)
+    assert other_day["games"] == [] and other_day["multi"] == []                                                   # a new day starts clean

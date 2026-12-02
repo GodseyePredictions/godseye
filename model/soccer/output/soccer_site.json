@@ -14,6 +14,140 @@
  ],
  "games": [
   {
+   "id": "espn:401882698",
+   "league": "La Liga",
+   "label": "Real Sociedad v Real Madrid",
+   "home": "Real Sociedad",
+   "away": "Real Madrid",
+   "start_utc": "2026-12-02T18:00Z",
+   "early": false,
+   "lineups_ok": {
+    "home": true,
+    "away": true
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 25% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 1.25,
+    "away_goals": 1.91,
+    "home_win": 0.2343,
+    "draw": 0.2462,
+    "away_win": 0.5196
+   },
+   "moneyline": {
+    "side": "Real Madrid to win",
+    "p": 0.5196,
+    "price": -250.0,
+    "book": "DraftKings",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Draw or Real Madrid",
+    "p": 0.7658,
+    "price": null,
+    "book": null,
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine; no listed price"
+   },
+   "scorer_reads": [
+    {
+     "player": "Mikel Oyarzabal",
+     "team": "Real Sociedad",
+     "start": 1.0,
+     "score": 0.2465,
+     "score_or_assist": 0.3152,
+     "listed": true,
+     "price": 260.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Luka Sucic",
+     "team": "Real Sociedad",
+     "start": 1.0,
+     "score": 0.1343,
+     "score_or_assist": 0.1997,
+     "listed": true,
+     "price": 275.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Job Ochieng",
+     "team": "Real Sociedad",
+     "start": 1.0,
+     "score": 0.1215,
+     "score_or_assist": 0.2281,
+     "listed": true,
+     "price": 425.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Kylian Mbapp\u00e9",
+     "team": "Real Madrid",
+     "start": 1.0,
+     "score": 0.4302,
+     "score_or_assist": 0.4903,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Vin\u00edcius J\u00fanior",
+     "team": "Real Madrid",
+     "start": 1.0,
+     "score": 0.2887,
+     "score_or_assist": 0.3821,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Arda G\u00fcler",
+     "team": "Real Madrid",
+     "start": 1.0,
+     "score": 0.1785,
+     "score_or_assist": 0.3654,
+     "listed": false,
+     "price": null,
+     "book": null
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401882698:scorer",
+     "kind": "atg",
+     "title": "Anytime scorer",
+     "chance": 0.2465,
+     "miss": 0.7535,
+     "book_price": 3.6,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "legs": [
+      {
+       "label": "Mikel Oyarzabal to score",
+       "market": "atg",
+       "team": "Real Sociedad",
+       "prob": 0.2465,
+       "price": 260.0,
+       "book": "DraftKings",
+       "matchup": "neutral",
+       "why": [
+        "His share of Real Sociedad's chances gives 0.31 expected goals over a full match (Real Sociedad expected 1.26).",
+        "Simulated chance to score: 24.6%.",
+        "Listed by DraftKings at +260."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": true,
+   "locked": true
+  },
+  {
    "id": "espn:401879222",
    "league": "Premier League",
    "label": "Chelsea v Crystal Palace",
@@ -143,7 +277,9 @@
       }
      ]
     }
-   ]
+   ],
+   "started": false,
+   "locked": false
   },
   {
    "id": "espn:401879220",
@@ -351,7 +487,9 @@
       }
      ]
     }
-   ]
+   ],
+   "started": false,
+   "locked": false
   },
   {
    "id": "espn:401879219",
@@ -667,7 +805,9 @@
       }
      ]
     }
-   ]
+   ],
+   "started": false,
+   "locked": false
   },
   {
    "id": "espn:401879218",
@@ -799,7 +939,9 @@
       }
      ]
     }
-   ]
+   ],
+   "started": false,
+   "locked": false
   },
   {
    "id": "espn:401879223",
@@ -911,7 +1053,9 @@
       }
      ]
     }
-   ]
+   ],
+   "started": false,
+   "locked": false
   },
   {
    "id": "espn:401878751",
@@ -1043,7 +1187,9 @@
       }
      ]
     }
-   ]
+   ],
+   "started": false,
+   "locked": false
   },
   {
    "id": "espn:401878750",
@@ -1147,7 +1293,9 @@
      "book": null
     }
    ],
-   "tickets": []
+   "tickets": [],
+   "started": false,
+   "locked": false
   },
   {
    "id": "espn:401879217",
@@ -1269,7 +1417,9 @@
       }
      ]
     }
-   ]
+   ],
+   "started": false,
+   "locked": false
   },
   {
    "id": "espn:401882700",
@@ -1401,7 +1551,9 @@
       }
      ]
     }
-   ]
+   ],
+   "started": false,
+   "locked": false
   }
  ],
  "multi": [
@@ -1484,7 +1636,8 @@
      ]
     }
    ],
-   "how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best."
+   "how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best.",
+   "locked": false
   },
   {
    "id": "multi:multi3",
@@ -1598,7 +1751,8 @@
      ]
     }
    ],
-   "how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best."
+   "how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best.",
+   "locked": false
   },
   {
    "id": "multi:dc4",
@@ -1678,7 +1832,8 @@
       "Listed by bet365 at -550."
      ]
     }
-   ]
+   ],
+   "locked": false
   },
   {
    "id": "multi:dc8",
@@ -1822,7 +1977,8 @@
       "Listed by bet365 at -350."
      ]
     }
-   ]
+   ],
+   "locked": false
   },
   {
    "id": "multi:sot2",
@@ -1874,7 +2030,8 @@
       "Listed by DraftKings at -500."
      ]
     }
-   ]
+   ],
+   "locked": false
   },
   {
    "id": "multi:long6",
@@ -1996,7 +2153,8 @@
       "Listed by DraftKings at -2500."
      ]
     }
-   ]
+   ],
+   "locked": false
   },
   {
    "id": "multi:long8",
@@ -2154,7 +2312,8 @@
       "Listed by DraftKings at -2500."
      ]
     }
-   ]
+   ],
+   "locked": false
   },
   {
    "id": "multi:long10",
@@ -2346,7 +2505,8 @@
       "Listed by DraftKings at -625."
      ]
     }
-   ]
+   ],
+   "locked": false
   },
   {
    "id": "multi:lotto",
@@ -2426,7 +2586,8 @@
       "Listed by DraftKings at -244."
      ]
     }
-   ]
+   ],
+   "locked": true
   }
  ],
  "cashed": [],
