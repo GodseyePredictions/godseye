@@ -263,6 +263,29 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
                                              "book": book, "book_name": names.get(book, book), "label": explain.player_label(p["name"], "goals", 1), "hits": h, "active": a,
                                              "mean90": p["goals"], "volume_of": "expected goals", "team_volume": team["goals"][side], "team_usual": team["goals"][side], "share": 0.0})
                     break
+    # scorer reads: the likeliest scorers on each side among likely (or confirmed) starters, whether or not a book lists them.
+    # A model read, not a slip: a player with no listed price cannot be a leg (step 4), but the engine's view of him is shown.
+    game["scorer_reads"] = []
+    for side in ("home", "away"):
+        rows = []
+        for i, p in enumerate(sides[side]):
+            if not (p["p_start"] >= sc["min_start_prob"]):
+                continue
+            started = sim[side]["started"][:, i]
+            if not started.any():
+                continue
+            g_, a_ = sim[side]["goals"][:, i], sim[side]["assists"][:, i]
+            mine = props[(props.player_id == p["player_id"]) & (props.market == "goals")] if len(props) else props
+            row = None
+            for book in sc["book_priority"]:
+                hit = mine[mine.book == book] if len(mine) else mine
+                if len(hit):
+                    row = hit.iloc[0]
+                    break
+            rows.append({"player": p["name"], "team": fx[side], "start": round(p["p_start"], 4), "score": round(float((g_[started] >= 1).mean()), 4),
+                         "score_or_assist": round(float(((g_ + a_)[started] >= 1).mean()), 4), "listed": row is not None,
+                         "price": None if row is None else float(row.price), "book": None if row is None else names.get(row.book, row.book)})
+        game["scorer_reads"] += sorted(rows, key=lambda r: -r["score"])[:sc["scorer_reads_per_side"]]
     ml = correlation.match_legs(sim, cfg["ratings"]["total_lines"])
     for r in (main.itertuples() if len(main) else []):
         key = (r.market, r.side, float(r.line))
@@ -548,7 +571,7 @@ def write(out: dict, games: list[dict]) -> dict:
                                 "within_1_point": bool(abs(sim_avg - model_avg) <= 0.01)}
     for g in games:
         out["games"].append({k: g.get(k) for k in ("match_id", "label", "league", "home", "away", "start_utc", "venue", "status", "lineups_confirmed", "expected_goals", "notes",
-                                                   "sim", "moneyline", "double_chance", "lineups_ok")}
+                                                   "sim", "moneyline", "double_chance", "lineups_ok", "scorer_reads")}
                             | {"tickets": [clean_ticket(t) for t in g["tickets"]], "legs_in_pool": len(g["pool"]), "skipped": g["skipped"][:40]})
     OUT.mkdir(exist_ok=True)
     (OUT / "soccer_slate.json").write_text(json.dumps(out, indent=1, default=float))
@@ -591,6 +614,7 @@ def write(out: dict, games: list[dict]) -> dict:
             "games": [{"id": g["match_id"], "league": out["league_names"].get(g["league"], g["league"]), "label": g["label"], "home": g["home"], "away": g["away"],
                        "start_utc": g["start_utc"], "early": g.get("status") != "final", "lineups_ok": g.get("lineups_ok") or {"home": False, "away": False},
                        "notes": g["notes"], "sim": g.get("sim"), "moneyline": g.get("moneyline"), "double_chance": g.get("double_chance"),
+                       "scorer_reads": g.get("scorer_reads") or [],
                        "tickets": [site_ticket(t, g["match_id"]) for t in g["tickets"]]} for g in out["games"]],
             "multi": [site_ticket(t, "multi") | {"how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best."} for t in out["multi"]] + extra,
             "cashed": [],
