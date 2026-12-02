@@ -274,6 +274,7 @@ def build_tickets(legs: list, sims, card: dict, cfg=CONFIG, require_price=True, 
     sgp_prices = sgp_prices or {}
     pool = floor_rungs([l for l in legs if sgp_eligible(l, cfg, require_price)[0]], cfg)
     out = {"tickets": [], "notes": []}
+    pool_for = {}                                    # the pool each big slip size was searched in, for the no-bet note
     gl = [l for l in legs if l["kind"] == "game" and l.get("price") is not None]
     if gl:                                           # every main game line with the model's chance next to the book's price
         order = {"ml": 0, "spread": 1, "total": 2}
@@ -282,7 +283,10 @@ def build_tickets(legs: list, sims, card: dict, cfg=CONFIG, require_price=True, 
 
     def finish(kind, t):
         if t is None:
-            out["notes"].append(f"{kind}: no bet (no combination clears the rules)")
+            n = len(pool_for.get(kind, pool))
+            players_n = len({l["player_id"] for l in pool_for.get(kind, pool)})
+            out["notes"].append(f"{kind}: no bet (no combination clears the rules; {n} legs on {players_n} players cleared "
+                                f"every leg rule{' and the big-slip guards' if kind in pool_for else ''})")
             return None
         real = sgp_prices.get(kind)
         if real:
@@ -296,6 +300,8 @@ def build_tickets(legs: list, sims, card: dict, cfg=CONFIG, require_price=True, 
     four = None
     for size in cfg["sgp_sizes"]:
         use = [l for l in pool if big_slip_ok(l, cfg)[0]] if size >= cfg["big_slip_size"] else pool
+        if size >= cfg["big_slip_size"]:
+            pool_for[f"props_{size}"] = use
         t = finish(f"props_{size}", tk.best_ticket(use, size, cfg, require_price) if len(use) >= size else None)
         if size == 4:
             four = t

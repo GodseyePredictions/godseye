@@ -147,7 +147,7 @@ def test_rebound_cap_and_second_four_leg_slip():
         game_id = "g"
     built = sgp.build_tickets(pool, S(), {"scripts": []}, cfg, require_price=True)
     by = {t["type"]: t for t in built["tickets"]}
-    assert "props_8" not in by and {"props_4", "props_4b", "props_6"} <= set(by)
+    assert {"props_4", "props_4b", "props_6"} <= set(by)                         # (the 8-leg returned on 2 December; tested below)
     a, b = ({l["player_id"] for l in by[k]["legs"]} for k in ("props_4", "props_4b"))
     assert len(a) == 4 and len(b) == 4 and not (a & b)                      # two independent slips
     assert all(l["market"] != "reb" for k in ("props_4", "props_4b") for l in by[k]["legs"])
@@ -386,3 +386,19 @@ def test_moneyline_pick_is_the_engine_side_and_needs_the_bar_and_a_listed_price(
     assert noprice["price"] is None and not noprice["pick"] and t3 is None                 # no listed price, no pick
     cal, t4 = moneyline.pick(card, legs, "H", "A", {"H": "HOU", "A": "LAL"}, {"ml": {"shift": -0.5}}, CONFIG)
     assert cal["p_raw"] == 0.78 and cal["p"] < 0.75 and t4 is None                         # its own calibration market applies
+
+
+def test_eight_leg_is_built_for_every_game_and_a_missing_size_says_how_many_legs_cleared():
+    assert CONFIG["sgp_sizes"] == [4, 6, 8]
+    pool = [leg(p, ["pts", "ast", "fg3m"][i % 3], 0.9, seed=60 + i, team_id="HA"[i % 2], game_blowout_prob=0.2, min_mean=34)
+            for i, p in enumerate("abcdefghij")]
+    cfg = dict(CONFIG, ticket_min_joint={4: 0.0, 6: 0.0, 8: 0.0})
+
+    class S:
+        game_id = "g"
+    by = {t["type"]: t for t in sgp.build_tickets(pool, S(), {"scripts": []}, cfg, True)["tickets"]}
+    assert len(by["props_8"]["legs"]) == 8
+    teams = [l["team_id"] for l in by["props_8"]["legs"]]
+    assert max(teams.count("H"), teams.count("A")) <= 4                          # at most 4 from one team on an 8-leg
+    few = sgp.build_tickets(pool[:5], S(), {"scripts": []}, cfg, True)
+    assert any(n.startswith("props_8: no bet") and "5 legs on 5 players" in n for n in few["notes"])

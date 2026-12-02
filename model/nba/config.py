@@ -127,7 +127,7 @@ CONFIG = {
     # Raised from 0.70 on 20 November 2026: over six graded nights, slip legs the model called 70 to 74%
     # hit 71% (110 legs) against 84% for legs at 74 to 82% (220 legs).
     "sgp_leg_floor": 0.80,               # owner, 1 December: 75-80% slip legs hit 74.6% over 11-30 November
-    "sgp_sizes": [4, 6],
+    "sgp_sizes": [4, 6, 8],              # the 8-leg returns for every game (owner, 2 December)
     # A second 4-leg slip on four players who are not on the first one, in place of the 8-leg: the 4-, 6- and
     # 8-leg slips shared their core legs, so one miss lost all three.
     "second_four_leg": True,
