@@ -111,6 +111,9 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
         l["game"], l["game_id"] = label, game["game_id"]
         if l["market"] in cfg["tickets"]["multi"]["lotto_markets"] and cfg["tickets"]["multi"]["lotto_leg_prob"][0] <= l["p"] <= cfg["tickets"]["multi"]["lotto_leg_prob"][1]:
             l["why"] = ex(l)
+        elif l.get("rung") == 1 and ((l["market"] == "goals" and l["p"] >= cfg["tickets"]["atg_min_prob"])
+                                     or (l["market"] in ("pts", "ast") and l["p"] >= cfg["tickets"]["multi"]["points_min_prob"])):
+            l["why"] = ex(l)                                      # legs the scorer and points parlays may carry
     if T.get("multi_part"):
         for l in T["multi_part"]["legs"]:
             l["game"], l["game_id"] = label, game["game_id"]
@@ -233,6 +236,16 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
         if lot:
             lot["includes_early"] = sorted({l["game"] for l in lot["legs"]} & {g["label"] for g in live if g.get("early")})
     multis += [lot] if lot else []
+    # the scorer and the points & assists single, double, triple and quadruple (owner, 1 December); confirmed games first,
+    # early games may join when there are too few, labelled
+    pp = tickets.player_parlays(ready, cfg, longshot_quad=lot is None)
+    if fallback:
+        have = {t["kind"] for t in pp}
+        for t in tickets.player_parlays([{**r, "gates_ok": True} for r in ready], cfg, longshot_quad=lot is None):
+            if t["kind"] not in have:
+                t["includes_early"] = sorted({l["game"] for l in t["legs"]} & {g["label"] for g in live if g.get("early")})
+                pp.append(t)
+    multis += pp
     starts = {g["game_id"]: g["start_utc"] for g in games}
     for t in multis:
         t["id"] = f"{date_et}-{t['kind']}"
