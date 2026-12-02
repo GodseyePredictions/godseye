@@ -7,30 +7,38 @@ import raw from "../../model/output/cross_sport.json";
    has issued, so it has its own page: a pick shown under a sport comes only from that sport's algorithm. */
 
 type Leg = { label: string; p: number; price: number | null; book: string | null };
-type Part = {
+export type Part = {
   sport: string; game: string; start_utc: string; kind: string; title: string; chance: number; price: number | null; books: string[]; early?: boolean;
   legs: Leg[];
 };
-type CrossSlip = {
+export type CrossSlip = {
   id: string; kind: string; title: string; lotto?: boolean; date: string; sports: string[]; chance: number; miss: number; book_price: number | null;
-  start_utc: string; how_chosen: string; locked?: boolean; made_at?: string; parts: Part[];
+  start_utc: string; how_chosen: string; locked?: boolean; made_at?: string; parts: Part[]; scope?: string; tier?: number; sport?: string; legs_n?: number;
 };
-const X = raw as unknown as { made_at: string; slips: CrossSlip[]; notes: string[] };
+/** One sport's tiered Algo Picks (model/cross/tiers.py): the tip windows, each set's games and why a tier has no pick. */
+export type AlgoMeta = {
+  tiers: number[]; labels: string[]; first: string | null; early_until: string | null;
+  windows: { key: string; from_utc: string; to_utc: string | null; game_ids: string[] }[];
+  games: { id: string; label: string; start_utc: string }[];
+  scopes: { key: string; title: string; games: string[]; notes: string[] }[];
+  lines_notes: string[];
+};
+export const X = raw as unknown as { made_at: string; slips: CrossSlip[]; notes: string[]; algo?: Record<string, AlgoMeta>; cross_lines_notes?: string[] };
 
-const et = (iso: string) => new Date(iso).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
+export const et = (iso: string) => new Date(iso).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
 const builtAt = (iso: string) =>
   new Date(iso).toLocaleString("en-CA", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
 const legSub = (p: Part, l: Leg) =>
   `${p.sport} · ${p.game}` + (l.price != null ? ` · ${l.book ?? "book"} ${american(l.price)}` : l.book ? ` · ${l.book} · price in app` : " · no listed price");
 
-function CrossCard({ s }: { s: CrossSlip }) {
+export function CrossCard({ s, title }: { s: CrossSlip; title?: string }) {
   const legs = s.parts.flatMap((p) => p.legs.map((l) => ({ p, l })));
   const books = s.parts.map((p) => `${p.sport} legs at ${p.books.join(" and ") || "no book"}`).join("; ");
   const nhl = s.parts.some((p) => p.sport === "NHL");
   const early = s.parts.filter((p) => p.early).map((p) => p.game);
   return (
     <Slip
-      title={s.kind === "sgp" ? `Multi-SGP · ${s.sports.join(" + ")}` : s.kind === "ml" ? `Moneyline · ${s.sports.join(" + ")}` : s.title}
+      title={title ?? (s.kind === "sgp" ? `Multi-SGP · ${s.sports.join(" + ")}` : s.kind === "ml" ? `Moneyline · ${s.sports.join(" + ")}` : s.title)}
       meta={`${s.parts.length} ${s.parts.length === 1 ? "part" : "parts"} · ${legs.length} legs · ${et(s.start_utc)}`}
       legs={legs.map(({ p, l }) => ({ text: l.label, sub: legSub(p, l), value: pct(l.p) }))}
       stats={[
@@ -42,7 +50,9 @@ function CrossCard({ s }: { s: CrossSlip }) {
         intel: [
           `How it was chosen: ${s.how_chosen}.`,
           ...s.parts.map((p) => `${p.sport}, ${p.game} (${et(p.start_utc)}): ${p.title}, ${pct(p.chance, 1)} by the ${p.sport} algorithm` + (p.price != null ? `, listed ${american(p.price)}` : "") + "."),
-          "Games in different sports do not affect each other, so the chance is each part's own chance multiplied.",
+          new Set(s.parts.map((p) => p.sport)).size > 1
+            ? "Games in different sports do not affect each other, so the chance is each part's own chance multiplied."
+            : "Every part is from a different game, and games do not affect each other, so the chance is each part's own chance multiplied.",
           `Prices: ${books}. To place this as one bet, every leg has to be at one book that joins same-game parlays across games; its combined price will differ from the figure here.`,
         ],
       }}
@@ -60,7 +70,7 @@ function CrossCard({ s }: { s: CrossSlip }) {
   );
 }
 
-function Group({ title, sub, kind, empty, match }: { title: string; sub: string; kind?: string; empty: string; match?: (s: CrossSlip) => boolean }) {
+function Group({ title, sub, kind, empty, match, notes }: { title: string; sub: string; kind?: string; empty: string; match?: (s: CrossSlip) => boolean; notes?: string[] }) {
   const slips = X.slips.filter(match ?? ((s) => s.kind === kind));
   const note = kind ? X.notes.find((n) => n.toLowerCase().includes(kind === "sgp" ? "multi-sgp" : "moneyline slip")) : undefined;
   return (
@@ -79,6 +89,13 @@ function Group({ title, sub, kind, empty, match }: { title: string; sub: string;
         </div>
       ) : (
         <p className="empty">{note ?? empty}</p>
+      )}
+      {!!notes?.length && (
+        <ul className="why" style={{ marginTop: 12 }}>
+          {notes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
       )}
     </section>
   );
@@ -129,9 +146,10 @@ export default function CrossApp() {
       </section>
       <Group
         title="Moneyline & spread parlays"
-        sub="Moneylines and spreads, alternate spreads included, that clear each sport's own bar, one per game. The highest-chance set priced +100 to +250 in the NBA, in the NHL, and across both."
-        match={(s) => s.kind.endsWith("lines")}
+        sub="Each sport's most likely moneylines and spreads that clear its own bar, one per game: three parlays in the NBA, three in the NHL, and two across both when a line clears in each."
+        match={(s) => /-lines(-\d+)?$/.test(s.kind)}
         empty="No moneyline & spread parlay right now: too few lines clear their sport's bar."
+        notes={[...(X.algo?.NBA?.lines_notes ?? []), ...(X.algo?.NHL?.lines_notes ?? []), ...(X.cross_lines_notes ?? [])]}
       />
       {["NBA", "NHL"].map((sport) => (
         <Group

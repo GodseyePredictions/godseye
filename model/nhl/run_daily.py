@@ -278,6 +278,14 @@ def gameday(con, cfg, date_et: str | None = None) -> dict:
                 report["notes"].append(f"ESPN DraftKings: {len(skipped)} prop rows skipped (first: {skipped[0]})")
         except (FetchError, ValueError, KeyError) as e:
             report["notes"].append(f"ESPN DraftKings props not read: {e}")
+    if cfg["sources"].get("espn_game_lines"):                  # 2 December: DraftKings moneyline and main puck line, via ESPN
+        try:
+            wanted = {(r["away"], r["home"]) for r in games}
+            gl = espn_odds.game_line_rows(date_et, wanted, ids.team, store.RAW, cfg)
+            prices += gl
+            report["espn_draftkings_game_lines"] = len({(r["_away"], r["_home"]) for r in gl})
+        except (FetchError, ValueError, KeyError) as e:
+            report["notes"].append(f"ESPN DraftKings game lines not read: {e}")
     folder = store.MANUAL / "bet365"
     for f in sorted(folder.glob(f"{date_et}*.csv")) if folder.exists() else []:
         good, bad = odds.read_csv(f.read_text(encoding="utf-8-sig"))

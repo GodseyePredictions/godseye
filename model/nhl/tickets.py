@@ -427,6 +427,86 @@ def player_parlays(games: list, cfg, longshot_quad: bool = False) -> list:
     return out
 
 
+def anytime_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]:
+    """Owner, 2 December 2026: "a 2 leg 3leg 4 leg 5 leg 6 leg considering Anytime Goal Scorer consider points or
+    assists" (the site's "Anytime Props" tab). Two ladders of 2 to 6 legs:
+
+      anyx2 .. anyx6   every slip carries at least one anytime goal scorer; the other legs are anytime scorers, 1+ point
+                       or 1+ assist legs, whichever the model rates highest
+      pax2 .. pax6     1+ point and 1+ assist legs only
+
+    Each is the highest-chance set of different players. Unlike the single-to-quadruple above, several players may come
+    from one game (a three-game night has no other way to six legs), so a game's legs are counted together from its own
+    simulations and the games are then multiplied. Every leg clears the same bars as the single-to-quadruple: a scorer
+    `atg_min_prob`, a point or assist leg `multi.points_min_prob`, weak matchups off, a listed price no shorter than the
+    leg price floor. Chosen by the model's chance alone. Returns (slips, why a size was not issued).
+    `longshot`: the day has no lotto ticket, so the first anytime props size under the chance bar is issued as the
+    day's one labelled longshot (the 5% rule's one exception a day)."""
+    from itertools import combinations
+    c, m, a = cfg["tickets"], cfg["tickets"]["multi"], cfg["tickets"].get("anytime_props") or {}
+    sizes, per_game, width = a.get("sizes", []), a.get("max_legs_per_game", 3), a.get("pool_per_game", 10)
+    if not sizes:
+        return [], []
+
+    def listed(l):
+        return ((l.get("price") is not None or not cfg["gates"].get("require_book_rung"))
+                and (l.get("price") is None or l["price"] >= c.get("leg_price_floor", -1e9)))
+
+    # per game: the best set of k legs, with and without a scorer among them
+    tables = {"any": [], "pa": []}
+    for g in games:
+        if not g.get("gates_ok"):
+            continue
+        ok = [l for l in g["legs"] if l.get("rung") == 1 and l.get("matchup") != "weak" and listed(l)]
+        scorers = [{**l, "label": f"{l['player']} anytime goal scorer", "_scorer": True} for l in ok
+                   if l["market"] == "goals" and l["p"] >= c["atg_min_prob"]]
+        points = [{**l, "_scorer": False} for l in ok if l["market"] in ("pts", "ast") and l["p"] >= m["points_min_prob"]]
+        for name, cands in (("any", scorers + points), ("pa", points)):
+            cands = sorted(cands, key=lambda l: -l["p"])[:width]
+            best = {}
+            for k in range(1, per_game + 1):
+                for combo in combinations(cands, k):
+                    if len({l["player_id"] for l in combo}) < k:
+                        continue
+                    j, has = joint(list(combo)), any(l["_scorer"] for l in combo)
+                    if j > best.get((k, has), (0.0, None))[0]:
+                        best[(k, has)] = (j, combo)
+            if best:
+                tables[name].append((g, best))
+    out, notes = [], []
+    bars = f"a scorer needs {c['atg_min_prob']:.0%}, a point or assist leg {m['points_min_prob']:.0%}, each at a listed price"
+    for name, title, need_scorer, how in (
+            ("any", "Anytime props", True, "at least one anytime goal scorer, then the anytime scorer, 1+ point or 1+ assist legs the model rates highest"),
+            ("pa", "Points & assists", False, "the 1+ point and 1+ assist legs the model rates highest")):
+        # across games: states[(legs, has a scorer)] = (chance, [(game, legs)])
+        states = {(0, False): (1.0, [])}
+        for g, best in tables[name]:
+            nxt = dict(states)
+            for (n, has), (ch, parts) in states.items():
+                for (k, h), (j, combo) in best.items():
+                    key = (n + k, has or h)
+                    if key[0] <= max(sizes) and ch * j > nxt.get(key, (0.0, None))[0]:
+                        nxt[key] = (ch * j, parts + [(g, [{x: v for x, v in l.items() if x != "_scorer"} for l in combo])])
+            states = nxt
+        for n in sizes:
+            found = states.get((n, True)) if need_scorer else max((states[k] for k in ((n, False), (n, True)) if k in states), key=lambda s: s[0], default=None)
+            if not found:
+                notes.append(f"No {title.lower()} {n}-leg: fewer than {n} different players clear the bars tonight ({bars}).")
+                continue
+            t = _multi_ticket(f"{name}x{n}", f"{title} {n}-leg", found[1],
+                              {"how_chosen": f"{how}: the highest-chance {n} different players, same-game legs counted together from the simulations"})
+            if issuable(t, cfg):
+                out.append(t)
+            elif longshot and need_scorer:
+                longshot = False
+                out.append({**t, "title": f"{title} {n}-leg · lotto", "longshot": True})
+                notes.append(f"The {title.lower()} {n}-leg is {t['chance']:.1%}, under the {c.get('min_chance', 0):.0%} a slip needs: "
+                             "it is issued as the day's one labelled longshot.")
+            else:
+                notes.append(f"No {title.lower()} {n}-leg: the most likely one is {t['chance']:.1%}, under the {c.get('min_chance', 0):.0%} a slip needs.")
+    return out, notes
+
+
 def _decimal(price) -> float:
     return 1 + price / 100 if price > 0 else 1 + 100 / -price
 

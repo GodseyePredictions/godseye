@@ -36,6 +36,7 @@ sources:
                                   # month's credits), so one pull is reused for 12 hours; goalies, lines and the free feeds still refresh
   espn_props: true                # read DraftKings milestone ladders from ESPN's odds API (ingest/espn_odds.py)
   espn_props_max_age_sec: 600
+  espn_game_lines: true          # 2 December 2026: DraftKings moneyline and main puck line from ESPN's odds API (no alternates there)
   hand_board_only: true           # owner, 30 November: a game with a hand-entered bet365 board is built on that board alone (one book per slip)
   odds_via_proxy: true            # the session's proxy adds the saved Odds API credential, so no key is needed in the environment
   goalie_confirmed_labels: [Confirmed]
@@ -213,6 +214,10 @@ tickets:
   paper_game_lines:               # game lines tried when the book's own line is not in hand, or beside it
     spread: [-1.5, 1.5, 2.5]
     total: [4.5, 5.5, 6.5, 7.5]
+  anytime_props:                  # owner, 2 December 2026: 2- to 6-leg anytime-scorer, points and assists parlays (the "Anytime Props" tab)
+    sizes: [2, 3, 4, 5, 6]
+    max_legs_per_game: 3          # several players may come from one game; a game's legs are counted together from its simulations
+    pool_per_game: 10             # the search looks at each game's ten most likely qualifying legs
   multi:                          # owner, 24 November 2026: one 2-game slip, one 3-game slip, one lotto ticket
     games: [2, 3]
     legs_per_game: 3

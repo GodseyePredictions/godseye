@@ -71,14 +71,16 @@ def nba_lines(site: dict, now_iso: str) -> list[dict]:
     return out
 
 
-def search(parts: list[dict], lo: int, hi: int | None, min_parts: int = 2, need_sports: set | None = None, keep: int = 40) -> dict | None:
+def search(parts: list[dict], lo: int, hi: int | None, min_parts: int = 2, need_sports: set | None = None, keep: int = 40,
+           start: dict | None = None) -> dict | None:
     """The highest-chance set of parts, at most one per game, whose prices multiplied land in [lo, hi] (American).
-    A beam over games keeps the best partial sets in each price bucket, so long prices are searched as well as short."""
+    A beam over games keeps the best partial sets in each price bucket, so long prices are searched as well as short.
+    `start`: a part the set must carry (its game is then left out of the search)."""
     lo_d = dec(lo)
     hi_d = dec(hi) if hi is not None else 1e9
-    parts = [p for p in parts if p.get("price") is not None]
+    parts = [p for p in parts if p.get("price") is not None and (start is None or p["game_id"] != start["game_id"])]
     by_game = [list(v) for _, v in groupby(sorted(parts, key=lambda p: p["game_id"]), key=lambda p: p["game_id"])]
-    states = [(1.0, 1.0, ())]
+    states = [(start["chance"], dec(start["price"]), (start,))] if start else [(1.0, 1.0, ())]
     for opts in by_game:
         nxt = list(states)
         for chance, d, sel in states:
@@ -108,8 +110,9 @@ def slip(kind: str, title: str, found: dict, how: str, date: str, lotto: bool = 
             "how_chosen": how, "lotto": lotto, "parts": found["parts"]}
 
 
-def build(slip_parts: list[dict], line_parts: list[dict], date: str) -> tuple[list[dict], list[str]]:
-    """The price-range parlays per sport, the moneyline/spread parlay per sport, and the cross-sport one."""
+def build(slip_parts: list[dict], line_parts: list[dict], date: str, with_lines: bool = True) -> tuple[list[dict], list[str]]:
+    """The price-range parlays per sport, the moneyline/spread parlay per sport, and the cross-sport one.
+    `with_lines` False leaves the moneyline & spread parlays to cross/tiers.py (owner, 2 December: three a sport, two across)."""
     out, notes = [], []
     for sport in ("NBA", "NHL"):
         pool = [p for p in slip_parts + line_parts if p["sport"] == sport]
@@ -122,6 +125,8 @@ def build(slip_parts: list[dict], line_parts: list[dict], date: str) -> tuple[li
             lotto = f["chance"] < MIN_CHANCE
             out.append(slip(f"{sport.lower()}-band-{name}", f"{sport} parlay · {label}" + (" · lotto" if lotto else ""), f,
                             f"the highest-chance set of tonight's {sport} algorithm slips and game lines, one per game, priced {label}", date, lotto))
+        if not with_lines:
+            continue
         lines = [p for p in line_parts if p["sport"] == sport]
         f = search(lines, *LINES_WINDOW)
         if f:
@@ -129,6 +134,8 @@ def build(slip_parts: list[dict], line_parts: list[dict], date: str) -> tuple[li
                             f"the highest-chance set of {sport} moneylines and spreads (alternates included) that clear the {sport} bar, one per game, priced +{LINES_WINDOW[0]} to +{LINES_WINDOW[1]}", date))
         else:
             notes.append(f"No {sport} moneyline & spread parlay: fewer than two games have a line that clears the {sport} bar and fits +{LINES_WINDOW[0]} to +{LINES_WINDOW[1]}.")
+    if not with_lines:
+        return [s for s in out if s["chance"] >= MIN_CHANCE or s.get("lotto")], notes
     f = search(line_parts, *LINES_WINDOW, need_sports={"NBA", "NHL"})
     if f:
         out.append(slip("cross-lines", "Cross-sport moneyline & spread parlay", f,

@@ -168,13 +168,14 @@ def site_export(slate: dict, cfg) -> dict:
                             for p in g["projections"][:40]]})
     multi = [{"id": t["id"], "kind": t["kind"], "title": t["title"], "chance": t["chance"], "miss": t["miss"], "book_price": t.get("book_price"),
               "games": t["games"], "how_chosen": t.get("how_chosen"), "rungs_verified": t["rungs_verified"], "priced": t["priced"],
-              "start_utc": t["start_utc"], "includes_early": t.get("includes_early", []),
+              "start_utc": t["start_utc"], "includes_early": t.get("includes_early", []), "longshot": bool(t.get("longshot")),
               "legs": [_site_leg(l) for l in t["legs"]]} for t in slate.get("multi", [])]
     cashed = json.loads(CASHED.read_text()) if CASHED.exists() else {"slips": []}
     return {"date": slate["date"], "made_at": slate["made_at"], "status": slate["status"], "preview": slate.get("preview", False),
             "early": slate.get("early", False), "mixed": slate.get("mixed", False),
             "prop_prices_unavailable": bool(games) and not any(g["prop_prices"] for g in games),
             "sims": cfg["sim"]["n_sims"], "floor": cfg["tickets"]["floor_prob"], "games": games, "multi": multi,
+            "multi_notes": slate.get("multi_notes", []),
             "cashed": cashed["slips"], "skipped": slate["skipped"]}
 
 
@@ -246,6 +247,18 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
                 t["includes_early"] = sorted({l["game"] for l in t["legs"]} & {g["label"] for g in live if g.get("early")})
                 pp.append(t)
     multis += pp
+    # the 2- to 6-leg anytime props (owner, 2 December): confirmed games first; early games may join, labelled
+    one_longshot = lot is None and not any(t.get("longshot") for t in pp)      # the day's one labelled longshot is still free
+    ap, ap_notes = tickets.anytime_props(ready, cfg, longshot=one_longshot)
+    if fallback:
+        have = {t["kind"] for t in ap}
+        more, ap_notes = tickets.anytime_props([{**r, "gates_ok": True} for r in ready], cfg,
+                                               longshot=one_longshot and not any(t.get("longshot") for t in ap))
+        for t in more:
+            if t["kind"] not in have:
+                t["includes_early"] = sorted({l["game"] for l in t["legs"]} & {g["label"] for g in live if g.get("early")})
+                ap.append(t)
+    multis += ap
     starts = {g["game_id"]: g["start_utc"] for g in games}
     for t in multis:
         t["id"] = f"{date_et}-{t['kind']}"
@@ -256,7 +269,7 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     for g in games:
         g.pop("_legs", None); g.pop("_multi_part", None)
     mixed = any(g.get("early") for g in games) and not early
-    slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "skipped": skipped, "preview": preview and not early,
+    slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "multi_notes": ap_notes, "skipped": skipped, "preview": preview and not early,
              "early": early, "mixed": mixed, "calibration": calibrate.describe(cal),
              "status": ("gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop"
                         if mixed else"early card: issued before goalies and lines were confirmed; each game is re-issued once they are" if early else
