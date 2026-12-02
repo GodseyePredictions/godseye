@@ -66,7 +66,8 @@ function TicketSlip({ t, g }: { t: Ticket; g: G }) {
   return (
     <Slip
       title={t.title}
-      meta={`${g.label} · ${kickOff(g.start_utc)}`}
+      badge={g.label}
+      meta={kickOff(g.start_utc)}
       legs={t.legs.map((l) => ({
         text: l.label,
         sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${l.price == null ? "no listed price" : `${bookName(l.book)} ${american(l.price)}`}`,
