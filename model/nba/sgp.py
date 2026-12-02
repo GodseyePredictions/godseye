@@ -167,7 +167,9 @@ def sgp_eligible(leg: dict, cfg=CONFIG, require_price=True) -> tuple[bool, str]:
     if not leg["eligible_player"]:
         return False, "player not confirmed in"
     if leg.get("matchup") == "weak":
-        return False, "weak matchup: kept off the slip"
+        wp = cfg.get("weak_min_prob")               # only set on a fill step (owner, 2 December): a weak leg at a safer chance
+        if wp is None or leg["p"] < wp:
+            return False, "weak matchup: kept off the slip"
     floor = leg_floor(leg["market"], cfg)
     if leg.get("matchup") == "strong" and leg["side"] == "over":
         floor = min(floor, cfg.get("strong_rung_prob", floor))     # a strong mismatch may step one rung up (floor_rungs keeps it to one)
@@ -269,6 +271,43 @@ def script_card(card: dict, sims, players, cfg=CONFIG) -> dict:
     return out
 
 
+def fill_cfg(step: dict, size: int, cfg=CONFIG) -> dict:
+    """The config one fill step builds under: only what the step names is relaxed, everything else is the standing config."""
+    c = {**cfg, "sgp_leg_floor": step["floor"], "strong_rung_prob": step["floor"],
+         "sgp_leg_floor_by_market": {m: min(v, step["floor"]) for m, v in cfg.get("sgp_leg_floor_by_market", {}).items()},
+         "weak_min_prob": step.get("weak_min_prob"),
+         "ticket_min_joint": {**cfg["ticket_min_joint"], size: cfg["sgp_fill_min_joint"]}}
+    if not step.get("team_cap", True):
+        c["max_legs_per_team_by_size"] = {}
+    return c
+
+
+def fill_note(step: dict, cfg=CONFIG) -> str:
+    parts = [f"leg floor {step['floor']:.0%} instead of {cfg['sgp_leg_floor']:.0%}"]
+    if step.get("weak_min_prob") is not None:
+        parts.append(f"weak-matchup legs allowed at {step['weak_min_prob']:.0%} or better")
+    if not step.get("team_cap", True):
+        parts.append("no cap on legs from one team")
+    return ("Filled on the owner's request (every game carries a 4, 6 and 8-leg): no combination cleared the standing rules, "
+            "so this slip is built with " + ", ".join(parts) + ". Lower confidence than a standing-rule slip.")
+
+
+def fill_ticket(legs: list, size: int, cfg=CONFIG, require_price=True) -> dict | None:
+    """Owner, 2 December: every game carries a 4, 6 and 8-leg. When the standing rules build none, walk the fill ladder
+    and take the first step that builds one. Confirmed players, listed rungs, the shooting gate, the rebound rules, the
+    big-slip guards and the minimum slip chance all stay. The slip carries a note saying what was relaxed."""
+    for i, step in enumerate(cfg.get("sgp_fill_ladder") or []):
+        c = fill_cfg(step, size, cfg)
+        use = floor_rungs([l for l in legs if sgp_eligible(l, c, require_price)[0]
+                           and (size < c["big_slip_size"] or big_slip_ok(l, c)[0])], c)
+        t = tk.best_ticket(use, size, c, require_price) if len(use) >= size else None
+        if t is not None:
+            t["note"] = fill_note(step, cfg)
+            t["fill_step"] = i + 1
+            return t
+    return None
+
+
 def build_tickets(legs: list, sims, card: dict, cfg=CONFIG, require_price=True, sgp_prices: dict | None = None) -> dict:
     """All tickets for one game. `sgp_prices` may hold the book's real same-game price per ticket type."""
     sgp_prices = sgp_prices or {}
@@ -305,7 +344,10 @@ def build_tickets(legs: list, sims, card: dict, cfg=CONFIG, require_price=True, 
                if size >= cfg["big_slip_size"] else pool)
         if size >= cfg["big_slip_size"]:
             pool_for[f"props_{size}"] = use
-        t = finish(f"props_{size}", tk.best_ticket(use, size, cfg, require_price) if len(use) >= size else None)
+        t = tk.best_ticket(use, size, cfg, require_price) if len(use) >= size else None
+        if t is None and cfg.get("sgp_fill_every_size"):
+            t = fill_ticket(legs, size, cfg, require_price)
+        t = finish(f"props_{size}", t)
         if size == 4:
             four = t
             if cfg.get("second_four_leg") and t is not None:
