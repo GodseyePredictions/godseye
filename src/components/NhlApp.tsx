@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { CashedSlip, Slip, american, pct } from "@/components/Slip";
 import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
 import { splitView, tierSlips } from "@/lib/gameTabs";
+import { AlgoPicks, LineParlays } from "@/components/AlgoPicks";
 import { CASHED_WAGER_RANGE, cashedReturn, cashedWager, dollars } from "@/lib/cashed";
 import raw from "../../model/nhl/output/nhl_site.json";
 
@@ -18,7 +19,7 @@ type Leg = {
 };
 type Multi = {
   id: string; kind: string; title: string; chance: number; miss: number; book_price: number | null; games: string[]; how_chosen: string | null;
-  rungs_verified: boolean; priced: boolean; start_utc: string; includes_early?: string[]; legs: Leg[];
+  rungs_verified: boolean; priced: boolean; start_utc: string; includes_early?: string[]; longshot?: boolean; legs: Leg[];
 };
 type Cashed = {
   id: string; date: string; title: string; game: string; final: string; made_at: string; chance: number; fair_price: number;
@@ -53,12 +54,12 @@ type Game = {
   projections: Projection[];
 };
 type Slate = {
-  date: string; made_at: string; status: string; preview: boolean; early: boolean; mixed?: boolean; prop_prices_unavailable?: boolean; sims: number; floor: number; games: Game[]; multi: Multi[];
+  date: string; made_at: string; status: string; preview: boolean; early: boolean; mixed?: boolean; prop_prices_unavailable?: boolean; sims: number; floor: number; games: Game[]; multi: Multi[]; multi_notes?: string[];
   cashed: Cashed[]; skipped: string[];
 };
 
 const slate = raw as unknown as Slate;
-const TABS = ["home", "sgp", "ml", "multi", "cashed", "board", "model"] as const;
+const TABS = ["home", "sgp", "props", "ml", "multi", "cashed", "board", "model"] as const;
 type Tab = (typeof TABS)[number];
 
 function subscribeHash(cb: () => void) {
@@ -326,6 +327,7 @@ function MoneylineTab() {
         </div>
         {rows.length === 0 && <p className="sub">No moneyline read yet for this slate.</p>}
       </section>
+      <LineParlays sport="NHL" />
     </>
   );
 }
@@ -334,7 +336,7 @@ function MultiSlip({ t }: { t: Multi }) {
   return (
     <Slip
       title={t.title}
-      meta={`${t.games.length} games · first puck drop ${dropTime(t.start_utc)}`}
+      meta={`${t.games.length} ${t.games.length === 1 ? "game" : "games"} · ${dropTime(t.start_utc)}`}
       legs={t.legs.map((l) => ({
         text: l.label,
         sub: `${l.game ?? ""} · ${legSub(l)}`,
@@ -360,7 +362,7 @@ function MultiSlip({ t }: { t: Multi }) {
           ? "Preview: goalies and lines are not all confirmed. This slip is re-run before puck drop and is not final."
           : t.kind === "lotto" && (t.includes_early ?? []).length
             ? `A longshot by design, and it uses games whose goalies or lines were not all confirmed (${(t.includes_early ?? []).join(", ")}). It misses far more often than it hits. Fair price, not a book's. No stake is suggested.`
-          : t.kind === "lotto"
+          : t.kind === "lotto" || t.longshot
             ? "A longshot by design: it misses far more often than it hits. Price: the book's leg prices multiplied; its same-game price will differ. No stake is suggested."
             : !t.rungs_verified
               ? "Test slip: rungs and prices are not checked at the book. No stake is suggested."
@@ -370,8 +372,65 @@ function MultiSlip({ t }: { t: Multi }) {
   );
 }
 
+/** Anytime Props (owner, 2 December 2026): the anytime-scorer, points and assists parlays. */
+const ANYTIME = /^(anyx|pax|atgx|ptsx)\d$/;
+const ANYTIME_SETS: [RegExp, string, string][] = [
+  [/^anyx\d$/, "Anytime props · 2 to 6 legs", "Every slip carries at least one anytime goal scorer. The other legs are the anytime scorer, 1+ point or 1+ assist legs the algorithm rates highest, on different players."],
+  [/^pax\d$/, "Points & assists · 2 to 6 legs", "The 1+ point and 1+ assist legs the algorithm rates highest, on different players."],
+  [/^atgx\d$/, "Anytime scorers · one a game", "Each game's most likely listed anytime scorer: a single, then a double, triple and quadruple across games."],
+  [/^ptsx\d$/, "Points & assists · one a game", "Each game's most likely 1+ point or 1+ assist leg: a single, then a double, triple and quadruple across games."],
+];
+
+function AnytimeTab() {
+  const notes = slate.multi_notes ?? [];
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Anytime Props</h2>
+            <p className="sub">
+              Parlays of anytime goal scorers, points and assists. A scorer needs 30% from the algorithm, a point or assist leg 60%; weak matchups stay off, and every
+              leg is one a book lists. Legs in one game are counted together from that game&apos;s simulated games.
+            </p>
+          </div>
+        </div>
+        {notes.length > 0 && (
+          <ul className="why">
+            {notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+      {ANYTIME_SETS.map(([match, title, sub]) => {
+        const set = slate.multi.filter((t) => match.test(t.kind)).sort((a, b) => a.legs.length - b.legs.length);
+        return (
+          <section className="panel" key={title}>
+            <div className="section-head">
+              <div>
+                <h2>{title}</h2>
+                <p className="sub">{sub}</p>
+              </div>
+            </div>
+            {set.length ? (
+              <div className="nba-tickets">
+                {set.map((t) => (
+                  <MultiSlip t={t} key={t.id} />
+                ))}
+              </div>
+            ) : (
+              <p className="sub">None tonight: too few legs clear the bars, or the best one is under the 5% a slip needs.</p>
+            )}
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
 function MultiTab() {
-  const multis = slate.multi.filter((t) => t.kind !== "lotto");
+  const multis = slate.multi.filter((t) => t.kind !== "lotto" && !ANYTIME.test(t.kind));
   const lotto = slate.multi.filter((t) => t.kind === "lotto");
   return (
     <>
@@ -487,6 +546,16 @@ function PricesUnavailable() {
 }
 
 function HomeTab({ prefix }: { prefix: string }) {
+  const tabs: GameTab[] = slate.games.map((g) => ({ id: g.id, label: g.label, sub: `${dropTime(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
+  return (
+    <>
+      <AlgoPicks sport="NHL" base={`${prefix}sgp`} tabs={tabs} />
+      <SlateHome prefix={prefix} />
+    </>
+  );
+}
+
+function SlateHome({ prefix }: { prefix: string }) {
   const tickets = slate.games.reduce((n, g) => n + g.tickets.length, 0);
   return (
     <section className="panel">
@@ -620,8 +689,9 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
   const { view, game } = splitView(hash);
   const tab: Tab = (TABS as readonly string[]).includes(view) ? (view as Tab) : "home";
   const nav: [Tab, string, string][] = [
-    ["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
+    ["home", "Algo Picks", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
     ["sgp", "Game slips", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"],
+    ["props", "Anytime Props", "M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"],
     ["ml", "Moneylines", "M4 18l5-6 4 3 7-9M15 6h5v5"],
     ["multi", "Multi-game & lotto", "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"],
     ["cashed", "Cashed slips", "M5 12l4 4 10-10M4 20h16"],
@@ -666,6 +736,7 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
         <div style={{ minWidth: 0 }}>
           {tab === "home" && <HomeTab prefix={prefix} />}
           {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
+          {tab === "props" && <AnytimeTab />}
           {tab === "ml" && <MoneylineTab />}
           {tab === "multi" && <MultiTab />}
           {tab === "cashed" && <CashedTab />}

@@ -70,7 +70,7 @@ def _part(sport, game, game_id, start, kind, slip_id, title, chance, price, legs
             "legs": legs}
 
 
-NBA_NAMES = {"props_4": "Lock · 4-leg props SGP", "props_4b": "Second 4-leg props SGP", "props_6": "6-leg props SGP", "band_up6": "Upside 6-leg SGP",
+NBA_NAMES = {"props_4": "Lock · 4-leg props SGP", "props_4b": "Second 4-leg props SGP", "props_6": "6-leg props SGP", "props_8": "8-leg props SGP", "band_up6": "Upside 6-leg SGP",
              "star_6": "Star 6-leg SGP", "star_8": "Star 8-leg SGP", "moneyline": "Moneyline"}
 
 
@@ -236,9 +236,23 @@ def merge_locked(new: dict, ledger: dict, now: datetime, settings: dict = SETTIN
             "notes": new["notes"]}
 
 
+def _night_games(sources: dict, now: datetime) -> dict:
+    """Each sport's games of the night (started ones too), for the tip windows: {"NBA": [{id, label, start_utc}], "NHL": [...]}."""
+    out = {"NBA": [], "NHL": []}
+    near = lambda t: now - timedelta(hours=SETTINGS["show_locked_hours"]) <= _utc(t) <= now + timedelta(hours=SETTINGS["window_hours"])  # noqa: E731
+    if Path(sources["NBA"]).exists():
+        out["NBA"] = [{"id": str(g["id"]), "label": f"{g['away']} @ {g['home']}", "start_utc": _iso(_utc(g["tip_utc"]))}
+                      for g in json.loads(Path(sources["NBA"]).read_text()).get("games", []) if near(g["tip_utc"])]
+    if Path(sources["NHL"]).exists():
+        out["NHL"] = [{"id": str(g["id"]), "label": g["label"], "start_utc": _iso(_utc(g["start_utc"]))}
+                      for g in json.loads(Path(sources["NHL"]).read_text()).get("games", []) if near(g["start_utc"])]
+    return out
+
+
 def parlays(now: datetime, sources: dict = SOURCES) -> dict:
-    """The price-range and moneyline/spread parlays (cross/parlays.py), from games that have not started."""
-    from cross import parlays as P
+    """The price-range parlays (cross/parlays.py), the tiered Algo Picks and the moneyline & spread parlays
+    (cross/tiers.py), from games that have not started."""
+    from cross import parlays as P, tiers as T
     iso = _iso(now)
     live = lambda ps: [p for p in ps if p["start_utc"] > iso and _utc(p["start_utc"]) <= now + timedelta(hours=SETTINGS["window_hours"])]  # noqa: E731
     lines = []
@@ -250,8 +264,23 @@ def parlays(now: datetime, sources: dict = SOURCES) -> dict:
         lines += [l for l in P.nhl_lines(json.loads(slate.read_text()), iso) if l["game_id"] in confirmed]
     if Path(sources["NBA"]).exists():
         lines += P.nba_lines(json.loads(Path(sources["NBA"]).read_text()), iso)
-    slips, notes = P.build(live(all_slip_parts(sources)), live(lines), now.astimezone(ET).date().isoformat())
-    return {"slips": slips, "notes": notes}
+    for l in lines:
+        l["books"] = [_book(b) for b in l["books"] if b]
+        for leg in l["legs"]:
+            leg["book"] = _book(leg.get("book"))
+    date = now.astimezone(ET).date().isoformat()
+    slip_parts, line_parts = live(all_slip_parts(sources)), live(lines)
+    slips, notes = P.build(slip_parts, line_parts, date, with_lines=False)
+    night, algo = _night_games(sources, now), {}
+    for sport in ("NBA", "NHL"):
+        # a moneyline pick is among the lines already, so its single slip is not offered twice
+        pool = [p for p in slip_parts + line_parts if p["sport"] == sport and not (p["kind"] == "slip" and p["title"] == "Moneyline")]
+        tiered, meta = T.algo_picks(sport, pool, night[sport], date)
+        sets, why = T.line_sets(sport, line_parts, date)
+        slips += tiered + sets
+        algo[sport] = {**meta, "lines_notes": why}
+    across, why = T.cross_line_sets(line_parts, date)
+    return {"slips": slips + across, "notes": notes, "algo": algo, "cross_lines_notes": why}
 
 
 def run(now: datetime | None = None, sources: dict = SOURCES, site: Path = SITE, ledger_path: Path = LEDGER) -> dict:
@@ -260,6 +289,7 @@ def run(now: datetime | None = None, sources: dict = SOURCES, site: Path = SITE,
     base = build(read_parts(sources), now)
     extra = parlays(now, sources) if all(Path(sources[k]).exists() for k in ("NBA", "NHL")) else {"slips": [], "notes": []}
     out = merge_locked({"slips": base["slips"] + extra["slips"], "notes": base["notes"] + extra["notes"]}, ledger, now)
+    out["algo"], out["cross_lines_notes"] = extra.get("algo", {}), extra.get("cross_lines_notes", [])
     site.parent.mkdir(exist_ok=True)
     site.write_text(json.dumps(out, indent=1))
     ledger_path.write_text(json.dumps(ledger, indent=1))

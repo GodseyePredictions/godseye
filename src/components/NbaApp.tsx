@@ -10,6 +10,7 @@ import { Logo } from "@/components/Logo";
 import { CashedSlip, Slip } from "@/components/Slip";
 import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
 import { splitView, tierSlips } from "@/lib/gameTabs";
+import { AlgoPicks, LineParlays, WindowStrategy, algoStakePicks, type CoreRead } from "@/components/AlgoPicks";
 import { CASHED_WAGER_RANGE, cashedReturn, cashedWager } from "@/lib/cashed";
 import raw from "../../model/nba/output/nba_site.json";
 import rawStrategy from "../../model/nba/output/nba_strategy.json";
@@ -288,8 +289,10 @@ function ScriptCard({ g }: { g: Game }) {
 function HomeTab({ prefix }: { prefix: string }) {
   const tickets = slate.games.flatMap((g) => g.tickets.map((t) => ({ g, t })));
   const best = [...tickets].filter((x) => x.t.type.endsWith("props_4")).sort((a, b) => b.t.joint - a.t.joint).slice(0, 3);
+  const tabs: GameTab[] = slate.games.map((g) => ({ id: g.id, label: matchup(g), sub: `${tipTime(g.tip_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no bet"}` }));
   return (
     <>
+      <AlgoPicks sport="NBA" base={`${prefix}sgp`} tabs={tabs} />
       <section className="panel">
         <div className="section-head">
           <div>
@@ -617,6 +620,7 @@ function MoneylineTab() {
           </table>
         </div>
       </section>
+      <LineParlays sport="NBA" />
     </>
   );
 }
@@ -733,16 +737,32 @@ const stakePicks: StakePick[] = slate.games
     ...g.singles
       .filter((l) => l.price != null)
       .map((l, i) => ({ id: `${g.id}-single-${i}`, label: `${g.away} @ ${g.home}: ${l.label} (single)`, chance: l.p, price: l.price })),
-  ]);
+  ])
+  .concat(algoStakePicks("NBA"));
+/** Each game's core slip, for the strategy's windows. */
+const coreReads: Record<string, CoreRead | undefined> = Object.fromEntries(
+  slate.games.map((g) => {
+    const t = tiersOf(g).core;
+    const m = g.moneyline?.pick ? { side: g.moneyline.side, chance: g.moneyline.p, price: g.moneyline.price } : undefined;
+    return [g.id, t || m ? { title: t ? "Lock · 4-leg props SGP" : "No core slip", chance: t ? t.joint : 0, price: t ? t.book_price : null, ml: m, none: !t } : undefined];
+  }),
+);
 
 /** The personal bankroll settings, then the posted staking plan for one night's slips. The plan is hidden once that night is over. */
-function StrategyTab() {
+function StrategyTab({ prefix }: { prefix: string }) {
   // the plan is for the slate dated `strategy.date` (Eastern); it goes stale the next morning
   const [stale] = useState(() => new Date(Date.now() - 11 * 3600e3).toISOString().slice(0, 10) > strategy.date);
-  if (stale) return <BankrollStrategy picks={stakePicks} />;
+  if (stale)
+    return (
+      <>
+        <BankrollStrategy picks={stakePicks} />
+        <WindowStrategy sport="NBA" base={`${prefix}sgp`} core={coreReads} />
+      </>
+    );
   return (
     <>
       <BankrollStrategy picks={stakePicks} />
+      <WindowStrategy sport="NBA" base={`${prefix}sgp`} core={coreReads} />
       <section className="panel">
         <StrategyHead title="Posted plan for tonight" sub={strategy.built} />
         <p className="sub" style={{ maxWidth: "75ch" }}>
@@ -1200,12 +1220,12 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
   const hasLotto = !!slate.multi?.some((m) => m.type === "lotto");
   // [view, label, icon, the group heading shown above it]
   const all: [Tab, string, string, string?][] = [
-    ["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
+    ["home", "Algo Picks", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
     ["sgp", "Game SGPs", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "Picks"],
     ["ml", "Moneylines", "M4 18l5-6 4 3 7-9M15 6h5v5"],
     ["multi", "Multi-game slips", "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"],
     ["lotto", "Lotto ticket", "M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM10 8v10"],
-    ["strategy", "Bankroll Strategy", "M4 19h16M6 16V8M11 16V5M16 16v-6"],
+    ["strategy", "Betting Strategy", "M4 19h16M6 16V8M11 16V5M16 16v-6"],
     ["cashed", "Cashed slips", "M5 12l4 4 10-10M4 20h16"],
     ["advisor", "Advisor chat", "M4 5h16v11H9l-5 4z", "Tools"],
     ["shot", "Audit a screenshot", "M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7z"],
@@ -1263,7 +1283,7 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
           {tab === "ml" && <MoneylineTab />}
           {tab === "multi" && <MultiTab />}
           {tab === "lotto" && <LottoTab />}
-          {tab === "strategy" && <StrategyTab />}
+          {tab === "strategy" && <StrategyTab prefix={prefix} />}
           {tab === "cashed" && <CashedTab />}
           {tab === "advisor" && <AdvisorChat sport="NBA" />}
           {tab === "shot" && <ScreenshotAudit defaultSport="NBA" />}

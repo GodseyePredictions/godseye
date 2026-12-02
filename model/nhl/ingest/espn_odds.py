@@ -117,3 +117,43 @@ def prop_rows(date_et: str, wanted: set, team_code, root, cfg) -> tuple[list[dic
             notes += [f"{away}@{home}: {x}" for x in s]
             page += 1
     return rows, notes
+
+
+def parse_game_lines(doc: dict, home: str, away: str, start_utc: str, known_at: str) -> list[dict]:
+    """DraftKings' moneyline and main puck line for one game, as odds rows (owner's master session, 2 December 2026:
+    The Odds API key is refused, so game lines had no listed price). The side ESPN flags as the favourite takes the
+    minus line; when neither side is flagged the puck line is not read, because the feed does not say whose it is."""
+    rows = []
+    for it in doc.get("items", []):
+        if ((it.get("provider") or {}).get("name") or "").lower() != "draftkings":
+            continue
+        sides = ((home, it.get("homeTeamOdds") or {}), (away, it.get("awayTeamOdds") or {}))
+        base = {"known_at": known_at, "source": SOURCE, "book": BOOK, "game_id": None, "player_id": None, "side": "team",
+                "_home": home, "_away": away, "_commence": start_utc}
+        for team, o in sides:
+            price = _american(o.get("moneyLine"))
+            if price is not None:
+                rows.append({**base, "market": "ml", "player_name": team, "line": 0.0, "price": price})
+        size = abs(float(it["spread"])) if it.get("spread") is not None else 0.0
+        if size and bool(sides[0][1].get("favorite")) != bool(sides[1][1].get("favorite")):
+            for team, o in sides:
+                price = _american(o.get("spreadOdds"))
+                if price is not None:
+                    rows.append({**base, "market": "spread", "player_name": team, "line": -size if o.get("favorite") else size, "price": price})
+    return rows
+
+
+def game_line_rows(date_et: str, wanted: set, team_code, root, cfg) -> list[dict]:
+    """DraftKings moneyline and main puck line for the date's games in `wanted` ({(away, home)} in the engine's codes).
+    ESPN carries the main puck line only: no alternates."""
+    known_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M")
+    rows = []
+    for ev in events(date_et, root, cfg):
+        home, away = team_code(ev["home"]), team_code(ev["away"])
+        if (away, home) not in wanted:
+            continue
+        doc = _json(f"{CORE}/events/{ev['event_id']}/competitions/{ev['event_id']}/odds?limit=20", root, cfg,
+                    max_age=cfg["sources"].get("espn_props_max_age_sec", 600), tag=tag)
+        rows += parse_game_lines(doc, home, away, ev["start_utc"], known_at)
+    return rows
