@@ -243,6 +243,23 @@ def merge_locked(new: dict, ledger: dict, now: datetime, settings: dict = SETTIN
             "notes": new["notes"]}
 
 
+def say_new(out: dict) -> dict:
+    """The moneyline & spread parlay notes speak for the games still open. While a locked parlay of that kind is still on
+    the page, a note that says none is issued says "No new ...", so the page does not read as if the locked ones were
+    not there."""
+    held = [s["kind"] for s in out["slips"] if s.get("locked")]
+
+    def reword(notes: list, stem: str, kinds: str) -> list:
+        if not any(k.startswith(kinds) for k in held):
+            return notes
+        return [f"No new {n[3:]}" if n.startswith(f"No {stem}") else n for n in notes]
+
+    for sport, meta in (out.get("algo") or {}).items():
+        meta["lines_notes"] = reword(meta.get("lines_notes", []), f"{sport} moneyline & spread parlay", f"{sport.lower()}-lines-")
+    out["cross_lines_notes"] = reword(out.get("cross_lines_notes", []), "NBA + NHL moneyline & spread parlay", "cross-lines-")
+    return out
+
+
 def _night_games(sources: dict, now: datetime) -> dict:
     """Each sport's games of the night (started ones too), for the tip windows: {"NBA": [{id, label, start_utc}], "NHL": [...]}."""
     out = {"NBA": [], "NHL": []}
@@ -297,6 +314,7 @@ def run(now: datetime | None = None, sources: dict = SOURCES, site: Path = SITE,
     extra = parlays(now, sources) if all(Path(sources[k]).exists() for k in ("NBA", "NHL")) else {"slips": [], "notes": []}
     out = merge_locked({"slips": base["slips"] + extra["slips"], "notes": base["notes"] + extra["notes"]}, ledger, now)
     out["algo"], out["cross_lines_notes"] = extra.get("algo", {}), extra.get("cross_lines_notes", [])
+    say_new(out)
     site.parent.mkdir(exist_ok=True)
     site.write_text(json.dumps(out, indent=1))
     ledger_path.write_text(json.dumps(ledger, indent=1))
