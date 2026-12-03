@@ -168,3 +168,22 @@ def test_lines_parlay_needs_both_sports_for_the_cross_sport_one():
     assert len(cross) == 1 and {"NBA", "NHL"} <= {p["sport"] for p in cross[0]["parts"]} and 100 <= cross[0]["book_price"] <= 250
     slips, notes = P.build([], [l for l in lines if l["sport"] == "NHL"], "2026-12-03")
     assert not [s for s in slips if s["kind"] == "cross-lines"] and any("needs a qualifying line in both" in n for n in notes)
+
+
+def test_a_slip_filled_under_relaxed_rules_is_never_a_part(tmp_path):
+    """The NBA fills a size its standing rules cannot build and says so in the slip's note. Such a slip stays on its
+    game's tab: it is not a game's core part and not a part of any cross-game or cross-sport slip."""
+    note = "Filled on the owner's request (every game carries a 4, 6 and 8-leg): no combination cleared the standing rules, so this slip is built with leg floor 75% instead of 80%."
+    site = json.loads(json.dumps(NBA))
+    top = nba_ticket("f4", "props_4", 0.95, -300); top["note"] = note                 # the most likely 4-leg of the night, but filled
+    six = nba_ticket("f6", "props_6", 0.45, +120, 6); six["note"] = note
+    flagged = nba_ticket("f8", "props_8", 0.30, +250, 8); flagged["filled"] = True     # a plain flag works too
+    site["games"][1]["tickets"] = [top, six, flagged, nba_ticket("m2", "moneyline", 0.82, -400, 1)]
+    parts = build.nba_parts(site)
+    assert [p["kind"] for p in parts if p["game"] == "TOR @ HOU"] == ["ml"]            # no core part: its only 4-leg is filled; the moneyline stays
+    assert {p["id"] for p in parts if p["kind"] == "core"} == {"b", "d"}               # the other games' standing-rule 4-legs are untouched
+    src = tmp_path / "nba.json"; src.write_text(json.dumps(site))
+    nhl = tmp_path / "nhl.json"; nhl.write_text(json.dumps(NHL))
+    ids = {p["id"] for p in build.all_slip_parts({"NBA": str(src), "NHL": str(nhl)})}
+    assert not ids & {"f4", "f6", "f8"} and "m2" in ids and "a" in ids
+

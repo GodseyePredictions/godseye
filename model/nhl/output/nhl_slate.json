@@ -1,6 +1,6 @@
 {
  "date": "2026-12-02",
- "made_at": "2026-12-02T23:54:13+00:00",
+ "made_at": "2026-12-03T00:01:37+00:00",
  "games": [
   {
    "game_id": 2026020445,
@@ -228,10 +228,10 @@
      "market": "ml",
      "side": "TBL",
      "line": 0.0,
-     "price": 118.0,
+     "price": 114.0,
      "model_prob": 0.5327,
-     "implied_prob": 0.4388,
-     "edge": 0.0939,
+     "implied_prob": 0.447,
+     "edge": 0.0857,
      "tier": "strong",
      "fair_price": -114
     },
@@ -240,34 +240,22 @@
      "market": "ml3",
      "side": "TBL",
      "line": 0.0,
-     "price": 185.0,
+     "price": 175.0,
      "model_prob": 0.4117,
-     "implied_prob": 0.3294,
-     "edge": 0.0822,
+     "implied_prob": 0.3409,
+     "edge": 0.0708,
      "tier": "strong",
      "fair_price": 143
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "TBL",
-     "line": 1.5,
-     "price": -220.0,
-     "model_prob": 0.7251,
-     "implied_prob": 0.6549,
-     "edge": 0.0702,
-     "tier": "strong",
-     "fair_price": -264
     },
     {
      "book": "fanduel",
      "market": "total",
      "side": "under",
      "line": 5.5,
-     "price": 100.0,
+     "price": -102.0,
      "model_prob": 0.5456,
-     "implied_prob": 0.4764,
-     "edge": 0.0692,
+     "implied_prob": 0.4807,
+     "edge": 0.0649,
      "tier": "play",
      "fair_price": -120
     },
@@ -285,15 +273,39 @@
     },
     {
      "book": "fanduel",
+     "market": "spread",
+     "side": "TBL",
+     "line": 1.5,
+     "price": -235.0,
+     "model_prob": 0.7251,
+     "implied_prob": 0.6674,
+     "edge": 0.0577,
+     "tier": "play",
+     "fair_price": -264
+    },
+    {
+     "book": "fanduel",
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
      "price": 320.0,
      "model_prob": 0.2364,
-     "implied_prob": 0.2235,
-     "edge": 0.0129,
+     "implied_prob": 0.2232,
+     "edge": 0.0133,
      "tier": null,
      "fair_price": 323
+    },
+    {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "MTL",
+     "line": -1.5,
+     "price": 186.0,
+     "model_prob": 0.2749,
+     "implied_prob": 0.3326,
+     "edge": -0.0577,
+     "tier": null,
+     "fair_price": 264
     },
     {
      "book": "draftkings",
@@ -312,48 +324,36 @@
      "market": "total",
      "side": "over",
      "line": 5.5,
-     "price": -122.0,
+     "price": -120.0,
      "model_prob": 0.4544,
-     "implied_prob": 0.5236,
-     "edge": -0.0692,
+     "implied_prob": 0.5193,
+     "edge": -0.0649,
      "tier": null,
      "fair_price": 120
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "MTL",
-     "line": -1.5,
-     "price": 176.0,
-     "model_prob": 0.2749,
-     "implied_prob": 0.3451,
-     "edge": -0.0702,
-     "tier": null,
-     "fair_price": 264
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "MTL",
-     "line": 0.0,
-     "price": -142.0,
-     "model_prob": 0.4673,
-     "implied_prob": 0.5612,
-     "edge": -0.0939,
-     "tier": null,
-     "fair_price": 114
     },
     {
      "book": "fanduel",
      "market": "ml3",
      "side": "MTL",
      "line": 0.0,
-     "price": 110.0,
+     "price": 115.0,
      "model_prob": 0.3519,
-     "implied_prob": 0.4471,
-     "edge": -0.0952,
+     "implied_prob": 0.436,
+     "edge": -0.0841,
      "tier": null,
      "fair_price": 184
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "MTL",
+     "line": 0.0,
+     "price": -137.0,
+     "model_prob": 0.4673,
+     "implied_prob": 0.553,
+     "edge": -0.0857,
+     "tier": null,
+     "fair_price": 114
     },
     {
      "book": "draftkings",
@@ -394,7 +394,7 @@
     "side": "TBL",
     "p": 0.5327,
     "p_raw": 0.5327,
-    "price": 118.0,
+    "price": 114.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -493,7 +493,7 @@
      "id": "2026-12-02-TBL-MTL-atg",
      "game": "TBL @ MTL",
      "game_id": 2026020445,
-     "made_at": "2026-12-02T23:54:13+00:00",
+     "made_at": "2026-12-03T00:01:37+00:00",
      "start_utc": "2026-12-03T00:30:00Z"
     }
    ],
@@ -613,7 +613,7 @@
      "prob": 0.7488,
      "prob_raw": 0.7771,
      "cal_shift": -0.1565,
-     "price": -300.0,
+     "price": -295.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -629,7 +629,7 @@
       "Script: TBL project for 26.3 shots on goal against MTL",
       "Hit in 77.7% of 20,000 simulated games",
       "Calibrated from graded legs: 77.7% raw reads 74.9% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -300 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -295 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -715,7 +715,7 @@
      "prob": 0.71,
      "prob_raw": 0.7411,
      "cal_shift": -0.1565,
-     "price": -390.0,
+     "price": -425.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -731,7 +731,7 @@
       "Script: TBL project for 26.3 shots on goal against MTL",
       "Hit in 74.1% of 20,000 simulated games",
       "Calibrated from graded legs: 74.1% raw reads 71.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -425 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -1039,7 +1039,7 @@
      "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 506,
+   "removed_count": 494,
    "notes": [
     "TBL starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "no 4-leg slip: 7 floor rungs passed the gates, or no combination reached the 25% joint floor",
@@ -2128,7 +2128,7 @@
        "prob": 0.8559,
        "prob_raw": 0.8741,
        "cal_shift": -0.1565,
-       "price": -800.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -2144,7 +2144,7 @@
         "Script: STL project for 26.5 shots on goal against PIT",
         "Hit in 87.4% of 20,000 simulated games",
         "Calibrated from graded legs: 87.4% raw reads 85.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL",
        "game_id": 2026020446
@@ -2222,13 +2222,13 @@
       "saves",
       "sog"
      ],
-     "book_price": -151,
+     "book_price": -156,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-02-PIT-STL-sgp4",
      "game": "PIT @ STL",
      "game_id": 2026020446,
-     "made_at": "2026-12-02T23:54:13+00:00",
+     "made_at": "2026-12-03T00:01:37+00:00",
      "start_utc": "2026-12-03T01:00:00Z"
     },
     {
@@ -2314,7 +2314,7 @@
        "prob": 0.8559,
        "prob_raw": 0.8741,
        "cal_shift": -0.1565,
-       "price": -800.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -2330,7 +2330,7 @@
         "Script: STL project for 26.5 shots on goal against PIT",
         "Hit in 87.4% of 20,000 simulated games",
         "Calibrated from graded legs: 87.4% raw reads 85.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL",
        "game_id": 2026020446
@@ -2521,13 +2521,13 @@
       "saves",
       "sog"
      ],
-     "book_price": 134,
+     "book_price": 131,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-02-PIT-STL-sgp6",
      "game": "PIT @ STL",
      "game_id": 2026020446,
-     "made_at": "2026-12-02T23:54:13+00:00",
+     "made_at": "2026-12-03T00:01:37+00:00",
      "start_utc": "2026-12-03T01:00:00Z"
     },
     {
@@ -2623,7 +2623,7 @@
      "id": "2026-12-02-PIT-STL-atg",
      "game": "PIT @ STL",
      "game_id": 2026020446,
-     "made_at": "2026-12-02T23:54:13+00:00",
+     "made_at": "2026-12-03T00:01:37+00:00",
      "start_utc": "2026-12-03T01:00:00Z"
     }
    ],
@@ -2740,7 +2740,7 @@
      "prob": 0.8559,
      "prob_raw": 0.8741,
      "cal_shift": -0.1565,
-     "price": -800.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -2756,7 +2756,7 @@
       "Script: STL project for 26.5 shots on goal against PIT",
       "Hit in 87.4% of 20,000 simulated games",
       "Calibrated from graded legs: 87.4% raw reads 85.6% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -3024,6 +3024,40 @@
       "Hit in 79.6% of 20,000 simulated games",
       "Calibrated from graded legs: 79.6% raw reads 77.0% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Logan Mailloux 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "STL",
+     "player": "Logan Mailloux",
+     "player_id": 8482733,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.7679,
+     "prob_raw": 0.7946,
+     "cal_shift": -0.1565,
+     "price": -475.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -331,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.66 shots on goal in 19.3 minutes: 18.2 even strength, 1.1 power play, PP2, 0.0 penalty kill (pair 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+      "His rates per 60 minutes: 4.7 at even strength, 7.3 on the power play, 2.0 shorthanded (10 games this season, shrunk toward his position's rate)",
+      "Adjustments: PIT shots allowed index x1.01; STL rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
+      "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 64s until lines are confirmed",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 1, 2, 2, 5, 1, 2, 3, 3, 0, 1)",
+      "Script: STL project for 26.5 shots on goal against PIT",
+      "Hit in 79.5% of 20,000 simulated games",
+      "Calibrated from graded legs: 79.5% raw reads 76.8% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -475 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -3331,10 +3365,10 @@
      "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 498,
+   "removed_count": 494,
    "notes": [
     "PIT lines are stale: legs that depend on it are re-run once it is confirmed",
-    "no 8-leg slip: 12 floor rungs passed the gates, or no combination reached the 6% joint floor"
+    "no 8-leg slip: 13 floor rungs passed the gates, or no combination reached the 6% joint floor"
    ],
    "projections": [
     {
@@ -4417,7 +4451,7 @@
        "prob": 0.8001,
        "prob_raw": 0.8239,
        "cal_shift": -0.1565,
-       "price": -575.0,
+       "price": -650.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -4433,7 +4467,7 @@
         "Script: UTA project for 29.2 shots on goal against WPG",
         "Hit in 82.4% of 20,000 simulated games",
         "Calibrated from graded legs: 82.4% raw reads 80.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
        ],
        "game": "WPG @ UTA",
        "game_id": 2026020447
@@ -4483,7 +4517,7 @@
        "prob": 0.7034,
        "prob_raw": 0.7349,
        "cal_shift": -0.1565,
-       "price": -700.0,
+       "price": -750.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -4499,7 +4533,7 @@
         "Script: UTA project for 29.2 shots on goal against WPG",
         "Hit in 73.5% of 20,000 simulated games",
         "Calibrated from graded legs: 73.5% raw reads 70.3% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
        ],
        "game": "WPG @ UTA",
        "game_id": 2026020447
@@ -4545,13 +4579,13 @@
       "pts",
       "sog"
      ],
-     "book_price": 107,
+     "book_price": 102,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-02-WPG-UTA-sgp4",
      "game": "WPG @ UTA",
      "game_id": 2026020447,
-     "made_at": "2026-12-02T23:54:13+00:00",
+     "made_at": "2026-12-03T00:01:37+00:00",
      "start_utc": "2026-12-03T02:30:00Z"
     },
     {
@@ -4571,7 +4605,7 @@
        "prob": 0.3184,
        "prob_raw": 0.3075,
        "cal_shift": 0.0507,
-       "price": 180.0,
+       "price": 185.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
@@ -4587,7 +4621,7 @@
         "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
         "Hit in 30.8% of 20,000 simulated games",
         "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
        ],
        "game": "WPG @ UTA",
        "game_id": 2026020447
@@ -4605,7 +4639,7 @@
        "prob": 0.3067,
        "prob_raw": 0.296,
        "cal_shift": 0.0507,
-       "price": 250.0,
+       "price": 255.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
@@ -4621,7 +4655,7 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 1, 1, 1, 0, 0)",
         "Hit in 29.6% of 20,000 simulated games",
         "Calibrated from graded legs: 29.6% raw reads 30.7% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +250 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +255 for this rung; the price is not an input to the pick"
        ],
        "game": "WPG @ UTA",
        "game_id": 2026020447
@@ -4641,13 +4675,13 @@
      "markets": [
       "goals"
      ],
-     "book_price": 880,
+     "book_price": 912,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-02-WPG-UTA-atg",
      "game": "WPG @ UTA",
      "game_id": 2026020447,
-     "made_at": "2026-12-02T23:54:13+00:00",
+     "made_at": "2026-12-03T00:01:37+00:00",
      "start_utc": "2026-12-03T02:30:00Z"
     }
    ],
@@ -4699,7 +4733,7 @@
      "prob": 0.8001,
      "prob_raw": 0.8239,
      "cal_shift": -0.1565,
-     "price": -575.0,
+     "price": -650.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -4715,7 +4749,7 @@
       "Script: UTA project for 29.2 shots on goal against WPG",
       "Hit in 82.4% of 20,000 simulated games",
       "Calibrated from graded legs: 82.4% raw reads 80.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -4765,7 +4799,7 @@
      "prob": 0.7034,
      "prob_raw": 0.7349,
      "cal_shift": -0.1565,
-     "price": -700.0,
+     "price": -750.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -4781,18 +4815,13 @@
       "Script: UTA project for 29.2 shots on goal against WPG",
       "Hit in 73.5% of 20,000 simulated games",
       "Calibrated from graded legs: 73.5% raw reads 70.3% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
     }
    ],
    "removed": [
-    {
-     "label": "Logan Cooley 2+ shots on goal",
-     "p": 0.5482,
-     "reason": "game-time decision"
-    },
     {
      "label": "Logan Cooley 3+ shots on goal",
      "p": 0.2919,
@@ -4804,11 +4833,6 @@
      "reason": "game-time decision"
     },
     {
-     "label": "Logan Cooley 5+ shots on goal",
-     "p": 0.0643,
-     "reason": "game-time decision"
-    },
-    {
      "label": "Logan Cooley 1+ points",
      "p": 0.6571,
      "reason": "game-time decision"
@@ -4816,6 +4840,11 @@
     {
      "label": "Logan Cooley 2+ points",
      "p": 0.2895,
+     "reason": "game-time decision"
+    },
+    {
+     "label": "Logan Cooley 3+ points",
+     "p": 0.0911,
      "reason": "game-time decision"
     },
     {
@@ -5087,6 +5116,11 @@
      "label": "Vincent Trocheck 1+ shots on goal",
      "p": 0.8794,
      "reason": "priced shorter than -1000: adds nothing to a slip's price"
+    },
+    {
+     "label": "Vincent Trocheck 1+ hits",
+     "p": 0.8821,
+     "reason": "rung not on the book's ladder"
     }
    ],
    "removed_count": 530,
@@ -5764,7 +5798,7 @@
     "PIT @ STL"
    ],
    "id": "2026-12-02-sc1-8482077",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -5828,7 +5862,7 @@
     "PIT @ STL"
    ],
    "id": "2026-12-02-sc1-8483516",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -5848,7 +5882,7 @@
      "prob": 0.3184,
      "prob_raw": 0.3075,
      "cal_shift": 0.0507,
-     "price": 180.0,
+     "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -5864,7 +5898,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 30.8% of 20,000 simulated games",
       "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -5873,7 +5907,7 @@
    "chance": 0.3184,
    "miss": 0.6816,
    "fair_price": 214,
-   "book_price": 180,
+   "book_price": 185,
    "games": [
     "WPG @ UTA"
    ],
@@ -5892,7 +5926,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-sc1-8479343",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T02:30:00Z"
   },
   {
@@ -5912,7 +5946,7 @@
      "prob": 0.3067,
      "prob_raw": 0.296,
      "cal_shift": 0.0507,
-     "price": 250.0,
+     "price": 255.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -5928,7 +5962,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 1, 1, 1, 0, 0)",
       "Hit in 29.6% of 20,000 simulated games",
       "Calibrated from graded legs: 29.6% raw reads 30.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +255 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -5937,7 +5971,7 @@
    "chance": 0.3067,
    "miss": 0.6933,
    "fair_price": 226,
-   "book_price": 250,
+   "book_price": 255,
    "games": [
     "WPG @ UTA"
    ],
@@ -5956,7 +5990,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-sc1-8476389",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T02:30:00Z"
   },
   {
@@ -6054,7 +6088,7 @@
     "PIT @ STL"
    ],
    "id": "2026-12-02-sc2-8482077-8483516",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -6108,7 +6142,7 @@
      "prob": 0.3184,
      "prob_raw": 0.3075,
      "cal_shift": 0.0507,
-     "price": 180.0,
+     "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -6124,7 +6158,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 30.8% of 20,000 simulated games",
       "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -6133,7 +6167,7 @@
    "chance": 0.10607,
    "miss": 0.89393,
    "fair_price": 843,
-   "book_price": 684,
+   "book_price": 698,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -6155,7 +6189,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-sc2-8479343-8482077",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -6209,7 +6243,7 @@
      "prob": 0.3184,
      "prob_raw": 0.3075,
      "cal_shift": 0.0507,
-     "price": 180.0,
+     "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -6225,7 +6259,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 30.8% of 20,000 simulated games",
       "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -6234,7 +6268,7 @@
    "chance": 0.10385,
    "miss": 0.89615,
    "fair_price": 863,
-   "book_price": 600,
+   "book_price": 612,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -6256,7 +6290,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-sc2-8479343-8483516",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -6310,7 +6344,7 @@
      "prob": 0.3067,
      "prob_raw": 0.296,
      "cal_shift": 0.0507,
-     "price": 250.0,
+     "price": 255.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -6326,7 +6360,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 1, 1, 1, 0, 0)",
       "Hit in 29.6% of 20,000 simulated games",
       "Calibrated from graded legs: 29.6% raw reads 30.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +255 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -6335,7 +6369,7 @@
    "chance": 0.10218,
    "miss": 0.89782,
    "fair_price": 879,
-   "book_price": 880,
+   "book_price": 894,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -6357,7 +6391,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-sc2-8476389-8482077",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -6445,7 +6479,7 @@
      "prob": 0.3184,
      "prob_raw": 0.3075,
      "cal_shift": 0.0507,
-     "price": 180.0,
+     "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -6461,7 +6495,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 30.8% of 20,000 simulated games",
       "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -6470,7 +6504,7 @@
    "chance": 0.03477,
    "miss": 0.96523,
    "fair_price": 2776,
-   "book_price": 1860,
+   "book_price": 1895,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -6493,7 +6527,7 @@
    ],
    "longshot": true,
    "id": "2026-12-02-sc3-8479343-8482077-8483516",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -6581,7 +6615,7 @@
      "prob": 0.3067,
      "prob_raw": 0.296,
      "cal_shift": 0.0507,
-     "price": 250.0,
+     "price": 255.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -6597,7 +6631,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 1, 1, 1, 0, 0)",
       "Hit in 29.6% of 20,000 simulated games",
       "Calibrated from graded legs: 29.6% raw reads 30.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +255 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -6606,7 +6640,7 @@
    "chance": 0.03349,
    "miss": 0.96651,
    "fair_price": 2886,
-   "book_price": 2350,
+   "book_price": 2385,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -6629,7 +6663,7 @@
    ],
    "longshot": true,
    "id": "2026-12-02-sc3-8476389-8482077-8483516",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -6683,7 +6717,7 @@
      "prob": 0.3184,
      "prob_raw": 0.3075,
      "cal_shift": 0.0507,
-     "price": 180.0,
+     "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -6699,7 +6733,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 30.8% of 20,000 simulated games",
       "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -6717,7 +6751,7 @@
      "prob": 0.3067,
      "prob_raw": 0.296,
      "cal_shift": 0.0507,
-     "price": 250.0,
+     "price": 255.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -6733,7 +6767,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 1, 1, 1, 0, 0)",
       "Hit in 29.6% of 20,000 simulated games",
       "Calibrated from graded legs: 29.6% raw reads 30.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +255 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -6742,7 +6776,7 @@
    "chance": 0.03228,
    "miss": 0.96772,
    "fair_price": 2998,
-   "book_price": 2644,
+   "book_price": 2733,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -6765,7 +6799,7 @@
    ],
    "longshot": true,
    "id": "2026-12-02-sc3-8476389-8479343-8482077",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -6853,7 +6887,7 @@
      "prob": 0.3184,
      "prob_raw": 0.3075,
      "cal_shift": 0.0507,
-     "price": 180.0,
+     "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -6869,7 +6903,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 30.8% of 20,000 simulated games",
       "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -6887,7 +6921,7 @@
      "prob": 0.3067,
      "prob_raw": 0.296,
      "cal_shift": 0.0507,
-     "price": 250.0,
+     "price": 255.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -6903,7 +6937,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 1, 1, 1, 0, 0)",
       "Hit in 29.6% of 20,000 simulated games",
       "Calibrated from graded legs: 29.6% raw reads 30.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +255 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA",
      "game_id": 2026020447
@@ -6912,7 +6946,7 @@
    "chance": 0.01058,
    "miss": 0.98942,
    "fair_price": 9350,
-   "book_price": 6760,
+   "book_price": 6982,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -6935,7 +6969,7 @@
    ],
    "longshot": true,
    "id": "2026-12-02-sc4-8476389-8479343-8482077-8483516",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -6996,7 +7030,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-ptsx1",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T02:30:00Z"
   },
   {
@@ -7048,7 +7082,7 @@
      "prob": 0.6643,
      "prob_raw": 0.6643,
      "cal_shift": 0.0,
-     "price": -250.0,
+     "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -7062,7 +7096,7 @@
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
       "Hit in 66.4% of 20,000 simulated games",
-      "Listed at draftkings at -250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL",
      "game_id": 2026020446
@@ -7071,7 +7105,7 @@
    "chance": 0.47371,
    "miss": 0.52629,
    "fair_price": 111,
-   "book_price": -110,
+   "book_price": -111,
    "games": [
     "WPG @ UTA",
     "PIT @ STL"
@@ -7092,7 +7126,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-ptsx2",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -7146,7 +7180,7 @@
      "prob": 0.6643,
      "prob_raw": 0.6643,
      "cal_shift": 0.0,
-     "price": -250.0,
+     "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -7160,7 +7194,7 @@
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
       "Hit in 66.4% of 20,000 simulated games",
-      "Listed at draftkings at -250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL",
      "game_id": 2026020446
@@ -7169,7 +7203,7 @@
    "chance": 0.2598,
    "miss": 0.7402,
    "fair_price": 285,
-   "book_price": 250,
+   "book_price": 248,
    "games": [
     "PIT @ STL"
    ],
@@ -7188,7 +7222,7 @@
     "PIT @ STL"
    ],
    "id": "2026-12-02-anyx2",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -7242,7 +7276,7 @@
      "prob": 0.6643,
      "prob_raw": 0.6643,
      "cal_shift": 0.0,
-     "price": -250.0,
+     "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -7256,7 +7290,7 @@
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
       "Hit in 66.4% of 20,000 simulated games",
-      "Listed at draftkings at -250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL",
      "game_id": 2026020446
@@ -7297,7 +7331,7 @@
    "chance": 0.18525,
    "miss": 0.81475,
    "fair_price": 440,
-   "book_price": 377,
+   "book_price": 375,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -7319,7 +7353,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-anyx3",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -7373,7 +7407,7 @@
      "prob": 0.6643,
      "prob_raw": 0.6643,
      "cal_shift": 0.0,
-     "price": -250.0,
+     "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -7387,7 +7421,7 @@
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
       "Hit in 66.4% of 20,000 simulated games",
-      "Listed at draftkings at -250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL",
      "game_id": 2026020446
@@ -7460,7 +7494,7 @@
    "chance": 0.13186,
    "miss": 0.86814,
    "fair_price": 658,
-   "book_price": 706,
+   "book_price": 702,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -7482,7 +7516,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-anyx4",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -7570,7 +7604,7 @@
      "prob": 0.6643,
      "prob_raw": 0.6643,
      "cal_shift": 0.0,
-     "price": -250.0,
+     "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -7584,7 +7618,7 @@
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
       "Hit in 66.4% of 20,000 simulated games",
-      "Listed at draftkings at -250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL",
      "game_id": 2026020446
@@ -7657,7 +7691,7 @@
    "chance": 0.04634,
    "miss": 0.95366,
    "fair_price": 2058,
-   "book_price": 2158,
+   "book_price": 2145,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -7680,7 +7714,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-anyx5",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   },
   {
@@ -7773,7 +7807,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-pax2",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T02:30:00Z"
   },
   {
@@ -7793,7 +7827,7 @@
      "prob": 0.6643,
      "prob_raw": 0.6643,
      "cal_shift": 0.0,
-     "price": -250.0,
+     "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -7807,7 +7841,7 @@
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
       "Hit in 66.4% of 20,000 simulated games",
-      "Listed at draftkings at -250 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL",
      "game_id": 2026020446
@@ -7880,7 +7914,7 @@
    "chance": 0.33719,
    "miss": 0.66281,
    "fair_price": 197,
-   "book_price": 223,
+   "book_price": 221,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -7901,7 +7935,7 @@
     "WPG @ UTA"
    ],
    "id": "2026-12-02-pax3",
-   "made_at": "2026-12-02T23:54:13+00:00",
+   "made_at": "2026-12-03T00:01:37+00:00",
    "start_utc": "2026-12-03T01:00:00Z"
   }
  ],
