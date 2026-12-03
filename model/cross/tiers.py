@@ -154,7 +154,7 @@ def cross_line_sets(lines: list[dict], date: str) -> tuple[list[dict], list[str]
                 best[p["game_id"]] = p
         by[sport] = sorted(best.values(), key=lambda p: -p["chance"])
     if not by["NBA"] or not by["NHL"]:
-        missing = " and ".join(s for s in ("NBA", "NHL") if not by[s])
+        missing = " or ".join(s for s in ("NBA", "NHL") if not by[s])
         return [], [f"No NBA + NHL moneyline & spread parlay: it needs a line that clears the bar in each sport, and no {missing} line does tonight."]
     out, notes = [], []
     for k in (1, 2):
