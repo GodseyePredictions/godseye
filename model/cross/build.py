@@ -6,7 +6,12 @@ A cross-sport slip joins slips that each sport's own algorithm has already issue
 Nothing here rates a leg or a game, and no sport's code is imported:
 
   - cross-sport multi-SGP: each sport's highest-chance core slip (its best 4-leg) joined, two sports and then three;
-  - cross-sport moneyline: each sport's highest-chance moneyline pick joined (a pick has already cleared its sport's bar).
+  - cross-sport moneyline: each sport's highest-chance moneyline pick joined (a pick has already cleared its sport's bar);
+  - cross-sport lotto (owner, 3 December 2026: "a Lotto Parlay - NFL ATDs tonight + NHL goal scorers for tonight"): the NFL
+    game's anytime TD double joined with the NHL's most likely anytime scorer double. One a day, labelled a lotto: it is
+    the one cross-sport slip issued under the 5% bar, and the one that may carry a part its sport filled on request.
+    It is built on request only: `CROSS_LOTTO=1 python3 -m cross.build` asks for it, and once it is issued every later
+    run keeps it up to date until it locks, whichever session runs the builder.
 
 Games in different sports do not affect each other, so the joined chance is each part's own chance multiplied: the same
 rule the NHL multi-game slips and the NFL combos use inside a sport. The price shown is the parts' listed prices
@@ -18,6 +23,7 @@ later runs keep it as issued. No slip under the 5% bar is issued (platform rule)
 timestamp, in the private ledger; results are never written to the site file.
 """
 import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -149,12 +155,10 @@ def nfl_parts(today: dict) -> list[dict]:
     """Each game's 4-leg SGP pick, from model/output/nfl_today.json. The NFL algorithm issues no moneyline pick."""
     out = []
     for g in today.get("games", []):
-        m = re.search(r"(\d+):(\d+) (am|pm)", g.get("kickoff", ""))
-        if not m or not g.get("day"):
+        start = _nfl_start(g)
+        if not start:
             continue
-        hour = int(m.group(1)) % 12 + (12 if m.group(3) == "pm" else 0)
-        start = datetime.fromisoformat(g["day"]).replace(hour=hour, minute=int(m.group(2)), tzinfo=ET)
-        pick = next((s for s in g.get("sgps", []) if s["title"] == "4-leg SGP" and s.get("pick")), None)
+        pick = next((s for s in g.get("sgps", []) if s["title"] == "4-leg SGP" and s.get("pick") and not s.get("relaxed")), None)
         if pick:
             legs = []
             for l in pick["legs"]:
@@ -163,6 +167,74 @@ def nfl_parts(today: dict) -> list[dict]:
             out.append(_part("NFL", g["game"], g["game_id"], start, "core", f"{g['game_id']}-sgp4", "4-leg SGP", pick["p"],
                              pick.get("listedMultiplied"), legs))
     return out
+
+
+def _nfl_start(g: dict) -> datetime | None:
+    m = re.search(r"(\d+):(\d+) (am|pm)", g.get("kickoff", ""))
+    if not m or not g.get("day"):
+        return None
+    hour = int(m.group(1)) % 12 + (12 if m.group(3) == "pm" else 0)
+    return datetime.fromisoformat(g["day"]).replace(hour=hour, minute=int(m.group(2)), tzinfo=ET)
+
+
+def nfl_td_parts(today: dict) -> list[dict]:
+    """Each game's anytime TD double (scripts/nfl-today.ts), for the cross-sport lotto. `filled` and `note` say when the
+    double was filled on request: a scorer on it does not clear the NFL engine's matchup rule."""
+    out = []
+    for g in today.get("games", []):
+        start, s = _nfl_start(g), (g.get("atd") or {}).get("double")
+        if not start or not s:
+            continue
+        legs = []
+        for l in s["legs"]:
+            price, book = _listed(l.get("listed", ""))
+            legs.append({"label": l["text"], "p": round(float(l["p"]), 4), "price": price, "book": book})
+        part = _part("NFL", g["game"], g["game_id"], start, "td2", f"{g['game_id']}-td2", "Anytime TD double", s["p"], s.get("listedMultiplied"), legs)
+        out.append({**part, "filled": bool(s.get("relaxed")), "note": s.get("note") or ""})
+    return out
+
+
+def nhl_scorer_parts(site: dict) -> list[dict]:
+    """The NHL's anytime goal scorer doubles across the night's games (kinds sc2-…, model/nhl tickets.scorer_props)."""
+    out = []
+    for t in site.get("multi", []):
+        if not str(t.get("kind", "")).startswith("sc2-"):
+            continue
+        legs = [{"label": l["label"], "p": round(float(l["prob"]), 4), "price": l.get("price"), "book": _book(l.get("book"))} for l in t["legs"]]
+        early = bool(t.get("includes_early")) or bool(site.get("early"))
+        out.append(_part("NHL", "tonight's games", t.get("id", t["kind"]), _utc(t["start_utc"]), "sc2", t.get("id", t["kind"]), "Anytime scorer double",
+                         t["chance"], t.get("book_price"), legs, early=early))
+    return out
+
+
+def lotto(sources: dict, now: datetime, settings: dict = SETTINGS) -> tuple[dict | None, list[str]]:
+    """The day's one cross-sport lotto: the NFL game's anytime TD double and the NHL's most likely anytime scorer double,
+    joined. (slip or None, notes). With no NFL game inside the window there is no lotto and nothing is said."""
+    def read(key):
+        p = Path(sources.get(key, ""))
+        return json.loads(p.read_text()) if sources.get(key) and p.exists() else {}
+    live = lambda ps: [p for p in ps if now < _utc(p["start_utc"]) <= now + timedelta(hours=settings["window_hours"])]  # noqa: E731
+    today = read("NFL")
+    games_on = [g for g in today.get("games", []) if (st := _nfl_start(g)) and now < st.astimezone(timezone.utc) <= now + timedelta(hours=settings["window_hours"])]
+    if not games_on:
+        return None, []
+    tds, scorers = live(nfl_td_parts(today)), live(nhl_scorer_parts(read("NHL")))
+    if not tds or not scorers:
+        missing = "the NFL game has no anytime TD double" if not tds else "the NHL has no anytime scorer double that has not started"
+        return None, [f"No cross-sport lotto: it joins the NFL game's anytime TD double with the NHL's most likely anytime scorer double, and {missing}."]
+    td, sc = max(tds, key=lambda p: p["chance"]), max(scorers, key=lambda p: p["chance"])
+    s = _slip("lotto", "Cross-sport lotto · NFL + NHL", [td, sc],
+              "the NFL game's anytime TD double and the NHL's most likely anytime scorer double, joined; chosen by the algorithms' chance alone")
+    s["lotto"] = True
+    s["note"] = " ".join(x for x in ["The day's one cross-sport lotto: a longshot on purpose, and the one slip on this page under 5%.",
+                                     f"NFL part: {td['note']}" if td.get("filled") and td.get("note") else ""] if x)
+    return s, []
+
+
+def lotto_asked(ledger: dict, now: datetime) -> bool:
+    """The cross-sport lotto is built on request (owner, 3 December 2026), not on every NFL day. CROSS_LOTTO=1 asks for it;
+    a lotto already issued that has not locked keeps being rebuilt, so another session's run does not withdraw it."""
+    return os.environ.get("CROSS_LOTTO") == "1" or any(s.get("kind") == "lotto" and _utc(s["start_utc"]) > now for s in ledger.get("slips", []))
 
 
 READERS = {"NBA": nba_parts, "NHL": nhl_parts, "NFL": nfl_parts}
@@ -239,7 +311,7 @@ def merge_locked(new: dict, ledger: dict, now: datetime, settings: dict = SETTIN
     ledger["slips"] = locked + [{**s, "made_at": made} for s in fresh]
     ledger["note"] = "private: every cross-sport slip issued, with the time it was made; never shown on the site"
     return {"made_at": made, "slips": sorted([{**s, "locked": True} for s in shown] + [{**s, "made_at": made} for s in fresh],
-                                             key=lambda s: (s["kind"] != "sgp", len(s["sports"]))),
+                                             key=lambda s: (s["kind"] == "lotto", s["kind"] != "sgp", len(s["sports"]))),
             "notes": new["notes"]}
 
 
@@ -311,6 +383,8 @@ def run(now: datetime | None = None, sources: dict = SOURCES, site: Path = SITE,
     now = now or datetime.now(timezone.utc)
     ledger = json.loads(ledger_path.read_text()) if ledger_path.exists() else {"slips": []}
     base = build(read_parts(sources), now)
+    lot, lot_notes = lotto(sources, now) if lotto_asked(ledger, now) else (None, [])
+    base = {"slips": base["slips"] + ([lot] if lot else []), "notes": base["notes"] + lot_notes}
     extra = parlays(now, sources) if all(Path(sources[k]).exists() for k in ("NBA", "NHL")) else {"slips": [], "notes": []}
     out = merge_locked({"slips": base["slips"] + extra["slips"], "notes": base["notes"] + extra["notes"]}, ledger, now)
     out["algo"], out["cross_lines_notes"] = extra.get("algo", {}), extra.get("cross_lines_notes", [])

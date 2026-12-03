@@ -4,8 +4,12 @@
 
 ESPN lists each DraftKings milestone rung a player has (receptions, receiving, rushing and passing yards, anytime touchdown) but, for the
 NFL, carries no price. So a rung read here confirms only that DraftKings lists it: every leg built from these files says
-"price: check your app", and nothing shows a price. Over/under markets (total receptions, pass attempts) are not read,
-because ESPN does not say which side a line belongs to; receptions come from DraftKings' milestone ladder when it posts one.
+"price: check your app", and nothing shows a price. Over/under markets ("Total Receptions", "Total Passing Attempts") are not
+read, because ESPN does not say which side a line belongs to; receptions come from DraftKings' milestone ladder when it posts one.
+
+Quarterback props (owner, 3 December 2026: "include QB props"): DraftKings also posts milestone ladders for passing touchdowns
+and pass attempts, and for rushing attempts. The algorithm rates all three (pass_td, pass_att, carries), so they are read too. A
+rung is used only when the algorithm rates that exact rung (pass attempts are listed in twos, rated in fives: 30+ and 40+ match).
 
 The file keeps the shape scripts/nfl-listings.ts writes (player, market, k, prices), with empty prices and priced: false.
 """
@@ -20,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
 CORE = "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl"
 MARKETS = {"Receiving Yards Milestones": "rec_yds", "Rushing Yards Milestones": "rush_yds", "Passing Yards Milestones": "pass_yds",
-           "Receptions Milestones": "rec", "Anytime Touchdown Scorer": "atd"}
+           "Receptions Milestones": "rec", "Anytime Touchdown Scorer": "atd",
+           "Passing Touchdown Milestones": "pass_td", "Passing Attempts Milestones": "pass_att", "Rushing Attempts Milestones": "carries"}
 ESPN_TO_NFLVERSE = {"WSH": "WAS", "LAR": "LA"}
 
 

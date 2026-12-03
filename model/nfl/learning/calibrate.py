@@ -66,8 +66,8 @@ def graded_legs(ledger: dict, before: str | None = None) -> list[dict]:
         if not s.get("graded") or (before and (s.get("graded_at") or "") >= before):
             continue
         for l in s["legs"]:
-            if l.get("result") not in ("won", "lost"):
-                continue
+            if l.get("result") not in ("won", "lost") or l.get("fill"):
+                continue                   # a fill leg went on against the matchup rule, on request: not a leg the builder chose
             p = l.get("p_raw", l.get("p"))
             if p is None:
                 continue

@@ -196,3 +196,32 @@ def test_the_committed_correction_matches_the_committed_ledger():
     assert doc["settings"] == calibrate.SETTINGS
     assert doc["current"] == calibrate.fit(L)
     assert all(abs(v["shift"]) <= calibrate.SETTINGS["max_shift"] and v["samples"] >= calibrate.SETTINGS["min_samples"] for v in doc["current"].values())
+
+
+# ---- sizes asked for by name (owner, 3 December 2026): longer TD parlays, carry-over slips, legs filled on request
+def test_longer_td_parlays_and_carry_over_slips_are_recorded_and_a_fill_leg_is_marked():
+    today = {"games": [{"game": "AAA @ BBB", "game_id": "2026_13_AAA_BBB", "sgps": [], "lotto": None,
+                        "hybrids": [{"title": "4-leg SGP + 2 anytime TDs", "kind": "sgp_atd2", "pick": True, "p": 0.05, "relaxed": True,
+                                     "legs": [{"text": "Back One anytime TD", "p": 0.4, "fill": True}, {"text": "Catcher Two anytime TD", "p": 0.3},
+                                              {"text": "Catcher Two 3+ receptions", "p": 0.8}]}],
+                        "atd": {"double": None, "more": [{"title": "Anytime TD triple", "pick": True, "p": 0.03, "relaxed": True,
+                                                          "legs": [{"text": "Back One anytime TD", "p": 0.4, "fill": True}, {"text": "Catcher Two anytime TD", "p": 0.3},
+                                                                   {"text": "Third Man anytime TD", "p": 0.25}]}]}}]}
+    # a carry-over leg names its game: the later game is not one of today's
+    carry = {"slips": [{"title": "Carry-over TD double", "carry": True, "pick": True, "p": 0.16,
+                        "legs": [{"text": "Catcher Two anytime TD", "p": 0.3, "game": "AAA @ BBB · Thu 8:15 pm ET", "game_id": "2026_13_AAA_BBB"},
+                                 {"text": "Sunday Back anytime TD", "p": 0.7, "game": "EEE @ FFF · Sun 1:00 pm ET", "game_id": "2026_13_EEE_FFF"}]}]}
+    slips = ledger.issued(today, [{}, carry])
+    assert [(s["kind"], s["title"]) for s in slips] == [("sgp_atd2", "4-leg SGP + 2 anytime TDs"), ("atd", "Anytime TD triple"), ("atd_carry", "Carry-over TD double")]
+    assert slips[0]["relaxed"] and slips[1]["relaxed"] and "relaxed" not in slips[2]
+    assert slips[0]["legs"][0]["fill"] is True and "fill" not in slips[0]["legs"][1]
+    assert slips[2]["games"] == ["2026_13_AAA_BBB", "2026_13_EEE_FFF"]
+
+
+def test_a_fill_leg_is_graded_but_is_not_a_sample_for_the_fit():
+    fill = {**_leg("Back One", "atd", False, p=0.4), "fill": True}
+    L = {"slips": [_slip(13, [fill, _leg("Catcher Two", "atd", True, p=0.3)])]}
+    assert [l["player"] for l in calibrate.graded_legs(L)] == ["Catcher Two"]
+    # the same leg on a standing-rule slip is a sample as usual
+    L["slips"].append(_slip(13, [_leg("Back One", "atd", False, p=0.4)]))
+    assert sorted(l["player"] for l in calibrate.graded_legs(L)) == ["Back One", "Catcher Two"]

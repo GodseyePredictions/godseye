@@ -14,6 +14,8 @@ export type Part = {
 export type CrossSlip = {
   id: string; kind: string; title: string; lotto?: boolean; date: string; sports: string[]; chance: number; miss: number; book_price: number | null;
   start_utc: string; how_chosen: string; locked?: boolean; made_at?: string; parts: Part[]; scope?: string; tier?: number; sport?: string; legs_n?: number;
+  /** Said under the slip: for the lotto, that it is one, and what its NFL part relaxed when that part was filled on request. */
+  note?: string;
 };
 /** One sport's tiered Algo Picks (model/cross/tiers.py): the tip windows, each set's games and why a tier has no pick. */
 export type AlgoMeta = {
@@ -65,7 +67,8 @@ export function CrossCard({ s, title }: { s: CrossSlip; title?: string }) {
             ? "Carries an NHL part. NHL slips are test slips: the NHL model has not yet been checked against closing lines, and no stake is suggested."
             : undefined
       }
-      note={s.locked ? "Locked: its first game has started, so it stays as it was issued." : undefined}
+      badge={s.lotto ? "Lotto" : undefined}
+      note={[s.note, s.locked ? "Locked: its first game has started, so it stays as it was issued." : ""].filter(Boolean).join(" ") || undefined}
     />
   );
 }
@@ -140,7 +143,7 @@ export default function CrossApp() {
           <li>Parts are chosen by the algorithms&apos; chance alone. Odds never choose a part; the prices only say what it pays.</li>
           <li>Only games that have not started are used. A slip locks at its first start and stays as issued.</li>
           <li>The price shown is each part&apos;s listed prices multiplied. Each sport prices its legs at its own book, so check the combined price at yours.</li>
-          <li>No parlay under 5% is issued, except one labelled lotto in each sport.</li>
+          <li>No parlay under 5% is issued, except one labelled lotto in each sport and, on an NFL night, the one cross-sport lotto below.</li>
           <li>Moneyline and spread legs clear their sport&apos;s own bar: NHL 70% (a plus puck line 80%) with both starting goalies confirmed, NBA 75%.</li>
         </ul>
       </section>
@@ -172,6 +175,14 @@ export default function CrossApp() {
         kind="ml"
         empty="No cross-sport moneyline slip right now."
       />
+      {(X.slips.some((s) => s.kind === "lotto") || X.notes.some((n) => n.startsWith("No cross-sport lotto"))) && (
+        <Group
+          title="Cross-sport lotto"
+          sub="Tonight's NFL anytime touchdown double joined with the NHL's most likely anytime goal scorer double. A longshot on purpose: one a day, and the only slip on this page under 5%."
+          match={(s) => s.kind === "lotto"}
+          empty={X.notes.find((n) => n.startsWith("No cross-sport lotto")) ?? "No cross-sport lotto right now."}
+        />
+      )}
       <footer className="foot">
         For adults of legal betting age in their province. Model output is information, not a promise: most bettors lose over time. If
         gambling is causing you harm, free and confidential help is available in every province:{" "}

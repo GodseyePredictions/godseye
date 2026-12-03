@@ -35,6 +35,17 @@ D = team_defense(season, week)
 n = len(D)
 tag = lambda r: "stingy" if r <= 8 else "soft" if r >= n - 7 else "average"  # noqa: E731
 
+
+def nth(r) -> str:
+    """1 -> 1st, 2 -> 2nd, 11 -> 11th, 22 -> 22nd."""
+    r = int(r)
+    return f"{r}{'th' if 10 <= r % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(r % 10, 'th')}"
+
+
+def fewest(r) -> str:
+    return "the fewest" if int(r) == 1 else "the most" if int(r) == n else f"{nth(r)} fewest"
+
+
 g0 = W.iloc[0]
 outdoor = str(g0.get("roof_type", "")) in ("outdoors", "open")
 # NFL_WX=rain (or snow): the owner's own read of the weather for this run, when the forecast feed lags the sky
@@ -50,10 +61,10 @@ if forced in ("rain", "snow"):
 out = {"game_id": gid, "weather": weather, "made_by": "scripts/nfl-matchups.py from attd/atd_versions.py", "strong": STRONG, "weak": WEAK, "players": {}, "defences": {}}
 for t in W.opp.unique():
     r = D.loc[t]
-    out["defences"][t] = {"run": f"{tag(r.r_rb_rush)} against the run ({int(r.r_rb_rush)}th fewest rush yds to backs of {n})",
-                          "wr": f"{tag(r.r_wr_yds)} against receivers ({int(r.r_wr_yds)}th of {n})",
-                          "te": f"{tag(r.r_te_yds)} against tight ends ({int(r.r_te_yds)}th of {n})",
-                          "td": {pos: {"tag": tag(rank), "text": f"{tag(rank)} in the red zone against {what} ({val:.2f} a game, {int(rank)}th fewest of {n})"}
+    out["defences"][t] = {"run": f"{tag(r.r_rb_rush)} against the run ({fewest(r.r_rb_rush)} rush yds to backs of {n})",
+                          "wr": f"{tag(r.r_wr_yds)} against receivers ({nth(r.r_wr_yds)} of {n})",
+                          "te": f"{tag(r.r_te_yds)} against tight ends ({nth(r.r_te_yds)} of {n})",
+                          "td": {pos: {"tag": tag(rank), "text": f"{tag(rank)} in the red zone against {what} ({val:.2f} a game, {fewest(rank)} of {n})"}
                                  for pos, rank, val, what in (("RB", r.r_rb_rushtd, r.rb_rushtd, "backs' rushing TDs"), ("WR", r.r_wr_td, r.wr_td, "receivers' TDs"),
                                                               ("TE", r.r_te_td, r.te_td, "tight ends' TDs"), ("QB", r.r_qb_rushtd, r.qb_rushtd, "quarterback rushing TDs"))}}
 pc = W[W.pos_group.isin(["WR", "TE"])].sort_values("p_attd", ascending=False)
