@@ -14,6 +14,7 @@ from .script_sgp import build_script_sgps
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs"
 ATD_SIZES = (4, 6, 8, 10)
+LEAD_SHARE = 0.5          # a lead back: half his team's carries or more in a game
 MASTER_SIZES = (4, 6, 8)
 
 
@@ -160,16 +161,31 @@ def atd_parlay_pool(W: pd.DataFrame, bq: dict):
     m = (ok.pos_group == "RB") & (ok.carries_e3.fillna(0) < 7)
     held += [(r["name"], r.team, f"unproven workload ({r.carries_e3:.1f} carries a game recently)") for _, r in ok[m & (ok.p_attd >= 0.2)].iterrows()]
     ok = ok[~m]
-    # displaced back: a teammate RB is in his first two games back and out-carried him last game
+    # displaced back: a teammate RB is in his first two games back from an absence (`returning`).
+    #   - He has played one game back: his carry share and a teammate's are from the same game, and a teammate he
+    #     out-carried in it is displaced.
+    #   - He has not played yet (first game back): his last game is from before the absence, so the two shares are
+    #     from different games and cannot be compared. He displaces his teammates only when he was the lead back then
+    #     (LEAD_SHARE of the team's carries or more): what they carried since, they carried in his absence.
+    # (3 December 2026, KC @ LA: the old comparison held Kyren Williams on Ronnie Rivers's share from three weeks
+    # earlier, though Rivers had not played since, and missed Emmett Johnson with Kenneth Walker III back.)
     if {"returning", "sh_carries_lag1"} <= set(W.columns):
-        ret = W[(W.pos_group == "RB") & W.returning.fillna(False).astype(bool)]
+        ret = W[(W.pos_group == "RB") & W.returning.fillna(False).astype(bool)].copy()
+        ret["_first"] = ret.games_back.fillna(1) < 1 if "games_back" in ret.columns else False
+        ret = ret[~ret._first | (ret.sh_carries_lag1.fillna(0) >= LEAD_SHARE)]
         top = ret.sort_values("sh_carries_lag1", ascending=False).drop_duplicates("team").set_index("team")
         keep = {n.lower() for n in override_names()}       # owner's read in data/ticket_overrides.txt lifts this hold
+        first = ok.team.map(top._first).fillna(False).astype(bool)
         m = (ok.pos_group == "RB") & ok.team.isin(top.index) & \
-            (ok.sh_carries_lag1.fillna(0) < ok.team.map(top.sh_carries_lag1).fillna(0)) & \
+            (first | (ok.sh_carries_lag1.fillna(0) < ok.team.map(top.sh_carries_lag1).fillna(0))) & \
             ~ok.name.str.lower().isin(keep)
-        held += [(r["name"], r.team, f"displaced: {top.loc[r.team, 'name']} is back and out-carried him last game")
-                 for _, r in ok[m & (ok.p_attd >= 0.2)].iterrows()]
+
+        def why(r):
+            t = top.loc[r.team]
+            if t._first:
+                return f"displaced: {t['name']} is back (he had {t.sh_carries_lag1:.0%} of the carries in his last game before the absence)"
+            return f"displaced: {t['name']} is back and out-carried him last game"
+        held += [(r["name"], r.team, why(r)) for _, r in ok[m & (ok.p_attd >= 0.2)].iterrows()]
         ok = ok[~m]
     return ok.sort_values("p_attd", ascending=False), held
 
