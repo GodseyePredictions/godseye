@@ -1,6 +1,6 @@
 {
  "date": "2026-12-02",
- "made_at": "2026-12-03T00:21:47+00:00",
+ "made_at": "2026-12-03T00:46:29+00:00",
  "status": "gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop",
  "preview": false,
  "early": false,
@@ -968,11 +968,10 @@
    "start_utc": "2026-12-03T01:00:00Z",
    "venue": "Enterprise Center",
    "paper": false,
-   "early": true,
+   "early": false,
    "made_after_start": false,
    "notes": [
-    "PIT lines are stale: legs that depend on it are re-run once it is confirmed",
-    "no 8-leg slip: 13 floor rungs passed the gates, or no combination reached the 6% joint floor"
+    "no 8-leg slip: 15 floor rungs passed the gates, or no combination reached the 6% joint floor"
    ],
    "prop_prices": true,
    "goalies": {
@@ -989,7 +988,7 @@
    },
    "lines_ok": {
     "STL": true,
-    "PIT": false
+    "PIT": true
    },
    "referees": [
     "Jordan Samuels-Thomas",
@@ -998,23 +997,23 @@
    "sim": {
     "home": "STL",
     "away": "PIT",
-    "home_goals": 3.44,
-    "away_goals": 3.284,
-    "total": 6.724,
-    "home_win": 0.5232,
-    "overtime": 0.2255,
-    "shootout": 0.0721,
-    "home_sog": 26.48,
-    "away_sog": 30.72,
-    "empty_net_goals": 0.368,
-    "blowout_prob": 0.1993,
+    "home_goals": 3.505,
+    "away_goals": 3.155,
+    "total": 6.66,
+    "home_win": 0.5531,
+    "overtime": 0.2208,
+    "shootout": 0.0703,
+    "home_sog": 26.43,
+    "away_sog": 30.84,
+    "empty_net_goals": 0.369,
+    "blowout_prob": 0.1972,
     "favourite": "STL",
-    "favourite_blowout_prob": 0.1074,
+    "favourite_blowout_prob": 0.1203,
     "blowout_flag": false
    },
    "expected": {
     "STL": {
-     "goals": 3.173,
+     "goals": 3.252,
      "sog": 26.3,
      "pp_min": 3.04,
      "steps": [
@@ -1047,13 +1046,13 @@
        "factor": 1.01
       },
       {
-       "what": "out: Pavel Buchnevich, Ross Johnston",
-       "factor": 0.9701
+       "what": "out: Ross Johnston",
+       "factor": 0.9942
       }
      ]
     },
     "PIT": {
-     "goals": 3.038,
+     "goals": 2.906,
      "sog": 30.4,
      "pp_min": 3.5,
      "steps": [
@@ -1088,6 +1087,10 @@
       {
        "what": "1 time zones since last game",
        "factor": 0.996
+      },
+      {
+       "what": "out: Egor Chinakhov, Justin Brazeau, Avery Hayes, Declan Carlile",
+       "factor": 0.9568
       }
      ]
     }
@@ -1095,54 +1098,54 @@
    "fair": {
     "moneyline": {
      "STL": {
-      "prob": 0.5232,
-      "fair_price": -110
+      "prob": 0.5531,
+      "fair_price": -124
      },
      "PIT": {
-      "prob": 0.4768,
-      "fair_price": 110
+      "prob": 0.4469,
+      "fair_price": 124
      }
     },
     "puck_line": {
      "STL -1.5": {
-      "prob": 0.3287,
-      "fair_price": 204
+      "prob": 0.3523,
+      "fair_price": 184
      },
      "PIT +1.5": {
-      "prob": 0.6713,
-      "fair_price": -204
+      "prob": 0.6477,
+      "fair_price": -184
      },
      "PIT -1.5": {
-      "prob": 0.2873,
-      "fair_price": 248
+      "prob": 0.2616,
+      "fair_price": 282
      },
      "STL +1.5": {
-      "prob": 0.7127,
-      "fair_price": -248
+      "prob": 0.7385,
+      "fair_price": -282
      }
     },
     "totals": {
      "over 5.5": {
-      "prob": 0.6376,
-      "fair_price": -176
+      "prob": 0.6281,
+      "fair_price": -169
      },
      "over 6.5": {
-      "prob": 0.5389,
-      "fair_price": -117
+      "prob": 0.5263,
+      "fair_price": -111
      }
     },
     "regulation": {
      "STL": {
-      "prob": 0.4091,
-      "fair_price": 144
+      "prob": 0.4405,
+      "fair_price": 127
      },
      "draw": {
-      "prob": 0.2255,
-      "fair_price": 344
+      "prob": 0.2208,
+      "fair_price": 353
      },
      "PIT": {
-      "prob": 0.3654,
-      "fair_price": 174
+      "prob": 0.3387,
+      "fair_price": 195
      }
     }
    },
@@ -1152,11 +1155,11 @@
      "market": "total",
      "side": "over",
      "line": 6.5,
-     "price": -106.0,
-     "model_prob": 0.5389,
-     "implied_prob": 0.4913,
-     "edge": 0.0475,
-     "tier": "play"
+     "price": -108.0,
+     "model_prob": 0.5263,
+     "implied_prob": 0.4957,
+     "edge": 0.0307,
+     "tier": "lean"
     },
     {
      "book": "draftkings",
@@ -1164,64 +1167,9 @@
      "side": "PIT",
      "line": 0.0,
      "price": 120.0,
-     "model_prob": 0.4768,
+     "model_prob": 0.4469,
      "implied_prob": 0.4365,
-     "edge": 0.0403,
-     "tier": "play"
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "PIT",
-     "line": 0.0,
-     "price": 115.0,
-     "model_prob": 0.4768,
-     "implied_prob": 0.4451,
-     "edge": 0.0317,
-     "tier": "lean"
-    },
-    {
-     "book": "draftkings",
-     "market": "spread",
-     "side": "PIT",
-     "line": 1.5,
-     "price": -205.0,
-     "model_prob": 0.6713,
-     "implied_prob": 0.6447,
-     "edge": 0.0265,
-     "tier": "lean"
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "PIT",
-     "line": 0.0,
-     "price": 175.0,
-     "model_prob": 0.3654,
-     "implied_prob": 0.3391,
-     "edge": 0.0264,
-     "tier": "lean"
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "PIT",
-     "line": 1.5,
-     "price": -220.0,
-     "model_prob": 0.6713,
-     "implied_prob": 0.6549,
-     "edge": 0.0164,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "draw",
-     "line": 0.0,
-     "price": 330.0,
-     "model_prob": 0.2255,
-     "implied_prob": 0.2169,
-     "edge": 0.0086,
+     "edge": 0.0104,
      "tier": null
     },
     {
@@ -1230,9 +1178,53 @@
      "side": "STL",
      "line": -1.5,
      "price": 176.0,
-     "model_prob": 0.3287,
+     "model_prob": 0.3523,
      "implied_prob": 0.3451,
-     "edge": -0.0164,
+     "edge": 0.0072,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "PIT",
+     "line": 0.0,
+     "price": 116.0,
+     "model_prob": 0.4469,
+     "implied_prob": 0.4425,
+     "edge": 0.0044,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "PIT",
+     "line": 0.0,
+     "price": 180.0,
+     "model_prob": 0.3387,
+     "implied_prob": 0.3351,
+     "edge": 0.0036,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "spread",
+     "side": "PIT",
+     "line": 1.5,
+     "price": -205.0,
+     "model_prob": 0.6477,
+     "implied_prob": 0.6447,
+     "edge": 0.003,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "draw",
+     "line": 0.0,
+     "price": 330.0,
+     "model_prob": 0.2208,
+     "implied_prob": 0.2182,
+     "edge": 0.0027,
      "tier": null
     },
     {
@@ -1241,9 +1233,9 @@
      "side": "STL",
      "line": -1.5,
      "price": 170.0,
-     "model_prob": 0.3287,
+     "model_prob": 0.3523,
      "implied_prob": 0.3553,
-     "edge": -0.0265,
+     "edge": -0.003,
      "tier": null
     },
     {
@@ -1251,10 +1243,10 @@
      "market": "ml",
      "side": "STL",
      "line": 0.0,
-     "price": -138.0,
-     "model_prob": 0.5232,
-     "implied_prob": 0.5549,
-     "edge": -0.0317,
+     "price": -140.0,
+     "model_prob": 0.5531,
+     "implied_prob": 0.5575,
+     "edge": -0.0044,
      "tier": null
     },
     {
@@ -1263,9 +1255,20 @@
      "side": "STL",
      "line": 0.0,
      "price": 110.0,
-     "model_prob": 0.4091,
-     "implied_prob": 0.444,
-     "edge": -0.0349,
+     "model_prob": 0.4405,
+     "implied_prob": 0.4468,
+     "edge": -0.0063,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "PIT",
+     "line": 1.5,
+     "price": -220.0,
+     "model_prob": 0.6477,
+     "implied_prob": 0.6549,
+     "edge": -0.0072,
      "tier": null
     },
     {
@@ -1274,9 +1277,9 @@
      "side": "STL",
      "line": 0.0,
      "price": -142.0,
-     "model_prob": 0.5232,
+     "model_prob": 0.5531,
      "implied_prob": 0.5635,
-     "edge": -0.0403,
+     "edge": -0.0104,
      "tier": null
     },
     {
@@ -1284,30 +1287,30 @@
      "market": "total",
      "side": "under",
      "line": 6.5,
-     "price": -114.0,
-     "model_prob": 0.4612,
-     "implied_prob": 0.5087,
-     "edge": -0.0475,
+     "price": -112.0,
+     "model_prob": 0.4737,
+     "implied_prob": 0.5043,
+     "edge": -0.0307,
      "tier": null
     }
    ],
    "saves": {
     "STL": {
      "name": "Joel Hofer",
-     "expected": 27.31,
-     "pull_prob": 0.0411
+     "expected": 27.61,
+     "pull_prob": 0.0333
     },
     "PIT": {
      "name": "Arturs Silovs",
-     "expected": 22.93,
-     "pull_prob": 0.0486
+     "expected": 22.78,
+     "pull_prob": 0.0536
     }
    },
    "moneyline": {
     "side": "STL",
-    "p": 0.5232,
-    "p_raw": 0.5232,
-    "price": -138.0,
+    "p": 0.5531,
+    "p_raw": 0.5531,
+    "price": -140.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -1317,10 +1320,10 @@
      "id": "2026-12-02-PIT-STL-sgp4",
      "kind": "sgp4",
      "title": "4-leg slip",
-     "chance": 0.592,
-     "miss": 0.408,
-     "book_price": -156,
-     "lift": 1.029,
+     "chance": 0.5379,
+     "miss": 0.4621,
+     "book_price": -137,
+     "lift": 1.015,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -1328,45 +1331,24 @@
      "kelly_stake": null,
      "legs": [
       {
-       "label": "Sidney Crosby 1+ shots on goal",
-       "market": "sog",
-       "team": "PIT",
-       "prob": 0.8912,
-       "price": -900.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 2.46 shots on goal in 19.9 minutes: 16.8 even strength, 3.1 power play, 0.0 penalty kill (lines not posted)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.4 at even strength, 9.2 on the power play, 3.4 shorthanded (27 games this season, shrunk toward his position's rate)",
-        "Adjustments: STL shots allowed index x1.11; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 3, 0, 2, 4, 1, 2, 0, 7, 2)",
-        "Script: PIT project for 30.7 shots on goal against STL",
-        "Hit in 90.5% of 20,000 simulated games",
-        "Calibrated from graded legs: 90.5% raw reads 89.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
-       ],
-       "game": "PIT @ STL"
-      },
-      {
        "label": "Ben Kindel 1+ shots on goal",
        "market": "sog",
        "team": "PIT",
-       "prob": 0.8823,
+       "prob": 0.889,
        "price": -750.0,
        "book": "draftkings",
-       "matchup": "neutral",
+       "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 2.37 shots on goal in 18.3 minutes: 14.4 even strength, 2.3 power play, 1.6 penalty kill (lines not posted)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
+        "Projected 2.43 shots on goal in 18.0 minutes: 14.4 even strength, 2.0 power play, PP2, 1.6 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
         "His rates per 60 minutes: 7.2 at even strength, 11.0 on the power play, 3.6 shorthanded (24 games this season, shrunk toward his position's rate)",
-        "Adjustments: STL shots allowed index x1.11; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+        "Adjustments: STL shots allowed index x1.11; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: pp2: 38% of 273s team PP, plus part of his surplus",
         "Reached 1+ in 9 of his last 10 games (most recent first: 2, 4, 5, 4, 1, 1, 3, 0, 2, 1)",
-        "Script: PIT project for 30.7 shots on goal against STL",
-        "Hit in 89.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.8% raw reads 88.2% (this market's graded legs hit under the model's call)",
+        "Script: PIT project for 30.8 shots on goal against STL",
+        "Hit in 90.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 90.4% raw reads 88.9% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL"
@@ -1375,43 +1357,68 @@
        "label": "Mason McTavish 1+ shots on goal",
        "market": "sog",
        "team": "STL",
-       "prob": 0.8559,
+       "prob": 0.8546,
        "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.06 shots on goal in 15.4 minutes: 13.0 even strength, 2.3 power play, PP1, 0.0 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "Projected 2.07 shots on goal in 16.1 minutes: 13.4 even strength, 2.6 power play, PP1, 0.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
         "His rates per 60 minutes: 7.0 at even strength, 10.2 on the power play, 3.7 shorthanded (27 games this season, shrunk toward his position's rate)",
-        "Adjustments: PIT shots allowed index x1.01; STL rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
-        "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 139s until lines are confirmed",
+        "Adjustments: PIT shots allowed index x1.01; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: f2 tonight, usually f3 minutes: +25s EV, pp1: 62% of 255s team PP",
         "Reached 1+ in 8 of his last 10 games (most recent first: 1, 1, 3, 0, 1, 1, 0, 1, 4, 1)",
-        "Script: STL project for 26.5 shots on goal against PIT",
-        "Hit in 87.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 87.4% raw reads 85.6% (this market's graded legs hit under the model's call)",
+        "Script: STL project for 26.4 shots on goal against PIT; when it trails after two periods it shoots +1% against its average",
+        "Hit in 87.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.3% raw reads 85.5% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL"
       },
       {
-       "label": "Joel Hofer 20+ saves",
-       "market": "saves",
+       "label": "Tommy Novak 1+ shots on goal",
+       "market": "sog",
+       "team": "PIT",
+       "prob": 0.8545,
+       "price": -650.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.08 shots on goal in 16.1 minutes: 14.1 even strength, 2.0 power play, PP2, 0.0 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+        "His rates per 60 minutes: 6.4 at even strength, 9.8 on the power play, 3.5 shorthanded (27 games this season, shrunk toward his position's rate)",
+        "Adjustments: STL shots allowed index x1.11; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: pp2: 38% of 273s team PP, plus part of his surplus",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 4, 1, 2, 0, 2, 3, 1, 2, 3)",
+        "Script: PIT project for 30.8 shots on goal against STL",
+        "Hit in 87.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.3% raw reads 85.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ STL"
+      },
+      {
+       "label": "Jake Neighbours 1+ shots on goal",
+       "market": "sog",
        "team": "STL",
-       "prob": 0.8548,
-       "price": -575.0,
+       "prob": 0.8165,
+       "price": -525.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 27.3 saves: PIT project for 30.7 shots on goal and 3.04 goals before empty net and overtime",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
-        "PIT shot volume: 27.1 at even strength, 3.0 on 3.5 projected power-play minutes",
-        "Pull risk: he is replaced in 4.1% of simulated games (down three or more after two periods) and keeps only the saves made by then",
-        "Reached 20+ in 10 of his last 10 starts (most recent first: 25, 27, 27, 31, 24, 29, 29, 26, 28, 23)",
-        "Saves legs need 85%: in backtest the model ran two to four points over on this market",
-        "Hit in 85.5% of 20,000 simulated games",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+        "Projected 1.80 shots on goal in 17.7 minutes: 15.0 even strength, 2.6 power play, PP1, 0.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.2 at even strength, 10.2 on the power play, 3.1 shorthanded (27 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x1.01; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: f1 tonight, usually f2 minutes: +47s EV, pp1: 62% of 255s team PP",
+        "Reached 1+ in 6 of his last 10 games (most recent first: 2, 2, 0, 0, 0, 4, 5, 0, 3, 1)",
+        "Script: STL project for 26.4 shots on goal against PIT; when it trails after two periods it shoots +1% against its average",
+        "Hit in 83.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.9% raw reads 81.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL"
       }
@@ -1421,10 +1428,10 @@
      "id": "2026-12-02-PIT-STL-sgp6",
      "kind": "sgp6",
      "title": "6-leg slip",
-     "chance": 0.398,
-     "miss": 0.602,
-     "book_price": 131,
-     "lift": 1.046,
+     "chance": 0.3514,
+     "miss": 0.6486,
+     "book_price": 145,
+     "lift": 1.031,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -1432,45 +1439,24 @@
      "kelly_stake": null,
      "legs": [
       {
-       "label": "Sidney Crosby 1+ shots on goal",
-       "market": "sog",
-       "team": "PIT",
-       "prob": 0.8912,
-       "price": -900.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 2.46 shots on goal in 19.9 minutes: 16.8 even strength, 3.1 power play, 0.0 penalty kill (lines not posted)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.4 at even strength, 9.2 on the power play, 3.4 shorthanded (27 games this season, shrunk toward his position's rate)",
-        "Adjustments: STL shots allowed index x1.11; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 3, 0, 2, 4, 1, 2, 0, 7, 2)",
-        "Script: PIT project for 30.7 shots on goal against STL",
-        "Hit in 90.5% of 20,000 simulated games",
-        "Calibrated from graded legs: 90.5% raw reads 89.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
-       ],
-       "game": "PIT @ STL"
-      },
-      {
        "label": "Ben Kindel 1+ shots on goal",
        "market": "sog",
        "team": "PIT",
-       "prob": 0.8823,
+       "prob": 0.889,
        "price": -750.0,
        "book": "draftkings",
-       "matchup": "neutral",
+       "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 2.37 shots on goal in 18.3 minutes: 14.4 even strength, 2.3 power play, 1.6 penalty kill (lines not posted)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
+        "Projected 2.43 shots on goal in 18.0 minutes: 14.4 even strength, 2.0 power play, PP2, 1.6 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
         "His rates per 60 minutes: 7.2 at even strength, 11.0 on the power play, 3.6 shorthanded (24 games this season, shrunk toward his position's rate)",
-        "Adjustments: STL shots allowed index x1.11; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
+        "Adjustments: STL shots allowed index x1.11; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: pp2: 38% of 273s team PP, plus part of his surplus",
         "Reached 1+ in 9 of his last 10 games (most recent first: 2, 4, 5, 4, 1, 1, 3, 0, 2, 1)",
-        "Script: PIT project for 30.7 shots on goal against STL",
-        "Hit in 89.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.8% raw reads 88.2% (this market's graded legs hit under the model's call)",
+        "Script: PIT project for 30.8 shots on goal against STL",
+        "Hit in 90.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 90.4% raw reads 88.9% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL"
@@ -1479,66 +1465,45 @@
        "label": "Mason McTavish 1+ shots on goal",
        "market": "sog",
        "team": "STL",
-       "prob": 0.8559,
+       "prob": 0.8546,
        "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.06 shots on goal in 15.4 minutes: 13.0 even strength, 2.3 power play, PP1, 0.0 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "Projected 2.07 shots on goal in 16.1 minutes: 13.4 even strength, 2.6 power play, PP1, 0.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
         "His rates per 60 minutes: 7.0 at even strength, 10.2 on the power play, 3.7 shorthanded (27 games this season, shrunk toward his position's rate)",
-        "Adjustments: PIT shots allowed index x1.01; STL rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
-        "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 139s until lines are confirmed",
+        "Adjustments: PIT shots allowed index x1.01; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: f2 tonight, usually f3 minutes: +25s EV, pp1: 62% of 255s team PP",
         "Reached 1+ in 8 of his last 10 games (most recent first: 1, 1, 3, 0, 1, 1, 0, 1, 4, 1)",
-        "Script: STL project for 26.5 shots on goal against PIT",
-        "Hit in 87.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 87.4% raw reads 85.6% (this market's graded legs hit under the model's call)",
+        "Script: STL project for 26.4 shots on goal against PIT; when it trails after two periods it shoots +1% against its average",
+        "Hit in 87.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.3% raw reads 85.5% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL"
       },
       {
-       "label": "Joel Hofer 20+ saves",
-       "market": "saves",
-       "team": "STL",
-       "prob": 0.8548,
-       "price": -575.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 27.3 saves: PIT project for 30.7 shots on goal and 3.04 goals before empty net and overtime",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
-        "PIT shot volume: 27.1 at even strength, 3.0 on 3.5 projected power-play minutes",
-        "Pull risk: he is replaced in 4.1% of simulated games (down three or more after two periods) and keeps only the saves made by then",
-        "Reached 20+ in 10 of his last 10 starts (most recent first: 25, 27, 27, 31, 24, 29, 29, 26, 28, 23)",
-        "Saves legs need 85%: in backtest the model ran two to four points over on this market",
-        "Hit in 85.5% of 20,000 simulated games",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
-       ],
-       "game": "PIT @ STL"
-      },
-      {
-       "label": "Robert Thomas 1+ shots on goal",
+       "label": "Tommy Novak 1+ shots on goal",
        "market": "sog",
-       "team": "STL",
-       "prob": 0.8201,
-       "price": -550.0,
+       "team": "PIT",
+       "prob": 0.8545,
+       "price": -650.0,
        "book": "draftkings",
-       "matchup": "neutral",
+       "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 1.80 shots on goal in 19.8 minutes: 16.0 even strength, 2.5 power play, PP1, 1.3 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
-        "His rates per 60 minutes: 4.8 at even strength, 7.6 on the power play, 3.7 shorthanded (27 games this season, shrunk toward his position's rate)",
-        "Adjustments: PIT shots allowed index x1.01; STL rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 2, 2, 2, 2, 2, 1, 0, 2)",
-        "Script: STL project for 26.5 shots on goal against PIT",
-        "Hit in 84.2% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.2% raw reads 82.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+        "Projected 2.08 shots on goal in 16.1 minutes: 14.1 even strength, 2.0 power play, PP2, 0.0 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+        "His rates per 60 minutes: 6.4 at even strength, 9.8 on the power play, 3.5 shorthanded (27 games this season, shrunk toward his position's rate)",
+        "Adjustments: STL shots allowed index x1.11; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: pp2: 38% of 273s team PP, plus part of his surplus",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 4, 1, 2, 0, 2, 3, 1, 2, 3)",
+        "Script: PIT project for 30.8 shots on goal against STL",
+        "Hit in 87.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.3% raw reads 85.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL"
       },
@@ -1546,22 +1511,68 @@
        "label": "Jake Neighbours 1+ shots on goal",
        "market": "sog",
        "team": "STL",
-       "prob": 0.8065,
+       "prob": 0.8165,
        "price": -525.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.75 shots on goal in 16.6 minutes: 14.2 even strength, 2.3 power play, PP1, 0.1 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "Projected 1.80 shots on goal in 17.7 minutes: 15.0 even strength, 2.6 power play, PP1, 0.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
         "His rates per 60 minutes: 5.2 at even strength, 10.2 on the power play, 3.1 shorthanded (27 games this season, shrunk toward his position's rate)",
-        "Adjustments: PIT shots allowed index x1.01; STL rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
-        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 138s until lines are confirmed",
+        "Adjustments: PIT shots allowed index x1.01; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: f1 tonight, usually f2 minutes: +47s EV, pp1: 62% of 255s team PP",
         "Reached 1+ in 6 of his last 10 games (most recent first: 2, 2, 0, 0, 0, 4, 5, 0, 3, 1)",
-        "Script: STL project for 26.5 shots on goal against PIT",
-        "Hit in 83.0% of 20,000 simulated games",
-        "Calibrated from graded legs: 83.0% raw reads 80.6% (this market's graded legs hit under the model's call)",
+        "Script: STL project for 26.4 shots on goal against PIT; when it trails after two periods it shoots +1% against its average",
+        "Hit in 83.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.9% raw reads 81.6% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ STL"
+      },
+      {
+       "label": "Robert Thomas 1+ shots on goal",
+       "market": "sog",
+       "team": "STL",
+       "prob": 0.8105,
+       "price": -550.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.75 shots on goal in 20.0 minutes: 16.0 even strength, 2.6 power play, PP1, 1.3 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.8 at even strength, 7.6 on the power play, 3.7 shorthanded (27 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x1.01; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: pp1: 62% of 255s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 2, 2, 2, 2, 2, 1, 0, 2)",
+        "Script: STL project for 26.4 shots on goal against PIT; when it trails after two periods it shoots +1% against its average",
+        "Hit in 83.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.3% raw reads 81.0% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ STL"
+      },
+      {
+       "label": "Kris Letang 1+ shots on goal",
+       "market": "sog",
+       "team": "PIT",
+       "prob": 0.7931,
+       "price": -500.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.84 shots on goal in 20.5 minutes: 18.4 even strength, 1.7 power play, PP2, 0.3 penalty kill (pair 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+        "His rates per 60 minutes: 4.6 at even strength, 7.8 on the power play, 2.5 shorthanded (27 games this season, shrunk toward his position's rate)",
+        "Adjustments: STL shots allowed index x1.11; STL rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Tonight's deployment: pp2: 38% of 273s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 3, 3, 1, 3, 2, 3, 0, 1, 2)",
+        "Script: PIT project for 30.8 shots on goal against STL",
+        "Hit in 81.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.8% raw reads 79.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL"
       }
@@ -1571,10 +1582,10 @@
      "id": "2026-12-02-PIT-STL-atg",
      "kind": "atg",
      "title": "Anytime goal scorer",
-     "chance": 0.1092,
-     "miss": 0.8908,
-     "book_price": 600,
-     "lift": 1.005,
+     "chance": 0.0997,
+     "miss": 0.9003,
+     "book_price": 712,
+     "lift": 1.002,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -1585,82 +1596,127 @@
        "label": "Dylan Holloway anytime goal scorer",
        "market": "goals",
        "team": "STL",
-       "prob": 0.3332,
+       "prob": 0.3203,
        "price": 180.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-        "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+        "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
         "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
         "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-        "Hit in 32.2% of 20,000 simulated games",
-        "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
+        "Hit in 30.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
         "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL"
       },
       {
-       "label": "Jimmy Snuggerud anytime goal scorer",
+       "label": "Rickard Rakell anytime goal scorer",
        "market": "goals",
-       "team": "STL",
-       "prob": 0.3261,
-       "price": 150.0,
+       "team": "PIT",
+       "prob": 0.3107,
+       "price": 190.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-        "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
-        "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
-        "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
-        "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-        "Hit in 31.5% of 20,000 simulated games",
-        "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
+        "Projected 0.36 goals in 19.6 minutes: 15.8 even strength, 3.0 power play, PP1, 0.7 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+        "PIT expected goals 2.91 before empty net and overtime (0.46 of it on the power play), against Joel Hofer (GSAx +0.27 per 60)",
+        "His share: 1.08 expected goals and 0.71 assists per 60 at even strength, 2.03 and 2.69 on the power play; on the ice for 3.3 team expected goals per 60",
+        "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+        "Tonight's deployment: pp1: 62% of 273s team PP, plus part of his surplus",
+        "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 2, 0, 0, 1, 0)",
+        "Hit in 30.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 30.0% raw reads 31.1% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ STL"
       }
      ]
     }
    ],
-   "removed_count": 494,
+   "removed_count": 457,
    "projections": [
     {
      "player": "Philip Broberg",
      "team": "STL",
      "pos": "D",
-     "toi_min": 25.5,
+     "toi_min": 25.9,
      "line": "d1",
      "pp": "pp1",
-     "sog": 1.82,
-     "pts": 0.54,
+     "sog": 1.76,
+     "pts": 0.5,
      "goals": 0.15,
-     "ast": 0.39,
-     "hits": 0.4,
-     "blk": 1.46,
-     "atg": 0.1429
+     "ast": 0.36,
+     "hits": 0.41,
+     "blk": 1.49,
+     "atg": 0.1347
     },
     {
      "player": "Erik Karlsson",
      "team": "PIT",
      "pos": "D",
-     "toi_min": 23.2,
-     "line": null,
-     "pp": null,
-     "sog": 2.39,
-     "pts": 0.64,
+     "toi_min": 23.1,
+     "line": "d1",
+     "pp": "pp1",
+     "sog": 2.47,
+     "pts": 0.57,
      "goals": 0.12,
-     "ast": 0.52,
+     "ast": 0.45,
      "hits": 0.28,
-     "blk": 0.77,
-     "atg": 0.1145
+     "blk": 0.76,
+     "atg": 0.1152
+    },
+    {
+     "player": "Trevor van Riemsdyk",
+     "team": "PIT",
+     "pos": "D",
+     "toi_min": 20.7,
+     "line": "d1",
+     "pp": null,
+     "sog": 1.12,
+     "pts": 0.23,
+     "goals": 0.06,
+     "ast": 0.17,
+     "hits": 0.35,
+     "blk": 1.64,
+     "atg": 0.0559
+    },
+    {
+     "player": "Logan Mailloux",
+     "team": "STL",
+     "pos": "D",
+     "toi_min": 20.5,
+     "line": "d1",
+     "pp": "pp2",
+     "sog": 1.68,
+     "pts": 0.45,
+     "goals": 0.12,
+     "ast": 0.33,
+     "hits": 1.6,
+     "blk": 0.99,
+     "atg": 0.1177
+    },
+    {
+     "player": "Kris Letang",
+     "team": "PIT",
+     "pos": "D",
+     "toi_min": 20.5,
+     "line": "d2",
+     "pp": "pp2",
+     "sog": 1.84,
+     "pts": 0.38,
+     "goals": 0.08,
+     "ast": 0.29,
+     "hits": 1.4,
+     "blk": 1.08,
+     "atg": 0.0818
     },
     {
      "player": "Colton Parayko",
@@ -1669,133 +1725,88 @@
      "toi_min": 20.2,
      "line": "d2",
      "pp": null,
-     "sog": 1.25,
-     "pts": 0.27,
-     "goals": 0.08,
-     "ast": 0.19,
-     "hits": 0.97,
-     "blk": 2.04,
-     "atg": 0.0743
-    },
-    {
-     "player": "Kris Letang",
-     "team": "PIT",
-     "pos": "D",
-     "toi_min": 20.1,
-     "line": null,
-     "pp": null,
-     "sog": 1.72,
-     "pts": 0.43,
-     "goals": 0.08,
-     "ast": 0.35,
-     "hits": 1.39,
-     "blk": 1.07,
-     "atg": 0.0748
-    },
-    {
-     "player": "Sidney Crosby",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 19.9,
-     "line": null,
-     "pp": null,
-     "sog": 2.46,
-     "pts": 0.76,
-     "goals": 0.29,
-     "ast": 0.47,
-     "hits": 0.83,
-     "blk": 0.38,
-     "atg": 0.2501
+     "sog": 1.19,
+     "pts": 0.25,
+     "goals": 0.07,
+     "ast": 0.18,
+     "hits": 0.95,
+     "blk": 2.1,
+     "atg": 0.0678
     },
     {
      "player": "Robert Thomas",
      "team": "STL",
      "pos": "F",
+     "toi_min": 20.0,
+     "line": "f1",
+     "pp": "pp1",
+     "sog": 1.75,
+     "pts": 1.01,
+     "goals": 0.28,
+     "ast": 0.73,
+     "hits": 0.42,
+     "blk": 0.63,
+     "atg": 0.2468
+    },
+    {
+     "player": "Sidney Crosby",
+     "team": "PIT",
+     "pos": "F",
      "toi_min": 19.8,
      "line": "f1",
      "pp": "pp1",
-     "sog": 1.8,
-     "pts": 1.09,
-     "goals": 0.31,
-     "ast": 0.78,
-     "hits": 0.43,
-     "blk": 0.62,
-     "atg": 0.2681
+     "sog": 2.53,
+     "pts": 0.83,
+     "goals": 0.3,
+     "ast": 0.54,
+     "hits": 0.83,
+     "blk": 0.39,
+     "atg": 0.2576
+    },
+    {
+     "player": "Bryan Rust",
+     "team": "PIT",
+     "pos": "F",
+     "toi_min": 19.6,
+     "line": "f1",
+     "pp": "pp1",
+     "sog": 2.49,
+     "pts": 0.7,
+     "goals": 0.32,
+     "ast": 0.38,
+     "hits": 0.8,
+     "blk": 0.8,
+     "atg": 0.272
     },
     {
      "player": "Rickard Rakell",
      "team": "PIT",
      "pos": "F",
-     "toi_min": 19.7,
-     "line": null,
-     "pp": null,
-     "sog": 2.84,
-     "pts": 0.61,
-     "goals": 0.34,
-     "ast": 0.27,
-     "hits": 1.43,
-     "blk": 0.62,
-     "atg": 0.2878
-    },
-    {
-     "player": "Logan Mailloux",
-     "team": "STL",
-     "pos": "D",
-     "toi_min": 19.3,
-     "line": "d1",
-     "pp": "pp2",
-     "sog": 1.66,
-     "pts": 0.44,
-     "goals": 0.12,
-     "ast": 0.32,
-     "hits": 1.55,
-     "blk": 0.94,
-     "atg": 0.1152
+     "toi_min": 19.6,
+     "line": "f1",
+     "pp": "pp1",
+     "sog": 2.95,
+     "pts": 0.66,
+     "goals": 0.36,
+     "ast": 0.3,
+     "hits": 1.45,
+     "blk": 0.63,
+     "atg": 0.2999
     },
     {
      "player": "Samuel Girard",
      "team": "PIT",
      "pos": "D",
-     "toi_min": 19.2,
-     "line": null,
+     "toi_min": 18.6,
+     "line": "d3",
      "pp": null,
-     "sog": 1.05,
-     "pts": 0.32,
+     "sog": 1.06,
+     "pts": 0.28,
      "goals": 0.08,
-     "ast": 0.24,
-     "hits": 0.49,
-     "blk": 1.16,
-     "atg": 0.0761
-    },
-    {
-     "player": "Evgeni Malkin",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 18.9,
-     "line": null,
-     "pp": null,
-     "sog": 2.64,
-     "pts": 0.83,
-     "goals": 0.3,
-     "ast": 0.53,
-     "hits": 0.58,
-     "blk": 0.33,
-     "atg": 0.2611
-    },
-    {
-     "player": "Trevor van Riemsdyk",
-     "team": "PIT",
-     "pos": "D",
-     "toi_min": 18.8,
-     "line": null,
-     "pp": null,
-     "sog": 0.95,
-     "pts": 0.23,
-     "goals": 0.05,
-     "ast": 0.18,
-     "hits": 0.32,
-     "blk": 1.51,
-     "atg": 0.0473
+     "ast": 0.19,
+     "hits": 0.48,
+     "blk": 1.12,
+     "atg": 0.0797
     },
     {
      "player": "Cam Fowler",
@@ -1804,43 +1815,88 @@
      "toi_min": 18.5,
      "line": "d3",
      "pp": null,
-     "sog": 0.93,
-     "pts": 0.26,
-     "goals": 0.05,
-     "ast": 0.21,
+     "sog": 0.9,
+     "pts": 0.24,
+     "goals": 0.04,
+     "ast": 0.19,
      "hits": 0.17,
-     "blk": 0.97,
-     "atg": 0.047
-    },
-    {
-     "player": "Ben Kindel",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 18.3,
-     "line": null,
-     "pp": null,
-     "sog": 2.37,
-     "pts": 0.59,
-     "goals": 0.26,
-     "ast": 0.33,
-     "hits": 0.59,
-     "blk": 0.76,
-     "atg": 0.228
+     "blk": 0.98,
+     "atg": 0.0427
     },
     {
      "player": "Kaedan Korczak",
      "team": "PIT",
      "pos": "D",
      "toi_min": 18.2,
-     "line": null,
+     "line": "d3",
      "pp": null,
-     "sog": 1.05,
-     "pts": 0.35,
-     "goals": 0.04,
-     "ast": 0.31,
+     "sog": 1.08,
+     "pts": 0.3,
+     "goals": 0.05,
+     "ast": 0.25,
      "hits": 1.52,
-     "blk": 1.28,
-     "atg": 0.0435
+     "blk": 1.3,
+     "atg": 0.0449
+    },
+    {
+     "player": "Evgeni Malkin",
+     "team": "PIT",
+     "pos": "F",
+     "toi_min": 18.1,
+     "line": "f2",
+     "pp": "pp1",
+     "sog": 2.72,
+     "pts": 0.86,
+     "goals": 0.3,
+     "ast": 0.56,
+     "hits": 0.54,
+     "blk": 0.31,
+     "atg": 0.2584
+    },
+    {
+     "player": "Spencer Stastney",
+     "team": "PIT",
+     "pos": "D",
+     "toi_min": 18.0,
+     "line": "d2",
+     "pp": null,
+     "sog": 1.18,
+     "pts": 0.19,
+     "goals": 0.05,
+     "ast": 0.15,
+     "hits": 0.26,
+     "blk": 0.93,
+     "atg": 0.0445
+    },
+    {
+     "player": "Ben Kindel",
+     "team": "PIT",
+     "pos": "F",
+     "toi_min": 18.0,
+     "line": "f2",
+     "pp": "pp2",
+     "sog": 2.43,
+     "pts": 0.62,
+     "goals": 0.26,
+     "ast": 0.35,
+     "hits": 0.59,
+     "blk": 0.75,
+     "atg": 0.2321
+    },
+    {
+     "player": "Justin Barron",
+     "team": "STL",
+     "pos": "D",
+     "toi_min": 17.9,
+     "line": "d2",
+     "pp": null,
+     "sog": 1.16,
+     "pts": 0.39,
+     "goals": 0.09,
+     "ast": 0.3,
+     "hits": 1.0,
+     "blk": 1.42,
+     "atg": 0.0844
     },
     {
      "player": "Brandon Carlo",
@@ -1849,13 +1905,13 @@
      "toi_min": 17.7,
      "line": "d3",
      "pp": null,
-     "sog": 1.11,
-     "pts": 0.21,
+     "sog": 1.08,
+     "pts": 0.2,
      "goals": 0.06,
-     "ast": 0.15,
-     "hits": 1.13,
-     "blk": 1.45,
-     "atg": 0.0605
+     "ast": 0.14,
+     "hits": 1.14,
+     "blk": 1.46,
+     "atg": 0.0539
     },
     {
      "player": "Jimmy Snuggerud",
@@ -1864,58 +1920,43 @@
      "toi_min": 17.7,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.49,
-     "pts": 0.81,
-     "goals": 0.38,
-     "ast": 0.43,
+     "sog": 2.38,
+     "pts": 0.74,
+     "goals": 0.34,
+     "ast": 0.4,
      "hits": 0.95,
-     "blk": 0.44,
-     "atg": 0.3151
+     "blk": 0.46,
+     "atg": 0.2895
     },
     {
-     "player": "Bryan Rust",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 17.6,
-     "line": null,
-     "pp": null,
-     "sog": 2.11,
-     "pts": 0.55,
-     "goals": 0.26,
-     "ast": 0.29,
-     "hits": 0.76,
-     "blk": 0.77,
-     "atg": 0.2298
-    },
-    {
-     "player": "Declan Carlile",
-     "team": "PIT",
-     "pos": "D",
-     "toi_min": 17.4,
-     "line": null,
-     "pp": null,
-     "sog": 1.25,
-     "pts": 0.23,
-     "goals": 0.07,
-     "ast": 0.16,
-     "hits": 1.17,
-     "blk": 1.24,
-     "atg": 0.0639
-    },
-    {
-     "player": "Justin Barron",
+     "player": "Jake Neighbours",
      "team": "STL",
-     "pos": "D",
+     "pos": "F",
+     "toi_min": 17.7,
+     "line": "f1",
+     "pp": "pp1",
+     "sog": 1.8,
+     "pts": 0.81,
+     "goals": 0.25,
+     "ast": 0.55,
+     "hits": 2.69,
+     "blk": 0.61,
+     "atg": 0.2256
+    },
+    {
+     "player": "Pavel Buchnevich",
+     "team": "STL",
+     "pos": "F",
      "toi_min": 16.9,
-     "line": "d2",
-     "pp": null,
-     "sog": 1.14,
-     "pts": 0.4,
-     "goals": 0.09,
+     "line": "f3",
+     "pp": "pp2",
+     "sog": 1.69,
+     "pts": 0.56,
+     "goals": 0.25,
      "ast": 0.31,
-     "hits": 0.93,
-     "blk": 1.35,
-     "atg": 0.0818
+     "hits": 0.55,
+     "blk": 0.53,
+     "atg": 0.2226
     },
     {
      "player": "Dylan Holloway",
@@ -1924,73 +1965,88 @@
      "toi_min": 16.7,
      "line": "f2",
      "pp": "pp2",
-     "sog": 2.41,
-     "pts": 0.88,
-     "goals": 0.39,
-     "ast": 0.49,
-     "hits": 2.16,
-     "blk": 0.66,
-     "atg": 0.322
-    },
-    {
-     "player": "Jake Neighbours",
-     "team": "STL",
-     "pos": "F",
-     "toi_min": 16.6,
-     "line": "f1",
-     "pp": "pp1",
-     "sog": 1.75,
+     "sog": 2.3,
      "pts": 0.83,
-     "goals": 0.25,
-     "ast": 0.58,
-     "hits": 2.53,
-     "blk": 0.58,
-     "atg": 0.2241
-    },
-    {
-     "player": "Tommy Novak",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 16.3,
-     "line": null,
-     "pp": null,
-     "sog": 2.03,
-     "pts": 0.54,
-     "goals": 0.24,
-     "ast": 0.3,
-     "hits": 0.3,
-     "blk": 0.4,
-     "atg": 0.2155
+     "goals": 0.37,
+     "ast": 0.46,
+     "hits": 2.12,
+     "blk": 0.67,
+     "atg": 0.3094
     },
     {
      "player": "Mason McTavish",
      "team": "STL",
      "pos": "F",
-     "toi_min": 15.4,
+     "toi_min": 16.1,
      "line": "f2",
      "pp": "pp1",
-     "sog": 2.06,
-     "pts": 0.69,
-     "goals": 0.34,
-     "ast": 0.35,
-     "hits": 1.2,
-     "blk": 0.45,
-     "atg": 0.2857
+     "sog": 2.07,
+     "pts": 0.65,
+     "goals": 0.32,
+     "ast": 0.34,
+     "hits": 1.23,
+     "blk": 0.47,
+     "atg": 0.2716
+    },
+    {
+     "player": "Tommy Novak",
+     "team": "PIT",
+     "pos": "F",
+     "toi_min": 16.1,
+     "line": "f2",
+     "pp": "pp2",
+     "sog": 2.08,
+     "pts": 0.57,
+     "goals": 0.25,
+     "ast": 0.32,
+     "hits": 0.29,
+     "blk": 0.4,
+     "atg": 0.2203
     },
     {
      "player": "Connor McMichael",
      "team": "STL",
      "pos": "F",
-     "toi_min": 14.7,
+     "toi_min": 15.9,
      "line": "f2",
      "pp": "pp2",
-     "sog": 1.6,
+     "sog": 1.66,
      "pts": 0.67,
      "goals": 0.24,
      "ast": 0.43,
-     "hits": 0.66,
-     "blk": 0.42,
-     "atg": 0.2111
+     "hits": 0.72,
+     "blk": 0.48,
+     "atg": 0.2147
+    },
+    {
+     "player": "Ville Koivunen",
+     "team": "PIT",
+     "pos": "F",
+     "toi_min": 14.7,
+     "line": "f3",
+     "pp": "pp2",
+     "sog": 1.46,
+     "pts": 0.4,
+     "goals": 0.15,
+     "ast": 0.24,
+     "hits": 0.34,
+     "blk": 0.31,
+     "atg": 0.143
+    },
+    {
+     "player": "Hendrix Lapierre",
+     "team": "PIT",
+     "pos": "F",
+     "toi_min": 14.4,
+     "line": "f3",
+     "pp": "pp2",
+     "sog": 1.66,
+     "pts": 0.47,
+     "goals": 0.19,
+     "ast": 0.28,
+     "hits": 1.25,
+     "blk": 0.35,
+     "atg": 0.1729
     },
     {
      "player": "Pius Suter",
@@ -1999,13 +2055,13 @@
      "toi_min": 14.3,
      "line": "f4",
      "pp": null,
-     "sog": 1.41,
-     "pts": 0.44,
-     "goals": 0.21,
-     "ast": 0.22,
+     "sog": 1.35,
+     "pts": 0.4,
+     "goals": 0.19,
+     "ast": 0.21,
      "hits": 0.82,
-     "blk": 0.43,
-     "atg": 0.1915
+     "blk": 0.44,
+     "atg": 0.175
     },
     {
      "player": "Aleksanteri Kaskimaki",
@@ -2014,28 +2070,28 @@
      "toi_min": 14.3,
      "line": "f3",
      "pp": null,
-     "sog": 1.55,
+     "sog": 1.47,
      "pts": 0.49,
-     "goals": 0.22,
-     "ast": 0.27,
-     "hits": 1.01,
+     "goals": 0.21,
+     "ast": 0.28,
+     "hits": 1.0,
      "blk": 0.91,
-     "atg": 0.197
+     "atg": 0.1872
     },
     {
      "player": "Blake Lizotte",
      "team": "PIT",
      "pos": "F",
      "toi_min": 13.5,
-     "line": null,
+     "line": "f4",
      "pp": null,
-     "sog": 1.18,
-     "pts": 0.33,
-     "goals": 0.12,
-     "ast": 0.21,
-     "hits": 1.12,
+     "sog": 1.24,
+     "pts": 0.34,
+     "goals": 0.13,
+     "ast": 0.22,
+     "hits": 1.14,
      "blk": 0.66,
-     "atg": 0.1085
+     "atg": 0.1178
     },
     {
      "player": "Jonatan Berggren",
@@ -2044,73 +2100,43 @@
      "toi_min": 13.4,
      "line": "f3",
      "pp": null,
-     "sog": 1.48,
+     "sog": 1.4,
      "pts": 0.5,
-     "goals": 0.2,
-     "ast": 0.3,
+     "goals": 0.18,
+     "ast": 0.32,
      "hits": 0.81,
      "blk": 0.26,
-     "atg": 0.1799
-    },
-    {
-     "player": "Ville Koivunen",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 13.4,
-     "line": null,
-     "pp": null,
-     "sog": 1.28,
-     "pts": 0.36,
-     "goals": 0.14,
-     "ast": 0.22,
-     "hits": 0.32,
-     "blk": 0.3,
-     "atg": 0.1278
+     "atg": 0.1658
     },
     {
      "player": "Connor Dewar",
      "team": "PIT",
      "pos": "F",
      "toi_min": 13.1,
-     "line": null,
+     "line": "f4",
      "pp": null,
-     "sog": 1.31,
-     "pts": 0.3,
-     "goals": 0.12,
-     "ast": 0.18,
-     "hits": 1.76,
-     "blk": 0.47,
-     "atg": 0.1153
-    },
-    {
-     "player": "Hendrix Lapierre",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 12.9,
-     "line": null,
-     "pp": null,
-     "sog": 1.39,
-     "pts": 0.39,
-     "goals": 0.16,
-     "ast": 0.24,
-     "hits": 1.21,
-     "blk": 0.34,
-     "atg": 0.1461
-    },
-    {
-     "player": "Avery Hayes",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 12.8,
-     "line": null,
-     "pp": null,
-     "sog": 1.72,
+     "sog": 1.36,
      "pts": 0.31,
+     "goals": 0.13,
+     "ast": 0.18,
+     "hits": 1.75,
+     "blk": 0.47,
+     "atg": 0.1247
+    },
+    {
+     "player": "Rutger McGroarty",
+     "team": "PIT",
+     "pos": "F",
+     "toi_min": 13.0,
+     "line": "f3",
+     "pp": null,
+     "sog": 1.56,
+     "pts": 0.41,
      "goals": 0.17,
-     "ast": 0.14,
-     "hits": 1.74,
-     "blk": 0.48,
-     "atg": 0.1608
+     "ast": 0.24,
+     "hits": 1.82,
+     "blk": 0.47,
+     "atg": 0.1578
     },
     {
      "player": "Alexey Toropchenko",
@@ -2119,73 +2145,43 @@
      "toi_min": 12.7,
      "line": "f4",
      "pp": null,
-     "sog": 1.24,
-     "pts": 0.34,
-     "goals": 0.15,
-     "ast": 0.2,
-     "hits": 2.12,
-     "blk": 0.79,
-     "atg": 0.1368
-    },
-    {
-     "player": "Rutger McGroarty",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 12.6,
-     "line": null,
-     "pp": null,
-     "sog": 1.46,
-     "pts": 0.37,
-     "goals": 0.15,
-     "ast": 0.22,
-     "hits": 1.76,
-     "blk": 0.45,
-     "atg": 0.1382
+     "sog": 1.18,
+     "pts": 0.32,
+     "goals": 0.14,
+     "ast": 0.18,
+     "hits": 2.13,
+     "blk": 0.8,
+     "atg": 0.1285
     },
     {
      "player": "Dalibor Dvorsky",
      "team": "STL",
      "pos": "F",
-     "toi_min": 11.6,
+     "toi_min": 12.1,
      "line": "f4",
      "pp": "pp2",
-     "sog": 1.32,
+     "sog": 1.35,
      "pts": 0.31,
      "goals": 0.17,
      "ast": 0.14,
-     "hits": 0.85,
+     "hits": 0.84,
      "blk": 0.27,
-     "atg": 0.1594
-    },
-    {
-     "player": "Justin Brazeau",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 10.3,
-     "line": null,
-     "pp": null,
-     "sog": 1.34,
-     "pts": 0.32,
-     "goals": 0.15,
-     "ast": 0.17,
-     "hits": 1.16,
-     "blk": 0.49,
-     "atg": 0.1363
+     "atg": 0.1543
     },
     {
      "player": "Atley Calvert",
      "team": "PIT",
      "pos": "F",
      "toi_min": 10.2,
-     "line": null,
+     "line": "f4",
      "pp": null,
-     "sog": 1.12,
-     "pts": 0.28,
+     "sog": 1.17,
+     "pts": 0.29,
      "goals": 0.12,
-     "ast": 0.16,
-     "hits": 1.08,
+     "ast": 0.17,
+     "hits": 1.1,
      "blk": 0.27,
-     "atg": 0.1122
+     "atg": 0.1155
     }
    ]
   },
@@ -2387,13 +2383,24 @@
     },
     {
      "book": "fanduel",
-     "market": "total",
-     "side": "over",
-     "line": 6.5,
-     "price": 102.0,
-     "model_prob": 0.5262,
-     "implied_prob": 0.4721,
-     "edge": 0.0542,
+     "market": "ml3",
+     "side": "UTA",
+     "line": 0.0,
+     "price": 125.0,
+     "model_prob": 0.4754,
+     "implied_prob": 0.4198,
+     "edge": 0.0557,
+     "tier": "play"
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "UTA",
+     "line": 0.0,
+     "price": -128.0,
+     "model_prob": 0.5894,
+     "implied_prob": 0.5363,
+     "edge": 0.0531,
      "tier": "play"
     },
     {
@@ -2405,6 +2412,17 @@
      "model_prob": 0.388,
      "implied_prob": 0.3364,
      "edge": 0.0516,
+     "tier": "play"
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "over",
+     "line": 6.5,
+     "price": 100.0,
+     "model_prob": 0.5262,
+     "implied_prob": 0.4764,
+     "edge": 0.0499,
      "tier": "play"
     },
     {
@@ -2420,35 +2438,13 @@
     },
     {
      "book": "fanduel",
-     "market": "ml",
-     "side": "UTA",
-     "line": 0.0,
-     "price": -134.0,
-     "model_prob": 0.5894,
-     "implied_prob": 0.5483,
-     "edge": 0.041,
-     "tier": "play"
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "UTA",
-     "line": 0.0,
-     "price": 115.0,
-     "model_prob": 0.4754,
-     "implied_prob": 0.436,
-     "edge": 0.0395,
-     "tier": "lean"
-    },
-    {
-     "book": "fanduel",
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 320.0,
+     "price": 310.0,
      "model_prob": 0.2178,
-     "implied_prob": 0.2232,
-     "edge": -0.0053,
+     "implied_prob": 0.2304,
+     "edge": -0.0125,
      "tier": null
     },
     {
@@ -2456,21 +2452,10 @@
      "market": "ml3",
      "side": "WPG",
      "line": 0.0,
-     "price": 175.0,
+     "price": 170.0,
      "model_prob": 0.3067,
-     "implied_prob": 0.3409,
-     "edge": -0.0342,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "WPG",
-     "line": 0.0,
-     "price": 112.0,
-     "model_prob": 0.4107,
-     "implied_prob": 0.4517,
-     "edge": -0.041,
+     "implied_prob": 0.3498,
+     "edge": -0.0431,
      "tier": null
     },
     {
@@ -2482,6 +2467,17 @@
      "model_prob": 0.4107,
      "implied_prob": 0.4573,
      "edge": -0.0466,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "under",
+     "line": 6.5,
+     "price": -122.0,
+     "model_prob": 0.4738,
+     "implied_prob": 0.5236,
+     "edge": -0.0499,
      "tier": null
     },
     {
@@ -2497,13 +2493,13 @@
     },
     {
      "book": "fanduel",
-     "market": "total",
-     "side": "under",
-     "line": 6.5,
-     "price": -124.0,
-     "model_prob": 0.4738,
-     "implied_prob": 0.5279,
-     "edge": -0.0542,
+     "market": "ml",
+     "side": "WPG",
+     "line": 0.0,
+     "price": 106.0,
+     "model_prob": 0.4107,
+     "implied_prob": 0.4637,
+     "edge": -0.0531,
      "tier": null
     },
     {
@@ -2534,7 +2530,7 @@
     "side": "UTA",
     "p": 0.5894,
     "p_raw": 0.5894,
-    "price": -134.0,
+    "price": -128.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -3244,8 +3240,8 @@
    "id": "2026-12-02-sc1-8482077",
    "kind": "sc1-8482077",
    "title": "Anytime scorer single",
-   "chance": 0.33315,
-   "miss": 0.66685,
+   "chance": 0.3203,
+   "miss": 0.6797,
    "book_price": 180,
    "games": [
     "PIT @ STL"
@@ -3254,31 +3250,71 @@
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
-   "includes_early": [
-    "PIT @ STL"
-   ],
+   "includes_early": [],
    "longshot": false,
    "legs": [
     {
      "label": "Dylan Holloway anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3332,
+     "prob": 0.3203,
      "price": 180.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-sc1-8476483",
+   "kind": "sc1-8476483",
+   "title": "Anytime scorer single",
+   "chance": 0.3107,
+   "miss": 0.6893,
+   "book_price": 190,
+   "games": [
+    "PIT @ STL"
+   ],
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-03T01:00:00Z",
+   "includes_early": [],
+   "longshot": false,
+   "legs": [
+    {
+     "label": "Rickard Rakell anytime goal scorer",
+     "market": "goals",
+     "team": "PIT",
+     "prob": 0.3107,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.36 goals in 19.6 minutes: 15.8 even strength, 3.0 power play, PP1, 0.7 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+      "PIT expected goals 2.91 before empty net and overtime (0.46 of it on the power play), against Joel Hofer (GSAx +0.27 per 60)",
+      "His share: 1.08 expected goals and 0.71 assists per 60 at even strength, 2.03 and 2.69 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 273s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 2, 0, 0, 1, 0)",
+      "Hit in 30.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.0% raw reads 31.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
     }
@@ -3288,8 +3324,8 @@
    "id": "2026-12-02-sc1-8483516",
    "kind": "sc1-8483516",
    "title": "Anytime scorer single",
-   "chance": 0.32615,
-   "miss": 0.67385,
+   "chance": 0.3001,
+   "miss": 0.6999,
    "book_price": 150,
    "games": [
     "PIT @ STL"
@@ -3298,30 +3334,28 @@
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
-   "includes_early": [
-    "PIT @ STL"
-   ],
+   "includes_early": [],
    "longshot": false,
    "legs": [
     {
      "label": "Jimmy Snuggerud anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3261,
+     "prob": 0.3001,
      "price": 150.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.34 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
       "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-      "Hit in 31.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
+      "Hit in 29.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.0% raw reads 30.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -3417,11 +3451,76 @@
    ]
   },
   {
+   "id": "2026-12-02-sc2-8476483-8482077",
+   "kind": "sc2-8476483-8482077",
+   "title": "Anytime scorer double",
+   "chance": 0.0997,
+   "miss": 0.9003,
+   "book_price": 712,
+   "games": [
+    "PIT @ STL"
+   ],
+   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-03T01:00:00Z",
+   "includes_early": [],
+   "longshot": false,
+   "legs": [
+    {
+     "label": "Dylan Holloway anytime goal scorer",
+     "market": "goals",
+     "team": "STL",
+     "prob": 0.3203,
+     "price": 180.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    },
+    {
+     "label": "Rickard Rakell anytime goal scorer",
+     "market": "goals",
+     "team": "PIT",
+     "prob": 0.3107,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.36 goals in 19.6 minutes: 15.8 even strength, 3.0 power play, PP1, 0.7 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+      "PIT expected goals 2.91 before empty net and overtime (0.46 of it on the power play), against Joel Hofer (GSAx +0.27 per 60)",
+      "His share: 1.08 expected goals and 0.71 assists per 60 at even strength, 2.03 and 2.69 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 273s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 2, 0, 0, 1, 0)",
+      "Hit in 30.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.0% raw reads 31.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    }
+   ]
+  },
+  {
    "id": "2026-12-02-sc2-8482077-8483516",
    "kind": "sc2-8482077-8483516",
    "title": "Anytime scorer double",
-   "chance": 0.1092,
-   "miss": 0.8908,
+   "chance": 0.0969,
+   "miss": 0.9031,
    "book_price": 600,
    "games": [
     "PIT @ STL"
@@ -3430,30 +3529,28 @@
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
-   "includes_early": [
-    "PIT @ STL"
-   ],
+   "includes_early": [],
    "longshot": false,
    "legs": [
     {
      "label": "Dylan Holloway anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3332,
+     "prob": 0.3203,
      "price": 180.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -3462,21 +3559,86 @@
      "label": "Jimmy Snuggerud anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3261,
+     "prob": 0.3001,
      "price": 150.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.34 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
       "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-      "Hit in 31.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
+      "Hit in 29.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.0% raw reads 30.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-sc2-8476483-8483516",
+   "kind": "sc2-8476483-8483516",
+   "title": "Anytime scorer double",
+   "chance": 0.09195,
+   "miss": 0.90805,
+   "book_price": 625,
+   "games": [
+    "PIT @ STL"
+   ],
+   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-03T01:00:00Z",
+   "includes_early": [],
+   "longshot": false,
+   "legs": [
+    {
+     "label": "Rickard Rakell anytime goal scorer",
+     "market": "goals",
+     "team": "PIT",
+     "prob": 0.3107,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.36 goals in 19.6 minutes: 15.8 even strength, 3.0 power play, PP1, 0.7 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+      "PIT expected goals 2.91 before empty net and overtime (0.46 of it on the power play), against Joel Hofer (GSAx +0.27 per 60)",
+      "His share: 1.08 expected goals and 0.71 assists per 60 at even strength, 2.03 and 2.69 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 273s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 2, 0, 0, 1, 0)",
+      "Hit in 30.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.0% raw reads 31.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    },
+    {
+     "label": "Jimmy Snuggerud anytime goal scorer",
+     "market": "goals",
+     "team": "STL",
+     "prob": 0.3001,
+     "price": 150.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.34 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
+      "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
+      "Hit in 29.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.0% raw reads 30.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -3487,8 +3649,8 @@
    "id": "2026-12-02-sc2-8479343-8482077",
    "kind": "sc2-8479343-8482077",
    "title": "Anytime scorer double",
-   "chance": 0.10607,
-   "miss": 0.89393,
+   "chance": 0.10198,
+   "miss": 0.89802,
    "book_price": 684,
    "games": [
     "PIT @ STL",
@@ -3499,7 +3661,6 @@
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
    "includes_early": [
-    "PIT @ STL",
     "WPG @ UTA"
    ],
    "longshot": false,
@@ -3508,21 +3669,21 @@
      "label": "Dylan Holloway anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3332,
+     "prob": 0.3203,
      "price": 180.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -3553,150 +3714,100 @@
    ]
   },
   {
-   "id": "2026-12-02-sc2-8479343-8483516",
-   "kind": "sc2-8479343-8483516",
-   "title": "Anytime scorer double",
-   "chance": 0.10385,
-   "miss": 0.89615,
-   "book_price": 600,
+   "id": "2026-12-02-sc3-8476483-8482077-8483516",
+   "kind": "sc3-8476483-8482077-8483516",
+   "title": "Anytime scorer triple \u00b7 longshot",
+   "chance": 0.03055,
+   "miss": 0.96945,
+   "book_price": 1930,
    "games": [
-    "PIT @ STL",
-    "WPG @ UTA"
+    "PIT @ STL"
    ],
-   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations, by the model's chance alone",
+   "how_chosen": "the most likely sets of 3 listed anytime goal scorers; scorers in one game are counted together from its simulations, by the model's chance alone",
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
-   "includes_early": [
-    "PIT @ STL",
-    "WPG @ UTA"
-   ],
-   "longshot": false,
+   "includes_early": [],
+   "longshot": true,
    "legs": [
+    {
+     "label": "Dylan Holloway anytime goal scorer",
+     "market": "goals",
+     "team": "STL",
+     "prob": 0.3203,
+     "price": 180.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    },
+    {
+     "label": "Rickard Rakell anytime goal scorer",
+     "market": "goals",
+     "team": "PIT",
+     "prob": 0.3107,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.36 goals in 19.6 minutes: 15.8 even strength, 3.0 power play, PP1, 0.7 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+      "PIT expected goals 2.91 before empty net and overtime (0.46 of it on the power play), against Joel Hofer (GSAx +0.27 per 60)",
+      "His share: 1.08 expected goals and 0.71 assists per 60 at even strength, 2.03 and 2.69 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 273s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 2, 0, 0, 1, 0)",
+      "Hit in 30.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.0% raw reads 31.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    },
     {
      "label": "Jimmy Snuggerud anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3261,
+     "prob": 0.3001,
      "price": 150.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.34 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
       "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-      "Hit in 31.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
+      "Hit in 29.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.0% raw reads 30.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
-    },
-    {
-     "label": "Clayton Keller anytime goal scorer",
-     "market": "goals",
-     "team": "UTA",
-     "prob": 0.3184,
-     "price": 180.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.37 goals in 19.7 minutes: 16.5 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
-      "UTA expected goals 3.37 before empty net and overtime (0.79 of it on the power play), against Stuart Skinner (GSAx +0.06 per 60)",
-      "His share: 0.90 expected goals and 1.40 assists per 60 at even strength, 1.46 and 6.10 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Finishing 0.96 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1: 62% of 278s team PP, plus part of his surplus",
-      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
-      "Hit in 30.8% of 20,000 simulated games",
-      "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
-     ],
-     "game": "WPG @ UTA"
     }
    ]
   },
   {
-   "id": "2026-12-02-sc2-8476389-8482077",
-   "kind": "sc2-8476389-8482077",
-   "title": "Anytime scorer double",
-   "chance": 0.10218,
-   "miss": 0.89782,
-   "book_price": 880,
-   "games": [
-    "PIT @ STL",
-    "WPG @ UTA"
-   ],
-   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations, by the model's chance alone",
-   "rungs_verified": true,
-   "priced": true,
-   "start_utc": "2026-12-03T01:00:00Z",
-   "includes_early": [
-    "PIT @ STL",
-    "WPG @ UTA"
-   ],
-   "longshot": false,
-   "legs": [
-    {
-     "label": "Dylan Holloway anytime goal scorer",
-     "market": "goals",
-     "team": "STL",
-     "prob": 0.3332,
-     "price": 180.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
-      "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
-      "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
-      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
-     ],
-     "game": "PIT @ STL"
-    },
-    {
-     "label": "Vincent Trocheck anytime goal scorer",
-     "market": "goals",
-     "team": "UTA",
-     "prob": 0.3067,
-     "price": 250.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.35 goals in 20.7 minutes: 16.3 even strength, 2.8 power play, PP1, 1.6 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
-      "UTA expected goals 3.37 before empty net and overtime (0.79 of it on the power play), against Stuart Skinner (GSAx +0.06 per 60)",
-      "His share: 0.77 expected goals and 1.24 assists per 60 at even strength, 1.95 and 2.42 on the power play; on the ice for 2.9 team expected goals per 60",
-      "Finishing 0.97 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 167s until lines are confirmed",
-      "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 1, 1, 1, 0, 0)",
-      "Hit in 29.6% of 20,000 simulated games",
-      "Calibrated from graded legs: 29.6% raw reads 30.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +250 for this rung; the price is not an input to the pick"
-     ],
-     "game": "WPG @ UTA"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-02-sc3-8479343-8482077-8483516",
-   "kind": "sc3-8479343-8482077-8483516",
+   "id": "2026-12-02-sc3-8476483-8479343-8482077",
+   "kind": "sc3-8476483-8479343-8482077",
    "title": "Anytime scorer triple \u00b7 longshot",
-   "chance": 0.03477,
-   "miss": 0.96523,
-   "book_price": 1860,
+   "chance": 0.03174,
+   "miss": 0.96826,
+   "book_price": 2174,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -3706,7 +3817,6 @@
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
    "includes_early": [
-    "PIT @ STL",
     "WPG @ UTA"
    ],
    "longshot": true,
@@ -3715,45 +3825,45 @@
      "label": "Dylan Holloway anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3332,
+     "prob": 0.3203,
      "price": 180.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
     },
     {
-     "label": "Jimmy Snuggerud anytime goal scorer",
+     "label": "Rickard Rakell anytime goal scorer",
      "market": "goals",
-     "team": "STL",
-     "prob": 0.3261,
-     "price": 150.0,
+     "team": "PIT",
+     "prob": 0.3107,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
-      "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
-      "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-      "Hit in 31.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
+      "Projected 0.36 goals in 19.6 minutes: 15.8 even strength, 3.0 power play, PP1, 0.7 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+      "PIT expected goals 2.91 before empty net and overtime (0.46 of it on the power play), against Joel Hofer (GSAx +0.27 per 60)",
+      "His share: 1.08 expected goals and 0.71 assists per 60 at even strength, 2.03 and 2.69 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 273s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 2, 0, 0, 1, 0)",
+      "Hit in 30.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.0% raw reads 31.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
     },
@@ -3777,98 +3887,6 @@
       "Hit in 30.8% of 20,000 simulated games",
       "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
-     ],
-     "game": "WPG @ UTA"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-02-sc3-8476389-8482077-8483516",
-   "kind": "sc3-8476389-8482077-8483516",
-   "title": "Anytime scorer triple \u00b7 longshot",
-   "chance": 0.03349,
-   "miss": 0.96651,
-   "book_price": 2350,
-   "games": [
-    "PIT @ STL",
-    "WPG @ UTA"
-   ],
-   "how_chosen": "the most likely sets of 3 listed anytime goal scorers; scorers in one game are counted together from its simulations, by the model's chance alone",
-   "rungs_verified": true,
-   "priced": true,
-   "start_utc": "2026-12-03T01:00:00Z",
-   "includes_early": [
-    "PIT @ STL",
-    "WPG @ UTA"
-   ],
-   "longshot": true,
-   "legs": [
-    {
-     "label": "Dylan Holloway anytime goal scorer",
-     "market": "goals",
-     "team": "STL",
-     "prob": 0.3332,
-     "price": 180.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
-      "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
-      "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
-      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
-     ],
-     "game": "PIT @ STL"
-    },
-    {
-     "label": "Jimmy Snuggerud anytime goal scorer",
-     "market": "goals",
-     "team": "STL",
-     "prob": 0.3261,
-     "price": 150.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
-      "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
-      "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-      "Hit in 31.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
-     ],
-     "game": "PIT @ STL"
-    },
-    {
-     "label": "Vincent Trocheck anytime goal scorer",
-     "market": "goals",
-     "team": "UTA",
-     "prob": 0.3067,
-     "price": 250.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.35 goals in 20.7 minutes: 16.3 even strength, 2.8 power play, PP1, 1.6 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
-      "UTA expected goals 3.37 before empty net and overtime (0.79 of it on the power play), against Stuart Skinner (GSAx +0.06 per 60)",
-      "His share: 0.77 expected goals and 1.24 assists per 60 at even strength, 1.95 and 2.42 on the power play; on the ice for 2.9 team expected goals per 60",
-      "Finishing 0.97 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 167s until lines are confirmed",
-      "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 1, 1, 1, 0, 0)",
-      "Hit in 29.6% of 20,000 simulated games",
-      "Calibrated from graded legs: 29.6% raw reads 30.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +250 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA"
     }
@@ -3878,8 +3896,8 @@
    "id": "2026-12-02-sc3-8476389-8479343-8482077",
    "kind": "sc3-8476389-8479343-8482077",
    "title": "Anytime scorer triple \u00b7 longshot",
-   "chance": 0.03228,
-   "miss": 0.96772,
+   "chance": 0.03104,
+   "miss": 0.96896,
    "book_price": 2644,
    "games": [
     "PIT @ STL",
@@ -3890,7 +3908,6 @@
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
    "includes_early": [
-    "PIT @ STL",
     "WPG @ UTA"
    ],
    "longshot": true,
@@ -3899,21 +3916,21 @@
      "label": "Dylan Holloway anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3332,
+     "prob": 0.3203,
      "price": 180.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -3967,12 +3984,12 @@
    ]
   },
   {
-   "id": "2026-12-02-sc4-8476389-8479343-8482077-8483516",
-   "kind": "sc4-8476389-8479343-8482077-8483516",
+   "id": "2026-12-02-sc4-8476483-8479343-8482077-8483516",
+   "kind": "sc4-8476483-8479343-8482077-8483516",
    "title": "Anytime scorer quadruple \u00b7 longshot",
-   "chance": 0.01058,
-   "miss": 0.98942,
-   "book_price": 6760,
+   "chance": 0.00973,
+   "miss": 0.99027,
+   "book_price": 5584,
    "games": [
     "PIT @ STL",
     "WPG @ UTA"
@@ -3982,7 +3999,6 @@
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
    "includes_early": [
-    "PIT @ STL",
     "WPG @ UTA"
    ],
    "longshot": true,
@@ -3991,22 +4007,45 @@
      "label": "Dylan Holloway anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3332,
+     "prob": 0.3203,
      "price": 180.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    },
+    {
+     "label": "Rickard Rakell anytime goal scorer",
+     "market": "goals",
+     "team": "PIT",
+     "prob": 0.3107,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.36 goals in 19.6 minutes: 15.8 even strength, 3.0 power play, PP1, 0.7 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+      "PIT expected goals 2.91 before empty net and overtime (0.46 of it on the power play), against Joel Hofer (GSAx +0.27 per 60)",
+      "His share: 1.08 expected goals and 0.71 assists per 60 at even strength, 2.03 and 2.69 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 273s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 2, 0, 0, 1, 0)",
+      "Hit in 30.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.0% raw reads 31.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
     },
@@ -4014,21 +4053,21 @@
      "label": "Jimmy Snuggerud anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3261,
+     "prob": 0.3001,
      "price": 150.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.34 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
       "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-      "Hit in 31.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
+      "Hit in 29.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.0% raw reads 30.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4055,6 +4094,97 @@
       "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ UTA"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-sc4-8476389-8476483-8479343-8482077",
+   "kind": "sc4-8476389-8476483-8479343-8482077",
+   "title": "Anytime scorer quadruple \u00b7 longshot",
+   "chance": 0.00966,
+   "miss": 0.99034,
+   "book_price": 7858,
+   "games": [
+    "PIT @ STL",
+    "WPG @ UTA"
+   ],
+   "how_chosen": "the most likely sets of 4 listed anytime goal scorers; scorers in one game are counted together from its simulations, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-03T01:00:00Z",
+   "includes_early": [
+    "WPG @ UTA"
+   ],
+   "longshot": true,
+   "legs": [
+    {
+     "label": "Dylan Holloway anytime goal scorer",
+     "market": "goals",
+     "team": "STL",
+     "prob": 0.3203,
+     "price": 180.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    },
+    {
+     "label": "Rickard Rakell anytime goal scorer",
+     "market": "goals",
+     "team": "PIT",
+     "prob": 0.3107,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.36 goals in 19.6 minutes: 15.8 even strength, 3.0 power play, PP1, 0.7 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+      "PIT expected goals 2.91 before empty net and overtime (0.46 of it on the power play), against Joel Hofer (GSAx +0.27 per 60)",
+      "His share: 1.08 expected goals and 0.71 assists per 60 at even strength, 2.03 and 2.69 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 273s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 2, 0, 0, 1, 0)",
+      "Hit in 30.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.0% raw reads 31.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    },
+    {
+     "label": "Clayton Keller anytime goal scorer",
+     "market": "goals",
+     "team": "UTA",
+     "prob": 0.3184,
+     "price": 180.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.37 goals in 19.7 minutes: 16.5 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+      "UTA expected goals 3.37 before empty net and overtime (0.79 of it on the power play), against Stuart Skinner (GSAx +0.06 per 60)",
+      "His share: 0.90 expected goals and 1.40 assists per 60 at even strength, 1.46 and 6.10 on the power play; on the ice for 3.1 team expected goals per 60",
+      "Finishing 0.96 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 278s team PP, plus part of his surplus",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 30.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "WPG @ UTA"
     },
     {
      "label": "Vincent Trocheck anytime goal scorer",
@@ -4082,127 +4212,42 @@
    ]
   },
   {
-   "id": "2026-12-02-scall",
-   "kind": "scall",
-   "title": "Anytime scorer \u00b7 every game \u00b7 longshot",
-   "chance": 0.02938,
-   "miss": 0.97062,
-   "book_price": 1899,
-   "games": [
-    "TBL @ MTL",
-    "PIT @ STL",
-    "WPG @ UTA"
-   ],
-   "how_chosen": "one anytime goal scorer from every game that has not started: each game's most likely listed scorer, by the model's chance alone. Tonight no listed scorer clears 30% in TBL @ MTL (Cole Caufield, 27.7%), so that game's most likely listed scorer is used",
-   "rungs_verified": true,
-   "priced": true,
-   "start_utc": "2026-12-03T00:30:00Z",
-   "includes_early": [
-    "PIT @ STL",
-    "TBL @ MTL",
-    "WPG @ UTA"
-   ],
-   "longshot": true,
-   "legs": [
-    {
-     "label": "Cole Caufield anytime goal scorer",
-     "market": "goals",
-     "team": "MTL",
-     "prob": 0.277,
-     "price": 155.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [],
-     "game": "TBL @ MTL"
-    },
-    {
-     "label": "Dylan Holloway anytime goal scorer",
-     "market": "goals",
-     "team": "STL",
-     "prob": 0.3332,
-     "price": 180.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
-      "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
-      "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
-      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
-     ],
-     "game": "PIT @ STL"
-    },
-    {
-     "label": "Clayton Keller anytime goal scorer",
-     "market": "goals",
-     "team": "UTA",
-     "prob": 0.3184,
-     "price": 180.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.37 goals in 19.7 minutes: 16.5 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
-      "UTA expected goals 3.37 before empty net and overtime (0.79 of it on the power play), against Stuart Skinner (GSAx +0.06 per 60)",
-      "His share: 0.90 expected goals and 1.40 assists per 60 at even strength, 1.46 and 6.10 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Finishing 0.96 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1: 62% of 278s team PP, plus part of his surplus",
-      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
-      "Hit in 30.8% of 20,000 simulated games",
-      "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
-     ],
-     "game": "WPG @ UTA"
-    }
-   ]
-  },
-  {
    "id": "2026-12-02-ptsx1",
    "kind": "ptsx1",
    "title": "Points & assists single",
-   "chance": 0.71305,
-   "miss": 0.28695,
-   "book_price": -270,
+   "chance": 0.64215,
+   "miss": 0.35785,
+   "book_price": -255,
    "games": [
-    "WPG @ UTA"
+    "PIT @ STL"
    ],
    "how_chosen": "the 1 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "rungs_verified": true,
    "priced": true,
-   "start_utc": "2026-12-03T02:30:00Z",
-   "includes_early": [
-    "WPG @ UTA"
-   ],
+   "start_utc": "2026-12-03T01:00:00Z",
+   "includes_early": [],
    "longshot": false,
    "legs": [
     {
-     "label": "Clayton Keller 1+ points",
+     "label": "Robert Thomas 1+ points",
      "market": "pts",
-     "team": "UTA",
-     "prob": 0.713,
-     "price": -270.0,
+     "team": "STL",
+     "prob": 0.6421,
+     "price": -255.0,
      "book": "draftkings",
-     "matchup": "strong",
+     "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 1.24 points in 19.7 minutes: 16.5 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
-      "UTA expected goals 3.37 before empty net and overtime (0.79 of it on the power play), against Stuart Skinner (GSAx +0.06 per 60)",
-      "His share: 0.90 expected goals and 1.40 assists per 60 at even strength, 1.46 and 6.10 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Tonight's deployment: pp1: 62% of 278s team PP, plus part of his surplus",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 2, 0, 0, 1, 1, 2, 0, 1)",
-      "Hit in 71.3% of 20,000 simulated games",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+      "Projected 1.01 points in 20.0 minutes: 16.0 even strength, 2.6 power play, PP1, 1.3 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "His share: 0.69 expected goals and 1.96 assists per 60 at even strength, 1.27 and 4.11 on the power play; on the ice for 3.1 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 255s team PP",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
+      "Hit in 64.2% of 20,000 simulated games",
+      "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
-     "game": "WPG @ UTA"
+     "game": "PIT @ STL"
     }
    ]
   },
@@ -4210,8 +4255,8 @@
    "id": "2026-12-02-ptsx2",
    "kind": "ptsx2",
    "title": "Points & assists double",
-   "chance": 0.47371,
-   "miss": 0.52629,
+   "chance": 0.45789,
+   "miss": 0.54211,
    "book_price": -110,
    "games": [
     "WPG @ UTA",
@@ -4222,7 +4267,6 @@
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
    "includes_early": [
-    "PIT @ STL",
     "WPG @ UTA"
    ],
    "longshot": false,
@@ -4252,19 +4296,19 @@
      "label": "Robert Thomas 1+ points",
      "market": "pts",
      "team": "STL",
-     "prob": 0.6643,
+     "prob": 0.6421,
      "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 1.09 points in 19.8 minutes: 16.0 even strength, 2.5 power play, PP1, 1.3 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 1.01 points in 20.0 minutes: 16.0 even strength, 2.6 power play, PP1, 1.3 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.69 expected goals and 1.96 assists per 60 at even strength, 1.27 and 4.11 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
+      "Tonight's deployment: pp1: 62% of 255s team PP",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
-      "Hit in 66.4% of 20,000 simulated games",
+      "Hit in 64.2% of 20,000 simulated games",
       "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4275,8 +4319,8 @@
    "id": "2026-12-02-anyx2",
    "kind": "anyx2",
    "title": "Anytime props 2-leg",
-   "chance": 0.2598,
-   "miss": 0.7402,
+   "chance": 0.2331,
+   "miss": 0.7669,
    "book_price": 248,
    "games": [
     "PIT @ STL"
@@ -4285,30 +4329,28 @@
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
-   "includes_early": [
-    "PIT @ STL"
-   ],
+   "includes_early": [],
    "longshot": false,
    "legs": [
     {
      "label": "Jimmy Snuggerud anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3261,
+     "prob": 0.3001,
      "price": 150.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.34 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
       "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-      "Hit in 31.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
+      "Hit in 29.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.0% raw reads 30.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4317,19 +4359,19 @@
      "label": "Robert Thomas 1+ points",
      "market": "pts",
      "team": "STL",
-     "prob": 0.6643,
+     "prob": 0.6421,
      "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 1.09 points in 19.8 minutes: 16.0 even strength, 2.5 power play, PP1, 1.3 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 1.01 points in 20.0 minutes: 16.0 even strength, 2.6 power play, PP1, 1.3 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.69 expected goals and 1.96 assists per 60 at even strength, 1.27 and 4.11 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
+      "Tonight's deployment: pp1: 62% of 255s team PP",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
-      "Hit in 66.4% of 20,000 simulated games",
+      "Hit in 64.2% of 20,000 simulated games",
       "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4340,42 +4382,61 @@
    "id": "2026-12-02-anyx3",
    "kind": "anyx3",
    "title": "Anytime props 3-leg",
-   "chance": 0.18525,
-   "miss": 0.81475,
-   "book_price": 377,
+   "chance": 0.0779,
+   "miss": 0.9221,
+   "book_price": 875,
    "games": [
-    "PIT @ STL",
-    "WPG @ UTA"
+    "PIT @ STL"
    ],
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point or 1+ assist legs the model rates highest: the highest-chance 3 different players, same-game legs counted together from the simulations",
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
-   "includes_early": [
-    "PIT @ STL",
-    "WPG @ UTA"
-   ],
+   "includes_early": [],
    "longshot": false,
    "legs": [
+    {
+     "label": "Dylan Holloway anytime goal scorer",
+     "market": "goals",
+     "team": "STL",
+     "prob": 0.3203,
+     "price": 180.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    },
     {
      "label": "Jimmy Snuggerud anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3261,
+     "prob": 0.3001,
      "price": 150.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.34 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
       "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-      "Hit in 31.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
+      "Hit in 29.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.0% raw reads 30.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4384,43 +4445,22 @@
      "label": "Robert Thomas 1+ points",
      "market": "pts",
      "team": "STL",
-     "prob": 0.6643,
+     "prob": 0.6421,
      "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 1.09 points in 19.8 minutes: 16.0 even strength, 2.5 power play, PP1, 1.3 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 1.01 points in 20.0 minutes: 16.0 even strength, 2.6 power play, PP1, 1.3 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.69 expected goals and 1.96 assists per 60 at even strength, 1.27 and 4.11 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
+      "Tonight's deployment: pp1: 62% of 255s team PP",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
-      "Hit in 66.4% of 20,000 simulated games",
+      "Hit in 64.2% of 20,000 simulated games",
       "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
-    },
-    {
-     "label": "Clayton Keller 1+ points",
-     "market": "pts",
-     "team": "UTA",
-     "prob": 0.713,
-     "price": -270.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 1.24 points in 19.7 minutes: 16.5 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
-      "UTA expected goals 3.37 before empty net and overtime (0.79 of it on the power play), against Stuart Skinner (GSAx +0.06 per 60)",
-      "His share: 0.90 expected goals and 1.40 assists per 60 at even strength, 1.46 and 6.10 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Tonight's deployment: pp1: 62% of 278s team PP, plus part of his surplus",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 2, 0, 0, 1, 1, 2, 0, 1)",
-      "Hit in 71.3% of 20,000 simulated games",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
-     ],
-     "game": "WPG @ UTA"
     }
    ]
   },
@@ -4428,8 +4468,8 @@
    "id": "2026-12-02-anyx4",
    "kind": "anyx4",
    "title": "Anytime props 4-leg",
-   "chance": 0.13186,
-   "miss": 0.86814,
+   "chance": 0.11831,
+   "miss": 0.88169,
    "book_price": 706,
    "games": [
     "PIT @ STL",
@@ -4440,7 +4480,6 @@
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
    "includes_early": [
-    "PIT @ STL",
     "WPG @ UTA"
    ],
    "longshot": false,
@@ -4449,21 +4488,21 @@
      "label": "Jimmy Snuggerud anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3261,
+     "prob": 0.3001,
      "price": 150.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.34 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
       "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-      "Hit in 31.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
+      "Hit in 29.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.0% raw reads 30.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4472,19 +4511,19 @@
      "label": "Robert Thomas 1+ points",
      "market": "pts",
      "team": "STL",
-     "prob": 0.6643,
+     "prob": 0.6421,
      "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 1.09 points in 19.8 minutes: 16.0 even strength, 2.5 power play, PP1, 1.3 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 1.01 points in 20.0 minutes: 16.0 even strength, 2.6 power play, PP1, 1.3 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.69 expected goals and 1.96 assists per 60 at even strength, 1.27 and 4.11 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
+      "Tonight's deployment: pp1: 62% of 255s team PP",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
-      "Hit in 66.4% of 20,000 simulated games",
+      "Hit in 64.2% of 20,000 simulated games",
       "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4537,8 +4576,8 @@
    "id": "2026-12-02-anyx5",
    "kind": "anyx5",
    "title": "Anytime props 5-leg \u00b7 lotto",
-   "chance": 0.04634,
-   "miss": 0.95366,
+   "chance": 0.03954,
+   "miss": 0.96046,
    "book_price": 2156,
    "games": [
     "PIT @ STL",
@@ -4549,7 +4588,6 @@
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
    "includes_early": [
-    "PIT @ STL",
     "WPG @ UTA"
    ],
    "longshot": true,
@@ -4558,21 +4596,21 @@
      "label": "Dylan Holloway anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3332,
+     "prob": 0.3203,
      "price": 180.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.37 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
+      "Hit in 30.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.9% raw reads 32.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4581,21 +4619,21 @@
      "label": "Jimmy Snuggerud anytime goal scorer",
      "market": "goals",
      "team": "STL",
-     "prob": 0.3261,
+     "prob": 0.3001,
      "price": 150.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 0.38 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 0.34 goals in 17.7 minutes: 15.0 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.88 expected goals and 1.20 assists per 60 at even strength, 1.71 and 1.55 on the power play; on the ice for 2.9 team expected goals per 60",
       "Finishing 1.10 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 255s team PP, plus part of his surplus",
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 2, 0, 0, 0, 1, 1, 0, 0)",
-      "Hit in 31.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.5% raw reads 32.6% (this market's graded legs hit over the model's call)",
+      "Hit in 29.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.0% raw reads 30.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4604,19 +4642,19 @@
      "label": "Robert Thomas 1+ points",
      "market": "pts",
      "team": "STL",
-     "prob": 0.6643,
+     "prob": 0.6421,
      "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 1.09 points in 19.8 minutes: 16.0 even strength, 2.5 power play, PP1, 1.3 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 1.01 points in 20.0 minutes: 16.0 even strength, 2.6 power play, PP1, 1.3 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.69 expected goals and 1.96 assists per 60 at even strength, 1.27 and 4.11 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
+      "Tonight's deployment: pp1: 62% of 255s team PP",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
-      "Hit in 66.4% of 20,000 simulated games",
+      "Hit in 64.2% of 20,000 simulated games",
       "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4732,8 +4770,8 @@
    "id": "2026-12-02-pax3",
    "kind": "pax3",
    "title": "Points & assists 3-leg",
-   "chance": 0.33719,
-   "miss": 0.66281,
+   "chance": 0.32592,
+   "miss": 0.67408,
    "book_price": 222,
    "games": [
     "PIT @ STL",
@@ -4744,7 +4782,6 @@
    "priced": true,
    "start_utc": "2026-12-03T01:00:00Z",
    "includes_early": [
-    "PIT @ STL",
     "WPG @ UTA"
    ],
    "longshot": false,
@@ -4753,19 +4790,19 @@
      "label": "Robert Thomas 1+ points",
      "market": "pts",
      "team": "STL",
-     "prob": 0.6643,
+     "prob": 0.6421,
      "price": -255.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 1.09 points in 19.8 minutes: 16.0 even strength, 2.5 power play, PP1, 1.3 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "Projected 1.01 points in 20.0 minutes: 16.0 even strength, 2.6 power play, PP1, 1.3 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "STL expected goals 3.25 before empty net and overtime (0.46 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
       "His share: 0.69 expected goals and 1.96 assists per 60 at even strength, 1.27 and 4.11 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 149s until lines are confirmed",
+      "Tonight's deployment: pp1: 62% of 255s team PP",
       "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 1, 1, 3, 3, 3, 0, 0, 2)",
-      "Hit in 66.4% of 20,000 simulated games",
+      "Hit in 64.2% of 20,000 simulated games",
       "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ STL"
@@ -4813,14 +4850,97 @@
      "game": "WPG @ UTA"
     }
    ]
+  },
+  {
+   "id": "2026-12-02-scall",
+   "kind": "scall",
+   "title": "Anytime scorer \u00b7 every game \u00b7 longshot",
+   "chance": 0.02938,
+   "miss": 0.97062,
+   "book_price": 1899,
+   "games": [
+    "TBL @ MTL",
+    "PIT @ STL",
+    "WPG @ UTA"
+   ],
+   "how_chosen": "one anytime goal scorer from every game that has not started: each game's most likely listed scorer, by the model's chance alone. Tonight no listed scorer clears 30% in TBL @ MTL (Cole Caufield, 27.7%), so that game's most likely listed scorer is used",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-03T00:30:00Z",
+   "includes_early": [
+    "PIT @ STL",
+    "TBL @ MTL",
+    "WPG @ UTA"
+   ],
+   "longshot": true,
+   "legs": [
+    {
+     "label": "Cole Caufield anytime goal scorer",
+     "market": "goals",
+     "team": "MTL",
+     "prob": 0.277,
+     "price": 155.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [],
+     "game": "TBL @ MTL"
+    },
+    {
+     "label": "Dylan Holloway anytime goal scorer",
+     "market": "goals",
+     "team": "STL",
+     "prob": 0.3332,
+     "price": 180.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.39 goals in 16.7 minutes: 14.9 even strength, 1.7 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
+      "STL expected goals 3.17 before empty net and overtime (0.45 of it on the power play), against Arturs Silovs (GSAx -0.19 per 60)",
+      "His share: 1.11 expected goals and 1.51 assists per 60 at even strength, 1.78 and 1.82 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -47s EV, pp2: 38% of 255s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 0, 2, 0, 1, 0, 0)",
+      "Hit in 32.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.2% raw reads 33.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ STL"
+    },
+    {
+     "label": "Clayton Keller anytime goal scorer",
+     "market": "goals",
+     "team": "UTA",
+     "prob": 0.3184,
+     "price": 180.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.37 goals in 19.7 minutes: 16.5 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+      "UTA expected goals 3.37 before empty net and overtime (0.79 of it on the power play), against Stuart Skinner (GSAx +0.06 per 60)",
+      "His share: 0.90 expected goals and 1.40 assists per 60 at even strength, 1.46 and 6.10 on the power play; on the ice for 3.1 team expected goals per 60",
+      "Finishing 0.96 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 278s team PP, plus part of his surplus",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 30.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.8% raw reads 31.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "WPG @ UTA"
+    }
+   ]
   }
  ],
  "multi_notes": [
-  "Every anytime scorer triple tonight is under the 5% a slip needs (the most likely of those is 3.5%): each is shown labelled as a longshot.",
-  "Every anytime scorer quadruple tonight is under the 5% a slip needs (the most likely of those is 1.1%): each is shown labelled as a longshot.",
+  "Every anytime scorer triple tonight is under the 5% a slip needs (the most likely of those is 3.2%): each is shown labelled as a longshot.",
+  "Every anytime scorer quadruple tonight is under the 5% a slip needs (the most likely of those is 1.0%): each is shown labelled as a longshot.",
   "Every-game anytime scorer slip: no listed scorer clears 30% in TBL @ MTL (Cole Caufield, 27.7%), so that game's most likely listed scorer is used.",
   "The every-game anytime scorer slip is 2.9%, under the 5% a slip needs: it is shown labelled as a longshot.",
-  "The anytime props 5-leg is 4.6%, under the 5% a slip needs: it is issued as the day's one labelled longshot.",
+  "The anytime props 5-leg is 4.0%, under the 5% a slip needs: it is issued as the day's one labelled longshot.",
   "No anytime props 6-leg: fewer than 6 different players clear the bars tonight (a scorer needs 30%, a point or assist leg 60%, each at a listed price).",
   "No points & assists 4-leg: fewer than 4 different players clear the bars tonight (a scorer needs 30%, a point or assist leg 60%, each at a listed price).",
   "No points & assists 5-leg: fewer than 5 different players clear the bars tonight (a scorer needs 30%, a point or assist leg 60%, each at a listed price).",
