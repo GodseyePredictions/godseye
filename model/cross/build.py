@@ -74,6 +74,13 @@ NBA_NAMES = {"props_4": "Lock · 4-leg props SGP", "props_4b": "Second 4-leg pro
              "star_6": "Star 6-leg SGP", "star_8": "Star 8-leg SGP", "moneyline": "Moneyline"}
 
 
+def _filled(t: dict) -> bool:
+    """A slip its sport built under relaxed rules so that the game carries every size (the NBA fill ladder, 2 December
+    2026; the slip's own note says what was relaxed). It is shown on its game's tab. It is never a part here: cross-game
+    and cross-sport slips join standing-rule slips only."""
+    return bool(t.get("filled")) or str(t.get("note") or "").startswith("Filled on the owner's request")
+
+
 def all_slip_parts(sources: dict = SOURCES) -> list[dict]:
     """Every issued single-game slip in the NBA and NHL (not only the core), as parts for the price-range parlays."""
     out = []
@@ -82,7 +89,7 @@ def all_slip_parts(sources: dict = SOURCES) -> list[dict]:
         site = json.loads(p.read_text()); book = _book(site.get("book"))
         for g in site.get("games", []):
             for t in g.get("tickets", []):
-                if t.get("book_price") is None:
+                if t.get("book_price") is None or _filled(t):
                     continue
                 legs = [{"label": l["label"], "p": round(float(l["p"]), 4), "price": l.get("price"), "book": book} for l in t["legs"]]
                 out.append(_part("NBA", f"{g['away']} @ {g['home']}", g["id"], _utc(g["tip_utc"]), "slip", t["id"], NBA_NAMES.get(t["type"], t["type"]), t["joint"], t["book_price"], legs))
@@ -90,7 +97,7 @@ def all_slip_parts(sources: dict = SOURCES) -> list[dict]:
     if p.exists():
         for g in json.loads(p.read_text()).get("games", []):
             for t in g.get("tickets", []):
-                if t.get("book_price") is None:
+                if t.get("book_price") is None or _filled(t):
                     continue
                 legs = [{"label": l["label"], "p": round(float(l["prob"]), 4), "price": l.get("price"), "book": _book(l.get("book"))} for l in t["legs"]]
                 out.append(_part("NHL", g["label"], g["id"], _utc(g["start_utc"]), "slip", t["id"], t.get("title", t["kind"]), t["chance"], t["book_price"], legs, early=g.get("early", False)))
@@ -105,7 +112,7 @@ def nba_parts(site: dict) -> list[dict]:
         label, start = f"{g['away']} @ {g['home']}", _utc(g["tip_utc"])
         legs = lambda t: [{"label": l["label"], "p": round(float(l["p"]), 4), "price": l.get("price"), "book": book if l.get("price") is not None else None}  # noqa: E731
                           for l in t["legs"]]
-        fours = [t for t in g.get("tickets", []) if t["type"] in ("props_4", "props_4b")]
+        fours = [t for t in g.get("tickets", []) if t["type"] in ("props_4", "props_4b") and not _filled(t)]
         if fours:
             t = max(fours, key=lambda t: t["joint"])
             out.append(_part("NBA", label, g["id"], start, "core", t["id"], "Lock · 4-leg props SGP", t["joint"], t.get("book_price"), legs(t)))
