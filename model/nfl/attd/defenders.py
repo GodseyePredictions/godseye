@@ -6,10 +6,12 @@ Per defender (from play-by-play, keyed on gsis id):
 EWMA per game (shifted, no look-ahead) x the defender's typical snap share.
 
 Unit index for a game = sum over that unit's ACTIVE defenders (played that game in history; for an upcoming game:
-on the active roster, not ruled Out/Doubtful, not in personnel.csv), plus unit availability = active snap share /
-the unit's normal snap share.  Also returns the named defenders for the intel sheets.
+on the active roster, not ruled Out/Doubtful, not ruled out this week in personnel.csv), plus unit availability =
+active snap share / the unit's normal snap share.  Also returns the named defenders for the intel sheets.
 """
 from __future__ import annotations
+
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -102,6 +104,28 @@ def unit_indices(dg: pd.DataFrame, upcoming: pd.DataFrame | None = None):
     return out, names
 
 
+def personnel_out(sched, season, week, path=None) -> set:
+    """(team, name key) pairs data/personnel.csv rules out of one game week; the team is None when the row names none.
+
+    An OUT or INACTIVE read applies only to the game week it was logged in (as_of within the 7 days up to that week's
+    last game day); TRADED and IR carry forward, and so does a note that says traded. This is the rule the offence uses
+    in pipeline.py. Without it every defender scratched once stayed off every later game: Week 13 of 2026 was projected
+    without 88 defenders who were active, Trent McDuffie (LA) and Mansoor Delane (KC) among them."""
+    pf = Path(path) if path else D.DATA_DIR / "personnel.csv"
+    if not pf.exists():
+        return set()
+    P = pd.read_csv(pf)
+    P = P[P.status.astype(str).str.upper().isin(["OUT", "INACTIVE", "TRADED", "IR"])]
+    status = P.status.astype(str).str.upper()
+    gdays = pd.to_datetime(sched[(sched.season == season) & (sched.week == week)].gameday)
+    wk_end = gdays.max()
+    wk_start = wk_end - pd.Timedelta(days=7)
+    asof = pd.to_datetime(P.get("as_of"), errors="coerce")
+    perm = status.isin(["TRADED", "IR"]) | P.note.fillna("").astype(str).str.contains("traded", case=False)
+    P = P[perm | ((asof > wk_start) & (asof <= wk_end))]
+    return {(t if isinstance(t, str) and t else None, n) for t, n in zip(P.team, _nkey(P.name))}
+
+
 def projected_defenders(season, week, sched, rosters, snaps, injuries, dg) -> pd.DataFrame:
     """Defenders expected to play in each unplayed game of the week."""
     games = sched[(sched.season == season) & (sched.week == week) & sched.home_score.isna()]
@@ -118,11 +142,10 @@ def projected_defenders(season, week, sched, rosters, snaps, injuries, dg) -> pd
                    injuries.report_status.isin(["Out", "Doubtful"])]
     out_ids = set(inj.gsis_id)
     act = act[~act.pkey.isin(out_ids)]
-    pf = D.DATA_DIR / "personnel.csv"
-    if pf.exists():
-        P = pd.read_csv(pf)
-        P = P[P.status.str.upper().isin(["OUT", "INACTIVE", "TRADED", "IR"])]
-        act = act[~_nkey(act.player).isin(set(_nkey(P.name)))]
+    barred = personnel_out(sched, season, week)
+    if barred:
+        nk = _nkey(act.player)
+        act = act[[(t, n) not in barred and (None, n) not in barred for t, n in zip(act.team, nk)]]
     # roster status gate (IR / reserve this week)
     r = rosters[(rosters.season == season)]
     wk = week if (r.week == week).any() else r.week.max()
