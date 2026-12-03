@@ -189,6 +189,17 @@ Owner, 3 December evening: "Include Kyren and Kenneth Walker.", "for ATDs analyz
 - **Touchdown options by chance, air or ground.** A touchdown slip's pick was already the highest chance whatever its mix of backs and pass-catchers. The second option no longer has to mix ground and air: it is the next best that differs by two legs and does not carry the pick's weakest leg.
 - **The week's full slate.** With today's games named in `NFL_TD_WEEK` as well, `model/output/nfl_atd_week.json` reads every game of the week and its doubles are the full slate's. Touchdown parlays there stay doubles; longer ones are built only when the owner asks for them by size.
 
+### The algorithm chooses (owner, 3 December 2026, before kick-off)
+
+Owner, 3 December, after the include read took Blake Corum off the touchdown slips: "these are algo picks now YOU choose based on our metrics: snap share, snap targets, targets per game, match ups: O line vs D line, linebackers, WRs vs DBs (safeties, corners), TEs vs DBs (safeties vs corners)."
+
+- **A name the owner mentions is checked against the metrics; it is not put on a slip by name.** The include read was withdrawn the same evening. `NFL_TD_INCLUDE` is used only when the owner says, in those words, to force a named player on.
+- **Where each metric acts.** The chance (`model/nfl/attd/model.py`) reads snap share, carry and target shares, targets a game, red-zone and end-zone shares, own line against the opposing front, coverage by position (yards a target and catch rate allowed to receivers, tight ends and backs) and the defender units. The mark (`scripts/nfl-matchups.py`) reads line against front and goal-line share for backs, dropbacks, yards a target allowed and end-zone share for pass-catchers, then the defence step and the red-zone step.
+- **A displaced back carries no leg on a slip,** rushing or receiving (`displaced` in `scripts/nfl-today.ts`). His legs are rated on the snaps he had as the starter. He stays on the board as a single.
+- **Limits of the read, to say when reporting it:**
+  - Defender units go by listed position. A player listed "DB" counts as a corner, so a team's corner and safety split can be wrong (Kansas City, Week 13: two secondary starters are listed "DB" and its safety room read as thin). Report what a defence allows by position, and who played, before the unit split.
+  - Nothing held says which defender covers which receiver.
+
 ### bet365 milestone format
 
 - Player props are one-sided milestone ladders (e.g. 150+/175+/200+ pass yds), not over/unders.
