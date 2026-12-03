@@ -845,6 +845,36 @@ def test_anytime_scorer_singles_to_quadruples(world):
     assert tickets.scorer_props(games, {**cfg, "tickets": {**cfg["tickets"], "scorer_props": {}}}) == ([], [])
 
 
+def test_one_scorer_from_every_game(world):
+    """Owner, 2 December: "between all NHL games do a multi game Anytime Goal Scorer." One slip, each open game's most
+    likely listed scorer; a game with none at the scorer bar gives its most likely one and the notes say so; under the
+    chance bar it is shown only as a triple or quadruple, labelled a longshot."""
+    S, PS, cfg = world["S"], world["PS"], world["cfg"]
+    out = tickets.build(PS, S, open_gates(), {}, [], {**game_sim.summary(S, cfg), "blowout_flag": False}, [], cfg)
+    mk = lambda n: [{"game_id": i, "label": f"G{i}", "gates_ok": i != n - 1, "early": i == 1, "multi_part": out["multi_part"],   # noqa: E731
+                     "legs": [{**l, "player_id": l["player_id"] * 10 + i} if l.get("player_id") else l for l in out["legs"]]} for i in range(n)]
+    goals = [l for l in out["legs"] if l["market"] == "goals" and l.get("rung") == 1 and l.get("matchup") != "weak"]
+    best = max(l["p"] for l in goals)
+    free = {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.0, "atg_min_prob": 0.0}}
+    t, notes = tickets.scorer_every_game(mk(4), free)                       # four games, the last one fails a gate
+    assert t["kind"] == "scall" and len(t["legs"]) == 3 and sorted(t["game_ids"]) == [0, 1, 2] and not t.get("longshot")
+    assert all(l["prob"] == pytest.approx(best, abs=1e-4) and l["label"].endswith("anytime goal scorer") for l in t["legs"])
+    assert t["chance"] == pytest.approx(best ** 3, abs=1e-4) and t["includes_early"] == ["G1"] and notes == [] and t["notes"] == []
+    # no scorer at the bar: the game's most likely listed scorer is still used, and the notes say so
+    t, notes = tickets.scorer_every_game(mk(4), {**free, "tickets": {**free["tickets"], "atg_min_prob": 0.99}})
+    assert len(t["legs"]) == 3 and any("most likely listed scorer is used" in n for n in notes) and t["notes"] == notes
+    assert "most likely listed scorer is used" in t["how_chosen"]         # the slip itself says so, and keeps saying so once locked
+    # under the chance bar: a triple or quadruple is shown labelled a longshot; any other size is not issued
+    high = {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999, "atg_min_prob": 0.0}}
+    t, notes = tickets.scorer_every_game(mk(4), high)
+    assert t["longshot"] and t["title"].endswith("· longshot") and any("labelled as a longshot" in n for n in notes) and t["notes"] == notes
+    t, notes = tickets.scorer_every_game(mk(6), high)                       # five usable games
+    assert t is None and any("only scorer triples and quadruples" in n for n in notes)
+    assert tickets.scorer_every_game(mk(2), free)[0] is None                # one usable game is not a multi-game slip
+    off = {**free, "tickets": {**free["tickets"], "scorer_props": {**cfg["tickets"]["scorer_props"], "every_game": False}}}
+    assert tickets.scorer_every_game(mk(4), off) == (None, [])
+
+
 def test_anytime_props_two_to_six_legs(world):
     """Owner, 2 December: 2- to 6-leg anytime props (each with an anytime scorer) and points & assists parlays. Different
     players, several a game allowed, a game's legs counted together from its simulations; nothing under the chance bar

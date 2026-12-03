@@ -377,7 +377,7 @@ function MultiSlip({ t }: { t: Multi }) {
 }
 
 /** Anytime Props (owner, 2 December 2026): the anytime-scorer, points and assists parlays. */
-const ANYTIME = /^((anyx|pax|atgx|ptsx)\d|sc\d-.+)$/;
+const ANYTIME = /^((anyx|pax|atgx|ptsx)\d|sc\d-.+|scall)$/;
 /* [kinds, title, what it is, the words the engine's notes use for it (a size not issued says why)] */
 const ANYTIME_SETS: [RegExp, string, string, string | null][] = [
   [/^anyx\d$/, "Anytime props · 2 to 6 legs", "Every slip carries at least one anytime goal scorer. The other legs are the anytime scorer, 1+ point or 1+ assist legs the algorithm rates highest, on different players.", "anytime props"],
@@ -391,10 +391,12 @@ const setNote = (n: string) => ANYTIME_SETS.find(([, , , words]) => words && n.t
    short; atgx is the one-a-game ladder it replaced, kept so a slip already locked under that name still shows. */
 const SCORER_SIZES: [number, string, string][] = [[1, "Singles", "single"], [2, "Doubles", "double"], [3, "Triples", "triple"], [4, "Quadruples", "quadruple"]];
 const scorerSize = (kind: string) => Number(/^(?:sc|atgx)(\d)/.exec(kind)?.[1] ?? 0);
-const isScorerNote = (n: string) => /anytime scorer (single|double|triple|quadruple)/.test(n);
+const isScorerNote = (n: string) => /anytime scorer (single|double|triple|quadruple|slip)/.test(n);
 
 function ScorerProps() {
   const notes = (slate.multi_notes ?? []).filter(isScorerNote);
+  const every = slate.multi.filter((t) => t.kind === "scall");
+  const everyWhy = notes.filter((n) => /every-game anytime scorer slip/i.test(n));
   return (
     <section className="panel">
       <div className="section-head">
@@ -429,6 +431,23 @@ function ScorerProps() {
           </div>
         );
       })}
+      {/* owner, 2 December: "between all NHL games do a multi game Anytime Goal Scorer" (kind scall) */}
+      <div>
+        <h3 style={{ margin: "0 0 8px" }}>Every game · one scorer from each</h3>
+        {every.length > 0 && (
+          <div className="nba-tickets">
+            {every.map((t) => (
+              <MultiSlip t={t} key={t.id} />
+            ))}
+          </div>
+        )}
+        {everyWhy.map((n) => (
+          <p className="sub" style={{ margin: every.length ? "8px 0 0" : 0 }} key={n}>
+            {n}
+          </p>
+        ))}
+        {!every.length && !everyWhy.length && <p className="sub">None tonight.</p>}
+      </div>
     </section>
   );
 }
