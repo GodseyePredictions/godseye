@@ -202,7 +202,8 @@ def best_exact(legs: list[dict], banned: set = frozenset(), c: dict = SETTINGS, 
     if best is None:
         return None
     chance, d, sel = best
-    return {"exact": True, "priced": d is not None, "chance": chance, "price": decimal_to_american(d) if d is not None else None,
+    # prices multiplied can land a hair under the band's edge (2.0 as 1.9999999999999998), which would read -100 for +100
+    return {"exact": True, "priced": d is not None, "chance": chance, "price": decimal_to_american(round(d, 9)) if d is not None else None,
             "legs": sorted(sel, key=lambda l: (l["start_utc"], l["label"])), "parts": []}
 
 
