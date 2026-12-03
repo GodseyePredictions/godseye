@@ -32,7 +32,7 @@ def _schedule():
 
 def record():
     today = _json(OUT / "nfl_today.json")
-    slips = ledger.issued(today, [_json(OUT / "nfl_atd_slips.json"), _json(OUT / "nfl_atd_slips_early.json")])
+    slips = ledger.issued(today, [_json(OUT / f) for f in ("nfl_atd_slips.json", "nfl_atd_slips_early.json", "nfl_atd_week.json", "nfl_atd_carry.json")])
     L = ledger.load(calibrate.LEDGER)
     out = ledger.record(L, slips, ledger.kickoffs(_schedule()))
     ledger.save(L, calibrate.LEDGER)

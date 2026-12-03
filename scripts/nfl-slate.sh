@@ -13,6 +13,17 @@
 # 5. anytime-TD-only slips across the day's games (scripts/nfl-atd-slips.ts): model/output/nfl_atd_slips.json, and with
 #    NFL_EARLY set, the same for the early-window games: model/output/nfl_atd_slips_early.json
 #
+# Sizes asked for by name (owner, 3 December 2026; the flags are read by scripts/nfl-today.ts): NFL_SGP_SIZES="4,6,8,10",
+# NFL_SGP_TDS=2, NFL_TD_SIZES="2,3,4", NFL_ON_REQUEST=1. Without them the standing tiers are built.
+#
+# The rest of the week (owner, 3 December 2026): on a Thursday or Monday the week's other games can be read for touchdowns.
+#   NFL_TD_WEEK="<game ids>" NFL_TD_WEEK_DATES="20261206 20261207"   their listed TD rungs, holds and matchups, then
+#       model/output/nfl_atd_week.json: each game's touchdown read (conditions, defences, play-callers, every scorer's
+#       mark) and the week's touchdown doubles
+#   NFL_TD_CARRY="<game ids>" (some or all of NFL_TD_WEEK)   model/output/nfl_atd_carry.json: carry-over slips, each with a
+#       scorer who clears in today's games and the rest from these games (sizes: NFL_TD_CARRY_SIZES, default "2,3,4")
+# Without them both files are written empty, so nothing from an earlier day stays on the site or in the ledger.
+#
 # Self-learning (owner, 1 December 2026; scripts/nfl-learn.py): before anything is built, every slip whose games are final
 # is graded and each market's correction refitted, so the slate is built on what the graded slips have shown. After the
 # build, the slips issued are recorded in the private ledger (model/nfl/outputs/slip_ledger.json).
@@ -38,9 +49,25 @@ print(f"model/output/nfl_today.json: {len(games)} games")
 PY
 python3 scripts/nfl-combos.py "$@"
 node scripts/nfl-atd-slips.ts
+EMPTY='{"made_at":"","label":"","games":[],"listings":{"source":"","pulled_at":""},"anchor":[],"stopped":[],"reads":[],"rules":[],"perGame":[],"lotto":[],"pool":[],"left":[],"slips":[]}'
+[ -n "${NFL_EARLY:-}" ] || echo "$EMPTY" > model/output/nfl_atd_slips_early.json
 if [ -n "${NFL_EARLY:-}" ]; then
   python3 scripts/nfl-atd-versions.py --holds-only $NFL_EARLY > /dev/null
   NFL_ATD_OUT=model/output/nfl_atd_slips_early.json NFL_ATD_LABEL="${NFL_EARLY_LABEL:-Early window}" node scripts/nfl-atd-slips.ts
+  python3 scripts/nfl-atd-versions.py --holds-only "$@" > /dev/null
+fi
+# the rest of the week: touchdown read and doubles, and carry-over slips that start with today's games
+echo "$EMPTY" > model/output/nfl_atd_week.json
+echo "$EMPTY" > model/output/nfl_atd_carry.json
+if [ -n "${NFL_TD_WEEK:-}" ]; then
+  python3 scripts/nfl-espn-rungs.py ${NFL_TD_WEEK_DATES:?set NFL_TD_WEEK_DATES with NFL_TD_WEEK}
+  printf '%s\n' $NFL_TD_WEEK | xargs -P 3 -I{} sh -c 'python3 scripts/nfl-matchups.py {} > /dev/null'
+  python3 scripts/nfl-atd-versions.py --holds-only $NFL_TD_WEEK > /dev/null
+  NFL_ATD_SIZES="" NFL_ATD_OUT=model/output/nfl_atd_week.json NFL_ATD_LABEL="${NFL_TD_WEEK_LABEL:-The rest of the week}" node scripts/nfl-atd-slips.ts
+  if [ -n "${NFL_TD_CARRY:-}" ]; then
+    python3 scripts/nfl-atd-versions.py --holds-only "$@" $NFL_TD_CARRY > /dev/null
+    NFL_ATD_ANCHOR="$*" NFL_ATD_SIZES="${NFL_TD_CARRY_SIZES:-2,3,4}" NFL_ATD_OUT=model/output/nfl_atd_carry.json NFL_ATD_LABEL="${NFL_TD_CARRY_LABEL:-Carry-over}" node scripts/nfl-atd-slips.ts
+  fi
   python3 scripts/nfl-atd-versions.py --holds-only "$@" > /dev/null
 fi
 python3 scripts/nfl-learn.py record

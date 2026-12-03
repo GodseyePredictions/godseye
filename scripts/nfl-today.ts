@@ -20,6 +20,16 @@
  *   - no slip the algorithm gives under 5% is issued, except the lotto (scripts/nfl-combos.py keeps one lotto a day);
  *   - self-learning: each market's chances are corrected by what graded slip legs have shown
  *     (model/nfl/learning, applied through src/lib/nfl-calibration.ts); a leg keeps its raw chance beside it.
+ *
+ * Owner, 3 December 2026 (KC @ LA): sizes asked for by name, for that slate. They are built only when asked for:
+ *   NFL_SGP_SIZES="4,6,8,10"   the props SGP sizes (standing: 4, 6, 8)
+ *   NFL_SGP_TDS=2              also SGP + 2 anytime TDs at each size (standing: one touchdown leg at most)
+ *   NFL_TD_SIZES="2,3,4"       the game's own touchdown parlays (standing: the double)
+ *   NFL_ON_REQUEST=1           what the standing rules cannot build is still built and says so on the slip: a touchdown
+ *                              place no clearing scorer can take is filled from scorers whose only bar is a weak matchup
+ *                              mark, and a tier's pick under 5% is shown labelled a longshot instead of being dropped.
+ * An "n-leg SGP + anytime TD" slip carries n props legs plus its touchdown leg or legs (until 3 December the touchdown
+ * counted as one of the n). Quarterback props: each quarterback's rated, listed rungs are written out as `qb`.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { nflCatalog, parseConsoleData, type RatedLeg } from "../src/lib/advisor/legs.ts";
@@ -51,6 +61,11 @@ const cat = nflCatalog(parseConsoleData(src));
 const CAL_FILE = root + "model/nfl/outputs/slip_calibration.json";
 const SHIFTS: Shifts = existsSync(CAL_FILE) ? JSON.parse(readFileSync(CAL_FILE, "utf8")).current ?? {} : {};
 calibrateLegs(cat.legs, SHIFTS);
+const askedSizes = (v: string | undefined, min: number) => (v ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n >= min);
+const SIZES = askedSizes(process.env.NFL_SGP_SIZES, 2).length ? askedSizes(process.env.NFL_SGP_SIZES, 2) : NFL_TODAY.sizes;
+const TWO_TDS = Number(process.env.NFL_SGP_TDS ?? 1) >= 2;
+const TD_SIZES = askedSizes(process.env.NFL_TD_SIZES, 2).length ? askedSizes(process.env.NFL_TD_SIZES, 2) : [2];
+const ON_REQUEST = process.env.NFL_ON_REQUEST === "1";
 const GID_ARG = process.argv[2];
 if (!GID_ARG) throw new Error("Usage: node scripts/nfl-today.ts <game_id>");
 const listed = read(`model/output/nfl_listed_rungs_${GID_ARG}.json`) as { game: string; game_id: string; pulled_at: string; source: string; priced?: boolean; rungs: { player: string; market: string; k: number | null; prices: Record<string, number> }[] };
@@ -122,7 +137,43 @@ const tdLeg = (name: string) => cat.legs.find((l) => l.player === name && l.mark
 // defence is checked: a back or pass-catcher whose matchup is not weak, a quarterback facing a run defence that is not stingy
 const tdClears = (name: string, pos: string) =>
   pos === "QB" ? !(MATCH.defences[MATCH.players[name]?.opp]?.run ?? "").startsWith("stingy") && MATCH.players[name]?.td_tag !== "stingy" : tdTagOf(name) !== "weak";
-const tdEligible = atd.board.filter((b) => b.game === GID && !b.singles && !held.has(b.name) && tdClears(b.name, b.pos)).map((b) => tdLeg(b.name)).filter((l): l is RatedLeg => !!l && l.prob >= 0.2);
+const tdListed = (ok: (name: string, pos: string) => boolean) =>
+  atd.board.filter((b) => b.game === GID && !b.singles && !held.has(b.name) && ok(b.name, b.pos)).map((b) => tdLeg(b.name)).filter((l): l is RatedLeg => !!l && l.prob >= 0.2 && !!priceOf(l));
+const tdEligible = tdListed(tdClears);
+// On request only (owner, 3 December): scorers whose one bar is a weak matchup mark may fill a touchdown place the standing
+// rules leave empty. A player held out of parlays or played as a single only (first game back, questionable, displaced,
+// unproven workload, backup-QB offence) never fills: those holds are about whether he plays his role at all.
+const tdFill = ON_REQUEST ? tdListed((n, p) => !tdClears(n, p)) : [];
+const isFill = (l: RatedLeg) => tdFill.includes(l);
+const posOf = (l: RatedLeg) => l.pos ?? MATCH.players[l.player]?.pos ?? "";
+/** Why a fill scorer does not clear, for the slip's note. */
+const fillWhy = (l: RatedLeg) => {
+  const m = MATCH.players[l.player];
+  if (posOf(l) === "QB") return `${l.player}, whose matchup does not clear (the run defence he faces is stingy)`;
+  return `${l.player}, whose matchup does not clear (the defence is ${m?.td_tag === "stingy" && m.td_defence ? m.td_defence : m?.defence ?? "strong against his position"})`;
+};
+/** Touchdown scorers who may share a slip: one back a team, three pass-catchers a team; a double takes one scorer from each team. */
+const tdSetOk = (set: RatedLeg[]) => {
+  const teams = new Map<string, RatedLeg[]>();
+  for (const l of set) teams.set(l.team as string, [...(teams.get(l.team as string) ?? []), l]);
+  if (set.length === 2 && teams.size < 2) return false;
+  return [...teams.values()].every((t) => t.filter((l) => posOf(l) === "RB").length <= 1 && t.filter((l) => posOf(l) === "QB").length <= 1 && t.filter((l) => !["RB", "QB"].includes(posOf(l))).length <= 3);
+};
+/** The touchdown sets of `k` scorers that relax the least: as few fill legs as the game allows, then the highest chance together. */
+function tdSets(k: number, keep = 3): { legs: RatedLeg[]; p: number }[] {
+  const all = [...tdEligible, ...tdFill].sort((a, b) => b.prob - a.prob).slice(0, 12);
+  const sets: RatedLeg[][] = [];
+  const walk = (start: number, cur: RatedLeg[]) => {
+    if (cur.length === k) { if (tdSetOk(cur)) sets.push([...cur]); return; }
+    for (let i = start; i < all.length; i++) { cur.push(all[i]); walk(i + 1, cur); cur.pop(); }
+  };
+  walk(0, []);
+  if (!sets.length) return [];
+  const fills = (x: RatedLeg[]) => x.filter(isFill).length;
+  const least = Math.min(...sets.map(fills));
+  return sets.filter((x) => fills(x) === least).map((legs) => ({ legs, p: jointProbability(legs, cat.corr, NFL_TODAY.searchSims) as number }))
+    .sort((a, b) => b.p - a.p).slice(0, keep);
+}
 
 type Built = { legs: RatedLeg[]; p: number };
 const allowed = (legs: RatedLeg[], c: RatedLeg) =>
@@ -166,7 +217,9 @@ function topSlips(pool: RatedLeg[], n: number, fixed: RatedLeg[] = [], count = 2
   return out.sort((a, b) => b.p - a.p);
 }
 
-type Slip = { title: string; kind: string; pick: boolean; p: number; fair: number; listedMultiplied: number | null; legs: { text: string; p: number; raw: number; record: string; listed: string; why: string[] }[]; note?: string };
+type Slip = { title: string; kind: string; pick: boolean; p: number; fair: number; listedMultiplied: number | null; legs: { text: string; p: number; raw: number; record: string; listed: string; why: string[]; fill?: boolean }[]; note?: string;
+  /** Under the 5% bar: shown, labelled, because the size was asked for by name. */ longshot?: boolean;
+  /** Built outside the standing rules (a fill touchdown leg, two touchdown legs, or under the bar). Never a part of a cross-sport slip. */ relaxed?: boolean };
 const players = Object.fromEntries((D.players as { name: string; why?: string[]; risk?: string | null; team: string; pos: string }[]).map((p) => [p.name, p]));
 const strip = (t: string) => t.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'");
 const whyOf = (l: RatedLeg) => {
@@ -181,23 +234,44 @@ const whyOf = (l: RatedLeg) => {
   const rz = l.market === "atd" && m?.td_defence ? `Touchdown mark ${tdTagOf(l.player)}: the defence is ${m.td_defence}.` : "";
   return [head, rz, wx, role, matchup, l.risk ? `Risk: ${l.risk}` : "", legNote(l.market, l.probRaw ?? l.prob, SHIFTS)].filter((x): x is string => !!x).map((x) => (x.length > 220 ? x.slice(0, 220).replace(/\s+\S*$/, "") + "…" : x));
 };
+/** What a slip says about itself when it was built on request outside the standing rules. */
+const requestNote = (kind: string, b: Built) => {
+  const fills = b.legs.filter(isFill);
+  return [
+    kind === "sgp_atd2" ? "Two touchdown legs on one slip, built on request: the standing rule is one." : "",
+    fills.length ? `Filled on request with ${fills.map(fillWhy).join("; ")}. Under the standing rules ${fills.length > 1 ? "they are singles" : "he is a single"} only.` : "",
+    b.p < NFL_TODAY.minChance && kind !== "lotto" ? "A longshot: the algorithm gives it under 5%. It misses far more often than it hits." : "",
+  ].filter(Boolean);
+};
 const toSlip = (title: string, kind: string, b: Built, pick: boolean, note?: string): Slip => ({
-  title, kind, pick, p: b.p, fair: fairAmerican(b.p) as number, note,
+  title, kind, pick, p: b.p, fair: fairAmerican(b.p) as number, note: [note, ...requestNote(kind, b)].filter(Boolean).join(" ") || undefined,
+  ...(b.p < NFL_TODAY.minChance && kind !== "lotto" ? { longshot: true } : {}), ...(requestNote(kind, b).length ? { relaxed: true } : {}),
   // the listed prices of the legs multiplied together: what the books charge leg by leg. A book prices a same-game
   // parlay lower than this. Shown so the slip's price is never mistaken for the algorithm's fair price.
   listedMultiplied: (() => { const d = b.legs.reduce((a, l) => { const bp = best(priceOf(l)); return a * (bp ? toDecimal(bp[1]) : NaN); }, 1); return Number.isFinite(d) ? (d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1))) : null; })(),
-  legs: b.legs.map((l) => { const bp = best(priceOf(l)); return { text: text(l), p: l.prob, raw: l.probRaw ?? l.prob, record: l.hits != null && l.games ? `cleared in ${l.hits} of ${l.games} games` : "", listed: listedText(l), why: whyOf(l) }; }),
+  legs: b.legs.map((l) => { const bp = best(priceOf(l)); return { text: text(l), p: l.prob, raw: l.probRaw ?? l.prob, record: l.hits != null && l.games ? `cleared in ${l.hits} of ${l.games} games` : "", listed: listedText(l), why: whyOf(l), ...(isFill(l) ? { fill: true } : {}) }; }),
 });
 
-// ---- 1. props SGPs and 2. SGP + one anytime TD, at each size: the algorithm's pick and the next best.
-// Nothing under the chance bar is issued (owner, 1 December); the lotto further down is the one exception.
-const issue = (bs: Built[]) => bs.filter((b) => b.p >= NFL_TODAY.minChance);
-const sgps: Slip[] = [], hybrids: Slip[] = [];
-for (const n of NFL_TODAY.sizes) {
-  issue(topSlips(floorPool, n)).forEach((b, i) => sgps.push(toSlip(`${n}-leg SGP`, "sgp", b, i === 0)));
-  // one anytime TD at most: slips with two went 0 of 29 in Week 12, so they are no longer built (owner, 1 December)
-  const options = issue(tdEligible.flatMap((td) => topSlips(floorPool, n, [td], 1)).sort((a, b) => b.p - a.p).slice(0, 2));
-  options.forEach((b, i) => hybrids.push(toSlip(`${n}-leg SGP + anytime TD`, "sgp_atd", b, i === 0)));
+// ---- 1. props SGPs, 2. SGP + one anytime TD and, when asked for, 3. SGP + two, at each size: the algorithm's pick and
+// the next best. Nothing under the chance bar is issued (owner, 1 December); the lotto further down is the one exception,
+// and on request (NFL_ON_REQUEST) a tier's pick under the bar is shown labelled a longshot.
+const issue = (bs: Built[]) => bs.filter((b, i) => b.p >= NFL_TODAY.minChance || (ON_REQUEST && i === 0));
+const sgps: Slip[] = [], hybrids: Slip[] = [], unbuilt: string[] = [];
+const short = (what: string, n: number) => `${what}: not built. ${floorPool.length} props legs clear the rules, and ${n} that fit one slip (at most ${NFL_TODAY.maxLegsPerPlayer} a player, one under 65%) cannot be drawn from them.`;
+for (const n of SIZES) {
+  const props = issue(topSlips(floorPool, n));
+  props.forEach((b, i) => sgps.push(toSlip(`${n}-leg SGP`, "sgp", b, i === 0)));
+  if (!props.length) unbuilt.push(short(`${n}-leg SGP`, n));
+  // n props legs plus one anytime TD (owner, 1 December: one at most; slips with two went 0 of 29 in Week 12), from a scorer
+  // who clears. When none clears, on request only, the place is filled and the slip says so.
+  const one = issue(tdSets(1, 6).flatMap((t) => topSlips(floorPool, n + 1, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 2));
+  one.forEach((b, i) => hybrids.push(toSlip(`${n}-leg SGP + anytime TD`, "sgp_atd", b, i === 0)));
+  // n props legs plus two anytime TDs: only when the owner asks for the tier (NFL_SGP_TDS=2)
+  if (TWO_TDS) {
+    const two = issue(tdSets(2).flatMap((t) => topSlips(floorPool, n + 2, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 1));
+    two.forEach((b) => hybrids.push(toSlip(`${n}-leg SGP + 2 anytime TDs`, "sgp_atd2", b, true)));
+    if (!two.length) unbuilt.push(tdSets(2).length ? short(`${n}-leg SGP + 2 anytime TDs`, n) : `${n}-leg SGP + 2 anytime TDs: not built. Two touchdown scorers from this game cannot share a slip under the rules.`);
+  }
 }
 // ---- rushing-only SGPs (on request, e.g. a rain game; NFL_RUSH_SGP=1): backs' listed rush-yards rungs the algorithm rates
 // 55% or better, one rung per player, at most one leg under 65%; the highest-chance slip at each size and the next best
@@ -222,24 +296,43 @@ const lottoPool = [...new Set([...lottoProps.values()].sort((a, b) => b.prob - a
 const lottoCands = [6, 7, 8].flatMap((n) => topSlips(lottoPool, n, [], 10, (p) => (fairAmerican(p) as number) >= NFL_TODAY.lottoFairFrom, false, 1 / 22)).filter((b) => (fairAmerican(b.p) as number) >= NFL_TODAY.lottoFairFrom && (UNPRICED || (toSlip("", "", b, false).listedMultiplied ?? 0) >= NFL_TODAY.lottoFairFrom)).sort((a, b) => b.p - a.p);
 const lotto = lottoCands[0] ? toSlip(`Lotto · ${lottoCands[0].legs.length}-leg`, "lotto", lottoCands[0], true, `Higher rungs and touchdown scorers the algorithm rates ${Math.round(NFL_TODAY.aggressive[0] * 100)}% or better, at most one props leg under 65%. A lotto is 1 in 16 or longer.`) : null;
 
-// ---- 4. anytime TD, tonight: singles, and the double the one-player-per-team rule allows
-const board = atd.board.filter((b) => b.game === GID).slice(0, 6).map((b) => { const l = tdLeg(b.name); const bp = l ? best(priceOf(l)) : null; const p = l ? l.prob : b.p; return { name: b.name, team: b.team, pos: b.pos, p, raw: b.p, fair: fairAmerican(p) as number, flag: b.singles ? "single only this week" : held.has(b.name) ? `held out of parlays: ${held.get(b.name)}` : !tdClears(b.name, b.pos) ? "matchup does not clear: single only" : "", listed: bp ? `${bp[0] === "draftkings" ? "DraftKings" : "FanDuel"} ${bp[1] > 0 ? "+" : ""}${bp[1]}` : "", price: bp ? bp[1] : null, why: l ? whyOf(l) : [] }; });
-const byTeam = new Map<string, RatedLeg[]>();
-for (const l of tdEligible) byTeam.set(l.team as string, [...(byTeam.get(l.team as string) ?? []), l]);
-const teams = [...byTeam.values()];
-let dbl: Built | null = null;
-if (teams.length >= 2) for (const a of teams[0]) for (const b of teams[1]) { const p = jointProbability([a, b], cat.corr, NFL_TODAY.finalSims) as number; if (!dbl || p > dbl.p) dbl = { legs: [a, b], p }; }
-if (dbl && dbl.p < NFL_TODAY.minChance) dbl = null;
+// ---- 4. anytime TD, this game: the board (singles), and the touchdown parlays: the double, and the longer sizes asked for
+const board = atd.board.filter((b) => b.game === GID).slice(0, 10).map((b) => { const l = tdLeg(b.name); const bp = l ? best(priceOf(l)) : null; const p = l ? l.prob : b.p; return { name: b.name, team: b.team, pos: b.pos, p, raw: b.p, fair: fairAmerican(p) as number, flag: b.singles ? "single only this week" : held.has(b.name) ? `held out of parlays: ${held.get(b.name)}` : !tdClears(b.name, b.pos) ? "matchup does not clear: single only" : "", listed: bp ? `${bp[0] === "draftkings" ? "DraftKings" : "FanDuel"} ${bp[1] > 0 ? "+" : ""}${bp[1]}` : l && priceOf(l) ? "DraftKings · price in app" : "", price: bp ? bp[1] : null, mark: tdTagOf(b.name), clears: !b.singles && !held.has(b.name) && tdClears(b.name, b.pos), why: l ? whyOf(l) : [] }; });
+const TD_NAME: Record<number, string> = { 2: "double", 3: "triple", 4: "quadruple" };
+const tdSlips: (Slip & { size: number })[] = [];
+for (const n of TD_SIZES) {
+  const name = `Anytime TD ${TD_NAME[n] ?? `${n}-leg`}`;
+  const set = tdSets(n, 1)[0];
+  if (!set) { if (n > 2 || ON_REQUEST) unbuilt.push(`${name}: not built. ${tdEligible.length} scorer${tdEligible.length === 1 ? " clears" : "s clear"} for a touchdown parlay in this game${ON_REQUEST ? `, and ${tdFill.length} more could fill a place` : ""}.`); continue; }
+  const b = { legs: set.legs, p: jointProbability(set.legs, cat.corr, NFL_TODAY.finalSims) as number };
+  if (b.p < NFL_TODAY.minChance && !ON_REQUEST) { if (n > 2) unbuilt.push(`${name}: not issued. The algorithm gives its most likely one ${(b.p * 100).toFixed(1)}%, under the 5% bar.`); continue; }
+  tdSlips.push({ ...toSlip(name, "atd", b, true, n === 2 ? "One scorer from each team: teammates share the same touchdowns." : "Several scorers from one game. Teammates share touchdowns, and the chance shown accounts for that."), size: n });
+}
+
+// ---- 5. quarterback props (owner, 3 December): every rung the algorithm rates that the book lists, for each quarterback
+const QB_ORDER = ["pass_yds", "pass_td", "pass_att", "rush_yds", "carries"];
+const onSlips = new Set([...sgps, ...hybrids, ...(lotto ? [lotto] : [])].flatMap((x) => x.legs.map((l) => l.text)));
+const qb = Object.values((game.qb ?? {}) as Record<string, string>).map((name) => {
+  const tg = tagOf(name), need = RUNG_BY_MATCHUP[tg];
+  const legs = cat.legs.filter((l) => l.player === name && l.game === GAME && l.market !== "atd" && l.side === "over" && validRung(l.market, l.threshold) && !!priceOf(l) && l.prob >= 0.1)
+    .sort((a, b) => QB_ORDER.indexOf(a.market) - QB_ORDER.indexOf(b.market) || (a.threshold as number) - (b.threshold as number));
+  return { name, team: players[name]?.team ?? "", mark: tg, defence: MATCH.players[name]?.defence ?? "", needs: need,
+    legs: legs.map((l) => ({ text: text(l), p: l.prob, raw: l.probRaw ?? l.prob, record: l.hits != null && l.games ? `cleared in ${l.hits} of ${l.games} games` : "", listed: listedText(l),
+      note: l.singlesOnly ? "single only this week" : onSlips.has(text(l)) ? "on today's slips" : l.prob >= need ? "clears for slips" : `single only: under the ${Math.round(need * 100)}% a ${tg} matchup needs` })) };
+});
 
 const out = {
   game: GAME, game_id: GID, kickoff: `${game.weekday} ${game.kick}`, day: game.day, venue: game.venue,
   built_from: D.meta.built, made_at: new Date().toISOString(), listings: { source: listed.source, pulled_at: listed.pulled_at },
   script: (D.script_sgp.find((x: { game: string }) => x.game === GID)?.notes ?? []) as string[],
-  rules: ["Slips are built around the mismatches: at least half the legs come from strong matchups where the game has them.", "Touchdown legs clear only when the scorer's matchup is not weak once the defence's red-zone record against his kind of touchdown is counted (rushing TDs to backs, TDs to receivers, to tight ends, quarterback runs).", "Weather lifts a back only when his run matchup is not already weak; it always drops the passing game a step outdoors in rain, snow or wind of 15 mph or more.", "At each size the second option does not carry the first one's weakest leg.", ...(UNPRICED ? ["Every leg is a rung DraftKings lists (read from ESPN). ESPN carries no NFL prices today, so check each slip's price in the app."] : []), ...(MATCH.weather?.bad ? [`Weather: ${MATCH.weather.note}.`] : []), "Each leg is set by its matchup: a strong mismatch steps up a rung (66%+), a neutral matchup takes a floor rung (75%+), a weak one stays conservative (80%+).", `Every props leg is a rung a sportsbook lists, at its listed price; receptions start at ${NFL_TODAY.receptionsFrom}+.`, `At most one leg under 65% and at most ${NFL_TODAY.maxLegsPerPlayer} legs per player.`, "Props slips carry no touchdown leg; SGP + anytime TD slips carry exactly one, from a scorer the algorithm clears for parlays.", `The 4-leg SGP pick is the game's core slip. No slip under ${Math.round(NFL_TODAY.minChance * 100)}% is issued, except the lotto.`, slateNote(SHIFTS), ...[...displaced].map((n) => `${n} carries no rushing leg: the algorithm flags him as displaced (${atd.held.find((h) => h[0] === n)?.[2].replace(/^displaced: /, "")}).`)],
-  sgps, hybrids, lotto, rush,
-  atd: { singles: board, double: dbl ? toSlip("Anytime TD double", "atd", dbl, true, "One scorer from each team: teammates share the same touchdowns.") : null, held: atd.held.filter((h) => atd.board.some((b) => b.name === h[0] && b.game === GID)).map((h) => ({ name: h[0], why: h[2] })) },
+  rules: ["Slips are built around the mismatches: at least half the legs come from strong matchups where the game has them.", "Touchdown legs clear only when the scorer's matchup is not weak once the defence's red-zone record against his kind of touchdown is counted (rushing TDs to backs, TDs to receivers, to tight ends, quarterback runs).", "Weather lifts a back only when his run matchup is not already weak; it always drops the passing game a step outdoors in rain, snow or wind of 15 mph or more.", "At each size the second option does not carry the first one's weakest leg.", ...(UNPRICED ? ["Every leg is a rung DraftKings lists (read from ESPN). ESPN carries no NFL prices today, so check each slip's price in the app."] : []), ...(MATCH.weather?.bad ? [`Weather: ${MATCH.weather.note}.`] : []), "Each leg is set by its matchup: a strong mismatch steps up a rung (66%+), a neutral matchup takes a floor rung (75%+), a weak one stays conservative (80%+).", `Every props leg is a rung a sportsbook lists, at its listed price; receptions start at ${NFL_TODAY.receptionsFrom}+.`, `At most one leg under 65% and at most ${NFL_TODAY.maxLegsPerPlayer} legs per player.`, "Props slips carry no touchdown leg. An n-leg SGP + anytime TD slip is n props legs plus one touchdown leg, from a scorer the algorithm clears for parlays.", `The 4-leg SGP pick is the game's core slip. No slip under ${Math.round(NFL_TODAY.minChance * 100)}% is issued, except the lotto${ON_REQUEST ? " and the sizes asked for by name, which are shown labelled as longshots" : ""}.`,
+    ...(ON_REQUEST || TWO_TDS || SIZES.some((n) => !NFL_TODAY.sizes.includes(n)) || TD_SIZES.some((n) => n > 2) ? [`Asked for by name for this game: ${[SIZES.some((n) => !NFL_TODAY.sizes.includes(n)) ? `${SIZES.filter((n) => !NFL_TODAY.sizes.includes(n)).join("- and ")}-leg SGPs` : "", TWO_TDS ? "SGP + 2 anytime TDs" : "", TD_SIZES.some((n) => n > 2) ? "touchdown triples and quadruples" : ""].filter(Boolean).join(", ")}. The standing rules build one touchdown leg per SGP and touchdown doubles only.${ON_REQUEST ? " Where no scorer who clears can take a touchdown place, it is filled from scorers whose matchup does not clear, and the slip says so. A player held out of parlays or played as a single only never fills." : ""}`] : []), slateNote(SHIFTS), ...[...displaced].map((n) => `${n} carries no rushing leg: the algorithm flags him as displaced (${atd.held.find((h) => h[0] === n)?.[2].replace(/^displaced: /, "")}).`)],
+  sgps, hybrids, lotto, rush, qb, unbuilt,
+  atd: { singles: board, double: tdSlips.find((x) => x.size === 2) ?? null, more: tdSlips.filter((x) => x.size > 2), held: atd.held.filter((h) => atd.board.some((b) => b.name === h[0] && b.game === GID)).map((h) => ({ name: h[0], why: h[2] })) },
 };
 writeFileSync(root + `model/output/nfl_today_${GID}.json`, JSON.stringify(out));
 const line = (s: { title: string; pick: boolean; p: number; fair: number; legs: { text: string }[] }) => `  ${s.pick ? "*" : " "} ${s.title.padEnd(26)} ${(s.p * 100).toFixed(1).padStart(5)}%  fair ${String(s.fair).padStart(6)}  ${s.legs.map((l) => l.text).join("; ")}`;
 console.log(`${GAME}: floor pool ${floorPool.length}, aggressive pool ${aggressivePool.length}, TD-eligible ${tdEligible.map((l) => l.player).join(", ")}`);
-for (const s of [...rush, ...sgps, ...hybrids, ...(lotto ? [lotto] : []), ...(out.atd.double ? [out.atd.double] : [])]) console.log(line(s));
+for (const s of [...rush, ...sgps, ...hybrids, ...(lotto ? [lotto] : []), ...tdSlips]) console.log(line(s));
+for (const u of unbuilt) console.log(`  - ${u}`);
+for (const q of qb) console.log(`  QB ${q.name} (${q.mark}, needs ${Math.round(q.needs * 100)}%): ${q.legs.map((l) => `${l.text.replace(q.name + " ", "")} ${(l.p * 100).toFixed(0)}%`).join(", ")}`);

@@ -45,21 +45,27 @@ def parse_leg(text: str) -> tuple[str, str, int | None]:
 
 def _leg(l: dict, game_id: str) -> dict:
     player, market, k = parse_leg(l["text"])
-    return {"text": l["text"], "player": player, "market": market, "k": k, "game_id": game_id,
-            "p": round(float(l["p"]), 5), "p_raw": round(float(l.get("raw", l["p"])), 5)}
+    out = {"text": l["text"], "player": player, "market": market, "k": k, "game_id": game_id,
+           "p": round(float(l["p"]), 5), "p_raw": round(float(l.get("raw", l["p"])), 5)}
+    if l.get("fill"):               # placed on request against the matchup rule: graded, but not a sample for the fit
+        out["fill"] = True
+    return out
 
 
 def _slip(kind: str, s: dict, legs: list[dict]) -> dict:
     games = sorted({l["game_id"] for l in legs})
     season, week = (int(x) for x in games[0].split("_")[:2])
     key = "|".join([kind, s["title"], *sorted(l["text"] for l in legs)])
-    return {"id": hashlib.sha1(key.encode()).hexdigest()[:12], "season": season, "week": week, "games": games, "kind": kind,
-            "title": s["title"], "pick": bool(s.get("pick")), "p": round(float(s["p"]), 5), "legs": legs, "graded": False, "result": None}
+    out = {"id": hashlib.sha1(key.encode()).hexdigest()[:12], "season": season, "week": week, "games": games, "kind": kind,
+           "title": s["title"], "pick": bool(s.get("pick")), "p": round(float(s["p"]), 5), "legs": legs, "graded": False, "result": None}
+    if s.get("relaxed"):            # built on request outside the standing rules (scripts/nfl-today.ts)
+        out["relaxed"] = True
+    return out
 
 
 def issued(today: dict, atd_files: list[dict]) -> list[dict]:
     """Every slip in a slate's output files, each once. `today` is model/output/nfl_today.json; `atd_files` the anytime-TD
-    slip files (full slate and early window)."""
+    slip files (full slate, early window, the rest of the week and the carry-over slips)."""
     by_label = {g["game"]: g["game_id"] for g in today.get("games", [])}
     out, seen = [], set()
 
@@ -75,15 +81,17 @@ def issued(today: dict, atd_files: list[dict]) -> list[dict]:
                 add(s.get("kind") or kind, s, [_leg(l, gid) for l in s["legs"]])
         if g.get("lotto"):
             add("lotto", g["lotto"], [_leg(l, gid) for l in g["lotto"]["legs"]])
-        if (g.get("atd") or {}).get("double"):
-            add("atd", g["atd"]["double"], [_leg(l, gid) for l in g["atd"]["double"]["legs"]])
+        for s in [(g.get("atd") or {}).get("double"), *((g.get("atd") or {}).get("more") or [])]:
+            if s:
+                add("atd", s, [_leg(l, gid) for l in s["legs"]])
     for c in today.get("combos") or []:
         add("combo", c, [_leg(l, by_label[l["game"]]) for l in c["legs"]])
     for A in atd_files:
         for group in ("slips", "lotto", "perGame"):
             for s in A.get(group) or []:
-                legs = [_leg(l, by_label[l["game"].split(" · ")[0].strip()]) for l in s["legs"]]
-                add("atd_lotto" if group == "lotto" else "atd", s, legs)
+                # a leg names its game (game_id); files written before 3 December carry only the label of a game in `today`
+                legs = [_leg(l, l.get("game_id") or by_label[l["game"].split(" · ")[0].strip()]) for l in s["legs"]]
+                add("atd_lotto" if group == "lotto" else "atd_carry" if s.get("carry") else "atd", s, legs)
     return out
 
 

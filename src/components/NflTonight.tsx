@@ -5,11 +5,12 @@ import raw from "../../model/output/nfl_today.json";
 import { Slip, american, pct } from "@/components/Slip";
 
 type Leg = { text: string; p: number; record?: string; listed?: string; why?: string[] };
-type S = { title: string; kind?: string; pick: boolean; p: number; fair: number; listedMultiplied?: number | null; legs: Leg[]; note?: string };
+type S = { title: string; kind?: string; pick: boolean; p: number; fair: number; listedMultiplied?: number | null; legs: Leg[]; note?: string; longshot?: boolean };
+type Qb = { name: string; team: string; mark: string; defence: string; needs: number; legs: { text: string; p: number; record?: string; listed?: string; note: string }[] };
 type Single = { name: string; team: string; pos: string; p: number; fair: number; flag: string; listed: string; why: string[] };
 type Game = {
   game: string; game_id: string; kickoff: string; venue: string; listings: { source: string; pulled_at: string };
-  sgps: S[]; hybrids: S[]; lotto: S | null; rush?: S[];
+  sgps: S[]; hybrids: S[]; lotto: S | null; rush?: S[]; qb?: Qb[]; unbuilt?: string[];
   atd: { singles: Single[]; double: S | null; held: { name: string; why: string }[] };
 };
 type Combo = { title: string; group: string; p: number; games: string[]; slips: { game: string; title: string; p: number }[]; legs: { text: string; p: number; listed?: string; game: string }[] };
@@ -23,7 +24,7 @@ const et = (iso: string) => new Date(iso).toLocaleTimeString("en-CA", { hour: "n
 function Card({ s, game }: { s: S; game: string }) {
   return (
     <Slip
-      badge={s.pick ? "Algo pick" : "Godseye slip"}
+      badge={s.longshot ? "Longshot" : s.pick ? "Algo pick" : "Godseye slip"}
       pick={s.pick}
       title={s.title}
       meta={game}
@@ -102,14 +103,81 @@ function GamePack({ g }: { g: Game }) {
           key={x[0].title}
           game={g.game}
           title={`${g.game}: ${x[0].title}${x[0].title === CORE ? " · core slip" : ""}`}
-          sub={x[0].title === CORE ? "The game's core slip. Props only, no touchdown legs." : "Props only, no touchdown legs."}
+          sub={x[0].title === CORE ? "The game's core slip. Props only, no anytime-touchdown legs." : "Props only, no anytime-touchdown legs."}
           slips={x}
         />
       ))}
-      {bySize(g.hybrids).map((x) => (
-        <Tier key={x[0].title} game={g.game} title={`${g.game}: ${x[0].title}`} sub="Props legs plus one anytime touchdown." slips={x} />
+      {bySize(g.hybrids.filter((x) => x.kind !== "sgp_atd2")).map((x) => (
+        <Tier key={x[0].title} game={g.game} title={`${g.game}: ${x[0].title}`} sub="The props legs plus one anytime touchdown, from a scorer whose matchup clears." slips={x} />
+      ))}
+      {bySize(g.hybrids.filter((x) => x.kind === "sgp_atd2")).map((x) => (
+        <Tier
+          key={x[0].title}
+          game={g.game}
+          title={`${g.game}: ${x[0].title}`}
+          sub="The props legs plus two anytime touchdowns. Built on request: the standing rule is one touchdown leg on an SGP."
+          slips={x}
+        />
       ))}
       {g.lotto && <Tier game={g.game} title={`${g.game}: lotto`} sub="A longshot: the algorithm makes it 1 in 16 or less likely, and the books' leg prices combine to +1500 or longer." slips={[g.lotto]} />}
+      {!!g.unbuilt?.length && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>{g.game}: sizes not built</h2>
+            </div>
+          </div>
+          <ul className="why">
+            {g.unbuilt.map((u) => (
+              <li key={u}>{u}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {(g.qb ?? []).filter((q) => q.legs.length > 0).length > 0 && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>{g.game}: quarterback props</h2>
+              <p className="sub">
+                Every quarterback rung the algorithm rates that DraftKings lists: passing yards, passing touchdowns, pass attempts and rushing yards. A rung goes on a
+                slip only when it clears the bar its matchup sets; the rest are singles.
+              </p>
+            </div>
+          </div>
+          {(g.qb ?? []).filter((q) => q.legs.length > 0).map((q) => (
+            <div key={q.name}>
+              <p className="sub">
+                <b>{q.name}</b> ({q.team}): {q.mark} matchup, {q.defence}. A slip leg needs {pct(q.needs)}.
+              </p>
+              <div className="scroll">
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th>Leg</th>
+                      <th>Chance</th>
+                      <th>Listed</th>
+                      <th>Note</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {q.legs.map((l) => (
+                      <tr key={l.text}>
+                        <td>
+                          <b>{l.text.replace(`${q.name} `, "")}</b> {l.record && <small>{l.record}</small>}
+                        </td>
+                        <td className="num">{pct(l.p, 1)}</td>
+                        <td className="num">{l.listed || "–"}</td>
+                        <td>{l.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
     </>
   );
 }
@@ -132,7 +200,7 @@ export function NflTonight() {
           {T.rules.map((r) => (
             <li key={r}>{r}</li>
           ))}
-          <li>Touchdown-only slips (singles and doubles) are on the Anytime TD tab.</li>
+          <li>Touchdown-only slips (singles, doubles and any longer size asked for) are on the Anytime TD tab.</li>
           <li>Prices from {T.listings.source}. &ldquo;Books&apos; leg prices combined&rdquo; multiplies each leg&apos;s listed price; a book prices the same legs as a same-game parlay shorter than that.</li>
         </ul>
       </section>

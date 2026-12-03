@@ -203,3 +203,82 @@ def test_a_note_beside_a_locked_line_parlay_says_no_new_one():
     out = build.say_new(doc([{"kind": "cross-lines-4", "locked": True}]))
     assert out["cross_lines_notes"] == ["No new " + both[3:]] and out["algo"]["NBA"]["lines_notes"] == [none, size]
 
+
+
+# ---- the cross-sport lotto (owner, 3 December 2026): the NFL game's anytime TD double and the NHL's best scorer double
+TD_DOUBLE = {"title": "Anytime TD double", "pick": True, "p": 0.095, "listedMultiplied": None, "relaxed": True,
+             "note": "One scorer from each team. Filled on request with B, whose matchup does not clear.",
+             "legs": [{"text": "A anytime TD", "p": 0.22, "listed": "DraftKings · price in app"}, {"text": "B anytime TD", "p": 0.41, "listed": "DraftKings · price in app", "fill": True}]}
+
+
+def scorer(tid, chance, price, start="2026-12-04T01:00:00Z", n=2):
+    return {"id": tid, "kind": tid, "title": "Anytime scorer double", "chance": chance, "book_price": price, "start_utc": start,
+            "legs": [{"label": f"G{i} anytime goal scorer", "prob": 0.41, "price": 130.0, "book": "draftkings"} for i in range(n)]}
+
+
+def lotto_sources(tmp_path, nfl_doc, nhl_doc):
+    src = {}
+    for name, doc in (("NFL", nfl_doc), ("NHL", nhl_doc)):
+        src[name] = tmp_path / f"{name}.json"; src[name].write_text(json.dumps(doc))
+    return src
+
+
+def with_double(double=TD_DOUBLE):
+    doc = json.loads(json.dumps(NFL)); doc["games"][0]["atd"] = {"double": double}
+    return doc
+
+
+def test_the_lotto_joins_the_td_double_with_the_most_likely_scorer_double(tmp_path):
+    nhl_doc = {**NHL, "multi": [scorer("sc2-1-2", 0.16, 400), scorer("sc2-1-3", 0.17, 330), scorer("sc3-1-2-3", 0.07, 900, n=3)]}
+    lot, notes = build.lotto(lotto_sources(tmp_path, with_double(), nhl_doc), NOW)
+    assert notes == [] and lot["kind"] == "lotto" and lot["lotto"] is True and lot["sports"] == ["NFL", "NHL"]
+    assert [p["id"] for p in lot["parts"]] == ["2026_13_KC_LA-td2", "sc2-1-3"]
+    assert lot["chance"] == pytest.approx(0.095 * 0.17, abs=1e-5) and lot["chance"] < build.SETTINGS["min_chance"]
+    assert lot["book_price"] is None                       # the NFL legs carry no listed price, so none is made up
+    assert "Filled on request with B" in lot["note"] and lot["start_utc"] == "2026-12-04T01:00:00+00:00"
+
+
+def test_no_nfl_game_means_no_lotto_and_nothing_is_said(tmp_path):
+    nhl_doc = {**NHL, "multi": [scorer("sc2-1-3", 0.17, 330)]}
+    assert build.lotto(lotto_sources(tmp_path, {"games": []}, nhl_doc), NOW) == (None, [])
+    started = datetime(2026, 12, 4, 2, 0, tzinfo=timezone.utc)          # after the 8:15 pm ET kick-off
+    assert build.lotto(lotto_sources(tmp_path, with_double(), nhl_doc), started) == (None, [])
+
+
+def test_the_lotto_says_which_part_is_missing(tmp_path):
+    nhl_doc = {**NHL, "multi": [scorer("sc2-1-3", 0.17, 330)]}
+    lot, notes = build.lotto(lotto_sources(tmp_path, NFL, nhl_doc), NOW)
+    assert lot is None and "the NFL game has no anytime TD double" in notes[0]
+    lot, notes = build.lotto(lotto_sources(tmp_path, with_double(), {**NHL, "multi": [scorer("sc3-1-2-3", 0.07, 900, n=3)]}), NOW)
+    assert lot is None and "the NHL has no anytime scorer double" in notes[0]
+
+
+def test_a_run_issues_the_lotto_under_the_bar_and_locks_it(tmp_path, monkeypatch):
+    src = {"NBA": tmp_path / "none.json", **lotto_sources(tmp_path, with_double(), {**NHL, "multi": [scorer("sc2-1-3", 0.17, 330)]})}
+    site, ledger = tmp_path / "cross.json", tmp_path / "ledger.json"
+    monkeypatch.setenv("CROSS_LOTTO", "1")
+    out = build.run(NOW, src, site, ledger)
+    monkeypatch.delenv("CROSS_LOTTO")
+    lot = [s for s in out["slips"] if s["kind"] == "lotto"]
+    assert len(lot) == 1 and lot[0]["id"] == "2026-12-03-cross-lotto-nfl-nhl" and out["slips"][-1]["kind"] == "lotto"
+    # a relaxed NFL slip is never a part of the standing cross-sport slips
+    relaxed = with_double(); relaxed["games"][0]["sgps"][0]["relaxed"] = True
+    assert build.nfl_parts(relaxed) == []
+    after = build.run(datetime(2026, 12, 4, 1, 30, tzinfo=timezone.utc), src, site, ledger)
+    assert [s["id"] for s in after["slips"] if s["kind"] == "lotto"] == ["2026-12-03-cross-lotto-nfl-nhl"] and after["slips"][-1]["locked"]
+
+
+
+def test_the_lotto_is_built_on_request_and_then_kept_until_it_locks(tmp_path, monkeypatch):
+    monkeypatch.delenv("CROSS_LOTTO", raising=False)
+    src = {"NBA": tmp_path / "none.json", **lotto_sources(tmp_path, with_double(), {**NHL, "multi": [scorer("sc2-1-3", 0.17, 330)]})}
+    site, ledger = tmp_path / "cross.json", tmp_path / "ledger.json"
+    lottos = lambda out: [s for s in out["slips"] if s["kind"] == "lotto"]  # noqa: E731
+    assert lottos(build.run(NOW, src, site, ledger)) == []                 # not asked for: an NFL day alone issues none
+    monkeypatch.setenv("CROSS_LOTTO", "1")
+    assert len(lottos(build.run(NOW, src, site, ledger))) == 1
+    monkeypatch.delenv("CROSS_LOTTO")
+    # a later run without the flag (another session's) rebuilds it on the parts as they now stand
+    src["NHL"].write_text(json.dumps({**NHL, "multi": [scorer("sc2-1-4", 0.18, 320)]}))
+    later = lottos(build.run(datetime(2026, 12, 3, 22, 0, tzinfo=timezone.utc), src, site, ledger))
+    assert len(later) == 1 and later[0]["parts"][1]["id"] == "sc2-1-4" and not later[0].get("locked")
