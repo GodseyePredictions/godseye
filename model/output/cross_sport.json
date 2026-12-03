@@ -1,19 +1,19 @@
 {
- "made_at": "2026-12-03T17:58:06+00:00",
+ "made_at": "2026-12-03T18:35:01+00:00",
  "slips": [
   {
-   "id": "2026-12-03-cross-sgp-nba-nhl",
+   "id": "2026-12-03-cross-sgp-nba-nfl",
    "kind": "sgp",
-   "title": "Cross-sport multi-SGP \u00b7 NBA + NHL",
+   "title": "Cross-sport multi-SGP \u00b7 NBA + NFL",
    "date": "2026-12-03",
    "sports": [
     "NBA",
-    "NHL"
+    "NFL"
    ],
-   "chance": 0.35105,
-   "miss": 0.64895,
-   "book_price": 123,
-   "start_utc": "2026-12-04T00:00:00+00:00",
+   "chance": 0.35911,
+   "miss": 0.64089,
+   "book_price": null,
+   "start_utc": "2026-12-04T01:00:00+00:00",
    "how_chosen": "each sport's highest-chance core slip (its best 4-leg), joined; chosen by the algorithms' chance alone",
    "parts": [
     {
@@ -58,61 +58,61 @@
      ]
     },
     {
-     "sport": "NHL",
-     "game": "COL @ DET",
-     "game_id": "2026020450",
-     "start_utc": "2026-12-04T00:00:00+00:00",
+     "sport": "NFL",
+     "game": "KC @ LA",
+     "game_id": "2026_13_KC_LA",
+     "start_utc": "2026-12-04T01:15:00+00:00",
      "kind": "core",
-     "id": "2026-12-03-COL-DET-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.5768,
-     "price": -157,
+     "id": "2026_13_KC_LA-sgp4",
+     "title": "4-leg SGP",
+     "chance": 0.59004,
+     "price": null,
      "books": [
       "DraftKings"
      ],
-     "early": true,
+     "early": false,
      "legs": [
       {
-       "label": "Artturi Lehkonen 1+ shots on goal",
-       "p": 0.8915,
-       "price": -1000.0,
+       "label": "Travis Kelce 2+ receptions",
+       "p": 0.8845,
+       "price": null,
        "book": "DraftKings"
       },
       {
-       "label": "Lucas Raymond 1+ shots on goal",
-       "p": 0.8745,
-       "price": -900.0,
+       "label": "Patrick Mahomes 1+ pass TD",
+       "p": 0.8683,
+       "price": null,
        "book": "DraftKings"
       },
       {
-       "label": "Brock Nelson 1+ shots on goal",
-       "p": 0.8631,
-       "price": -800.0,
+       "label": "Rashee Rice 3+ receptions",
+       "p": 0.8432,
+       "price": null,
        "book": "DraftKings"
       },
       {
-       "label": "Emmitt Finnie 1+ shots on goal",
-       "p": 0.8497,
-       "price": -525.0,
+       "label": "Rashee Rice 30+ rec yds",
+       "p": 0.8161,
+       "price": null,
        "book": "DraftKings"
       }
      ]
     }
    ],
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
-   "id": "2026-12-03-cross-sgp-nba-nhl-nfl",
+   "id": "2026-12-03-cross-sgp-nba-nfl-nhl",
    "kind": "sgp",
-   "title": "Cross-sport multi-SGP \u00b7 NBA + NHL + NFL",
+   "title": "Cross-sport multi-SGP \u00b7 NBA + NFL + NHL",
    "date": "2026-12-03",
    "sports": [
     "NBA",
-    "NHL",
-    "NFL"
+    "NFL",
+    "NHL"
    ],
-   "chance": 0.1752,
-   "miss": 0.8248,
+   "chance": 0.20713,
+   "miss": 0.79287,
    "book_price": null,
    "start_utc": "2026-12-04T00:00:00+00:00",
    "how_chosen": "each sport's highest-chance core slip (its best 4-leg), joined; chosen by the algorithms' chance alone",
@@ -159,6 +159,47 @@
      ]
     },
     {
+     "sport": "NFL",
+     "game": "KC @ LA",
+     "game_id": "2026_13_KC_LA",
+     "start_utc": "2026-12-04T01:15:00+00:00",
+     "kind": "core",
+     "id": "2026_13_KC_LA-sgp4",
+     "title": "4-leg SGP",
+     "chance": 0.59004,
+     "price": null,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Travis Kelce 2+ receptions",
+       "p": 0.8845,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Patrick Mahomes 1+ pass TD",
+       "p": 0.8683,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Rashee Rice 3+ receptions",
+       "p": 0.8432,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Rashee Rice 30+ rec yds",
+       "p": 0.8161,
+       "price": null,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
      "sport": "NHL",
      "game": "COL @ DET",
      "game_id": "2026020450",
@@ -198,50 +239,9 @@
        "book": "DraftKings"
       }
      ]
-    },
-    {
-     "sport": "NFL",
-     "game": "KC @ LA",
-     "game_id": "2026_13_KC_LA",
-     "start_utc": "2026-12-04T01:15:00+00:00",
-     "kind": "core",
-     "id": "2026_13_KC_LA-sgp4",
-     "title": "4-leg SGP",
-     "chance": 0.49907,
-     "price": null,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Rashee Rice 20+ rec yds",
-       "p": 0.9069,
-       "price": null,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Patrick Mahomes 1+ pass TD",
-       "p": 0.8818,
-       "price": null,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Matthew Stafford 150+ pass yds",
-       "p": 0.8723,
-       "price": null,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Tyler Higbee 2+ receptions",
-       "p": 0.6882,
-       "price": null,
-       "book": "DraftKings"
-      }
-     ]
     }
    ],
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nba-band-100-160",
@@ -346,7 +346,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nba-band-180-250",
@@ -475,7 +475,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nba-band-300-500",
@@ -634,7 +634,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-band-100-160",
@@ -734,7 +734,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-band-180-250",
@@ -834,7 +834,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-band-300-500",
@@ -916,7 +916,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-band-600-1000",
@@ -1010,7 +1010,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-band-1200+",
@@ -1098,7 +1098,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nba-tier-all-150",
@@ -1205,7 +1205,7 @@
    "scope": "all",
    "tier": 150,
    "sport": "NBA",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nba-tier-all-250",
@@ -1353,7 +1353,7 @@
    "scope": "all",
    "tier": 250,
    "sport": "NBA",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nba-tier-all-350",
@@ -1525,7 +1525,7 @@
    "scope": "all",
    "tier": 350,
    "sport": "NBA",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nba-tier-early-150",
@@ -1652,7 +1652,7 @@
    "scope": "early",
    "tier": 150,
    "sport": "NBA",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nba-tier-early-250",
@@ -1803,7 +1803,7 @@
    "scope": "early",
    "tier": 250,
    "sport": "NBA",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nba-lines-2",
@@ -1865,7 +1865,7 @@
    ],
    "sport": "NBA",
    "legs_n": 2,
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-all-150",
@@ -1968,7 +1968,7 @@
    "scope": "all",
    "tier": 150,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-all-250",
@@ -2071,7 +2071,7 @@
    "scope": "all",
    "tier": 250,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-all-350",
@@ -2156,7 +2156,7 @@
    "scope": "all",
    "tier": 350,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-all-450",
@@ -2241,7 +2241,7 @@
    "scope": "all",
    "tier": 450,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-all-600",
@@ -2338,7 +2338,7 @@
    "scope": "all",
    "tier": 600,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-all-1000",
@@ -2464,7 +2464,7 @@
    "scope": "all",
    "tier": 1000,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-early-150",
@@ -2567,7 +2567,7 @@
    "scope": "early",
    "tier": 150,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-early-250",
@@ -2670,7 +2670,7 @@
    "scope": "early",
    "tier": 250,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-early-350",
@@ -2755,7 +2755,7 @@
    "scope": "early",
    "tier": 350,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-early-450",
@@ -2840,7 +2840,7 @@
    "scope": "early",
    "tier": 450,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-early-600",
@@ -2937,7 +2937,7 @@
    "scope": "early",
    "tier": 600,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-early-1000",
@@ -3063,7 +3063,7 @@
    "scope": "early",
    "tier": 1000,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-late-150",
@@ -3166,7 +3166,7 @@
    "scope": "late",
    "tier": 150,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-late-250",
@@ -3281,7 +3281,7 @@
    "scope": "late",
    "tier": 250,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-late-350",
@@ -3425,7 +3425,7 @@
    "scope": "late",
    "tier": 350,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-late-450",
@@ -3569,7 +3569,7 @@
    "scope": "late",
    "tier": 450,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-late-600",
@@ -3660,7 +3660,7 @@
    "scope": "late",
    "tier": 600,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-nhl-tier-late-1000",
@@ -3751,7 +3751,7 @@
    "scope": "late",
    "tier": 1000,
    "sport": "NHL",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   },
   {
    "id": "2026-12-03-cross-lotto-nfl-nhl",
@@ -3762,8 +3762,8 @@
     "NFL",
     "NHL"
    ],
-   "chance": 0.01629,
-   "miss": 0.98371,
+   "chance": 0.02045,
+   "miss": 0.97955,
    "book_price": null,
    "start_utc": "2026-12-04T01:00:00+00:00",
    "how_chosen": "the NFL game's anytime TD double and the NHL's most likely anytime scorer double, joined; chosen by the algorithms' chance alone",
@@ -3776,7 +3776,7 @@
      "kind": "td2",
      "id": "2026_13_KC_LA-td2",
      "title": "Anytime TD double",
-     "chance": 0.09477,
+     "chance": 0.11901,
      "price": null,
      "books": [
       "DraftKings"
@@ -3785,13 +3785,13 @@
      "legs": [
       {
        "label": "Blake Corum anytime TD",
-       "p": 0.4148,
+       "p": 0.4098,
        "price": null,
        "book": "DraftKings"
       },
       {
-       "label": "Xavier Worthy anytime TD",
-       "p": 0.2183,
+       "label": "Rashee Rice anytime TD",
+       "p": 0.2787,
        "price": null,
        "book": "DraftKings"
       }
@@ -3831,7 +3831,7 @@
    ],
    "lotto": true,
    "note": "The day's one cross-sport lotto: a longshot on purpose, and the one slip on this page under 5%. NFL part: One scorer from each team: teammates share the same touchdowns. Filled on request with Blake Corum, whose matchup does not clear (the defence is stingy in the red zone against backs' rushing TDs (0.64 a game, 8th fewest of 32)). Under the standing rules he is a single only.",
-   "made_at": "2026-12-03T17:58:06+00:00"
+   "made_at": "2026-12-03T18:35:01+00:00"
   }
  ],
  "notes": [
@@ -4115,7 +4115,7 @@
  ],
  "ladder": {
   "date": "2026-12-03",
-  "made_at": "2026-12-03T17:58:06+00:00",
+  "made_at": "2026-12-03T18:35:01+00:00",
   "plan": {
    "start": 100,
    "goal": 50000,
@@ -4145,8 +4145,8 @@
       "pick": true,
       "kind": "single",
       "title": "Blake Corum anytime TD",
-      "chance": 0.41478,
-      "miss": 0.58522,
+      "chance": 0.4098,
+      "miss": 0.5902,
       "price": null,
       "priced": false,
       "exact": true,
@@ -4158,11 +4158,11 @@
       "early": false,
       "note": "A straight single. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200. Blake Corum: matchup does not clear: single only.",
       "parts": [],
-      "made_at": "2026-12-03T17:58:06+00:00",
+      "made_at": "2026-12-03T18:35:01+00:00",
       "legs": [
        {
         "label": "Blake Corum anytime TD",
-        "p": 0.41478,
+        "p": 0.4098,
         "price": null,
         "book": "DraftKings",
         "game": "KC @ LA",
@@ -4186,8 +4186,8 @@
       "pick": false,
       "kind": "single",
       "title": "Kyren Williams anytime TD",
-      "chance": 0.41308,
-      "miss": 0.58692,
+      "chance": 0.40801,
+      "miss": 0.59199,
       "price": null,
       "priced": false,
       "exact": true,
@@ -4199,11 +4199,11 @@
       "early": false,
       "note": "A straight single. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200. Kyren Williams: matchup does not clear: single only.",
       "parts": [],
-      "made_at": "2026-12-03T17:58:06+00:00",
+      "made_at": "2026-12-03T18:35:01+00:00",
       "legs": [
        {
         "label": "Kyren Williams anytime TD",
-        "p": 0.41308,
+        "p": 0.40801,
         "price": null,
         "book": "DraftKings",
         "game": "KC @ LA",
@@ -4223,7 +4223,7 @@
     "next": [],
     "notes": [
      "No NFL price is in today's feed, so the range is checked by the algorithm's chance: a slip that pays +100 breaks even at 50% and one that pays +200 at 33.3%. Each option is a rung only when your app shows +100 to +200.",
-     "Kenneth Walker III anytime TD (51.8%, single only this week) sits above that range by the algorithm's chance, so a book would normally price it shorter than +100: it is a rung only if your app lists it at +100 or longer.",
+     "Kenneth Walker III anytime TD (51.1%, single only this week) sits above that range by the algorithm's chance, so a book would normally price it shorter than +100: it is a rung only if your app lists it at +100 or longer.",
      "Both options are in KC @ LA: a split rung needs its second slip from another game."
     ]
    },
@@ -4267,7 +4267,7 @@
       "early": true,
       "note": "Legs from 3 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
       "parts": [],
-      "made_at": "2026-12-03T17:58:06+00:00",
+      "made_at": "2026-12-03T18:35:01+00:00",
       "legs": [
        {
         "label": "Adam Fox 1+ points",
@@ -4343,7 +4343,7 @@
       "early": true,
       "note": "Legs from 4 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
       "parts": [],
-      "made_at": "2026-12-03T17:58:06+00:00",
+      "made_at": "2026-12-03T18:35:01+00:00",
       "legs": [
        {
         "label": "Connor Brown 1+ shots on goal",
@@ -4503,7 +4503,7 @@
         "legs": 1
        }
       ],
-      "made_at": "2026-12-03T17:58:06+00:00",
+      "made_at": "2026-12-03T18:35:01+00:00",
       "legs": [
        {
         "label": "Giannis Antetokounmpo 3+ Assists",
@@ -4660,7 +4660,7 @@
         "legs": 4
        }
       ],
-      "made_at": "2026-12-03T17:58:06+00:00",
+      "made_at": "2026-12-03T18:35:01+00:00",
       "legs": [
        {
         "label": "MIA moneyline",
