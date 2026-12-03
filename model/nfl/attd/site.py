@@ -143,7 +143,7 @@ def build_data(season: int, week: int) -> dict:
             weekly.append({"week": int(w), "hits": int(b.label.sum()), "expected": round(float(b.p_attd.sum()), 1)})
     # algorithm picks: nested ATD parlays + per-game props tickets from the saved card
     from .atd_slip import STYLES, _pick_style
-    from .early import atd_parlay_pool, backup_qb_teams, build_window
+    from .early import atd_parlay_pool, backup_qb_teams, build_window, drop_displaced
     bq_teams = backup_qb_teams(season, week)
     from .early import apply_overrides as _ao
     ok, held_all = atd_parlay_pool(_ao(F), bq_teams)
@@ -180,7 +180,12 @@ def build_data(season: int, week: int) -> dict:
     if cj.exists():
         legs = pd.DataFrame(json.loads(cj.read_text())["legs"])
         legs = legs[legs.game_id.isin(S.index) & legs.player_id.isin(F.player_id)]
+        # a saved ticket that carries a displaced back's props leg is not shown: the card was built before the hold was known
+        props_legs = legs[legs.market != "atd"]
+        stale = set(props_legs.ticket[~props_legs.index.isin(drop_displaced(props_legs, held_all).index)])
         for t, q in legs.groupby("ticket", sort=False):
+            if t in stale:
+                continue
             if "|floor" in t or "|aggressive" in t or t.startswith("combo"):
                 algo_props.append({"ticket": t, "p": _f(q.ticket_p.iloc[0], 4),
                                    "legs": [{"id": r.player_id, "mk": r.market, "k": None if pd.isna(r.k) else int(r.k)}
@@ -192,7 +197,7 @@ def build_data(season: int, week: int) -> dict:
         from .intel import MK_LABEL
         from .tickets import algo_sgp
         corr_all = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
-        L = pd.read_csv(lad)
+        L = drop_displaced(pd.read_csv(lad), held_all)
         L = L[L.game_id.isin(S.index) & L.player_id.isin(F.player_id)]
         PF = pd.read_parquet(pf)
         DF = load_defenders()
@@ -271,7 +276,7 @@ def build_data(season: int, week: int) -> dict:
         from .script_sgp import build_lotto, build_script_sgps
         corr_all = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
         from .early import apply_overrides
-        L2 = apply_overrides(pd.read_csv(lad)); PF2 = pd.read_parquet(pf)
+        L2 = drop_displaced(apply_overrides(pd.read_csv(lad)), held_all); PF2 = pd.read_parquet(pf)
         A2 = apply_overrides(pd.read_csv(OUT / f"atd_{season}_wk{week}.csv")) if (OUT / f"atd_{season}_wk{week}.csv").exists() else pd.DataFrame()
         # matchup-read overlay: only for games the user has switched it on for (data/matchup_read_games.txt)
         rg_f = ROOT / "data" / "matchup_read_games.txt"
