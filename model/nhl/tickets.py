@@ -492,6 +492,59 @@ def scorer_props(games: list, cfg) -> tuple[list, list]:
     return out, notes
 
 
+def scorer_every_game(games: list, cfg) -> tuple[dict | None, list]:
+    """Owner, 2 December 2026: "between all NHL games do a multi game Anytime Goal Scorer."
+
+    One slip with one anytime goal scorer from every game that has not started: each game's most likely listed scorer,
+    by the model's chance alone, never a weak matchup, at a listed price no shorter than the leg price floor. A game
+    with no scorer at `atg_min_prob` still gives its most likely listed scorer, as its own anytime-scorer slip does,
+    and the notes say so; a game that lists no usable scorer is left out and the notes say that too. Different games,
+    so the chances are multiplied.
+
+    Under the chance bar it is issued only when it is a size the owner allows under it (`scorer_props.shown_under_bar`:
+    triples and quadruples), labelled a longshot. Returns (slip or None, notes); the slip carries its own notes."""
+    c, a = cfg["tickets"], cfg["tickets"].get("scorer_props") or {}
+    if not a.get("every_game"):
+        return None, []
+    bar, shown = c.get("min_chance", 0.0), set(a.get("shown_under_bar") or [])
+    parts, notes, low, none = [], [], [], []
+    for g in games:
+        if not g.get("gates_ok"):
+            continue
+        cands = [l for l in g["legs"] if l["market"] == "goals" and l.get("rung") == 1 and l.get("matchup") != "weak"
+                 and (l.get("price") is not None or not cfg["gates"].get("require_book_rung"))
+                 and (l.get("price") is None or l["price"] >= c.get("leg_price_floor", -1e9))]
+        if not cands:
+            none.append(g["label"])
+            continue
+        l = max(cands, key=lambda l: l["p"])
+        if l["p"] < c["atg_min_prob"]:
+            low.append(f"{g['label']} ({l['player']}, {l['p']:.1%})")
+        parts.append((g, [{**l, "label": f"{l['player']} anytime goal scorer"}]))
+    if none:
+        notes.append(f"Every-game anytime scorer slip: {', '.join(none)} lists no anytime scorer it can use, so that game is not covered.")
+    if len(parts) < 2:
+        notes.append("No every-game anytime scorer slip: fewer than two games that have not started list a scorer it can use.")
+        return None, notes
+    how = "one anytime goal scorer from every game that has not started: each game's most likely listed scorer, by the model's chance alone"
+    if low:
+        under = f"no listed scorer clears {c['atg_min_prob']:.0%} in {'; '.join(low)}, so that game's most likely listed scorer is used"
+        how += f". Tonight {under}"
+        notes.append(f"Every-game anytime scorer slip: {under}.")
+    t = _multi_ticket("scall", "Anytime scorer · every game", parts, {"how_chosen": how, "size": len(parts)})
+    early = sorted(g["label"] for g, _ in parts if g.get("early"))
+    if early:
+        t["includes_early"] = early
+    if t["chance"] < bar:
+        if len(parts) not in shown:
+            notes.append(f"No every-game anytime scorer slip: with {len(parts)} games it is {t['chance']:.2%}, under the {bar:.0%} a slip needs, and only scorer triples and quadruples are shown under it.")
+            return None, notes
+        notes.append(f"The every-game anytime scorer slip is {t['chance']:.1%}, under the {bar:.0%} a slip needs: it is shown labelled as a longshot.")
+        t = {**t, "title": f"{t['title']} · longshot", "longshot": True}
+    t["notes"] = list(notes)                                   # carried on the slip: the slate still says them once it is locked
+    return t, notes
+
+
 def anytime_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]:
     """Owner, 2 December 2026: "a 2 leg 3leg 4 leg 5 leg 6 leg considering Anytime Goal Scorer consider points or
     assists" (the site's "Anytime Props" tab). Two ladders of 2 to 6 legs:

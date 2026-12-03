@@ -43,8 +43,9 @@ night is a few dozen requests. `data/nhl.sqlite` and `data/raw/` are not committ
    points & assists parlays (`anytime_props`, owner, 2 December 2026: several players a game allowed, a game's legs
    counted together from its simulations), and the anytime goal scorer singles, doubles, triples and quadruples
    (`scorer_props`, owner, 2 December 2026: several of each size, most likely first; triples and quadruples are issued
-   under the 5% bar too, each labelled a longshot; a single or double under it is not). All are on the site's
-   "Anytime Props" tab.
+   under the 5% bar too, each labelled a longshot; a single or double under it is not), and one slip with a scorer
+   from every open game (`scorer_every_game`, owner, 2 December 2026: each game's most likely listed scorer; under 5% it
+   is shown, labelled a longshot, only as a triple or quadruple). All are on the site's "Anytime Props" tab.
 6. `grade.py` - grades the ledger from the NHL's play-by-play and writes the private report card. It also checks that the
    goalie each slip was built on actually started (`output/nhl_goalie_check.json`), then refits the calibration.
 7. `calibrate.py` - self-learning (owner, 28 November 2026). After every grade, each market's probabilities are shifted on

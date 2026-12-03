@@ -246,8 +246,15 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     free = lot is None and not any(t["kind"] == "lotto" or (t.get("longshot") and not t["kind"].startswith("sc")) for t in locked.values())
     # the anytime goal scorer singles, doubles, triples and quadruples (owner, 2 December): confirmed games first; early
     # games fill what is left of a size, labelled
-    sp, sp_notes = tickets.scorer_props([{**r, "gates_ok": True, "early": not r["gates_ok"]} for r in ready] if fallback else ready, cfg)
+    usable = [{**r, "gates_ok": True, "early": not r["gates_ok"]} for r in ready] if fallback else ready
+    sp, sp_notes = tickets.scorer_props(usable, cfg)
     multis += sp
+    # one scorer from every game on one slip (owner, 2 December). Once its first game is under way it is locked, and
+    # what was said about it when it was made stays with it
+    every, every_notes = ((None, list(locked["scall"].get("notes") or [])) if "scall" in locked
+                          else tickets.scorer_every_game(usable, cfg))
+    multis += [every] if every else []
+    sp_notes += every_notes
     # the points & assists single, double, triple and quadruple (owner, 1 December); confirmed games first, early games
     # may join when there are too few, labelled
     pp = tickets.player_parlays(ready, cfg)
