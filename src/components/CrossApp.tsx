@@ -124,6 +124,7 @@ export default function CrossApp() {
             <a href="/cross" aria-current="page">
               Parlays
             </a>
+            <a href="/ladder" className="ladder-tab">GodsEye Ladder Challenge</a>
           </nav>
           <span className="livechip">
             <i></i> Model-only, no media picks

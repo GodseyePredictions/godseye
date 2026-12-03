@@ -90,8 +90,8 @@ def _filled(t: dict) -> bool:
 def all_slip_parts(sources: dict = SOURCES) -> list[dict]:
     """Every issued single-game slip in the NBA and NHL (not only the core), as parts for the price-range parlays."""
     out = []
-    p = Path(sources["NBA"])
-    if p.exists():
+    p = Path(sources["NBA"]) if sources.get("NBA") else None
+    if p and p.exists():
         site = json.loads(p.read_text()); book = _book(site.get("book"))
         for g in site.get("games", []):
             for t in g.get("tickets", []):
@@ -99,8 +99,8 @@ def all_slip_parts(sources: dict = SOURCES) -> list[dict]:
                     continue
                 legs = [{"label": l["label"], "p": round(float(l["p"]), 4), "price": l.get("price"), "book": book} for l in t["legs"]]
                 out.append(_part("NBA", f"{g['away']} @ {g['home']}", g["id"], _utc(g["tip_utc"]), "slip", t["id"], NBA_NAMES.get(t["type"], t["type"]), t["joint"], t["book_price"], legs))
-    p = Path(sources["NHL"])
-    if p.exists():
+    p = Path(sources["NHL"]) if sources.get("NHL") else None
+    if p and p.exists():
         for g in json.loads(p.read_text()).get("games", []):
             for t in g.get("tickets", []):
                 if t.get("book_price") is None or _filled(t):
@@ -345,27 +345,35 @@ def _night_games(sources: dict, now: datetime) -> dict:
     return out
 
 
-def parlays(now: datetime, sources: dict = SOURCES) -> dict:
-    """The price-range parlays (cross/parlays.py), the tiered Algo Picks and the moneyline & spread parlays
-    (cross/tiers.py), from games that have not started."""
-    from cross import parlays as P, tiers as T
+def open_parts(now: datetime, sources: dict = SOURCES) -> tuple[list[dict], list[dict]]:
+    """(slip parts, line parts) from NBA and NHL games that have not started and start inside the window: every issued
+    standing-rule slip with a listed price, and every game line that clears its sport's bar."""
+    from cross import parlays as P
     iso = _iso(now)
     live = lambda ps: [p for p in ps if p["start_utc"] > iso and _utc(p["start_utc"]) <= now + timedelta(hours=SETTINGS["window_hours"])]  # noqa: E731
     lines = []
-    slate = Path(sources["NHL"]).with_name("nhl_slate.json")
-    if slate.exists():
+    nhl, nba = Path(sources["NHL"]) if sources.get("NHL") else None, Path(sources["NBA"]) if sources.get("NBA") else None
+    slate = nhl.with_name("nhl_slate.json") if nhl else None
+    if slate and slate.exists() and nhl.exists():
         # an NHL game line needs both starting goalies confirmed, even where an early slip carries the game
-        site = json.loads(Path(sources["NHL"]).read_text())
+        site = json.loads(nhl.read_text())
         confirmed = {str(g["id"]) for g in site.get("games", []) if all(v.get("ok") for v in g.get("goalies", {}).values())}
         lines += [l for l in P.nhl_lines(json.loads(slate.read_text()), iso) if l["game_id"] in confirmed]
-    if Path(sources["NBA"]).exists():
-        lines += P.nba_lines(json.loads(Path(sources["NBA"]).read_text()), iso)
+    if nba and nba.exists():
+        lines += P.nba_lines(json.loads(nba.read_text()), iso)
     for l in lines:
         l["books"] = [_book(b) for b in l["books"] if b]
         for leg in l["legs"]:
             leg["book"] = _book(leg.get("book"))
+    return live(all_slip_parts(sources)), live(lines)
+
+
+def parlays(now: datetime, sources: dict = SOURCES) -> dict:
+    """The price-range parlays (cross/parlays.py), the tiered Algo Picks and the moneyline & spread parlays
+    (cross/tiers.py), from games that have not started."""
+    from cross import parlays as P, tiers as T
     date = now.astimezone(ET).date().isoformat()
-    slip_parts, line_parts = live(all_slip_parts(sources)), live(lines)
+    slip_parts, line_parts = open_parts(now, sources)
     slips, notes = P.build(slip_parts, line_parts, date, with_lines=False)
     night, algo = _night_games(sources, now), {}
     for sport in ("NBA", "NHL"):
@@ -389,6 +397,8 @@ def run(now: datetime | None = None, sources: dict = SOURCES, site: Path = SITE,
     out = merge_locked({"slips": base["slips"] + extra["slips"], "notes": base["notes"] + extra["notes"]}, ledger, now)
     out["algo"], out["cross_lines_notes"] = extra.get("algo", {}), extra.get("cross_lines_notes", [])
     say_new(out)
+    from cross import ladder                # the GodsEye Ladder Challenge: tonight's rung options, two a sport
+    out["ladder"] = ladder.build(sources, now, ledger, *open_parts(now, sources))
     site.parent.mkdir(exist_ok=True)
     site.write_text(json.dumps(out, indent=1))
     ledger_path.write_text(json.dumps(ledger, indent=1))

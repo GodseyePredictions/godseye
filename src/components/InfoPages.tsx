@@ -13,6 +13,22 @@ export const INFO_LINKS: [string, string][] = [
   ["/contact", "Contact"],
 ];
 
+/** The sports, the parlays page and the ladder tab: one group, the same in every landing-style header. */
+export function SportsNav() {
+  return (
+    <div className="lp-sports" role="group" aria-label="Choose a sport">
+      <Link href="/nfl">NFL</Link>
+      <Link href="/nba">NBA</Link>
+      <Link href="/nhl">NHL</Link>
+      <Link href="/soccer">Soccer</Link>
+      <Link href="/cross">Parlays</Link>
+      <Link href="/ladder" className="lp-ladder">
+        GodsEye Ladder Challenge
+      </Link>
+    </div>
+  );
+}
+
 export function SiteFooter({ children }: { children?: ReactNode }) {
   return (
     <footer className="lp-foot">
@@ -45,7 +61,7 @@ function Frame({ title, lede, children }: { title: string; lede: string; childre
       <a className="lp-skip" href="#content">
         Skip to content
       </a>
-      <header className="lp-nav">
+      <header className="lp-nav lp-nav-rows">
         <div className="lp-wrap lp-nav-in">
           <Logo />
           <nav aria-label="Main">
@@ -56,14 +72,7 @@ function Frame({ title, lede, children }: { title: string; lede: string; childre
               </Link>
             ))}
           </nav>
-          <div className="lp-sports" role="group" aria-label="Choose a sport">
-            <Link href="/nfl">NFL</Link>
-            <Link href="/nba">NBA</Link>
-        <Link href="/nhl">NHL</Link>
-        <Link href="/soccer">Soccer</Link>
-            <Link href="/nhl">NHL</Link>
-            <Link href="/soccer">Soccer</Link>
-          </div>
+          <SportsNav />
         </div>
       </header>
       <main id="content" className="lp-doc">

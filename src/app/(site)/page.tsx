@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { SiteFooter } from "@/components/InfoPages";
+import { SiteFooter, SportsNav } from "@/components/InfoPages";
 import { Logo } from "@/components/Logo";
 import locksJson from "../../../model/output/locks.json";
 import nba from "../../../model/nba/output/nba_site.json";
@@ -304,7 +304,7 @@ export default function Home() {
       <a className="lp-skip" href="#content">
         Skip to content
       </a>
-      <header className="lp-nav">
+      <header className="lp-nav lp-nav-rows">
         <div className="lp-wrap lp-nav-in">
           <Logo />
           <nav aria-label="Main">
@@ -315,13 +315,7 @@ export default function Home() {
             <a href="#mission">Mission</a>
             <a href="#faq">Questions</a>
           </nav>
-          <div className="lp-sports" role="group" aria-label="Choose a sport">
-            <Link href="/nfl">NFL</Link>
-            <Link href="/nba">NBA</Link>
-            <Link href="/nhl">NHL</Link>
-            <Link href="/soccer">Soccer</Link>
-            <Link href="/cross">Parlays</Link>
-          </div>
+          <SportsNav />
         </div>
       </header>
 
@@ -841,6 +835,7 @@ export default function Home() {
         <Link href="/nhl">NHL</Link>
         <Link href="/soccer">Soccer</Link>
         <Link href="/cross">Parlays</Link>
+        <Link href="/ladder">GodsEye Ladder Challenge</Link>
         <a href="#picks">Algo Locks</a>
         <a href="#how">How it works</a>
         <a href="#mission">Mission</a>

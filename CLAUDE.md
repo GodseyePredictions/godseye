@@ -58,6 +58,21 @@ From the retrospective on every slip graded from 11 to 30 November. These hold i
   - Nothing under 5%; a tier with no pick says why. A pick locks at its first start and is logged in the cross-sport ledger.
   - The NBA and NHL consoles open on Algo Picks with every game's tab in view (`AlgoPicks` in `src/components/AlgoPicks.tsx`). The NBA "Betting Strategy" tab lists the night by start window (`WindowStrategy`): each window's core slips, moneyline picks and the cross-game picks still open in it. Stake numbers there come only from the member's settings through the staking module.
 
+### GodsEye Ladder Challenge (owner, 3 December 2026)
+
+Owner, 3 December: "I want you to create the ladder challenge for tonight's NFL games. Have an option for NHL. Option for NBA. Make 2 options per sport. Publish it. Create a tab that says "GodsEye Ladder Challenge"." This replaces the 25 November reads that the ladder was in-house and left the NHL out.
+
+- **The plan** (owner, 25 November; `PLAN` in `model/cross/ladder.py`, drawn by `src/lib/ladder.ts`): $100 to $50,000, one rung at a time. A rung pays +100 to +200. The first rung is split into two $50 slips in different games. The $100 stake comes off after rung 3; from rung 5 on, 20% of every win is banked; banked money never goes back on.
+- **Tonight's options** (`model/cross/ladder.py`, built by the same `cross.build`): two for each of NFL, NHL and NBA, the first the algorithm's pick, shown outlined. The builder rates nothing and imports no sport's code: a play is made only of what the sport's own algorithm issued.
+  - **Exact prices first.** A straight single, or a parlay of up to four legs from different games at one book. Legs are the legs on the sport's issued standing-rule slips, its lines that clear the bar, and the NFL anytime TD board's singles that are not held. The chance is the legs' chances multiplied; the price is the listed prices multiplied.
+  - **Same-game joins only when a sport has too few exact-price plays**, and only when the listed prices multiply to +150 or longer: an app prices a same-game slip shorter than its legs multiplied (owner, 25 November: a ladder slip priced −225 in the app). The slip says it is a rung only if the app shows +100 to +200.
+  - **The pick is the highest-chance play in the range.** The price only keeps a play in the range. Option 2 is the next-highest that shares no player with the pick; up to three more are listed as next in line.
+  - **No listed price (the NFL while its rungs come from ESPN):** the range is checked by the algorithm's chance (33.3% to 50%) and no price is shown.
+  - Only games that have not started. An option locks at its first start and is kept as issued; until then every `cross.build` rebuilds it. NHL options carry the test-slip note. Filled or relaxed slips, fill legs, lotto legs and unverified rungs are never used.
+- **The page and the tab.** The page is `/ladder` (`src/components/LadderApp.tsx`; `#ladder-challenge` in the single-file build). The tab "GodsEye Ladder Challenge" is in every nav: `SportsNav` in `src/components/InfoPages.tsx` for the landing-style header, `nav.sports` in each console. The page shows tonight's options, the rules, the rung-by-rung plan and the odds of finishing.
+- **Never on the page:** how earlier rungs went, the ladder's balance or any other result (chat or a private file only), a stake or a return on an option, or a promise of any kind. Options issued are logged under `ladder` in `model/output/cross_sport_ledger.json`, which is private.
+- **The landing-style header has two rows** (`.lp-nav-rows` in `src/app/(site)/globals.css`): the sports and the tab no longer fit beside the logo and the page's own links. The first row scrolls away and the sports row stays pinned.
+
 ### Staking
 
 - Users set a bankroll and a risk profile. Stakes are shown in units and dollars, e.g. "1.5u ($15)".

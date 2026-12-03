@@ -386,13 +386,16 @@
   display: inline-block;
 }
 
-/* Sport switch in the top bar (Home / NFL / NBA) */
+/* Sport switch in the top bar (Home / NFL / NBA / ... / GodsEye Ladder Challenge). Seven entries: the row wraps
+   when the bar is too narrow for them, so nothing scrolls sideways. */
 .sports {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 4px;
   padding: 3px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 20px;
   background: var(--surface);
 }
 .sports a {
@@ -413,7 +416,14 @@
   background: var(--red);
   color: #fff;
 }
-/* six entries (Home, NFL, NBA, NHL, Soccer, Parlays) have to fit a phone without sideways scrolling */
+/* the ladder tab reads as its name is written (owner, 3 December 2026: a tab that says "GodsEye Ladder Challenge") */
+.sports a.ladder-tab {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+/* six short entries (Home, NFL, NBA, NHL, Soccer, Parlays) fit one row on a phone; the ladder tab takes the next */
 @media (max-width: 480px) {
   .sports {
     gap: 2px;

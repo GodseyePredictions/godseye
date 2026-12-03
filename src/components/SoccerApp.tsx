@@ -394,6 +394,7 @@ export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
             <a href="/nhl">NHL</a>
             <a href="/soccer" aria-current="page">Soccer</a>
             <a href="/cross">Parlays</a>
+            <a href="/ladder" className="ladder-tab">GodsEye Ladder Challenge</a>
           </nav>
           <span className="livechip"><i></i> Model-only, no media picks</span>
         </div>

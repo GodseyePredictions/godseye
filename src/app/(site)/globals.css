@@ -1314,12 +1314,14 @@ body {
   color: #fff;
 }
 .lp-sports {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   margin-left: auto;
   padding: 4px;
   gap: 4px;
   border: 1px solid var(--lp-line);
-  border-radius: 999px;
+  border-radius: 26px;
   background: rgb(255 255 255 / 0.04);
 }
 .lp-sports a {
@@ -1330,17 +1332,76 @@ body {
   font-size: 18px;
   letter-spacing: 0.04em;
   text-decoration: none;
+  white-space: nowrap;
   color: #fff;
 }
 .lp-sports a:hover {
   background: var(--lp-red);
 }
-@media (min-width: 980px) {
-  .lp-nav nav {
+/* the ladder tab (owner, 3 December 2026: a tab that says "GodsEye Ladder Challenge") */
+.lp-sports a.lp-ladder {
+  background: rgb(214 25 43 / 0.14);
+  box-shadow: inset 0 0 0 1px var(--lp-red);
+}
+.lp-sports a.lp-ladder:hover {
+  background: var(--lp-red);
+}
+
+/* Two rows (3 December 2026). Five sports and the ladder tab do not fit beside the logo and the page's own links,
+   so the header has a first row and a sports row. The first row scrolls away with the page and the sports row
+   stays pinned: `top` is minus the first row's height, which is set here and nowhere else. */
+.lp-nav-rows {
+  --lp-nav-lead: 76px; /* the first row: the logo */
+  top: calc(-1 * var(--lp-nav-lead));
+}
+.lp-nav-rows .lp-nav-in {
+  display: grid;
+  grid-template: "logo" var(--lp-nav-lead) "sports" auto / minmax(0, 1fr);
+  gap: 0;
+  min-height: 0;
+}
+.lp-nav-rows .logo {
+  grid-area: logo;
+  justify-self: start;
+}
+.lp-nav-rows nav {
+  grid-area: links;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.lp-nav-rows .lp-sports {
+  grid-area: sports;
+  justify-self: start;
+  margin: 8px 0;
+}
+@media (max-width: 760px) {
+  .lp-nav-rows {
+    --lp-nav-lead: 66px;
+  }
+}
+@media (max-width: 640px) {
+  .lp-nav-rows .lp-sports {
+    justify-self: stretch;
+  }
+}
+@media (min-width: 1080px) {
+  /* wide enough for the logo and the sports on one row: the first row is the page's own links */
+  .lp-nav-rows {
+    --lp-nav-lead: 34px;
+  }
+  .lp-nav-rows .lp-nav-in {
+    grid-template: "links links" var(--lp-nav-lead) "logo sports" minmax(68px, auto) / auto minmax(0, 1fr);
+    column-gap: 18px;
+  }
+  .lp-nav-rows nav {
     display: flex;
   }
-  .lp-sports {
-    margin-left: 6px;
+  .lp-nav-rows .lp-sports {
+    justify-self: end;
+    margin: 6px 0;
   }
 }
 
@@ -2029,8 +2090,8 @@ a.lp-tool:hover {
     padding-top: 14px;
   }
 }
-/* header: on a phone the lockup shrinks so it clears the NFL and NBA buttons */
-@media (max-width: 520px) {
+/* header: the logo has its own row, so only the smallest phones shrink the lockup */
+@media (max-width: 360px) {
   .lp-nav .logo {
     gap: 8px;
     min-width: 0;
@@ -2049,9 +2110,15 @@ a.lp-tool:hover {
     width: 84px;
     height: 6px;
   }
+}
+@media (max-width: 520px) {
   .lp-sports a {
     padding: 7px 12px;
     font-size: 16px;
+    line-height: 1.25;
+  }
+  .lp-nav-rows .lp-sports {
+    margin: 6px 0;
   }
 }
 /* help-line table: one block per service on a phone, so the phone number is never off screen */
