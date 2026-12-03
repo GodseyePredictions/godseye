@@ -25,7 +25,7 @@ if (!out) throw new Error("Usage: node scripts/build-preview.mjs [--internal] [-
 const tmp = mkdtempSync(path.join(tmpdir(), "ge-preview-"));
 // The NFL console's own script draws into the element with id "main". In this file every view shares one
 // document, so no other view may use that id, or the console is drawn over it.
-for (const f of ["src/app/(site)/page.tsx", "src/components/InfoPages.tsx", "src/components/NbaApp.tsx", "src/components/NhlApp.tsx", "src/components/SoccerApp.tsx"]) {
+for (const f of ["src/app/(site)/page.tsx", "src/components/InfoPages.tsx", "src/components/NbaApp.tsx", "src/components/NhlApp.tsx", "src/components/SoccerApp.tsx", "src/components/CrossApp.tsx", "src/components/LadderApp.tsx"]) {
   if (/id="main"/.test(readFileSync(path.join(root, f), "utf8"))) throw new Error(`${f} uses id="main", which belongs to the NFL console`);
 }
 
@@ -44,17 +44,18 @@ import NbaApp from "${path.join(root, "src/components/NbaApp.tsx")}";
 import NhlApp from "${path.join(root, "src/components/NhlApp.tsx")}";
 import SoccerApp from "${path.join(root, "src/components/SoccerApp.tsx")}";
 import CrossApp from "${path.join(root, "src/components/CrossApp.tsx")}";
+import LadderApp from "${path.join(root, "src/components/LadderApp.tsx")}";
 ${INTERNAL ? `import InternalApp from "${path.join(root, "src/components/InternalApp.tsx")}";` : ""}
 import Home from "${path.join(root, "src/app/(site)/page.tsx")}";
 import { ContactPage, PrivacyPage, ResponsibleGamblingPage, TermsPage } from "${path.join(root, "src/components/InfoPages.tsx")}";
 window.GE_INLINE = true;
 
-// One page, five views. The view is read from the address: nothing (or a landing section) is the landing
-// page, "nba-..." is the NBA side, "nhl-..." the NHL side, "cross-sport" the cross-sport page, anything else is an
-// NFL console tab.
+// One page, several views. The view is read from the address: nothing (or a landing section) is the landing
+// page, "nba-..." is the NBA side, "nhl-..." the NHL side, "cross-sport" the cross-sport page, "ladder-challenge" the
+// GodsEye Ladder Challenge, anything else is an NFL console tab.
 const LANDING = ["", "how", "locks", "sports", "nfl", "nba"];
 const INFO = { "terms": TermsPage, "privacy": PrivacyPage, "responsible-gambling": ResponsibleGamblingPage, "contact": ContactPage };
-const viewOf = (h) => (${INTERNAL ? 'h === "internal" ? "internal" : ' : ""}h.startsWith("nba-") ? "nba" : h.startsWith("nhl-") ? "nhl" : h.startsWith("soccer-") ? "soccer" : h === "cross-sport" ? "cross" : INFO[h] ? "info" : LANDING.includes(h) ? "site" : "nfl");
+const viewOf = (h) => (${INTERNAL ? 'h === "internal" ? "internal" : ' : ""}h.startsWith("nba-") ? "nba" : h.startsWith("nhl-") ? "nhl" : h.startsWith("soccer-") ? "soccer" : h === "cross-sport" ? "cross" : h === "ladder-challenge" ? "ladder" : INFO[h] ? "info" : LANDING.includes(h) ? "site" : "nfl");
 const siteCss = (view) => view === "site" || view === "info";
 const sub = (cb) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 function applyStyles(view) {
@@ -75,7 +76,7 @@ document.addEventListener("click", (e) => {
   if (!href.startsWith("/")) return;
   e.preventDefault();
   const [path, tab] = href.split("#");
-  const next = path === "/nba" ? "nba-" + (tab || "home") : path === "/nhl" ? "nhl-" + (tab || "home") : path === "/soccer" ? "soccer-" + (tab || "home") : path === "/cross" ? "cross-sport" : path === "/nfl" || path === "/app" ? tab || "home" : INFO[path.slice(1)] ? path.slice(1) : "";
+  const next = path === "/nba" ? "nba-" + (tab || "home") : path === "/nhl" ? "nhl-" + (tab || "home") : path === "/soccer" ? "soccer-" + (tab || "home") : path === "/cross" ? "cross-sport" : path === "/ladder" ? "ladder-challenge" : path === "/nfl" || path === "/app" ? tab || "home" : INFO[path.slice(1)] ? path.slice(1) : "";
   if (next) location.hash = next;
   else { history.replaceState(null, "", location.pathname + location.search); window.dispatchEvent(new HashChangeEvent("hashchange")); }
   window.scrollTo(0, 0);
@@ -93,6 +94,7 @@ function Shell() {
       <div hidden={view !== "nhl"}><NhlApp prefix="nhl-" /></div>
       <div hidden={view !== "soccer"}><SoccerApp prefix="soccer-" /></div>
       <div hidden={view !== "cross"}><CrossApp /></div>
+      <div hidden={view !== "ladder"}><LadderApp /></div>
       ${INTERNAL ? `<div hidden={view !== "internal"}><InternalApp /></div>
       <a href="#internal" onClick={() => window.scrollTo(0, 0)} style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 9999, background: "#d6192b", color: "#fff", font: "600 12px/1.2 system-ui", padding: "7px 12px", textAlign: "center", textDecoration: "none" }}>INTERNAL BUILD: grading and records. Never publish or share this file. Open the grading view</a>` : ""}
     </>
