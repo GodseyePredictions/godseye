@@ -149,6 +149,19 @@ def override_names() -> list:
     return [x.strip() for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
 
 
+def drop_displaced(L: pd.DataFrame, held) -> pd.DataFrame:
+    """Props legs without the backs held as displaced (owner, 3 December 2026).
+
+    A back who loses the job to a returning lead back is rated on the snaps he had as the starter, so he carries no
+    leg on a slip, rushing or receiving (KC @ LA, Week 13: Emmett Johnson 2+ receptions rated 82% on three starts at
+    82% to 96% of the snaps; beside Kenneth Walker III he played 19% to 30%). He stays on the board as a single.
+    `held` is the list atd_parlay_pool returns: (name, team, reason)."""
+    out = {(h[0], h[1]) for h in held if str(h[2]).startswith("displaced")}
+    if not out or L is None or not len(L):
+        return L
+    return L[[(n, t) not in out for n, t in zip(L["name"], L["team"])]]
+
+
 def atd_parlay_pool(W: pd.DataFrame, bq: dict):
     """ATD parlay-eligible pool and the list of players held out with the reason (they stay on the board as singles)."""
     held = []

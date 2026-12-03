@@ -55,3 +55,20 @@ def test_without_games_back_the_old_same_game_comparison_stands(monkeypatch):
                 ("Second", "DET", "RB", 0.30, False, False, 99, 0.30, 9.0)]).drop(columns="games_back")
     ok, held = _held(W, monkeypatch)
     assert ok == set() and list(held) == ["Second"]
+
+
+def test_a_displaced_back_carries_no_props_leg():
+    # owner, 3 December 2026: his legs are rated on the snaps he had as the starter, so none goes on a slip
+    held = [("Johnson", "KC", "displaced: Walker is back (he had 62% of the carries in his last game before the absence)"),
+            ("Purdy", "SF", "backup-QB offence (Jones)")]
+    L = pd.DataFrame([("Johnson", "KC", "rec", 2), ("Johnson", "KC", "rush_yds", 30), ("Rice", "KC", "rec", 3),
+                      ("Purdy", "SF", "pass_yds", 200), ("Johnson", "DAL", "rec", 2)], columns=["name", "team", "market", "k"])
+    out = E.drop_displaced(L, held)
+    assert list(zip(out.name, out.team)) == [("Rice", "KC"), ("Purdy", "SF"), ("Johnson", "DAL")]
+
+
+def test_with_no_displaced_back_the_legs_are_left_as_they_are():
+    L = pd.DataFrame([("Rice", "KC", "rec", 3)], columns=["name", "team", "market", "k"])
+    assert E.drop_displaced(L, [("Purdy", "SF", "backup-QB offence (Jones)")]) is L
+    assert E.drop_displaced(L, []) is L
+
