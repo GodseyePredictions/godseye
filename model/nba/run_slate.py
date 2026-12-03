@@ -291,6 +291,7 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
                       "home_id": g.home_id, "away_id": g.away_id,
                       "tickets": [{"id": tid, "type": t["type"], "joint": t["joint"], "book_price": t["book_price"],
                                    **({"note": t["note"]} if t.get("note") else {}),
+                                   **({"filled": True} if t.get("fill_step") else {}),
                                    "fair_price": t["fair_price"], "ev": t["ev"], "price_is_estimate": bool(t.get("price_is_estimate")),
                                    "legs": [{k: v for k, v in l.items() if k not in ("hits", "active")} for l in t["legs"]]}
                                   for t, tid in zip(built["tickets"], tids)],
