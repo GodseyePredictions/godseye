@@ -23,6 +23,11 @@
 #   NFL_TD_CARRY="<game ids>" (some or all of NFL_TD_WEEK)   model/output/nfl_atd_carry.json: carry-over slips, each with a
 #       scorer who clears in today's games and the rest from these games (sizes: NFL_TD_CARRY_SIZES, default "2,3,4")
 # Without them both files are written empty, so nothing from an earlier day stays on the site or in the ledger.
+# For the week's full slate (owner, 3 December evening: "a full Slate NFL week 13 ATDs"), name today's games in NFL_TD_WEEK too.
+#
+# The owner's own read (3 December evening: "Include Kyren and Kenneth Walker"): NFL_TD_INCLUDE="Name, Name" lets the named
+# scorers take a touchdown leg whatever bar the algorithm has on them; scripts/nfl-today.ts and scripts/nfl-atd-slips.ts read
+# it, and every slip that carries one says so. It must be passed on every re-run that day, like the other flags.
 #
 # Self-learning (owner, 1 December 2026; scripts/nfl-learn.py): before anything is built, every slip whose games are final
 # is graded and each market's correction refitted, so the slate is built on what the graded slips have shown. After the

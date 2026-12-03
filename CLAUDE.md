@@ -177,6 +177,18 @@ Owner, 3 December: "clarify who the RB1s and 2s are", "Include QB props", "4 leg
   - Every slate run that does not ask for them writes both files empty, so nothing from an earlier day stays on the site or in the ledger. A re-run on the same day must carry the same flags, or the tiers asked for are dropped.
   - Both are shown on the NFL "Anytime TD" tab (`src/components/NflAtd.tsx`).
 
+### The owner's include read, touchdown options and the week's full slate (owner, 3 December 2026, evening)
+
+Owner, 3 December evening: "Include Kyren and Kenneth Walker.", "for ATDs analyze best options doesn't matter if they are air (WRs or TE) or Running Back.", "i also want to do a full Slate NFL week 13 ATDs".
+
+- **The owner's include read** (`NFL_TD_INCLUDE="Name, Name"`, read by `scripts/nfl-today.ts` and `scripts/nfl-atd-slips.ts`). A scorer named there may take a touchdown leg whatever bar the algorithm has on him: single only this week, held out of parlays, or a touchdown mark that does not clear. A missing listing is never lifted.
+  - His chance is still the algorithm's. The board keeps the algorithm's own view of him (`clears` false, `asked` true) and its flag says he is on the slips on the owner's read.
+  - Every slip that carries him says what the algorithm has on him, carries `relaxed`, and is never a part of a standing cross-sport slip. His leg is recorded as `fill`: graded, but no sample for the self-learning fit.
+  - Props slips, the rushing slips and the lotto keep the standing rules.
+  - It is for that day. Every re-run that day must carry the flag, like the sizes asked for by name.
+- **Touchdown options by chance, air or ground.** A touchdown slip's pick was already the highest chance whatever its mix of backs and pass-catchers. The second option no longer has to mix ground and air: it is the next best that differs by two legs and does not carry the pick's weakest leg.
+- **The week's full slate.** With today's games named in `NFL_TD_WEEK` as well, `model/output/nfl_atd_week.json` reads every game of the week and its doubles are the full slate's. Touchdown parlays there stay doubles; longer ones are built only when the owner asks for them by size.
+
 ### bet365 milestone format
 
 - Player props are one-sided milestone ladders (e.g. 150+/175+/200+ pass yds), not over/unders.

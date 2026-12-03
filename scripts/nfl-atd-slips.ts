@@ -28,6 +28,12 @@
  * the slip starts tonight and carries into Sunday. Nothing under 5%; a size the bar stops is listed with its chance.
  * Every run also writes `reads`: each game's roof, surface and weather, both defences against the run, receivers and
  * tight ends and in the red zone, both play-callers, and each scorer's mark, straight from the algorithm's own files.
+ *
+ * Owner, 3 December 2026 (evening): "for ATDs analyze best options doesn't matter if they are air (WRs or TE) or Running
+ * Back": the pick was already the highest chance whatever the mix; the second option is now simply the next best that
+ * differs by two legs, and no longer has to mix ground and air. "Include Kyren and Kenneth Walker": NFL_TD_INCLUDE="Name,
+ * Name" is the owner's own read. A scorer named there goes into the pool whatever bar the algorithm has on him (single
+ * only, held, a mark that does not clear); his chance is still the algorithm's, and a slip that carries him says so.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { nflCatalog, parseConsoleData, type RatedLeg } from "../src/lib/advisor/legs.ts";
@@ -41,6 +47,7 @@ export const NFL_ATD = { minChance: 0.2, slipMinChance: 0.05, sizes: [2], lotto:
 const ASKED = (process.env.NFL_ATD_SIZES ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n >= 2);
 const SIZES = ASKED.length ? ASKED : NFL_ATD.sizes;
 const ANCHOR = (process.env.NFL_ATD_ANCHOR ?? "").split(/[\s,]+/).filter(Boolean);
+const INCLUDE = new Set((process.env.NFL_TD_INCLUDE ?? "").split(",").map((x) => x.trim()).filter(Boolean));
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (f: string) => JSON.parse(readFileSync(root + f, "utf8"));
@@ -106,7 +113,7 @@ const blocked = (name: string, pos: string) => {
 };
 const held = new Map(atd.held.map((h) => [h[0], h[2]]));
 const heldTeams = new Set(atd.held.filter((h) => /backup-QB/.test(h[2])).map((h) => h[1]));
-type P = { name: string; team: string; pos: string; game: string; p: number; raw: number; leg: RatedLeg; tag: string };
+type P = { name: string; team: string; pos: string; game: string; p: number; raw: number; leg: RatedLeg; tag: string; /** on the owner's read: the bar the algorithm has on him */ asked: string };
 const tdLeg = (name: string) => cat.legs.find((l) => l.player === name && l.market === "atd") as RatedLeg | undefined;
 const considered = (D.players as { name: string; team: string; pos: string; game: string; p: number; singles: boolean }[]).filter((x) => atd.games.includes(x.game))
   .map((x) => ({ ...x, raw: x.p, p: tdLeg(x.name)?.prob ?? x.p })).filter((x) => x.p >= NFL_ATD.minChance);
@@ -117,8 +124,10 @@ for (const x of considered) {
   const why = x.singles ? "singles only this week" : held.has(x.name) ? `held out of parlays: ${held.get(x.name)}` : heldTeams.has(x.team) ? "team held out of touchdown parlays (backup-QB offence)"
     : !prices.has(x.name.toLowerCase()) ? "no book lists his anytime TD" : !leg ? "not in the algorithm's catalogue"
     : blocked(x.name, x.pos);
-  if (why) { left.push({ name: x.name, team: x.team, why }); continue; }
-  pool.push({ name: x.name, team: x.team, pos: x.pos, game: x.game, p: x.p, raw: x.raw, leg: leg as RatedLeg, tag });
+  // the owner's own read lifts the algorithm's bar on a named scorer, never a missing listing
+  const asked = INCLUDE.has(x.name) && !!why && prices.has(x.name.toLowerCase()) && !!leg;
+  if (why && !asked) { left.push({ name: x.name, team: x.team, why }); continue; }
+  pool.push({ name: x.name, team: x.team, pos: x.pos, game: x.game, p: x.p, raw: x.raw, leg: leg as RatedLeg, tag, asked: asked ? why : "" });
 }
 
 // ---- search: team by team, keeping the best partial slips of each size by the product of chances
@@ -152,7 +161,6 @@ function search(n: number, from: P[] = pool, keep = NFL_ATD.keep): C[] {
   }
   return states.filter((c) => c.legs.length === n).sort((a, b) => b.naive - a.naive).slice(0, NFL_ATD.rate);
 }
-const mixed = (c: C) => c.legs.some((x) => ground(x.pos)) && c.legs.some((x) => !ground(x.pos));
 const multiplied = (ps: (number | null)[]) => { if (ps.some((x) => x == null)) return null; const d = ps.reduce((a: number, x) => a * toDecimal(x as number), 1); return d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)); };
 const NAME: Record<number, string> = { 2: "double", 3: "triple", 4: "quadruple" };
 const twoBacks = (c: C) => [...new Set(c.legs.map((x) => x.team))].some((t) => c.legs.filter((x) => x.team === t && x.pos === "RB").length > 1);
@@ -160,13 +168,14 @@ const stopped: string[] = [];      // sizes the 5% bar stopped, with the chance 
 function build(n: number, from: P[], label: (n: number) => string, extra: Record<string, unknown> = {}, minStrong = 0, cands?: C[]) {
   const rated = (cands ?? search(n, from, minStrong ? NFL_ATD.lottoKeep : NFL_ATD.keep)).filter((c) => c.legs.filter((x) => x.tag === "strong").length >= minStrong).slice(0, NFL_ATD.rate).map((c) => ({ ...c, p: jointProbability(c.legs.map((x) => x.leg), cat.corr, NFL_ATD.searchSims) as number })).sort((a, b) => b.p - a.p);
   if (!rated.length) return [];
-  // the pick is the highest chance; up to five legs, a second option carries the best ground + air mix
+  // the pick is the highest chance, whether its scorers are backs or pass-catchers
   const chosen = [rated[0]];
-  // up to five legs the second option carries the best ground + air mix; at every size it differs by two legs or more
-  // and does not carry the pick's weakest leg, so one miss cannot sink both (owner, 29 November: 1 or 2 picks at each size)
+  // the second option is the next best that differs by two legs or more and does not carry the pick's weakest leg, so one
+  // miss cannot sink both (owner, 29 November: 1 or 2 picks at each size). It no longer has to mix ground and air (owner,
+  // 3 December: the best options, air or ground).
   const weakest = [...rated[0].legs].sort((a, b) => a.p - b.p)[0];
   const differs = (c: (typeof rated)[number]) => c.legs.filter((x) => !rated[0].legs.includes(x)).length >= Math.min(2, n - 1) && !c.legs.includes(weakest);
-  const s = rated.slice(1).find((c) => differs(c) && (n > 5 || minStrong || mixed(rated[0]) || mixed(c)));
+  const s = rated.slice(1).find(differs);
   if (s) chosen.push(s);
   return chosen.map((c, i) => {
     const p = jointProbability(c.legs.map((x) => x.leg), cat.corr, NFL_ATD.finalSims) as number;
@@ -176,15 +185,18 @@ function build(n: number, from: P[], label: (n: number) => string, extra: Record
     }
     const legs = [...c.legs].sort((a, b) => atd.games.indexOf(a.game) - atd.games.indexOf(b.game) || b.p - a.p).map((x) => {
       const bp = best(prices.get(x.name.toLowerCase()));
-      return { text: `${x.name} anytime TD`, p: x.p, raw: x.raw, side: ground(x.pos) ? "Ground" : "Air", who: `${x.team} ${x.pos}`, game: when(x.game), game_id: x.game, listed: bp ? `${book(bp[0])} ${bp[1] > 0 ? "+" : ""}${bp[1]}` : prices.has(x.name.toLowerCase()) ? "DraftKings · price in app" : "", price: bp ? bp[1] : null,
+      return { text: `${x.name} anytime TD`, p: x.p, raw: x.raw, ...(x.asked ? { fill: true, asked: true } : {}), side: ground(x.pos) ? "Ground" : "Air", who: `${x.team} ${x.pos}`, game: when(x.game), game_id: x.game, listed: bp ? `${book(bp[0])} ${bp[1] > 0 ? "+" : ""}${bp[1]}` : prices.has(x.name.toLowerCase()) ? "DraftKings · price in app" : "", price: bp ? bp[1] : null,
         matchup: (x.pos === "QB" ? `ground matchup clears: ${runD.get(match.get(x.name)?.opp ?? "") ?? ""}` : `${tagOf(x.name)} ${ground(x.pos) ? "ground" : "air"} matchup: ${match.get(x.name)?.defence ?? ""}`) + (match.get(x.name)?.td_defence ? `; touchdown mark ${tdTagOf(x.name)}: ${match.get(x.name)?.td_defence}` : "") };
     });
     const nAir = c.legs.filter((x) => !ground(x.pos)).length;
     const shared = new Set(c.legs.map((x) => x.team)).size < c.legs.length;
+    const askedLegs = c.legs.filter((x) => x.asked);
+    const notes = [twoBacks(c) ? "Carries both backs from one team, on the owner's request. They share the same touchdowns, and the chance shown accounts for that."
+      : shared ? "Carries more than one scorer from a team. Teammates share touchdowns, and the chance shown accounts for that." : "",
+      ...askedLegs.map((x) => `Carries ${x.name} on the owner's read. The algorithm's own bar on him: ${x.asked}.`)].filter(Boolean);
     return { title: label(n), size: n, ...extra, mix: `${n - nAir} ground + ${nAir} air`, pick: i === 0, p, fair: fairAmerican(p) as number,
-      listedMultiplied: multiplied(legs.map((l) => l.price)), legs,
-      note: twoBacks(c) ? "Carries both backs from one team, on the owner's request. They share the same touchdowns, and the chance shown accounts for that."
-        : shared ? "Carries more than one scorer from a team. Teammates share touchdowns, and the chance shown accounts for that." : undefined };
+      listedMultiplied: multiplied(legs.map((l) => l.price)), legs, ...(askedLegs.length ? { relaxed: true } : {}),
+      note: notes.length ? notes.join(" ") : undefined };
   }).filter((x): x is NonNullable<typeof x> => !!x).map((x, i) => ({ ...x, pick: i === 0 }));
 }
 // Carry-over slips (NFL_ATD_ANCHOR): one or two scorers who clear in the anchor games, the rest from the other games.
@@ -221,7 +233,8 @@ const reads = atd.games.map((g) => {
     calls,
     scorers: considered.filter((x) => x.game === g).sort((a, b) => b.p - a.p).slice(0, 10).map((x) => {
       const m = match.get(x.name), off = left.find((l) => l.name === x.name)?.why ?? "";
-      return { name: x.name, team: x.team, pos: x.pos, p: x.p, mark: tdTagOf(x.name), clears: pool.some((q) => q.name === x.name), why: off,
+      const inPool = pool.find((q) => q.name === x.name);
+      return { name: x.name, team: x.team, pos: x.pos, p: x.p, mark: tdTagOf(x.name), clears: !!inPool && !inPool.asked, ...(inPool?.asked ? { asked: true } : {}), why: inPool?.asked ? `on the slips on the owner's read. The algorithm's own bar on him: ${inPool.asked}` : off,
         matchup: m ? `${m.defence}${m.td_defence ? `; ${m.td_defence}` : ""}` : "" };
     }) };
 });
@@ -233,11 +246,12 @@ const out = { made_at: new Date().toISOString(), label: process.env.NFL_ATD_LABE
     "Several scorers from one game or one team may share a slip; the chance shown accounts for teammates sharing touchdowns.",
     ...(ANCHOR.length ? [`Carry-over: every slip here carries a scorer who clears in ${ANCHOR.map((g) => `${G[g].away} @ ${G[g].home}`).join(", ")} and the rest from the later games, so it starts with that game and carries into the others. It locks at the first kick-off. The later legs are on today's injury reports: confirm them before their games.`] : []),
     SIZES.some((n) => n > 2) ? "Slips of three or more scorers are built here on the owner's request." : `Touchdown parlays are doubles only, and none under ${Math.round(NFL_ATD.slipMinChance * 100)}%: slips of three or more scorers are not built.`,
+    ...(pool.some((x) => x.asked) ? [`On the owner's read, ${pool.filter((x) => x.asked).map((x) => x.name).join(" and ")} may go on a slip although the algorithm keeps ${pool.filter((x) => x.asked).length > 1 ? "them" : "him"} off touchdown parlays. The chance shown is still the algorithm's, and every slip that carries ${pool.filter((x) => x.asked).length > 1 ? "one of them" : "him"} says so.`] : []),
     slateNote(SHIFTS),
     "Red zone (owner, 29 November): each scorer's mark is stepped by how his opponent gives up his kind of touchdown: rushing TDs to backs, TDs to receivers, to tight ends, quarterback runs. Stingy pulls him down a step, soft lifts him.",
     "Weather: outdoors in rain, snow or wind of 15 mph or more, the passing game drops a step; a back rises a step only when his run matchup is not already weak.",
     anyUnpriced ? "Every leg is an anytime TD DraftKings lists (read from ESPN). ESPN carries no NFL prices today: check each slip's price in the app." : "Every leg is an anytime TD a book lists, at its listed price."],
-  perGame, lotto, pool: pool.map((x) => ({ name: x.name, team: x.team, pos: x.pos, p: x.p, side: ground(x.pos) ? "Ground" : "Air" })), left, slips };
+  perGame, lotto, pool: pool.map((x) => ({ name: x.name, team: x.team, pos: x.pos, p: x.p, side: ground(x.pos) ? "Ground" : "Air", ...(x.asked ? { asked: true } : {}) })), left, slips };
 writeFileSync(root + (process.env.NFL_ATD_OUT ?? "model/output/nfl_atd_slips.json"), JSON.stringify(out));
 console.log(`pool ${pool.length}: ${pool.map((x) => `${x.name} (${ground(x.pos) ? "G" : "A"} ${Math.round(x.p * 100)})`).join(", ")}`);
 for (const s of [...slips, ...lotto, ...perGame]) console.log(`  ${s.pick ? "*" : " "} ${s.title.padEnd(22)} ${(s.p * 100).toFixed(2).padStart(6)}%  books ${s.listedMultiplied}  ${s.mix}  ${s.legs.map((l) => l.text.replace(" anytime TD", "")).join(", ")}`);
