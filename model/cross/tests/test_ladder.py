@@ -98,6 +98,18 @@ def test_a_play_is_at_one_book_and_carries_at_most_max_legs():
     assert ladder.best_exact([leg(f"P{i} 1+ shots on goal", f"G{i}", 0.9, -800.0) for i in range(8)]) is None     # four -800 legs pay -166; it would take seven
 
 
+def test_prices_that_multiply_to_the_edge_of_the_band_read_plus_100():
+    # -525, -425, -750 and -500 multiply to 2.0 exactly; taken in this order floats give 1.9999999999999998, which must read +100, never -100
+    legs = [leg("A 1+ shots on goal", "G1", 0.89, -525.0), leg("B 1+ shots on goal", "G2", 0.85, -425.0),
+            leg("C 1+ shots on goal", "G3", 0.86, -750.0), leg("D 1+ shots on goal", "G4", 0.83, -500.0)]
+    d = 1.0
+    for l in sorted(legs, key=lambda l: -l["p"]):
+        d *= ladder.to_decimal(l["price"])
+    assert d < 2                                                 # the case this test is for
+    play = ladder.best_exact(legs)
+    assert len(play["legs"]) == 4 and play["price"] == 100
+
+
 def test_with_no_price_the_band_is_checked_by_the_break_even_chances():
     assert ladder.chance_band() == (1 / 3, 0.5)
     legs = [l for l in ladder.nfl_legs(NFL_TODAY)]
