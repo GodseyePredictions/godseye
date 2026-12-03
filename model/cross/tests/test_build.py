@@ -187,3 +187,19 @@ def test_a_slip_filled_under_relaxed_rules_is_never_a_part(tmp_path):
     ids = {p["id"] for p in build.all_slip_parts({"NBA": str(src), "NHL": str(nhl)})}
     assert not ids & {"f4", "f6", "f8"} and "m2" in ids and "a" in ids
 
+
+def test_a_note_beside_a_locked_line_parlay_says_no_new_one():
+    """Once a moneyline & spread parlay is locked it stays on the page, and the build sees only the games still open.
+    The note must not then read as if the sport had no such parlay at all."""
+    none = "No NBA moneyline & spread parlay: it needs a line that clears the NBA bar (75%) in two games, and only MIN moneyline (77%) does."
+    size = "No 4-leg NBA moneyline & spread parlay: 3.2% is under the 5% a slip needs."
+    nhl = "No NHL moneyline & spread parlay: it needs a line that clears the NHL bar in two games, and none does."
+    both = "No NBA + NHL moneyline & spread parlay: it needs a line that clears the bar in each sport, and no NHL line does tonight."
+    doc = lambda slips: {"slips": slips, "algo": {"NBA": {"lines_notes": [none, size]}, "NHL": {"lines_notes": [nhl]}}, "cross_lines_notes": [both]}  # noqa: E731
+    out = build.say_new(doc([{"kind": "nba-lines-3", "locked": True}, {"kind": "nhl-band-180-250", "locked": True}, {"kind": "cross-lines-2"}]))
+    assert out["algo"]["NBA"]["lines_notes"] == ["No new " + none[3:], size]      # a locked NBA line parlay is on the page
+    assert out["algo"]["NHL"]["lines_notes"] == [nhl]                            # the NHL has none on the page: unchanged
+    assert out["cross_lines_notes"] == [both]                                    # an open one is not a locked one
+    out = build.say_new(doc([{"kind": "cross-lines-4", "locked": True}]))
+    assert out["cross_lines_notes"] == ["No new " + both[3:]] and out["algo"]["NBA"]["lines_notes"] == [none, size]
+
