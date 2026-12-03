@@ -875,6 +875,26 @@ def test_one_scorer_from_every_game(world):
     assert tickets.scorer_every_game(mk(4), off) == (None, [])
 
 
+def test_notes_about_locked_slips_are_kept():
+    """Once a multi-game slip is locked it stays on the board, and the latest run sees only the games still open. The
+    slate must not then say "No ... triple" under triples it still shows, and must keep saying a locked longshot is one."""
+    from nhl.slate import merge_notes
+    new = ["No anytime scorer triple: fewer than 3 scorers clear 30% at a listed price tonight, with at most 3 from one game.",
+           "No anytime props 6-leg: fewer than 6 different players clear the bars tonight.",
+           "No anytime props 5-leg: fewer than 5 different players clear the bars tonight.",
+           "No points & assists 3-leg: fewer than 3 different players clear the bars tonight."]
+    old = ["Every anytime scorer triple tonight is under the 5% a slip needs (the most likely of those is 3.2%): each is shown labelled as a longshot.",
+           "The anytime props 5-leg is 4.0%, under the 5% a slip needs: it is issued as the day's one labelled longshot.",
+           "No anytime props 6-leg: fewer than 6 different players clear the bars tonight.",
+           "Every anytime scorer quadruple tonight is under the 5% a slip needs (the most likely of those is 1.0%): each is shown labelled as a longshot."]
+    locked = {"sc3-1-2-3": {}, "anyx5": {}, "pax3": {}, "scall": {}, "multi2": {}}
+    assert merge_notes(new, old, locked) == [new[1], old[0], old[1]]       # no locked quadruple, so its old note is not carried
+    assert merge_notes(new, old, {}) == new                               # nothing locked: the latest notes, as they are
+    # the latest run still speaks for a set it issues: the earlier note is not repeated beside it
+    now = ["Some anytime scorer triple tonight is under the 5% a slip needs (the most likely of those is 2.9%): each is shown labelled as a longshot."]
+    assert merge_notes(now, old, locked) == now + [old[1]]
+
+
 def test_anytime_props_two_to_six_legs(world):
     """Owner, 2 December: 2- to 6-leg anytime props (each with an anytime scorer) and points & assists parlays. Different
     players, several a game allowed, a game's legs counted together from its simulations; nothing under the chance bar

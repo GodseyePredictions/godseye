@@ -5,6 +5,7 @@ the time it was made, locked once its game starts, graded by grade.py). Picks co
 """
 import copy
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -139,6 +140,36 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
 
 def _site_leg(l: dict) -> dict:
     return {k: l.get(k) for k in ("label", "market", "team", "prob", "price", "book", "matchup", "rung_verified", "why", "game")}
+
+
+_SIZES = {"single": 1, "double": 2, "triple": 3, "quadruple": 4}
+_NOTE_SETS = ((re.compile(r"anytime scorer (single|double|triple|quadruple)"), lambda m: ("sc", _SIZES[m.group(1)])),
+              (re.compile(r"anytime props (\d)-leg"), lambda m: ("anyx", int(m.group(1)))),
+              (re.compile(r"points & assists (\d)-leg"), lambda m: ("pax", int(m.group(1)))))
+
+
+def _note_set(note: str):
+    """The slip set a multi-game note is about: ("sc", 3) for the anytime scorer triples, ("anyx", 5), ("pax", 3)."""
+    for rx, key in _NOTE_SETS:
+        m = rx.search(note)
+        if m:
+            return key(m)
+    return None
+
+
+def merge_notes(new: list, old: list, locked) -> list:
+    """What the slate says about its multi-game slips once some are locked. A slip that locked at its first puck drop
+    stays on the board, while the latest run sees only the games still open. So a note from the latest run that says
+    none of a set is issued is dropped when a locked slip of that set is on the board, and what the earlier run said
+    about that set (that it is a labelled longshot, say) is kept. With nothing locked the latest notes stand as they are."""
+    held = set()
+    for kind in locked:
+        m = re.match(r"(sc|anyx|pax)(\d)", kind)
+        if m:
+            held.add((m.group(1), int(m.group(2))))
+    out = [n for n in new if not (n.startswith("No ") and _note_set(n) in held)]
+    said = {_note_set(n) for n in out}
+    return out + [n for n in old if _note_set(n) in held and not n.startswith("No ") and _note_set(n) not in said]
 
 
 def site_export(slate: dict, cfg) -> dict:
@@ -285,7 +316,8 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     for g in games:
         g.pop("_legs", None); g.pop("_multi_part", None)
     mixed = any(g.get("early") for g in games) and not early
-    slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "multi_notes": sp_notes + ap_notes, "skipped": skipped, "preview": preview and not early,
+    multi_notes = merge_notes(sp_notes + ap_notes, prev.get("multi_notes", []) if prev.get("date") == date_et else [], locked)
+    slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "multi_notes": multi_notes, "skipped": skipped, "preview": preview and not early,
              "early": early, "mixed": mixed, "calibration": calibrate.describe(cal),
              "status": ("gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop"
                         if mixed else"early card: issued before goalies and lines were confirmed; each game is re-issued once they are" if early else
