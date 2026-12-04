@@ -380,8 +380,11 @@ def build(sources: dict, now: datetime, ledger: dict, slip_parts: list[dict] = (
         options = sorted([o for o in options if not o.get("locked")] + [o for o in options if o.get("locked")][-c["show_locked"]:], key=lambda o: o["slot"])
         if not options:          # nothing for today yet: last night's locked options stay up until they age out
             options = sorted((o for o in shown if o["sport"] == sport), key=lambda o: (o["date"], o["slot"]))[-c["options"]:]
-            if options:
-                notes = []
+            if options:      # the notes on a night with nothing to build do not describe them; a test sport's note still does
+                notes = [TEST_SPORTS[sport]] if sport in TEST_SPORTS else []
         sports.append({"sport": sport, "games": games, "options": [{k: v for k, v in o.items() if k != "who"} for o in options], "next": after, "notes": notes})
     ledger["ladder"] = locked + issued
-    return {"date": date, "made_at": made, "plan": plan, "sports": sports}
+    # The page heads the options with one day. After midnight ET, until a sport issues an option for the new day, every
+    # option shown is last night's, so the day is theirs.
+    days = {o["date"] for s in sports for o in s["options"]}
+    return {"date": date if date in days or not days else max(days), "made_at": made, "plan": plan, "sports": sports}

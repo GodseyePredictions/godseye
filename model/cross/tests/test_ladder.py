@@ -215,12 +215,20 @@ def test_the_night_has_every_sport_and_an_option_locks_at_its_first_start(tmp_pa
     # 1:30 am ET the next day: nothing is open, so last night's locked options stay up, as issued: the latest two
     after_midnight = datetime(2026, 12, 4, 6, 30, tzinfo=timezone.utc)
     doc = ladder.build(src, after_midnight, ledger)
-    assert doc["date"] == "2026-12-04"
+    assert doc["date"] == "2026-12-03"                                                     # the page heads them with their own day, not the new one
     assert [(o["title"], o["locked"]) for o in doc["sports"][1]["options"]] == [("Three 1+ shots on goal", True), ("Four 1+ shots on goal", True)]
     assert [o["title"] for o in doc["sports"][0]["options"]] == ["Blake Corum anytime TD", "Kyren Williams anytime TD"] and doc["sports"][0]["notes"] == []
+    assert doc["sports"][1]["notes"] == [ladder.TEST_SPORTS["NHL"]]                         # NHL options carry the test-slip note, locked or not
+    # the new day's first option moves the page to the new day
+    friday = nhl_night(); friday["games"] = [{**friday["games"][0], "start_utc": "2026-12-05T00:00:00Z"}]
+    src["NHL"].write_text(json.dumps(friday))
+    fresh = ladder.build(src, after_midnight, {"slips": [], "ladder": list(ledger["ladder"])})
+    assert fresh["date"] == "2026-12-04" and [(o["date"], o.get("locked", False)) for o in fresh["sports"][1]["options"]] == [("2026-12-04", False)]
+    assert [o["date"] for o in fresh["sports"][0]["options"]] == ["2026-12-03", "2026-12-03"]   # the NFL has nothing new: last night's stay up
+    src["NHL"].write_text(json.dumps(night))
     # and they age out twelve hours after their first start
     gone = ladder.build(src, datetime(2026, 12, 4, 16, 0, tzinfo=timezone.utc), ledger)
-    assert all(s["options"] == [] for s in gone["sports"]) and len(ledger["ladder"]) == 5
+    assert all(s["options"] == [] for s in gone["sports"]) and len(ledger["ladder"]) == 5 and gone["date"] == "2026-12-04"
 
 
 def test_a_refill_waits_for_games_far_enough_off_and_shares_no_player_with_a_locked_option(tmp_path):
