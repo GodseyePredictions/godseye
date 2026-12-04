@@ -181,6 +181,9 @@ tickets:
                                   # 3 shots legs on one team's shot script, so a slip spreads across both teams
   max_game_line_legs: 2           # at most one side (moneyline or puck line) and one total
   sgp_candidate_pool: 18
+  sgp_markets: [goals, ast, pts, sog, hits, blk]   # owner, 4 December: "NHL SGP: metrics here are goalscorer assists points shots on goal hits blocked shots"
+  sgp_max_scorers: 1              # an anytime scorer on an SGP: at most one a slip, at atg_min_prob, a listed price, no weak matchup
+  sgp_scorer_candidates: 3        # the game's most likely listed scorers kept in the SGP search
   sgp_candidate_pool_by_size: {8: 16}
   ticket_min_joint: {4: 0.25, 6: 0.12, 8: 0.06}
   min_slip_price: 100              # owner, 4 December 2026 (via the master session): every slip pays at least +100 at its listed price
@@ -226,6 +229,7 @@ tickets:
     sizes: [2, 3, 4, 5, 6]
     max_legs_per_game: 3          # several players may come from one game; a game's legs are counted together from its simulations
     pool_per_game: 10             # the search looks at each game's ten most likely point and assist legs, and its five most likely scorers
+    shots_legs: true              # owner, 4 December: "Anytime props : Goal Points or Assists or Shots on goals": a player's shots floor rung may be a leg too
   multi:                          # owner, 24 November 2026: one 2-game slip, one 3-game slip, one lotto ticket
     games: [2, 3]
     legs_per_game: 3
