@@ -391,7 +391,7 @@ def parlays(now: datetime, sources: dict = SOURCES) -> dict:
     for sport in ("NBA", "NHL"):
         # a moneyline pick is among the lines already, so its single slip is not offered twice
         pool = [p for p in slip_parts + line_parts if p["sport"] == sport and not (p["kind"] == "slip" and p["title"] == "Moneyline")]
-        tiered, meta = T.algo_picks(sport, pool, night[sport], date)
+        tiered, meta = T.algo_picks(sport, pool, night[sport], date, _iso(now))
         sets, why = T.line_sets(sport, line_parts, date)
         slips += tiered + sets
         algo[sport] = {**meta, "lines_notes": why}
