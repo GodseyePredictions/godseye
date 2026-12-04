@@ -455,7 +455,7 @@ def test_minimum_price_limits_the_range_but_the_chance_still_chooses():
     from common import tickets as tk
     from nba import moneyline
     CONFIG = {**LIVE_CONFIG, "slip_min_price": 100, "slip_min_price_same_game": 150}
-    assert LIVE_CONFIG["slip_min_price"] == 100 and LIVE_CONFIG["slip_min_price_same_game"] == 100
+    assert LIVE_CONFIG["slip_min_price"] is None and LIVE_CONFIG["slip_min_price_same_game"] == 100   # 4 December only
     short = [leg(f"s{i}", "pts", 0.95, price=-1000, seed=i, team_id="A" if i % 2 else "B", min_mean=30) for i in range(6)]
     longer = [leg(f"l{i}", "ast", 0.82, price=-200, seed=20 + i, team_id="A" if i % 2 else "B", min_mean=30) for i in range(6)]
     off = tk.best_ticket(short + longer, 4, {**CONFIG, "slip_min_price": None})
