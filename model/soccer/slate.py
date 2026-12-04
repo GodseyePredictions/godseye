@@ -653,12 +653,12 @@ def write(out: dict, games: list[dict]) -> dict:
         if not p.get("legs"):
             continue
         one = "One leg a match, so the slip's chance is the legs' chances multiplied. Every leg clears the floor with a listed price."
-        if p["name"] == "A":
+        if p["name"] == "A" and len(p["legs"]) >= 2:
             four = p["legs"][:4]
             extra.append(site_parlay(p, "dc4", "Double chance: best four", "The four likeliest double-chance legs of the day. " + one, four,
                                      p["best_four"]["chance"], p["best_four"]["price_decimal"]))
             extra.append(site_parlay(p, f"dc{len(p['legs'])}", f"Double chance: all {len(p['legs'])}", "Every match whose likeliest double chance clears the floor. " + one))
-        elif p["name"] == "B" and p["book"] == "draftkings":
+        elif p["name"] == "B" and p["book"] == "draftkings" and len(p["legs"]) >= 2:
             extra.append(site_parlay(p, f"sot{len(p['legs'])}", "Shots on target across matches", "The likeliest shots-on-target leg from each match that has one. " + one))
         elif p["name"].startswith("long") and p["name"] != "long_pool" and not p.get("note"):
             extra.append(site_parlay(p, p["name"], p["title"], "The allocation of floor legs to matches with the highest chance, at most three a match and two a player, "
@@ -676,6 +676,9 @@ def write(out: dict, games: list[dict]) -> dict:
             "multi": [site_ticket(t, "multi") | {"how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best."} for t in out["multi"]] + extra,
             "cashed": [],
             "skipped": [f"{g['label']}: {n}" for g in out["games"] for n in g["notes"] if n.startswith("no ") or n.startswith("No ")]}
-    site = keep_issued(site, OUT / "soccer_site.json")
-    (OUT / "soccer_site.json").write_text(json.dumps(site, indent=1, default=float))
+    dated = OUT / f"soccer_site_{out['date']}.json"
+    site = keep_issued(site, dated)
+    dated.write_text(json.dumps(site, indent=1, default=float))        # one file a day, so a round over several days can be shown day by day
+    if out["date"] == now_utc().date().isoformat() or not (OUT / "soccer_site.json").exists():
+        (OUT / "soccer_site.json").write_text(json.dumps(site, indent=1, default=float))    # the current day's slate
     return out
