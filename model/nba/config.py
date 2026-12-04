@@ -131,11 +131,11 @@ CONFIG = {
     # every game carries each size (owner, 2 December): when the standing rules build none, the first step that builds one
     # is used and the slip says what was relaxed. Confirmed players, listed rungs, rebound rules and big-slip guards stay.
     "sgp_fill_every_size": True,
-    "sgp_fill_ladder": [
+    "sgp_fill_ladder": [                 # floors first, weak-matchup legs last (owner, 4 December)
         {"floor": 0.75, "weak_min_prob": None, "team_cap": True},
-        {"floor": 0.75, "weak_min_prob": 0.85, "team_cap": True},
+        {"floor": 0.70, "weak_min_prob": None, "team_cap": False},
+        {"floor": 0.65, "weak_min_prob": None, "team_cap": False},
         {"floor": 0.70, "weak_min_prob": 0.85, "team_cap": False},
-        {"floor": 0.70, "weak_min_prob": 0.80, "team_cap": False},
         {"floor": 0.65, "weak_min_prob": 0.75, "team_cap": False},
     ],
     "sgp_fill_min_joint": 0.05,
@@ -222,8 +222,8 @@ CONFIG = {
     "script_bias_shrink_n": 40,          # shift = mean miss x n / (n + this)
     "script_bias_cap_total": 6.0,        # points
     "script_bias_cap_margin": 2.0,       # points of home margin
-    "strong_rung_prob": 0.80,            # a strong mismatch may take the next listed rung above his floor rung if the model gives it this
-                                         # much; kept at the 75% leg floor (owner, 20 November) until the owner sets a lower bar for strong legs
+    "strong_rung_prob": 0.75,            # owner, 4 December: a strong matchup may take higher listed milestones ("maybe 5 7 or 10")
+                                         # while the model still gives the rung this much; any number of rungs up (was 0.80 = never)
     "single_min_prob": 0.30,             # no long-shot singles: the model's far tails are its least reliable part
     "kelly_fraction": 0.25, "kelly_cap": 0.03,
     "sgp_candidate_pool": 14,

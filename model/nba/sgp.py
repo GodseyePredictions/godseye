@@ -201,8 +201,11 @@ def big_slip_ok(leg: dict, cfg=CONFIG) -> tuple[bool, str]:
 
 
 def floor_rungs(legs: list, cfg=CONFIG) -> list:
-    """Step 3: for each player and market, the floor rung is the highest rung at the leg floor. A strong mismatch may take
-    the next listed rung above it, if the model still gives that rung strong_rung_prob; a neutral one keeps the floor rung."""
+    """Step 3: for each player and market, the floor rung is the highest rung at the leg floor. A strong mismatch may take a
+    higher listed rung, any number of rungs up, while the model still gives it strong_rung_prob (owner, 4 December: "add higher
+    milestones when the algorithm clears the props for the player"); a neutral one keeps the floor rung. With no price minimum
+    the strong leg takes its highest such rung. With a minimum on, the floor rung and every stepped rung are offered and the
+    search takes the highest-chance set that reaches it (never two rungs of one player's market on a slip)."""
     best, above = {}, {}
     for l in legs:
         k = (l["player_id"], l["market"], l["side"])
@@ -215,10 +218,16 @@ def floor_rungs(legs: list, cfg=CONFIG) -> list:
     out = []
     for k, l in best.items():
         up = sorted((x for x in above.get(k, []) if x["side"] == "over" and x["line"] > l["line"]), key=lambda x: x["line"])
-        if l.get("matchup") == "strong" and up and up[0]["p"] >= cfg.get("strong_rung_prob", 1.0):
-            out.append({**up[0], "reason": up[0]["reason"] + "; strong matchup: one rung above the floor"})
-        else:
+        ok = [(i + 1, x) for i, x in enumerate(up) if x["p"] >= cfg.get("strong_rung_prob", 1.0)] if l.get("matchup") == "strong" else []
+        step = lambda n, x: {**x, "stepped_from": l["label"], "reason": x["reason"] + f"; strong matchup: {n} rung{'s' if n > 1 else ''} "
+                             f"above the floor rung ({l['label']}, {l['p']:.0%})"}
+        if not ok:
             out.append(l)
+        elif cfg.get("slip_min_price") is not None:
+            out.append(l)
+            out += [step(n, x) for n, x in ok]
+        else:
+            out.append(step(*ok[-1]))
     return out
 
 
