@@ -256,7 +256,8 @@ function CrossSlip({ t, badge }: { t: Multi; badge?: string }) {
           .filter(Boolean)
           .join(" ") || undefined
       }
-      warn={`${early ? "Early: line-ups are not confirmed. " : ""}A player leg is void if he does not start. ${TEST}`}
+      // Only a player leg carries a team; a slip of match markets alone has no leg that can be void for a line-up.
+      warn={`${early ? "Early: line-ups are not confirmed. " : ""}${t.legs.some((l) => !!l.team) ? "A player leg is void if he does not start. " : ""}${TEST}`}
     />
   );
 }
