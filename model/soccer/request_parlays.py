@@ -149,9 +149,11 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
                                    f"gives the highest chance. Legs in one match are counted together from its simulations; matches multiply. Legs are not held to the slate's "
                                    f"{cfg['props']['floor']['default']:.0%} leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match "
                                    f"together and will show a different price. A scorer leg is void if he does not start.") if spread else
-                                  f"Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at "
-                                  f"{names.get(pick['book'], pick['book'])}, its legs counted together from that match's simulations; then the "
-                                  f"{len(pick['parts'])} likeliest matches joined, their chances multiplied. Legs are not held to the slate's "
+                                  (f"Made on the owner's request. From this match, the set of this shape the simulation gives the highest chance at "
+                                   f"{names.get(pick['book'], pick['book'])}, its legs counted together from the match's simulations." if len(pick["parts"]) == 1 else
+                                   f"Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at "
+                                   f"{names.get(pick['book'], pick['book'])}, its legs counted together from that match's simulations; then the "
+                                   f"{len(pick['parts'])} likeliest matches joined, their chances multiplied.") + f" Legs are not held to the slate's "
                                   f"{cfg['props']['floor']['default']:.0%} leg floor. The price is the legs' listed prices multiplied; a book prices legs "
                                   f"from one match together and will show a different price."
                                   + (" A scorer leg is void if he does not start." if any(l["market"] == "goals" for l in legs) else "")
