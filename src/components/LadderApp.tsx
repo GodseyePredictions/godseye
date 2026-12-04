@@ -53,8 +53,8 @@ function OptionCard({ o, sport }: { o: Option; sport: string }) {
     <Slip
       title={o.title}
       meta={`${sport} · ${games} · ${et(o.start_utc)}`}
-      badge={o.pick ? "Algo pick" : `Option ${o.slot}`}
-      pick={o.pick}
+      badge={o.locked ? (o.pick ? "Locked · algo pick" : "Locked · option 2") : o.pick ? "Algo pick" : "Option 2"}
+      pick={o.pick && !o.locked}
       legs={o.legs.map((l) => ({ text: l.label, sub: legSub(l), value: pct(l.p) }))}
       stats={[
         { label: "Chance to hit", value: pct(o.chance, 1), tone: "red" },
@@ -64,12 +64,16 @@ function OptionCard({ o, sport }: { o: Option; sport: string }) {
           : { label: o.exact ? (o.legs.length > 1 ? `${o.book ?? "Book"}, legs multiplied` : (o.book ?? "Listed")) : "Listed prices multiplied", value: american(o.price) },
       ]}
       why={{ intel, legs: o.kind === "same_game" ? [] : o.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
-      note={[o.note, o.locked ? "Locked: its first game has started, so it stays as it was issued." : ""].filter(Boolean).join(" ")}
+      note={[o.note, o.locked ? "Locked: its first game has started, so it stays as it was issued and can no longer be placed as issued." : ""].filter(Boolean).join(" ")}
     />
   );
 }
 
 function SportPanel({ s }: { s: SportBlock }) {
+  // An option locks when its first game starts. The sport is then refilled from its games still to start (owner, 3 December
+  // 2026: "Update cash out ladder challenge"), so the open options lead and the locked ones follow, as issued.
+  const open = s.options.filter((o) => !o.locked);
+  const locked = s.options.filter((o) => o.locked);
   const where = s.games.length === 1 ? s.games[0] : s.games.length ? `${s.games.length} games still to start` : "";
   return (
     <section className="panel">
@@ -77,15 +81,17 @@ function SportPanel({ s }: { s: SportBlock }) {
         <div>
           <h2>{s.sport}</h2>
           <p className="sub">
-            {s.options.length
-              ? `${s.options.length === 1 ? "One option" : "Two options"} from the ${s.sport} algorithm${where ? ` · ${where}` : ""}. The outlined slip is its pick.`
-              : `No ${s.sport} option right now.`}
+            {open.length
+              ? `${open.length === 1 ? "One option" : "Two options"} from the ${s.sport} algorithm${where ? ` · ${where}` : ""}. The outlined slip is its pick.`
+              : locked.length
+                ? `No ${s.sport} option to place right now${where ? ` · ${where}` : ""}. Tonight's locked options are below.`
+                : `No ${s.sport} option right now.`}
           </p>
         </div>
       </div>
-      {s.options.length > 0 && (
+      {open.length > 0 && (
         <div className="gs-slips ge-set">
-          {s.options.map((o) => (
+          {open.map((o) => (
             <OptionCard o={o} sport={s.sport} key={o.id} />
           ))}
         </div>
@@ -122,6 +128,19 @@ function SportPanel({ s }: { s: SportBlock }) {
                 ))}
               </tbody>
             </table>
+          </div>
+        </>
+      )}
+      {locked.length > 0 && (
+        <>
+          <h3 style={{ margin: "16px 0 6px" }}>Locked</h3>
+          <p className="sub" style={{ marginBottom: 6 }}>
+            Issued earlier tonight. Their first game has started, so they stay as they were issued and can no longer be placed as issued.
+          </p>
+          <div className="gs-slips ge-set">
+            {locked.map((o) => (
+              <OptionCard o={o} sport={s.sport} key={o.id} />
+            ))}
           </div>
         </>
       )}
@@ -234,7 +253,7 @@ export default function LadderApp() {
             <h2>Tonight&apos;s rung · {dayOf(L.date)}</h2>
             <p className="sub">
               Two options from each sport&apos;s own algorithm. On rung 1 the {money(P.start)} goes on as two {money(half)} slips in different games; after that the whole balance
-              rides on one slip. Options are rebuilt on every slate refresh until their first game starts, then they lock. This page shows tonight&apos;s options and the plan, not
+              rides on one slip. Options are rebuilt on every slate refresh until their first game starts, then they lock and the sport&apos;s next two come from its games still to start. This page shows tonight&apos;s options and the plan, not
               how earlier rungs went.
             </p>
           </div>

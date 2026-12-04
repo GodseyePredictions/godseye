@@ -199,24 +199,58 @@ def test_the_night_has_every_sport_and_an_option_locks_at_its_first_start(tmp_pa
     assert all("who" not in o for s in doc["sports"] for o in s["options"])                # the ledger keeps the players, the site file does not need them
     assert [(o["sport"], o["slot"]) for o in ledger["ladder"]] == [("NFL", 1), ("NFL", 2), ("NHL", 1), ("NHL", 2)] and ledger["ladder"][0]["who"] == ["Blake Corum"]
 
-    # 7:30 pm ET: game 1 has started, so the pick is locked as issued; option 2 is rebuilt from the games still open
+    # 7:30 pm ET: game 1 has started, so the pick is locked as issued and the sport is refilled with its next two from the games still open
     night = nhl_night(); night["games"][1]["tickets"][0]["legs"][0]["prob"] = 0.30                # the second game's leg has since dropped
     src["NHL"].write_text(json.dumps(night))
     later = datetime(2026, 12, 4, 0, 30, tzinfo=timezone.utc)
     nhl = ladder.build(src, later, ledger)["sports"][1]
-    assert [(o["slot"], o["title"], o.get("locked", False)) for o in nhl["options"]] == [(1, "One 1+ shots on goal", True), (2, "Three 1+ shots on goal", False)]
+    assert [(o["slot"], o["title"], o.get("locked", False), o["pick"]) for o in nhl["options"]] == [
+        (1, "One 1+ shots on goal", True, True), (2, "Three 1+ shots on goal", False, True), (3, "Four 1+ shots on goal", False, False)]      # the first open option is the pick
     assert nhl["options"][0]["made_at"] == "2026-12-03T21:00:00+00:00" and nhl["options"][1]["made_at"] == "2026-12-04T00:30:00+00:00"
-    assert [(o["sport"], o["slot"], o["title"]) for o in ledger["ladder"] if o["sport"] == "NHL"] == [("NHL", 1, "One 1+ shots on goal"), ("NHL", 2, "Three 1+ shots on goal")]
+    assert nhl["games"] == ["A2 @ H2", "A3 @ H3", "A4 @ H4"] and [n["title"] for n in nhl["next"]] == ["Two 1+ shots on goal"]
+    assert any(n.startswith("Tonight's earlier NHL option locked when its first game started.") for n in nhl["notes"])
+    assert [(o["sport"], o["slot"], o["title"]) for o in ledger["ladder"] if o["sport"] == "NHL"] == [
+        ("NHL", 1, "One 1+ shots on goal"), ("NHL", 2, "Three 1+ shots on goal"), ("NHL", 3, "Four 1+ shots on goal")]
 
-    # 1:30 am ET the next day: nothing is open, so last night's locked options stay up, as issued
+    # 1:30 am ET the next day: nothing is open, so last night's locked options stay up, as issued: the latest two
     after_midnight = datetime(2026, 12, 4, 6, 30, tzinfo=timezone.utc)
     doc = ladder.build(src, after_midnight, ledger)
     assert doc["date"] == "2026-12-04"
-    assert [(o["title"], o["locked"]) for o in doc["sports"][1]["options"]] == [("One 1+ shots on goal", True), ("Three 1+ shots on goal", True)]
+    assert [(o["title"], o["locked"]) for o in doc["sports"][1]["options"]] == [("Three 1+ shots on goal", True), ("Four 1+ shots on goal", True)]
     assert [o["title"] for o in doc["sports"][0]["options"]] == ["Blake Corum anytime TD", "Kyren Williams anytime TD"] and doc["sports"][0]["notes"] == []
     # and they age out twelve hours after their first start
     gone = ladder.build(src, datetime(2026, 12, 4, 16, 0, tzinfo=timezone.utc), ledger)
-    assert all(s["options"] == [] for s in gone["sports"]) and len(ledger["ladder"]) == 4
+    assert all(s["options"] == [] for s in gone["sports"]) and len(ledger["ladder"]) == 5
+
+
+def test_a_refill_waits_for_games_far_enough_off_and_shares_no_player_with_a_locked_option(tmp_path):
+    # owner, 3 December 2026, after the 7:00 pm ET games had started: "Update cash out ladder challenge"
+    src, ledger = sources(tmp_path, nhl=nhl_night()), {"slips": []}
+    ladder.build(src, NOW, ledger)                                                           # One (7 pm) is the pick, Two (8 pm) option 2
+    # 7:50 pm ET: One is locked. Two's game starts in ten minutes, inside the lead time, so the refill is from the 10 pm games
+    at = datetime(2026, 12, 4, 0, 50, tzinfo=timezone.utc)
+    nhl = ladder.build(src, at, ledger)["sports"][1]
+    assert [(o["slot"], o["title"], o.get("locked", False)) for o in nhl["options"]] == [
+        (1, "One 1+ shots on goal", True), (2, "Three 1+ shots on goal", False), (3, "Four 1+ shots on goal", False)]
+    assert nhl["games"] == ["A2 @ H2", "A3 @ H3", "A4 @ H4"] and nhl["next"] == []                # the 8 pm game is still to start, but too close for a refill
+    assert all("shares_locked" not in o for o in nhl["options"]) and any(n.endswith("sharing no player with a locked option.") for n in nhl["notes"])
+    # a refill keeps clear of a player on a locked option while a play in the range does
+    night = nhl_night(); night["games"][2]["tickets"][0]["legs"].append({**night["games"][0]["tickets"][0]["legs"][0], "prob": 0.58, "price": 105.0})
+    src["NHL"].write_text(json.dumps(night))
+    again = ladder.build(src, at, ledger)["sports"][1]
+    assert [o["title"] for o in again["options"]] == ["One 1+ shots on goal", "Three 1+ shots on goal", "Four 1+ shots on goal"]
+    assert again["next"] == []                                                                  # and the next in line never carry him
+    # when no play in the range keeps clear, the refill may carry him, and the slip says so
+    only = nhl_night(); only["games"][2]["tickets"][0]["legs"] = [{**only["games"][0]["tickets"][0]["legs"][0], "prob": 0.58, "price": 105.0}]; only["games"].pop(3)
+    src["NHL"].write_text(json.dumps(only))
+    shared = ladder.build(src, at, {"slips": [], "ladder": [o for o in ledger["ladder"] if o["slot"] == 1]})["sports"][1]
+    assert [(o["slot"], o["title"], o.get("shares_locked")) for o in shared["options"] if not o.get("locked")] == [(2, "One 1+ shots on goal", ["One"])]
+    assert "it does not go beside that slip" in shared["options"][1]["note"] and any("says so" in n for n in shared["notes"])
+    src["NHL"].write_text(json.dumps(night))
+    # 10:30 pm ET: everything has started. Three options were issued; the page keeps the latest two locked
+    done = ladder.build(src, datetime(2026, 12, 4, 3, 30, tzinfo=timezone.utc), ledger)["sports"][1]
+    assert [(o["slot"], o["locked"]) for o in done["options"]] == [(2, True), (3, True)] and done["games"] == []
+    assert [o["slot"] for o in ledger["ladder"] if o["sport"] == "NHL"] == [1, 2, 3]
 
 
 def test_the_builder_writes_the_ladder_into_the_site_file(tmp_path):

@@ -28,6 +28,13 @@ checked by the algorithm's chance instead: +100 breaks even at 50% and +200 at 3
 Only games that have not started are used. An option locks at its first start and is kept as issued; until then every
 run of the builder rebuilds it. Every option issued is recorded in the private cross-sport ledger. Results are never
 written to the site file.
+
+Refills (owner, 3 December 2026, after the 7:00 pm ET games had started: "Update cash out ladder challenge"). A locked
+option cannot be placed any more, so once one of a sport's options has locked, the next run issues that sport's next two
+options from its games still to start. A refill uses only games that start `refill_lead_min` or more after the run, so
+there is time to place it. It keeps clear of the players on that night's locked options when a play in the range does;
+when none does it may carry them, and the slip says so. Locked options stay in the ledger as issued; the page carries
+the open options and the latest `show_locked` locked ones.
 """
 import re
 from datetime import datetime, timedelta
@@ -53,6 +60,8 @@ SETTINGS = {
     "max_legs": 4,                 # a rung is a single or a small parlay
     "window_hours": 24,            # a game must start within this long of the run
     "show_locked_hours": 12,       # a locked option stays on the page this long after its first start
+    "show_locked": 2,              # locked options a sport shows beside its open ones: the latest issued
+    "refill_lead_min": 15,         # a refill uses only games that start this many minutes or more after the run
     "why_lines": 3,                # lines of the engine's own breakdown carried with a leg
 }
 SPORTS = ("NFL", "NHL", "NBA")
@@ -259,10 +268,10 @@ def _note(play: dict, plan: dict = PLAN) -> str:
     return " ".join([f"Legs from {len(legs)} different games at {book}: the book pays the listed prices multiplied, so the price is exact."] + flags)
 
 
-def _option(sport: str, slot: int, play: dict, date: str, made: str) -> dict:
+def _option(sport: str, slot: int, play: dict, date: str, made: str, pick: bool) -> dict:
     legs = play["legs"]
     kind = "same_game" if not play["exact"] else "single" if len(legs) == 1 else "parlay"
-    return {"id": f"{date}-ladder-{sport.lower()}-{slot}", "sport": sport, "date": date, "slot": slot, "pick": slot == 1, "kind": kind, "title": _title(play),
+    return {"id": f"{date}-ladder-{sport.lower()}-{slot}", "sport": sport, "date": date, "slot": slot, "pick": pick, "kind": kind, "title": _title(play),
             "chance": round(play["chance"], 5), "miss": round(1 - play["chance"], 5), "price": play["price"], "priced": play["priced"], "exact": play["exact"],
             "book": legs[0]["book"], "start_utc": min(l["start_utc"] for l in legs), "games": sorted({l["game"] for l in legs}, key=lambda g: (min(l["start_utc"] for l in legs if l["game"] == g), g)),
             "early": any(l["early"] for l in legs), "who": sorted({l["who"] for l in legs}), "note": _note(play), "parts": play["parts"], "made_at": made,
@@ -271,37 +280,56 @@ def _option(sport: str, slot: int, play: dict, date: str, made: str) -> dict:
 
 def sport_options(sport: str, legs: list[dict], parts: list[dict], held: dict, date: str, made: str, c: dict = SETTINGS, plan: dict = PLAN) -> tuple[list[dict], list[dict], list[str]]:
     """(options, next in line, notes) for one sport. `legs` and `parts` are from games that have not started; `held` is
-    {slot: option} for the options already locked today, which keep their slots."""
-    notes, options, banned = [], dict(held), {w for o in held.values() for w in o.get("who", [])}
+    {slot: option} for the options already locked today, which keep their slots. The sport's open options take the
+    lowest slots no locked option holds: with nothing locked they are slots 1 and 2, and once an option has locked the
+    sport is refilled with its next two. The first open option is the algorithm's pick."""
+    notes, options, banned = [], dict(held), set()
+    was_locked = {w for o in held.values() for w in o.get("who", [])}
     lo, hi = (_american(x) for x in plan["band"])
+    open_slots = [s for s in range(1, len(held) + c["options"] + 1) if s not in held][:c["options"]]
 
-    def find():
-        return best_exact(legs, banned, c, plan) or best_same_game(parts, banned, plan)
+    def find(may_share=True):
+        # a refill keeps clear of the players on tonight's locked options when it can; when no play in the range does, an option may carry them, and says so
+        for ban in ([banned | was_locked, banned] if was_locked and may_share else [banned | was_locked]):
+            play = best_exact(legs, ban, c, plan) or best_same_game(parts, ban, plan)
+            if play:
+                return play
+        return None
 
-    for slot in range(1, c["options"] + 1):
-        if slot in options:
-            continue
+    for slot in open_slots:
         play = find()
         if not play:
             break
-        options[slot] = _option(sport, slot, play, date, made)
+        options[slot] = _option(sport, slot, play, date, made, pick=slot == open_slots[0])
+        again = sorted(set(options[slot]["who"]) & was_locked)
+        if again:
+            options[slot]["shares_locked"] = again
+            options[slot]["note"] += (f" No play in the range keeps clear of tonight's locked {sport} options. This one carries {', '.join(again)} from a locked option, "
+                                      f"so it does not go beside that slip.")
         banned |= set(options[slot]["who"])
+    fresh = [options[s] for s in open_slots if s in options]
     after = []
-    while len(after) < c["next"] and len(options) == c["options"]:
-        play = find()
+    while len(after) < c["next"] and len(fresh) == c["options"]:
+        play = find(may_share=False)                 # the next in line carry no note, so they never share a player with a locked option
         if not play:
             break
         after.append({"title": _title(play), "chance": round(play["chance"], 5), "price": play["price"], "priced": play["priced"], "exact": play["exact"],
                       "legs": [l["label"] for l in play["legs"]] if play["exact"] else [], "book": play["legs"][0]["book"]})
         banned |= {l["who"] for l in play["legs"]}
     out = [options[k] for k in sorted(options)]
-    fresh = [o for o in out if o["id"] not in {h["id"] for h in held.values()}]
     if not legs and not parts and not held:
         return out, after, [f"No {sport} game tonight that has not started."]
-    if not out:
+    if not fresh and not held:
         notes.append(f"No {sport} option tonight: no single, parlay across different games or join of its slips lands in the {lo} to {hi} range.")
-    elif len(out) < c["options"]:
-        notes.append(f"One {sport} option tonight: no other play in the range shares no player with it.")
+    elif not fresh and (legs or parts):
+        notes.append(f"No new {sport} option from the games still to start: no single, parlay across different games or join of its slips lands in the {lo} to {hi} range.")
+    elif len(fresh) == 1:
+        notes.append(f"One {'new ' if held else ''}{sport} option{'' if held else ' tonight'}: no other play in the range shares no player with it.")
+    if held and fresh:
+        clear = not any(o.get("shares_locked") for o in fresh)
+        notes.append(f"Tonight's earlier {sport} option{'s' if len(held) > 1 else ''} locked when {'their' if len(held) > 1 else 'its'} first game started. "
+                     f"{'These are' if len(fresh) > 1 else 'This is'} the next from the games still to start"
+                     + (", sharing no player with a locked option." if clear else ". A slip that shares a player or line with a locked option says so: it does not go beside that one."))
     if any(not o["priced"] for o in fresh):
         lo_p, hi_p = chance_band(plan)
         notes.append(f"No {sport} price is in today's feed, so the range is checked by the algorithm's chance: a slip that pays {lo} breaks even at {hi_p:.0%} "
@@ -314,8 +342,8 @@ def sport_options(sport: str, legs: list[dict], parts: list[dict], held: dict, d
     if any(not o["exact"] for o in fresh):
         notes.append(f"No {sport} single or parlay across different games reaches {lo} tonight from the legs on its slips, so these options join its same-game slips. "
                      f"Only joins whose listed prices multiply to {_american(plan['same_game_min'])} or longer are used, because an app prices a same-game slip shorter than its legs multiplied.")
-    if len({g for o in out for g in o["games"]}) == 1 and len(out) > 1:
-        notes.append(f"Both options are in {out[0]['games'][0]}: a split rung needs its second slip from another game.")
+    if len(fresh) > 1 and len({g for o in fresh for g in o["games"]}) == 1:
+        notes.append(f"Both options are in {fresh[0]['games'][0]}: a split rung needs its second slip from another game.")
     if sport in TEST_SPORTS and out:
         notes.append(TEST_SPORTS[sport])
     if any(o["early"] for o in fresh):
@@ -326,12 +354,14 @@ def sport_options(sport: str, legs: list[dict], parts: list[dict], held: dict, d
 def build(sources: dict, now: datetime, ledger: dict, slip_parts: list[dict] = (), line_parts: list[dict] = (), c: dict = SETTINGS, plan: dict = PLAN) -> dict:
     """Tonight's rung options for every sport, for the site file's `ladder`. Reads each sport's site output; `slip_parts`
     and `line_parts` are the cross builder's open parts (build.open_parts). Updates `ledger["ladder"]` in place: a locked
-    option stays as issued, an option that has not locked is replaced by this run's."""
+    option stays as issued, an option that has not locked is replaced by this run's, and a sport with a locked option
+    is refilled from its games still to start."""
     import json
     from pathlib import Path
 
     made, date = _iso(now), now.astimezone(ET).date().isoformat()
     opens = lambda t: now < _utc(t) <= now + timedelta(hours=c["window_hours"])                                       # noqa: E731
+    lead = now + timedelta(minutes=c["refill_lead_min"])
     locked = [o for o in ledger.get("ladder", []) if _utc(o["start_utc"]) <= now]
     shown = [{**o, "locked": True} for o in locked if now - _utc(o["start_utc"]) <= timedelta(hours=c["show_locked_hours"])]
     sports, issued = [], []
@@ -342,13 +372,16 @@ def build(sources: dict, now: datetime, ledger: dict, slip_parts: list[dict] = (
                  for p in line_parts if p["sport"] == sport for l in p["legs"] if (p["game"], l["label"]) not in {(x["game"], x["label"]) for x in legs}]
         parts = [p for p in list(slip_parts) + list(line_parts) if p["sport"] == sport and not (p["kind"] == "slip" and p["title"] == "Moneyline")]
         held = {o["slot"]: o for o in shown if o["sport"] == sport and o["date"] == date}
+        games = sorted({l["game"] for l in legs}, key=lambda g: (min(l["start_utc"] for l in legs if l["game"] == g), g))
+        if held:                 # a refill: only games far enough off that there is time to place it
+            legs, parts = [l for l in legs if _utc(l["start_utc"]) >= lead], [p for p in parts if _utc(p["start_utc"]) >= lead]
         options, after, notes = sport_options(sport, legs, parts, held, date, made, c, plan)
         issued += [o for o in options if not o.get("locked")]
+        options = sorted([o for o in options if not o.get("locked")] + [o for o in options if o.get("locked")][-c["show_locked"]:], key=lambda o: o["slot"])
         if not options:          # nothing for today yet: last night's locked options stay up until they age out
             options = sorted((o for o in shown if o["sport"] == sport), key=lambda o: (o["date"], o["slot"]))[-c["options"]:]
             if options:
                 notes = []
-        games = sorted({l["game"] for l in legs}, key=lambda g: (min(l["start_utc"] for l in legs if l["game"] == g), g))
         sports.append({"sport": sport, "games": games, "options": [{k: v for k, v in o.items() if k != "who"} for o in options], "next": after, "notes": notes})
     ledger["ladder"] = locked + issued
     return {"date": date, "made_at": made, "plan": plan, "sports": sports}
