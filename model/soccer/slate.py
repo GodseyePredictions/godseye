@@ -570,9 +570,9 @@ def lotto(games: list[dict], cfg, day: str) -> dict | None:
     return {"name": "lotto", "title": "Lotto parlay", "book": best["book"], "size": len(legs), "matches": len(legs), "chance": best["chance"],
             "price_decimal": tickets.product_decimal(legs), "locks_at": legs[0]["start_utc"],
             "legs": [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in legs],
-            "how_chosen": f"A longshot, and the only slip with legs under the floor. Match markets only, one leg a match, each the side the simulation rates likeliest. "
+            "how_chosen": f"A longshot with legs under the floor. Match markets only, one leg a match, each the side the simulation rates likeliest. "
                           f"The likeliest such combination whose fair price from the model's own chance is {spec['min_fair_decimal'] - 1:.0f} to 1 or longer. "
-                          "Both teams to score is left off: the feed does not say which price is yes and which is no. " + " ".join(notes)}
+                          "Both teams to score is left off: the feed does not say which price is yes and which is no. " + " ".join(n.rstrip(".") + "." for n in notes)}
 
 
 def pinned_lotto(pin: dict, games: list[dict], cfg) -> dict:
@@ -592,7 +592,7 @@ def pinned_lotto(pin: dict, games: list[dict], cfg) -> dict:
     return {"name": "lotto", "title": "Lotto parlay", "book": pin["book"], "size": len(legs), "matches": len(legs), "chance": float(np.prod([l["p"] for l in legs])),
             "price_decimal": tickets.product_decimal(legs), "locks_at": first, "locked": now[:16] >= first[:16], "issued_at": pin["issued_at"],
             "legs": [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in legs],
-            "how_chosen": f"A longshot, and the only slip with legs under the floor. Match markets only, one leg a match, each the side the simulation rates likeliest. "
+            "how_chosen": f"A longshot with legs under the floor. Match markets only, one leg a match, each the side the simulation rates likeliest. "
                           f"Chosen once for the day at {pin['issued_at'][11:16]} UTC as the likeliest such combination whose fair price from the model's own chance was "
                           f"{cfg['slips']['lotto']['min_fair_decimal'] - 1:.0f} to 1 or longer; it is not re-chosen on later runs, which only refresh its chances and prices. "
                           "Both teams to score is left off: the feed does not say which price is yes and which is no."}
@@ -605,7 +605,7 @@ def espn_norm(name: str) -> str:
 
 # ------------------------------------------------------------------ the day
 def clean_leg(l: dict) -> dict:
-    keep = ("label", "market", "rung", "side", "line", "p", "price", "book", "book_name", "mark", "why", "breakdown", "player", "team_name", "confirmed", "p_start", "kind")
+    keep = ("label", "market", "rung", "side", "line", "p", "price", "book", "book_name", "mark", "why", "breakdown", "player", "team_name", "confirmed", "p_start", "kind", "match", "lineup_confirmed")
     out = {k: (round(float(l[k]), 4) if k in ("p", "p_start") and l.get(k) is not None else l[k]) for k in keep if k in l}
     return out
 
@@ -644,12 +644,14 @@ def run(con, cfg, day: str | None = None) -> dict:
     if lot:
         out["parlays"].append(lot)
     out["request_parlays"], out["request_notes"] = request_parlays.build(games, cfg)
+    if games and not any(g.get("match_legs") or g.get("scorers_all") for g in games):
+        out["request_notes"] = ["The four slips asked for by shape are not issued: no book lists prices for this day's matches yet."]
     for p in out["request_parlays"]:
         p["legs"] = [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in p["legs"]]
-    return write(out, games)
+    return write(out, games, cfg["slips"]["min_chance"])
 
 
-def write(out: dict, games: list[dict]) -> dict:
+def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
     check = [c for g in games for c in g.get("sim_check", [])]
     out["sim_check"] = {}
     for mk in sorted({c["market"] for c in check}):
@@ -669,7 +671,9 @@ def write(out: dict, games: list[dict]) -> dict:
     def site_ticket(t: dict, gid: str) -> dict:
         return {"id": f"{gid}:{t['kind']}", "kind": site_kind.get(t["kind"], t["kind"]), "title": t["title"], "chance": t["chance"], "miss": t["miss"],
                 "book_price": t["price_decimal"], "book": out["book_names"].get(t["book"], t["book"]), "lift": None, "games": t.get("games"),
-                "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), "prob": l["p"], "price": l["price"],
+                **({"early": not all(l.get("lineup_confirmed") for l in t["legs"])} if gid == "multi" else {}),
+                "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), **({"game": l["match"]} if l.get("match") else {}),
+                          "prob": l["p"], "price": l["price"],
                           "book": l["book_name"], "matchup": l.get("mark"), "why": l.get("breakdown", [])} for l in t["legs"]]}
     def site_parlay(p: dict, kind: str, title: str, how: str, legs: list | None = None, chance=None, price=None) -> dict:
         legs = p["legs"] if legs is None else legs
@@ -680,19 +684,29 @@ def write(out: dict, games: list[dict]) -> dict:
                 "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), "game": l["match"], "prob": l["p"],
                           "price": l["price"], "book": l["book_name"], "matchup": l.get("mark"), "why": l.get("breakdown", [])} for l in legs]}
     extra = []
+    bar = cfg_bar
     for p in out.get("parlays", []):
         if not p.get("legs"):
             continue
         one = "One leg a match, so the slip's chance is the legs' chances multiplied. Every leg clears the floor with a listed price."
         if p["name"] == "A" and len(p["legs"]) >= 2:
             four = p["legs"][:4]
+            def named(legs):                                       # the title follows the legs
+                if all(l["market"] == "double_chance" for l in legs):
+                    return "dc", "Double chance", "double-chance legs", "likeliest double chance clears"
+                return "mm", "Match markets across the day", "match-market legs (result, double chance or total goals)", "likeliest result, double chance or total-goals line clears"
             if len(p["legs"]) > 4:
-                extra.append(site_parlay(p, "dc4", "Double chance: best four", "The four likeliest double-chance legs of the day. " + one, four,
-                                     p["best_four"]["chance"], p["best_four"]["price_decimal"]))
-            if p["chance"] >= 0.05:                              # nothing under 5% is issued (platform rule)
-              extra.append(site_parlay(p, f"dc{len(p['legs'])}", f"Double chance: all {len(p['legs'])}", "Every match whose likeliest double chance clears the floor. " + one))
+                k, t, what, _ = named(four)
+                extra.append(site_parlay(p, f"{k}4", f"{t}: best four", f"The four likeliest {what} of the day, one a match. " + one, four,
+                                         p["best_four"]["chance"], p["best_four"]["price_decimal"]))
+            if p["chance"] >= bar:                                 # nothing under the bar is issued (platform rule)
+                k, t, _, clears = named(p["legs"])
+                extra.append(site_parlay(p, f"{k}{len(p['legs'])}", f"{t}: all {len(p['legs'])}", f"Every match whose {clears} the floor. " + one))
         elif p["name"] == "B" and p["book"] == "draftkings" and len(p["legs"]) >= 2:
-            extra.append(site_parlay(p, f"sot{len(p['legs'])}", "Shots on target across matches", "The likeliest shots-on-target leg from each match that has one. " + one))
+            only = all(l["market"] == "sot" for l in p["legs"])
+            extra.append(site_parlay(p, f"sot{len(p['legs'])}", "Shots on target across matches" if only else "Shots on target and results across matches",
+                                     ("The likeliest shots-on-target leg from each match that has one. " if only else
+                                      "From each match that has one, the likeliest leg that clears the floor among shots on target, the match result and double chance. ") + one))
         elif p["name"].startswith("long") and p["name"] != "long_pool" and not p.get("note"):
             extra.append(site_parlay(p, p["name"], p["title"], "The allocation of floor legs to matches with the highest chance, at most three a match and two a player, "
                                      "with a match from each league. Legs in one match are counted together from its simulation; across matches the chances multiply."))
