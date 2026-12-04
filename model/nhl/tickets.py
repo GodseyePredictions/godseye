@@ -243,7 +243,7 @@ def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None) -> di
     floor_joint = c["ticket_min_joint"].get(size, 0.0) if floor_joint is None else floor_joint
     rule = {**c, "max_legs_per_market": {**cap, **c.get("max_legs_per_market_by_size", {}).get(size, {})}, "max_legs_per_market_by_size": {}}
     stack = np.array([l["hits"] for l in pool]) if pool else np.zeros((0, 0), bool)
-    best, key = None, None
+    best, key, short = None, None, None
     for idx in combinations(range(len(pool)), size):
         combo = [pool[i] for i in idx]
         if not allowed(combo, rule, False, size) or not nhl_allowed(combo, cfg):
@@ -251,9 +251,15 @@ def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None) -> di
         j = float(stack[list(idx)].all(0).mean())
         if j < floor_joint:
             continue
+        if not pays_minimum(combo, cfg):                               # the price keeps the slip in range; it picks no leg
+            if short is None or j > short["joint"]:
+                short = {"legs": combo, "joint": j}
+            continue
         k = score(combo)["ev"] if priced else j
         if key is None or k > key:
             best, key = {"legs": combo, "joint": j}, k
+    if best is None and short is not None:
+        return {"legs": short["legs"], "joint": short["joint"], "short": True}     # for the note: the best that fell short
     return best
 
 
@@ -274,6 +280,37 @@ def legs_price(prices: list) -> int | None:
     for p in prices:
         d *= 1 + p / 100 if p > 0 else 1 + 100 / -p
     return round((d - 1) * 100) if d >= 2 else round(-100 / (d - 1))
+
+
+def min_price(legs: list, cfg) -> int | None:
+    """The shortest listed price a slip may pay (owner, 4 December 2026, through the master session: "minimum +100 odds").
+    A slip with two or more legs in one game needs `min_slip_price_same_game`, because an app prices same-game legs
+    together and shows a shorter price than the legs multiplied; any other slip needs `min_slip_price`. None: no minimum."""
+    c = cfg["tickets"]
+    if c.get("min_slip_price") is None:
+        return None
+    per_game = {}
+    for l in legs:
+        per_game[l.get("game_id")] = per_game.get(l.get("game_id"), 0) + 1
+    same = any(n >= 2 for n in per_game.values())
+    return c.get("min_slip_price_same_game", c["min_slip_price"]) if same else c["min_slip_price"]
+
+
+def pays_minimum(legs: list, cfg) -> bool:
+    """True when the legs' listed prices multiplied reach the slip's minimum. The price never picks a leg: it only keeps a
+    slip in its range. A slip with an unlisted leg has no price, so it cannot show that it reaches the minimum."""
+    need = min_price(legs, cfg)
+    if need is None:
+        return True
+    got = legs_price([l.get("price") for l in legs])
+    return got is not None and got >= need
+
+
+def short_note(t: dict, cfg) -> str:
+    need = min_price(t["legs"], cfg)
+    got = t.get("book_price")
+    return (f"no {t['title'].lower()}: the most likely one pays {('+' if got and got > 0 else '') + str(got) if got is not None else 'no listed price'} "
+            f"({t['chance']:.1%}), under the +{need} a slip needs today")
 
 
 def _ticket(kind, title, legs, cfg, extra=None) -> dict:
@@ -326,12 +363,15 @@ def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_
     out = {"tickets": [], "removed": removed, "pool": [leg_out(l) for l in sorted(pool, key=lambda l: -l["p"])], "legs": legs}
     for size in c["sizes"]:
         t = best_sgp(pool, size, cfg)
-        if t:
+        if t and t.get("short"):
+            out.setdefault("notes", []).append(short_note(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg), cfg))
+        elif t:
             out["tickets"].append(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg))
         else:
             out.setdefault("notes", []).append(f"no {size}-leg slip: {len(pool)} floor rungs passed the gates, "
                                                f"or no combination reached the {c['ticket_min_joint'].get(size, 0):.0%} joint floor")
-    trio = best_sgp(pool, c["multi"]["legs_per_game"], cfg, floor_joint=0.0)
+    nomin = {**cfg, "tickets": {**c, "min_slip_price": None}}       # a part of a multi-game slip: the whole slip is checked
+    trio = best_sgp(pool, c["multi"]["legs_per_game"], nomin, floor_joint=0.0)
     out["multi_part"] = trio
     # ordered by the model's chance alone, weak matchups left out (odds never pick a scorer)
     goals = [l for l in legs if l["market"] == "goals" and l["rung"] == 1 and l.get("matchup") != "weak"]
@@ -358,6 +398,9 @@ def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_
         out["tickets"].append(_ticket("ml", "Moneyline", [leg], cfg, {"book": leg.get("book")}))
     elif out["moneyline"] and "withheld" in out["moneyline"]["status"]:
         out.setdefault("notes", []).append(f"moneyline pick ({out['moneyline']['side']}, {out['moneyline']['p']:.0%}) {out['moneyline']['status']}")
+    for t in [t for t in out["tickets"] if not pays_minimum(t["legs"], cfg)]:
+        out["tickets"].remove(t)
+        out.setdefault("notes", []).append(short_note(t, cfg))
     for t in [t for t in out["tickets"] if not issuable(t, cfg)]:
         out["tickets"].remove(t)
         out.setdefault("notes", []).append(f"no {t['title'].lower()}: the model gives it {t['chance']:.1%}, "
@@ -459,7 +502,7 @@ def scorer_props(games: list, cfg) -> tuple[list, list]:
                 best[l["player_id"]] = l
         (soft if g.get("early") else firm).extend((g, {**l, "label": f"{l['player']} anytime goal scorer"}) for l in best.values())
     cands = sorted(firm, key=lambda x: -x[1]["p"])[:width] + sorted(soft, key=lambda x: -x[1]["p"])[:width]
-    out, notes = [], []
+    out, notes, short_of = [], [], {}
     for k in sorted(counts):
         word, ranked = SCORER_WORDS.get(k, f"{k}-leg"), []
         for combo in combinations(cands, k):
@@ -473,9 +516,15 @@ def scorer_props(games: list, cfg) -> tuple[list, list]:
                    f"the most likely sets of {k} listed anytime goal scorers; scorers in one game are counted together from its simulations")
             t = _multi_ticket(f"sc{k}-{ids}", f"Anytime scorer {word}", list(by_game.values()),
                               {"how_chosen": f"{how}, by the model's chance alone", "size": k})
+            if not pays_minimum(t["legs"], cfg):
+                short_of[k] = max(short_of.get(k, t), t, key=lambda x: x["chance"])
+                continue
             early = sorted({g["label"] for g, _ in combo if g.get("early")})
             ranked.append({**t, "includes_early": early} if early else t)
         ranked.sort(key=lambda t: (bool(t.get("includes_early")), -t["chance"]))          # confirmed games first
+        if not ranked and k in short_of:
+            notes.append(short_note(short_of[k], cfg)[0].upper() + short_note(short_of[k], cfg)[1:] + ".")
+            continue
         if not ranked:
             notes.append(f"No anytime scorer {word}: fewer than {k} scorers clear {c['atg_min_prob']:.0%} at a listed price tonight"
                          + (f", with at most {per_game} from one game." if k > 1 else "."))

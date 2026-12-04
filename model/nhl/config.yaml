@@ -183,6 +183,8 @@ tickets:
   sgp_candidate_pool: 18
   sgp_candidate_pool_by_size: {8: 16}
   ticket_min_joint: {4: 0.25, 6: 0.12, 8: 0.06}
+  min_slip_price: 100              # owner, 4 December 2026 (via the master session): every slip pays at least +100 at its listed price
+  min_slip_price_same_game: 150    # ... and +150 when two or more legs share a game (an app prices same-game legs shorter)
   min_chance: 0.05                # owner, 1 December 2026: no slip under 5% is issued, except the day's one labelled lotto ticket
   combo_component_ev_gain: 0.0
   saves_cap_blowout: true         # no saves leg on the goalie facing the favourite when the blowout flag is up

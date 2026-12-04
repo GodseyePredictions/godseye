@@ -933,3 +933,36 @@ def test_anytime_props_two_to_six_legs(world):
     assert sum(1 for t in lot if t.get("longshot")) == 1 and any("one labelled longshot" in n for n in why)
     assert tickets.anytime_props(games, hard)[0] == []
     assert tickets.anytime_props(games, {**cfg, "tickets": {**cfg["tickets"], "anytime_props": {}}}) == ([], [])
+
+
+def test_the_days_minimum_price_keeps_slips_in_range_and_picks_no_leg():
+    """Owner, 4 December 2026: every slip pays at least +100 at its listed price, +150 with two legs in one game."""
+    from nhl.tests.conftest import paper_config
+    cfg = paper_config()
+    cfg["tickets"]["min_slip_price"], cfg["tickets"]["min_slip_price_same_game"] = 100, 150
+    leg = lambda price, gid=1: {"price": price, "game_id": gid}   # noqa: E731
+    assert tickets.pays_minimum([leg(110)], cfg) and not tickets.pays_minimum([leg(-150)], cfg)      # a single: +100
+    assert not tickets.pays_minimum([leg(-300, 1), leg(-300, 2)], cfg)                               # two games, -300 each: -128
+    assert tickets.pays_minimum([leg(-200, 1), leg(-200, 2)], cfg)                                   # -200 each: +125
+    assert tickets.min_price([leg(-110, 1), leg(-110, 2)], cfg) == 100
+    assert tickets.min_price([leg(-110, 1), leg(-110, 1)], cfg) == 150                               # same game needs +150
+    assert tickets.pays_minimum([leg(120, 1), leg(120, 1)], cfg)                                      # +384
+    assert not tickets.pays_minimum([leg(None)], cfg)                                                 # no listed price, no slip
+    off = {**cfg, "tickets": {**cfg["tickets"], "min_slip_price": None}}
+    assert tickets.pays_minimum([leg(-500)], off)
+    rng = np.random.default_rng(5)
+    base = rng.random(4000)
+    pool = [{"label": f"L{i}", "market": m, "player_id": i, "team": "A", "kind": "prop", "line_slot": None, "top_line": False,
+             "script": None, "hits": base < q, "p": float((base < q).mean()), "price": pr}
+            for i, (m, q, pr) in enumerate([("sog", 0.92, -900.0), ("pts", 0.90, -800.0), ("hits", 0.75, 150.0), ("blk", 0.72, 140.0)])]
+    best = tickets.best_sgp(pool, 2, cfg, floor_joint=0.0)
+    assert {l["label"] for l in best["legs"]} != {"L0", "L1"}                                        # the likeliest pair pays too little
+    assert tickets.pays_minimum(best["legs"], cfg)
+    j = lambda ls: float(np.all([l["hits"] for l in ls], axis=0).mean())                            # noqa: E731
+    from itertools import combinations
+    ok = [c for c in combinations(pool, 2) if tickets.pays_minimum(list(c), cfg)]
+    assert best["joint"] == pytest.approx(max(j(list(c)) for c in ok))                             # still the highest chance in range
+    loose = tickets.best_sgp(pool, 2, off, floor_joint=0.0)
+    assert {l["label"] for l in loose["legs"]} == {"L0", "L1"}
+    none = tickets.best_sgp(pool[:2], 2, cfg, floor_joint=0.0)
+    assert none["short"] and tickets.short_note(tickets._ticket("sgp2", "2-leg slip", none["legs"], cfg), cfg).startswith("no 2-leg slip")
