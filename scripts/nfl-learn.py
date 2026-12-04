@@ -4,10 +4,15 @@
     python3 scripts/nfl-learn.py record     record the slips of the slate just built (model/output/nfl_today.json and the
                                             anytime-TD slip files)
     python3 scripts/nfl-learn.py status     private summary of the ledger and the current correction
+    python3 scripts/nfl-learn.py showcase   add the graded winners to the Cashed slips showcase (run `grade` first, then
+                                            scripts/import-console.py to put them in the console data)
 
 scripts/nfl-slate.sh runs `grade` before it builds and `record` after, so every slate is built on what the graded
 slips have shown so far. The ledger and the correction are in model/nfl/outputs/ (slip_ledger.json,
 slip_calibration.json). Both are private: results are reported to the owner, never posted on the site.
+
+The showcase (model/nfl/outputs/cashed_slips.json) is the one public result: winning slips only. `showcase` adds a ledger
+winner only when every leg stood (a winner with a void leg is left off), and the anytime-TD board's singles that scored.
 """
 import json
 import sys
@@ -15,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "model" / "nfl"))
-from learning import calibrate, ledger  # noqa: E402
+from learning import calibrate, ledger, showcase as cashed  # noqa: E402
 
 OUT = ROOT / "model" / "output"
 DATA = ROOT / "model" / "nfl" / "data"
@@ -73,5 +78,27 @@ def status():
               f"(75% reads {calibrate.apply(0.75, v['shift']):.1%})")
 
 
+def showcase():
+    import pandas as pd
+    path = calibrate.OUT / "cashed_slips.json"
+    S = _json(path) or {"slips": []}
+    sched = _schedule()
+    days = {r.game_id: r.gameday for r in sched.itertuples() if r.gameday == r.gameday}
+    slips = cashed.from_ledger(S, ledger.load(calibrate.LEDGER), days)
+    today, singles = _json(OUT / "nfl_today.json"), []
+    for season in sorted({int(g["game_id"].split("_")[0]) for g in today.get("games", [])}):
+        stats, snaps = DATA / f"stats_week_{season}.parquet", DATA / f"snaps_{season}.parquet"
+        if not stats.exists() or not snaps.exists():
+            continue
+        year = sched[sched.season == season]
+        games = {"games": [g for g in today["games"] if g["game_id"].startswith(f"{season}_")]}
+        singles += cashed.from_board(S, games, ledger.Results(pd.read_parquet(stats), pd.read_parquet(snaps), year), days, ledger.kickoffs(year))
+    if slips or singles:
+        cashed.stamp(S)
+        path.write_text(json.dumps(S, indent=1))
+    print(f"cashed showcase: {len(slips)} slips and {len(singles)} TD board singles added, {len(S['slips'])} listed"
+          + (". Now run scripts/import-console.py." if slips or singles else ""))
+
+
 if __name__ == "__main__":
-    {"record": record, "grade": grade, "status": status}[sys.argv[1] if len(sys.argv) > 1 else "status"]()
+    {"record": record, "grade": grade, "status": status, "showcase": showcase}[sys.argv[1] if len(sys.argv) > 1 else "status"]()

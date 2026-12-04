@@ -131,6 +131,7 @@ These rules apply to the NFL algorithm only.
 
 - Winning NFL slips are shown on a "Cashed slips" tab on the NFL side, under the same terms as the NBA one: winning slips only, the page says losing slips are not shown, wagers are examples and not bets placed, and no count of slips issued or lost is shown.
 - The showcase is `model/nfl/outputs/cashed_slips.json`; `scripts/import-console.py` adds it to the console data without the issued and lost counts. Only NFL slips appear on the NFL side.
+- From Week 13 the showcase is kept up from the graded ledger (4 December): `python3 scripts/nfl-learn.py showcase`, run after `grade` and before `scripts/import-console.py` (`model/nfl/learning/showcase.py`, tests in `model/nfl/tests/test_learning.py`). It adds a ledger winner only when every leg stood (a winner with a void leg is left off, as in every sport), and the anytime-TD board's singles that scored when the board was built before kick-off. The same legs in the same week are listed once. A slip with no listed price carries the fair price of the algorithm's own chance, which the tab labels "Fair price", as it does for Week 12's Sunday and Monday slips. `model/nfl/attd/cashed.py` built Weeks 1 to 11 and is not run again: it rewrites the whole file and would drop the later weeks.
 
 ### Slip building and lessons from graded slates (owner, 25 to 29 November 2026)
 
