@@ -42,7 +42,7 @@ From the retrospective on every slip graded from 11 to 30 November. These hold i
   - Every slip issued pays +100 or longer at its listed price: the legs' listed prices multiplied, one book a slip. Same-game slips too (owner, 4 December, when the master session proposed +150 for them: "+100 for SGPs please."). A single's price, or that of a slip with one leg a game, is exact. An app prices same-game legs together and shows a shorter price than the legs multiplied, and a same-game slip says so.
   - The price picks no leg. A slip is still the highest-chance combination its standing rules allow, among those that reach the minimum; the price only sets the range. A type or size with none is not issued and says why.
   - A single under +100 is not issued, so a moneyline pick is not a single while this is on. Every game's moneyline read stays on the Moneylines view, and the lines that clear the bar are joined into parlays of +100 or longer.
-  - Settings: each engine's own (`model/nba/config.py`; `tickets` in `model/nhl/config.yaml`); for the cross-game slips `MIN_PRICE` in `model/cross/parlays.py` and `min_price` in `model/cross/build.py`. None switches it off.
+  - Settings: each engine's own (`slip_min_price` and `slip_min_price_same_game` in `model/nba/config.py`; `tickets.min_slip_price` and `tickets.min_slip_price_same_game` in `model/nhl/config.yaml`); for the cross-game slips `MIN_PRICE` in `model/cross/parlays.py` and `min_price` in `model/cross/build.py`. None switches it off.
   - Prices are the engines' free feeds, read at build time (DraftKings through ESPN, the NHL partner feed; The Odds API when it has credits).
 
 ### Moneyline picks and cross-sport slips (owner, 1 December 2026)
