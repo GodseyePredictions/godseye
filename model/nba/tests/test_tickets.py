@@ -364,7 +364,7 @@ def test_star_slips_carry_each_star_whose_leg_clears_and_say_why_a_star_is_left_
 
 
 def test_core_card_settings_owner_1_december():
-    assert CONFIG["sgp_leg_floor"] == 0.80 and CONFIG["sgp_leg_floor_by_market"]["reb"] == 0.80 and CONFIG["strong_rung_prob"] == 0.80
+    assert CONFIG["sgp_leg_floor"] == 0.80 and CONFIG["sgp_leg_floor_by_market"]["reb"] == 0.80 and CONFIG["strong_rung_prob"] == 0.75   # owner, 4 December: strong legs step up again
     assert [b["key"] for b in CONFIG["price_band_slips"]] == ["band_up6"]                    # Safe and Realistic bands stopped
     assert CONFIG["multi_legs_per_game"] == [] and CONFIG["lotto_slip"] is False
     assert CONFIG["star_slip_sizes"] == [6, 8] and 6 in CONFIG["sgp_sizes"] and CONFIG["second_four_leg"]
@@ -425,7 +425,7 @@ def test_every_size_is_filled_with_a_labelled_slip_when_the_standing_rules_build
     weak = [leg(f"w{i}", "ast", 0.86, seed=10 + i, matchup="weak", team_id="A", min_mean=30) for i in range(4)]
     assert all(not sgp.sgp_eligible(l, CONFIG)[0] for l in weak)
     t = sgp.fill_ticket(weak, 4, CONFIG)
-    assert t["fill_step"] == 2 and "weak-matchup legs allowed at 85%" in t["note"]
+    assert t["fill_step"] == 4 and "weak-matchup legs allowed at 85%" in t["note"]   # floors first, weak legs last (4 December)
     low_weak = [leg(f"w{i}", "ast", 0.78, seed=20 + i, matchup="weak", team_id="A") for i in range(4)]
     assert sgp.fill_ticket(low_weak, 4, {**CONFIG, "sgp_fill_ladder": CONFIG["sgp_fill_ladder"][:3]}) is None
     # kept on every step: confirmed players, a listed price, the slip minimum
@@ -492,3 +492,21 @@ def test_with_a_minimum_the_standing_search_sees_every_qualifying_leg_and_the_fi
     assert t is not None and {l["player_id"] for l in long_} <= {l["player_id"] for l in t["legs"]}
     assert "at the +100 minimum price" in sgp.fill_note(cfg["sgp_fill_ladder"][0], cfg)
     assert "minimum price" not in sgp.fill_note(cfg["sgp_fill_ladder"][0], {**cfg, "slip_min_price": None})
+
+
+def test_a_strong_matchup_steps_up_any_number_of_rungs_and_with_a_minimum_both_rungs_are_offered():
+    # owner, 4 December: "add higher milestones when the algorithm clears the props for the player ... maybe 5 7 or 10"
+    rung = lambda line, p, m="strong": leg("a", "reb", p, seed=int(line), line=line, matchup=m, label=f"A {int(line) + 1}+ Rebounds")
+    ladder = [rung(2.5, 0.95), rung(4.5, 0.86), rung(6.5, 0.79), rung(9.5, 0.76), rung(11.5, 0.60)]
+    out = sgp.floor_rungs(ladder, CONFIG)                      # no minimum: the highest rung still at the strong bar
+    assert len(out) == 1 and out[0]["line"] == 9.5 and "2 rungs above the floor rung (A 5+ Rebounds" in out[0]["reason"]
+    on = sgp.floor_rungs(ladder, {**CONFIG, "slip_min_price": 100})
+    assert sorted(l["line"] for l in on) == [4.5, 6.5, 9.5]   # floor rung plus each stepped rung; the search picks one
+    from common import tickets as tk
+    assert not tk.allowed([on[0], on[1]], CONFIG)              # never two rungs of one player's market on a slip
+    neutral = [rung(4.5, 0.86, "neutral"), rung(6.5, 0.79, "neutral")]
+    assert [l["line"] for l in sgp.floor_rungs(neutral, CONFIG)] == [4.5]
+    # the fill ladder relaxes the floor before it lets weak-matchup legs in
+    lad = CONFIG["sgp_fill_ladder"]
+    first_weak = next(i for i, s in enumerate(lad) if s.get("weak_min_prob") is not None)
+    assert all(s.get("weak_min_prob") is None for s in lad[:first_weak]) and min(s["floor"] for s in lad[:first_weak]) <= 0.65
