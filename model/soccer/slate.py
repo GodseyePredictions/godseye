@@ -679,6 +679,17 @@ def write(out: dict, games: list[dict]) -> dict:
     dated = OUT / f"soccer_site_{out['date']}.json"
     site = keep_issued(site, dated)
     dated.write_text(json.dumps(site, indent=1, default=float))        # one file a day, so a round over several days can be shown day by day
+    rp = OUT / "soccer_round.json"                                     # the round, one entry a date, for the site's day tabs
+    days = {}
+    if rp.exists():
+        try:
+            days = {d["date"]: d for d in json.loads(rp.read_text()).get("days", [])}
+        except Exception:
+            days = {}
+    days[site["date"]] = site
+    today = now_utc().date().isoformat()
+    keep = [days[k] for k in sorted(days) if k >= today or k == site["date"]]
+    rp.write_text(json.dumps({"made_at": site.get("made_at"), "days": keep}, indent=1, default=float))
     if out["date"] == now_utc().date().isoformat() or not (OUT / "soccer_site.json").exists():
         (OUT / "soccer_site.json").write_text(json.dumps(site, indent=1, default=float))    # the current day's slate
     return out
