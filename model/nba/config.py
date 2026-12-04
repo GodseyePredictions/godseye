@@ -230,7 +230,7 @@ CONFIG = {
     # range limit (owner via the master session, 4 December: "minimum +100 odds"). Every slip issued pays at least this at its
     # listed price (leg prices multiplied, one book): +100 for every slip, same-game slips included. The price only limits the range: each slip is still the highest-chance combination its rules allow among those
     # that reach it. None turns the limit off.
-    "slip_min_price": 100,
+    "slip_min_price": None,              # was 100 for 4 December only (owner); off from the 5 December slate unless the owner says to keep it
     "slip_min_price_same_game": 100,     # owner, 4 December: "+100 for SGPs please" (was 150)
     # with the limit on, the standing-rule search sees every qualifying leg (up to this many, by chance), because the legs that
     # reach the minimum are the longer-priced ones a short list would cut (master session, 4 December)
