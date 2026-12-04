@@ -425,6 +425,9 @@ def test_multi_game_grading_and_cashed_slips(db, league, tmp_path, monkeypatch):
     c = grade.cashed({"tickets": [t, lost, late, {"id": "x", "graded": False}]})
     assert [s["id"] for s in c["slips"]] == ["2026-10-23-multi2"]                                  # winners only, and never one made after puck drop
     assert "losing slips are not shown" in c["note"] and c["slips"][0]["game"] == "a + b"
+    short = {**t, "id": "2026-10-23-short", "legs": [t["legs"][0], {**t["legs"][1], "result": "void", "actual": None}]}
+    c = grade.cashed({"tickets": [t, short]})
+    assert [s["id"] for s in c["slips"]] == ["2026-10-23-multi2"]                                  # a slip settled short of a void leg is left off
 
 
 def test_every_slip_leg_carries_its_reasons(world):

@@ -176,10 +176,13 @@ def report_card(ledger: dict, today: date | None = None) -> dict:
 
 def cashed(ledger: dict) -> dict:
     """The winning slips, for the site's "Cashed slips" tab (owner, 24 November 2026). Winning slips only: the page
-    says so, shows no count of slips issued or lost, and the full record stays in the private report card."""
+    says so, shows no count of slips issued or lost, and the full record stays in the private report card.
+    A won slip with a void leg is left off: it was settled on the legs that stood, at their price, not at the chance
+    and price the slip was issued at (master session, 4 December 2026, until the owner chooses how to show them)."""
     slips = []
     for t in ledger["tickets"]:
-        if t.get("graded") and t.get("result") == "won" and not t.get("made_after_start"):
+        if t.get("graded") and t.get("result") == "won" and not t.get("made_after_start") \
+                and not any(l.get("result") == "void" for l in t["legs"]):
             slips.append({"id": t["id"], "date": t["id"][:10], "title": t["title"], "game": t.get("game") or " + ".join(t.get("games", [])),
                           "final": t["final"], "made_at": t["made_at"], "chance": t["chance"], "fair_price": t["fair_price"],
                           "rungs_verified": t.get("rungs_verified", False), "priced": t.get("priced", False),
