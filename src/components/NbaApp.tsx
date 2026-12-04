@@ -408,6 +408,8 @@ const tiersOf = (g: Game) => tierSlips(g.tickets.filter((t) => !isMl(t)), kindOf
 /** The read for the board. Until the engine's own line is in the output, the side and chance come from its game card. */
 const moneylineOf = (g: Game): Moneyline =>
   g.moneyline ?? { side: g.card.win_prob_home >= 0.5 ? g.home : g.away, p: Math.max(g.card.win_prob_home, 1 - g.card.win_prob_home), price: null, pick: false };
+/** Why a side that clears the bar is not a pick, in the engine's own words (its `why` ends "; not issued: ..."). */
+const heldBack = (m: Moneyline): string | undefined => (m.pick ? undefined : m.why?.split("; not issued: ")[1]);
 const matchup = (g: Game) => `${g.away} @ ${g.home}`;
 const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
 
@@ -585,7 +587,7 @@ function MoneylineTab() {
             ))}
           </div>
         ) : (
-          <p className="empty">No moneyline pick tonight: no side clears the bar.</p>
+          <p className="empty">No moneyline pick tonight. The board below gives each game&apos;s read and why it is not a pick.</p>
         )}
       </section>
       <section className="panel">
@@ -616,7 +618,7 @@ function MoneylineTab() {
                     <td>{m.side}</td>
                     <td className="num">{pct(m.p, 1)}</td>
                     <td className="num">{m.price == null ? "not listed" : `${BOOK} ${american(m.price)}`}</td>
-                    <td>{m.pick ? <span className="pill good">Pick</span> : "under the bar a moneyline pick needs"}</td>
+                    <td>{m.pick ? <span className="pill good">Pick</span> : heldBack(m) ? `clears the bar; not issued: ${heldBack(m)}` : "under the bar a moneyline pick needs"}</td>
                   </tr>
                 );
               })}

@@ -286,7 +286,7 @@ function MoneylineTab() {
             ))}
           </div>
         ) : (
-          <p className="sub">No moneyline pick right now: no side clears the bar on confirmed goalies.</p>
+          <p className="sub">No moneyline pick right now. The board below gives each game&apos;s read and why it is not a pick.</p>
         )}
       </section>
       <section className="panel">
