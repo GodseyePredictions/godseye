@@ -1,0 +1,791 @@
+{
+ "date": "2026-12-04",
+ "made_at": "2026-12-04T06:21:47+00:00",
+ "status": "test slips",
+ "early": true,
+ "sims": 20000,
+ "floor": 0.7,
+ "notes": [
+  "Test slips: the soccer engine has not been graded on a live slate yet. No stake is suggested.",
+  "Before the official XI is posted a slip is early: only likely starters are used, and a leg is void if the player does not start.",
+  "Player legs are DraftKings rungs and say so; bet365 player prices are not in any feed in use.",
+  "Not in the engine: the referee before kick-off (so no card legs), injury and team news, manager data, and a test against closing prices.",
+  "Expected goals are the engine's own, from shot positions."
+ ],
+ "games": [
+  {
+   "id": "espn:401884718",
+   "league": "Bundesliga",
+   "label": "Bayern Munich v SC Paderborn 07",
+   "home": "Bayern Munich",
+   "away": "SC Paderborn 07",
+   "start_utc": "2026-12-04T19:30Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 40% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 3.06,
+    "away_goals": 0.96,
+    "home_win": 0.7865,
+    "draw": 0.1384,
+    "away_win": 0.0751
+   },
+   "moneyline": {
+    "side": "Bayern Munich to win",
+    "p": 0.7865,
+    "price": -700.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Bayern Munich or draw",
+    "p": 0.9248,
+    "price": -3300.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Lennart Karl",
+     "team": "Bayern Munich",
+     "start": 0.8082,
+     "score": 0.3985,
+     "score_or_assist": 0.4977,
+     "listed": true,
+     "price": 135.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Aleksandar Pavlovic",
+     "team": "Bayern Munich",
+     "start": 0.8526,
+     "score": 0.1674,
+     "score_or_assist": 0.2531,
+     "listed": true,
+     "price": 390.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Jonathan Tah",
+     "team": "Bayern Munich",
+     "start": 0.8184,
+     "score": 0.0824,
+     "score_or_assist": 0.1071,
+     "listed": true,
+     "price": 950.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Stefano Marino",
+     "team": "SC Paderborn 07",
+     "start": 0.8537,
+     "score": 0.1721,
+     "score_or_assist": 0.1904,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Santiago Castaneda",
+     "team": "SC Paderborn 07",
+     "start": 0.9235,
+     "score": 0.0732,
+     "score_or_assist": 0.106,
+     "listed": true,
+     "price": 2200.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Jano Horst",
+     "team": "SC Paderborn 07",
+     "start": 0.8196,
+     "score": 0.0636,
+     "score_or_assist": 0.079,
+     "listed": false,
+     "price": null,
+     "book": null
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401884718:scorer",
+     "kind": "atg",
+     "title": "Anytime scorer",
+     "chance": 0.3985,
+     "miss": 0.6015,
+     "book_price": 2.35,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "legs": [
+      {
+       "label": "Lennart Karl to score",
+       "market": "atg",
+       "team": "Bayern Munich",
+       "prob": 0.3985,
+       "price": 135.0,
+       "book": "DraftKings",
+       "matchup": "strong",
+       "why": [
+        "His share of Bayern Munich's chances gives 0.41 expected goals over a full match (Bayern Munich expected 3.10).",
+        "Simulated chance to score: 39.8%.",
+        "Listed by DraftKings at +135."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401874984",
+   "league": "Serie A",
+   "label": "Bologna v AS Roma",
+   "home": "Bologna",
+   "away": "AS Roma",
+   "start_utc": "2026-12-04T19:45Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 1.24,
+    "away_goals": 1.28,
+    "home_win": 0.3444,
+    "draw": 0.2874,
+    "away_win": 0.3681
+   },
+   "moneyline": {
+    "side": "AS Roma to win",
+    "p": 0.3681,
+    "price": -143.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Bologna or AS Roma",
+    "p": 0.7126,
+    "price": -400.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Tommaso Pobega",
+     "team": "Bologna",
+     "start": 0.879,
+     "score": 0.1343,
+     "score_or_assist": 0.1605,
+     "listed": true,
+     "price": 950.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Lewis Ferguson",
+     "team": "Bologna",
+     "start": 0.9,
+     "score": 0.0711,
+     "score_or_assist": 0.1248,
+     "listed": true,
+     "price": 1000.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Nicol\u00f3 Casale",
+     "team": "Bologna",
+     "start": 0.8452,
+     "score": 0.057,
+     "score_or_assist": 0.0793,
+     "listed": true,
+     "price": 3500.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Mario Hermoso",
+     "team": "AS Roma",
+     "start": 0.8046,
+     "score": 0.0789,
+     "score_or_assist": 0.1068,
+     "listed": true,
+     "price": 1100.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Bryan Cristante",
+     "team": "AS Roma",
+     "start": 0.8856,
+     "score": 0.0633,
+     "score_or_assist": 0.1038,
+     "listed": true,
+     "price": 650.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401876378",
+   "league": "Ligue 1",
+   "label": "Toulouse v Paris Saint-Germain",
+   "home": "Toulouse",
+   "away": "Paris Saint-Germain",
+   "start_utc": "2026-12-04T19:45Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 27% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 1.11,
+    "away_goals": 1.76,
+    "home_win": 0.2281,
+    "draw": 0.2556,
+    "away_win": 0.5162
+   },
+   "moneyline": {
+    "side": "Paris Saint-Germain to win",
+    "p": 0.5162,
+    "price": -222.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Draw or Paris Saint-Germain",
+    "p": 0.7719,
+    "price": -800.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Casper Tengstedt",
+     "team": "Toulouse",
+     "start": 0.9196,
+     "score": 0.2715,
+     "score_or_assist": 0.3171,
+     "listed": true,
+     "price": 285.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Thomas J\u00f8rgensen",
+     "team": "Toulouse",
+     "start": 0.9179,
+     "score": 0.1272,
+     "score_or_assist": 0.2222,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Christ Tap\u00e9",
+     "team": "Toulouse",
+     "start": 0.9206,
+     "score": 0.0704,
+     "score_or_assist": 0.0995,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Mika Godts",
+     "team": "Paris Saint-Germain",
+     "start": 0.8041,
+     "score": 0.2316,
+     "score_or_assist": 0.3294,
+     "listed": true,
+     "price": 155.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Warren Za\u00efre-Emery",
+     "team": "Paris Saint-Germain",
+     "start": 0.8815,
+     "score": 0.0777,
+     "score_or_assist": 0.1604,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Lucas Hern\u00e1ndez",
+     "team": "Paris Saint-Germain",
+     "start": 0.8476,
+     "score": 0.0354,
+     "score_or_assist": 0.0581,
+     "listed": false,
+     "price": null,
+     "book": null
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401876378:scorer",
+     "kind": "atg",
+     "title": "Anytime scorer",
+     "chance": 0.2715,
+     "miss": 0.7285,
+     "book_price": 3.85,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "legs": [
+      {
+       "label": "Casper Tengstedt to score",
+       "market": "atg",
+       "team": "Toulouse",
+       "prob": 0.2715,
+       "price": 285.0,
+       "book": "DraftKings",
+       "matchup": "weak",
+       "why": [
+        "His share of Toulouse's chances gives 0.40 expected goals over a full match (Toulouse expected 1.13).",
+        "Simulated chance to score: 27.2%.",
+        "Listed by DraftKings at +285."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401882786",
+   "league": "La Liga",
+   "label": "Alav\u00e9s v Espanyol",
+   "home": "Alav\u00e9s",
+   "away": "Espanyol",
+   "start_utc": "2026-12-04T20:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 1.42,
+    "away_goals": 0.93,
+    "home_win": 0.4755,
+    "draw": 0.2934,
+    "away_win": 0.231
+   },
+   "moneyline": {
+    "side": "Alav\u00e9s to win",
+    "p": 0.4755,
+    "price": -105.0,
+    "book": "DraftKings",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Alav\u00e9s or draw",
+    "p": 0.769,
+    "price": null,
+    "book": null,
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine; no listed price"
+   },
+   "scorer_reads": [
+    {
+     "player": "Toni Mart\u00ednez",
+     "team": "Alav\u00e9s",
+     "start": 0.8073,
+     "score": 0.2832,
+     "score_or_assist": 0.3343,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Nahuel Tenaglia",
+     "team": "Alav\u00e9s",
+     "start": 0.8626,
+     "score": 0.0579,
+     "score_or_assist": 0.0833,
+     "listed": true,
+     "price": 1200.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Roberto Fern\u00e1ndez",
+     "team": "Espanyol",
+     "start": 0.9437,
+     "score": 0.2147,
+     "score_or_assist": 0.2436,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Leandro Cabrera",
+     "team": "Espanyol",
+     "start": 0.9288,
+     "score": 0.0642,
+     "score_or_assist": 0.0841,
+     "listed": true,
+     "price": 1700.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Pol Lozano",
+     "team": "Espanyol",
+     "start": 0.831,
+     "score": 0.033,
+     "score_or_assist": 0.0793,
+     "listed": true,
+     "price": 1600.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  }
+ ],
+ "multi": [
+  {
+   "id": "multi:dc3",
+   "kind": "dc3",
+   "title": "Double chance: all 3",
+   "chance": 0.5087,
+   "miss": 0.4913,
+   "book_price": 1.449,
+   "book": "bet365",
+   "lift": null,
+   "games": [
+    "Bayern Munich v SC Paderborn 07",
+    "Bologna v AS Roma",
+    "Toulouse v Paris Saint-Germain"
+   ],
+   "how_chosen": "Every match whose likeliest double chance clears the floor. One leg a match, so the slip's chance is the legs' chances multiplied. Every leg clears the floor with a listed price.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Bayern Munich or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Bayern Munich v SC Paderborn 07",
+     "prob": 0.9248,
+     "price": -3300.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Bayern Munich 3.10, SC Paderborn 07 0.97, from the engine's own ratings.",
+      "Simulated chance: 92.5%.",
+      "Listed by bet365 at -3300."
+     ]
+    },
+    {
+     "label": "Draw or Paris Saint-Germain",
+     "market": "dc",
+     "team": null,
+     "game": "Toulouse v Paris Saint-Germain",
+     "prob": 0.7719,
+     "price": -800.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Toulouse 1.13, Paris Saint-Germain 1.78, from the engine's own ratings.",
+      "Simulated chance: 77.2%.",
+      "Listed by bet365 at -800."
+     ]
+    },
+    {
+     "label": "Bologna or AS Roma",
+     "market": "dc",
+     "team": null,
+     "game": "Bologna v AS Roma",
+     "prob": 0.7126,
+     "price": -400.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Bologna 1.22, AS Roma 1.31, from the engine's own ratings.",
+      "Simulated chance: 71.3%.",
+      "Listed by bet365 at -400."
+     ]
+    }
+   ],
+   "locked": false
+  }
+ ],
+ "parlays": [
+  {
+   "id": "parlay:req1",
+   "kind": "req1",
+   "title": "Slip 1: Scorer + double chance or match result + total goals",
+   "chance": 0.1997,
+   "miss": 0.8003,
+   "book_price": 5.71,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "Bayern Munich v SC Paderborn 07"
+   ],
+   "how_chosen": "Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at DraftKings, its legs counted together from that match's simulations; then the 1 likeliest matches joined, their chances multiplied. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price. A scorer leg is void if he does not start. It is one match: a same-game slip. The likeliest two-match set comes to 1.7%, under the 5% bar.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Lennart Karl to score",
+     "market": "atg",
+     "team": "Bayern Munich",
+     "game": "Bayern Munich v SC Paderborn 07",
+     "prob": 0.3985,
+     "price": 135.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "His share of Bayern Munich's chances gives 0.41 expected goals over a full match (Bayern Munich expected 3.10).",
+      "Simulated chance to score: 39.8%.",
+      "Listed by DraftKings at +135."
+     ]
+    },
+    {
+     "label": "Bayern Munich to win",
+     "market": "ml",
+     "team": null,
+     "game": "Bayern Munich v SC Paderborn 07",
+     "prob": 0.7865,
+     "price": -769.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Bayern Munich 3.10, SC Paderborn 07 0.97, from the engine's own ratings.",
+      "Simulated chance: 78.6%.",
+      "Listed by DraftKings at -769."
+     ]
+    },
+    {
+     "label": "Over 4.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Bayern Munich v SC Paderborn 07",
+     "prob": 0.3789,
+     "price": 115.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Bayern Munich 3.10, SC Paderborn 07 0.97, from the engine's own ratings.",
+      "Simulated chance: 37.9%.",
+      "Listed by DraftKings at +115."
+     ]
+    }
+   ],
+   "slot": 1,
+   "shape": "Scorer + double chance or match result + total goals",
+   "relaxed": true
+  },
+  {
+   "id": "parlay:req2",
+   "kind": "req2",
+   "title": "Slip 2: Match result + total goals",
+   "chance": 0.1437,
+   "miss": 0.8563,
+   "book_price": 4.82,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "Bayern Munich v SC Paderborn 07",
+    "Toulouse v Paris Saint-Germain"
+   ],
+   "how_chosen": "Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at DraftKings, its legs counted together from that match's simulations; then the 2 likeliest matches joined, their chances multiplied. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Bayern Munich to win",
+     "market": "ml",
+     "team": null,
+     "game": "Bayern Munich v SC Paderborn 07",
+     "prob": 0.7865,
+     "price": -769.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Bayern Munich 3.10, SC Paderborn 07 0.97, from the engine's own ratings.",
+      "Simulated chance: 78.6%.",
+      "Listed by DraftKings at -769."
+     ]
+    },
+    {
+     "label": "Under 4.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Bayern Munich v SC Paderborn 07",
+     "prob": 0.6211,
+     "price": -152.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Bayern Munich 3.10, SC Paderborn 07 0.97, from the engine's own ratings.",
+      "Simulated chance: 62.1%.",
+      "Listed by DraftKings at -152."
+     ]
+    },
+    {
+     "label": "Paris Saint-Germain to win",
+     "market": "ml",
+     "team": null,
+     "game": "Toulouse v Paris Saint-Germain",
+     "prob": 0.5162,
+     "price": -233.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Toulouse 1.13, Paris Saint-Germain 1.78, from the engine's own ratings.",
+      "Simulated chance: 51.6%.",
+      "Listed by DraftKings at -233."
+     ]
+    },
+    {
+     "label": "Under 3.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Toulouse v Paris Saint-Germain",
+     "prob": 0.674,
+     "price": -125.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Toulouse 1.13, Paris Saint-Germain 1.78, from the engine's own ratings.",
+      "Simulated chance: 67.4%.",
+      "Listed by DraftKings at -125."
+     ]
+    }
+   ],
+   "slot": 2,
+   "shape": "Match result + total goals",
+   "relaxed": true
+  },
+  {
+   "id": "parlay:req4",
+   "kind": "req4",
+   "title": "Slip 4: Hybrid: a match market with a player leg",
+   "chance": 0.102,
+   "miss": 0.898,
+   "book_price": 4.407,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "Bayern Munich v SC Paderborn 07",
+    "Toulouse v Paris Saint-Germain"
+   ],
+   "how_chosen": "Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at DraftKings, its legs counted together from that match's simulations; then the 2 likeliest matches joined, their chances multiplied. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price. A scorer leg is void if he does not start. Relaxed on request: Mika Godts to score is marked a weak matchup, which the slate's own slips leave off.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Bayern Munich to win",
+     "market": "ml",
+     "team": null,
+     "game": "Bayern Munich v SC Paderborn 07",
+     "prob": 0.7865,
+     "price": -769.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Bayern Munich 3.10, SC Paderborn 07 0.97, from the engine's own ratings.",
+      "Simulated chance: 78.6%.",
+      "Listed by DraftKings at -769."
+     ]
+    },
+    {
+     "label": "Lennart Karl 2+ shots",
+     "market": "shots",
+     "team": "Bayern Munich",
+     "game": "Bayern Munich v SC Paderborn 07",
+     "prob": 0.764,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Bayern Munich are expected 22.8 shots at home against SC Paderborn 07, 19% above their usual 19.1.",
+      "His share while on the pitch: 15% of the team's shots, so 3.51 shots over a full match.",
+      "Expected on the pitch for 79 minutes (chance to start 81%; void if he does not).",
+      "Simulated chance of 2+: 76.4%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    },
+    {
+     "label": "Paris Saint-Germain to win",
+     "market": "ml",
+     "team": null,
+     "game": "Toulouse v Paris Saint-Germain",
+     "prob": 0.5162,
+     "price": -233.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Toulouse 1.13, Paris Saint-Germain 1.78, from the engine's own ratings.",
+      "Simulated chance: 51.6%.",
+      "Listed by DraftKings at -233."
+     ]
+    },
+    {
+     "label": "Mika Godts to score",
+     "market": "atg",
+     "team": "Paris Saint-Germain",
+     "game": "Toulouse v Paris Saint-Germain",
+     "prob": 0.2316,
+     "price": 155.0,
+     "book": "DraftKings",
+     "matchup": "weak",
+     "why": [
+      "His share of Paris Saint-Germain's chances gives 0.27 expected goals over a full match (Paris Saint-Germain expected 1.78).",
+      "Simulated chance to score: 23.2%.",
+      "Listed by DraftKings at +155."
+     ]
+    }
+   ],
+   "slot": 4,
+   "shape": "Hybrid: a match market with a player leg",
+   "relaxed": true
+  }
+ ],
+ "parlay_notes": [
+  "Slip 3 (Double chance + total goals): not issued. It needs 1 match at one book (bet365: 0 matches with a listed set of this shape; DraftKings: 0 matches with a listed set of this shape). The feed has double chance from bet365 only, and bet365's goal lines here are whole or quarter lines (2.75, 3.25, 4.25), which settle as split or returned bets and are not rated as a single hit."
+ ],
+ "cashed": [],
+ "skipped": [
+  "Bayern Munich v SC Paderborn 07: no 4-leg slip: not enough legs clear the rules at one book",
+  "Bayern Munich v SC Paderborn 07: no 6-leg slip: not enough legs clear the rules at one book",
+  "Bologna v AS Roma: no 4-leg slip: not enough legs clear the rules at one book",
+  "Bologna v AS Roma: no 6-leg slip: not enough legs clear the rules at one book",
+  "Bologna v AS Roma: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+  "Toulouse v Paris Saint-Germain: no 4-leg slip: not enough legs clear the rules at one book",
+  "Toulouse v Paris Saint-Germain: no 6-leg slip: not enough legs clear the rules at one book",
+  "Alav\u00e9s v Espanyol: no 4-leg slip: not enough legs clear the rules at one book",
+  "Alav\u00e9s v Espanyol: no 6-leg slip: not enough legs clear the rules at one book",
+  "Alav\u00e9s v Espanyol: No scorer slip: no likely starter with a listed price has a 20% chance to score."
+ ]
+}
