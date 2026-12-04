@@ -236,7 +236,7 @@ function CrossSlip({ t, badge }: { t: Multi; badge?: string }) {
   const price = slipPrice(t.book_price);
   return (
     <Slip
-      title={t.title}
+      title={badge ? t.title.replace(/^Slip \d+:\s*/, "") : t.title}
       meta={`${matches(from.size || (t.games ?? []).length)} · ${t.legs.length} legs`}
       legs={t.legs.map((l) => ({
         text: l.game ? `${l.label} · ${l.game}` : l.label,
@@ -251,7 +251,8 @@ function CrossSlip({ t, badge }: { t: Multi; badge?: string }) {
       why={{ legs: t.legs.map((l) => ({ text: l.game ? `${l.label} · ${l.game}` : l.label, why: l.why ?? [] })) }}
       badge={badge ?? (t.kind === "lotto" ? "Longshot" : undefined)}
       note={
-        [t.how_chosen, sameMatch ? "A book prices legs from the same match together, so its price for this slip will differ from the listed prices multiplied." : null]
+        // The engine's own note may already say how a book prices legs from one match; it is not said twice.
+        [t.how_chosen, sameMatch && !/prices legs from/i.test(t.how_chosen ?? "") ? "A book prices legs from the same match together, so its price for this slip will differ from the listed prices multiplied." : null]
           .filter(Boolean)
           .join(" ") || undefined
       }
@@ -394,13 +395,16 @@ function LinesTab() {
         <div className="section-head">
           <div>
             <h2>Match result and double chance picks</h2>
-            <p className="sub">The side the algorithm&apos;s own simulated matches rate most likely, issued as a single when its chance clears the bar. Odds never choose the side.</p>
+            <p className="sub">The side the algorithm&apos;s own simulated matches rate most likely. Odds never choose the side.</p>
           </div>
         </div>
         {picks.length ? (
           <div className="nba-tickets">{picks.map(({ g, t }) => <TicketSlip t={t} g={g} key={t.id} />)}</div>
         ) : (
-          <p className="sub">No pick right now: no side clears the bar.</p>
+          <p className="sub">
+            No single is issued on a match result or double chance for this day. The algorithm&apos;s read of every match is below; where a
+            result or double chance leg is on a slip, it is on the Parlays view.
+          </p>
         )}
       </section>
       <ReadBoard title="Match result board" sub="Every match: the algorithm's side to win, its chance and the price a book lists for it." pick={(g) => g.moneyline} empty="No match result read yet for this slate." />
@@ -465,8 +469,15 @@ function ModelTab() {
       <ul className="sub" style={{ paddingLeft: 18 }}>
         <li>Every pick comes from the soccer algorithm alone: its own simulated matches, built from each club&apos;s and each player&apos;s numbers this season.</li>
         <li>Odds never make a pick. A price only confirms a book lists the leg and says what the slip pays.</li>
-        <li>Each player leg is marked strong, neutral or weak from what tonight&apos;s opponent concedes. Weak legs stay off.</li>
-        <li>Markets: match result, double chance, shots, shots on target, anytime goal scorer.</li>
+        <li>
+          Each player leg is marked strong, neutral or weak from what the opponent concedes. A shots or shots on target leg marked weak stays
+          off. A scorer slip takes the likeliest listed scorer and shows his mark.
+        </li>
+        <li>Markets: match result, double chance, total match goals, shots, shots on target, anytime goal scorer.</li>
+        <li>
+          The day&apos;s four parlays are built to set shapes across the day&apos;s matches. Their legs are not held to the leg floor of the match
+          slips, and each slip says so.
+        </li>
         <li>No slip the algorithm gives under 5% is issued.</li>
         {(slate.notes ?? []).map((n) => <li key={n}>{n}</li>)}
       </ul>
