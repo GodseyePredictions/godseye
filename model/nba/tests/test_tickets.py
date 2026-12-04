@@ -6,7 +6,10 @@ import pandas as pd
 
 from common import tickets as tk
 from nba import grading, ledger, sgp
-from nba.config import CONFIG
+from nba.config import CONFIG as LIVE_CONFIG
+
+# the standing rules without the day's price range limit; the limit has its own test against the live config
+CONFIG = {**LIVE_CONFIG, "slip_min_price": None}
 from nba.store import SCHEMA, upsert
 
 N = 4000
@@ -445,3 +448,34 @@ def test_cashed_showcase_leaves_off_a_won_slip_with_a_void_leg():
         {"id": "w1", "game": "X @ Y", "type": "props_4", "result": "won", "joint": 0.6, "price": -250.0, "n": 4, "legs": [won]}]}]}
     c = run_slate.cashed_showcase(track, CONFIG)
     assert [s["id"] for s in c["slips"]] == ["w1"]
+
+
+def test_minimum_price_limits_the_range_but_the_chance_still_chooses():
+    # owner via the master session, 4 December: every slip pays at least +100 (+150 with two or more legs from one game)
+    from common import tickets as tk
+    from nba import moneyline
+    CONFIG = {**LIVE_CONFIG, "slip_min_price": 100, "slip_min_price_same_game": 150}
+    assert LIVE_CONFIG["slip_min_price"] == 100 and CONFIG["slip_min_price_same_game"] == 150
+    short = [leg(f"s{i}", "pts", 0.95, price=-1000, seed=i, team_id="A" if i % 2 else "B", min_mean=30) for i in range(6)]
+    longer = [leg(f"l{i}", "ast", 0.82, price=-200, seed=20 + i, team_id="A" if i % 2 else "B", min_mean=30) for i in range(6)]
+    off = tk.best_ticket(short + longer, 4, {**CONFIG, "slip_min_price": None})
+    assert all(l["price"] == -1000 for l in off["legs"])                       # without the limit: the four most likely legs
+    on = tk.best_ticket(short + longer, 4, CONFIG)
+    assert on["decimal"] >= 2.5 - 1e-9                                           # +150 for a same-game slip
+    assert on["joint"] <= off["joint"]
+    assert tk.best_ticket(short, 4, CONFIG) is None                              # nothing reaches the minimum: no slip
+    res = sgp.build_tickets(short, None, {"blowout_prob": 0.1, "matchup": "A @ B"}, {**CONFIG, "sgp_fill_ladder": []})
+    assert not any(t["type"] == "props_4" for t in res["tickets"])
+    assert any(n.startswith("props_4: no bet (no combination reaches the minimum price of +150; the best that fell short:")
+               for n in res["notes"])
+    # a single needs +100: the moneyline pick is held back and says why
+    card = {"win_prob_home": 0.85, "margin_home": {"blend": 9.0}}
+    ml = [{"kind": "game", "market": "ml", "team_id": "H", "price": -400, "book": "DraftKings", "label": "H ML", "id": "g|ml"}]
+    line, t = moneyline.pick(card, ml, "H", "A", {"H": "HOM"}, None, CONFIG)
+    assert t is None and line["pick"] is False and "under the +100 minimum" in line["why"]
+    line, t = moneyline.pick(card, ml, "H", "A", {"H": "HOM"}, None, {**CONFIG, "slip_min_price": None})
+    assert t is not None and line["pick"] is True
+    # cross-game: one leg a game needs only +100
+    a = leg("x", "pts", 0.8, price=-110, game_id="g1")
+    b = leg("y", "pts", 0.8, price=-110, game_id="g2")
+    assert abs(tk.min_decimal([a, b], CONFIG) - 2.0) < 1e-9 and abs(tk.min_decimal([a, a], CONFIG) - 2.5) < 1e-9

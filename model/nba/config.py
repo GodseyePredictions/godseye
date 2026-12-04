@@ -227,6 +227,13 @@ CONFIG = {
     "single_min_prob": 0.30,             # no long-shot singles: the model's far tails are its least reliable part
     "kelly_fraction": 0.25, "kelly_cap": 0.03,
     "sgp_candidate_pool": 14,
+    # range limit (owner via the master session, 4 December: "minimum +100 odds"). Every slip issued pays at least this at its
+    # listed price (leg prices multiplied, one book): +100 for a single or one leg a game, +150 with two or more legs from one
+    # game. The price only limits the range: each slip is still the highest-chance combination its rules allow among those
+    # that reach it. None turns the limit off.
+    "slip_min_price": 100,
+    "slip_min_price_same_game": 150,
+    "sgp_candidate_pool_min_price": 22,      # legs searched (by chance) when the limit is on, so a slip can reach it
     # With no book prices loaded, publish model-only tickets on standard milestone thresholds, clearly labelled
     # "rung and price not checked at the book". They cannot be marked as placed. Set False to print "no bet" instead.
     "preview_tickets_without_prices": False,   # off: step 4 of "How every slip is made" (owner, 25 November) allows no leg without a listed price
