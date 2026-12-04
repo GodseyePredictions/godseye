@@ -90,7 +90,6 @@ function Icon({ d }: { d: string }) {
 }
 
 function TicketSlip({ t, g }: { t: Ticket; g: G }) {
-  const off = kickedOff(g, useNow());
   const intel: string[] = [];
   if (g.sim) {
     intel.push(`${g.home} ${g.sim.home_goals.toFixed(2)}, ${g.away} ${g.sim.away_goals.toFixed(2)} goals on average over the simulated matches`);
@@ -113,7 +112,7 @@ function TicketSlip({ t, g }: { t: Ticket; g: G }) {
         { label: "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
       ]}
       why={{ intel, legs: t.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
-      warn={g.early ? `Early test slip: this match's line-ups were not confirmed when it was made.${off ? "" : " It is re-run once they are."} ${TEST}` : TEST}
+      warn={g.early ? `Early test slip: this match's line-ups were not confirmed when it was made. ${TEST}` : TEST}
       note={
         t.kind === "ml" || t.kind === "dc"
           ? `The algorithm's own pick: the side its simulated matches rate most likely. ${bookName(t.book ?? t.legs[0]?.book)} lists it at ${american(t.legs[0]?.price)}; the price is not an input to the pick.`
