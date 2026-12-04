@@ -130,7 +130,9 @@ function TicketSlip({ t, g }: { t: Ticket; g: Game }) {
           ? `The algorithm's own pick: the listed line it rates most likely. ${t.book ? bookName(t.book) : "The book"} lists it at ${american(t.legs[0].price)}; the price is not an input to the pick.`
           : t.kind === "ml"
             ? `The algorithm's own pick: the side its simulated games give the higher win chance. ${t.book ? bookName(t.book) : "The book"} lists it at ${american(t.legs[0].price)}; the price is not an input to the pick.`
-            : undefined
+            : sameGame(t.legs, true)
+              ? SAME_GAME_PRICE
+              : undefined
       }
     />
   );
@@ -332,9 +334,25 @@ function MoneylineTab() {
   );
 }
 
+/** Owner, 4 December 2026: a slip with two or more legs in one game says that an app prices them together. */
+const SAME_GAME_PRICE =
+  "Price: the listed legs multiplied. Two or more legs are in one game, and an app prices same-game legs together, so it will show a shorter price.";
+
+function sameGame(legs: Leg[], oneGame: boolean): boolean {
+  if (oneGame) return legs.length > 1;
+  const seen = new Set<string>();
+  for (const l of legs) {
+    const k = String(l.game ?? "");
+    if (seen.has(k)) return true;
+    seen.add(k);
+  }
+  return false;
+}
+
 function MultiSlip({ t }: { t: Multi }) {
   return (
     <Slip
+      note={sameGame(t.legs, false) ? SAME_GAME_PRICE : undefined}
       title={t.title}
       meta={`${t.games.length} ${t.games.length === 1 ? "game" : "games"} · ${dropTime(t.start_utc)}`}
       legs={t.legs.map((l) => ({
