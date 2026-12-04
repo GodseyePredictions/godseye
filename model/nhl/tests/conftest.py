@@ -30,6 +30,7 @@ def paper_config():
     """The engine with paper ladders: most tests check the maths, not the book."""
     c = copy_config()
     c["gates"]["require_book_rung"] = False
+    c["tickets"]["min_slip_price"] = None          # paper legs carry no price; the minimum price has its own test
     return c
 
 

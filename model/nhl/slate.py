@@ -308,6 +308,12 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
                 t["includes_early"] = sorted({l["game"] for l in t["legs"]} & early_games)
                 ap.append(t)
     multis += ap
+    # the day's minimum price (owner, 4 December): a slip under it is not issued, and the notes give its chance and price
+    price_notes = []
+    for t in [t for t in multis if not tickets.pays_minimum(t["legs"], cfg)]:
+        multis.remove(t)
+        n = tickets.short_note(t, cfg)
+        price_notes.append(n[0].upper() + n[1:] + ".")
     starts = {g["game_id"]: g["start_utc"] for g in games}
     for t in multis:
         t["id"] = f"{date_et}-{t['kind']}"
@@ -316,7 +322,7 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     for g in games:
         g.pop("_legs", None); g.pop("_multi_part", None)
     mixed = any(g.get("early") for g in games) and not early
-    multi_notes = merge_notes(sp_notes + ap_notes, prev.get("multi_notes", []) if prev.get("date") == date_et else [], locked)
+    multi_notes = merge_notes(sp_notes + ap_notes + price_notes, prev.get("multi_notes", []) if prev.get("date") == date_et else [], locked)
     slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "multi_notes": multi_notes, "skipped": skipped, "preview": preview and not early,
              "early": early, "mixed": mixed, "calibration": calibrate.describe(cal),
              "status": ("gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop"
