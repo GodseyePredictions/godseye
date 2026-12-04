@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from learning import calibrate, ledger
+from learning import calibrate, ledger, showcase
 
 SETTINGS = {**calibrate.SETTINGS, "min_samples": 30, "shrink_n": 150, "max_shift": 0.35}
 
@@ -225,3 +225,69 @@ def test_a_fill_leg_is_graded_but_is_not_a_sample_for_the_fit():
     # the same leg on a standing-rule slip is a sample as usual
     L["slips"].append(_slip(13, [_leg("Back One", "atd", False, p=0.4)]))
     assert sorted(l["player"] for l in calibrate.graded_legs(L)) == ["Back One", "Catcher Two"]
+
+
+def test_showcase_lists_a_winner_whose_every_leg_stood_and_lists_it_once():
+    L = _one(["Back One 60+ rush yds", "Back One anytime TD", "Catcher Two 2+ receptions"])
+    ledger.grade(L, _results())
+    S, days = {"slips": []}, {"2026_13_AAA_BBB": "2026-12-06"}
+    added = showcase.from_ledger(S, L, days)
+    assert len(added) == 1 and S["slips"] == added
+    e = added[0]
+    assert (e["week"], e["kind"], e["title"], e["n"], e["day"], e["src"]) == (13, "SGP", "AAA @ BBB · t", 3, "2026-12-06", "graded")
+    assert e["legs"] == [{"t": "Back One 60+ rush yds", "r": "62 rush yds"}, {"t": "Back One anytime TD", "r": "1 TD"},
+                         {"t": "Catcher Two 2+ receptions", "r": "2 receptions"}]
+    assert e["p"] == 0.4 and e["fair"] == 150 and "price" not in e                 # no listed price: the fair price of its own chance
+    assert 53 <= e["wager"] <= 112 and e["ret"] == round(e["wager"] * 2.5, 2) and e["profit"] == round(e["ret"] - e["wager"], 2)
+    assert showcase.from_ledger(S, L, days) == [] and len(S["slips"]) == 1         # a second run adds nothing
+    twin = json.loads(json.dumps(L)); twin["slips"][0].update(id="y", title="another name", kind="lotto")
+    assert showcase.from_ledger(S, twin, days) == []                               # the same legs under another name are the same slip
+    assert "issued" not in e and "lost" not in e                                   # an entry never carries a count
+
+
+def test_showcase_leaves_off_a_winner_with_a_void_leg_and_every_loser():
+    short = _one(["Scratched Five 20+ rec yds", "Catcher Two 2+ receptions"])      # graded won on the one leg that stood
+    ledger.grade(short, _results())
+    assert short["slips"][0]["result"] == "won" and not showcase.stood(short["slips"][0])
+    lost = _one(["Back One 70+ rush yds", "Catcher Two 2+ receptions"])
+    ledger.grade(lost, _results())
+    waiting = _one(["Back One 60+ rush yds"])
+    S = {"slips": []}
+    for led in (short, lost, waiting):
+        assert showcase.from_ledger(S, led, {}) == []
+    assert S["slips"] == []
+
+
+def test_showcase_adds_the_board_singles_that_scored():
+    today = {"games": [{"game_id": "2026_13_AAA_BBB", "made_at": "2026-12-06T12:00:00.000Z",
+                        "atd": {"singles": [{"name": "Back One", "p": 0.4, "price": None}, {"name": "Catcher Two", "p": 0.25, "price": 320},
+                                            {"name": "Idle Four", "p": 0.2, "price": None}, {"name": "Scratched Five", "p": 0.3, "price": None}]}},
+                       {"game_id": "2026_13_CCC_DDD", "made_at": "2026-12-06T12:00:00.000Z",
+                        "atd": {"singles": [{"name": "Third Man", "p": 0.3, "price": None}]}}]}
+    S = {"slips": []}
+    added = showcase.from_board(S, today, _results(), {"2026_13_AAA_BBB": "2026-12-06"}, KICK)
+    assert [(e["title"], e["legs"], e.get("price"), e.get("fair")) for e in added] == [
+        ("AAA @ BBB · TD single", [{"t": "Back One anytime TD", "r": "1 TD"}], None, 150),
+        ("AAA @ BBB · TD single", [{"t": "Catcher Two anytime TD", "r": "1 TD"}], 320, None)]      # a listed price is shown as the price
+    assert all(e["kind"] == "ATD" and e["n"] == 1 and e["week"] == 13 and e["day"] == "2026-12-06" for e in added)
+    assert showcase.from_board(S, today, _results(), {}, KICK) == []               # once: he played and did not score, or did not play
+    late = json.loads(json.dumps(today)); late["games"][0]["made_at"] = "2026-12-06T18:30:00.000Z"
+    assert showcase.from_board({"slips": []}, late, _results(), {}, KICK) == []    # a board built after kick-off is never shown
+
+
+def test_showcase_wager_is_the_sites_own_hash():
+    # the same numbers as cashedWager in src/lib/cashed.ts
+    assert showcase.wager("nfl|3141dc8fa08e") == 56 and showcase.wager("nfl|2026_13_KC_LA|Rashee Rice anytime TD") == 104
+    assert showcase.wager("b8caae582525") == 61 and showcase.wager("Amon-Ra St. Brown é") == 105
+    assert showcase.american(0.5) == -100 and showcase.american(0.75) == -300 and showcase.american(0.2) == 400
+    assert showcase.label("2026_13_KC_LA") == "KC @ LA"
+
+
+def test_the_committed_showcase_holds_no_slip_twice_and_every_ledger_winner_that_stood():
+    """Every winner in the committed ledger whose legs all stood is on the committed showcase, each once."""
+    S = json.loads((Path(calibrate.LEDGER).parent / "cashed_slips.json").read_text())
+    L = ledger.load(calibrate.LEDGER)
+    assert showcase.from_ledger(json.loads(json.dumps(S)), L, {}) == []
+    recent = [showcase._key(s["week"], [l["t"] for l in s["legs"]]) for s in S["slips"] if s["week"] >= 12]
+    assert len(recent) == len(set(recent))
+
