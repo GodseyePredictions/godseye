@@ -218,7 +218,7 @@ function CoreCard({ parlaysAt }: { parlaysAt: string }) {
       )}
       {none.length > 0 && cores.some((c) => c.t) && <p className="sub" style={{ marginTop: 12 }}>No 4-leg passed the gates in: {none.join(", ")}.</p>}
       <p className="sub" style={{ marginTop: 12 }}>
-        Slips with legs from more than one match are on the <a href={`#${parlaysAt}`}>Parlays</a> view.
+        The day&apos;s four parlays and the slips with legs from more than one match are on the <a href={`#${parlaysAt}`}>Parlays</a> view.
       </p>
     </section>
   );
