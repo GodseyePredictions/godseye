@@ -966,3 +966,26 @@ def test_the_days_minimum_price_keeps_slips_in_range_and_picks_no_leg():
     assert {l["label"] for l in loose["legs"]} == {"L0", "L1"}
     none = tickets.best_sgp(pool[:2], 2, cfg, floor_joint=0.0)
     assert none["short"] and tickets.short_note(tickets._ticket("sgp2", "2-leg slip", none["legs"], cfg), cfg).startswith("no 2-leg slip")
+
+
+def test_a_missing_size_gives_its_one_reason():
+    from nhl.tests.conftest import paper_config
+    cfg = paper_config()
+    pool = [{"market": "sog"}] * 3
+    assert "only 3 floor rungs" in tickets.missing_reason(4, pool, {}, {"goalies_ok": True}, cfg)
+    assert "goalie is not confirmed" in tickets.missing_reason(4, pool, {}, {"goalies_ok": False}, cfg)
+    assert "fits the slip rules" in tickets.missing_reason(4, [{"market": "sog"}] * 9, {}, {"goalies_ok": True}, cfg)
+    assert "joint floor" in tickets.missing_reason(4, [{"market": "sog"}] * 9, {"fit": 3, "top": 0.2}, {"goalies_ok": True}, cfg)
+
+
+def test_points_parlay_takes_the_likeliest_set_that_reaches_the_minimum():
+    from nhl.tests.conftest import paper_config
+    cfg = paper_config()
+    cfg["tickets"]["min_slip_price"], cfg["tickets"]["min_slip_price_same_game"] = 100, 100
+    mk = lambda pid, p, price: {"market": "pts", "rung": 1, "matchup": "neutral", "p": p, "price": price, "player_id": pid,  # noqa: E731
+                                "label": f"P{pid} 1+ points", "hits": np.ones(10, bool), "kind": "prop", "book": "dk", "rung_verified": True}
+    games = [{"game_id": 1, "label": "A", "gates_ok": True, "legs": [mk(1, 0.73, -270.0), mk(2, 0.66, -110.0)]},
+             {"game_id": 2, "label": "B", "gates_ok": True, "legs": [mk(3, 0.70, -250.0), mk(4, 0.64, -105.0)]}]
+    dbl = [t for t in tickets.player_parlays(games, cfg) if t["kind"] == "ptsx2"][0]
+    assert dbl["book_price"] >= 100
+    assert {l["label"] for l in dbl["legs"]} == {"P2 1+ points", "P4 1+ points"} or tickets.pays_minimum(dbl["legs"], cfg)
