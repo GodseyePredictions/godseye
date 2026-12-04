@@ -439,8 +439,14 @@ def write_track_file(con, cfg=CONFIG) -> dict:
                       "void" if all(x == "void" for x in res) else "won")
             tickets.append({"id": t.ticket_id, "game": sched.get(t.game_id, "Multi-game"), "type": t.type, "result": result,
                             "joint": float(t.joint_prob), "price": None if pd.isna(t.book_price) else float(t.book_price),
-                            "placed": t.status == "placed", "hit": sum(x == "won" for x in res), "n": len(legs), "legs": legs})
-            if result in ("won", "lost"):
+                            "placed": t.status == "placed", "hit": sum(x == "won" for x in res), "n": len(legs), "legs": legs,
+                            "void_legs": sum(x in ("void", "push") for x in res)})
+            # a won slip with a void or push leg settles on the legs that stood, at their price; the issued chance and
+            # price do not describe it, so it is kept out of the totals (counted apart) until it can be settled properly
+            if result == "won" and tickets[-1]["void_legs"]:
+                d = totals.setdefault(t.type, {"tickets": 0, "won": 0, "expected": 0.0, "units": 0.0})
+                d["won_with_void_leg"] = d.get("won_with_void_leg", 0) + 1
+            elif result in ("won", "lost"):
                 d = totals.setdefault(t.type, {"tickets": 0, "won": 0, "expected": 0.0, "units": 0.0})
                 d["tickets"] += 1; d["won"] += result == "won"; d["expected"] += float(t.joint_prob)
                 if tickets[-1]["price"]:
@@ -480,7 +486,10 @@ def cashed_showcase(track: dict, cfg=CONFIG) -> dict:
             continue
         issued += len(graded)
         all_staked += sum(rule(float(t["price"])) for t in graded)        # the same example stake on every slip, winners and losers
-        won = [t for t in graded if t["result"] == "won"]
+        # a won slip with a void or push leg is left off: its issued chance, price and leg count do not describe what
+        # settled, and its void leg would carry a check mark (master session finding, 4 December; as the NHL showcase)
+        won = [t for t in graded if t["result"] == "won" and not t.get("void_legs")
+               and not any(l.get("result") in ("void", "push") for l in t["legs"])]
         nights.append({"date": s["date"], "issued": len(graded), "cashed": len(won)})
         for t in sorted(won, key=lambda t: -t["price"]):
             px = float(t["price"])

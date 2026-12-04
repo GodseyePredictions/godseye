@@ -434,3 +434,14 @@ def test_every_size_is_filled_with_a_labelled_slip_when_the_standing_rules_build
     res = sgp.build_tickets(good + legs, None, {"blowout_prob": 0.1, "matchup": "A @ B"}, CONFIG)
     by = {t["type"]: t for t in res["tickets"]}
     assert "note" not in by["props_4"] and "note" in by["props_6"] and "note" in by["props_8"]
+
+
+def test_cashed_showcase_leaves_off_a_won_slip_with_a_void_leg():
+    from nba import run_slate
+    won = {"label": "A 10+ Points", "p": 0.8, "price": -300.0, "result": "won", "actual": 14.0}
+    void = {"label": "B 1+ Threes Made", "p": 0.8, "price": -300.0, "result": "void", "actual": None}
+    track = {"made_at": "t", "slates": [{"date": "2026-12-02", "tickets": [
+        {"id": "v1", "game": "X @ Y", "type": "props_8", "result": "won", "joint": 0.18, "price": 299.0, "n": 8, "legs": [won, void]},
+        {"id": "w1", "game": "X @ Y", "type": "props_4", "result": "won", "joint": 0.6, "price": -250.0, "n": 4, "legs": [won]}]}]}
+    c = run_slate.cashed_showcase(track, CONFIG)
+    assert [s["id"] for s in c["slips"]] == ["w1"]
