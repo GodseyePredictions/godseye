@@ -227,7 +227,7 @@ def nhl_allowed(combo, cfg) -> bool:
     return not per_line or max(per_line.values()) <= c["max_legs_same_line_points"]
 
 
-def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None) -> dict | None:
+def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None, diag: dict | None = None) -> dict | None:
     """The highest joint chance (ticket_rank "joint"); "ev" ranks by value against the price and is not used."""
     c = cfg["tickets"]
     # Odds never make a pick (owner, 25 November 2026): with ticket_rank "joint" the pool and the slip are chosen by
@@ -249,6 +249,9 @@ def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None) -> di
         if not allowed(combo, rule, False, size) or not nhl_allowed(combo, cfg):
             continue
         j = float(stack[list(idx)].all(0).mean())
+        if diag is not None:
+            diag["fit"] = diag.get("fit", 0) + 1
+            diag["top"] = max(diag.get("top", 0.0), j)
         if j < floor_joint:
             continue
         if not pays_minimum(combo, cfg):                               # the price keeps the slip in range; it picks no leg
@@ -345,6 +348,26 @@ def moneyline_read(legs: list, removed: list, gates: dict, cfg) -> dict | None:
             "price": best.get("price"), "book": best.get("book"), "pick": status == "pick", "status": status}
 
 
+def missing_reason(size: int, pool: list, diag: dict, gates: dict, cfg) -> str:
+    """The one reason a size is not built (master session, 4 December 2026, for the owner): too few floor rungs, the
+    slip rules leaving no combination, or the most likely combination under the joint floor."""
+    c = cfg["tickets"]
+    counts = {}
+    for l in pool:
+        counts[l["market"]] = counts.get(l["market"], 0) + 1
+    listed = ", ".join(f"{n} {m}" for m, n in sorted(counts.items(), key=lambda x: -x[1])) or "none"
+    held = "" if gates.get("goalies_ok", True) else "; a starting goalie is not confirmed, so saves, goal, point and game-line legs wait for him"
+    if len(pool) < size:
+        return f"no {size}-leg slip: only {len(pool)} floor rungs at a listed price ({listed}){held}"
+    if not diag.get("fit"):
+        cap = {**c.get("max_legs_per_market", {}), **c.get("max_legs_per_market_by_size", {}).get(size, {})}
+        return (f"no {size}-leg slip: the {len(pool)} floor rungs ({listed}) make no {size} that fits the slip rules "
+                f"(at most {cap.get('sog', '-')} shots legs, {c['max_legs_same_script']} on one team's shot script, one leg a player){held}")
+    floor = c["ticket_min_joint"].get(size, 0)
+    return (f"no {size}-leg slip: the most likely {size} that fits the slip rules is {diag['top']:.1%}, "
+            f"under the {floor:.0%} joint floor{held}")
+
+
 def issuable(ticket: dict, cfg) -> bool:
     """Owner, 1 December 2026: no slip the model gives less than `tickets.min_chance` is issued, except the day's one
     lotto ticket, which is a longshot by design and labelled as one."""
@@ -362,14 +385,14 @@ def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_
             l["why"] = explain(l)
     out = {"tickets": [], "removed": removed, "pool": [leg_out(l) for l in sorted(pool, key=lambda l: -l["p"])], "legs": legs}
     for size in c["sizes"]:
-        t = best_sgp(pool, size, cfg)
+        diag = {}
+        t = best_sgp(pool, size, cfg, diag=diag)
         if t and t.get("short"):
             out.setdefault("notes", []).append(short_note(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg), cfg))
         elif t:
             out["tickets"].append(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg))
         else:
-            out.setdefault("notes", []).append(f"no {size}-leg slip: {len(pool)} floor rungs passed the gates, "
-                                               f"or no combination reached the {c['ticket_min_joint'].get(size, 0):.0%} joint floor")
+            out.setdefault("notes", []).append(missing_reason(size, pool, diag, gates, cfg))
     nomin = {**cfg, "tickets": {**c, "min_slip_price": None}}       # a part of a multi-game slip: the whole slip is checked
     trio = best_sgp(pool, c["multi"]["legs_per_game"], nomin, floor_joint=0.0)
     out["multi_part"] = trio
@@ -429,11 +452,19 @@ def multi_game(games: list, cfg) -> list:
     out = []
     for n in c["games"]:
         if len(ranked) >= n:
-            parts = [(g, g["multi_part"]["legs"]) for g in ranked[:n]]
-            t = _multi_ticket(f"multi{n}", f"{n}-game slip", parts,
-                              {"how_chosen": f"the {n} games whose best {c['legs_per_game']}-leg combination has the highest counted chance"})
-            if issuable(t, cfg):
-                out.append(t)
+            # the highest-chance set of games whose joined slip reaches the day's minimum price, if one is set
+            best = None
+            for sel in combinations(ranked, n):
+                parts = [(g, g["multi_part"]["legs"]) for g in sel]
+                t = _multi_ticket(f"multi{n}", f"{n}-game slip", parts,
+                                  {"how_chosen": f"the {n} games whose best {c['legs_per_game']}-leg combination has the highest counted chance"
+                                                 + (" among sets that reach the day's minimum price" if cfg["tickets"].get("min_slip_price") is not None else "")})
+                if pays_minimum(t["legs"], cfg) and (best is None or t["chance"] > best["chance"]):
+                    best = t
+            if best is None:                                              # the slate's price check gives the note
+                best = _multi_ticket(f"multi{n}", f"{n}-game slip", [(g, g["multi_part"]["legs"]) for g in ranked[:n]], {})
+            if issuable(best, cfg):
+                out.append(best)
     return out
 
 
@@ -455,12 +486,26 @@ def player_parlays(games: list, cfg) -> list:
                  and (l.get("price") is not None or not cfg["gates"].get("require_book_rung"))
                  and (l.get("price") is None or l["price"] >= c.get("leg_price_floor", -1e9))]
         if cands:
-            best.append((g, max(cands, key=lambda l: l["p"])))
-    best.sort(key=lambda x: -x[1]["p"])
+            best.append((g, sorted(cands, key=lambda l: -l["p"])[:4]))
+    best.sort(key=lambda x: -x[1][0]["p"])
     for n, word in SCORER_WORDS.items():
         if len(best) >= n:
-            t = _multi_ticket(f"ptsx{n}", f"Points & assists {word}", [(g, [l]) for g, l in best[:n]],
-                              {"how_chosen": f"the {n} most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone"})
+            # one leg a game, by the model's chance alone; with a minimum price set, the most likely set that reaches it
+            pick = [(g, ls[0]) for g, ls in best[:n]]
+            if not pays_minimum([{**l, "game_id": g["game_id"]} for g, l in pick], cfg):
+                top = None
+                for sel in combinations(best[:8], n):
+                    for legs in __import__("itertools").product(*[ls for _, ls in sel]):
+                        trial = [(g, l) for (g, _), l in zip(sel, legs)]
+                        if not pays_minimum([{**l, "game_id": g["game_id"]} for g, l in trial], cfg):
+                            continue
+                        ch = float(np.prod([l["p"] for _, l in trial]))
+                        if top is None or ch > top[0]:
+                            top = (ch, trial)
+                pick = top[1] if top else pick
+            t = _multi_ticket(f"ptsx{n}", f"Points & assists {word}", [(g, [l]) for g, l in pick],
+                              {"how_chosen": f"the {n} most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone"
+                                             + (" among sets that reach the day's minimum price" if cfg["tickets"].get("min_slip_price") is not None else "")})
             if issuable(t, cfg):
                 out.append(t)
     return out
