@@ -116,9 +116,9 @@ function TicketSlip({ t, g }: { t: Ticket; g: Game }) {
       why={why}
       warn={
         g.early
-          ? "Early slip: this game's goalies or lines were not all confirmed when it was made. It is re-run before puck drop. Rungs are not checked at a book; no stake is suggested."
+          ? `Early slip: this game's goalies or lines were not all confirmed when it was made. It is re-run before puck drop. ${earlyRungs(t.rungs_verified)}`
           : slate.early
-          ? "Early slip: issued before goalies and lines were confirmed. It is re-issued once they are. Rungs and prices are not checked at a book; no stake is suggested."
+          ? `Early slip: issued before goalies and lines were confirmed. It is re-issued once they are. ${earlyRungs(t.rungs_verified)}`
           : slate.preview
           ? "Preview: goalies and lines are not all confirmed. This slip is re-run before puck drop and is not final."
           : !t.rungs_verified
@@ -338,6 +338,13 @@ function MoneylineTab() {
 const SAME_GAME_PRICE =
   "Price: the listed legs multiplied. Two or more legs are in one game, and an app prices same-game legs together, so it will show a shorter price.";
 
+/** What an early slip says about its rungs: a rung a book lists at its price is not called unchecked. */
+function earlyRungs(verified: boolean): string {
+  return verified
+    ? "Test slip: no stake is suggested."
+    : "Rungs and prices are not checked at a book; no stake is suggested.";
+}
+
 function sameGame(legs: Leg[], oneGame: boolean): boolean {
   if (oneGame) return legs.length > 1;
   const seen = new Set<string>();
@@ -375,7 +382,7 @@ function MultiSlip({ t }: { t: Multi }) {
       }}
       warn={
         slate.early
-          ? "Early slip: issued before goalies and lines were confirmed. It is re-issued once they are. Rungs and prices are not checked at a book; no stake is suggested."
+          ? `Early slip: issued before goalies and lines were confirmed. It is re-issued once they are. ${earlyRungs(t.rungs_verified)}`
           : slate.preview
           ? "Preview: goalies and lines are not all confirmed. This slip is re-run before puck drop and is not final."
           : t.kind === "lotto" && (t.includes_early ?? []).length
