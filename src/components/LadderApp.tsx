@@ -84,7 +84,7 @@ function SportPanel({ s }: { s: SportBlock }) {
             {open.length
               ? `${open.length === 1 ? "One option" : "Two options"} from the ${s.sport} algorithm${where ? ` · ${where}` : ""}. The outlined slip is its pick.`
               : locked.length
-                ? `No ${s.sport} option to place right now${where ? ` · ${where}` : ""}. Tonight's locked options are below.`
+                ? `No ${s.sport} option to place right now${where ? ` · ${where}` : ""}. Its latest locked options are below, as issued.`
                 : `No ${s.sport} option right now.`}
           </p>
         </div>
