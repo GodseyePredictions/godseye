@@ -86,6 +86,29 @@ def test_nothing_under_five_percent_and_every_empty_tier_says_why():
     assert slips == [] and all("No new" in s["notes"][0] for s in meta["scopes"])
 
 
+def test_a_scope_with_no_pick_says_whether_its_games_started_or_have_no_part():
+    """4 December 2026: both NBA games were still to start, but one had only slips built under relaxed rules and no
+    line that clears the bar. The note must not say that game is under way."""
+    games = [{"id": "A", "label": "PHI @ ATL", "start_utc": "2026-12-05T00:00:00+00:00"},
+             {"id": "B", "label": "SA @ DAL", "start_utc": "2026-12-05T02:30:00+00:00"}]
+    parts = [part("SA @ DAL", games[1]["start_utc"], 0.77, -327)]                  # the only part of the night
+    why = lambda now: {s["key"]: s["notes"][0] for s in T.algo_picks("NBA", parts, games, DATE, now)[1]["scopes"]}  # noqa: E731
+    before = why("2026-12-04T21:50:00+00:00")
+    assert before["all"] == ("No new all games picks: a cross-game pick needs a standing-rule slip or a line that clears the bar "
+                             "in two games, and PHI @ ATL has neither.")
+    assert before["early"] == "No new early games picks: a cross-game pick needs two games that have not started, and early games has 1."
+    assert before["late"] == "No new later games picks: a cross-game pick needs two games that have not started, and later games has 1."
+    assert "under way" not in " ".join(before.values())
+    # once the first game has started, the early note says so and the count is of games still to start
+    after = why("2026-12-05T00:10:00+00:00")
+    assert after["early"] == "No new early games picks: the early games are under way."
+    assert after["all"] == "No new all games picks: a cross-game pick needs two games that have not started, and all games has 1."
+    # two early games still to start and neither has a part: the early note names them
+    games.append({"id": "C", "label": "X @ Y", "start_utc": "2026-12-05T00:30:00+00:00"})
+    assert why("2026-12-04T21:50:00+00:00")["early"] == ("No new early games picks: an early pick carries a game from the first hour, "
+                                                         "and PHI @ ATL and X @ Y have no standing-rule slip or line that clears the bar.")
+
+
 def test_moneyline_and_spread_sets_are_the_three_longest_of_the_likeliest_lines(no_min_price):
     lines = [part(f"G{i}", "2026-12-03T00:00:00+00:00", c, pr) for i, (c, pr) in enumerate([(0.86, -840), (0.84, -598), (0.82, -326), (0.80, -570), (0.77, -185)])]
     lines.append(part("G0", "2026-12-03T00:00:00+00:00", 0.76, -110))             # a second line in a game: the likelier one is used

@@ -68,9 +68,31 @@ def _best(parts: list[dict], lo: int, hi: int | None, anchors: list[dict] | None
     return max(found, key=lambda f: f["chance"]) if found else None
 
 
-def algo_picks(sport: str, parts: list[dict], games: list[dict], date: str) -> tuple[list[dict], dict]:
+def _why_none(key: str, name: str, pool: list[dict], anchors: list[dict] | None, games: list[dict], cut: datetime, now: str | None) -> str:
+    """Why a scope has no pick: its games are under way, too few are still to start, or too few of those have a part
+    (a game whose slips were all built under relaxed rules, with no line that clears the bar, has none)."""
+    have = {p["game"] for p in pool}
+    if now is None:                                    # no clock given: a game with no part is taken as started
+        return ("the early games are under way" if key == "early" and not anchors else
+                f"a cross-game pick needs two games that have not started, and {name.lower()} has {len(have)}")
+    in_scope = lambda t: key == "all" or (t <= cut if key == "early" else t >= cut)  # noqa: E731
+    still = sorted((g for g in games if in_scope(_t(g["start_utc"])) and _t(g["start_utc"]) > _t(now)), key=lambda g: g["start_utc"])
+    first_hour = [g for g in still if _t(g["start_utc"]) < cut]
+    if key == "early" and not first_hour:
+        return "the early games are under way"
+    if len(still) < 2:
+        return f"a cross-game pick needs two games that have not started, and {name.lower()} has {len(still)}"
+    said = lambda gs: " and ".join(g["label"] for g in gs) + (" has" if len(gs) == 1 else " have")  # noqa: E731
+    if key == "early" and not anchors:
+        return f"an early pick carries a game from the first hour, and {said(first_hour)} no standing-rule slip or line that clears the bar"
+    return ("a cross-game pick needs a standing-rule slip or a line that clears the bar in two games, and "
+            f"{said([g for g in still if g['label'] not in have])} neither")
+
+
+def algo_picks(sport: str, parts: list[dict], games: list[dict], date: str, now: str | None = None) -> tuple[list[dict], dict]:
     """The tiered cross-game picks of one sport, for every game, the early games and the later games.
-    parts: the sport's live parts (issued slips and qualifying lines of games not yet started)."""
+    parts: the sport's live parts (issued slips and qualifying lines of games not yet started).
+    now: the run's time. With it, a scope with no pick says whether its games have started or have no part."""
     w = windows(games)
     meta = {"tiers": TIERS, "labels": [tier_label(i) for i in range(len(TIERS))], **w,
             "games": [{"id": str(g["id"]), "label": g["label"], "start_utc": g["start_utc"]} for g in sorted(games, key=lambda g: g["start_utc"])],
@@ -89,9 +111,7 @@ def algo_picks(sport: str, parts: list[dict], games: list[dict], date: str) -> t
             pool, anchors = [p for p in parts if _t(p["start_utc"]) >= cut], None
         notes, live_games = [], sorted({p["game"] for p in pool})
         if len({p["game_id"] for p in pool}) < 2 or (anchors is not None and not anchors):
-            why = ("the early games are under way" if key == "early" and not anchors else
-                   f"a cross-game pick needs two games that have not started, and {name.lower()} has {len(live_games)}")
-            notes.append(f"No new {name.lower()} picks: {why}.")
+            notes.append(f"No new {name.lower()} picks: {_why_none(key, name, pool, anchors, games, cut, now)}.")
         else:
             for i, lo in enumerate(TIERS):
                 hi = TIERS[i + 1] - 1 if i + 1 < len(TIERS) else None
