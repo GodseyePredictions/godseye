@@ -38,6 +38,12 @@ From the retrospective on every slip graded from 11 to 30 November. These hold i
 - **Core card.** Each game's core slip is its highest-chance 4-leg. It is shown first, in every sport.
 - **The long tail stops.** A slip type that grades far under its call is stopped, or shown after the core slips. No slip the algorithm gives under 5% is issued, except one labelled lotto a day in each sport. (The NHL's anytime scorer triples and quadruples are a further exception the owner made on 2 December: see the NHL section.)
 - **Self-learning on slip legs.** Each engine corrects its probabilities from graded results, fitted on the legs that made issued slips: those are the legs the builder liked best, which is where over-calling shows. One shift per market, shrunk by sample size and capped. The raw probability is kept beside the corrected one, and every update is logged with a timestamp.
+- **Minimum price (owner, 4 December 2026).** "Build out all NBA NHL slips for today with minimum +100 odds". On for the NBA and NHL slates of 4 December and the cross-game slips built from them. Whether it stays on after that is the owner's to say.
+  - Every slip issued pays +100 or longer at its listed price: the legs' listed prices multiplied, one book a slip. A single, or a slip with one leg a game, needs +100, and that price is exact. A slip with two or more legs in one game needs +150, because an app prices same-game legs together and shows a shorter price (the ladder's rule of 25 November). The +150 is the master session's reading of the request, not the owner's number.
+  - The price picks no leg. A slip is still the highest-chance combination its standing rules allow, among those that reach the minimum; the price only sets the range. A type or size with none is not issued and says why.
+  - A single under +100 is not issued, so a moneyline pick is not a single while this is on. Every game's moneyline read stays on the Moneylines view, and the lines that clear the bar are joined into parlays of +100 or longer.
+  - Settings: each engine's own (`model/nba/config.py`; `tickets` in `model/nhl/config.yaml`); for the cross-game slips `MIN_PRICE` in `model/cross/parlays.py` and `min_price` in `model/cross/build.py`. None switches it off.
+  - Prices are the engines' free feeds, read at build time (DraftKings through ESPN, the NHL partner feed; The Odds API when it has credits).
 
 ### Moneyline picks and cross-sport slips (owner, 1 December 2026)
 
