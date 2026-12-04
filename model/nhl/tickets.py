@@ -227,7 +227,7 @@ def nhl_allowed(combo, cfg) -> bool:
     return not per_line or max(per_line.values()) <= c["max_legs_same_line_points"]
 
 
-def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None, diag: dict | None = None) -> dict | None:
+def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None, diag: dict | None = None, keep: list | None = None) -> dict | None:
     """The highest joint chance (ticket_rank "joint"); "ev" ranks by value against the price and is not used."""
     c = cfg["tickets"]
     # Odds never make a pick (owner, 25 November 2026): with ticket_rank "joint" the pool and the slip are chosen by
@@ -240,6 +240,7 @@ def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None, diag:
         if seen.get(l["market"], 0) < cap.get(l["market"], 4) + 2:
             ranked.append(l); seen[l["market"]] = seen.get(l["market"], 0) + 1
     pool = ranked[:c.get("sgp_candidate_pool_by_size", {}).get(size, c["sgp_candidate_pool"])]
+    pool += [l for l in (keep or []) if l not in pool]                 # legs the search always looks at (an SGP's scorers)
     floor_joint = c["ticket_min_joint"].get(size, 0.0) if floor_joint is None else floor_joint
     rule = {**c, "max_legs_per_market": {**cap, **c.get("max_legs_per_market_by_size", {}).get(size, {})}, "max_legs_per_market_by_size": {}}
     stack = np.array([l["hits"] for l in pool]) if pool else np.zeros((0, 0), bool)
@@ -356,7 +357,7 @@ def missing_reason(size: int, pool: list, diag: dict, gates: dict, cfg) -> str:
     for l in pool:
         counts[l["market"]] = counts.get(l["market"], 0) + 1
     listed = ", ".join(f"{n} {m}" for m, n in sorted(counts.items(), key=lambda x: -x[1])) or "none"
-    held = "" if gates.get("goalies_ok", True) else "; a starting goalie is not confirmed, so saves, goal, point and game-line legs wait for him"
+    held = "" if gates.get("goalies_ok", True) or cfg["gates"].get("preview") else "; a starting goalie is not confirmed, so saves, goal, point and game-line legs wait for him"
     if len(pool) < size:
         return f"no {size}-leg slip: only {len(pool)} floor rungs at a listed price ({listed}){held}"
     if not diag.get("fit"):
@@ -384,15 +385,28 @@ def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_
         for l in pool:
             l["why"] = explain(l)
     out = {"tickets": [], "removed": removed, "pool": [leg_out(l) for l in sorted(pool, key=lambda l: -l["p"])], "legs": legs}
+    # owner, 4 December 2026: the SGP's markets are goal scorer, assists, points, shots on goal, hits and blocked shots
+    markets = set(c.get("sgp_markets") or [])
+    sgp_pool = [l for l in pool if not markets or l["market"] in markets]
+    scorers_sgp = []
+    if "goals" in markets:
+        sgp_pool = [l for l in sgp_pool if l["market"] != "goals"]
+        scorers_sgp = sorted([{**l, "label": f"{l['player']} anytime goal scorer", "why": explain(l) if explain else []}
+                              for l in legs if l["market"] == "goals" and l["rung"] == 1 and l.get("matchup") != "weak"
+                              and l["p"] >= c["atg_min_prob"] and l.get("price") is not None],
+                             key=lambda l: -l["p"])[:c.get("sgp_scorer_candidates", 3)]
+    sgp_cfg = {**cfg, "tickets": {**c, "max_legs_per_market": {**c.get("max_legs_per_market", {}), "goals": c.get("sgp_max_scorers", 1)}}}
+    if markets and not any(l["market"] in ("hits", "blk") and l.get("price") is not None for l in legs):
+        out.setdefault("notes", []).append("hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip")
     for size in c["sizes"]:
         diag = {}
-        t = best_sgp(pool, size, cfg, diag=diag)
+        t = best_sgp(sgp_pool, size, sgp_cfg, diag=diag, keep=scorers_sgp)
         if t and t.get("short"):
             out.setdefault("notes", []).append(short_note(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg), cfg))
         elif t:
             out["tickets"].append(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg))
         else:
-            out.setdefault("notes", []).append(missing_reason(size, pool, diag, gates, cfg))
+            out.setdefault("notes", []).append(missing_reason(size, sgp_pool + scorers_sgp, diag, gates, cfg))
     nomin = {**cfg, "tickets": {**c, "min_slip_price": None}}       # a part of a multi-game slip: the whole slip is checked
     trio = best_sgp(pool, c["multi"]["legs_per_game"], nomin, floor_joint=0.0)
     out["multi_part"] = trio
@@ -673,9 +687,17 @@ def anytime_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]
         scorers = [{**l, "label": f"{l['player']} anytime goal scorer", "_scorer": True} for l in ok
                    if l["market"] == "goals" and l["p"] >= c["atg_min_prob"]]
         points = [{**l, "_scorer": False} for l in ok if l["market"] in ("pts", "ast") and l["p"] >= m["points_min_prob"]]
+        shots = []
+        if a.get("shots_legs"):                                   # owner, 4 December: a player's shots floor rung, too
+            floor = {}
+            for l in g["legs"]:
+                if (l["market"] == "sog" and l.get("matchup") != "weak" and listed(l) and l["p"] >= leg_floor(l, cfg)
+                        and l.get("rung", 0) > floor.get(l["player_id"], {"rung": 0})["rung"]):
+                    floor[l["player_id"]] = l
+            shots = [{**l, "_scorer": False} for l in floor.values()]
         top = lambda ls, n: sorted(ls, key=lambda l: -l["p"])[:n]  # noqa: E731
         # scorers are kept beside the point and assist legs, which are the more likely and would otherwise fill the pool
-        for name, cands in (("any", top(scorers, max(per_game, width // 2)) + top(points, width)), ("pa", top(points, width))):
+        for name, cands in (("any", top(scorers, max(per_game, width // 2)) + top(points + shots, width)), ("pa", top(points, width))):
             best = {}
             for k in range(1, per_game + 1):
                 for combo in combinations(cands, k):
@@ -689,7 +711,7 @@ def anytime_props(games: list, cfg, longshot: bool = False) -> tuple[list, list]
     out, notes = [], []
     bars = f"a scorer needs {c['atg_min_prob']:.0%}, a point or assist leg {m['points_min_prob']:.0%}, each at a listed price"
     for name, title, need_scorer, how in (
-            ("any", "Anytime props", True, "at least one anytime goal scorer, then the anytime scorer, 1+ point or 1+ assist legs the model rates highest"),
+            ("any", "Anytime props", True, "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest"),
             ("pa", "Points & assists", False, "the 1+ point and 1+ assist legs the model rates highest")):
         # across games: states[(legs, has a scorer)] = (chance, [(game, legs)])
         states = {(0, False): (1.0, [])}

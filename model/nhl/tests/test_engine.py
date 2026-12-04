@@ -919,7 +919,7 @@ def test_anytime_props_two_to_six_legs(world):
             assert len(mine) <= per_game and len({l["player_id"] for l in mine}) == len(mine)            # different players in a game
         if k.startswith("any"):
             assert any(l["market"] == "goals" for l in t["legs"])                                         # carries an anytime scorer
-            assert all(l["market"] in ("goals", "pts", "ast") for l in t["legs"])
+            assert all(l["market"] in ("goals", "pts", "ast", "sog") for l in t["legs"])                 # shots legs since 4 December
         else:
             assert all(l["market"] in ("pts", "ast") for l in t["legs"])
     # two legs in one game are counted together, not multiplied: the 2-leg is at least as likely as any split across games
@@ -989,3 +989,15 @@ def test_points_parlay_takes_the_likeliest_set_that_reaches_the_minimum():
     dbl = [t for t in tickets.player_parlays(games, cfg) if t["kind"] == "ptsx2"][0]
     assert dbl["book_price"] >= 100
     assert {l["label"] for l in dbl["legs"]} == {"P2 1+ points", "P4 1+ points"} or tickets.pays_minimum(dbl["legs"], cfg)
+
+
+def test_sgp_markets_are_the_owners_six_with_one_scorer_at_most(world):
+    """Owner, 4 December 2026: "NHL SGP: metrics here are goalscorer assists points shots on goal hits blocked shots"."""
+    S, PS, cfg = world["S"], world["PS"], world["cfg"]
+    cfg = {**cfg, "tickets": {**cfg["tickets"], "atg_min_prob": 0.05}}
+    out = tickets.build(PS, S, open_gates(), {}, [], {**game_sim.summary(S, cfg), "blowout_flag": False}, [], cfg)
+    allowed_mk = set(cfg["tickets"]["sgp_markets"])
+    for t in out["tickets"]:
+        if t["kind"].startswith("sgp"):
+            assert {l["market"] for l in t["legs"]} <= allowed_mk                                    # no saves, moneyline, puck line or total
+            assert sum(l["market"] == "goals" for l in t["legs"]) <= cfg["tickets"]["sgp_max_scorers"]
