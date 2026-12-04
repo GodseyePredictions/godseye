@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dayInView, dayLabel, leagueList, openDay, roundDays } from "./soccerDays.ts";
+import { dayInView, dayLabel, kickedOff, leagueList, openDay, roundDays } from "./soccerDays.ts";
 
 const fri = { date: "2026-12-04", games: [{ id: "espn:1", start_utc: "2026-12-04T19:30Z" }, { id: "espn:2", start_utc: "2026-12-04T20:00Z" }] };
 const sat = { date: "2026-12-05", games: [{ id: "espn:3", start_utc: "2026-12-05T12:30Z" }, { id: "espn:4", start_utc: "2026-12-05T20:00Z" }] };
@@ -69,4 +69,17 @@ test("leagueList: the leagues on the day, each once, in the order they first app
   assert.equal(leagueList([g("Premier League"), g("La Liga")]), "Premier League and La Liga");
   assert.equal(leagueList([g("Serie A"), g("Serie A")]), "Serie A");
   assert.equal(leagueList([g(null), g()]), "");
+});
+
+test("kickedOff: by the engine's flag, or by the clock once the start has passed", () => {
+  const g = { start_utc: "2026-12-04T19:30Z" };
+  assert.equal(kickedOff(g, at("2026-12-04T19:29Z")), false);
+  assert.equal(kickedOff(g, at("2026-12-04T19:30Z")), true);
+  assert.equal(kickedOff(g, at("2026-12-04T21:00Z")), true);
+  assert.equal(kickedOff({ ...g, started: true }, at("2026-12-04T10:00Z")), true);
+});
+
+test("kickedOff: with no clock only the engine's flag counts", () => {
+  assert.equal(kickedOff({ start_utc: "2020-01-01T00:00Z" }, 0), false);
+  assert.equal(kickedOff({ start_utc: "2020-01-01T00:00Z", started: true }, 0), true);
 });
