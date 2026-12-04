@@ -5,7 +5,7 @@ import { Logo } from "@/components/Logo";
 import { Slip, american, pct } from "@/components/Slip";
 import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
 import { splitView, tierSlips } from "@/lib/gameTabs";
-import { dayInView, dayLabel, leagueList, roundDays } from "@/lib/soccerDays";
+import { dayInView, dayLabel, kickedOff, leagueList, roundDays } from "@/lib/soccerDays";
 import site from "../../model/soccer/output/soccer_site.json";
 import round from "../../model/soccer/output/soccer_round.json";
 
@@ -28,7 +28,7 @@ type Game = {
   sim?: { home_goals: number; away_goals: number; home_win: number; draw: number; away_win: number } | null;
   moneyline?: Read | null; double_chance?: Read | null; tickets?: Ticket[];
 };
-type Multi = Ticket & { games?: string[]; how_chosen?: string | null; slot?: number; shape?: string | null };
+type Multi = Ticket & { games?: string[]; how_chosen?: string | null; slot?: number; shape?: string | null; locked?: boolean };
 /* `parlays`: the day's four parlays across its matches (owner, 4 December 2026), in the owner's order (`slot` 1 to 4):
    goal scorer + result or double chance + match goals; match result + match goals; double chance + match goals; a mix
    of the algorithm's markets. `parlay_notes` says why one of the four was not issued. */
@@ -51,6 +51,10 @@ const slipCount = (d: Day) => d.games.reduce((n, g) => n + g.tickets.length, 0) 
 /** The day in view. Every panel below reads its slate and matches from here. */
 const DayInView = createContext<Day>(days[0]);
 const useDay = () => useContext(DayInView);
+/** The time the page was opened (0 on the server's copy, which has no clock). A slip locks at its first start, so a
+    match whose start has passed is shown as kicked off even when the slate was last built before it. */
+const Clock = createContext(0);
+const useNow = () => useContext(Clock);
 const TABS = ["home", "sgp", "parlays", "ml", "model"] as const;
 type Tab = (typeof TABS)[number];
 
@@ -86,6 +90,7 @@ function Icon({ d }: { d: string }) {
 }
 
 function TicketSlip({ t, g }: { t: Ticket; g: G }) {
+  const off = kickedOff(g, useNow());
   const intel: string[] = [];
   if (g.sim) {
     intel.push(`${g.home} ${g.sim.home_goals.toFixed(2)}, ${g.away} ${g.sim.away_goals.toFixed(2)} goals on average over the simulated matches`);
@@ -108,7 +113,7 @@ function TicketSlip({ t, g }: { t: Ticket; g: G }) {
         { label: "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
       ]}
       why={{ intel, legs: t.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
-      warn={g.early ? `Early test slip: this match's line-ups were not confirmed when it was made. It is re-run once they are. ${TEST}` : TEST}
+      warn={g.early ? `Early test slip: this match's line-ups were not confirmed when it was made.${off ? "" : " It is re-run once they are."} ${TEST}` : TEST}
       note={
         t.kind === "ml" || t.kind === "dc"
           ? `The algorithm's own pick: the side its simulated matches rate most likely. ${bookName(t.book ?? t.legs[0]?.book)} lists it at ${american(t.legs[0]?.price)}; the price is not an input to the pick.`
@@ -166,6 +171,7 @@ function ScorerReads({ g }: { g: G }) {
 
 function GamePanel({ g, base, cardAt, tabs }: { g: G; base: string; cardAt: string; tabs: GameTab[] }) {
   const { core, next, rest } = tiersOf(g);
+  const off = kickedOff(g, useNow());
   return (
     <section className="panel">
       <div className="section-head">
@@ -177,8 +183,8 @@ function GamePanel({ g, base, cardAt, tabs }: { g: G; base: string; cardAt: stri
       <div className="envline">
         {g.sim && <span className="pill gold">{g.home} {pct(g.sim.home_win)} · draw {pct(g.sim.draw)} · {g.away} {pct(g.sim.away_win)}</span>}
         {g.sim && <span className="pill">Goals {(g.sim.home_goals + g.sim.away_goals).toFixed(1)}</span>}
-        <span className={`pill ${g.early ? "warn" : "good"}`}>{g.early ? "Line-ups not confirmed" : "Line-ups confirmed"}</span>
-        {g.started && <span className="pill">Kicked off: slips locked as issued</span>}
+        {!(off && g.early) && <span className={`pill ${g.early ? "warn" : "good"}`}>{g.early ? "Line-ups not confirmed" : "Line-ups confirmed"}</span>}
+        {off && <span className="pill">Kicked off: slips locked as issued</span>}
       </div>
       {g.notes.length > 0 && (
         <ul className="sub" style={{ margin: "10px 0 0", paddingLeft: 18 }}>
@@ -228,10 +234,13 @@ function CoreCard({ parlaysAt }: { parlaysAt: string }) {
 /** A slip with legs from more than one match: one of the day's parlays, or a multi-match slip. */
 function CrossSlip({ t, badge }: { t: Multi; badge?: string }) {
   const day = useDay();
+  const now = useNow();
   const legGames = t.legs.map((l) => l.game).filter((x): x is string => !!x);
   const from = new Set([...(t.games ?? []), ...legGames]);
   // Early while any match it draws from is still waiting for its line-ups.
   const early = from.size ? day.games.some((g) => from.has(g.label) && g.early) : !!day.early;
+  // Locked from its first kick-off: by the engine's own flag, or by the reader's clock when the slate is older than that.
+  const locked = !!t.locked || day.games.some((g) => from.has(g.label) && kickedOff(g, now));
   // Two legs in one match: a book prices those together, so what it pays is not the legs' prices multiplied.
   // A slip whose legs do not name their match shares one when it has more legs than matches.
   const sameMatch = legGames.length ? new Set(legGames).size < legGames.length : from.size > 0 && t.legs.length > from.size;
@@ -259,7 +268,7 @@ function CrossSlip({ t, badge }: { t: Multi; badge?: string }) {
           .join(" ") || undefined
       }
       // Only a player leg carries a team; a slip of match markets alone has no leg that can be void for a line-up.
-      warn={`${early ? "Early: line-ups are not confirmed. " : ""}${t.legs.some((l) => !!l.team) ? "A player leg is void if he does not start. " : ""}${TEST}`}
+      warn={`${locked ? "Locked: a match on this slip has kicked off. It is shown as issued. " : early ? "Early: line-ups are not confirmed. " : ""}${t.legs.some((l) => !!l.team) ? "A player leg is void if he does not start. " : ""}${TEST}`}
     />
   );
 }
@@ -332,11 +341,12 @@ function ParlaysTab() {
 
 function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
   const day = useDay();
+  const now = useNow();
   const { games } = day;
   const base = `${prefix}sgp`;
   const cardAt = `${base}${dayPart(day)}`;
   const open = games.find((g) => g.id === game) ?? null;
-  const tabs: GameTab[] = games.map((g) => ({ id: g.id, label: g.label, sub: `${g.started ? "kicked off" : kickOff(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
+  const tabs: GameTab[] = games.map((g) => ({ id: g.id, label: g.label, sub: `${kickedOff(g, now) ? "kicked off" : kickOff(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
   return (
     <>
       <section className="panel">
@@ -418,6 +428,7 @@ function LinesTab() {
 
 function HomeTab({ prefix }: { prefix: string }) {
   const slate = useDay();
+  const now = useNow();
   const { games } = slate;
   const leagues = leagueList(games);
   return (
@@ -451,8 +462,8 @@ function HomeTab({ prefix }: { prefix: string }) {
                 <tr key={g.id}>
                   <td><a href={`#${prefix}sgp.${g.id}`}><b>{g.label}</b></a></td>
                   <td>{g.league ?? ""}</td>
-                  <td>{kickOff(g.start_utc)}</td>
-                  <td>{g.early ? "not confirmed" : "confirmed"}</td>
+                  <td>{kickOff(g.start_utc)}{kickedOff(g, now) ? " · kicked off" : ""}</td>
+                  <td>{g.early ? (kickedOff(g, now) ? "not confirmed when issued" : "not confirmed") : "confirmed"}</td>
                   <td className="num">{g.tickets.length || "none"}</td>
                 </tr>
               ))}
@@ -555,6 +566,7 @@ export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
             </a>
           ))}
         </nav>
+        <Clock.Provider value={now}>
         <DayInView.Provider value={slate}>
           <div style={{ minWidth: 0 }}>
             {MANY && tab !== "model" && <DayTabs base={`${prefix}${tab}`} current={slate.date} />}
@@ -565,6 +577,7 @@ export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
             {tab === "model" && <ModelTab />}
           </div>
         </DayInView.Provider>
+        </Clock.Provider>
       </div>
       <footer className="foot">
         For adults of legal betting age in their province. Model output is information, not a promise: most bettors lose over time. If

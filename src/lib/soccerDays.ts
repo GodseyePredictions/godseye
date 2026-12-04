@@ -43,3 +43,9 @@ export function leagueList(games: { league?: string | null }[]): string {
   const names = [...new Set(games.map((g) => g.league).filter((l): l is string => !!l))];
   return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
+
+/** A match has kicked off when the engine says so, or when its start has passed on the reader's clock. `now` is 0
+    where there is no clock (the server's copy of the page), and then only the engine's own flag counts. */
+export function kickedOff(g: { started?: boolean; start_utc: string }, now: number): boolean {
+  return !!g.started || (now > 0 && Date.parse(g.start_utc) <= now);
+}
