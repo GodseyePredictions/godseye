@@ -34,6 +34,27 @@ Rules that hold in every phase:
 
 ---
 
+
+## Owner request (4 December 2026, relayed by the master session)
+
+"Build out soccer SGPs for tomorrow. Consider double chance + goals or money line factor in goal scorers or targets as
+well. Establish 4 slips across all soccer games tomorrow. 4 parlays take your time and build accordingly. Slip 1 combo
+with goal scorer + double chance or ML and total match goals. Slip 2 ML only + total match goals. Slip 3 - Double
+chance combo with match goals. Slip 4 hybrid between metrics."
+
+- Built by `soccer/request_parlays.py` on every slate (`slips.request_parlays` in config), tests in
+  `tests/test_request_parlays.py`. Shown as `parlays` (kinds `req1` to `req4`) and `parlay_notes` in the site files.
+- Each match gives its highest-chance set of the slip's shape at one book, its legs counted together from the match's
+  simulations. A slip joins the likeliest matches, up to four, dropping the least likely until it clears 5%.
+- These slips are made on request: their legs are not held to the 70% leg floor, each slip says so and carries
+  `relaxed`. Every leg is still a listed line at its listed price, and a scorer leg is void if he does not start.
+- Slip 1: when a scorer, a result and a total in every match cannot clear 5%, its three parts are spread over two or
+  three matches instead, and the slip says so. This is the engine's reading, not yet confirmed by the owner.
+- Slip 3 needs double chance and a total at one book. The feed has double chance from bet365 only, and bet365's goal
+  lines are mostly whole or quarter lines, which the engine does not rate as a single hit. Where that is so, the slip
+  is not issued and the note says why.
+- Slip 4 is one match-market leg and one player leg (shots, shots on target, or a scorer) from each match.
+
 ## [x] Phase 1: data foundation (built 1 December 2026)
 
 Store, config, ingest from ESPN, Understat, football-data.co.uk, ClubElo and the bet365 sheet, the price archive and the

@@ -282,6 +282,8 @@ slips:
     min_chance: 0.05              # nothing under 5%
     min_matches: 4
     leagues_required: [epl, laliga]
+  # The four parlays the owner asked for by shape (4 December 2026); see soccer/request_parlays.py.
+  request_parlays: {slots: [1, 2, 3, 4], min_matches: 1, max_matches: 4, min_chance: 0.05}
   match_markets_on_slips: [ml, double_chance, total_goals]   # priced from the score matrix, which passed its Phase 3 check
 sim:
   runs: 20000
