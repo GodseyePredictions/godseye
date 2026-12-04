@@ -17,7 +17,7 @@ import round from "../../model/soccer/output/soccer_round.json";
    (model/soccer/output/soccer_round.json, "days") and the page shows one day at a time, with a tab for each day.
    When no round is written, the page shows the single day's slate (model/soccer/output/soccer_site.json). */
 
-type Leg = { label: string; market: string; team?: string | null; prob: number; price: number | null; book?: string | null; matchup?: string | null; why?: string[] };
+type Leg = { label: string; market: string; team?: string | null; game?: string | null; prob: number; price: number | null; book?: string | null; matchup?: string | null; why?: string[] };
 type Ticket = { id: string; kind: string; title: string; chance: number; miss?: number; book_price: number | null; book?: string | null; lift?: number | null; legs: Leg[] };
 type Read = { side: string; p: number; price: number | null; book: string | null; pick: boolean; status: string };
 type ScorerRead = { player: string; team: string; start: number; score: number; score_or_assist: number; listed?: boolean; price: number | null; book: string | null };
@@ -28,8 +28,14 @@ type Game = {
   sim?: { home_goals: number; away_goals: number; home_win: number; draw: number; away_win: number } | null;
   moneyline?: Read | null; double_chance?: Read | null; tickets?: Ticket[];
 };
-type Multi = Ticket & { games?: string[]; how_chosen?: string | null };
-type Slate = { date: string; made_at: string; status: string; early?: boolean; sims?: number; notes?: string[]; games: Game[]; multi?: Multi[]; skipped?: string[] };
+type Multi = Ticket & { games?: string[]; how_chosen?: string | null; slot?: number; shape?: string | null };
+/* `parlays`: the day's four parlays across its matches (owner, 4 December 2026), in the owner's order (`slot` 1 to 4):
+   goal scorer + result or double chance + match goals; match result + match goals; double chance + match goals; a mix
+   of the algorithm's markets. `parlay_notes` says why one of the four was not issued. */
+type Slate = {
+  date: string; made_at: string; status: string; early?: boolean; sims?: number; notes?: string[]; games: Game[];
+  multi?: Multi[]; parlays?: Multi[]; parlay_notes?: string[]; skipped?: string[];
+};
 
 const days = roundDays(round as unknown as { days?: Slate[] }, site as unknown as Slate).map((s) => ({
   ...s,
@@ -44,7 +50,7 @@ const slipCount = (d: Day) => d.games.reduce((n, g) => n + g.tickets.length, 0);
 /** The day in view. Every panel below reads its slate and matches from here. */
 const DayInView = createContext<Day>(days[0]);
 const useDay = () => useContext(DayInView);
-const TABS = ["home", "sgp", "ml", "model"] as const;
+const TABS = ["home", "sgp", "parlays", "ml", "model"] as const;
 type Tab = (typeof TABS)[number];
 
 function subscribeHash(cb: () => void) {
@@ -193,7 +199,7 @@ function GamePanel({ g, base, cardAt, tabs }: { g: G; base: string; cardAt: stri
   );
 }
 
-function CoreCard() {
+function CoreCard({ parlaysAt }: { parlaysAt: string }) {
   const { games } = useDay();
   const cores = games.map((g) => ({ g, t: tiersOf(g).core }));
   const none = cores.filter((c) => !c.t).map((c) => c.g.label);
@@ -211,7 +217,46 @@ function CoreCard() {
         <p className="sub">No core slip yet: no match has a 4-leg that passed the gates.</p>
       )}
       {none.length > 0 && cores.some((c) => c.t) && <p className="sub" style={{ marginTop: 12 }}>No 4-leg passed the gates in: {none.join(", ")}.</p>}
+      <p className="sub" style={{ marginTop: 12 }}>
+        Slips with legs from more than one match are on the <a href={`#${parlaysAt}`}>Parlays</a> view.
+      </p>
     </section>
+  );
+}
+
+/** A slip with legs from more than one match: one of the day's parlays, or a multi-match slip. */
+function CrossSlip({ t, badge }: { t: Multi; badge?: string }) {
+  const day = useDay();
+  const legGames = t.legs.map((l) => l.game).filter((x): x is string => !!x);
+  const from = new Set([...(t.games ?? []), ...legGames]);
+  // Early while any match it draws from is still waiting for its line-ups.
+  const early = from.size ? day.games.some((g) => from.has(g.label) && g.early) : !!day.early;
+  // Two legs in one match: a book prices those together, so what it pays is not the legs' prices multiplied.
+  const sameMatch = new Set(legGames).size < legGames.length;
+  const price = slipPrice(t.book_price);
+  return (
+    <Slip
+      title={t.title}
+      meta={`${matches(from.size || (t.games ?? []).length)} · ${t.legs.length} legs`}
+      legs={t.legs.map((l) => ({
+        text: l.game ? `${l.label} · ${l.game}` : l.label,
+        sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${l.price == null ? "no listed price" : `${bookName(l.book)} ${american(l.price)}`}`,
+        value: l.price == null ? pct(l.prob) : american(l.price),
+      }))}
+      stats={[
+        { label: "Chance to hit", value: pct(t.chance, 1), tone: "good" },
+        { label: "Chance to miss", value: pct(t.miss ?? 1 - t.chance, 1), tone: "bad" },
+        { label: sameMatch ? "Listed prices multiplied" : "Price", value: price == null ? "not listed" : american(price), tone: "red" },
+      ]}
+      why={{ legs: t.legs.map((l) => ({ text: l.game ? `${l.label} · ${l.game}` : l.label, why: l.why ?? [] })) }}
+      badge={badge ?? (t.kind === "lotto" ? "Longshot" : undefined)}
+      note={
+        [t.how_chosen, sameMatch ? "A book prices legs from the same match together, so its price for this slip will differ from the listed prices multiplied." : null]
+          .filter(Boolean)
+          .join(" ") || undefined
+      }
+      warn={`${early ? "Early: line-ups are not confirmed. " : ""}A player leg is void if he does not start. ${TEST}`}
+    />
   );
 }
 
@@ -227,29 +272,57 @@ function MultiSlips() {
         </div>
       </div>
       <div className="nba-tickets">
-        {multi.map((t) => (
-          <Slip
-            key={t.id}
-            title={t.title}
-            meta={`${(t.games ?? []).length} matches`}
-            legs={t.legs.map((l) => ({
-              text: (l as Leg & { game?: string }).game ? `${l.label} · ${(l as Leg & { game?: string }).game}` : l.label,
-              sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${l.price == null ? "no listed price" : `${bookName(l.book)} ${american(l.price)}`}`,
-              value: l.price == null ? pct(l.prob) : american(l.price),
-            }))}
-            stats={[
-              { label: "Chance to hit", value: pct(t.chance, 1), tone: "good" },
-              { label: "Chance to miss", value: pct(t.miss ?? 1 - t.chance, 1), tone: "bad" },
-              { label: "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
-            ]}
-            why={{ legs: t.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
-            badge={t.kind === "lotto" ? "Longshot" : undefined}
-            note={t.how_chosen ?? undefined}
-            warn={`Early: line-ups are not confirmed, and a player leg is void if he does not start. ${TEST}`}
-          />
-        ))}
+        {multi.map((t) => <CrossSlip t={t} key={t.id} />)}
       </div>
     </section>
+  );
+}
+
+/** The day's parlays across its matches: the four shapes the owner set (4 December 2026), then the multi-match slips. */
+function ParlaysTab() {
+  const day = useDay();
+  const parlays = [...(day.parlays ?? [])].sort((a, b) => (a.slot ?? 99) - (b.slot ?? 99));
+  const notes = day.parlay_notes ?? [];
+  // A day the engine built no parlays for (a slate from before 4 December) shows its multi-match slips alone.
+  const built = day.parlays !== undefined || notes.length > 0;
+  if (!built) {
+    return (day.multi ?? []).length ? (
+      <MultiSlips />
+    ) : (
+      <section className="panel">
+        <div className="section-head"><div><h2>Parlays</h2></div></div>
+        <p className="sub">No slip across matches for this day.</p>
+      </section>
+    );
+  }
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>The day&apos;s four parlays</h2>
+            <p className="sub">
+              Four parlays across the day&apos;s matches, each built to its own shape: a goal scorer with the result and match goals; match result
+              with match goals; double chance with match goals; and a mix of the algorithm&apos;s markets. Every leg and every chance is the
+              algorithm&apos;s own, and a price only says what a book lists.
+            </p>
+          </div>
+        </div>
+        {parlays.length > 0 ? (
+          <div className="nba-tickets">
+            {parlays.map((t) => <CrossSlip t={t} badge={t.slot ? `Slip ${t.slot}` : undefined} key={t.id} />)}
+          </div>
+        ) : (
+          <p className="sub">{notes.length ? "None of the four was issued for this day." : "No parlay for this day yet."}</p>
+        )}
+        {notes.length > 0 && (
+          <ul className="sub" style={{ margin: "12px 0 0", paddingLeft: 18 }}>
+            {notes.map((n) => <li key={n}>{n}</li>)}
+          </ul>
+        )}
+      </section>
+      <MultiSlips />
+    </>
   );
 }
 
@@ -271,8 +344,7 @@ function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
         </div>
         <GameTabs base={base} core={cardAt} current={open ? open.id : null} coreSub={`${slips(games.filter((g) => tiersOf(g).core).length)} · one per match`} games={tabs} />
       </section>
-      {open ? <GamePanel g={open} base={base} cardAt={cardAt} tabs={tabs} key={open.id} /> : <CoreCard />}
-      {!open && <MultiSlips />}
+      {open ? <GamePanel g={open} base={base} cardAt={cardAt} tabs={tabs} key={open.id} /> : <CoreCard parlaysAt={`${prefix}parlays${dayPart(day)}`} />}
     </>
   );
 }
@@ -351,6 +423,11 @@ function HomeTab({ prefix }: { prefix: string }) {
           </div>
         </div>
         <p className="sub">{TEST} Bet smarter, survive the variance.</p>
+        {(slate.parlays ?? []).length > 0 && (
+          <p style={{ margin: "12px 0 0" }}>
+            <a className="btn sm" href={`#${prefix}parlays${dayPart(slate)}`}>The day&apos;s four parlays →</a>
+          </p>
+        )}
         {(slate.notes ?? []).length > 0 && (
           <ul className="sub" style={{ margin: "10px 0 0", paddingLeft: 18 }}>
             {(slate.notes ?? []).map((n) => <li key={n}>{n}</li>)}
@@ -430,6 +507,7 @@ export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
   const nav: [Tab, string, string][] = [
     ["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
     ["sgp", "Match slips", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"],
+    ["parlays", "Parlays", "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 18l9 5 9-5"],
     ["ml", "Result & double chance", "M4 18l5-6 4 3 7-9M15 6h5v5"],
     ["model", "Model & rules", "M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"],
   ];
@@ -468,6 +546,7 @@ export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
             {MANY && tab !== "model" && <DayTabs base={`${prefix}${tab}`} current={slate.date} />}
             {tab === "home" && <HomeTab prefix={prefix} />}
             {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
+            {tab === "parlays" && <ParlaysTab />}
             {tab === "ml" && <LinesTab />}
             {tab === "model" && <ModelTab />}
           </div>
