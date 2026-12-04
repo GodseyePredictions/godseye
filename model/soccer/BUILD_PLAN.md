@@ -48,8 +48,9 @@ chance combo with match goals. Slip 4 hybrid between metrics."
   simulations. A slip joins the likeliest matches, up to four, dropping the least likely until it clears 5%.
 - These slips are made on request: their legs are not held to the 70% leg floor, each slip says so and carries
   `relaxed`. Every leg is still a listed line at its listed price, and a scorer leg is void if he does not start.
-- Slip 1: when a scorer, a result and a total in every match cannot clear 5%, its three parts are spread over two or
-  three matches instead, and the slip says so. This is the engine's reading, not yet confirmed by the owner.
+- A slip goes down to one match (a same-game slip) before anything else, and says so with the two-match chance.
+- Slip 1: only when not even one match clears 5% are its three parts (scorer, result, total) spread over two or three
+  matches, and the slip says so. This is the engine's reading, not yet confirmed by the owner.
 - Slip 3 needs double chance and a total at one book. The feed has double chance from bet365 only, and bet365's goal
   lines are mostly whole or quarter lines, which the engine does not rate as a single hit. Where that is so, the slip
   is not issued and the note says why.
