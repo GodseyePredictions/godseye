@@ -128,7 +128,7 @@ def multi_game(per_match: list[dict], games: int, legs_each: int, cfg) -> dict |
         for book in sorted({l["book"] for l in m["pool"]}):
             sub = best_slip([l for l in m["pool"] if l["book"] == book], legs_each, cfg | {"slips": cfg["slips"] | {"min_slip_chance": {}}})
             if sub:
-                parts.append({"match": m["label"], "match_id": m["match_id"], "book": book, **sub})
+                parts.append({"match": m["label"], "match_id": m["match_id"], "confirmed": bool(m.get("lineups_confirmed")), "book": book, **sub})
     best = None
     for book in sorted({p["book"] for p in parts}):
         mine = sorted([p for p in parts if p["book"] == book], key=lambda p: -p["chance"])
@@ -142,7 +142,7 @@ def multi_game(per_match: list[dict], games: int, legs_each: int, cfg) -> dict |
         chosen = chosen[:games]
         chance = float(np.prod([p["chance"] for p in chosen]))
         if best is None or chance > best["chance"]:
-            legs = [l for p in chosen for l in p["legs"]]
+            legs = [l | {"match": p["match"], "lineup_confirmed": p["confirmed"]} for p in chosen for l in p["legs"]]
             best = {"legs": legs, "chance": chance, "size": len(legs), "book": book, "games": [p["match"] for p in chosen],
                     "price_decimal": product_decimal(legs)}
     return best

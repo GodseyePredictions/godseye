@@ -88,13 +88,17 @@ def spread_best(games: list[dict], book: str, n: int) -> dict | None:
     return best
 
 
+def _gap_names(slot: int) -> list[str]:
+    return {1: ["scorer", "result or double chance", "total-goals line"], 2: ["match result", "total-goals line"],
+            3: ["double chance", "total-goals line"], 4: ["match market", "player leg"]}[slot]
+
+
 def missing(game: dict, slot: int, books: list[str], names: dict) -> str:
-    what = {1: ["a listed scorer", "a listed result or double chance", "a listed total-goals line"], 2: ["a listed match result", "a listed total-goals line"],
-            3: ["a listed double chance", "a listed total-goals line"], 4: ["a listed match market", "a player leg"]}[slot]
+    what = _gap_names(slot)
     parts = []
     for b in books:
         gaps = [w for w, g in zip(what, _groups(game, slot, b)) if not g]
-        parts.append(f"{names.get(b, b)} has no {' or '.join(gaps)}" if gaps else f"{names.get(b, b)} lists it")
+        parts.append(f"{names.get(b, b)} lists no {' or '.join(gaps)}" if gaps else f"{names.get(b, b)} lists it")
     return "; ".join(parts)
 
 
@@ -149,16 +153,20 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
                                    f"gives the highest chance. Legs in one match are counted together from its simulations; matches multiply. Legs are not held to the slate's "
                                    f"{cfg['props']['floor']['default']:.0%} leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match "
                                    f"together and will show a different price. A scorer leg is void if he does not start.") if spread else
-                                  f"Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at "
-                                  f"{names.get(pick['book'], pick['book'])}, its legs counted together from that match's simulations; then the "
-                                  f"{len(pick['parts'])} likeliest matches joined, their chances multiplied. Legs are not held to the slate's "
+                                  (f"Made on the owner's request. From this match, the set of this shape the simulation gives the highest chance at "
+                                   f"{names.get(pick['book'], pick['book'])}, its legs counted together from the match's simulations." if len(pick["parts"]) == 1 else
+                                   f"Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at "
+                                   f"{names.get(pick['book'], pick['book'])}, its legs counted together from that match's simulations; then the "
+                                   f"{len(pick['parts'])} likeliest matches joined, their chances multiplied.") + f" Legs are not held to the slate's "
                                   f"{cfg['props']['floor']['default']:.0%} leg floor. The price is the legs' listed prices multiplied; a book prices legs "
                                   f"from one match together and will show a different price."
                                   + (" A scorer leg is void if he does not start." if any(l["market"] == "goals" for l in legs) else "")
                                   + ((" It is one match: a same-game slip. " + (f"The likeliest two-match set comes to {two:.1%}, under the {rp['min_chance']:.0%} bar."
                                                                              if two is not None else "No second match has a listed set of this shape."))
                                      if len(pick["parts"]) == 1 and not spread else "")
-                                  + (f" Left out, no listed set of this shape: {'; '.join(left)}." if left else "")})
+                                  + ("" if not left else f" Left out, no listed set of this shape: {'; '.join(left)}." if len(left) <= 3 else
+                                     f" {len(left)} matches are left out: {names.get(pick['book'], pick['book'])} lists no "
+                                     f"{' or no '.join(_gap_names(slot))} for them.")})
     for p in out:
         weak = [l["label"] for l in p["legs"] if l.get("mark") == "weak"]
         if weak:
