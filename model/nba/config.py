@@ -131,7 +131,7 @@ CONFIG = {
     # every game carries each size (owner, 2 December): when the standing rules build none, the first step that builds one
     # is used and the slip says what was relaxed. Confirmed players, listed rungs, rebound rules and big-slip guards stay.
     "sgp_fill_every_size": True,
-    "sgp_fill_ladder": [                 # floors first, weak-matchup legs last (owner, 4 December)
+    "sgp_fill_ladder": [                 # floors first, weak-matchup legs last (master session's reading of the owner's words, 4 December)
         {"floor": 0.75, "weak_min_prob": None, "team_cap": True},
         {"floor": 0.70, "weak_min_prob": None, "team_cap": False},
         {"floor": 0.65, "weak_min_prob": None, "team_cap": False},

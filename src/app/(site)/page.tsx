@@ -484,7 +484,8 @@ export default function Home() {
                 </h3>
                 <p className="lp-intro">
                   For each game: the algorithm&apos;s highest-chance 4-leg slip, then its star and upside slips when they are built. Under the
-                  standing rules every leg is rated 80% or better and the 4-leg is marked Lock; a slip built under relaxed rules says what
+                  standing rules every leg is rated 80% or better (75% for a higher milestone on a strong matchup) and the 4-leg is marked
+                  Lock; a slip built under relaxed rules says what
                   was relaxed. Prices are the book&apos;s leg prices multiplied together; a real same-game price pays less.
                 </p>
                 {nbaBoard.games.map((g) => (

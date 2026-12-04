@@ -1103,7 +1103,7 @@ function ModelTab() {
   const rules = [
     ["Algorithm only", "Every pick comes from the model's own output. No expert, media or consensus picks."],
     ["No verified availability, no leg", "A player without a cleared status on the official injury report cannot be on a ticket."],
-    ["80% floor", "Every same-game parlay leg must have a model chance of 80% or better. A slip built under relaxed rules says so, and what was relaxed."],
+    ["80% floor", "Every same-game parlay leg must have a model chance of 80% or better. A leg on a strong matchup may take a higher listed milestone the model still gives 75% or better, and its breakdown says so. A slip built under relaxed rules says so, and what was relaxed."],
     ["Three props tickets per game", "A 4-leg, a 6-leg and an 8-leg from points, rebounds, assists and threes, best legs from either team."],
     ["Only rungs the book lists", "Legs are milestone rungs read from the book's ladder, each checked against the player's over/under line."],
     ["Game script first", "The game is simulated before any player number. Blowout risk is checked before a leg is considered."],
