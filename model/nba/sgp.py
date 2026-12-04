@@ -282,7 +282,8 @@ def fill_cfg(step: dict, size: int, cfg=CONFIG) -> dict:
     c = {**cfg, "sgp_leg_floor": step["floor"], "strong_rung_prob": step["floor"],
          "sgp_leg_floor_by_market": {m: min(v, step["floor"]) for m, v in cfg.get("sgp_leg_floor_by_market", {}).items()},
          "weak_min_prob": step.get("weak_min_prob"),
-         "ticket_min_joint": {**cfg["ticket_min_joint"], size: cfg["sgp_fill_min_joint"]}}
+         "ticket_min_joint": {**cfg["ticket_min_joint"], size: cfg["sgp_fill_min_joint"]},
+         "sgp_candidate_pool_min_price": cfg.get("sgp_fill_candidate_pool", cfg.get("sgp_candidate_pool_min_price"))}
     if not step.get("team_cap", True):
         c["max_legs_per_team_by_size"] = {}
     return c
@@ -294,7 +295,9 @@ def fill_note(step: dict, cfg=CONFIG) -> str:
         parts.append(f"weak-matchup legs allowed at {step['weak_min_prob']:.0%} or better")
     if not step.get("team_cap", True):
         parts.append("no cap on legs from one team")
-    return ("Filled on the owner's request (every game carries a 4, 6 and 8-leg): no combination cleared the standing rules, "
+    why = (f"no combination cleared the standing rules at the {cfg['slip_min_price_same_game']:+d} minimum price"
+           if cfg.get("slip_min_price") is not None else "no combination cleared the standing rules")
+    return ("Filled on the owner's request (every game carries a 4, 6 and 8-leg): " + why + ", "
             "so this slip is built with " + ", ".join(parts) + ". Lower confidence than a standing-rule slip.")
 
 

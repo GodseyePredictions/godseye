@@ -146,7 +146,7 @@ def star_tickets(legs: list, players, cfg=CONFIG, star_map: dict | None = None) 
         notes.append(f"{name} (star) left off the star slips: " + (why[0] if why else "no listed leg on him tonight"))
     star_legs = [l for l in pool_all if l["player_id"] in star_ids]
     others = sorted((l for l in pool_all if l["player_id"] not in star_ids), key=lambda l: -l["p"])
-    n_pool = cfg.get("sgp_candidate_pool_min_price", cfg["star_pool"]) if cfg.get("slip_min_price") is not None else cfg["star_pool"]
+    n_pool = cfg.get("sgp_fill_candidate_pool", cfg["star_pool"]) if cfg.get("slip_min_price") is not None else cfg["star_pool"]
     pool = star_legs + others[:max(0, n_pool - len(star_legs))]          # a wider search when a price minimum is on
     out = []
     for n in sizes:

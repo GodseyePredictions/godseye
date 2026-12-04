@@ -232,7 +232,10 @@ CONFIG = {
     # that reach it. None turns the limit off.
     "slip_min_price": 100,
     "slip_min_price_same_game": 100,     # owner, 4 December: "+100 for SGPs please" (was 150)
-    "sgp_candidate_pool_min_price": 22,      # legs searched (by chance) when the limit is on, so a slip can reach it
+    # with the limit on, the standing-rule search sees every qualifying leg (up to this many, by chance), because the legs that
+    # reach the minimum are the longer-priced ones a short list would cut (master session, 4 December)
+    "sgp_candidate_pool_min_price": 26,      # 26 keeps an 8-leg search near a minute a game
+    "sgp_fill_candidate_pool": 22,           # legs searched on a fill step (its lower floor lets many more legs in)
     # With no book prices loaded, publish model-only tickets on standard milestone thresholds, clearly labelled
     # "rung and price not checked at the book". They cannot be marked as placed. Set False to print "no bet" instead.
     "preview_tickets_without_prices": False,   # off: step 4 of "How every slip is made" (owner, 25 November) allows no leg without a listed price

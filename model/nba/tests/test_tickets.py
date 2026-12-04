@@ -479,3 +479,16 @@ def test_minimum_price_limits_the_range_but_the_chance_still_chooses():
     a = leg("x", "pts", 0.8, price=-110, game_id="g1")
     b = leg("y", "pts", 0.8, price=-110, game_id="g2")
     assert abs(tk.min_decimal([a, b], CONFIG) - 2.0) < 1e-9 and abs(tk.min_decimal([a, a], CONFIG) - 2.5) < 1e-9
+
+
+def test_with_a_minimum_the_standing_search_sees_every_qualifying_leg_and_the_fill_note_says_why():
+    # master session, 4 December: the legs that reach the minimum are the longer-priced ones; a short list cut them
+    from common import tickets as tk
+    cfg = {**LIVE_CONFIG, "slip_min_price": 100, "slip_min_price_same_game": 100}
+    assert cfg["sgp_candidate_pool_min_price"] >= 24
+    sure = [leg(f"s{i}", "pts", 0.97, price=-3000, seed=i, team_id="A" if i % 2 else "B") for i in range(22)]
+    long_ = [leg(f"l{i}", "ast", 0.81, price=-150, seed=40 + i, team_id="A" if i % 2 else "B") for i in range(2)]
+    t = tk.best_ticket(sure + long_, 4, cfg)
+    assert t is not None and {l["player_id"] for l in long_} <= {l["player_id"] for l in t["legs"]}
+    assert "at the +100 minimum price" in sgp.fill_note(cfg["sgp_fill_ladder"][0], cfg)
+    assert "minimum price" not in sgp.fill_note(cfg["sgp_fill_ladder"][0], {**cfg, "slip_min_price": None})

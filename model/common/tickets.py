@@ -4,6 +4,7 @@ A leg carries the true/false result of every simulated game (`hits`). A ticket's
 simulated games in which all its legs are true. Probabilities are never multiplied together.
 Slip legs come out in the site's shape (src/lib/bets.ts: description, odds, game) so the tracker can take them.
 """
+import math
 from itertools import combinations
 
 import numpy as np
@@ -109,13 +110,20 @@ def best_ticket(pool: list, size: int, cfg: dict, require_price: bool = True, ex
     floor = cfg["ticket_min_joint"].get(size + (1 if extra else 0), 0.0)
     best, best_key = None, None
     # a combo may sit with its own component only when prices show it adds value; without prices it never does
-    for allow in ((False, True) if require_price else (False,)):
-        for combo in combinations(pool, size):
-            legs = list(combo) + (extra or [])
+    has_combo = any(l.get("market") in COMBO_PARTS for l in pool + (extra or []))
+    for allow in ((False, True) if require_price and has_combo else (False,)):   # without combo legs the second pass is the same
+        if limited:
+            dec = [to_decimal(l["price"]) if l.get("price") is not None else 0.0 for l in pool]
+            ext = product_price(extra) if extra else 1.0
+            lo_any = to_decimal(min(cfg["slip_min_price"], cfg.get("slip_min_price_same_game", cfg["slip_min_price"])))
+        for idx in combinations(range(len(pool)), size):
             if limited:                                  # the range limit: a slip that pays less is not a candidate
-                d, lo = product_price(legs), min_decimal(legs, cfg)
-                if d is None or d < lo - 1e-9:
+                d = math.prod(dec[i] for i in idx) * (ext or 0.0)
+                if d < lo_any - 1e-9:                   # cheap first check at the shorter of the two minimums
                     continue
+            legs = [pool[i] for i in idx] + (extra or [])
+            if limited and d < min_decimal(legs, cfg) - 1e-9:
+                continue
             if not allowed(legs, cfg, allow, size):
                 continue
             s = score(legs)
