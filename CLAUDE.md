@@ -199,6 +199,10 @@ Owner, 3 December, after the include read took Blake Corum off the touchdown sli
 - **Limits of the read, to say when reporting it:**
   - Defender units go by listed position. A player listed "DB" counts as a corner, so a team's corner and safety split can be wrong (Kansas City, Week 13: two secondary starters are listed "DB" and its safety room read as thin). Report what a defence allows by position, and who played, before the unit split.
   - Nothing held says which defender covers which receiver.
+- **ESPN's game-day roster is not an inactive list before kickoff** (`attd/espn_news.py` `gameday`; 3 December, KC @ LA). Until the game starts, its inactive and starter flags are each team's last game carried forward, with this week's designations added: a player back from an absence is still flagged (Week 11: Mike Evans and T.J. Hockenson; Week 13: Kenneth Walker III), and "starter" is last game's starter.
+  - A player is ruled out before kickoff only on the final injury report or the team's own announcement. Never on that flag alone, and no build is merged on it.
+  - A flagged player whose ladders the book still lists after the inactive deadline (90 minutes before kickoff) is treated as active.
+  - When tonight's official list cannot be read from a cloud session, say so to the owner; do not present the sheet as the official list.
 
 ### bet365 milestone format
 
