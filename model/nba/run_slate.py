@@ -257,9 +257,12 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
             seen = sorted({str(l.get("price_seen_at")) for l in legs if l.get("price") is not None and l.get("price_seen_at")})
             if seen:
                 built["notes"].append(f"Prices: {', '.join(sorted({str(l.get('book')) for l in legs if l.get('price') is not None}))} (via ESPN), pulled {seen[0]} to {seen[-1]}"
-                                      + (f"; every slip pays at least {cfg['slip_min_price']:+d} "
-                                         f"({cfg['slip_min_price_same_game']:+d} with two or more legs from one game)"
-                                         if cfg.get("slip_min_price") is not None else ""))
+                                      + (f"; every slip pays at least {cfg['slip_min_price']:+d}"
+                                         + (f" ({cfg['slip_min_price_same_game']:+d} with two or more legs from one game)"
+                                            if cfg.get("slip_min_price_same_game", cfg["slip_min_price"]) != cfg["slip_min_price"] else "")
+                                         if cfg.get("slip_min_price") is not None else "")
+                                      + ". A same-game slip's price is its legs' listed prices multiplied; an app prices "
+                                        "same-game legs together and shows a shorter price")
             band_by_game[g.game_id] = (card["matchup"], band)
             value_by_game[g.game_id] = (card["matchup"], bands.value_locks(legs, cfg))
             if cal:
