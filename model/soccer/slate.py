@@ -668,7 +668,8 @@ def write(out: dict, games: list[dict]) -> dict:
         one = "One leg a match, so the slip's chance is the legs' chances multiplied. Every leg clears the floor with a listed price."
         if p["name"] == "A" and len(p["legs"]) >= 2:
             four = p["legs"][:4]
-            extra.append(site_parlay(p, "dc4", "Double chance: best four", "The four likeliest double-chance legs of the day. " + one, four,
+            if len(p["legs"]) > 4:
+                extra.append(site_parlay(p, "dc4", "Double chance: best four", "The four likeliest double-chance legs of the day. " + one, four,
                                      p["best_four"]["chance"], p["best_four"]["price_decimal"]))
             extra.append(site_parlay(p, f"dc{len(p['legs'])}", f"Double chance: all {len(p['legs'])}", "Every match whose likeliest double chance clears the floor. " + one))
         elif p["name"] == "B" and p["book"] == "draftkings" and len(p["legs"]) >= 2:

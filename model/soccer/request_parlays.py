@@ -8,7 +8,7 @@
 Each match offers, per book, its highest-chance set of legs of the slip's shape: the legs of one match are counted
 together from that match's simulations (never multiplied). A slip joins the likeliest such matches at one book, most
 matches first (`slips.request_parlays.max_matches`), dropping the least likely until the slip clears the bar
-(`min_chance`); matches are independent, so their chances multiply. Every leg is a line the book lists, at its price.
+(`min_chance`), down to one match (a same-game slip); matches are independent, so their chances multiply. Every leg is a line the book lists, at its price.
 Nothing here reads a price to choose a leg. These slips are made on the owner's request: their legs are not held to
 the slate's leg floor, and each slip says so.
 """
@@ -105,13 +105,15 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
     out, notes = [], []
     for slot in rp["slots"]:
         per_book = {b: sorted(filter(None, (match_best(g, slot, b) for g in live)), key=lambda m: -m["chance"]) for b in books}
-        pick, shown = None, None
+        pick, shown, two = None, None, None
         for n in range(min(rp["max_matches"], max((len(v) for v in per_book.values()), default=0)), rp["min_matches"] - 1, -1):
             cands = [{"book": b, "parts": v[:n], "chance": float(np.prod([m["chance"] for m in v[:n]]))} for b, v in per_book.items() if len(v) >= n]
             if not cands:
                 continue
             top = max(cands, key=lambda c: c["chance"])
             shown = top
+            if n == 2:
+                two = top["chance"]
             if top["chance"] >= rp["min_chance"]:
                 pick = top
                 break
@@ -127,7 +129,7 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
         if pick is None:
             if shown is None:
                 why = "; ".join(f"{names.get(b, b)}: {len(v)} match{'es' if len(v) != 1 else ''} with a listed set of this shape" for b, v in per_book.items())
-                notes.append(f"Slip {slot} ({SHAPES[slot]}): not issued. It needs {rp['min_matches']} matches at one book ({why})."
+                notes.append(f"Slip {slot} ({SHAPES[slot]}): not issued. It needs {rp['min_matches']} match{'es' if rp['min_matches'] != 1 else ''} at one book ({why})."
                              + (" The feed has double chance from bet365 only, and bet365's goal lines here are whole or quarter lines (2.75, 3.25, 4.25), "
                                 "which settle as split or returned bets and are not rated as a single hit." if slot == 3 else ""))
             else:
@@ -153,5 +155,12 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
                                   f"{cfg['props']['floor']['default']:.0%} leg floor. The price is the legs' listed prices multiplied; a book prices legs "
                                   f"from one match together and will show a different price."
                                   + (" A scorer leg is void if he does not start." if any(l["market"] == "goals" for l in legs) else "")
+                                  + ((" It is one match: a same-game slip. " + (f"The likeliest two-match set comes to {two:.1%}, under the {rp['min_chance']:.0%} bar."
+                                                                             if two is not None else "No second match has a listed set of this shape."))
+                                     if len(pick["parts"]) == 1 and not spread else "")
                                   + (f" Left out, no listed set of this shape: {'; '.join(left)}." if left else "")})
+    for p in out:
+        weak = [l["label"] for l in p["legs"] if l.get("mark") == "weak"]
+        if weak:
+            p["how_chosen"] += f" Relaxed on request: {', '.join(weak)} {'is' if len(weak) == 1 else 'are'} marked a weak matchup, which the slate's own slips leave off."
     return out, notes

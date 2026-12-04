@@ -60,9 +60,23 @@ def test_under_the_bar_is_not_issued_and_says_its_chance():
     assert any(n.startswith("Slip 2") and "36.0%" in n and "not issued" in n for n in notes)
 
 
-def test_one_match_is_not_a_parlay():
+def test_min_matches_two_needs_two():
     slips, notes = rp.build([game("A v B")], CFG)
     assert slips == [] and len(notes) == 4
+
+
+def test_down_to_one_match_says_so_with_the_two_match_chance():
+    cfg = {**CFG, "slips": {**CFG["slips"], "request_parlays": {"slots": [2], "min_matches": 1, "max_matches": 4, "min_chance": 0.5}}}
+    slips, notes = rp.build([game("A v B"), game("C v D")], cfg)
+    assert len(slips) == 1 and len(slips[0]["matches"]) == 1 and abs(slips[0]["chance"] - 0.6) < 1e-9
+    assert "one match" in slips[0]["how_chosen"] and "36.0%" in slips[0]["how_chosen"]
+
+
+def test_a_weak_leg_on_a_request_slip_is_named():
+    g1, g2 = game("A v B"), game("C v D")
+    g1["pool"][0]["mark"] = "weak"
+    slips, _ = rp.build([g1, g2], {**CFG, "slips": {**CFG["slips"], "request_parlays": {"slots": [4], "min_matches": 1, "max_matches": 4, "min_chance": 0.05}}})
+    assert "weak matchup" in slips[0]["how_chosen"]
 
 
 def test_slip_one_spreads_its_parts_when_every_match_cannot_clear_the_bar():
