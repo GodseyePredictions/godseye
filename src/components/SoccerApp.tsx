@@ -1,15 +1,21 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 import { Logo } from "@/components/Logo";
 import { Slip, american, pct } from "@/components/Slip";
 import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
 import { splitView, tierSlips } from "@/lib/gameTabs";
-import raw from "../../model/soccer/output/soccer_site.json";
+import { dayInView, dayLabel, leagueList, roundDays } from "@/lib/soccerDays";
+import site from "../../model/soccer/output/soccer_site.json";
+import round from "../../model/soccer/output/soccer_round.json";
 
-/* The soccer side of the console (owner, 2 December 2026: Premier League and La Liga, a test build). It follows the NHL
-   console's layout and reads the slate written by `python3 -m soccer.run_daily` (model/soccer/output/soccer_site.json).
-   Every ticket is shown as a set slip. Soccer picks come only from the soccer engine. */
+/* The soccer side of the console (owner, 2 December 2026: a test build). It follows the NHL console's layout and reads
+   the slates written by `python3 -m soccer.run_daily`. Every ticket is shown as a set slip. Soccer picks come only from
+   the soccer engine.
+
+   A league round runs over several days (4 December 2026). The engine writes one slate for each day of the round
+   (model/soccer/output/soccer_round.json, "days") and the page shows one day at a time, with a tab for each day.
+   When no round is written, the page shows the single day's slate (model/soccer/output/soccer_site.json). */
 
 type Leg = { label: string; market: string; team?: string | null; prob: number; price: number | null; book?: string | null; matchup?: string | null; why?: string[] };
 type Ticket = { id: string; kind: string; title: string; chance: number; miss?: number; book_price: number | null; book?: string | null; lift?: number | null; legs: Leg[] };
@@ -25,9 +31,19 @@ type Game = {
 type Multi = Ticket & { games?: string[]; how_chosen?: string | null };
 type Slate = { date: string; made_at: string; status: string; early?: boolean; sims?: number; notes?: string[]; games: Game[]; multi?: Multi[]; skipped?: string[] };
 
-const slate = raw as unknown as Slate;
-const games = slate.games.map((g) => ({ ...g, id: String(g.id), tickets: g.tickets ?? [], notes: g.notes ?? [] }));
-type G = (typeof games)[number];
+const days = roundDays(round as unknown as { days?: Slate[] }, site as unknown as Slate).map((s) => ({
+  ...s,
+  games: s.games.map((g) => ({ ...g, id: String(g.id), tickets: g.tickets ?? [], notes: g.notes ?? [] })),
+}));
+type Day = (typeof days)[number];
+type G = Day["games"][number];
+/** A round of more than one day has day tabs, and every link inside the page then carries its day. */
+const MANY = days.length > 1;
+const dayPart = (d: Day) => (MANY ? `.${d.date}` : "");
+const slipCount = (d: Day) => d.games.reduce((n, g) => n + g.tickets.length, 0);
+/** The day in view. Every panel below reads its slate and matches from here. */
+const DayInView = createContext<Day>(days[0]);
+const useDay = () => useContext(DayInView);
 const TABS = ["home", "sgp", "ml", "model"] as const;
 type Tab = (typeof TABS)[number];
 
@@ -36,6 +52,11 @@ function subscribeHash(cb: () => void) {
   return () => window.removeEventListener("hashchange", cb);
 }
 const readHash = () => window.location.hash.slice(1);
+/* The time the page was opened, read once. The server's copy of the page has no clock (0), so it opens on the round's
+   first day and the reader's browser then moves to the first day with a match still to kick off. */
+let opened: number | null = null;
+const readOpened = () => (opened ??= Date.now());
+const never = () => () => {};
 const kickOff = (iso: string) =>
   new Date(iso).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
 const builtAt = (iso: string) =>
@@ -43,6 +64,7 @@ const builtAt = (iso: string) =>
 const BOOKS: Record<string, string> = { draftkings: "DraftKings", bet365: "bet365", fanduel: "FanDuel" };
 const bookName = (b: string | null | undefined) => (b ? BOOKS[b.toLowerCase()] ?? b : "book");
 const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
+const matches = (n: number) => `${n} ${n === 1 ? "match" : "matches"}`;
 const tiersOf = (g: G) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4"], ["sgp6"], ["ml", "dc", "atg"]);
 /** The engine writes a slip's price as the legs' decimal prices multiplied; slips show American prices. */
 const slipPrice = (d: number | null | undefined) => (d == null || d <= 1 ? null : d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)));
@@ -135,7 +157,7 @@ function ScorerReads({ g }: { g: G }) {
   );
 }
 
-function GamePanel({ g, base, tabs }: { g: G; base: string; tabs: GameTab[] }) {
+function GamePanel({ g, base, cardAt, tabs }: { g: G; base: string; cardAt: string; tabs: GameTab[] }) {
   const { core, next, rest } = tiersOf(g);
   return (
     <section className="panel">
@@ -166,12 +188,13 @@ function GamePanel({ g, base, tabs }: { g: G; base: string; tabs: GameTab[] }) {
         <p className="sub" style={{ marginTop: 12 }}>No slip: not enough legs passed the gates.</p>
       )}
       <ScorerReads g={g} />
-      <GameStep base={base} current={g.id} games={tabs} />
+      <GameStep base={base} core={cardAt} current={g.id} games={tabs} />
     </section>
   );
 }
 
 function CoreCard() {
+  const { games } = useDay();
   const cores = games.map((g) => ({ g, t: tiersOf(g).core }));
   const none = cores.filter((c) => !c.t).map((c) => c.g.label);
   return (
@@ -193,7 +216,7 @@ function CoreCard() {
 }
 
 function MultiSlips() {
-  const multi = slate.multi ?? [];
+  const multi = useDay().multi ?? [];
   if (!multi.length) return null;
   return (
     <section className="panel">
@@ -231,7 +254,10 @@ function MultiSlips() {
 }
 
 function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
+  const day = useDay();
+  const { games } = day;
   const base = `${prefix}sgp`;
+  const cardAt = `${base}${dayPart(day)}`;
   const open = games.find((g) => g.id === game) ?? null;
   const tabs: GameTab[] = games.map((g) => ({ id: g.id, label: g.label, sub: `${g.started ? "kicked off" : kickOff(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
   return (
@@ -243,16 +269,16 @@ function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
             <p className="sub">Each match has its own tab. The core card comes first: one slip per match.</p>
           </div>
         </div>
-        <GameTabs base={base} current={open ? open.id : null} coreSub={`${slips(games.filter((g) => tiersOf(g).core).length)} · one per match`} games={tabs} />
+        <GameTabs base={base} core={cardAt} current={open ? open.id : null} coreSub={`${slips(games.filter((g) => tiersOf(g).core).length)} · one per match`} games={tabs} />
       </section>
-      {open ? <GamePanel g={open} base={base} tabs={tabs} key={open.id} /> : <CoreCard />}
+      {open ? <GamePanel g={open} base={base} cardAt={cardAt} tabs={tabs} key={open.id} /> : <CoreCard />}
       {!open && <MultiSlips />}
     </>
   );
 }
 
 function ReadBoard({ title, sub, pick, empty }: { title: string; sub: string; pick: (g: G) => Read | null | undefined; empty: string }) {
-  const rows = games.filter((g) => pick(g));
+  const rows = useDay().games.filter((g) => pick(g));
   return (
     <section className="panel">
       <div className="section-head">
@@ -289,7 +315,7 @@ function ReadBoard({ title, sub, pick, empty }: { title: string; sub: string; pi
 }
 
 function LinesTab() {
-  const picks = games.flatMap((g) => g.tickets.filter((t) => t.kind === "ml" || t.kind === "dc").map((t) => ({ g, t })));
+  const picks = useDay().games.flatMap((g) => g.tickets.filter((t) => t.kind === "ml" || t.kind === "dc").map((t) => ({ g, t })));
   return (
     <>
       <section className="panel">
@@ -312,13 +338,16 @@ function LinesTab() {
 }
 
 function HomeTab({ prefix }: { prefix: string }) {
+  const slate = useDay();
+  const { games } = slate;
+  const leagues = leagueList(games);
   return (
     <>
       <section className="panel">
         <div className="section-head">
           <div>
-            <h2>Soccer: Premier League and La Liga</h2>
-            <p className="sub">Test build. {games.length} {games.length === 1 ? "match" : "matches"} · {slips(games.reduce((n, g) => n + g.tickets.length, 0))} · built {builtAt(slate.made_at)}</p>
+            <h2>{leagues ? `Soccer: ${leagues}` : "Soccer"}</h2>
+            <p className="sub">Test build. {MANY ? `${dayLabel(slate.date)} · ` : ""}{matches(games.length)} · {slips(slipCount(slate))} · built {builtAt(slate.made_at)}</p>
           </div>
         </div>
         <p className="sub">{TEST} Bet smarter, survive the variance.</p>
@@ -352,6 +381,7 @@ function HomeTab({ prefix }: { prefix: string }) {
 }
 
 function ModelTab() {
+  const slate = useDay();
   return (
     <section className="panel">
       <div className="section-head"><div><h2>Model &amp; rules</h2></div></div>
@@ -359,7 +389,7 @@ function ModelTab() {
         <li>Every pick comes from the soccer algorithm alone: its own simulated matches, built from each club&apos;s and each player&apos;s numbers this season.</li>
         <li>Odds never make a pick. A price only confirms a book lists the leg and says what the slip pays.</li>
         <li>Each player leg is marked strong, neutral or weak from what tonight&apos;s opponent concedes. Weak legs stay off.</li>
-        <li>Markets: match result, double chance, shots on target, anytime goal scorer.</li>
+        <li>Markets: match result, double chance, shots, shots on target, anytime goal scorer.</li>
         <li>No slip the algorithm gives under 5% is issued.</li>
         {(slate.notes ?? []).map((n) => <li key={n}>{n}</li>)}
       </ul>
@@ -367,10 +397,35 @@ function ModelTab() {
   );
 }
 
+/** One tab for each day of the round. A day's tab keeps the reader on the view they are on. */
+function DayTabs({ base, current }: { base: string; current: string }) {
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>This round, day by day</h2>
+          <p className="sub">Each day has its own slate. The page opens on the first day with a match still to kick off.</p>
+        </div>
+      </div>
+      <nav className="gtabs" aria-label="Days">
+        {days.map((d) => (
+          <a className="gchip" href={`#${base}.${d.date}`} aria-current={d.date === current ? "page" : undefined} key={d.date}>
+            <b>{dayLabel(d.date)}</b>
+            <small>{matches(d.games.length)} · {slipCount(d) ? slips(slipCount(d)) : "no slip"}</small>
+          </a>
+        ))}
+      </nav>
+    </section>
+  );
+}
+
 export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
   const rawHash = useSyncExternalStore(subscribeHash, readHash, () => "");
+  const now = useSyncExternalStore(never, readOpened, () => 0);
   const hash = rawHash.startsWith(prefix) ? rawHash.slice(prefix.length) : "";
-  const { view, game } = splitView(hash);
+  const { view, game: token } = splitView(hash);
+  const { day: slate, game } = dayInView(days, token, now);
+  const { games } = slate;
   const tab: Tab = (TABS as readonly string[]).includes(view) ? (view as Tab) : "home";
   const nav: [Tab, string, string][] = [
     ["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
@@ -383,7 +438,7 @@ export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
       <header className="mast">
         <div className="brand">
           <Logo />
-          <p id="meta">Soccer · {games.length} matches · built {builtAt(slate.made_at)}</p>
+          <p id="meta">Soccer · {MANY ? `${dayLabel(slate.date)} · ` : ""}{matches(games.length)} · built {builtAt(slate.made_at)}</p>
         </div>
         <div className="topright">
           <nav className="sports" aria-label="Sport">
@@ -402,18 +457,21 @@ export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
       <div className="layout">
         <nav className="tabs" aria-label="Views">
           {nav.map(([id, label, d]) => (
-            <a href={`#${prefix}${id}`} aria-current={tab === id ? "page" : "false"} key={id}>
+            <a href={`#${prefix}${id}${dayPart(slate)}`} aria-current={tab === id ? "page" : "false"} key={id}>
               <Icon d={d} />
               {label}
             </a>
           ))}
         </nav>
-        <div style={{ minWidth: 0 }}>
-          {tab === "home" && <HomeTab prefix={prefix} />}
-          {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
-          {tab === "ml" && <LinesTab />}
-          {tab === "model" && <ModelTab />}
-        </div>
+        <DayInView.Provider value={slate}>
+          <div style={{ minWidth: 0 }}>
+            {MANY && tab !== "model" && <DayTabs base={`${prefix}${tab}`} current={slate.date} />}
+            {tab === "home" && <HomeTab prefix={prefix} />}
+            {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
+            {tab === "ml" && <LinesTab />}
+            {tab === "model" && <ModelTab />}
+          </div>
+        </DayInView.Provider>
       </div>
       <footer className="foot">
         For adults of legal betting age in their province. Model output is information, not a promise: most bettors lose over time. If
