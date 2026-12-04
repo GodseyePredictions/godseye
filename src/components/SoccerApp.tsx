@@ -46,7 +46,8 @@ type G = Day["games"][number];
 /** A round of more than one day has day tabs, and every link inside the page then carries its day. */
 const MANY = days.length > 1;
 const dayPart = (d: Day) => (MANY ? `.${d.date}` : "");
-const slipCount = (d: Day) => d.games.reduce((n, g) => n + g.tickets.length, 0);
+/** Every slip issued for the day: each match's own, the day's parlays and its multi-match slips. */
+const slipCount = (d: Day) => d.games.reduce((n, g) => n + g.tickets.length, 0) + (d.parlays ?? []).length + (d.multi ?? []).length;
 /** The day in view. Every panel below reads its slate and matches from here. */
 const DayInView = createContext<Day>(days[0]);
 const useDay = () => useContext(DayInView);
@@ -232,7 +233,8 @@ function CrossSlip({ t, badge }: { t: Multi; badge?: string }) {
   // Early while any match it draws from is still waiting for its line-ups.
   const early = from.size ? day.games.some((g) => from.has(g.label) && g.early) : !!day.early;
   // Two legs in one match: a book prices those together, so what it pays is not the legs' prices multiplied.
-  const sameMatch = new Set(legGames).size < legGames.length;
+  // A slip whose legs do not name their match shares one when it has more legs than matches.
+  const sameMatch = legGames.length ? new Set(legGames).size < legGames.length : from.size > 0 && t.legs.length > from.size;
   const price = slipPrice(t.book_price);
   return (
     <Slip
