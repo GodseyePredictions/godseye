@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-04T02:33:04+00:00",
+ "made_at": "2026-12-04T04:44:38+00:00",
  "slips": [
   {
    "id": "2026-12-03-cross-sgp-nba-nhl",
@@ -4237,12 +4237,18 @@
   }
  ],
  "notes": [
-  "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and only NBA has one that has not started.",
+  "No cross-sport multi-SGP: it needs a core slip in at least 2 sports that have not started, and no sport has one.",
+  "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and no sport has one that has not started.",
   "No NBA parlay at +100 to +160: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +180 to +250: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +300 to +500: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +600 to +1000: no set of tonight's NBA slips and lines from different games lands there.",
-  "No NBA parlay at +1200 and longer: no set of tonight's NBA slips and lines from different games lands there."
+  "No NBA parlay at +1200 and longer: no set of tonight's NBA slips and lines from different games lands there.",
+  "No NHL parlay at +100 to +160: no set of tonight's NHL slips and lines from different games lands there.",
+  "No NHL parlay at +180 to +250: no set of tonight's NHL slips and lines from different games lands there.",
+  "No NHL parlay at +300 to +500: no set of tonight's NHL slips and lines from different games lands there.",
+  "No NHL parlay at +600 to +1000: no set of tonight's NHL slips and lines from different games lands there.",
+  "No NHL parlay at +1200 and longer: no set of tonight's NHL slips and lines from different games lands there."
  ],
  "algo": {
   "NBA": {
@@ -4304,11 +4310,9 @@
     {
      "key": "all",
      "title": "All games",
-     "games": [
-      "UTAH @ POR"
-     ],
+     "games": [],
      "notes": [
-      "No new all games picks: a cross-game pick needs two games that have not started, and all games has 1."
+      "No new all games picks: a cross-game pick needs two games that have not started, and all games has 0."
      ]
     },
     {
@@ -4322,16 +4326,14 @@
     {
      "key": "late",
      "title": "Later games",
-     "games": [
-      "UTAH @ POR"
-     ],
+     "games": [],
      "notes": [
-      "No new later games picks: a cross-game pick needs two games that have not started, and later games has 1."
+      "No new later games picks: a cross-game pick needs two games that have not started, and later games has 0."
      ]
     }
    ],
    "lines_notes": [
-    "No new NBA moneyline & spread parlay: it needs a line that clears the NBA bar (75%) in two games, and only POR moneyline (84%) does."
+    "No new NBA moneyline & spread parlay: it needs a line that clears the NBA bar (75%) in two games, and none does."
    ]
   },
   "NHL": {
@@ -4454,13 +4456,9 @@
     {
      "key": "all",
      "title": "All games",
-     "games": [
-      "DAL @ SEA",
-      "MIN @ LAK",
-      "UTA @ VGK"
-     ],
+     "games": [],
      "notes": [
-      "No +450 to +599 pick: no set of tonight's NHL slips and lines from different games lands there."
+      "No new all games picks: a cross-game pick needs two games that have not started, and all games has 0."
      ]
     },
     {
@@ -4474,13 +4472,9 @@
     {
      "key": "late",
      "title": "Later games",
-     "games": [
-      "DAL @ SEA",
-      "MIN @ LAK",
-      "UTA @ VGK"
-     ],
+     "games": [],
      "notes": [
-      "No +450 to +599 pick: no set of tonight's NHL slips and lines from different games lands there."
+      "No new later games picks: a cross-game pick needs two games that have not started, and later games has 0."
      ]
     }
    ],
@@ -4490,11 +4484,11 @@
   }
  },
  "cross_lines_notes": [
-  "No NBA + NHL moneyline & spread parlay: it needs a line that clears the bar in each sport, and no NHL line does tonight."
+  "No NBA + NHL moneyline & spread parlay: it needs a line that clears the bar in each sport, and no NBA or NHL line does tonight."
  ],
  "ladder": {
   "date": "2026-12-03",
-  "made_at": "2026-12-04T02:33:04+00:00",
+  "made_at": "2026-12-04T04:44:38+00:00",
   "plan": {
    "start": 100,
    "goal": 50000,
@@ -4604,198 +4598,8 @@
    },
    {
     "sport": "NHL",
-    "games": [
-     "DAL @ SEA",
-     "MIN @ LAK",
-     "UTA @ VGK"
-    ],
+    "games": [],
     "options": [
-     {
-      "id": "2026-12-03-ladder-nhl-3",
-      "sport": "NHL",
-      "date": "2026-12-03",
-      "slot": 3,
-      "pick": true,
-      "kind": "parlay",
-      "title": "4-leg parlay across 4 games",
-      "chance": 0.45067,
-      "miss": 0.54933,
-      "price": 102,
-      "priced": true,
-      "exact": true,
-      "book": "DraftKings",
-      "start_utc": "2026-12-04T01:00:00+00:00",
-      "games": [
-       "BUF @ CGY",
-       "CHI @ NSH",
-       "WSH @ EDM",
-       "UTA @ VGK"
-      ],
-      "early": true,
-      "note": "Legs from 4 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
-      "parts": [],
-      "made_at": "2026-12-04T00:43:02+00:00",
-      "legs": [
-       {
-        "label": "Aliaksei Protas 1+ shots on goal",
-        "p": 0.8409,
-        "price": -600.0,
-        "book": "DraftKings",
-        "game": "WSH @ EDM",
-        "start_utc": "2026-12-04T01:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.01 shots on goal in 16.9 minutes: 15.0 even strength, 0.0 power play, 1.8 penalty kill (line 1)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
-         "His rates per 60 minutes: 7.0 at even strength, 9.9 on the power play, 5.1 shorthanded (25 games this season, shrunk toward his position's rate)"
-        ],
-        "early": false
-       },
-       {
-        "label": "Matvei Gridin 1+ shots on goal",
-        "p": 0.8274,
-        "price": -600.0,
-        "book": "DraftKings",
-        "game": "BUF @ CGY",
-        "start_utc": "2026-12-04T01:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 1.95 shots on goal in 15.6 minutes: 13.0 even strength, 2.5 power play, PP1, 0.0 penalty kill (line 3)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-         "His rates per 60 minutes: 6.3 at even strength, 10.1 on the power play, 3.5 shorthanded (29 games this season, shrunk toward his position's rate)"
-        ],
-        "early": false
-       },
-       {
-        "label": "Tyler Bertuzzi 1+ shots on goal",
-        "p": 0.8316,
-        "price": -500.0,
-        "book": "DraftKings",
-        "game": "CHI @ NSH",
-        "start_utc": "2026-12-04T01:00:00+00:00",
-        "mark": "neutral",
-        "from": "6-leg slip",
-        "why": [
-         "Projected 1.92 shots on goal in 16.8 minutes: 14.7 even strength, 2.0 power play, PP1, 0.1 penalty kill (line 1)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
-         "His rates per 60 minutes: 5.3 at even strength, 11.4 on the power play, 3.5 shorthanded (24 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       },
-       {
-        "label": "Rasmus Andersson 1+ shots on goal",
-        "p": 0.7789,
-        "price": -425.0,
-        "book": "DraftKings",
-        "game": "UTA @ VGK",
-        "start_utc": "2026-12-04T03:00:00+00:00",
-        "mark": "neutral",
-        "from": "6-leg slip",
-        "why": [
-         "Projected 1.71 shots on goal in 19.8 minutes: 17.8 even strength, 0.9 power play, PP2, 1.1 penalty kill (pair 2)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
-         "His rates per 60 minutes: 4.9 at even strength, 10.6 on the power play, 2.4 shorthanded (29 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       }
-      ],
-      "locked": true
-     },
-     {
-      "id": "2026-12-03-ladder-nhl-4",
-      "sport": "NHL",
-      "date": "2026-12-03",
-      "slot": 4,
-      "pick": false,
-      "kind": "parlay",
-      "title": "4-leg parlay across 4 games",
-      "chance": 0.4454,
-      "miss": 0.5546,
-      "price": 103,
-      "priced": true,
-      "exact": true,
-      "book": "DraftKings",
-      "start_utc": "2026-12-04T01:00:00+00:00",
-      "games": [
-       "BUF @ CGY",
-       "CHI @ NSH",
-       "DAL @ SEA",
-       "UTA @ VGK"
-      ],
-      "early": true,
-      "note": "Legs from 4 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
-      "parts": [],
-      "made_at": "2026-12-04T00:43:02+00:00",
-      "legs": [
-       {
-        "label": "Mikael Backlund 1+ shots on goal",
-        "p": 0.912,
-        "price": -1000.0,
-        "book": "DraftKings",
-        "game": "BUF @ CGY",
-        "start_utc": "2026-12-04T01:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.77 shots on goal in 20.5 minutes: 16.5 even strength, 1.4 power play, PP2, 2.6 penalty kill (line 1)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-         "His rates per 60 minutes: 7.5 at even strength, 10.1 on the power play, 5.3 shorthanded (27 games this season, shrunk toward his position's rate)"
-        ],
-        "early": false
-       },
-       {
-        "label": "Roman Kantserov 1+ shots on goal",
-        "p": 0.8565,
-        "price": -650.0,
-        "book": "DraftKings",
-        "game": "CHI @ NSH",
-        "start_utc": "2026-12-04T01:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.07 shots on goal in 17.8 minutes: 14.7 even strength, 3.0 power play, PP1, 0.0 penalty kill (line 1)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
-         "His rates per 60 minutes: 5.6 at even strength, 8.6 on the power play, 3.4 shorthanded (28 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       },
-       {
-        "label": "Jason Robertson 1+ points",
-        "p": 0.6669,
-        "price": -260.0,
-        "book": "DraftKings",
-        "game": "DAL @ SEA",
-        "start_utc": "2026-12-04T03:00:00+00:00",
-        "mark": "strong",
-        "from": "Points & assists quadruple",
-        "why": [
-         "Projected 1.09 points in 19.6 minutes: 16.5 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
-         "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
-         "DAL expected goals 3.10 before empty net and overtime (0.91 of it on the power play), against Nikke Kokko (too few starts to rate, priced as league average)"
-        ],
-        "early": true
-       },
-       {
-        "label": "Vincent Trocheck 1+ shots on goal",
-        "p": 0.855,
-        "price": -650.0,
-        "book": "DraftKings",
-        "game": "UTA @ VGK",
-        "start_utc": "2026-12-04T03:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.08 shots on goal in 20.3 minutes: 16.0 even strength, 2.8 power play, PP1, 1.5 penalty kill (line 1)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
-         "His rates per 60 minutes: 5.4 at even strength, 11.6 on the power play, 3.6 shorthanded (30 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       }
-      ],
-      "locked": true
-     },
      {
       "id": "2026-12-03-ladder-nhl-5",
       "sport": "NHL",
@@ -4835,7 +4639,8 @@
         ],
         "early": true
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "id": "2026-12-03-ladder-nhl-6",
@@ -4876,55 +4681,18 @@
         ],
         "early": true
        }
-      ]
+      ],
+      "locked": true
      }
     ],
-    "next": [
-     {
-      "title": "Victor Olofsson anytime goal scorer",
-      "chance": 0.3345,
-      "price": 195,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Victor Olofsson anytime goal scorer"
-      ],
-      "book": "DraftKings"
-     },
-     {
-      "title": "Jack Eichel anytime goal scorer",
-      "chance": 0.3224,
-      "price": 140,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Jack Eichel anytime goal scorer"
-      ],
-      "book": "DraftKings"
-     },
-     {
-      "title": "Matt Boldy anytime goal scorer",
-      "chance": 0.3047,
-      "price": 155,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Matt Boldy anytime goal scorer"
-      ],
-      "book": "DraftKings"
-     }
-    ],
+    "next": [],
     "notes": [
-     "Tonight's earlier NHL options locked when their first game started. These are the next from the games still to start, sharing no player with a locked option.",
-     "NHL slips are test slips: the NHL engine has not yet been checked against closing prices. Weigh that before putting a rung on one.",
-     "Built on the NHL early card: goalies and lines were not all confirmed. These options are rebuilt after they are, until the first game starts."
+     "NHL slips are test slips: the NHL engine has not yet been checked against closing prices. Weigh that before putting a rung on one."
     ]
    },
    {
     "sport": "NBA",
-    "games": [
-     "UTAH @ POR"
-    ],
+    "games": [],
     "options": [
      {
       "id": "2026-12-03-ladder-nba-2",
@@ -5306,9 +5074,7 @@
      }
     ],
     "next": [],
-    "notes": [
-     "No new NBA option from the games still to start: no single, parlay across different games or join of its slips lands in the +100 to +200 range."
-    ]
+    "notes": []
    }
   ]
  }
