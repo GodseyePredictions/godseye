@@ -228,11 +228,10 @@ CONFIG = {
     "kelly_fraction": 0.25, "kelly_cap": 0.03,
     "sgp_candidate_pool": 14,
     # range limit (owner via the master session, 4 December: "minimum +100 odds"). Every slip issued pays at least this at its
-    # listed price (leg prices multiplied, one book): +100 for a single or one leg a game, +150 with two or more legs from one
-    # game. The price only limits the range: each slip is still the highest-chance combination its rules allow among those
+    # listed price (leg prices multiplied, one book): +100 for every slip, same-game slips included. The price only limits the range: each slip is still the highest-chance combination its rules allow among those
     # that reach it. None turns the limit off.
     "slip_min_price": 100,
-    "slip_min_price_same_game": 150,
+    "slip_min_price_same_game": 100,     # owner, 4 December: "+100 for SGPs please" (was 150)
     "sgp_candidate_pool_min_price": 22,      # legs searched (by chance) when the limit is on, so a slip can reach it
     # With no book prices loaded, publish model-only tickets on standard milestone thresholds, clearly labelled
     # "rung and price not checked at the book". They cannot be marked as placed. Set False to print "no bet" instead.
