@@ -34580,7 +34580,9 @@
       "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Roope Hintz 1+ points",
@@ -34612,7 +34614,9 @@
       "Listed at draftkings at -165 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Pavel Dorofeyev 1+ points",
@@ -34644,7 +34648,9 @@
       "Listed at draftkings at -155 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ NYR",
-     "game_id": 2026020451
+     "game_id": 2026020451,
+     "actual": null,
+     "result": "void"
     },
     {
      "label": "Frank Nazar 2+ shots on goal",
@@ -34678,7 +34684,9 @@
       "Listed at draftkings at -245 for this rung; the price is not an input to the pick"
      ],
      "game": "CHI @ NSH",
-     "game_id": 2026020454
+     "game_id": 2026020454,
+     "actual": 1,
+     "result": "lost"
     },
     {
      "label": "Shane Pinto 2+ shots on goal",
@@ -34712,7 +34720,9 @@
       "Listed at draftkings at -190 for this rung; the price is not an input to the pick"
      ],
      "game": "NJD @ OTT",
-     "game_id": 2026020449
+     "game_id": 2026020449,
+     "actual": 2,
+     "result": "won"
     },
     {
      "label": "Dylan Cozens 2+ shots on goal",
@@ -34746,7 +34756,9 @@
       "Listed at draftkings at -255 for this rung; the price is not an input to the pick"
      ],
      "game": "NJD @ OTT",
-     "game_id": 2026020449
+     "game_id": 2026020449,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Artturi Lehkonen 2+ shots on goal",
@@ -34780,7 +34792,9 @@
       "Listed at draftkings at -210 for this rung; the price is not an input to the pick"
      ],
      "game": "COL @ DET",
-     "game_id": 2026020450
+     "game_id": 2026020450,
+     "actual": 2,
+     "result": "won"
     },
     {
      "label": "COL moneyline",
@@ -34809,7 +34823,9 @@
       "Listed at fanduel at -138 for this rung; the price is not an input to the pick"
      ],
      "game": "COL @ DET",
-     "game_id": 2026020450
+     "game_id": 2026020450,
+     "actual": "COL 4, DET 0",
+     "result": "won"
     },
     {
      "label": "Matthew Tkachuk 2+ shots on goal",
@@ -34842,7 +34858,9 @@
       "Listed at draftkings at -330 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ TOR",
-     "game_id": 2026020448
+     "game_id": 2026020448,
+     "actual": 2,
+     "result": "won"
     },
     {
      "label": "Jack Quinn 1+ points",
@@ -34874,7 +34892,9 @@
       "Listed at draftkings at -190 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ CGY",
-     "game_id": 2026020455
+     "game_id": 2026020455,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.006,
@@ -34921,8 +34941,85 @@
    "start_utc": "2026-12-04T00:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 5,
+   "legs_counted": 9,
+   "final": "DAL 3, SEA 4 (REG); SJS 3, NYR 10 (REG); CHI 0, NSH 6 (REG); NJD 5, OTT 1 (REG); COL 4, DET 0 (REG); FLA 2, TOR 1 (REG); BUF 4, CGY 0 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "NYR",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SJS",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "CHI",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "NSH",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "NJD",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "OTT",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "COL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "DET",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "FLA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "TOR",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "BUF",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "CGY",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "multi2",
@@ -36794,7 +36891,9 @@
       "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ EDM",
-     "game_id": 2026020456
+     "game_id": 2026020456,
+     "actual": 3,
+     "result": "won"
     },
     {
      "label": "Jack Eichel 1+ points",
@@ -36826,7 +36925,9 @@
       "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Jack Hughes 1+ points",
@@ -36858,7 +36959,9 @@
       "Listed at draftkings at -215 for this rung; the price is not an input to the pick"
      ],
      "game": "NJD @ OTT",
-     "game_id": 2026020449
+     "game_id": 2026020449,
+     "actual": 2,
+     "result": "won"
     },
     {
      "label": "Jason Robertson 1+ points",
@@ -36890,7 +36993,9 @@
       "Listed at draftkings at -260 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 2,
+     "result": "won"
     }
    ],
    "chance": 0.22543,
@@ -36926,8 +37031,55 @@
    "start_utc": "2026-12-04T00:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "won",
+   "legs_won": 4,
+   "legs_counted": 4,
+   "final": "WSH 2, EDM 4 (REG); UTA 1, VGK 6 (REG); NJD 5, OTT 1 (REG); DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "NJD",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "OTT",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "EDM",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "WSH",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "sc1-8476459",
@@ -41185,7 +41337,9 @@
       "Listed at draftkings at -110 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ EDM",
-     "game_id": 2026020456
+     "game_id": 2026020456,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Tomas Hertl anytime goal scorer",
@@ -41219,7 +41373,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Jason Robertson anytime goal scorer",
@@ -41253,7 +41409,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     }
    ],
    "chance": 0.05829,
@@ -41287,8 +41445,45 @@
    "start_utc": "2026-12-04T01:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 2,
+   "legs_counted": 3,
+   "final": "WSH 2, EDM 4 (REG); UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "EDM",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "WSH",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "sc3-8476881-8477934-8482740",
@@ -41326,7 +41521,9 @@
       "Listed at draftkings at -110 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ EDM",
-     "game_id": 2026020456
+     "game_id": 2026020456,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Tomas Hertl anytime goal scorer",
@@ -41360,7 +41557,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Wyatt Johnston anytime goal scorer",
@@ -41394,7 +41593,9 @@
       "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.0568,
@@ -41428,8 +41629,45 @@
    "start_utc": "2026-12-04T01:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 1,
+   "legs_counted": 3,
+   "final": "WSH 2, EDM 4 (REG); UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "EDM",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "WSH",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "sc3-8477934-8478402-8479420",
@@ -41635,7 +41873,9 @@
       "Listed at draftkings at -110 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ EDM",
-     "game_id": 2026020456
+     "game_id": 2026020456,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Connor McDavid anytime goal scorer",
@@ -41669,7 +41909,9 @@
       "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ EDM",
-     "game_id": 2026020456
+     "game_id": 2026020456,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Tomas Hertl anytime goal scorer",
@@ -41703,7 +41945,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Jason Robertson anytime goal scorer",
@@ -41737,7 +41981,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     }
    ],
    "chance": 0.02195,
@@ -41772,8 +42018,45 @@
    "start_utc": "2026-12-04T01:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 3,
+   "legs_counted": 4,
+   "final": "WSH 2, EDM 4 (REG); UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "EDM",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "WSH",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "sc4-8476881-8477934-8479420-8480027",
@@ -41811,7 +42094,9 @@
       "Listed at draftkings at -110 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ EDM",
-     "game_id": 2026020456
+     "game_id": 2026020456,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Tage Thompson anytime goal scorer",
@@ -41845,7 +42130,9 @@
       "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ CGY",
-     "game_id": 2026020455
+     "game_id": 2026020455,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Tomas Hertl anytime goal scorer",
@@ -41879,7 +42166,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Jason Robertson anytime goal scorer",
@@ -41913,7 +42202,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     }
    ],
    "chance": 0.02153,
@@ -41950,8 +42241,55 @@
    "start_utc": "2026-12-04T01:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 2,
+   "legs_counted": 4,
+   "final": "WSH 2, EDM 4 (REG); BUF 4, CGY 0 (REG); UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "BUF",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "CGY",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "EDM",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "WSH",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "atg",
@@ -41989,7 +42327,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Wyatt Johnston anytime goal scorer",
@@ -42023,7 +42363,9 @@
       "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.1428,
@@ -42043,8 +42385,25 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": true
+   "graded": true,
+   "early": true,
+   "result": "lost",
+   "legs_won": 1,
+   "legs_counted": 2,
+   "final": "DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    }
+   ]
   },
   {
    "kind": "sgp4",
@@ -42082,7 +42441,9 @@
       "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 3,
+     "result": "won"
     },
     {
      "label": "Matty Beniers 1+ shots on goal",
@@ -42116,7 +42477,9 @@
       "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Mackie Samoskevich 1+ shots on goal",
@@ -42150,7 +42513,9 @@
       "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Brandon Montour 1+ shots on goal",
@@ -42184,7 +42549,9 @@
       "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     }
    ],
    "chance": 0.5299,
@@ -42204,8 +42571,25 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": true
+   "graded": true,
+   "early": true,
+   "result": "won",
+   "legs_won": 4,
+   "legs_counted": 4,
+   "final": "DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    }
+   ]
   },
   {
    "kind": "sgp6",
@@ -42243,7 +42627,9 @@
       "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 3,
+     "result": "won"
     },
     {
      "label": "Matty Beniers 1+ shots on goal",
@@ -42277,7 +42663,9 @@
       "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Mackie Samoskevich 1+ shots on goal",
@@ -42311,7 +42699,9 @@
       "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Brandon Montour 1+ shots on goal",
@@ -42345,7 +42735,9 @@
       "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Miro Heiskanen 1+ shots on goal",
@@ -42379,7 +42771,9 @@
       "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Thomas Harley 1+ shots on goal",
@@ -42413,7 +42807,9 @@
       "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     }
    ],
    "chance": 0.3432,
@@ -42433,8 +42829,25 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": true
+   "graded": true,
+   "early": true,
+   "result": "lost",
+   "legs_won": 5,
+   "legs_counted": 6,
+   "final": "DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    }
+   ]
   },
   {
    "kind": "atg",
@@ -43492,7 +43905,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     }
    ],
    "chance": 0.38805,
@@ -43521,8 +43936,25 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "won",
+   "legs_won": 1,
+   "legs_counted": 1,
+   "final": "DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    }
+   ]
   },
   {
    "kind": "sc1-8482740",
@@ -43560,7 +43992,9 @@
       "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.37815,
@@ -43589,8 +44023,25 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 0,
+   "legs_counted": 1,
+   "final": "DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    }
+   ]
   },
   {
    "kind": "sc2-8476881-8478864",
@@ -43764,7 +44215,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Jason Robertson anytime goal scorer",
@@ -43798,7 +44251,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     }
    ],
    "chance": 0.15293,
@@ -43830,8 +44285,35 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 1,
+   "legs_counted": 2,
+   "final": "UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "sc2-8476881-8482740",
@@ -43869,7 +44351,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Wyatt Johnston anytime goal scorer",
@@ -43903,7 +44387,9 @@
       "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.14903,
@@ -43935,8 +44421,35 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 0,
+   "legs_counted": 2,
+   "final": "UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "sc2-8480027-8482740",
@@ -43974,7 +44487,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Wyatt Johnston anytime goal scorer",
@@ -44008,7 +44523,9 @@
       "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.1428,
@@ -44037,8 +44554,25 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 1,
+   "legs_counted": 2,
+   "final": "DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    }
+   ]
   },
   {
    "kind": "sc3-8476881-8478864-8480027",
@@ -44076,7 +44610,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Jason Robertson anytime goal scorer",
@@ -44110,7 +44646,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Kirill Kaprizov anytime goal scorer",
@@ -44144,7 +44682,9 @@
       "Listed at draftkings at +110 for this rung; the price is not an input to the pick"
      ],
      "game": "MIN @ LAK",
-     "game_id": 2026020459
+     "game_id": 2026020459,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.05221,
@@ -44179,8 +44719,45 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 1,
+   "legs_counted": 3,
+   "final": "UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG); MIN 5, LAK 3 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "LAK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "MIN",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "sc3-8476881-8478864-8482740",
@@ -44218,7 +44795,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Wyatt Johnston anytime goal scorer",
@@ -44252,7 +44831,9 @@
       "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Kirill Kaprizov anytime goal scorer",
@@ -44286,7 +44867,9 @@
       "Listed at draftkings at +110 for this rung; the price is not an input to the pick"
      ],
      "game": "MIN @ LAK",
-     "game_id": 2026020459
+     "game_id": 2026020459,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.05088,
@@ -44321,8 +44904,45 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 0,
+   "legs_counted": 3,
+   "final": "UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG); MIN 5, LAK 3 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "LAK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "MIN",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "sc3-8476881-8480027-8482740",
@@ -44360,7 +44980,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Jason Robertson anytime goal scorer",
@@ -44394,7 +45016,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Wyatt Johnston anytime goal scorer",
@@ -44428,7 +45052,9 @@
       "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.05628,
@@ -44460,8 +45086,35 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 1,
+   "legs_counted": 3,
+   "final": "UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "sc4-8476881-8478109-8480027-8482740",
@@ -44499,7 +45152,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Victor Olofsson anytime goal scorer",
@@ -44533,7 +45188,9 @@
       "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Jason Robertson anytime goal scorer",
@@ -44567,7 +45224,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Wyatt Johnston anytime goal scorer",
@@ -44601,7 +45260,9 @@
       "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.01856,
@@ -44634,8 +45295,35 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 1,
+   "legs_counted": 4,
+   "final": "UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "sc4-8476881-8478864-8480027-8482740",
@@ -44673,7 +45361,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Jason Robertson anytime goal scorer",
@@ -44707,7 +45397,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Wyatt Johnston anytime goal scorer",
@@ -44741,7 +45433,9 @@
       "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Kirill Kaprizov anytime goal scorer",
@@ -44775,7 +45469,9 @@
       "Listed at draftkings at +110 for this rung; the price is not an input to the pick"
      ],
      "game": "MIN @ LAK",
-     "game_id": 2026020459
+     "game_id": 2026020459,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.01921,
@@ -44811,8 +45507,45 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 1,
+   "legs_counted": 4,
+   "final": "UTA 1, VGK 6 (REG); DAL 3, SEA 4 (REG); MIN 5, LAK 3 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "LAK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "MIN",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   },
   {
    "kind": "scall",
@@ -44850,7 +45583,9 @@
       "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "DAL @ SEA",
-     "game_id": 2026020457
+     "game_id": 2026020457,
+     "actual": 1,
+     "result": "won"
     },
     {
      "label": "Tomas Hertl anytime goal scorer",
@@ -44884,7 +45619,9 @@
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ VGK",
-     "game_id": 2026020458
+     "game_id": 2026020458,
+     "actual": 0,
+     "result": "lost"
     },
     {
      "label": "Kirill Kaprizov anytime goal scorer",
@@ -44918,7 +45655,9 @@
       "Listed at draftkings at +110 for this rung; the price is not an input to the pick"
      ],
      "game": "MIN @ LAK",
-     "game_id": 2026020459
+     "game_id": 2026020459,
+     "actual": 0,
+     "result": "lost"
     }
    ],
    "chance": 0.05221,
@@ -44954,8 +45693,45 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "paper": false,
    "made_after_start": false,
-   "graded": false,
-   "early": false
+   "graded": true,
+   "early": false,
+   "result": "lost",
+   "legs_won": 1,
+   "legs_counted": 3,
+   "final": "DAL 3, SEA 4 (REG); UTA 1, VGK 6 (REG); MIN 5, LAK 3 (REG)",
+   "graded_at": "2026-12-04T08:31:22+00:00",
+   "goalie_check": [
+    {
+     "team": "DAL",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "SEA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "UTA",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "VGK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    },
+    {
+     "team": "LAK",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": null
+    },
+    {
+     "team": "MIN",
+     "slip_goalie_started": true,
+     "confirmed_goalie_started": true
+    }
+   ]
   }
  ]
 }
