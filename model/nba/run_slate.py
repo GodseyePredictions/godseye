@@ -248,8 +248,18 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
             if ml_ticket:
                 built["tickets"].append(ml_ticket)
             else:
+                lo = cfg.get("slip_min_price")
+                short = (ml_line["price"] is not None and ml_line["p"] >= cfg["moneyline_min_prob"] and lo is not None)
                 built["notes"].append(f"moneyline: no pick ({ml_line['side']} {ml_line['p']:.0%}"
-                                      + (", no listed price)" if ml_line["price"] is None else f", under the {cfg['moneyline_min_prob']:.0%} bar)"))
+                                      + (", no listed price)" if ml_line["price"] is None else
+                                         f", pays {ml_line['price']:+d}, under the {lo:+d} minimum today)" if short else
+                                         f", under the {cfg['moneyline_min_prob']:.0%} bar)"))
+            seen = sorted({str(l.get("price_seen_at")) for l in legs if l.get("price") is not None and l.get("price_seen_at")})
+            if seen:
+                built["notes"].append(f"Prices: {', '.join(sorted({str(l.get('book')) for l in legs if l.get('price') is not None}))} (via ESPN), pulled {seen[0]} to {seen[-1]}"
+                                      + (f"; every slip pays at least {cfg['slip_min_price']:+d} "
+                                         f"({cfg['slip_min_price_same_game']:+d} with two or more legs from one game)"
+                                         if cfg.get("slip_min_price") is not None else ""))
             band_by_game[g.game_id] = (card["matchup"], band)
             value_by_game[g.game_id] = (card["matchup"], bands.value_locks(legs, cfg))
             if cal:
@@ -375,7 +385,8 @@ def write_site_file(payload: dict) -> None:
         games.append({
             "id": g["card"]["game_id"], "home": g["home"], "away": g["away"], "tip_utc": g["tip_utc"], "preview": g["preview"],
             "card": g["card"], "notes": g["notes"], "moneyline": g.get("moneyline"), "game_lines": g.get("game_lines", []),
-            "tickets": [{"id": t["id"], "type": t["type"], "joint": t["joint"], **({"note": t["note"]} if t.get("note") else {}), "book_price": t["book_price"], "fair_price": t["fair_price"],
+            "tickets": [{"id": t["id"], "type": t["type"], "joint": t["joint"], **({"note": t["note"]} if t.get("note") else {}),
+                         **({"filled": True} if t.get("filled") else {}), "book_price": t["book_price"], "fair_price": t["fair_price"],
                          "ev": t["ev"], "price_is_estimate": t["price_is_estimate"],
                          "naive": float(np.prod([l["p"] for l in t["legs"]])),
                          "legs": [{k: l.get(k) for k in keep_leg} for l in t["legs"]]} for t in g["tickets"]],

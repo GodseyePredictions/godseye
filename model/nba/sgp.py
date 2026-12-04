@@ -271,6 +271,12 @@ def script_card(card: dict, sims, players, cfg=CONFIG) -> dict:
     return out
 
 
+def short_of_min(use: list, size: int, cfg=CONFIG) -> str:
+    """The chance and listed price of the best slip the range limit stopped, for the no-bet note."""
+    t = tk.best_ticket(use, size, {**cfg, "slip_min_price": None}) if len(use) >= size else None
+    return "" if t is None or not t.get("decimal") else f"{t['joint']:.0%} at {decimal_to_american(t['decimal']):+d}"
+
+
 def fill_cfg(step: dict, size: int, cfg=CONFIG) -> dict:
     """The config one fill step builds under: only what the step names is relaxed, everything else is the standing config."""
     c = {**cfg, "sgp_leg_floor": step["floor"], "strong_rung_prob": step["floor"],
@@ -324,8 +330,14 @@ def build_tickets(legs: list, sims, card: dict, cfg=CONFIG, require_price=True, 
         if t is None:
             n = len(pool_for.get(kind, pool))
             players_n = len({l["player_id"] for l in pool_for.get(kind, pool)})
-            out["notes"].append(f"{kind}: no bet (no combination clears the rules; {n} legs on {players_n} players cleared "
-                                f"every leg rule{' and the big-slip guards' if kind in pool_for else ''})")
+            msg = (f"{kind}: no bet (no combination clears the rules; {n} legs on {players_n} players cleared "
+                   f"every leg rule{' and the big-slip guards' if kind in pool_for else ''})")
+            if cfg.get("slip_min_price") is not None and require_price:
+                short = short_of_min(pool_for.get(kind, pool), int(kind.split("_")[1][0]), cfg)
+                if short:
+                    msg = (f"{kind}: no bet (no combination reaches the minimum price of "
+                           f"{cfg['slip_min_price_same_game']:+d}; the best that fell short: {short})")
+            out["notes"].append(msg)
             return None
         real = sgp_prices.get(kind)
         if real:

@@ -23,6 +23,10 @@ def pick(card: dict, legs: list, home_id, away_id, names: dict, cal: dict | None
     why = (f"{abbr} win {p_raw:.0%} of the engine's simulated games, by {margin:.1f} points on its own projection"
            + (f"; calibrated to {p:.0%} from graded moneyline picks" if shift else ""))
     is_pick = price is not None and p >= cfg["moneyline_min_prob"]
+    lo = cfg.get("slip_min_price")
+    if is_pick and lo is not None and to_decimal(price) < to_decimal(lo) - 1e-9:
+        is_pick = False                      # the range limit: a single that pays under the minimum is not issued
+        why += f"; not issued: it pays {int(price):+d}, under the {lo:+d} minimum today"
     line = {"side": abbr, "p": round(p, 4), "p_raw": round(p_raw, 4), "price": None if price is None else int(price),
             "book": None if leg is None else leg.get("book"), "pick": bool(is_pick), "why": why}
     if not is_pick:
