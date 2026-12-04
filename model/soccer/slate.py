@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 from common.http import FetchError
+from soccer import request_parlays
 from soccer import backtest, backtest_lineups as bl, backtest_props as bp, correlation, explain, lineups, minutes, store, tickets
 from soccer.ingest import espn
 from soccer.props import base, cards, goals, offsides, shots, sot
@@ -296,13 +297,13 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
                                                    "book_name": names.get(r.book, r.book), "label": explain.match_label(r.market, r.side, float(r.line), fx["home"], fx["away"]),
                                                    "why": "the side the simulation rates likeliest", "breakdown": [f"Expected goals: {fx['home']} {team['goals']['home']:.2f}, {fx['away']} {team['goals']['away']:.2f}.",
                                                                                                                     f"Simulated chance: {pr:.1%}.", f"Listed by {names.get(r.book, r.book)} at {float(r.price):+.0f}."]})
-        if pr < floor_of(r.market):
-            continue
         leg = {"kind": "match", "market": r.market, "side": r.side, "line": float(r.line), "p": pr, "price": float(r.price), "book": r.book,
                "book_name": names.get(r.book, r.book), "label": explain.match_label(r.market, r.side, float(r.line), fx["home"], fx["away"]), "hits": ml[key],
                "active": None, "home": fx["home"], "away": fx["away"], "lam_home": team["goals"]["home"], "lam_away": team["goals"]["away"], "why": "floor: the model's chance clears it"}
         leg["breakdown"] = explain.match_breakdown(leg)
-        game["pool"].append(leg)
+        game.setdefault("match_legs", []).append(leg | {"why": "the simulation's chance for this listed line"})   # every listed line, for slips asked for by shape
+        if pr >= floor_of(r.market):
+            game["pool"].append(leg)
     # the simulation's read of the match result and double chance, with the listed price: shown for every match
     h_goals, a_goals = sim["home"]["team_goals"], sim["away"]["team_goals"]
     game["sim"] = {"home_goals": round(float(h_goals.mean()), 2), "away_goals": round(float(a_goals.mean()), 2),
@@ -334,6 +335,11 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
             game["tickets"].append({"kind": f"sgp{size}", "title": f"{size}-leg same-game slip", **slip})
         elif size in sc["sizes"]:
             game["notes"].append(f"no {size}-leg slip: not enough legs clear the rules at one book")
+    for x in scorers:
+        x["breakdown"] = [f"His share of {x['team_name']}'s chances gives {x['mean90']:.2f} expected goals over a full match "
+                          f"({x['team_name']} expected {x['team_volume']:.2f}).", f"Simulated chance to score: {x['p']:.1%}.",
+                          f"Listed by {x['book_name']} at {x['price']:+.0f}."]
+    game["scorers_all"] = list(scorers)
     scorers = [x for x in scorers if x["p"] >= sc["scorer_slip_min_prob"]]
     if not scorers:
         game["notes"].append(f"No scorer slip: no likely starter with a listed price has a {sc['scorer_slip_min_prob']:.0%} chance to score.")
@@ -380,6 +386,10 @@ def keep_issued(site: dict, path) -> dict:
     held = [m | {"locked": True} for m in prev.get("multi", []) if m.get("locked") or any(x in started for x in (m.get("games") or []))]
     kinds = {m["kind"] for m in held}
     site["multi"] = held + [m for m in site["multi"] if m["kind"] not in kinds]
+    heldp = [m | {"locked": True} for m in prev.get("parlays", []) if m.get("locked") or any(x in started for x in (m.get("games") or []))]
+    kp = {m["kind"] for m in heldp}
+    site["parlays"] = sorted(heldp + [m for m in site.get("parlays", []) if m["kind"] not in kp], key=lambda m: m["slot"])
+    site["parlay_notes"] = [n for n in site.get("parlay_notes", []) if not any(n.startswith(f"Slip {m['slot']} ") for m in heldp)]
     return site
 
 
@@ -615,6 +625,9 @@ def run(con, cfg, day: str | None = None) -> dict:
     lot = lotto(games, cfg, day)
     if lot:
         out["parlays"].append(lot)
+    out["request_parlays"], out["request_notes"] = request_parlays.build(games, cfg)
+    for p in out["request_parlays"]:
+        p["legs"] = [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in p["legs"]]
     return write(out, games)
 
 
@@ -674,6 +687,9 @@ def write(out: dict, games: list[dict]) -> dict:
                        "scorer_reads": g.get("scorer_reads") or [],
                        "tickets": [site_ticket(t, g["match_id"]) for t in g["tickets"]]} for g in out["games"]],
             "multi": [site_ticket(t, "multi") | {"how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best."} for t in out["multi"]] + extra,
+            "parlays": [site_parlay(p, p["kind"], p["title"], p["how_chosen"]) | {"id": f"parlay:{p['kind']}", "slot": p["slot"], "shape": p["shape"], "relaxed": True}
+                        for p in out.get("request_parlays", [])],
+            "parlay_notes": out.get("request_notes", []),
             "cashed": [],
             "skipped": [f"{g['label']}: {n}" for g in out["games"] for n in g["notes"] if n.startswith("no ") or n.startswith("No ")]}
     dated = OUT / f"soccer_site_{out['date']}.json"
