@@ -29,6 +29,9 @@ type Ticket = {
   fair_price: number;
   ev: number | null;
   price_is_estimate: boolean;
+  /** Set by the engine on a slip built under relaxed rules (the fill ladder, owner, 2 December 2026): what was relaxed. */
+  note?: string | null;
+  filled?: boolean;
   legs: Leg[];
 };
 type Player = {
@@ -181,7 +184,7 @@ function TicketCard({ t, game, lock, when }: { t: Ticket; game: Game; lock?: boo
   if (!game.preview && t.ev != null && t.ev < 0) notes.push(`The model rates this below ${BOOK}'s price.`);
   return (
     <Slip
-      title={`${lock ? "Lock · " : ""}${TICKET_NAMES[kind] ?? kind}`}
+      title={`${lock && !t.filled ? "Lock · " : ""}${TICKET_NAMES[kind] ?? kind}`}
       meta={`${game.away} @ ${game.home}${when ? ` · ${tipTime(game.tip_utc)}` : ""}`}
       legs={t.legs.map((l) => ({ text: l.label, sub: l.price != null ? `${BOOK} ${american(l.price)}` : undefined, value: pct(l.p) }))}
       why={{ legs: t.legs.map((l) => ({ text: l.label, why: reasons(l.reason) })) }}
@@ -193,7 +196,7 @@ function TicketCard({ t, game, lock, when }: { t: Ticket; game: Game; lock?: boo
           : { label: t.price_is_estimate ? "Legs multiplied" : `${BOOK} odds`, value: american(t.book_price) },
       ]}
       note={notes.join(" ")}
-      warn={game.preview ? "Model-only: the rung and price have not been checked at bet365." : undefined}
+      warn={game.preview ? "Model-only: the rung and price have not been checked at bet365." : t.note || undefined}
     />
   );
 }
@@ -417,7 +420,8 @@ function CoreCard() {
         <div>
           <h2>Core card</h2>
           <p className="sub">
-            One slip per game: the game&apos;s highest-chance 4-leg, its Lock. Each game&apos;s other slips are on its own tab.
+            One slip per game: the game&apos;s highest-chance 4-leg. A slip built under the standing rules is marked Lock; one built under relaxed
+            rules says what was relaxed. Each game&apos;s other slips are on its own tab.
           </p>
         </div>
       </div>
@@ -744,7 +748,7 @@ const coreReads: Record<string, CoreRead | undefined> = Object.fromEntries(
   slate.games.map((g) => {
     const t = tiersOf(g).core;
     const m = g.moneyline?.pick ? { side: g.moneyline.side, chance: g.moneyline.p, price: g.moneyline.price } : undefined;
-    return [g.id, t || m ? { title: t ? "Lock · 4-leg props SGP" : "No core slip", chance: t ? t.joint : 0, price: t ? t.book_price : null, ml: m, none: !t } : undefined];
+    return [g.id, t || m ? { title: t ? (t.filled ? "4-leg props SGP · relaxed rules" : "Lock · 4-leg props SGP") : "No core slip", chance: t ? t.joint : 0, price: t ? t.book_price : null, ml: m, none: !t } : undefined];
   }),
 );
 
@@ -1097,7 +1101,7 @@ function ModelTab() {
   const rules = [
     ["Algorithm only", "Every pick comes from the model's own output. No expert, media or consensus picks."],
     ["No verified availability, no leg", "A player without a cleared status on the official injury report cannot be on a ticket."],
-    ["70% floor", "Every same-game parlay leg must have a model chance of 70% or better. Lower-chance value rungs are straight singles only."],
+    ["80% floor", "Every same-game parlay leg must have a model chance of 80% or better. A slip built under relaxed rules says so, and what was relaxed."],
     ["Three props tickets per game", "A 4-leg, a 6-leg and an 8-leg from points, rebounds, assists and threes, best legs from either team."],
     ["Only rungs the book lists", "Legs are milestone rungs read from the book's ladder, each checked against the player's over/under line."],
     ["Game script first", "The game is simulated before any player number. Blowout risk is checked before a leg is considered."],
