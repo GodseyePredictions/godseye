@@ -533,13 +533,31 @@ def lotto(games: list[dict], cfg, day: str) -> dict | None:
         if not all(any(o is not None and o["league"] == lg for opts in options for o in opts) for lg in spec["leagues_required"]):
             notes.append(f"{cfg['slips']['book_names'].get(book, book)} lists no usable match market in every required league today")
             continue
-        for combo in cartesian(*options):
-            legs = [l for l in combo if l is not None]
-            if len(legs) < spec["min_matches"] or not set(spec["leagues_required"]) <= {l["league"] for l in legs}:
-                continue
-            chance = float(np.prod([l["p"] for l in legs]))
-            if spec["min_chance"] <= chance <= ceiling and (best is None or chance > best["chance"]):
-                best = {"legs": legs, "chance": chance, "book": book}
+        # Every combination is 4 to the power of the matches, too many on a full day. Instead the matches are walked
+        # once, keeping for each (chance to the nearest 0.2% in log terms, matches used up to the minimum, required
+        # leagues covered) the likeliest set that reaches it. Sets under the minimum chance are dropped as they appear.
+        need = frozenset(spec["leagues_required"])
+        state = {(0, 0, frozenset()): (1.0, None)}
+        for opts in options:
+            nxt = dict(state)
+            for (_, n, cov), (ch, chain) in state.items():
+                for o in opts:
+                    if o is None:
+                        continue
+                    val = ch * o["p"]
+                    if val < spec["min_chance"]:
+                        continue
+                    key = (int(round(-np.log(val) / 0.002)), min(n + 1, spec["min_matches"]), cov | ({o["league"]} & need))
+                    if key not in nxt or val > nxt[key][0]:
+                        nxt[key] = (val, (o, chain))
+            state = nxt
+        for (_, n, cov), (ch, chain) in state.items():
+            if n >= spec["min_matches"] and cov == need and ch <= ceiling and (best is None or ch > best["chance"]):
+                legs = []
+                while chain:
+                    legs.append(chain[0])
+                    chain = chain[1]
+                best = {"legs": legs, "chance": float(ch), "book": book}
         if best:
             break
     if not best:
@@ -671,7 +689,8 @@ def write(out: dict, games: list[dict]) -> dict:
             if len(p["legs"]) > 4:
                 extra.append(site_parlay(p, "dc4", "Double chance: best four", "The four likeliest double-chance legs of the day. " + one, four,
                                      p["best_four"]["chance"], p["best_four"]["price_decimal"]))
-            extra.append(site_parlay(p, f"dc{len(p['legs'])}", f"Double chance: all {len(p['legs'])}", "Every match whose likeliest double chance clears the floor. " + one))
+            if p["chance"] >= 0.05:                              # nothing under 5% is issued (platform rule)
+              extra.append(site_parlay(p, f"dc{len(p['legs'])}", f"Double chance: all {len(p['legs'])}", "Every match whose likeliest double chance clears the floor. " + one))
         elif p["name"] == "B" and p["book"] == "draftkings" and len(p["legs"]) >= 2:
             extra.append(site_parlay(p, f"sot{len(p['legs'])}", "Shots on target across matches", "The likeliest shots-on-target leg from each match that has one. " + one))
         elif p["name"].startswith("long") and p["name"] != "long_pool" and not p.get("note"):

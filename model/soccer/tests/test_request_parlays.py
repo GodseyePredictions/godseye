@@ -89,3 +89,25 @@ def test_slip_one_spreads_its_parts_when_every_match_cannot_clear_the_bar():
     one = next(s for s in slips if s["slot"] == 1)
     assert "spread over" in one["how_chosen"] and {"goals", "total_goals"} <= {l["market"] for l in one["legs"]}
     assert {l["market"] for l in one["legs"]} & {"ml", "double_chance"} and len(one["matches"]) >= 2
+
+
+def test_lotto_search_matches_every_combination_on_a_small_day(tmp_path, monkeypatch):
+    from itertools import product
+    from soccer import slate
+    monkeypatch.setattr(slate, "OUT", tmp_path)
+    rng = np.random.default_rng(3)
+    games = []
+    for i in range(7):
+        reads = [{"market": m, "book": "draftkings", "book_name": "DraftKings", "p": float(rng.uniform(0.35, 0.9)), "price": -110.0, "side": "x", "line": 0.0, "label": f"{m}{i}"}
+                 for m in ("ml", "double_chance", "total_goals")]
+        games.append({"label": f"g{i}", "match_id": f"m{i}", "league": "epl" if i % 2 else "laliga", "start_utc": f"2026-12-05T1{i}:00", "match_reads": reads})
+    cfg = {"slips": {"book_priority": ["draftkings"], "book_names": {}, "lotto": {"markets": ["ml", "double_chance", "total_goals"], "min_fair_decimal": 11.0,
+                                                                                "min_chance": 0.05, "min_matches": 4, "leagues_required": ["epl", "laliga"]}}}
+    got = slate.lotto(games, cfg, "2026-12-05")
+    best = 0.0
+    for combo in product(*[[None] + g["match_reads"] for g in games]):
+        legs = [l for l in combo if l]
+        ch = float(np.prod([l["p"] for l in legs])) if legs else 1.0
+        if len(legs) >= 4 and 0.05 <= ch <= 1 / 11:
+            best = max(best, ch)
+    assert got["legs"] and abs(got["chance"] - best) < best * 0.003      # the walk rounds chances to 0.2% steps

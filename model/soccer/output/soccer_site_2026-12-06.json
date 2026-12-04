@@ -1,0 +1,3041 @@
+{
+ "date": "2026-12-06",
+ "made_at": "2026-12-04T06:49:04+00:00",
+ "status": "test slips",
+ "early": true,
+ "sims": 20000,
+ "floor": 0.7,
+ "notes": [
+  "Test slips: the soccer engine has not been graded on a live slate yet. No stake is suggested.",
+  "Before the official XI is posted a slip is early: only likely starters are used, and a leg is void if the player does not start.",
+  "Player legs are DraftKings rungs and say so; bet365 player prices are not in any feed in use.",
+  "Not in the engine: the referee before kick-off (so no card legs), injury and team news, manager data, and a test against closing prices.",
+  "Expected goals are the engine's own, from shot positions."
+ ],
+ "games": [
+  {
+   "id": "espn:401875017",
+   "league": "Serie A",
+   "label": "Genoa v Torino",
+   "home": "Genoa",
+   "away": "Torino",
+   "start_utc": "2026-12-06T11:30Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 23% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 1.25,
+    "away_goals": 1.03,
+    "home_win": 0.4032,
+    "draw": 0.3041,
+    "away_win": 0.2927
+   },
+   "moneyline": {
+    "side": "Genoa to win",
+    "p": 0.4032,
+    "price": 120.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Genoa or draw",
+    "p": 0.7073,
+    "price": -350.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Milutin Osmajic",
+     "team": "Genoa",
+     "start": 0.8792,
+     "score": 0.2267,
+     "score_or_assist": 0.265,
+     "listed": true,
+     "price": 240.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Johan V\u00e1squez",
+     "team": "Genoa",
+     "start": 0.9169,
+     "score": 0.09,
+     "score_or_assist": 0.1154,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Mikael Ellertsson",
+     "team": "Genoa",
+     "start": 0.8673,
+     "score": 0.055,
+     "score_or_assist": 0.1148,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Giovanni Simeone",
+     "team": "Torino",
+     "start": 0.8046,
+     "score": 0.1856,
+     "score_or_assist": 0.2165,
+     "listed": true,
+     "price": 300.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Ch\u00e9 Adams",
+     "team": "Torino",
+     "start": 0.8598,
+     "score": 0.1712,
+     "score_or_assist": 0.2181,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Nikola Vlasic",
+     "team": "Torino",
+     "start": 0.8432,
+     "score": 0.0956,
+     "score_or_assist": 0.182,
+     "listed": true,
+     "price": 500.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401875017:scorer",
+     "kind": "atg",
+     "title": "Anytime scorer",
+     "chance": 0.2267,
+     "miss": 0.7733,
+     "book_price": 3.4,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "legs": [
+      {
+       "label": "Milutin Osmajic to score",
+       "market": "atg",
+       "team": "Genoa",
+       "prob": 0.2267,
+       "price": 240.0,
+       "book": "DraftKings",
+       "matchup": "strong",
+       "why": [
+        "His share of Genoa's chances gives 0.30 expected goals over a full match (Genoa expected 1.25).",
+        "Simulated chance to score: 22.7%.",
+        "Listed by DraftKings at +240."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401882781",
+   "league": "La Liga",
+   "label": "Osasuna v Elche",
+   "home": "Osasuna",
+   "away": "Elche",
+   "start_utc": "2026-12-06T13:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 1.58,
+    "away_goals": 1.04,
+    "home_win": 0.4884,
+    "draw": 0.273,
+    "away_win": 0.2387
+   },
+   "moneyline": {
+    "side": "Osasuna to win",
+    "p": 0.4884,
+    "price": 110.0,
+    "book": "DraftKings",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Osasuna or draw",
+    "p": 0.7613,
+    "price": null,
+    "book": null,
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine; no listed price"
+   },
+   "scorer_reads": [],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401879212",
+   "league": "Premier League",
+   "label": "Everton v Fulham",
+   "home": "Everton",
+   "away": "Fulham",
+   "start_utc": "2026-12-06T14:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 1.25,
+    "away_goals": 1.09,
+    "home_win": 0.3922,
+    "draw": 0.2967,
+    "away_win": 0.3111
+   },
+   "moneyline": {
+    "side": "Everton to win",
+    "p": 0.3922,
+    "price": 135.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Everton or Fulham",
+    "p": 0.7034,
+    "price": -300.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Kiernan Dewsbury-Hall",
+     "team": "Everton",
+     "start": 0.8231,
+     "score": 0.1251,
+     "score_or_assist": 0.2207,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "James Garner",
+     "team": "Everton",
+     "start": 0.8507,
+     "score": 0.072,
+     "score_or_assist": 0.1619,
+     "listed": true,
+     "price": 1000.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Jarrad Branthwaite",
+     "team": "Everton",
+     "start": 0.8445,
+     "score": 0.0705,
+     "score_or_assist": 0.1194,
+     "listed": true,
+     "price": 1300.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Shea Charles",
+     "team": "Fulham",
+     "start": 0.852,
+     "score": 0.0811,
+     "score_or_assist": 0.141,
+     "listed": true,
+     "price": 950.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "David Affengruber",
+     "team": "Fulham",
+     "start": 0.8702,
+     "score": 0.0673,
+     "score_or_assist": 0.105,
+     "listed": true,
+     "price": 2500.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Sander Berge",
+     "team": "Fulham",
+     "start": 0.8702,
+     "score": 0.0551,
+     "score_or_assist": 0.0935,
+     "listed": true,
+     "price": 1400.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401878748",
+   "league": "Premier League",
+   "label": "Newcastle United v Sunderland",
+   "home": "Newcastle United",
+   "away": "Sunderland",
+   "start_utc": "2026-12-06T14:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 29% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 1.72,
+    "away_goals": 1.05,
+    "home_win": 0.5233,
+    "draw": 0.2596,
+    "away_win": 0.2171
+   },
+   "moneyline": {
+    "side": "Newcastle United to win",
+    "p": 0.5233,
+    "price": -138.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Newcastle United or draw",
+    "p": 0.7829,
+    "price": -500.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Harvey Barnes",
+     "team": "Newcastle United",
+     "start": 0.8796,
+     "score": 0.285,
+     "score_or_assist": 0.3614,
+     "listed": true,
+     "price": 190.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Dan Burn",
+     "team": "Newcastle United",
+     "start": 0.8796,
+     "score": 0.078,
+     "score_or_assist": 0.1312,
+     "listed": true,
+     "price": 1500.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Lewis Hall",
+     "team": "Newcastle United",
+     "start": 0.885,
+     "score": 0.0541,
+     "score_or_assist": 0.1432,
+     "listed": true,
+     "price": 1100.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Nordi Mukiele",
+     "team": "Sunderland",
+     "start": 0.8076,
+     "score": 0.0803,
+     "score_or_assist": 0.1289,
+     "listed": true,
+     "price": 1900.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Jules Ahoka",
+     "team": "Sunderland",
+     "start": 0.9011,
+     "score": 0.0797,
+     "score_or_assist": 0.1114,
+     "listed": true,
+     "price": 1300.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Luke O'Nien",
+     "team": "Sunderland",
+     "start": 0.8851,
+     "score": 0.053,
+     "score_or_assist": 0.107,
+     "listed": true,
+     "price": 1900.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401878748:scorer",
+     "kind": "atg",
+     "title": "Anytime scorer",
+     "chance": 0.285,
+     "miss": 0.715,
+     "book_price": 2.9,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "legs": [
+      {
+       "label": "Harvey Barnes to score",
+       "market": "atg",
+       "team": "Newcastle United",
+       "prob": 0.285,
+       "price": 190.0,
+       "book": "DraftKings",
+       "matchup": "strong",
+       "why": [
+        "His share of Newcastle United's chances gives 0.37 expected goals over a full match (Newcastle United expected 1.70).",
+        "Simulated chance to score: 28.5%.",
+        "Listed by DraftKings at +190."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401875029",
+   "league": "Serie A",
+   "label": "Lazio v Atalanta",
+   "home": "Lazio",
+   "away": "Atalanta",
+   "start_utc": "2026-12-06T14:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 29% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 1.41,
+    "away_goals": 1.33,
+    "home_win": 0.3791,
+    "draw": 0.2828,
+    "away_win": 0.3381
+   },
+   "moneyline": {
+    "side": "Lazio to win",
+    "p": 0.3791,
+    "price": 100.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Lazio or Atalanta",
+    "p": 0.7173,
+    "price": -400.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Tijjani Noslin",
+     "team": "Lazio",
+     "start": 0.8435,
+     "score": 0.2207,
+     "score_or_assist": 0.2831,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Davide Frattesi",
+     "team": "Lazio",
+     "start": 0.8419,
+     "score": 0.1746,
+     "score_or_assist": 0.236,
+     "listed": true,
+     "price": 300.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Gustav Isaksen",
+     "team": "Lazio",
+     "start": 0.8419,
+     "score": 0.1612,
+     "score_or_assist": 0.2212,
+     "listed": true,
+     "price": 245.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Nikola Krstovic",
+     "team": "Atalanta",
+     "start": 0.8692,
+     "score": 0.2915,
+     "score_or_assist": 0.3307,
+     "listed": true,
+     "price": 185.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Charles De Ketelaere",
+     "team": "Atalanta",
+     "start": 0.8447,
+     "score": 0.1393,
+     "score_or_assist": 0.2587,
+     "listed": true,
+     "price": 275.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Nicola Zalewski",
+     "team": "Atalanta",
+     "start": 0.8455,
+     "score": 0.0705,
+     "score_or_assist": 0.1652,
+     "listed": true,
+     "price": 475.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401875029:scorer",
+     "kind": "atg",
+     "title": "Anytime scorer",
+     "chance": 0.2915,
+     "miss": 0.7085,
+     "book_price": 2.85,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "legs": [
+      {
+       "label": "Nikola Krstovic to score",
+       "market": "atg",
+       "team": "Atalanta",
+       "prob": 0.2915,
+       "price": 185.0,
+       "book": "DraftKings",
+       "matchup": "weak",
+       "why": [
+        "His share of Atalanta's chances gives 0.46 expected goals over a full match (Atalanta expected 1.31).",
+        "Simulated chance to score: 29.1%.",
+        "Listed by DraftKings at +185."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401876377",
+   "league": "Ligue 1",
+   "label": "Troyes v Lyon",
+   "home": "Troyes",
+   "away": "Lyon",
+   "start_utc": "2026-12-06T14:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 21% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 1.13,
+    "away_goals": 1.54,
+    "home_win": 0.2679,
+    "draw": 0.2772,
+    "away_win": 0.455
+   },
+   "moneyline": {
+    "side": "Lyon to win",
+    "p": 0.455,
+    "price": -111.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Draw or Lyon",
+    "p": 0.7321,
+    "price": -400.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Mouhamed Diop",
+     "team": "Troyes",
+     "start": 0.8875,
+     "score": 0.0991,
+     "score_or_assist": 0.1388,
+     "listed": true,
+     "price": 700.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Antoine Mille",
+     "team": "Troyes",
+     "start": 0.9194,
+     "score": 0.0923,
+     "score_or_assist": 0.175,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Dermane Karim",
+     "team": "Troyes",
+     "start": 0.9167,
+     "score": 0.0839,
+     "score_or_assist": 0.1292,
+     "listed": true,
+     "price": 850.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Keito Nakamura",
+     "team": "Lyon",
+     "start": 0.8645,
+     "score": 0.2132,
+     "score_or_assist": 0.3559,
+     "listed": true,
+     "price": 255.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Corentin Tolisso",
+     "team": "Lyon",
+     "start": 0.8627,
+     "score": 0.2105,
+     "score_or_assist": 0.2876,
+     "listed": true,
+     "price": 330.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Ruben Kluivert",
+     "team": "Lyon",
+     "start": 0.8037,
+     "score": 0.0953,
+     "score_or_assist": 0.1177,
+     "listed": true,
+     "price": 1500.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401876377:scorer",
+     "kind": "atg",
+     "title": "Anytime scorer",
+     "chance": 0.2132,
+     "miss": 0.7868,
+     "book_price": 3.55,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "legs": [
+      {
+       "label": "Keito Nakamura to score",
+       "market": "atg",
+       "team": "Lyon",
+       "prob": 0.2132,
+       "price": 255.0,
+       "book": "DraftKings",
+       "matchup": "weak",
+       "why": [
+        "His share of Lyon's chances gives 0.27 expected goals over a full match (Lyon expected 1.52).",
+        "Simulated chance to score: 21.3%.",
+        "Listed by DraftKings at +255."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401884711",
+   "league": "Bundesliga",
+   "label": "Schalke 04 v Borussia Dortmund",
+   "home": "Schalke 04",
+   "away": "Borussia Dortmund",
+   "start_utc": "2026-12-06T14:30Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 0.93,
+    "away_goals": 1.93,
+    "home_win": 0.1628,
+    "draw": 0.2334,
+    "away_win": 0.6038
+   },
+   "moneyline": {
+    "side": "Borussia Dortmund to win",
+    "p": 0.6038,
+    "price": -162.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Draw or Borussia Dortmund",
+    "p": 0.8373,
+    "price": -600.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Kenan Karaman",
+     "team": "Schalke 04",
+     "start": 0.8877,
+     "score": 0.1286,
+     "score_or_assist": 0.1739,
+     "listed": true,
+     "price": 330.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Adil Aouchiche",
+     "team": "Schalke 04",
+     "start": 0.9053,
+     "score": 0.0933,
+     "score_or_assist": 0.1989,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Dejan Ljubicic",
+     "team": "Schalke 04",
+     "start": 0.847,
+     "score": 0.0427,
+     "score_or_assist": 0.0766,
+     "listed": true,
+     "price": 600.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Felix Nmecha",
+     "team": "Borussia Dortmund",
+     "start": 0.8464,
+     "score": 0.1568,
+     "score_or_assist": 0.2322,
+     "listed": true,
+     "price": 270.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Nico Schlotterbeck",
+     "team": "Borussia Dortmund",
+     "start": 0.8464,
+     "score": 0.125,
+     "score_or_assist": 0.1618,
+     "listed": true,
+     "price": 1300.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Daniel Svensson",
+     "team": "Borussia Dortmund",
+     "start": 0.8275,
+     "score": 0.0862,
+     "score_or_assist": 0.1866,
+     "listed": true,
+     "price": 950.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401882785",
+   "league": "La Liga",
+   "label": "Athletic Club v Real Madrid",
+   "home": "Athletic Club",
+   "away": "Real Madrid",
+   "start_utc": "2026-12-06T15:15Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 1.24,
+    "away_goals": 1.46,
+    "home_win": 0.3103,
+    "draw": 0.2757,
+    "away_win": 0.414
+   },
+   "moneyline": {
+    "side": "Real Madrid to win",
+    "p": 0.414,
+    "price": -175.0,
+    "book": "DraftKings",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Athletic Club or Real Madrid",
+    "p": 0.7242,
+    "price": null,
+    "book": null,
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine; no listed price"
+   },
+   "scorer_reads": [
+    {
+     "player": "Kylian Mbapp\u00e9",
+     "team": "Real Madrid",
+     "start": 0.8473,
+     "score": 0.3349,
+     "score_or_assist": 0.3875,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Federico Valverde",
+     "team": "Real Madrid",
+     "start": 0.8032,
+     "score": 0.0583,
+     "score_or_assist": 0.1229,
+     "listed": true,
+     "price": 900.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Dean Huijsen",
+     "team": "Real Madrid",
+     "start": 0.8741,
+     "score": 0.0469,
+     "score_or_assist": 0.071,
+     "listed": true,
+     "price": 1300.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401876380",
+   "league": "Ligue 1",
+   "label": "Stade Rennais v Brest",
+   "home": "Stade Rennais",
+   "away": "Brest",
+   "start_utc": "2026-12-06T16:15Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 22% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 1.82,
+    "away_goals": 1.39,
+    "home_win": 0.4672,
+    "draw": 0.2515,
+    "away_win": 0.2812
+   },
+   "moneyline": {
+    "side": "Stade Rennais to win",
+    "p": 0.4672,
+    "price": 100.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Stade Rennais or Brest",
+    "p": 0.7485,
+    "price": -400.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Mahamadou Nagida",
+     "team": "Stade Rennais",
+     "start": 0.8726,
+     "score": 0.0881,
+     "score_or_assist": 0.163,
+     "listed": true,
+     "price": 1400.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Ludovic Ajorque",
+     "team": "Brest",
+     "start": 0.914,
+     "score": 0.2247,
+     "score_or_assist": 0.2912,
+     "listed": true,
+     "price": 240.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Lucas Tousart",
+     "team": "Brest",
+     "start": 0.914,
+     "score": 0.0889,
+     "score_or_assist": 0.1361,
+     "listed": true,
+     "price": 1100.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Gautier Lloris",
+     "team": "Brest",
+     "start": 0.914,
+     "score": 0.0565,
+     "score_or_assist": 0.0834,
+     "listed": true,
+     "price": 1800.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401876380:scorer",
+     "kind": "atg",
+     "title": "Anytime scorer",
+     "chance": 0.2247,
+     "miss": 0.7753,
+     "book_price": 3.4,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "legs": [
+      {
+       "label": "Ludovic Ajorque to score",
+       "market": "atg",
+       "team": "Brest",
+       "prob": 0.2247,
+       "price": 240.0,
+       "book": "DraftKings",
+       "matchup": "weak",
+       "why": [
+        "His share of Brest's chances gives 0.29 expected goals over a full match (Brest expected 1.39).",
+        "Simulated chance to score: 22.5%.",
+        "Listed by DraftKings at +240."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401879209",
+   "league": "Premier League",
+   "label": "Tottenham Hotspur v Arsenal",
+   "home": "Tottenham Hotspur",
+   "away": "Arsenal",
+   "start_utc": "2026-12-06T16:30Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 0.94,
+    "away_goals": 1.62,
+    "home_win": 0.2034,
+    "draw": 0.2716,
+    "away_win": 0.5251
+   },
+   "moneyline": {
+    "side": "Arsenal to win",
+    "p": 0.5251,
+    "price": -110.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Draw or Arsenal",
+    "p": 0.7966,
+    "price": -450.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Mohammed Kudus",
+     "team": "Tottenham Hotspur",
+     "start": 0.8263,
+     "score": 0.1115,
+     "score_or_assist": 0.1667,
+     "listed": true,
+     "price": 700.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Gabriel Magalh\u00e3es",
+     "team": "Arsenal",
+     "start": 0.8105,
+     "score": 0.1265,
+     "score_or_assist": 0.1649,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Jurri\u00ebn Timber",
+     "team": "Arsenal",
+     "start": 0.8525,
+     "score": 0.1004,
+     "score_or_assist": 0.1523,
+     "listed": false,
+     "price": null,
+     "book": null
+    }
+   ],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401884710",
+   "league": "Bundesliga",
+   "label": "SV Elversberg v VfB Stuttgart",
+   "home": "SV Elversberg",
+   "away": "VfB Stuttgart",
+   "start_utc": "2026-12-06T16:30Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 1.71,
+    "away_goals": 2.23,
+    "home_win": 0.2884,
+    "draw": 0.2201,
+    "away_win": 0.4915
+   },
+   "moneyline": {
+    "side": "VfB Stuttgart to win",
+    "p": 0.4915,
+    "price": -120.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "SV Elversberg or VfB Stuttgart",
+    "p": 0.7799,
+    "price": -500.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "David Mokwa",
+     "team": "SV Elversberg",
+     "start": 0.8809,
+     "score": 0.2263,
+     "score_or_assist": 0.2694,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Lukas Petkov",
+     "team": "SV Elversberg",
+     "start": 0.9107,
+     "score": 0.1942,
+     "score_or_assist": 0.2891,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Felix Keidel",
+     "team": "SV Elversberg",
+     "start": 0.8928,
+     "score": 0.1244,
+     "score_or_assist": 0.2601,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Maximilian Mittelst\u00e4dt",
+     "team": "VfB Stuttgart",
+     "start": 0.888,
+     "score": 0.1099,
+     "score_or_assist": 0.2619,
+     "listed": false,
+     "price": null,
+     "book": null
+    }
+   ],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401875006",
+   "league": "Serie A",
+   "label": "Juventus v Udinese",
+   "home": "Juventus",
+   "away": "Udinese",
+   "start_utc": "2026-12-06T17:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 1.88,
+    "away_goals": 0.78,
+    "home_win": 0.627,
+    "draw": 0.236,
+    "away_win": 0.137
+   },
+   "moneyline": {
+    "side": "Juventus to win",
+    "p": 0.627,
+    "price": -238.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Juventus or draw",
+    "p": 0.863,
+    "price": -1000.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Weston McKennie",
+     "team": "Juventus",
+     "start": 0.8235,
+     "score": 0.1512,
+     "score_or_assist": 0.2613,
+     "listed": true,
+     "price": 330.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Teun Koopmeiners",
+     "team": "Juventus",
+     "start": 0.8433,
+     "score": 0.1352,
+     "score_or_assist": 0.2268,
+     "listed": true,
+     "price": 550.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Zeki \u00c7elik",
+     "team": "Juventus",
+     "start": 0.8131,
+     "score": 0.0798,
+     "score_or_assist": 0.1471,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Nicol\u00f2 Zaniolo",
+     "team": "Udinese",
+     "start": 0.8446,
+     "score": 0.1202,
+     "score_or_assist": 0.1803,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Jurgen Ekkelenkamp",
+     "team": "Udinese",
+     "start": 0.8734,
+     "score": 0.095,
+     "score_or_assist": 0.1425,
+     "listed": true,
+     "price": 450.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Hassane Kamara",
+     "team": "Udinese",
+     "start": 0.8848,
+     "score": 0.0469,
+     "score_or_assist": 0.0965,
+     "listed": true,
+     "price": 1600.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401882782",
+   "league": "La Liga",
+   "label": "Getafe v Valencia",
+   "home": "Getafe",
+   "away": "Valencia",
+   "start_utc": "2026-12-06T17:30Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 1.03,
+    "away_goals": 0.89,
+    "home_win": 0.3692,
+    "draw": 0.3356,
+    "away_win": 0.2952
+   },
+   "moneyline": {
+    "side": "Getafe to win",
+    "p": 0.3692,
+    "price": 155.0,
+    "book": "DraftKings",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Getafe or draw",
+    "p": 0.7048,
+    "price": null,
+    "book": null,
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine; no listed price"
+   },
+   "scorer_reads": [
+    {
+     "player": "Mart\u00edn Satriano",
+     "team": "Getafe",
+     "start": 0.8048,
+     "score": 0.1673,
+     "score_or_assist": 0.2369,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Orel Mangala",
+     "team": "Getafe",
+     "start": 0.8495,
+     "score": 0.056,
+     "score_or_assist": 0.0839,
+     "listed": true,
+     "price": 1300.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Andr\u00e9s Garc\u00eda",
+     "team": "Getafe",
+     "start": 0.8166,
+     "score": 0.0372,
+     "score_or_assist": 0.0924,
+     "listed": false,
+     "price": null,
+     "book": null
+    }
+   ],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401874995",
+   "league": "Serie A",
+   "label": "AC Milan v Parma",
+   "home": "AC Milan",
+   "away": "Parma",
+   "start_utc": "2026-12-06T19:45Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 28% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 2.0,
+    "away_goals": 0.8,
+    "home_win": 0.6513,
+    "draw": 0.2207,
+    "away_win": 0.128
+   },
+   "moneyline": {
+    "side": "AC Milan to win",
+    "p": 0.6513,
+    "price": -500.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "AC Milan or draw",
+    "p": 0.872,
+    "price": -2500.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Christian Pulisic",
+     "team": "AC Milan",
+     "start": 0.916,
+     "score": 0.2755,
+     "score_or_assist": 0.4092,
+     "listed": true,
+     "price": 105.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Diego Moreira",
+     "team": "AC Milan",
+     "start": 0.914,
+     "score": 0.1684,
+     "score_or_assist": 0.3289,
+     "listed": true,
+     "price": 270.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Adrien Rabiot",
+     "team": "AC Milan",
+     "start": 0.8922,
+     "score": 0.157,
+     "score_or_assist": 0.2944,
+     "listed": true,
+     "price": 225.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "El Bilal Toure",
+     "team": "Parma",
+     "start": 0.8546,
+     "score": 0.0926,
+     "score_or_assist": 0.1416,
+     "listed": true,
+     "price": 600.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Enrico Del Prato",
+     "team": "Parma",
+     "start": 0.91,
+     "score": 0.0555,
+     "score_or_assist": 0.0765,
+     "listed": true,
+     "price": 2500.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Mariano Troilo",
+     "team": "Parma",
+     "start": 0.91,
+     "score": 0.0371,
+     "score_or_assist": 0.0649,
+     "listed": true,
+     "price": 4000.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401874995:scorer",
+     "kind": "atg",
+     "title": "Anytime scorer",
+     "chance": 0.2755,
+     "miss": 0.7245,
+     "book_price": 2.05,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "legs": [
+      {
+       "label": "Christian Pulisic to score",
+       "market": "atg",
+       "team": "AC Milan",
+       "prob": 0.2755,
+       "price": 105.0,
+       "book": "DraftKings",
+       "matchup": "strong",
+       "why": [
+        "His share of AC Milan's chances gives 0.41 expected goals over a full match (AC Milan expected 1.96).",
+        "Simulated chance to score: 27.6%.",
+        "Listed by DraftKings at +105."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401876383",
+   "league": "Ligue 1",
+   "label": "Marseille v Nice",
+   "home": "Marseille",
+   "away": "Nice",
+   "start_utc": "2026-12-06T19:45Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 41% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 1.96,
+    "away_goals": 1.21,
+    "home_win": 0.5411,
+    "draw": 0.2419,
+    "away_win": 0.217
+   },
+   "moneyline": {
+    "side": "Marseille to win",
+    "p": 0.5411,
+    "price": -105.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Marseille or draw",
+    "p": 0.783,
+    "price": -350.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Amine Gouiri",
+     "team": "Marseille",
+     "start": 0.8476,
+     "score": 0.4095,
+     "score_or_assist": 0.4867,
+     "listed": true,
+     "price": 120.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Igor Paix\u00e3o",
+     "team": "Marseille",
+     "start": 0.8476,
+     "score": 0.2549,
+     "score_or_assist": 0.3438,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Himad Abdelli",
+     "team": "Marseille",
+     "start": 0.8476,
+     "score": 0.1639,
+     "score_or_assist": 0.2495,
+     "listed": true,
+     "price": 285.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Elye Wahi",
+     "team": "Nice",
+     "start": 0.8683,
+     "score": 0.2742,
+     "score_or_assist": 0.3053,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Mohamed Amoura",
+     "team": "Nice",
+     "start": 0.8218,
+     "score": 0.2024,
+     "score_or_assist": 0.2804,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Jonathan Clauss",
+     "team": "Nice",
+     "start": 0.8613,
+     "score": 0.0759,
+     "score_or_assist": 0.2024,
+     "listed": true,
+     "price": 600.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401876383:scorer",
+     "kind": "atg",
+     "title": "Anytime scorer",
+     "chance": 0.4095,
+     "miss": 0.5905,
+     "book_price": 2.2,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "legs": [
+      {
+       "label": "Amine Gouiri to score",
+       "market": "atg",
+       "team": "Marseille",
+       "prob": 0.4095,
+       "price": 120.0,
+       "book": "DraftKings",
+       "matchup": "strong",
+       "why": [
+        "His share of Marseille's chances gives 0.58 expected goals over a full match (Marseille expected 1.97).",
+        "Simulated chance to score: 41.0%.",
+        "Listed by DraftKings at +120."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401882784",
+   "league": "La Liga",
+   "label": "Atl\u00e9tico Madrid v Real Betis",
+   "home": "Atl\u00e9tico Madrid",
+   "away": "Real Betis",
+   "start_utc": "2026-12-06T20:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+   ],
+   "sim": {
+    "home_goals": 1.85,
+    "away_goals": 1.12,
+    "home_win": 0.5373,
+    "draw": 0.244,
+    "away_win": 0.2187
+   },
+   "moneyline": {
+    "side": "Atl\u00e9tico Madrid to win",
+    "p": 0.5373,
+    "price": -156.0,
+    "book": "DraftKings",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Atl\u00e9tico Madrid or draw",
+    "p": 0.7813,
+    "price": null,
+    "book": null,
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine; no listed price"
+   },
+   "scorer_reads": [
+    {
+     "player": "Giuliano Simeone",
+     "team": "Atl\u00e9tico Madrid",
+     "start": 0.8074,
+     "score": 0.1481,
+     "score_or_assist": 0.2297,
+     "listed": true,
+     "price": 300.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [],
+   "started": false,
+   "locked": false
+  }
+ ],
+ "multi": [
+  {
+   "id": "multi:multi2",
+   "kind": "multi2",
+   "title": "2-match slip",
+   "chance": 0.5117,
+   "miss": 0.4883,
+   "book_price": 1.203,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "Genoa v Torino",
+    "AC Milan v Parma"
+   ],
+   "legs": [
+    {
+     "label": "Milutin Osmajic 1+ shots",
+     "market": "shots",
+     "team": "Genoa",
+     "prob": 0.8609,
+     "price": -3333.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Genoa are expected 13.5 shots at home against Torino, 18% above their usual 11.4.",
+      "His share while on the pitch: 19% of the team's shots, so 2.58 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 88%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -3333."
+     ]
+    },
+    {
+     "label": "Giovanni Simeone 1+ shots",
+     "market": "shots",
+     "team": "Torino",
+     "prob": 0.8455,
+     "price": -2500.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Torino are expected 10.9 shots away against Genoa, 6% below their usual 11.6.",
+      "His share while on the pitch: 23% of the team's shots, so 2.52 shots over a full match.",
+      "Expected on the pitch for 75 minutes (chance to start 80%; void if he does not).",
+      "Simulated chance of 1+: 84.6%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
+     ]
+    },
+    {
+     "label": "Diego Moreira 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "prob": 0.8609,
+     "price": -2000.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 15% of the team's shots, so 2.54 shots over a full match.",
+      "Expected on the pitch for 79 minutes (chance to start 91%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -2000."
+     ]
+    },
+    {
+     "label": "Adrien Rabiot 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "prob": 0.8127,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 12% of the team's shots, so 2.08 shots over a full match.",
+      "Expected on the pitch for 80 minutes (chance to start 89%; void if he does not).",
+      "Simulated chance of 1+: 81.3%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    }
+   ],
+   "how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best.",
+   "locked": false
+  },
+  {
+   "id": "multi:multi3",
+   "kind": "multi3",
+   "title": "3-match slip",
+   "chance": 0.3036,
+   "miss": 0.6964,
+   "book_price": 1.523,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "Genoa v Torino",
+    "AC Milan v Parma",
+    "Schalke 04 v Borussia Dortmund"
+   ],
+   "legs": [
+    {
+     "label": "Milutin Osmajic 1+ shots",
+     "market": "shots",
+     "team": "Genoa",
+     "prob": 0.8609,
+     "price": -3333.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Genoa are expected 13.5 shots at home against Torino, 18% above their usual 11.4.",
+      "His share while on the pitch: 19% of the team's shots, so 2.58 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 88%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -3333."
+     ]
+    },
+    {
+     "label": "Giovanni Simeone 1+ shots",
+     "market": "shots",
+     "team": "Torino",
+     "prob": 0.8455,
+     "price": -2500.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Torino are expected 10.9 shots away against Genoa, 6% below their usual 11.6.",
+      "His share while on the pitch: 23% of the team's shots, so 2.52 shots over a full match.",
+      "Expected on the pitch for 75 minutes (chance to start 80%; void if he does not).",
+      "Simulated chance of 1+: 84.6%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
+     ]
+    },
+    {
+     "label": "Diego Moreira 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "prob": 0.8609,
+     "price": -2000.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 15% of the team's shots, so 2.54 shots over a full match.",
+      "Expected on the pitch for 79 minutes (chance to start 91%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -2000."
+     ]
+    },
+    {
+     "label": "Adrien Rabiot 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "prob": 0.8127,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 12% of the team's shots, so 2.08 shots over a full match.",
+      "Expected on the pitch for 80 minutes (chance to start 89%; void if he does not).",
+      "Simulated chance of 1+: 81.3%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    },
+    {
+     "label": "Kenan Karaman 1+ shots",
+     "market": "shots",
+     "team": "Schalke 04",
+     "prob": 0.773,
+     "price": -833.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Schalke 04 are expected 11.9 shots at home against Borussia Dortmund, 6% below their usual 12.6.",
+      "His share while on the pitch: 16% of the team's shots, so 1.95 shots over a full match.",
+      "Expected on the pitch for 75 minutes (chance to start 89%; void if he does not).",
+      "Simulated chance of 1+: 77.3%. Rung: floor rung.",
+      "Listed by DraftKings at -833."
+     ]
+    },
+    {
+     "label": "Felix Nmecha 1+ shots",
+     "market": "shots",
+     "team": "Borussia Dortmund",
+     "prob": 0.7657,
+     "price": -769.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Borussia Dortmund are expected 13.6 shots away against Schalke 04, 4% below their usual 14.1.",
+      "His share while on the pitch: 13% of the team's shots, so 1.74 shots over a full match.",
+      "Expected on the pitch for 82 minutes (chance to start 85%; void if he does not).",
+      "Simulated chance of 1+: 76.6%. Rung: floor rung.",
+      "Listed by DraftKings at -769."
+     ]
+    }
+   ],
+   "how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best.",
+   "locked": false
+  },
+  {
+   "id": "multi:dc4",
+   "kind": "dc4",
+   "title": "Double chance: best four",
+   "chance": 0.5019,
+   "miss": 0.4981,
+   "book_price": 1.631,
+   "book": "bet365",
+   "lift": null,
+   "games": [
+    "AC Milan v Parma",
+    "Juventus v Udinese",
+    "Schalke 04 v Borussia Dortmund",
+    "Tottenham Hotspur v Arsenal"
+   ],
+   "how_chosen": "The four likeliest double-chance legs of the day. One leg a match, so the slip's chance is the legs' chances multiplied. Every leg clears the floor with a listed price.",
+   "early": true,
+   "legs": [
+    {
+     "label": "AC Milan or draw",
+     "market": "dc",
+     "team": null,
+     "game": "AC Milan v Parma",
+     "prob": 0.872,
+     "price": -2500.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: AC Milan 1.96, Parma 0.80, from the engine's own ratings.",
+      "Simulated chance: 87.2%.",
+      "Listed by bet365 at -2500."
+     ]
+    },
+    {
+     "label": "Juventus or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Juventus v Udinese",
+     "prob": 0.863,
+     "price": -1000.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Juventus 1.85, Udinese 0.79, from the engine's own ratings.",
+      "Simulated chance: 86.3%.",
+      "Listed by bet365 at -1000."
+     ]
+    },
+    {
+     "label": "Draw or Borussia Dortmund",
+     "market": "dc",
+     "team": null,
+     "game": "Schalke 04 v Borussia Dortmund",
+     "prob": 0.8373,
+     "price": -600.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Schalke 04 0.93, Borussia Dortmund 1.97, from the engine's own ratings.",
+      "Simulated chance: 83.7%.",
+      "Listed by bet365 at -600."
+     ]
+    },
+    {
+     "label": "Draw or Arsenal",
+     "market": "dc",
+     "team": null,
+     "game": "Tottenham Hotspur v Arsenal",
+     "prob": 0.7966,
+     "price": -450.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Tottenham Hotspur 0.93, Arsenal 1.61, from the engine's own ratings.",
+      "Simulated chance: 79.7%.",
+      "Listed by bet365 at -450."
+     ]
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "multi:dc2",
+   "kind": "dc2",
+   "title": "Double chance: all 2",
+   "chance": 0.5024,
+   "miss": 0.4976,
+   "book_price": 2.749,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "Athletic Club v Real Madrid",
+    "Lazio v Atalanta"
+   ],
+   "how_chosen": "Every match whose likeliest double chance clears the floor. One leg a match, so the slip's chance is the legs' chances multiplied. Every leg clears the floor with a listed price.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Under 3.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Athletic Club v Real Madrid",
+     "prob": 0.7116,
+     "price": -152.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Athletic Club 1.25, Real Madrid 1.47, from the engine's own ratings.",
+      "Simulated chance: 71.2%.",
+      "Listed by DraftKings at -152."
+     ]
+    },
+    {
+     "label": "Under 3.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Lazio v Atalanta",
+     "prob": 0.706,
+     "price": -152.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Lazio 1.41, Atalanta 1.31, from the engine's own ratings.",
+      "Simulated chance: 70.6%.",
+      "Listed by DraftKings at -152."
+     ]
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "multi:long6",
+   "kind": "long6",
+   "title": "6-leg parlay across leagues",
+   "chance": 0.2727,
+   "miss": 0.7273,
+   "book_price": 1.532,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "AC Milan v Parma",
+    "Atl\u00e9tico Madrid v Real Betis",
+    "Genoa v Torino",
+    "Newcastle United v Sunderland"
+   ],
+   "how_chosen": "The allocation of floor legs to matches with the highest chance, at most three a match and two a player, with a match from each league. Legs in one match are counted together from its simulation; across matches the chances multiply.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Milutin Osmajic 1+ shots",
+     "market": "shots",
+     "team": "Genoa",
+     "game": "Genoa v Torino",
+     "prob": 0.8609,
+     "price": -3333.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Genoa are expected 13.5 shots at home against Torino, 18% above their usual 11.4.",
+      "His share while on the pitch: 19% of the team's shots, so 2.58 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 88%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -3333."
+     ]
+    },
+    {
+     "label": "Giovanni Simeone 1+ shots",
+     "market": "shots",
+     "team": "Torino",
+     "game": "Genoa v Torino",
+     "prob": 0.8455,
+     "price": -2500.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Torino are expected 10.9 shots away against Genoa, 6% below their usual 11.6.",
+      "His share while on the pitch: 23% of the team's shots, so 2.52 shots over a full match.",
+      "Expected on the pitch for 75 minutes (chance to start 80%; void if he does not).",
+      "Simulated chance of 1+: 84.6%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
+     ]
+    },
+    {
+     "label": "Harvey Barnes 2+ shots",
+     "market": "shots",
+     "team": "Newcastle United",
+     "game": "Newcastle United v Sunderland",
+     "prob": 0.7346,
+     "price": -526.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Newcastle United are expected 15.4 shots at home against Sunderland, 14% above their usual 13.5.",
+      "His share while on the pitch: 21% of the team's shots, so 3.21 shots over a full match.",
+      "Expected on the pitch for 79 minutes (chance to start 88%; void if he does not).",
+      "Simulated chance of 2+: 73.5%. Rung: floor rung.",
+      "Listed by DraftKings at -526."
+     ]
+    },
+    {
+     "label": "Diego Moreira 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "game": "AC Milan v Parma",
+     "prob": 0.8609,
+     "price": -2000.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 15% of the team's shots, so 2.54 shots over a full match.",
+      "Expected on the pitch for 79 minutes (chance to start 91%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -2000."
+     ]
+    },
+    {
+     "label": "Adrien Rabiot 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "game": "AC Milan v Parma",
+     "prob": 0.8127,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 12% of the team's shots, so 2.08 shots over a full match.",
+      "Expected on the pitch for 80 minutes (chance to start 89%; void if he does not).",
+      "Simulated chance of 1+: 81.3%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    },
+    {
+     "label": "Giuliano Simeone 1+ shots",
+     "market": "shots",
+     "team": "Atl\u00e9tico Madrid",
+     "game": "Atl\u00e9tico Madrid v Real Betis",
+     "prob": 0.7256,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Atl\u00e9tico Madrid are expected 15.7 shots at home against Real Betis, 11% above their usual 14.2.",
+      "His share while on the pitch: 10% of the team's shots, so 1.56 shots over a full match.",
+      "Expected on the pitch for 80 minutes (chance to start 81%; void if he does not).",
+      "Simulated chance of 1+: 72.6%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "multi:long8",
+   "kind": "long8",
+   "title": "8-leg parlay across leagues",
+   "chance": 0.1671,
+   "miss": 0.8329,
+   "book_price": 1.837,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "AC Milan v Parma",
+    "Atl\u00e9tico Madrid v Real Betis",
+    "Genoa v Torino",
+    "Lazio v Atalanta",
+    "Newcastle United v Sunderland",
+    "Schalke 04 v Borussia Dortmund"
+   ],
+   "how_chosen": "The allocation of floor legs to matches with the highest chance, at most three a match and two a player, with a match from each league. Legs in one match are counted together from its simulation; across matches the chances multiply.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Milutin Osmajic 1+ shots",
+     "market": "shots",
+     "team": "Genoa",
+     "game": "Genoa v Torino",
+     "prob": 0.8609,
+     "price": -3333.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Genoa are expected 13.5 shots at home against Torino, 18% above their usual 11.4.",
+      "His share while on the pitch: 19% of the team's shots, so 2.58 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 88%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -3333."
+     ]
+    },
+    {
+     "label": "Giovanni Simeone 1+ shots",
+     "market": "shots",
+     "team": "Torino",
+     "game": "Genoa v Torino",
+     "prob": 0.8455,
+     "price": -2500.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Torino are expected 10.9 shots away against Genoa, 6% below their usual 11.6.",
+      "His share while on the pitch: 23% of the team's shots, so 2.52 shots over a full match.",
+      "Expected on the pitch for 75 minutes (chance to start 80%; void if he does not).",
+      "Simulated chance of 1+: 84.6%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
+     ]
+    },
+    {
+     "label": "Harvey Barnes 2+ shots",
+     "market": "shots",
+     "team": "Newcastle United",
+     "game": "Newcastle United v Sunderland",
+     "prob": 0.7346,
+     "price": -526.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Newcastle United are expected 15.4 shots at home against Sunderland, 14% above their usual 13.5.",
+      "His share while on the pitch: 21% of the team's shots, so 3.21 shots over a full match.",
+      "Expected on the pitch for 79 minutes (chance to start 88%; void if he does not).",
+      "Simulated chance of 2+: 73.5%. Rung: floor rung.",
+      "Listed by DraftKings at -526."
+     ]
+    },
+    {
+     "label": "Davide Frattesi 1+ shots",
+     "market": "shots",
+     "team": "Lazio",
+     "game": "Lazio v Atalanta",
+     "prob": 0.7927,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Lazio are expected 14.0 shots at home against Atalanta, 11% above their usual 12.6.",
+      "His share while on the pitch: 14% of the team's shots, so 1.97 shots over a full match.",
+      "Expected on the pitch for 78 minutes (chance to start 84%; void if he does not).",
+      "Simulated chance of 1+: 79.3%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    },
+    {
+     "label": "Kenan Karaman 1+ shots",
+     "market": "shots",
+     "team": "Schalke 04",
+     "game": "Schalke 04 v Borussia Dortmund",
+     "prob": 0.773,
+     "price": -833.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Schalke 04 are expected 11.9 shots at home against Borussia Dortmund, 6% below their usual 12.6.",
+      "His share while on the pitch: 16% of the team's shots, so 1.95 shots over a full match.",
+      "Expected on the pitch for 75 minutes (chance to start 89%; void if he does not).",
+      "Simulated chance of 1+: 77.3%. Rung: floor rung.",
+      "Listed by DraftKings at -833."
+     ]
+    },
+    {
+     "label": "Diego Moreira 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "game": "AC Milan v Parma",
+     "prob": 0.8609,
+     "price": -2000.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 15% of the team's shots, so 2.54 shots over a full match.",
+      "Expected on the pitch for 79 minutes (chance to start 91%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -2000."
+     ]
+    },
+    {
+     "label": "Adrien Rabiot 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "game": "AC Milan v Parma",
+     "prob": 0.8127,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 12% of the team's shots, so 2.08 shots over a full match.",
+      "Expected on the pitch for 80 minutes (chance to start 89%; void if he does not).",
+      "Simulated chance of 1+: 81.3%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    },
+    {
+     "label": "Giuliano Simeone 1+ shots",
+     "market": "shots",
+     "team": "Atl\u00e9tico Madrid",
+     "game": "Atl\u00e9tico Madrid v Real Betis",
+     "prob": 0.7256,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Atl\u00e9tico Madrid are expected 15.7 shots at home against Real Betis, 11% above their usual 14.2.",
+      "His share while on the pitch: 10% of the team's shots, so 1.56 shots over a full match.",
+      "Expected on the pitch for 80 minutes (chance to start 81%; void if he does not).",
+      "Simulated chance of 1+: 72.6%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "multi:long10",
+   "kind": "long10",
+   "title": "10-leg parlay across leagues",
+   "chance": 0.0969,
+   "miss": 0.9031,
+   "book_price": 2.262,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "AC Milan v Parma",
+    "Atl\u00e9tico Madrid v Real Betis",
+    "Genoa v Torino",
+    "Juventus v Udinese",
+    "Lazio v Atalanta",
+    "Newcastle United v Sunderland",
+    "Schalke 04 v Borussia Dortmund"
+   ],
+   "how_chosen": "The allocation of floor legs to matches with the highest chance, at most three a match and two a player, with a match from each league. Legs in one match are counted together from its simulation; across matches the chances multiply.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Milutin Osmajic 1+ shots",
+     "market": "shots",
+     "team": "Genoa",
+     "game": "Genoa v Torino",
+     "prob": 0.8609,
+     "price": -3333.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Genoa are expected 13.5 shots at home against Torino, 18% above their usual 11.4.",
+      "His share while on the pitch: 19% of the team's shots, so 2.58 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 88%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -3333."
+     ]
+    },
+    {
+     "label": "Giovanni Simeone 1+ shots",
+     "market": "shots",
+     "team": "Torino",
+     "game": "Genoa v Torino",
+     "prob": 0.8455,
+     "price": -2500.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Torino are expected 10.9 shots away against Genoa, 6% below their usual 11.6.",
+      "His share while on the pitch: 23% of the team's shots, so 2.52 shots over a full match.",
+      "Expected on the pitch for 75 minutes (chance to start 80%; void if he does not).",
+      "Simulated chance of 1+: 84.6%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
+     ]
+    },
+    {
+     "label": "Harvey Barnes 2+ shots",
+     "market": "shots",
+     "team": "Newcastle United",
+     "game": "Newcastle United v Sunderland",
+     "prob": 0.7346,
+     "price": -526.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Newcastle United are expected 15.4 shots at home against Sunderland, 14% above their usual 13.5.",
+      "His share while on the pitch: 21% of the team's shots, so 3.21 shots over a full match.",
+      "Expected on the pitch for 79 minutes (chance to start 88%; void if he does not).",
+      "Simulated chance of 2+: 73.5%. Rung: floor rung.",
+      "Listed by DraftKings at -526."
+     ]
+    },
+    {
+     "label": "Davide Frattesi 1+ shots",
+     "market": "shots",
+     "team": "Lazio",
+     "game": "Lazio v Atalanta",
+     "prob": 0.7927,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Lazio are expected 14.0 shots at home against Atalanta, 11% above their usual 12.6.",
+      "His share while on the pitch: 14% of the team's shots, so 1.97 shots over a full match.",
+      "Expected on the pitch for 78 minutes (chance to start 84%; void if he does not).",
+      "Simulated chance of 1+: 79.3%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    },
+    {
+     "label": "Kenan Karaman 1+ shots",
+     "market": "shots",
+     "team": "Schalke 04",
+     "game": "Schalke 04 v Borussia Dortmund",
+     "prob": 0.773,
+     "price": -833.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Schalke 04 are expected 11.9 shots at home against Borussia Dortmund, 6% below their usual 12.6.",
+      "His share while on the pitch: 16% of the team's shots, so 1.95 shots over a full match.",
+      "Expected on the pitch for 75 minutes (chance to start 89%; void if he does not).",
+      "Simulated chance of 1+: 77.3%. Rung: floor rung.",
+      "Listed by DraftKings at -833."
+     ]
+    },
+    {
+     "label": "Felix Nmecha 1+ shots",
+     "market": "shots",
+     "team": "Borussia Dortmund",
+     "game": "Schalke 04 v Borussia Dortmund",
+     "prob": 0.7657,
+     "price": -769.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Borussia Dortmund are expected 13.6 shots away against Schalke 04, 4% below their usual 14.1.",
+      "His share while on the pitch: 13% of the team's shots, so 1.74 shots over a full match.",
+      "Expected on the pitch for 82 minutes (chance to start 85%; void if he does not).",
+      "Simulated chance of 1+: 76.6%. Rung: floor rung.",
+      "Listed by DraftKings at -769."
+     ]
+    },
+    {
+     "label": "Teun Koopmeiners 1+ shots",
+     "market": "shots",
+     "team": "Juventus",
+     "game": "Juventus v Udinese",
+     "prob": 0.7557,
+     "price": -1111.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Juventus are expected 17.0 shots at home against Udinese, 15% above their usual 14.8.",
+      "His share while on the pitch: 10% of the team's shots, so 1.70 shots over a full match.",
+      "Expected on the pitch for 82 minutes (chance to start 84%; void if he does not).",
+      "Simulated chance of 1+: 75.6%. Rung: floor rung.",
+      "Listed by DraftKings at -1111."
+     ]
+    },
+    {
+     "label": "Diego Moreira 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "game": "AC Milan v Parma",
+     "prob": 0.8609,
+     "price": -2000.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 15% of the team's shots, so 2.54 shots over a full match.",
+      "Expected on the pitch for 79 minutes (chance to start 91%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -2000."
+     ]
+    },
+    {
+     "label": "Adrien Rabiot 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "game": "AC Milan v Parma",
+     "prob": 0.8127,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 12% of the team's shots, so 2.08 shots over a full match.",
+      "Expected on the pitch for 80 minutes (chance to start 89%; void if he does not).",
+      "Simulated chance of 1+: 81.3%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    },
+    {
+     "label": "Giuliano Simeone 1+ shots",
+     "market": "shots",
+     "team": "Atl\u00e9tico Madrid",
+     "game": "Atl\u00e9tico Madrid v Real Betis",
+     "prob": 0.7256,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Atl\u00e9tico Madrid are expected 15.7 shots at home against Real Betis, 11% above their usual 14.2.",
+      "His share while on the pitch: 10% of the team's shots, so 1.56 shots over a full match.",
+      "Expected on the pitch for 80 minutes (chance to start 81%; void if he does not).",
+      "Simulated chance of 1+: 72.6%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "multi:lotto",
+   "kind": "lotto",
+   "title": "Lotto parlay",
+   "chance": 0.0908,
+   "miss": 0.9092,
+   "book_price": 9.516,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "AC Milan v Parma",
+    "Atl\u00e9tico Madrid v Real Betis",
+    "Newcastle United v Sunderland",
+    "Stade Rennais v Brest"
+   ],
+   "how_chosen": "A longshot, and the only slip with legs under the floor. Match markets only, one leg a match, each the side the simulation rates likeliest. The likeliest such combination whose fair price from the model's own chance is 10 to 1 or longer. Both teams to score is left off: the feed does not say which price is yes and which is no. bet365 lists no usable match market in every required league today",
+   "early": true,
+   "legs": [
+    {
+     "label": "Newcastle United to win",
+     "market": "ml",
+     "team": null,
+     "game": "Newcastle United v Sunderland",
+     "prob": 0.5233,
+     "price": -125.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Newcastle United 1.70, Sunderland 1.02.",
+      "Simulated chance: 52.3%.",
+      "Listed by DraftKings at -125."
+     ]
+    },
+    {
+     "label": "Stade Rennais to win",
+     "market": "ml",
+     "team": null,
+     "game": "Stade Rennais v Brest",
+     "prob": 0.4672,
+     "price": 105.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Stade Rennais 1.82, Brest 1.39.",
+      "Simulated chance: 46.7%.",
+      "Listed by DraftKings at +105."
+     ]
+    },
+    {
+     "label": "Under 3.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "AC Milan v Parma",
+     "prob": 0.6911,
+     "price": -175.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: AC Milan 1.96, Parma 0.80.",
+      "Simulated chance: 69.1%.",
+      "Listed by DraftKings at -175."
+     ]
+    },
+    {
+     "label": "Atl\u00e9tico Madrid to win",
+     "market": "ml",
+     "team": null,
+     "game": "Atl\u00e9tico Madrid v Real Betis",
+     "prob": 0.5373,
+     "price": -156.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Atl\u00e9tico Madrid 1.83, Real Betis 1.10.",
+      "Simulated chance: 53.7%.",
+      "Listed by DraftKings at -156."
+     ]
+    }
+   ],
+   "locked": false
+  }
+ ],
+ "parlays": [
+  {
+   "id": "parlay:req1",
+   "kind": "req1",
+   "title": "Slip 1: Scorer + double chance or match result + total goals",
+   "chance": 0.16,
+   "miss": 0.84,
+   "book_price": 10.12,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "Marseille v Nice"
+   ],
+   "how_chosen": "Made on the owner's request. From this match, the set of this shape the simulation gives the highest chance at DraftKings, its legs counted together from the match's simulations. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price. A scorer leg is void if he does not start. It is one match: a same-game slip. The likeliest two-match set comes to 2.5%, under the 5% bar. Left out, no listed set of this shape: Osasuna v Elche (DraftKings has no a listed scorer); SV Elversberg v VfB Stuttgart (DraftKings has no a listed scorer).",
+   "early": true,
+   "legs": [
+    {
+     "label": "Amine Gouiri to score",
+     "market": "atg",
+     "team": "Marseille",
+     "game": "Marseille v Nice",
+     "prob": 0.4095,
+     "price": 120.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "His share of Marseille's chances gives 0.58 expected goals over a full match (Marseille expected 1.97).",
+      "Simulated chance to score: 41.0%.",
+      "Listed by DraftKings at +120."
+     ]
+    },
+    {
+     "label": "Marseille to win",
+     "market": "ml",
+     "team": null,
+     "game": "Marseille v Nice",
+     "prob": 0.5411,
+     "price": 100.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Marseille 1.97, Nice 1.21, from the engine's own ratings.",
+      "Simulated chance: 54.1%.",
+      "Listed by DraftKings at +100."
+     ]
+    },
+    {
+     "label": "Over 3.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Marseille v Nice",
+     "prob": 0.3911,
+     "price": 130.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Marseille 1.97, Nice 1.21, from the engine's own ratings.",
+      "Simulated chance: 39.1%.",
+      "Listed by DraftKings at +130."
+     ]
+    }
+   ],
+   "slot": 1,
+   "shape": "Scorer + double chance or match result + total goals",
+   "relaxed": true
+  },
+  {
+   "id": "parlay:req2",
+   "kind": "req2",
+   "title": "Slip 2: Match result + total goals",
+   "chance": 0.0594,
+   "miss": 0.9406,
+   "book_price": 12.099,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "AC Milan v Parma",
+    "Juventus v Udinese",
+    "Schalke 04 v Borussia Dortmund"
+   ],
+   "how_chosen": "Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at DraftKings, its legs counted together from that match's simulations; then the 3 likeliest matches joined, their chances multiplied. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price.",
+   "early": true,
+   "legs": [
+    {
+     "label": "AC Milan to win",
+     "market": "ml",
+     "team": null,
+     "game": "AC Milan v Parma",
+     "prob": 0.6513,
+     "price": -500.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: AC Milan 1.96, Parma 0.80, from the engine's own ratings.",
+      "Simulated chance: 65.1%.",
+      "Listed by DraftKings at -500."
+     ]
+    },
+    {
+     "label": "Under 3.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "AC Milan v Parma",
+     "prob": 0.6911,
+     "price": -175.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: AC Milan 1.96, Parma 0.80, from the engine's own ratings.",
+      "Simulated chance: 69.1%.",
+      "Listed by DraftKings at -175."
+     ]
+    },
+    {
+     "label": "Juventus to win",
+     "market": "ml",
+     "team": null,
+     "game": "Juventus v Udinese",
+     "prob": 0.627,
+     "price": -244.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Juventus 1.85, Udinese 0.79, from the engine's own ratings.",
+      "Simulated chance: 62.7%.",
+      "Listed by DraftKings at -244."
+     ]
+    },
+    {
+     "label": "Over 2.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Juventus v Udinese",
+     "prob": 0.4899,
+     "price": -125.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Juventus 1.85, Udinese 0.79, from the engine's own ratings.",
+      "Simulated chance: 49.0%.",
+      "Listed by DraftKings at -125."
+     ]
+    },
+    {
+     "label": "Borussia Dortmund to win",
+     "market": "ml",
+     "team": null,
+     "game": "Schalke 04 v Borussia Dortmund",
+     "prob": 0.6038,
+     "price": -167.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Schalke 04 0.93, Borussia Dortmund 1.97, from the engine's own ratings.",
+      "Simulated chance: 60.4%.",
+      "Listed by DraftKings at -167."
+     ]
+    },
+    {
+     "label": "Under 3.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Schalke 04 v Borussia Dortmund",
+     "prob": 0.6744,
+     "price": -172.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Schalke 04 0.93, Borussia Dortmund 1.97, from the engine's own ratings.",
+      "Simulated chance: 67.4%.",
+      "Listed by DraftKings at -172."
+     ]
+    }
+   ],
+   "slot": 2,
+   "shape": "Match result + total goals",
+   "relaxed": true
+  },
+  {
+   "id": "parlay:req3",
+   "kind": "req3",
+   "title": "Slip 3: Double chance + total goals",
+   "chance": 0.0862,
+   "miss": 0.9138,
+   "book_price": 11.895,
+   "book": "bet365",
+   "lift": null,
+   "games": [
+    "Juventus v Udinese",
+    "Newcastle United v Sunderland",
+    "Tottenham Hotspur v Arsenal"
+   ],
+   "how_chosen": "Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at bet365, its legs counted together from that match's simulations; then the 3 likeliest matches joined, their chances multiplied. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price. Left out, no listed set of this shape: Genoa v Torino (bet365 has no a listed total-goals line); Osasuna v Elche (bet365 has no a listed double chance or a listed total-goals line); Lazio v Atalanta (bet365 has no a listed total-goals line); Schalke 04 v Borussia Dortmund (bet365 has no a listed total-goals line); Athletic Club v Real Madrid (bet365 has no a listed double chance or a listed total-goals line); Stade Rennais v Brest (bet365 has no a listed total-goals line); Getafe v Valencia (bet365 has no a listed double chance or a listed total-goals line); AC Milan v Parma (bet365 has no a listed total-goals line); Marseille v Nice (bet365 has no a listed total-goals line); Atl\u00e9tico Madrid v Real Betis (bet365 has no a listed double chance or a listed total-goals line).",
+   "early": true,
+   "legs": [
+    {
+     "label": "Newcastle United or Sunderland",
+     "market": "dc",
+     "team": null,
+     "game": "Newcastle United v Sunderland",
+     "prob": 0.7404,
+     "price": -400.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Newcastle United 1.70, Sunderland 1.02, from the engine's own ratings.",
+      "Simulated chance: 74.0%.",
+      "Listed by bet365 at -400."
+     ]
+    },
+    {
+     "label": "Over 2.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Newcastle United v Sunderland",
+     "prob": 0.5139,
+     "price": -118.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Newcastle United 1.70, Sunderland 1.02, from the engine's own ratings.",
+      "Simulated chance: 51.4%.",
+      "Listed by bet365 at -118."
+     ]
+    },
+    {
+     "label": "Juventus or Udinese",
+     "market": "dc",
+     "team": null,
+     "game": "Juventus v Udinese",
+     "prob": 0.764,
+     "price": -550.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Juventus 1.85, Udinese 0.79, from the engine's own ratings.",
+      "Simulated chance: 76.4%.",
+      "Listed by bet365 at -550."
+     ]
+    },
+    {
+     "label": "Over 2.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Juventus v Udinese",
+     "prob": 0.4899,
+     "price": -121.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Juventus 1.85, Udinese 0.79, from the engine's own ratings.",
+      "Simulated chance: 49.0%.",
+      "Listed by bet365 at -121."
+     ]
+    },
+    {
+     "label": "Draw or Arsenal",
+     "market": "dc",
+     "team": null,
+     "game": "Tottenham Hotspur v Arsenal",
+     "prob": 0.7966,
+     "price": -450.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Tottenham Hotspur 0.93, Arsenal 1.61, from the engine's own ratings.",
+      "Simulated chance: 79.7%.",
+      "Listed by bet365 at -450."
+     ]
+    },
+    {
+     "label": "Under 2.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Tottenham Hotspur v Arsenal",
+     "prob": 0.5335,
+     "price": -105.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Tottenham Hotspur 0.93, Arsenal 1.61, from the engine's own ratings.",
+      "Simulated chance: 53.3%.",
+      "Listed by bet365 at -105."
+     ]
+    }
+   ],
+   "slot": 3,
+   "shape": "Double chance + total goals",
+   "relaxed": true
+  },
+  {
+   "id": "parlay:req4",
+   "kind": "req4",
+   "title": "Slip 4: Hybrid: a match market with a player leg",
+   "chance": 0.0825,
+   "miss": 0.9175,
+   "book_price": 8.763,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "AC Milan v Parma",
+    "Genoa v Torino",
+    "Lazio v Atalanta",
+    "Schalke 04 v Borussia Dortmund"
+   ],
+   "how_chosen": "Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at DraftKings, its legs counted together from that match's simulations; then the 4 likeliest matches joined, their chances multiplied. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price. Left out, no listed set of this shape: Osasuna v Elche (DraftKings has no a player leg); SV Elversberg v VfB Stuttgart (DraftKings has no a player leg).",
+   "early": true,
+   "legs": [
+    {
+     "label": "Under 3.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "AC Milan v Parma",
+     "prob": 0.6911,
+     "price": -175.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: AC Milan 1.96, Parma 0.80, from the engine's own ratings.",
+      "Simulated chance: 69.1%.",
+      "Listed by DraftKings at -175."
+     ]
+    },
+    {
+     "label": "Diego Moreira 1+ shots",
+     "market": "shots",
+     "team": "AC Milan",
+     "game": "AC Milan v Parma",
+     "prob": 0.8609,
+     "price": -2000.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: AC Milan are expected 16.9 shots at home against Parma, 28% above their usual 13.2.",
+      "His share while on the pitch: 15% of the team's shots, so 2.54 shots over a full match.",
+      "Expected on the pitch for 79 minutes (chance to start 91%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -2000."
+     ]
+    },
+    {
+     "label": "Under 3.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Lazio v Atalanta",
+     "prob": 0.706,
+     "price": -152.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Lazio 1.41, Atalanta 1.31, from the engine's own ratings.",
+      "Simulated chance: 70.6%.",
+      "Listed by DraftKings at -152."
+     ]
+    },
+    {
+     "label": "Davide Frattesi 1+ shots",
+     "market": "shots",
+     "team": "Lazio",
+     "game": "Lazio v Atalanta",
+     "prob": 0.7927,
+     "price": -1429.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Lazio are expected 14.0 shots at home against Atalanta, 11% above their usual 12.6.",
+      "His share while on the pitch: 14% of the team's shots, so 1.97 shots over a full match.",
+      "Expected on the pitch for 78 minutes (chance to start 84%; void if he does not).",
+      "Simulated chance of 1+: 79.3%. Rung: floor rung.",
+      "Listed by DraftKings at -1429."
+     ]
+    },
+    {
+     "label": "Under 3.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Schalke 04 v Borussia Dortmund",
+     "prob": 0.6744,
+     "price": -172.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Schalke 04 0.93, Borussia Dortmund 1.97, from the engine's own ratings.",
+      "Simulated chance: 67.4%.",
+      "Listed by DraftKings at -172."
+     ]
+    },
+    {
+     "label": "Kenan Karaman 1+ shots",
+     "market": "shots",
+     "team": "Schalke 04",
+     "game": "Schalke 04 v Borussia Dortmund",
+     "prob": 0.773,
+     "price": -833.0,
+     "book": "DraftKings",
+     "matchup": "neutral",
+     "why": [
+      "Matchup neutral: Schalke 04 are expected 11.9 shots at home against Borussia Dortmund, 6% below their usual 12.6.",
+      "His share while on the pitch: 16% of the team's shots, so 1.95 shots over a full match.",
+      "Expected on the pitch for 75 minutes (chance to start 89%; void if he does not).",
+      "Simulated chance of 1+: 77.3%. Rung: floor rung.",
+      "Listed by DraftKings at -833."
+     ]
+    },
+    {
+     "label": "Under 2.5 goals",
+     "market": "total_goals",
+     "team": null,
+     "game": "Genoa v Torino",
+     "prob": 0.6032,
+     "price": -156.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Genoa 1.25, Torino 1.01, from the engine's own ratings.",
+      "Simulated chance: 60.3%.",
+      "Listed by DraftKings at -156."
+     ]
+    },
+    {
+     "label": "Milutin Osmajic 1+ shots",
+     "market": "shots",
+     "team": "Genoa",
+     "game": "Genoa v Torino",
+     "prob": 0.8609,
+     "price": -3333.0,
+     "book": "DraftKings",
+     "matchup": "strong",
+     "why": [
+      "Matchup strong: Genoa are expected 13.5 shots at home against Torino, 18% above their usual 11.4.",
+      "His share while on the pitch: 19% of the team's shots, so 2.58 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 88%; void if he does not).",
+      "Simulated chance of 1+: 86.1%. Rung: floor rung.",
+      "Listed by DraftKings at -3333."
+     ]
+    }
+   ],
+   "slot": 4,
+   "shape": "Hybrid: a match market with a player leg",
+   "relaxed": true
+  }
+ ],
+ "parlay_notes": [],
+ "cashed": [],
+ "skipped": [
+  "Genoa v Torino: no 4-leg slip: not enough legs clear the rules at one book",
+  "Genoa v Torino: no 6-leg slip: not enough legs clear the rules at one book",
+  "Osasuna v Elche: no 4-leg slip: not enough legs clear the rules at one book",
+  "Osasuna v Elche: no 6-leg slip: not enough legs clear the rules at one book",
+  "Osasuna v Elche: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+  "Everton v Fulham: no 4-leg slip: not enough legs clear the rules at one book",
+  "Everton v Fulham: no 6-leg slip: not enough legs clear the rules at one book",
+  "Everton v Fulham: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+  "Newcastle United v Sunderland: no 4-leg slip: not enough legs clear the rules at one book",
+  "Newcastle United v Sunderland: no 6-leg slip: not enough legs clear the rules at one book",
+  "Lazio v Atalanta: no 4-leg slip: not enough legs clear the rules at one book",
+  "Lazio v Atalanta: no 6-leg slip: not enough legs clear the rules at one book",
+  "Troyes v Lyon: no 4-leg slip: not enough legs clear the rules at one book",
+  "Troyes v Lyon: no 6-leg slip: not enough legs clear the rules at one book",
+  "Schalke 04 v Borussia Dortmund: no 4-leg slip: not enough legs clear the rules at one book",
+  "Schalke 04 v Borussia Dortmund: no 6-leg slip: not enough legs clear the rules at one book",
+  "Schalke 04 v Borussia Dortmund: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+  "Athletic Club v Real Madrid: no 4-leg slip: not enough legs clear the rules at one book",
+  "Athletic Club v Real Madrid: no 6-leg slip: not enough legs clear the rules at one book",
+  "Athletic Club v Real Madrid: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+  "Stade Rennais v Brest: no 4-leg slip: not enough legs clear the rules at one book",
+  "Stade Rennais v Brest: no 6-leg slip: not enough legs clear the rules at one book",
+  "Tottenham Hotspur v Arsenal: no 4-leg slip: not enough legs clear the rules at one book",
+  "Tottenham Hotspur v Arsenal: no 6-leg slip: not enough legs clear the rules at one book",
+  "Tottenham Hotspur v Arsenal: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+  "SV Elversberg v VfB Stuttgart: no 4-leg slip: not enough legs clear the rules at one book",
+  "SV Elversberg v VfB Stuttgart: no 6-leg slip: not enough legs clear the rules at one book",
+  "SV Elversberg v VfB Stuttgart: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+  "Juventus v Udinese: no 4-leg slip: not enough legs clear the rules at one book",
+  "Juventus v Udinese: no 6-leg slip: not enough legs clear the rules at one book",
+  "Juventus v Udinese: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+  "Getafe v Valencia: no 4-leg slip: not enough legs clear the rules at one book",
+  "Getafe v Valencia: no 6-leg slip: not enough legs clear the rules at one book",
+  "Getafe v Valencia: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+  "AC Milan v Parma: no 4-leg slip: not enough legs clear the rules at one book",
+  "AC Milan v Parma: no 6-leg slip: not enough legs clear the rules at one book",
+  "Marseille v Nice: no 4-leg slip: not enough legs clear the rules at one book",
+  "Marseille v Nice: no 6-leg slip: not enough legs clear the rules at one book",
+  "Atl\u00e9tico Madrid v Real Betis: no 4-leg slip: not enough legs clear the rules at one book",
+  "Atl\u00e9tico Madrid v Real Betis: no 6-leg slip: not enough legs clear the rules at one book",
+  "Atl\u00e9tico Madrid v Real Betis: No scorer slip: no likely starter with a listed price has a 20% chance to score."
+ ]
+}
