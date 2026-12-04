@@ -24,11 +24,17 @@ LINES = {"NHL": {"bar": 0.70, "plus_spread_bar": 0.80}, "NBA": {"bar": 0.75, "pl
 PRICE_FLOOR = -1000
 MAX_PARTS = 6
 MIN_CHANCE = 0.05
+MIN_PRICE = 100                    # no slip pays less than this at its listed prices multiplied (owner, 4 December 2026); None is off
 LINES_WINDOW = (100, 250)          # a moneyline/spread parlay is priced +100 to +250
 
 
 def dec(american: float) -> float:
     return to_decimal(float(american))
+
+
+def under_min_price(d: float) -> bool:
+    """True when listed prices that multiply to the decimal price `d` pay less than MIN_PRICE."""
+    return MIN_PRICE is not None and d < dec(MIN_PRICE) - 1e-9
 
 
 def line_label(market: str, side: str, line: float) -> str:

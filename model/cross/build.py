@@ -39,6 +39,7 @@ SOURCES = {"NBA": ROOT / "nba" / "output" / "nba_site.json", "NHL": ROOT / "nhl"
 SETTINGS = {
     "window_hours": 24,     # a part must start within this long of the run: one betting day
     "min_chance": 0.05,     # no slip under 5% is issued (CLAUDE.md, "Which slips are issued")
+    "min_price": 100,       # no slip pays less than this at its listed prices multiplied (owner, 4 December 2026); None is off
     "min_sports": 2,        # a cross-sport slip spans at least two sports
     "show_locked_hours": 12,  # a locked slip stays on the page this long after its first start
 }
@@ -66,6 +67,11 @@ def multiplied(prices: list) -> int | None:
     for p in prices:
         d *= to_decimal(float(p))
     return decimal_to_american(d)
+
+
+def _short(price, c: dict) -> bool:
+    """True when a slip's joined listed price is under the minimum a slip needs. A slip with no joined price is not judged."""
+    return c.get("min_price") is not None and price is not None and to_decimal(float(price)) < to_decimal(float(c["min_price"])) - 1e-9
 
 
 # ---------------------------------------------------------------- each sport's issued slips, in one shape
@@ -282,20 +288,26 @@ def build(parts: list[dict], now: datetime, settings: dict = SETTINGS) -> dict:
     for k in range(c["min_sports"], len(cores) + 1):
         s = _slip("sgp", f"Cross-sport multi-SGP · {' + '.join(p['sport'] for p in cores[:k])}", cores[:k],
                   "each sport's highest-chance core slip (its best 4-leg), joined; chosen by the algorithms' chance alone")
-        if s["chance"] >= c["min_chance"]:
-            slips.append(s)
-        else:
+        if s["chance"] < c["min_chance"]:
             notes.append(f"{s['title']} not issued: {s['chance']:.1%} is under the {c['min_chance']:.0%} a slip needs.")
+        elif _short(s["book_price"], c):
+            notes.append(f"{s['title']} not issued: its listed prices multiply to {s['book_price']:+d}, shorter than the {c['min_price']:+d} a slip needs.")
+        else:
+            slips.append(s)
     mls = best_per_sport(live, "ml")
     if len(mls) >= c["min_sports"]:
         s = _slip("ml", f"Cross-sport moneyline · {' + '.join(p['sport'] for p in mls)}", mls,
                   "each sport's highest-chance moneyline pick, joined; every pick has already cleared its own sport's bar")
-        if s["chance"] >= c["min_chance"]:
+        if _short(s["book_price"], c):
+            notes.append(f"No cross-sport moneyline slip: its listed prices multiply to {s['book_price']:+d}, shorter than the {c['min_price']:+d} a slip needs.")
+        elif s["chance"] >= c["min_chance"]:
             slips.append(s)
     else:
         have = ", ".join(p["sport"] for p in mls)
         notes.append("No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and "
-                     + (f"only {have} has one that has not started." if have else "no sport has one that has not started."))
+                     + (f"only {have} has one that has not started." if have else "no sport has one that has not started.")
+                     + (f" A moneyline single is issued only when it pays {c['min_price']:+d} or longer; the lines that clear the bar are joined in the "
+                        "moneyline & spread parlays." if c.get("min_price") is not None else ""))
     return {"slips": slips, "notes": notes}
 
 

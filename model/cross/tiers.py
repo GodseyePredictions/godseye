@@ -123,8 +123,9 @@ def line_sets(sport: str, lines: list[dict], date: str) -> tuple[list[dict], lis
         return [], [f"No {sport} moneyline & spread parlay: it needs a line that clears the {sport} bar ({bar['bar']:.0%}"
                     + (f", a plus puck line {bar['plus_spread_bar']:.0%}, both goalies confirmed" if sport == "NHL" else "")
                     + f") in two games, and {have}."]
-    out, notes = [], []
-    for k in list(range(2, len(ranked) + 1))[-LINE_SETS:]:
+    out, notes, short = [], [], 0
+    sizes = list(range(2, len(ranked) + 1))[-LINE_SETS:]
+    for k in sizes:
         sel = ranked[:k]
         chance, d = 1.0, 1.0
         for p in sel:
@@ -134,12 +135,20 @@ def line_sets(sport: str, lines: list[dict], date: str) -> tuple[list[dict], lis
         if chance < P.MIN_CHANCE:
             notes.append(f"No {k}-leg {sport} moneyline & spread parlay: {chance:.1%} is under the {P.MIN_CHANCE:.0%} a slip needs.")
             continue
+        if P.under_min_price(d):                                     # the k most likely lines stay the set: the price picks no leg
+            short += 1
+            notes.append(f"No {k}-leg {sport} moneyline & spread parlay: its listed prices multiply to {P.decimal_to_american(d):+d}, "
+                         f"shorter than the {P.MIN_PRICE:+d} a slip needs.")
+            continue
         out.append({**P.slip(f"{sport.lower()}-lines-{k}", f"{sport} moneyline & spread parlay · {k}-leg", f,
                              f"the {k} most likely {sport} moneylines and spreads that clear the {sport} bar, one per game; chosen by the algorithm's chance alone", date),
                     "sport": sport, "legs_n": k})
-    if len(out) < LINE_SETS:
+    if len(out) < LINE_SETS and not short:
         notes.append(f"{len(ranked)} {sport} line{'s' if len(ranked) != 1 else ''} clear{'' if len(ranked) != 1 else 's'} the bar tonight, "
                      f"so {len(out)} moneyline & spread parlay{'s are' if len(out) != 1 else ' is'} issued, not {LINE_SETS}.")
+    elif short and len(sizes) < LINE_SETS:
+        notes.append(f"{len(ranked)} {sport} line{'s' if len(ranked) != 1 else ''} clear{'' if len(ranked) != 1 else 's'} the bar tonight, "
+                     f"enough for {len(sizes)} moneyline & spread parlay{'s' if len(sizes) != 1 else ''}, not {LINE_SETS}.")
     return out, notes
 
 
@@ -167,6 +176,10 @@ def cross_line_sets(lines: list[dict], date: str) -> tuple[list[dict], list[str]
             chance *= p["chance"]
             d *= P.dec(p["price"])
         if chance < P.MIN_CHANCE:
+            continue
+        if P.under_min_price(d):
+            notes.append(f"No {2 * k}-leg NBA + NHL moneyline & spread parlay: its listed prices multiply to {P.decimal_to_american(d):+d}, "
+                         f"shorter than the {P.MIN_PRICE:+d} a slip needs.")
             continue
         f = {"chance": round(chance, 5), "book_price": P.decimal_to_american(d), "parts": sorted(sel, key=lambda p: p["start_utc"])}
         out.append({**P.slip(f"cross-lines-{2 * k}", f"NBA + NHL moneyline & spread parlay · {2 * k}-leg", f,

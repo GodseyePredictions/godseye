@@ -86,7 +86,7 @@ def test_nothing_under_five_percent_and_every_empty_tier_says_why():
     assert slips == [] and all("No new" in s["notes"][0] for s in meta["scopes"])
 
 
-def test_moneyline_and_spread_sets_are_the_three_longest_of_the_likeliest_lines():
+def test_moneyline_and_spread_sets_are_the_three_longest_of_the_likeliest_lines(no_min_price):
     lines = [part(f"G{i}", "2026-12-03T00:00:00+00:00", c, pr) for i, (c, pr) in enumerate([(0.86, -840), (0.84, -598), (0.82, -326), (0.80, -570), (0.77, -185)])]
     lines.append(part("G0", "2026-12-03T00:00:00+00:00", 0.76, -110))             # a second line in a game: the likelier one is used
     sets, notes = T.line_sets("NBA", lines, DATE)
@@ -99,7 +99,7 @@ def test_moneyline_and_spread_sets_are_the_three_longest_of_the_likeliest_lines(
     assert none == [] and "none does" in notes[0] and "both goalies confirmed" in notes[0]
 
 
-def test_cross_line_sets_need_a_line_that_clears_in_each_sport():
+def test_cross_line_sets_need_a_line_that_clears_in_each_sport(no_min_price):
     nba = [part("N1", "2026-12-03T00:00:00+00:00", 0.86, -840), part("N2", "2026-12-03T00:00:00+00:00", 0.84, -598)]
     nhl = [part("H1", "2026-12-03T00:30:00+00:00", 0.72, -260, sport="NHL")]
     sets, notes = T.cross_line_sets(nba, DATE)
@@ -107,6 +107,21 @@ def test_cross_line_sets_need_a_line_that_clears_in_each_sport():
     sets, notes = T.cross_line_sets(nba + nhl, DATE)
     assert [s["legs_n"] for s in sets] == [2] and sets[0]["sports"] == ["NBA", "NHL"] and "needs 2 lines" in notes[0]
     assert sets[0]["chance"] == pytest.approx(0.86 * 0.72, abs=1e-5)
+
+
+def test_a_line_parlay_under_the_minimum_price_is_not_issued_and_says_why():
+    """Owner, 4 December 2026: no slip pays less than +100. The k most likely lines stay the set: the price picks no leg."""
+    lines = [part(f"G{i}", "2026-12-03T00:00:00+00:00", c, pr) for i, (c, pr) in enumerate([(0.86, -840), (0.84, -598), (0.82, -326), (0.80, -570), (0.77, -185)])]
+    sets, notes = T.line_sets("NBA", lines, DATE)
+    assert [s["legs_n"] for s in sets] == [4, 5] and all(P.dec(s["book_price"]) >= P.dec(P.MIN_PRICE) for s in sets)
+    assert [p["game"] for p in sorted(sets[0]["parts"], key=lambda p: -p["chance"])] == ["G0", "G1", "G2", "G3"]   # still the four most likely
+    assert len(notes) == 1 and "No 3-leg NBA moneyline & spread parlay" in notes[0] and "-141" in notes[0] and "shorter than the +100" in notes[0]
+    none, notes = T.line_sets("NBA", lines[:3], DATE)                                           # the pair and the three both pay under +100
+    assert none == [] and sum("shorter than the +100" in n for n in notes) == 2 and "enough for 2" in notes[-1]
+    nhl = [part("H1", "2026-12-03T00:30:00+00:00", 0.72, -260, sport="NHL")]
+    sets, notes = T.cross_line_sets(lines[:2] + nhl, DATE)                                      # -840 and -260 multiply to -182
+    assert sets == [] and "No 2-leg NBA + NHL" in notes[0] and "-182" in notes[0]
+    assert not P.under_min_price(2.0) and P.under_min_price(1.99)
 
 
 def test_a_search_can_be_made_to_carry_one_part():

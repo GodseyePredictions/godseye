@@ -74,7 +74,7 @@ def test_multi_sgp_joins_each_sports_best_core_slip_by_chance_alone():
     assert [p["id"] for p in build.build(parts(nba_doc=cheap), NOW)["slips"][0]["parts"]] == ["x", "b"]
 
 
-def test_cross_moneyline_joins_each_sports_best_pick_and_needs_two_sports():
+def test_cross_moneyline_joins_each_sports_best_pick_and_needs_two_sports(no_min_price):
     out = build.build(parts(), NOW)
     ml = [s for s in out["slips"] if s["kind"] == "ml"]
     assert len(ml) == 1 and [p["id"] for p in ml[0]["parts"]] == ["m2", "xm"]                    # HOU 82% then WSH 82%: each sport's best pick
@@ -87,6 +87,21 @@ def test_cross_moneyline_joins_each_sports_best_pick_and_needs_two_sports():
     assert any("No cross-sport moneyline slip" in n and "only NHL has one" in n for n in out["notes"])
 
 
+def test_a_cross_sport_slip_under_the_minimum_price_is_not_issued_and_says_why():
+    """Owner, 4 December 2026: no slip pays less than +100 at its listed prices multiplied."""
+    out = build.build(parts(), NOW)                                                              # HOU -400 and WSH -375 multiply to -171
+    assert not [s for s in out["slips"] if s["kind"] == "ml"]
+    assert any("No cross-sport moneyline slip" in n and "-171" in n and "shorter than the +100 a slip needs" in n for n in out["notes"])
+    assert out["slips"] and all(s["book_price"] is None or build.to_decimal(s["book_price"]) >= 2 for s in out["slips"])
+    none = json.loads(json.dumps(NBA))
+    for g in none["games"]:
+        g["tickets"] = [t for t in g["tickets"] if t["type"] != "moneyline"]
+    out = build.build(parts(nba_doc=none), NOW)
+    assert any("only NHL has one" in n and "issued only when it pays +100 or longer" in n for n in out["notes"])
+    assert not build._short(None, build.SETTINGS)                                                # no joined price: not judged, never invented
+    assert build._short(-101, build.SETTINGS) and not build._short(100, build.SETTINGS)
+
+
 def test_one_sport_is_not_a_cross_sport_slip_and_a_missing_price_is_not_invented():
     out = build.build(build.nhl_parts(NHL), NOW)
     assert out["slips"] == [] and any("No cross-sport multi-SGP" in n for n in out["notes"])
@@ -95,7 +110,7 @@ def test_one_sport_is_not_a_cross_sport_slip_and_a_missing_price_is_not_invented
     assert three["book_price"] is None and build.multiplied([]) is None and build.multiplied([-110, None]) is None
 
 
-def test_nothing_under_the_chance_bar_and_only_games_inside_the_window():
+def test_nothing_under_the_chance_bar_and_only_games_inside_the_window(no_min_price):
     low = {**build.SETTINGS, "min_chance": 0.5}
     out = build.build(parts(), NOW, low)
     assert [s["kind"] for s in out["slips"]] == ["ml"] and any("under the 50% a slip needs" in n for n in out["notes"])
@@ -106,7 +121,7 @@ def test_nothing_under_the_chance_bar_and_only_games_inside_the_window():
     assert [s["sports"] for s in out["slips"] if s["kind"] == "sgp"] == [["NBA", "NFL"]]
 
 
-def test_a_slip_locks_at_its_first_start(tmp_path):
+def test_a_slip_locks_at_its_first_start(tmp_path, no_min_price):
     src = {}
     for name, doc in (("NBA", NBA), ("NHL", NHL), ("NFL", NFL)):
         src[name] = tmp_path / f"{name}.json"; src[name].write_text(json.dumps(doc))
