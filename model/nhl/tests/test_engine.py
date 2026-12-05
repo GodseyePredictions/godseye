@@ -804,7 +804,7 @@ def test_anytime_scorer_singles_to_quadruples(world):
               "legs": [{**l, "player_id": l["player_id"] * 10 + i} if l.get("player_id") else l for l in out["legs"]]} for i in range(5)]
     src = {(g["game_id"], l["player_id"]): l for g in games for l in g["legs"] if l["market"] == "goals" and l.get("rung") == 1}
     a = cfg["tickets"]["scorer_props"]
-    assert a["counts"] == {1: 6, 2: 4, 3: 3, 4: 2} and a["shown_under_bar"] == [3, 4]
+    assert a["counts"] == {1: 10, 2: 4, 3: 3, 4: 2} and a["shown_under_bar"] == [3, 4]
     slips, notes = tickets.scorer_props(games, cfg)
     assert slips and len({t["kind"] for t in slips}) == len(slips)                                     # a kind names its players, so it is stable between runs
     best = max(l["p"] for (gid, _), l in src.items() if gid != 4 and l["p"] >= 0.05 and l.get("matchup") != "weak")
@@ -1001,3 +1001,81 @@ def test_sgp_markets_are_the_owners_six_with_one_scorer_at_most(world):
         if t["kind"].startswith("sgp"):
             assert {l["market"] for l in t["legs"]} <= allowed_mk                                    # no saves, moneyline, puck line or total
             assert sum(l["market"] == "goals" for l in t["legs"]) <= cfg["tickets"]["sgp_max_scorers"]
+
+
+def _five_games(world, cfg):
+    S, PS = world["S"], world["PS"]
+    out = tickets.build(PS, S, open_gates(), {}, [], {**game_sim.summary(S, cfg), "blowout_flag": False}, [], cfg)
+    return out, [{"game_id": i, "label": f"G{i}", "gates_ok": True, "goalies_ok": i != 2, "multi_part": out["multi_part"],
+                  "legs": [{**l, "player_id": l["player_id"] * 10 + i} if l.get("player_id") else l for l in out["legs"]]} for i in range(6)]
+
+
+def test_scorer_slips_spread_over_more_scorers(world):
+    """Owner, 5 December 2026: "you essentially chose the same players for NHL Goal Scorers". After a size's most likely
+    slip, later ones share no player with those before it while scorers allow, then at most `max_shared`."""
+    cfg = {**world["cfg"], "tickets": {**world["cfg"]["tickets"], "atg_min_prob": 0.05, "min_chance": 0.0}}
+    _, games = _five_games(world, cfg)
+    slips, _ = tickets.scorer_props(games, cfg)
+    doubles = [t for t in slips if t["size"] == 2]
+    ids = [{(l["game_id"], l["player_id"]) for l in t["legs"]} for t in doubles]
+    assert len(doubles) == 4 and all(not (a & b) for i, a in enumerate(ids) for b in ids[i + 1:])     # doubles share no player
+    triples = [{(l["game_id"], l["player_id"]) for l in t["legs"]} for t in slips if t["size"] == 3]
+    assert all(len(a & b) <= 1 for i, a in enumerate(triples) for b in triples[i + 1:])
+    # the most likely double is still issued
+    free = {**cfg, "tickets": {**cfg["tickets"], "scorer_props": {**cfg["tickets"]["scorer_props"], "max_shared": {}}}}
+    top, _ = tickets.scorer_props(games, free)
+    assert max(t["chance"] for t in doubles) == pytest.approx(max(t["chance"] for t in top if t["size"] == 2))
+    board = tickets.scorer_board(games, cfg)
+    assert board and [r["prob"] for r in board] == sorted((r["prob"] for r in board), reverse=True)
+
+
+def test_points_goals_assists_combos(world):
+    """Owner, 5 December 2026: anytime props combos of points, goals and assists, a double to a 5-leg, at least two of the
+    three kinds a slip, different players, no shots legs."""
+    cfg = {**world["cfg"], "tickets": {**world["cfg"]["tickets"], "atg_min_prob": 0.05, "min_chance": 0.0}}
+    _, games = _five_games(world, cfg)
+    slips, notes = tickets.combo_props(games, cfg)
+    assert [len(t["legs"]) for t in slips] == [2, 3, 4, 5]
+    for t in slips:
+        assert t["kind"] == f"pgax{len(t['legs'])}"
+        assert {l["market"] for l in t["legs"]} <= {"goals", "pts", "ast"} and len({l["market"] for l in t["legs"]}) >= 2
+        assert len({(l["game_id"], l["player_id"]) for l in t["legs"]}) == len(t["legs"])
+    high = {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999}}
+    none, why = tickets.combo_props(games, high)
+    assert none == [] and len(why) == 4
+
+
+def test_moneyline_parlays_on_request(world):
+    """Owner, 5 December 2026: 3- to 6-game moneyline parlays: the most likely side a game, sides under the bar named and
+    the slip relaxed; an unconfirmed goalie named; kept out of the cross-game list."""
+    cfg = {**world["cfg"], "tickets": {**world["cfg"]["tickets"], "min_chance": 0.0}}
+    _, games = _five_games(world, cfg)
+    for g in games:
+        for l in g["legs"]:
+            if l.get("market") == "ml":
+                l["price"] = -150
+    slips, notes = tickets.moneyline_parlays(games, cfg)
+    assert [t["kind"] for t in slips] == ["mlp3", "mlp4", "mlp5", "mlp6"] and all(t["section"] == "moneyline" for t in slips)
+    for t in slips:
+        assert len({l["game_id"] for l in t["legs"]}) == len(t["legs"]) and all(l["market"] == "ml" for l in t["legs"])
+        under = any(l["prob"] < cfg["tickets"]["moneyline_min_prob"] for l in t["legs"])
+        assert t["relaxed"] == under and (not under or t["note"].startswith("Built on the owner's request"))
+        assert "G2" in t["note"] if 2 in t["game_ids"] else True
+    few, why = tickets.moneyline_parlays(games[:4], cfg)
+    assert [t["kind"] for t in few] == ["mlp3", "mlp4"] and len(why) == 2
+
+
+def test_game_lines_algo_pick(world):
+    """Owner, 5 December 2026: each game's most likely listed moneyline, puck line or total at its bar, joined one a game."""
+    cfg = {**world["cfg"], "tickets": {**world["cfg"]["tickets"], "min_chance": 0.0}}
+    out, games = _five_games(world, cfg)
+    lines = [l for l in out["legs"] if l.get("kind") == "game"]
+    for l in lines:
+        l["price"] = -120
+    pick = tickets.line_pick(lines, cfg)
+    ok = [l for l in lines if l["p"] >= tickets.line_bar(l, cfg)]
+    assert pick["clears"] == bool(ok) and pick["p"] == max(l["p"] for l in (ok or lines))
+    games = [{**g, "line_pick": {**pick, "clears": i % 2 == 0}} for i, g in enumerate(games)]
+    slips, notes = tickets.game_line_slips(games, cfg)
+    assert [t["kind"] for t in slips] == ["gl3", "gl4", "gl5"]
+    assert not slips[0]["relaxed"] and slips[1]["relaxed"] and "Built on the owner's request" in slips[1]["note"]
