@@ -87,8 +87,12 @@ def test_cross_moneyline_joins_each_sports_best_pick_and_needs_two_sports(no_min
     assert any("No cross-sport moneyline slip" in n and "only NHL has one" in n for n in out["notes"])
 
 
-def test_a_cross_sport_slip_under_the_minimum_price_is_not_issued_and_says_why():
-    """Owner, 4 December 2026: no slip pays less than +100 at its listed prices multiplied."""
+def test_a_cross_sport_slip_under_the_minimum_price_is_not_issued_and_says_why(monkeypatch):
+    """Owner, 4 December 2026: no slip pays less than +100 at its listed prices multiplied. The setting is off by default."""
+    from cross import parlays
+    assert build.SETTINGS["min_price"] is None and not build._short(-101, build.SETTINGS)
+    monkeypatch.setitem(build.SETTINGS, "min_price", 100)
+    monkeypatch.setattr(parlays, "MIN_PRICE", 100)
     out = build.build(parts(), NOW)                                                              # HOU -400 and WSH -375 multiply to -171
     assert not [s for s in out["slips"] if s["kind"] == "ml"]
     assert any("No cross-sport moneyline slip" in n and "-171" in n and "shorter than the +100 a slip needs" in n for n in out["notes"])

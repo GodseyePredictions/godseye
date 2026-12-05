@@ -24,7 +24,7 @@ LINES = {"NHL": {"bar": 0.70, "plus_spread_bar": 0.80}, "NBA": {"bar": 0.75, "pl
 PRICE_FLOOR = -1000
 MAX_PARTS = 6
 MIN_CHANCE = 0.05
-MIN_PRICE = 100                    # no slip pays less than this at its listed prices multiplied (owner, 4 December 2026); None is off
+MIN_PRICE = None                   # no slip pays less than this at its listed prices multiplied (owner, 4 December 2026); None is off; it was 100 for 4 December only
 LINES_WINDOW = (100, 250)          # a moneyline/spread parlay is priced +100 to +250
 
 

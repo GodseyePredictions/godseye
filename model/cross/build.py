@@ -39,7 +39,7 @@ SOURCES = {"NBA": ROOT / "nba" / "output" / "nba_site.json", "NHL": ROOT / "nhl"
 SETTINGS = {
     "window_hours": 24,     # a part must start within this long of the run: one betting day
     "min_chance": 0.05,     # no slip under 5% is issued (CLAUDE.md, "Which slips are issued")
-    "min_price": 100,       # no slip pays less than this at its listed prices multiplied (owner, 4 December 2026); None is off
+    "min_price": None,      # no slip pays less than this at its listed prices multiplied (owner, 4 December 2026); None is off; it was 100 for 4 December only
     "min_sports": 2,        # a cross-sport slip spans at least two sports
     "show_locked_hours": 12,  # a locked slip stays on the page this long after its first start
 }

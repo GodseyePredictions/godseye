@@ -132,8 +132,11 @@ def test_cross_line_sets_need_a_line_that_clears_in_each_sport(no_min_price):
     assert sets[0]["chance"] == pytest.approx(0.86 * 0.72, abs=1e-5)
 
 
-def test_a_line_parlay_under_the_minimum_price_is_not_issued_and_says_why():
-    """Owner, 4 December 2026: no slip pays less than +100. The k most likely lines stay the set: the price picks no leg."""
+def test_a_line_parlay_under_the_minimum_price_is_not_issued_and_says_why(monkeypatch):
+    """Owner, 4 December 2026: no slip pays less than +100. The k most likely lines stay the set: the price picks no leg.
+    The setting is off by default."""
+    assert P.MIN_PRICE is None and not P.under_min_price(1.5)
+    monkeypatch.setattr(P, "MIN_PRICE", 100)
     lines = [part(f"G{i}", "2026-12-03T00:00:00+00:00", c, pr) for i, (c, pr) in enumerate([(0.86, -840), (0.84, -598), (0.82, -326), (0.80, -570), (0.77, -185)])]
     sets, notes = T.line_sets("NBA", lines, DATE)
     assert [s["legs_n"] for s in sets] == [4, 5] and all(P.dec(s["book_price"]) >= P.dec(P.MIN_PRICE) for s in sets)
