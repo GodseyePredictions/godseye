@@ -186,8 +186,8 @@ tickets:
   sgp_scorer_candidates: 3        # the game's most likely listed scorers kept in the SGP search
   sgp_candidate_pool_by_size: {8: 16}
   ticket_min_joint: {4: 0.25, 6: 0.12, 8: 0.06}
-  min_slip_price: 100              # owner, 4 December 2026 (via the master session): every slip pays at least +100 at its listed price
-  min_slip_price_same_game: 100    # owner, 4 December: "+100 for SGPs please" (was +150 for an hour); a same-game slip says an app prices it shorter
+  min_slip_price: null             # owner, 4 December 2026: +100 minimum for the 4 December slate only; off from 5 December unless the owner asks again
+  min_slip_price_same_game: null   # same-game slips: was +100 on 4 December only
   min_chance: 0.05                # owner, 1 December 2026: no slip under 5% is issued, except the day's one labelled lotto ticket
   combo_component_ev_gain: 0.0
   saves_cap_blowout: true         # no saves leg on the goalie facing the favourite when the blowout flag is up
