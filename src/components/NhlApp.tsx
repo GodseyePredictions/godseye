@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { Logo } from "@/components/Logo";
 import { CashedSlip, Slip, american, pct } from "@/components/Slip";
 import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
@@ -20,7 +20,12 @@ type Leg = {
 type Multi = {
   id: string; kind: string; title: string; chance: number; miss: number; book_price: number | null; games: string[]; how_chosen: string | null;
   rungs_verified: boolean; priced: boolean; start_utc: string; includes_early?: string[]; longshot?: boolean; legs: Leg[];
+  /** Built on the owner's request under a bar (5 December 2026): the note says which legs and why. */
+  relaxed?: boolean; note?: string;
 };
+/** Each game's game-lines Algo Pick (owner, 5 December 2026): its most likely listed moneyline, puck line or total. */
+type LinePick = { label: string; market: string; side: string; line: number; prob: number; price: number | null; book: string | null; bar: number; clears: boolean };
+type ScorerRow = { player: string; team: string | null; game: string; prob: number; price: number | null; book: string | null; matchup: string | null; early: boolean };
 type Cashed = {
   id: string; date: string; title: string; game: string; final: string; made_at: string; chance: number; fair_price: number;
   rungs_verified: boolean; legs: { label: string; prob: number; actual: number | string | null; price: number | null }[];
@@ -50,11 +55,13 @@ type Game = {
   tickets: Ticket[];
   /** The game's moneyline read (owner, 1 December): the side the model gives the higher win chance, pick or not. */
   moneyline?: { side: string; p: number; p_raw: number; price: number | null; book: string | null; pick: boolean; status: string } | null;
+  line_pick?: LinePick | null;
   removed_count: number;
   projections: Projection[];
 };
 type Slate = {
   date: string; made_at: string; status: string; preview: boolean; early: boolean; mixed?: boolean; prop_prices_unavailable?: boolean; sims: number; floor: number; games: Game[]; multi: Multi[]; multi_notes?: string[];
+  moneyline_parlays?: Multi[]; moneyline_parlay_notes?: string[]; game_line_slips?: Multi[]; game_line_notes?: string[]; scorer_board?: ScorerRow[];
   cashed: Cashed[]; skipped: string[];
 };
 
@@ -258,8 +265,91 @@ function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
         <GameTabs base={base} current={open ? open.id : null} coreSub={`${slips(nCore)} · one per game`} games={tabs} />
       </section>
       {slate.prop_prices_unavailable && <PricesUnavailable />}
-      {open ? <GamePanel g={open} base={base} tabs={tabs} key={open.id} /> : <CoreCard />}
+      {open ? <GamePanel g={open} base={base} tabs={tabs} key={open.id} /> : (
+        <>
+          <CoreCard />
+          <GameLinesPick />
+        </>
+      )}
     </>
+  );
+}
+
+/** A panel of slips across games, with the engine's notes on what was not built. */
+function MultiSection({ title, sub, slips, notes, none, children }: { title: string; sub: string; slips: Multi[]; notes: string[]; none: string; children?: ReactNode }) {
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>{title}</h2>
+          <p className="sub">{sub}</p>
+        </div>
+      </div>
+      {slips.length ? (
+        <div className="nba-tickets">
+          {[...slips].sort((a, b) => a.legs.length - b.legs.length).map((t) => (
+            <MultiSlip t={t} key={t.id} />
+          ))}
+        </div>
+      ) : (
+        <p className="sub">{none}</p>
+      )}
+      {notes.length > 0 && (
+        <ul className="why" style={{ marginTop: 12 }}>
+          {notes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+      )}
+      {children}
+    </section>
+  );
+}
+
+/** Game lines as an Algo Pick on the core card (owner, 5 December 2026: "I want to see slips for Spreads ML or Total
+    Goals for NHL under Algo Picks for Core Card - make this an Algo Pick"). */
+function GameLinesPick() {
+  const rows = slate.games.filter((g) => g.line_pick);
+  return (
+    <MultiSection
+      title="Algo Pick · game lines"
+      sub="Each game's most likely listed moneyline, puck line or total goals by the algorithm's simulated games, one a game, the lines that clear their bar first (moneyline 70%, -1.5 puck line 70%, +1.5 puck line 80%, total 70%). Totals are shown on the owner's request and are not yet backtested; they stay off the SGPs."
+      slips={slate.game_line_slips ?? []}
+      notes={slate.game_line_notes ?? []}
+      none="No game-lines pick right now."
+    >
+      {rows.length > 0 && (
+        <div className="scroll" style={{ marginTop: 12 }}>
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th>Game</th>
+                <th>Most likely line</th>
+                <th>Chance</th>
+                <th>Bar</th>
+                <th>Listed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((g) => {
+                const l = g.line_pick!;
+                return (
+                  <tr key={g.id}>
+                    <td>
+                      <b>{g.label}</b>
+                    </td>
+                    <td>{l.label}</td>
+                    <td className="num">{pct(l.prob, 1)}</td>
+                    <td>{l.clears ? <span className="pill good">Clears {pct(l.bar)}</span> : `under ${pct(l.bar)}`}</td>
+                    <td className="num">{l.price == null ? "not listed" : `${bookName(l.book)} ${american(l.price)}`}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </MultiSection>
   );
 }
 
@@ -289,6 +379,13 @@ function MoneylineTab() {
           <p className="sub">No moneyline pick right now. The board below gives each game&apos;s read and why it is not a pick.</p>
         )}
       </section>
+      <MultiSection
+        title="Moneyline parlays"
+        sub="Owner, 5 December: 3-, 4-, 5- and 6-game moneyline parlays. One side a game, the side the algorithm gives the higher win chance; the most likely sides first. A slip that carries a side under the 70% bar says so: it was built on the owner's request."
+        slips={slate.moneyline_parlays ?? []}
+        notes={slate.moneyline_parlay_notes ?? []}
+        none="No moneyline parlay right now."
+      />
       <section className="panel">
         <div className="section-head">
           <div>
@@ -359,7 +456,7 @@ function sameGame(legs: Leg[], oneGame: boolean): boolean {
 function MultiSlip({ t }: { t: Multi }) {
   return (
     <Slip
-      note={sameGame(t.legs, false) ? SAME_GAME_PRICE : undefined}
+      note={[t.note, sameGame(t.legs, false) ? SAME_GAME_PRICE : ""].filter(Boolean).join(" ") || undefined}
       title={t.title}
       meta={`${t.games.length} ${t.games.length === 1 ? "game" : "games"} · ${dropTime(t.start_utc)}`}
       legs={t.legs.map((l) => ({
@@ -402,10 +499,11 @@ function MultiSlip({ t }: { t: Multi }) {
 }
 
 /** Anytime Props (owner, 2 December 2026): the anytime-scorer, points and assists parlays. */
-const ANYTIME = /^((anyx|pax|atgx|ptsx)\d|sc\d-.+|scall)$/;
+const ANYTIME = /^((anyx|pax|atgx|ptsx|pgax)\d|sc\d-.+|scall)$/;
 /* [kinds, title, what it is, the words the engine's notes use for it (a size not issued says why)] */
 const ANYTIME_SETS: [RegExp, string, string, string | null][] = [
   [/^anyx\d$/, "Anytime props · 2 to 6 legs", "Every slip carries at least one anytime goal scorer. The other legs are the anytime scorer, 1+ point or 1+ assist legs the algorithm rates highest, on different players.", "anytime props"],
+  [/^pgax\d$/, "Points, goals & assists · 2 to 5 legs", "Owner, 5 December: anytime goal scorer, 1+ point and 1+ assist legs on different players, at least two of the three kinds on every slip. No shots legs.", "points, goals & assists"],
   [/^pax\d$/, "Points & assists · 2 to 6 legs", "The 1+ point and 1+ assist legs the algorithm rates highest, on different players.", "points & assists"],
   [/^ptsx\d$/, "Points & assists · one a game", "Each game's most likely 1+ point or 1+ assist leg: a single, then a double, triple and quadruple across games.", null],
 ];
@@ -473,7 +571,50 @@ function ScorerProps() {
         ))}
         {!every.length && !everyWhy.length && <p className="sub">None tonight.</p>}
       </div>
+      <ScorerBoard />
     </section>
+  );
+}
+
+/** Owner, 5 December 2026: "go deeper for NHL Scorers": every listed scorer who clears the algorithm's bar. */
+function ScorerBoard() {
+  const rows = slate.scorer_board ?? [];
+  if (!rows.length) return null;
+  return (
+    <div style={{ marginTop: 18 }}>
+      <h3 style={{ margin: "0 0 8px" }}>Every scorer who clears · {rows.length}</h3>
+      <p className="sub" style={{ marginTop: 0 }}>
+        Every listed anytime goal scorer the algorithm gives 30% or more, with no weak matchup, most likely first. After each size&apos;s most likely slip, the
+        slips above spread over different scorers.
+      </p>
+      <div className="scroll">
+        <table className="tbl">
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Game</th>
+              <th>Chance to score</th>
+              <th>Listed</th>
+              <th>Matchup</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={`${r.game}-${r.player}`}>
+                <td>
+                  <b>{r.player}</b>
+                  {r.early ? " · early" : ""}
+                </td>
+                <td>{r.game}</td>
+                <td className="num">{pct(r.prob, 1)}</td>
+                <td className="num">{r.price == null ? "not listed" : `${bookName(r.book)} ${american(r.price)}`}</td>
+                <td>{r.matchup ?? ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
 
@@ -657,6 +798,7 @@ function HomeTab({ prefix }: { prefix: string }) {
   return (
     <>
       <AlgoPicks sport="NHL" base={`${prefix}sgp`} tabs={tabs} />
+      <GameLinesPick />
       <SlateHome prefix={prefix} />
     </>
   );

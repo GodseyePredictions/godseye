@@ -257,3 +257,7 @@ def test_espn_game_lines_moneyline_and_main_puck_line():
     flat = {**item, "homeTeamOdds": {"moneyLine": -110, "spreadOdds": 200.0}, "awayTeamOdds": {"moneyLine": -110, "spreadOdds": -250.0}}
     assert {r["market"] for r in espn_odds.parse_game_lines({"items": [flat]}, "MTL", "TBL", "x", "y")} == {"ml"}
     assert espn_odds.parse_game_lines({"items": [{**item, "provider": {"name": "ESPN BET"}}]}, "MTL", "TBL", "x", "y") == []
+    # 5 December: the main total, over and under, each at its own price
+    tot = [r for r in espn_odds.parse_game_lines({"items": [{**item, "overUnder": 5.5, "overOdds": -130, "underOdds": 110}]}, "MTL", "TBL", "x", "y")
+           if r["market"] == "total"]
+    assert {(r["side"], r["line"], r["price"]) for r in tot} == {("over", 5.5, -130.0), ("under", 5.5, 110.0)}

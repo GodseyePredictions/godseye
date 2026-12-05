@@ -120,7 +120,7 @@ def prop_rows(date_et: str, wanted: set, team_code, root, cfg) -> tuple[list[dic
 
 
 def parse_game_lines(doc: dict, home: str, away: str, start_utc: str, known_at: str) -> list[dict]:
-    """DraftKings' moneyline and main puck line for one game, as odds rows (owner's master session, 2 December 2026:
+    """DraftKings' moneyline, main puck line and main total for one game, as odds rows (owner's master session, 2 December 2026:
     The Odds API key is refused, so game lines had no listed price). The side ESPN flags as the favourite takes the
     minus line; when neither side is flagged the puck line is not read, because the feed does not say whose it is."""
     rows = []
@@ -140,6 +140,13 @@ def parse_game_lines(doc: dict, home: str, away: str, start_utc: str, known_at: 
                 price = _american(o.get("spreadOdds"))
                 if price is not None:
                     rows.append({**base, "market": "spread", "player_name": team, "line": -size if o.get("favorite") else size, "price": price})
+        # the main total (owner, 5 December 2026: "Total Goals for NHL" on the game-lines Algo Pick); the feed names which
+        # price is the over and which the under, so it is read as two rows
+        if it.get("overUnder") is not None:
+            for side, key in (("over", "overOdds"), ("under", "underOdds")):
+                price = _american(it.get(key))
+                if price is not None:
+                    rows.append({**base, "market": "total", "player_name": "", "side": side, "line": float(it["overUnder"]), "price": price})
     return rows
 
 
