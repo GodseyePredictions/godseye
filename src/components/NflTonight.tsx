@@ -3,6 +3,7 @@
    The core card comes first (owner, 1 December 2026): each game's 4-leg SGP pick. */
 import raw from "../../model/output/nfl_today.json";
 import { Slip, american, pct } from "@/components/Slip";
+import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
 
 type Leg = { text: string; p: number; record?: string; listed?: string; why?: string[] };
 type S = { title: string; kind?: string; pick: boolean; p: number; fair: number; listedMultiplied?: number | null; legs: Leg[]; note?: string; longshot?: boolean };
@@ -11,6 +12,7 @@ type Single = { name: string; team: string; pos: string; p: number; fair: number
 type Game = {
   game: string; game_id: string; kickoff: string; venue: string; listings: { source: string; pulled_at: string };
   sgps: S[]; hybrids: S[]; lotto: S | null; rush?: S[]; qb?: Qb[]; unbuilt?: string[];
+  weather?: { sky: string; temp: number; wind: number; bad: boolean; note: string } | null;
   atd: { singles: Single[]; double: S | null; held: { name: string; why: string }[] };
 };
 type Combo = { title: string; group: string; p: number; games: string[]; slips: { game: string; title: string; p: number }[]; legs: { text: string; p: number; listed?: string; game: string }[]; weather?: string[]; note?: string };
@@ -73,7 +75,7 @@ function CoreCard() {
       <div className="section-head">
         <div>
           <h2>Core card</h2>
-          <p className="sub">One slip per game: the algorithm&apos;s 4-leg props SGP pick. Each game&apos;s other slips follow in its pack below.</p>
+          <p className="sub">One slip per game: the algorithm&apos;s 4-leg props SGP pick. Each game&apos;s other slips are on its own tab.</p>
         </div>
       </div>
       <div className="gs-slips ge-set">{cores.map(({ g, s }) => s && <Card s={s} game={`${g.game} · ${g.kickoff}`} key={g.game_id} />)}</div>
@@ -92,6 +94,11 @@ function GamePack({ g }: { g: Game }) {
             <p className="sub">
               {g.kickoff} · {g.venue}. Prices pulled {et(g.listings.pulled_at)} ET.
             </p>
+            {g.weather?.bad && (
+              <p className="sub">
+                <b>Bad weather game:</b> {g.weather.note}.
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -182,16 +189,23 @@ function GamePack({ g }: { g: Game }) {
   );
 }
 
-export function NflTonight() {
+const BASE = "tonight";
+const wxFlag = (g: Game) => (g.weather?.bad ? ` · ⚠ ${g.weather.sky === "rain" || g.weather.sky === "snow" ? g.weather.sky : "wind"}` : "");
+const TABS: GameTab[] = T.games.map((g) => ({ id: g.game_id, label: g.game, sub: `${g.kickoff.replace(" ET", "")}${wxFlag(g)}` }));
+
+/** Each game has its own tab (owner, 6 December 2026); the first tab is the core card with the cross-game slips. */
+export function NflTonight({ game = null }: { game?: string | null }) {
+  const open = T.games.find((g) => g.game_id === game) ?? null;
+  const bad = T.games.filter((g) => g.weather?.bad);
   const made = new Date(T.made_at).toLocaleString("en-CA", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" });
   return (
     <>
       <section className="panel">
         <div className="section-head">
           <div>
-            <h2>Today: {T.games.map((g) => g.game).join(" · ")}</h2>
+            <h2>Game Slips</h2>
             <p className="sub">
-              Made {made} ET from the algorithm&apos;s build of {T.built_from}. One pack per game. Each leg is set by its matchup and carries the price a sportsbook
+              Made {made} ET from the algorithm&apos;s build of {T.built_from}. Pick a game for its SGPs and game slips. Each leg is set by its matchup and carries the price a sportsbook
               lists for that rung. The slip outlined in red in each tier is the algorithm&apos;s pick.
             </p>
           </div>
@@ -204,8 +218,25 @@ export function NflTonight() {
           <li>Prices from {T.listings.source}. &ldquo;Books&apos; leg prices combined&rdquo; multiplies each leg&apos;s listed price; a book prices the same legs as a same-game parlay shorter than that.</li>
         </ul>
       </section>
-      <CoreCard />
-      {(!!T.weather?.length || !!T.weather_notes?.length) && (
+      <section className="panel">
+        <GameTabs base={BASE} current={open ? open.game_id : null} coreSub={`${T.games.length} games · core slips and cross-game parlays`} games={TABS} />
+        {bad.length > 0 && (
+          <p className="sub">
+            <b>⚠ Bad weather games:</b> {bad.map((g) => `${g.game} (${g.weather!.note.split(":")[0]})`).join(" · ")}. In these the passing game is stepped down and a
+            back up when his run matchup is not weak. The forecast can change before kick-off.
+          </p>
+        )}
+      </section>
+      {open && (
+        <>
+          <GamePack g={open} />
+          <section className="panel">
+            <GameStep base={BASE} current={open.game_id} games={TABS} />
+          </section>
+        </>
+      )}
+      {!open && <CoreCard />}
+      {!open && (!!T.weather?.length || !!T.weather_notes?.length) && (
         <section className="panel">
           <div className="section-head">
             <div>
@@ -243,17 +274,14 @@ export function NflTonight() {
           )}
         </section>
       )}
-      {T.games.map((g) => (
-        <GamePack g={g} key={g.game_id} />
-      ))}
-      {!!T.combos?.length && (
+      {!open && !!T.combos?.length && (
         <section className="panel">
           <div className="section-head">
             <div>
-              <h2>Across games: the three best core slips</h2>
+              <h2>Cross-game SGP parlays</h2>
               <p className="sub">
-                Each joins the 4-leg SGP pick of three games. Games are independent, so the chance is each game&apos;s slip chance multiplied. Early window =
-                the games at the day&apos;s first kick-off.
+                Each joins the SGP picks of two, three or four games: the full slate, the early window (the games at the day&apos;s first kick-off) and the later
+                games. Games are independent, so the chance is each game&apos;s slip chance multiplied.
               </p>
             </div>
           </div>

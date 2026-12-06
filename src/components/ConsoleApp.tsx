@@ -19,6 +19,7 @@ import {
 import { ScriptsTab } from "./ScriptsTab";
 import { HybridsTab, MarketsTab } from "./MarketsTab";
 import { NflTonight } from "./NflTonight";
+import { splitView } from "@/lib/gameTabs";
 import { NflAtd } from "./NflAtd";
 import { AdvisorChat } from "./AdvisorChat";
 import { PasteTab } from "./PasteSlip";
@@ -80,7 +81,8 @@ function Icon({ d, circle }: { d: string; circle?: number }) {
 
 export default function ConsoleApp({ eyeSrc, homeHref }: { eyeSrc?: string; homeHref?: string } = {}) {
   const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
-  const extra = (EXTRA_TABS as readonly string[]).includes(hash) ? (hash as ExtraTab) : null;
+  const { view, game } = splitView(hash); // a game's tab on the Game Slips view is "tonight.<game id>"
+  const extra = (EXTRA_TABS as readonly string[]).includes(view) ? (view as ExtraTab) : null;
   const bets = useSyncExternalStore(subscribeBets, readBets, () => NO_BETS);
   const setBets = (fn: (prev: Bet[]) => Bet[]) => writeBets(fn(readBets()));
   const [loadError, setLoadError] = useState("");
@@ -169,7 +171,7 @@ export default function ConsoleApp({ eyeSrc, homeHref }: { eyeSrc?: string; home
           <span className="navgrp">Picks</span>
           <a href="#tonight" data-tab="tonight">
             <Icon d="M12 3v3M12 18v3M3 12h3M18 12h3" circle={5} />
-            Today&apos;s slips
+            Game Slips
           </a>
           <a href="#atd" data-tab="atd">
             <Icon d="M5 12h14M12 5v14" circle={9} />
@@ -266,7 +268,7 @@ export default function ConsoleApp({ eyeSrc, homeHref }: { eyeSrc?: string; home
           )}
           <main id="main"></main>
           <div id="extra" hidden={!extra}>
-            {extra === "tonight" && <NflTonight />}
+            {extra === "tonight" && <NflTonight game={game} />}
             {extra === "atd" && <NflAtd />}
             {extra === "markets" && (
               <MarketsTab

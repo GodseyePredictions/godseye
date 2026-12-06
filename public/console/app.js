@@ -528,7 +528,7 @@ function render(){
   if(sameTab) requestAnimationFrame(()=>window.scrollTo(0,y));   // never jump the page on an add/remove
 }
 function cashedNav(){const a=document.querySelector('nav.tabs a[data-tab="cashed"]');if(a)a.hidden=!(D.cashed||D.cashed_nba)}
-function route(){const h=location.hash.slice(1);const extra=(window.GE_EXTRA_TABS||[]).includes(h);$("#main").hidden=extra;if(extra){state.tab=h;document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===h?"page":"false"));renderSlip();return}cashedNav();state.tab=["home","picks","sgp","mysgp","build","board","audit","cashed","model"].includes(h)?h:"home";render()}
+function route(){const h=location.hash.slice(1).split(".")[0];const extra=(window.GE_EXTRA_TABS||[]).includes(h);$("#main").hidden=extra;if(extra){state.tab=h;document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===h?"page":"false"));renderSlip();return}cashedNav();state.tab=["home","picks","sgp","mysgp","build","board","audit","cashed","model"].includes(h)?h:"home";render()}
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;
