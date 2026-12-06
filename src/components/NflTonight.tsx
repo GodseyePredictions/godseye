@@ -80,6 +80,14 @@ function CoreCard() {
       </div>
       <div className="gs-slips ge-set">{cores.map(({ g, s }) => s && <Card s={s} game={`${g.game} · ${g.kickoff}`} key={g.game_id} />)}</div>
       {none.length > 0 && <p className="sub">No 4-leg SGP cleared the rules in: {none.join(", ")}.</p>}
+      <div className="gstep">
+        <a className="btn sm primary" href="#mysgp">
+          Build Your Slip: props &amp; milestones for every game
+        </a>
+        <a className="btn sm" href="#audit">
+          Audit a slip
+        </a>
+      </div>
     </section>
   );
 }
@@ -100,11 +108,11 @@ function GamePack({ g }: { g: Game }) {
               </p>
             )}
             <p className="sub">
-              Build your own slip for this game, or check one you already have: the audit says which legs to swap or remove.
+              Build your own slip for this game from every player&apos;s milestone rungs, or check one you already have: the audit says which legs to swap or remove.
             </p>
             <div className="gstep">
-              <a className="btn sm" href="#build">
-                Build your SGP
+              <a className="btn sm primary" href={`#mysgp.${g.game_id}`}>
+                Build Your Slip: props &amp; milestones
               </a>
               <a className="btn sm" href="#audit">
                 Audit a slip

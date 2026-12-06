@@ -157,8 +157,17 @@ js = patch(
     'function route(){const h=location.hash.slice(1);',
     # an extra view may carry a game ("tonight.<game id>"): the view is the part before the dot
     'function route(){const h=location.hash.slice(1).split(".")[0];'
+    # a console view may carry a game too ("mysgp.<game id>"): the builder opens on that game
+    'const hg=location.hash.slice(1).split(".")[1];if(hg&&G[hg])state.game=hg;'
     'const extra=(window.GE_EXTRA_TABS||[]).includes(h);$("#main").hidden=extra;'
     'if(extra){state.tab=h;document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===h?"page":"false"));renderSlip();return}',
+)
+
+# 2b. Quick add shows each player's props and milestones without a click (owner, 6 December).
+js = patch(
+    js,
+    "<details><summary>Intel & props</summary>",
+    "<details open><summary>Intel & props</summary>",
 )
 
 # 3. Remember the slip's price so a bet can be sent to the tracker.
