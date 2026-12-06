@@ -208,7 +208,7 @@ export default function ConsoleApp({ eyeSrc, homeHref }: { eyeSrc?: string; home
           <span className="navgrp">Build</span>
           <a href="#mysgp" data-tab="mysgp">
             <Icon d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" />
-            Build your SGP
+            Build Your Slip
           </a>
           <a href="#build" data-tab="build">
             <Icon d="M12 5v14M5 12h14" />
