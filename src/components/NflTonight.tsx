@@ -13,9 +13,9 @@ type Game = {
   sgps: S[]; hybrids: S[]; lotto: S | null; rush?: S[]; qb?: Qb[]; unbuilt?: string[];
   atd: { singles: Single[]; double: S | null; held: { name: string; why: string }[] };
 };
-type Combo = { title: string; group: string; p: number; games: string[]; slips: { game: string; title: string; p: number }[]; legs: { text: string; p: number; listed?: string; game: string }[] };
+type Combo = { title: string; group: string; p: number; games: string[]; slips: { game: string; title: string; p: number }[]; legs: { text: string; p: number; listed?: string; game: string }[]; weather?: string[]; note?: string };
 type Today = {
-  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[];
+  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[]; weather?: Combo[]; weather_notes?: string[];
 };
 const chanceText = (p: number) => (p > 0 && p < 0.001 ? `1 in ${Math.round(1 / p).toLocaleString("en-US")}` : pct(p, p < 0.01 ? 2 : 1));
 const T = raw as unknown as Today;
@@ -205,6 +205,44 @@ export function NflTonight() {
         </ul>
       </section>
       <CoreCard />
+      {(!!T.weather?.length || !!T.weather_notes?.length) && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Weather games</h2>
+              <p className="sub">
+                Games the forecast gives rain, snow or wind of 15 mph or more outdoors. In those the algorithm steps the passing game down and a back up when
+                his run matchup is not weak. Each slip joins the weather games&apos; rushing picks: backs&apos; listed rushing rungs, made on request for the
+                weather. Games are independent, so the chance is each game&apos;s slip chance multiplied. The forecast can change before kick-off.
+              </p>
+            </div>
+          </div>
+          <div className="gs-slips ge-set">
+            {(T.weather ?? []).map((c, i) => (
+              <Slip
+                key={c.title}
+                badge={i === 0 ? "Algo pick" : "Godseye slip"}
+                pick={i === 0}
+                title={c.title}
+                meta={`${c.games.length} games · ${c.legs.length} legs`}
+                legs={c.legs.map((l) => ({ text: l.text, sub: [l.game, l.listed].filter(Boolean).join(" · "), value: pct(l.p) }))}
+                stats={[
+                  { label: "Chance to hit", value: chanceText(c.p), tone: "red" },
+                  { label: "Chance to miss", value: pct(1 - c.p, 1) },
+                ]}
+                note={[c.slips.map((x) => `${x.game}: ${x.title} ${pct(x.p, 1)}`).join(" · "), (c.weather ?? []).join(" · "), c.note].filter(Boolean).join(" ")}
+              />
+            ))}
+          </div>
+          {!!T.weather_notes?.length && (
+            <ul className="why">
+              {T.weather_notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
       {T.games.map((g) => (
         <GamePack g={g} key={g.game_id} />
       ))}
