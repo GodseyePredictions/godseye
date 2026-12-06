@@ -11,6 +11,7 @@ joined every game's pick are no longer built, a combo under 5% is dropped, and o
 with the highest chance is kept.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -33,6 +34,58 @@ def combo(title, group, games, title_in):
         p *= s["p"]
     legs = [{"text": l["text"], "p": l["p"], "listed": l.get("listed", ""), "game": g["game"]} for g, s in picks for l in s["legs"]]
     return {"title": title, "group": group, "p": p, "games": [g["game"] for g, _ in picks], "slips": [{"game": g["game"], "title": s["title"], "p": s["p"]} for g, s in picks], "legs": legs}
+
+
+def weather_combos(games, bad, floor=MIN_CHANCE):
+    """Weather games (owner, 6 December 2026: "Make a slip and larger parlay for Weather games").
+
+    `bad` maps a game id to its weather note for the games scripts/nfl-matchups.py marks as bad weather. Each such game's
+    part is its 2-leg rushing SGP pick (scripts/nfl-today.ts, NFL_WX_SLIPS=1): backs' listed rushing rungs, which is where
+    the weather step lifts a leg. The slip joins the two games whose parts the algorithm rates highest; the larger parlay
+    joins every weather game, dropping the least likely until it clears the 5% bar, and says which were left off.
+    Nothing here rates a leg: a chance is the games' own slip chances multiplied.
+    """
+    parts = []
+    for g in games:
+        s = next((x for x in g.get("rush") or [] if x["title"] == "2-leg rushing SGP" and x["pick"]), None)
+        if g["game_id"] in bad and s:
+            parts.append((g, s))
+    parts.sort(key=lambda gs: -gs[1]["p"])
+    notes = [f"{g['game']}: {bad[g['game_id']]}, but no rushing slip could be built from its listed rungs." for g in games
+             if g["game_id"] in bad and all(g is not h for h, _ in parts)]
+
+    def join(title, ps, extra=""):
+        p = 1.0
+        for _, s in ps:
+            p *= s["p"]
+        return {"title": title, "group": "weather", "p": p, "games": [g["game"] for g, _ in ps],
+                "slips": [{"game": g["game"], "title": s["title"], "p": s["p"]} for g, s in ps],
+                "legs": [{"text": l["text"], "p": l["p"], "listed": l.get("listed", ""), "game": g["game"]} for g, s in ps for l in s["legs"]],
+                "weather": [f"{g['game']}: {bad[g['game_id']]}" for g, _ in ps], "note": extra}
+
+    out = []
+    if len(parts) >= 2:
+        c = join("Weather games: rushing slip", parts[:2])
+        if c["p"] >= floor:
+            out.append(c)
+        else:
+            notes.append(f"Weather games: rushing slip not issued. The two likeliest weather games join at {c['p'] * 100:.1f}%, under the 5% bar.")
+    else:
+        notes.append("Weather games: rushing slip not issued. Fewer than two weather games have a rushing slip.")
+    if len(parts) >= 3:
+        keep = list(parts)
+        while len(keep) > 3 and join("", keep)["p"] < floor:
+            keep.pop()
+        left = [g["game"] for g, _ in parts[len(keep):]]
+        c = join("Weather games: larger rushing parlay", keep,
+                 f"Left off to stay at 5% or better: {', '.join(left)}." if left else "")
+        if c["p"] >= floor:
+            out.append(c)
+        else:
+            notes.append(f"Weather games: larger rushing parlay not issued. The three likeliest weather games join at {c['p'] * 100:.1f}%, under the 5% bar.")
+    elif len(parts) == 2:
+        notes.append("Weather games: larger rushing parlay not issued. Only two weather games have a rushing slip.")
+    return out, notes
 
 
 def keep_one_lotto(games):
@@ -70,6 +123,18 @@ def main(gids):
             if c and c["p"] >= MIN_CHANCE and all(sorted(l["text"] for l in c["legs"]) != sorted(l["text"] for l in o["legs"]) for o in out):
                 out.append(c)
     T["combos"] = out
+    # weather games: asked for by flag, like the sizes asked for by name; without it nothing from an earlier day stays
+    T["weather"], T["weather_notes"] = [], []
+    if os.environ.get("NFL_WX_SLIPS"):
+        bad = {}
+        for g in games:
+            w = json.loads((ROOT / f"model/output/nfl_matchups_{g['game_id']}.json").read_text()).get("weather") or {}
+            if w.get("bad"):
+                bad[g["game_id"]] = w.get("note") or "bad weather"
+        T["weather"], T["weather_notes"] = weather_combos(games, bad)
+        if not bad:
+            T["weather_notes"] = ["No game today is marked as bad weather (rain, snow or wind of 15 mph or more outdoors)."]
+        out = out + T["weather"]
     keep_one_lotto(T["games"])
     (ROOT / "model/output/nfl_today.json").write_text(json.dumps(T))
     for c in out:

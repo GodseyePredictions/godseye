@@ -33,6 +33,8 @@
 # is graded and each market's correction refitted, so the slate is built on what the graded slips have shown. After the
 # build, the slips issued are recorded in the private ledger (model/nfl/outputs/slip_ledger.json).
 set -euo pipefail
+# Weather games (owner, 6 December 2026): NFL_WX_SLIPS=1 builds the rushing slips in each bad-weather game and joins them
+# into the "Weather games" slip and larger parlay (scripts/nfl-combos.py). On request only; every re-run that day carries it.
 cd "$(dirname "$0")/.."
 python3 scripts/nfl-learn.py grade
 if [ "${NFL_RUNGS:-}" = espn ]; then

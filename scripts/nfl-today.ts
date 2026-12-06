@@ -299,7 +299,9 @@ for (const n of SIZES) {
 // ---- rushing-only SGPs (on request, e.g. a rain game; NFL_RUSH_SGP=1): backs' listed rush-yards rungs the algorithm rates
 // 55% or better, one rung per player, at most one leg under 65%; the highest-chance slip at each size and the next best
 const rush: Slip[] = [];
-if (process.env.NFL_RUSH_SGP) {
+// NFL_WX_SLIPS=1 (owner, 6 December 2026: a slip and a larger parlay for "weather games") builds them only in a game whose
+// weather is bad (rain, snow or wind of 15 mph or more outdoors); scripts/nfl-combos.py joins them across the weather games
+if (process.env.NFL_RUSH_SGP || (process.env.NFL_WX_SLIPS && MATCH.weather?.bad)) {
   const rushPool = cat.legs.filter((l) => propsOk(l, NFL_TODAY.aggressive[0], 1) && l.market === "rush_yds");
   for (const n of [2, 3]) issue(topSlips(rushPool, n, [], 2, () => true, false)).forEach((b, i) =>
     rush.push(toSlip(`${n}-leg rushing SGP`, "rush", b, i === 0, "Rushing legs only, made on request for the weather. A leg may sit below its matchup rung; at most one is under 65%.")));
