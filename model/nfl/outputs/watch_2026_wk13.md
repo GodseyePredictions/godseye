@@ -1,268 +1,41 @@
-# Watch · 2026 Week 13 · 2026-12-05T18:15Z
+# Watch · 2026 Week 13 · 2026-12-06T14:13Z
 
 ## Injury report
-- Isaac Seumalo (ARI): nan → nan; practice did not participate in practice → full participation in practice
-- Budda Baker (ARI): nan → nan; practice did not participate in practice → full participation in practice
-- Josh Sweat (ARI): nan → nan; practice did not participate in practice → full participation in practice
-- Hjalte Froholdt (ARI): nan → nan; practice did not participate in practice → full participation in practice
-- Zaven Collins (ARI): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Bam Knight (ARI): nan → Out; practice did not participate in practice → did not participate in practice
-- Jon Gaines II (ARI): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Eku Leota (ARI): nan → Questionable; practice did not participate in practice → did not participate in practice
-- Max Melton (ARI) added to report: Questionable, limited participation in practice, Foot
-- Cody Simon (ARI): nan → Out; practice did not participate in practice → did not participate in practice
-- Jeremiyah Love (ARI) added to report: Out, limited participation in practice, Ankle
-- Harrison Wallace III (ARI): nan → nan; practice limited participation in practice → full participation in practice
-- Carson Beck (ARI): nan → Out; practice did not participate in practice → limited participation in practice
-- Za'Darius Smith (ATL): nan → nan; practice did not participate in practice → full participation in practice
-- Divine Deablo (ATL): nan → Doubtful; practice limited participation in practice → limited participation in practice
-- Jahan Dotson (ATL): nan → Out; practice did not participate in practice → did not participate in practice
-- Cameron Thomas (ATL) added to report: Questionable, limited participation in practice, Groin
-- Bijan Robinson (ATL): nan → nan; practice limited participation in practice → full participation in practice
-- DeMarcco Hellams (ATL): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Matthew Bergeron (ATL): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Michael Penix Jr. (ATL) added to report: Questionable, did not participate in practice, Back
-- Billy Bowman Jr. (ATL): nan → Out; practice did not participate in practice → did not participate in practice
-- Zachariah Branch (ATL): nan → Questionable; practice full participation in practice → limited participation in practice
-- Ed Oliver (BUF) added to report: no designation, did not participate in practice, nan
-- Terrel Bernard (BUF) added to report: no designation, did not participate in practice, nan
-- Christian Benford (BUF): nan → Questionable; practice limited participation in practice → limited participation in practice
-- T.J. Sanders (BUF): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Darren Waller (CAR): nan → nan; practice did not participate in practice → limited participation in practice
-- Bobby Okereke (CAR): nan → Questionable; practice full participation in practice → full participation in practice
-- Chuba Hubbard (CAR): nan → nan; practice did not participate in practice → full participation in practice
-- Feleipe Franks (CAR): nan → Questionable; practice full participation in practice → full participation in practice
-- Jaelan Phillips (CAR): nan → nan; practice full participation in practice → limited participation in practice
-- Tommy Tremble (CAR): nan → nan; practice full participation in practice → limited participation in practice
-- Patrick Jones II (CAR): nan → nan; practice did not participate in practice → full participation in practice
-- Rasheed Walker (CAR) added to report: Questionable, limited participation in practice, Groin
-- Monroe Freeling (CAR): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Kyler Gordon (CHI): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Darnell Wright (CHI) added to report: Questionable, did not participate in practice, Calf
-- Colston Loveland (CHI): nan → Out; practice did not participate in practice → did not participate in practice
-- Hayden Large (CHI): nan → Questionable; practice full participation in practice → full participation in practice
-- Jonathan Allen (CIN): nan → nan; practice did not participate in practice → limited participation in practice
-- B.J. Hill (CIN): nan → nan; practice limited participation in practice → did not participate in practice
-- Dexter Lawrence (CIN) added to report: no designation, did not participate in practice, nan
-- Tee Higgins (CIN): nan → Questionable; practice did not participate in practice → full participation in practice
-- Joe Burrow (CIN): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Demetrius Knight Jr. (CIN) added to report: Questionable, limited participation in practice, Knee
-- Derek Barnett (CLE): nan → Out; practice did not participate in practice → did not participate in practice
-- Tytus Howard (CLE): nan → nan; practice limited participation in practice → full participation in practice
-- Elgton Jenkins (CLE): nan → nan; practice limited participation in practice → full participation in practice
-- Grant Delpit (CLE): nan → nan; practice limited participation in practice → full participation in practice
-- Malachi Corley (CLE): nan → Out; practice did not participate in practice → did not participate in practice
-- Harold Fannin Jr. (CLE): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Mason Graham (CLE): nan → nan; practice did not participate in practice → full participation in practice
-- Denzel Boston (CLE): nan → Questionable; practice did not participate in practice → did not participate in practice
-- Austin Barber (CLE): nan → nan; practice limited participation in practice → full participation in practice
-- KaVontae Turpin (DAL) added to report: no designation, did not participate in practice, nan
-- Jake Ferguson (DAL) added to report: no designation, did not participate in practice, nan
-- TJ Bass (DAL) added to report: no designation, did not participate in practice, nan
-- Jonathan Mingo (DAL) added to report: no designation, did not participate in practice, nan
-- LT Overton (DAL) added to report: no designation, did not participate in practice, nan
-- Camden Brown (DAL) added to report: no designation, did not participate in practice, nan
-- Courtland Sutton (DEN): nan → nan; practice limited participation in practice → full participation in practice
-- Zach Allen (DEN): nan → nan; practice limited participation in practice → full participation in practice
-- Caleb Lohner (DEN): nan → Out; practice full participation in practice → full participation in practice
-- RJ Harvey (DEN): nan → Questionable; practice full participation in practice → full participation in practice
-- DJ Wonnum (DET): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Isiah Pacheco (DET): nan → Questionable; practice full participation in practice → full participation in practice
-- Malcolm Rodriguez (DET): nan → Out; practice did not participate in practice → did not participate in practice
-- Brian Branch (DET): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Ennis Rakestraw Jr. (DET): nan → Out; practice did not participate in practice → did not participate in practice
-- Tate Ratledge (DET): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Derrick Moore (DET): nan → Questionable; practice did not participate in practice → did not participate in practice
-- Kevin Zeitler (GB): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Jonnu Smith (GB) added to report: Questionable, limited participation in practice, Glute
-- Zaire Franklin (GB): nan → Questionable; practice limited participation in practice → full participation in practice
-- Keisean Nixon (GB) added to report: Questionable, limited participation in practice, Foot
-- Josh Jacobs (GB): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Jonathan Ford (GB): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Christian Watson (GB): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Lukas Van Ness (GB): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Javon Bullard (GB) added to report: Questionable, limited participation in practice, Neck
-- Matthew Golden (GB): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Chris McClellan (GB): nan → nan; practice limited participation in practice → full participation in practice
-- Danielle Hunter (HOU): nan → Out; practice did not participate in practice → did not participate in practice
-- David Montgomery (HOU): nan → nan; practice limited participation in practice → full participation in practice
-- Brevin Jordan (HOU): nan → nan; practice limited participation in practice → full participation in practice
-- Jake Hansen (HOU): nan → Out; practice did not participate in practice → did not participate in practice
-- Jacob Hummel (HOU): nan → Out; practice did not participate in practice → did not participate in practice
-- Ed Ingram (HOU): nan → nan; practice limited participation in practice → full participation in practice
-- Nikko Remigio (HOU): nan → Out; practice did not participate in practice → did not participate in practice
-- Kayshon Boutte (HOU): nan → Out; practice did not participate in practice → did not participate in practice
-- Tank Dell (HOU) added to report: Questionable, limited participation in practice, Shoulder
-- Will Anderson Jr. (HOU): nan → nan; practice limited participation in practice → full participation in practice
-- Marvin Harrison Jr. (HOU): nan → Questionable; practice limited participation in practice → full participation in practice
-- Wade Woodaz (HOU): nan → nan; practice did not participate in practice → full participation in practice
-- Keylan Rutledge (HOU): nan → nan; practice limited participation in practice → full participation in practice
-- Dennis Gardeck (JAX): nan → nan; practice limited participation in practice → full participation in practice
-- Jakobi Meyers (JAX): nan → nan; practice limited participation in practice → full participation in practice
-- Patrick Mekari (JAX): nan → Questionable; practice full participation in practice → full participation in practice
-- Walker Little (JAX): nan → Out; practice did not participate in practice → did not participate in practice
-- Parker Washington (JAX): nan → Out; practice did not participate in practice → did not participate in practice
-- Kaevon Merriweather (JAX): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Brenton Strange (JAX): nan → Out; practice did not participate in practice → did not participate in practice
-- Jarrian Jones (JAX): nan → Out; practice did not participate in practice → did not participate in practice
-- Caleb Ransaw (JAX): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Wyatt Milum (JAX): nan → Out; practice did not participate in practice → did not participate in practice
-- Bhayshul Tuten (JAX): nan → Out; practice did not participate in practice → did not participate in practice
-- Khalil Mack (LAC): nan → nan; practice did not participate in practice → full participation in practice
-- Bud Dupree (LAC): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Dalvin Tomlinson (LAC): nan → nan; practice limited participation in practice → full participation in practice
-- David Njoku (LAC): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Justin Herbert (LAC): nan → Questionable; practice limited participation in practice → full participation in practice
-- Keaton Mitchell (LAC): nan → nan; practice did not participate in practice → full participation in practice
-- Daiyan Henley (LAC): nan → Out; practice did not participate in practice → did not participate in practice
-- Derius Davis (LAC): nan → Out; practice did not participate in practice → did not participate in practice
-- Tuli Tuipulotu (LAC): nan → nan; practice limited participation in practice → full participation in practice
-- Tarheeb Still (LAC): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Kimani Vidal (LAC): nan → Out; practice did not participate in practice → did not participate in practice
-- Tre Harris (LAC): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Travis Burke (LAC): nan → Questionable; practice limited participation in practice → did not participate in practice
-- Logan Taylor (LAC): nan → Out; practice did not participate in practice → did not participate in practice
-- Akheem Mesidor (LAC): nan → nan; practice did not participate in practice → full participation in practice
-- Brenen Thompson (LAC): nan → Out; practice limited participation in practice → limited participation in practice
-- Bradley Pinion (MIA): nan → Out; practice did not participate in practice → did not participate in practice
-- Aaron Brewer (MIA): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Austin Jackson (MIA): nan → Out; practice did not participate in practice → did not participate in practice
-- Willie Gay Jr. (MIA): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Zayne Anderson (MIA): nan → Questionable; practice limited participation in practice → full participation in practice
-- Greg Dulcich (MIA): nan → nan; practice limited participation in practice → full participation in practice
-- Jared Wayne (MIA): nan → Out; practice did not participate in practice → did not participate in practice
-- Julius Brents (MIA): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Jaylin Simpson (MIA): nan → nan; practice limited participation in practice → full participation in practice
-- Jason Marshall Jr. (MIA): nan → nan; practice limited participation in practice → full participation in practice
-- Dante Trader Jr. (MIA): nan → nan; practice limited participation in practice → full participation in practice
-- Ollie Gordon II (MIA): nan → nan; practice limited participation in practice → full participation in practice
-- Jacob Rodriguez (MIA): nan → nan; practice limited participation in practice → full participation in practice
-- Chris Johnson (MIA): nan → nan; practice limited participation in practice → full participation in practice
-- Blake Cashman (MIN): nan → Out; practice did not participate in practice → did not participate in practice
-- Isaiah Rodgers (MIN): nan → Out; practice did not participate in practice → did not participate in practice
-- Christian Darrisaw (MIN): nan → Questionable; practice limited participation in practice → did not participate in practice
-- Jalen Redmond (MIN): nan → nan; practice limited participation in practice → full participation in practice
-- Jordan Addison (MIN): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Myles Price (MIN): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Morgan Moses (NE): nan → nan; practice limited participation in practice → full participation in practice
-- Mack Hollins (NE): nan → nan; practice limited participation in practice → full participation in practice
-- Carlton Davis III (NE): nan → Out; practice did not participate in practice → limited participation in practice
-- Christian Elliss (NE): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Alijah Vera-Tucker (NE): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Christian Barmore (NE): nan → Out; practice did not participate in practice → did not participate in practice
-- Romeo Doubs (NE): nan → Questionable; practice limited participation in practice → full participation in practice
-- Charles Woods (NE) added to report: Questionable, limited participation in practice, Ankle
-- Drake Maye (NE): nan → Out; practice did not participate in practice → did not participate in practice
-- Jared Wilson (NE) added to report: Questionable, limited participation in practice, Elbow
-- Will Campbell (NE): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Noah Fant (NO): nan → nan; practice limited participation in practice → full participation in practice
-- David Edwards (NO): nan → nan; practice limited participation in practice → full participation in practice
-- Juwan Johnson (NO): nan → nan; practice limited participation in practice → full participation in practice
-- Martin Emerson (NO) added to report: Questionable, did not participate in practice, Shin
-- Asim Richards (NO): nan → nan; practice limited participation in practice → full participation in practice
-- Taliese Fuaga (NO): nan → nan; practice limited participation in practice → full participation in practice
-- Quincy Riley (NO): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Tyler Shough (NO): nan → Out; practice did not participate in practice → did not participate in practice
-- Jameis Winston (NYG): nan → nan; practice limited participation in practice → full participation in practice
-- DJ Reader (NYG): nan → nan; practice limited participation in practice → full participation in practice
-- Elijah Campbell (NYG): nan → nan; practice limited participation in practice → full participation in practice
-- Tavierre Thomas (NYG): nan → Out; practice did not participate in practice → did not participate in practice
-- Jevon Holland (NYG): nan → nan; practice limited participation in practice → full participation in practice
-- Deonte Banks (NYG): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Malik Nabers (NYG): nan → Questionable; practice did not participate in practice → did not participate in practice
-- Tyrone Tracy Jr. (NYG): nan → Doubtful; practice limited participation in practice → limited participation in practice
-- Andru Phillips (NYG): nan → nan; practice limited participation in practice → full participation in practice
-- Korie Black (NYG): nan → Questionable; practice limited participation in practice → full participation in practice
-- Abdul Carter (NYG): nan → Questionable; practice did not participate in practice → did not participate in practice
-- Cam Skattebo (NYG): nan → Out; practice did not participate in practice → did not participate in practice
-- Francis Mauigoa (NYG): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Jonathan Jones (PHI): nan → Out; practice did not participate in practice → did not participate in practice
-- Dallas Goedert (PHI): nan → Out; practice did not participate in practice → did not participate in practice
-- Saquon Barkley (PHI): nan → nan; practice limited participation in practice → full participation in practice
-- Marcus Epps (PHI): nan → Out; practice did not participate in practice → did not participate in practice
-- Jonathan Greenard (PHI): nan → nan; practice full participation in practice → did not participate in practice
-- Michael Carter II (PHI): nan → nan; practice limited participation in practice → full participation in practice
-- DeVonta Smith (PHI): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Arnold Ebiketie (PHI): nan → nan; practice limited participation in practice → full participation in practice
-- Tank Bigsby (PHI): nan → Doubtful; practice limited participation in practice → full participation in practice
-- Will Shipley (PHI): nan → nan; practice limited participation in practice → full participation in practice
-- Cooper DeJean (PHI): nan → nan; practice limited participation in practice → full participation in practice
-- Smael Mondon Jr. (PHI): nan → nan; practice limited participation in practice → full participation in practice
-- Drew Kendall (PHI): nan → nan; practice limited participation in practice → full participation in practice
-- Markel Bell (PHI): nan → nan; practice did not participate in practice → full participation in practice
-- Jalen Ramsey (PIT): nan → nan; practice did not participate in practice → full participation in practice
-- Michael Pittman (PIT) added to report: Questionable, full participation in practice, Foot
-- Brandin Echols (PIT): nan → Out; practice did not participate in practice → did not participate in practice
-- Pat Freiermuth (PIT) added to report: Questionable, full participation in practice, Illness
-- Darnell Washington (PIT): nan → nan; practice did not participate in practice → full participation in practice
-- Jack Sawyer (PIT): nan → Out; practice did not participate in practice → did not participate in practice
-- Gennings Dunker (PIT): nan → Questionable; practice full participation in practice → full participation in practice
-- Jarran Reed (SEA) added to report: no designation, did not participate in practice, nan
-- Cooper Kupp (SEA) added to report: no designation, did not participate in practice, nan
-- Abraham Lucas (SEA) added to report: no designation, did not participate in practice, nan
-- Anthony Bradford (SEA) added to report: no designation, did not participate in practice, nan
-- Jadarian Price (SEA) added to report: no designation, did not participate in practice, nan
-- Mike Evans (SF): nan → Questionable; practice did not participate in practice → limited participation in practice
-- DeForest Buckner (SF): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Siran Neal (SF): nan → nan; practice did not participate in practice → limited participation in practice
-- Deebo Samuel Sr. (SF): nan → Out; practice did not participate in practice → did not participate in practice
-- Mac Jones (SF): nan → Questionable; practice limited participation in practice → limited participation in practice
-- Brock Purdy (SF): nan → nan; practice limited participation in practice → full participation in practice
-- Renardo Green (SF): nan → nan; practice limited participation in practice → full participation in practice
-- Dominick Puni (SF): nan → Questionable; practice did not participate in practice → did not participate in practice
-- Jordan Watkins (SF): nan → nan; practice limited participation in practice → full participation in practice
-- C.J. West (SF): nan → nan; practice limited participation in practice → full participation in practice
-- Antoine Winfield Jr. (TB): nan → Out; practice did not participate in practice → did not participate in practice
-- SirVocea Dennis (TB): nan → nan; practice limited participation in practice → full participation in practice
-- Josh Hayes (TB): nan → Out; practice full participation in practice → full participation in practice
-- Calijah Kancey (TB): nan → nan; practice limited participation in practice → full participation in practice
-- Jalen McMillan (TB): nan → Questionable; practice full participation in practice → full participation in practice
-- John Franklin-Myers (TEN): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Terrell Burgess (TEN): nan → Questionable; practice did not participate in practice → limited participation in practice
-- Dan Moore Jr. (TEN): nan → Out; practice did not participate in practice → did not participate in practice
-- Alontae Taylor (TEN): nan → Questionable; practice limited participation in practice → full participation in practice
-- Chandler Zavala (TEN): nan → Out; practice did not participate in practice → did not participate in practice
-- Jackson Slater (TEN): nan → Out; practice limited participation in practice → limited participation in practice
-- Chimere Dike (TEN): nan → Out; practice did not participate in practice → did not participate in practice
-- Fernando Carmona (TEN): nan → Questionable; practice full participation in practice → full participation in practice
-- Carnell Tate (TEN): nan → Questionable; practice limited participation in practice → full participation in practice
-- Lucas Patrick (WAS): nan → Questionable; practice did not participate in practice → full participation in practice
-- Austin Ekeler (WAS): nan → nan; practice limited participation in practice → full participation in practice
-- Andrew Wylie (WAS): nan → nan; practice did not participate in practice → full participation in practice
-- Amik Robertson (WAS): nan → Out; practice did not participate in practice → did not participate in practice
-- Sam Cosmi (WAS): nan → nan; practice did not participate in practice → full participation in practice
-- Dyami Brown (WAS): nan → Questionable; practice full participation in practice → full participation in practice
-- Odafe Oweh (WAS): nan → nan; practice did not participate in practice → full participation in practice
-- Treylon Burks (WAS): nan → nan; practice limited participation in practice → full participation in practice
-- Luke McCaffrey (WAS): nan → Out; practice did not participate in practice → did not participate in practice
-- Ale Kaho (WAS): nan → Out; practice did not participate in practice → did not participate in practice
-- Antonio Williams (WAS): nan → Out; practice did not participate in practice → did not participate in practice
-
-## Roster moves
-- Nick Mullens: JAX DEV → SEA ACT
-- Jalen Reagor: MIA DEV → MIA ACT
-- Adrian Martinez: SEA DEV → SEA CUT
-- Jake Haener: NYG ACT → NYG DEV
-- Jaydon Blue: PHI CUT → PHI DEV
-- Garrett Nussmeier: KC ACT → KC INA
-- Joshua Pitsenberger: HOU DEV → HOU CUT
-- Ty Simpson: LA ACT → LA INA
+- Demetrius Knight Jr. (CIN): Questionable → Out; practice limited participation in practice → limited participation in practice
+- Harold Fannin Jr. (CLE): Questionable → nan; practice limited participation in practice → limited participation in practice
+- Quinnen Williams (DAL): nan → nan; practice limited participation in practice → full participation in practice
+- KaVontae Turpin (DAL): nan → Out; practice did not participate in practice → did not participate in practice
+- Jake Ferguson (DAL): nan → Out; practice did not participate in practice → did not participate in practice
+- TJ Bass (DAL): nan → Out; practice did not participate in practice → did not participate in practice
+- Jonathan Mingo (DAL): nan → Out; practice did not participate in practice → did not participate in practice
+- Tyler Booker (DAL): nan → Questionable; practice limited participation in practice → limited participation in practice
+- LT Overton (DAL): nan → Out; practice did not participate in practice → did not participate in practice
+- Camden Brown (DAL): nan → nan; practice did not participate in practice → full participation in practice
+- Malachi Lawrence (DAL): nan → Questionable; practice full participation in practice → full participation in practice
+- Isiah Pacheco (DET): Questionable → Out; practice full participation in practice → full participation in practice
+- Gennings Dunker (PIT): Questionable → nan; practice full participation in practice → full participation in practice
+- DeMarcus Lawrence (SEA): nan → nan; practice limited participation in practice → full participation in practice
+- Leonard Williams (SEA): nan → nan; practice limited participation in practice → full participation in practice
+- Jarran Reed (SEA): nan → Out; practice did not participate in practice → did not participate in practice
+- Cooper Kupp (SEA): nan → nan; practice did not participate in practice → limited participation in practice
+- Uchenna Nwosu (SEA): nan → nan; practice limited participation in practice → full participation in practice
+- Ernest Jones (SEA): nan → nan; practice limited participation in practice → full participation in practice
+- Abraham Lucas (SEA): nan → Out; practice did not participate in practice → did not participate in practice
+- Anthony Bradford (SEA): nan → Out; practice did not participate in practice → did not participate in practice
+- Jadarian Price (SEA): nan → Out; practice did not participate in practice → did not participate in practice
 
 ## Line moves
-- 2026_13_KC_LA: spread -1.5 → 1.5, total 43.5 → 43.5
-- 2026_13_DET_ATL: spread -5.5 → -6.5, total 54.5 → 53.5
-- 2026_13_JAX_CHI: spread 3.0 → 3.0, total 44.5 → 43.5
-- 2026_13_CIN_CLE: spread -7.0 → -7.0, total 41.5 → 40.5
-- 2026_13_LAC_TB: spread 6.0 → 6.0, total 40.5 → 41.5
-- 2026_13_WAS_TEN: spread -3.5 → -3.5, total 44.5 → 42.5
-- 2026_13_PHI_ARI: spread -4.5 → -3.5, total 38.5 → 37.5
-- 2026_13_BUF_NE: spread -8.5 → -8.5, total 43.5 → 44.5
-- 2026_13_HOU_PIT: spread -2.5 → -1.5, total 38.5 → 36.5
-- 2026_13_DAL_SEA: spread 6.5 → 6.5, total 51.5 → 52.5
+- 2026_13_JAX_CHI: spread 3.0 → 3.0, total 43.5 → 42.5
+- 2026_13_CIN_CLE: spread -7.0 → -7.0, total 40.5 → 39.5
+- 2026_13_GB_NO: spread -5.5 → -6.0, total 43.5 → 43.5
+- 2026_13_SF_NYG: spread -6.5 → -7.0, total 46.5 → 47.5
+- 2026_13_PHI_ARI: spread -3.5 → -3.5, total 37.5 → 38.5
+- 2026_13_MIA_DEN: spread 16.5 → 17.5, total 36.5 → 36.5
+- 2026_13_HOU_PIT: spread -1.5 → -2.5, total 36.5 → 36.5
+- 2026_13_DAL_SEA: spread 6.5 → 7.0, total 52.5 → 51.5
 
 ## Weather
-- 2026_13_DET_ATL: wind 10→15 mph, precip 88%→47% (Chance Showers And Thunderstorms)
-- 2026_13_JAX_CHI: wind 15→10 mph (Rain)
-- 2026_13_CIN_CLE: wind 8→14 mph, precip 78%→21% (Slight Chance Light Rain)
-- 2026_13_SF_NYG: temp 54→48°F (Partly Sunny)
-- 2026_13_DAL_SEA: wind 2→8 mph (Chance Light Rain)
+- 2026_13_JAX_CHI: wind 10→15 mph (Rain)
+- 2026_13_CIN_CLE: precip 21%→64% (Light Rain Likely)
+- 2026_13_WAS_TEN: wind 20→15 mph (Showers And Thunderstorms)
+- 2026_13_PHI_ARI: wind 0→5 mph (Sunny)
