@@ -63157,7 +63157,7 @@
    "id": "2026-12-05-DAL-VAN-atg",
    "game": "DAL @ VAN",
    "game_id": 2026020475,
-   "made_at": "2026-12-05T23:16:35+00:00",
+   "made_at": "2026-12-06T02:16:31+00:00",
    "start_utc": "2026-12-06T03:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -63181,7 +63181,7 @@
      "prob": 0.3382,
      "prob_raw": 0.2984,
      "cal_shift": 0.1835,
-     "price": 185.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -63196,7 +63196,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)",
       "Hit in 29.8% of 20,000 simulated games",
       "Calibrated from graded legs: 29.8% raw reads 33.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ LAK",
      "game_id": 2026020474
@@ -63214,7 +63214,7 @@
      "prob": 0.3372,
      "prob_raw": 0.2974,
      "cal_shift": 0.1835,
-     "price": 215.0,
+     "price": 205.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -63229,7 +63229,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 1, 1, 0, 1, 0, 1, 0, 0, 0)",
       "Hit in 29.7% of 20,000 simulated games",
       "Calibrated from graded legs: 29.7% raw reads 33.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +215 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +205 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ LAK",
      "game_id": 2026020474
@@ -63242,18 +63242,85 @@
    "markets": [
     "goals"
    ],
-   "book_price": 798,
+   "book_price": 784,
    "priced": true,
    "rungs_verified": true,
    "id": "2026-12-05-UTA-LAK-atg",
    "game": "UTA @ LAK",
    "game_id": 2026020474,
-   "made_at": "2026-12-05T23:16:35+00:00",
+   "made_at": "2026-12-06T02:16:31+00:00",
    "start_utc": "2026-12-06T03:00:00Z",
    "paper": false,
    "made_after_start": false,
    "graded": false,
    "early": true
+  },
+  {
+   "kind": "sc1-8477960",
+   "title": "Anytime scorer single",
+   "legs": [
+    {
+     "label": "Adrian Kempe anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Adrian Kempe",
+     "player_id": 8477960,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3382,
+     "prob_raw": 0.2984,
+     "cal_shift": 0.1835,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 196,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.35 goals in 19.2 minutes: 16.1 even strength, 3.0 power play, 0.2 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.99 expected goals and 1.03 assists per 60 at even strength, 2.02 and 3.03 on the power play; on the ice for 3.0 team expected goals per 60",
+      "Finishing 0.99 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)",
+      "Hit in 29.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.8% raw reads 33.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.33825,
+   "miss": 0.66175,
+   "fair_price": 196,
+   "book_price": 190,
+   "games": [
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "size": 1,
+   "includes_early": [
+    "UTA @ LAK"
+   ],
+   "id": "2026-12-05-sc1-8477960",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
   },
   {
    "kind": "sc1-8478449",
@@ -63315,7 +63382,1123 @@
     "DAL @ VAN"
    ],
    "id": "2026-12-05-sc1-8478449",
-   "made_at": "2026-12-05T23:16:35+00:00",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc1-8478550",
+   "title": "Anytime scorer single",
+   "legs": [
+    {
+     "label": "Artemi Panarin anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Artemi Panarin",
+     "player_id": 8478550,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3162,
+     "prob_raw": 0.2779,
+     "cal_shift": 0.1835,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 216,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 20.3 minutes: 16.8 even strength, 3.4 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.75 expected goals and 1.48 assists per 60 at even strength, 1.69 and 5.00 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.07 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 2, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 27.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 27.8% raw reads 31.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.31625,
+   "miss": 0.68375,
+   "fair_price": 216,
+   "book_price": 190,
+   "games": [
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "size": 1,
+   "includes_early": [
+    "UTA @ LAK"
+   ],
+   "id": "2026-12-05-sc1-8478550",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc1-8482155",
+   "title": "Anytime scorer single",
+   "legs": [
+    {
+     "label": "Alex Laferriere anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Alex Laferriere",
+     "player_id": 8482155,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3372,
+     "prob_raw": 0.2974,
+     "cal_shift": 0.1835,
+     "price": 205.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 197,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.35 goals in 20.3 minutes: 17.1 even strength, 2.9 power play, 0.2 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.92 expected goals and 1.18 assists per 60 at even strength, 2.42 and 2.44 on the power play; on the ice for 2.9 team expected goals per 60",
+      "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 1, 1, 0, 1, 0, 1, 0, 0, 0)",
+      "Hit in 29.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.7% raw reads 33.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +205 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.33715,
+   "miss": 0.66285,
+   "fair_price": 197,
+   "book_price": 205,
+   "games": [
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "size": 1,
+   "includes_early": [
+    "UTA @ LAK"
+   ],
+   "id": "2026-12-05-sc1-8482155",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc1-8482699",
+   "title": "Anytime scorer single",
+   "legs": [
+    {
+     "label": "Dylan Guenther anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "UTA",
+     "player": "Dylan Guenther",
+     "player_id": 8482699,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3032,
+     "prob_raw": 0.2659,
+     "cal_shift": 0.1835,
+     "price": 160.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 230,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.31 goals in 17.7 minutes: 14.5 even strength, 3.2 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
+      "UTA expected goals 2.74 before empty net and overtime (0.65 of it on the power play), against Anton Forsberg (GSAx +0.04 per 60)",
+      "His share: 0.88 expected goals and 1.16 assists per 60 at even strength, 2.25 and 3.41 on the power play; on the ice for 3.0 team expected goals per 60",
+      "Finishing 1.06 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 1, 0, 0, 0, 1)",
+      "Hit in 26.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 26.6% raw reads 30.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.3032,
+   "miss": 0.6968,
+   "fair_price": 230,
+   "book_price": 160,
+   "games": [
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "size": 1,
+   "includes_early": [
+    "UTA @ LAK"
+   ],
+   "id": "2026-12-05-sc1-8482699",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc1-8483431",
+   "title": "Anytime scorer single",
+   "legs": [
+    {
+     "label": "Logan Cooley anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "UTA",
+     "player": "Logan Cooley",
+     "player_id": 8483431,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.32,
+     "prob_raw": 0.2814,
+     "cal_shift": 0.1835,
+     "price": 160.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 212,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 19.6 minutes: 15.6 even strength, 3.4 power play, 0.6 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
+      "UTA expected goals 2.74 before empty net and overtime (0.65 of it on the power play), against Anton Forsberg (GSAx +0.04 per 60)",
+      "His share: 0.88 expected goals and 1.09 assists per 60 at even strength, 1.86 and 3.87 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.13 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 2, 0, 1, 0, 1, 0, 0, 0)",
+      "Hit in 28.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 28.1% raw reads 32.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.32,
+   "miss": 0.68,
+   "fair_price": 212,
+   "book_price": 160,
+   "games": [
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "size": 1,
+   "includes_early": [
+    "UTA @ LAK"
+   ],
+   "id": "2026-12-05-sc1-8483431",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc2-8477960-8478449",
+   "title": "Anytime scorer double",
+   "legs": [
+    {
+     "label": "Roope Hintz anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "DAL",
+     "player": "Roope Hintz",
+     "player_id": 8478449,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3616,
+     "prob_raw": 0.3204,
+     "cal_shift": 0.1835,
+     "price": 175.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 177,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.38 goals in 16.1 minutes: 13.0 even strength, 3.0 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.34 from his own baseline)",
+      "DAL expected goals 4.06 before empty net and overtime (1.21 of it on the power play), against Kevin Lankinen (GSAx -0.41 per 60)",
+      "His share: 0.78 expected goals and 1.50 assists per 60 at even strength, 2.66 and 2.97 on the power play; on the ice for 2.9 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)",
+      "Hit in 32.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.0% raw reads 36.2% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
+     ],
+     "game": "DAL @ VAN",
+     "game_id": 2026020475
+    },
+    {
+     "label": "Adrian Kempe anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Adrian Kempe",
+     "player_id": 8477960,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3382,
+     "prob_raw": 0.2984,
+     "cal_shift": 0.1835,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 196,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.35 goals in 19.2 minutes: 16.1 even strength, 3.0 power play, 0.2 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.99 expected goals and 1.03 assists per 60 at even strength, 2.02 and 3.03 on the power play; on the ice for 3.0 team expected goals per 60",
+      "Finishing 0.99 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)",
+      "Hit in 29.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.8% raw reads 33.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.12231,
+   "miss": 0.87769,
+   "fair_price": 718,
+   "book_price": 698,
+   "games": [
+    "DAL @ VAN",
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020475,
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 2,
+   "includes_early": [
+    "DAL @ VAN",
+    "UTA @ LAK"
+   ],
+   "id": "2026-12-05-sc2-8477960-8478449",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc2-8478550-8482155",
+   "title": "Anytime scorer double",
+   "legs": [
+    {
+     "label": "Alex Laferriere anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Alex Laferriere",
+     "player_id": 8482155,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3372,
+     "prob_raw": 0.2974,
+     "cal_shift": 0.1835,
+     "price": 205.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 197,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.35 goals in 20.3 minutes: 17.1 even strength, 2.9 power play, 0.2 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.92 expected goals and 1.18 assists per 60 at even strength, 2.42 and 2.44 on the power play; on the ice for 2.9 team expected goals per 60",
+      "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 1, 1, 0, 1, 0, 1, 0, 0, 0)",
+      "Hit in 29.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.7% raw reads 33.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +205 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    },
+    {
+     "label": "Artemi Panarin anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Artemi Panarin",
+     "player_id": 8478550,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3162,
+     "prob_raw": 0.2779,
+     "cal_shift": 0.1835,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 216,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 20.3 minutes: 16.8 even strength, 3.4 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.75 expected goals and 1.48 assists per 60 at even strength, 1.69 and 5.00 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.07 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 2, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 27.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 27.8% raw reads 31.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.10835,
+   "miss": 0.89165,
+   "fair_price": 823,
+   "book_price": 784,
+   "games": [
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 2,
+   "includes_early": [
+    "UTA @ LAK"
+   ],
+   "id": "2026-12-05-sc2-8478550-8482155",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc2-8482699-8483431",
+   "title": "Anytime scorer double",
+   "legs": [
+    {
+     "label": "Logan Cooley anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "UTA",
+     "player": "Logan Cooley",
+     "player_id": 8483431,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.32,
+     "prob_raw": 0.2814,
+     "cal_shift": 0.1835,
+     "price": 160.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 212,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 19.6 minutes: 15.6 even strength, 3.4 power play, 0.6 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
+      "UTA expected goals 2.74 before empty net and overtime (0.65 of it on the power play), against Anton Forsberg (GSAx +0.04 per 60)",
+      "His share: 0.88 expected goals and 1.09 assists per 60 at even strength, 1.86 and 3.87 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.13 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 2, 0, 1, 0, 1, 0, 0, 0)",
+      "Hit in 28.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 28.1% raw reads 32.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    },
+    {
+     "label": "Dylan Guenther anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "UTA",
+     "player": "Dylan Guenther",
+     "player_id": 8482699,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3032,
+     "prob_raw": 0.2659,
+     "cal_shift": 0.1835,
+     "price": 160.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 230,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.31 goals in 17.7 minutes: 14.5 even strength, 3.2 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
+      "UTA expected goals 2.74 before empty net and overtime (0.65 of it on the power play), against Anton Forsberg (GSAx +0.04 per 60)",
+      "His share: 0.88 expected goals and 1.16 assists per 60 at even strength, 2.25 and 3.41 on the power play; on the ice for 3.0 team expected goals per 60",
+      "Finishing 1.06 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 1, 0, 0, 0, 1)",
+      "Hit in 26.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 26.6% raw reads 30.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.09615,
+   "miss": 0.90385,
+   "fair_price": 940,
+   "book_price": 576,
+   "games": [
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 2,
+   "includes_early": [
+    "UTA @ LAK"
+   ],
+   "id": "2026-12-05-sc2-8482699-8483431",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc3-8477960-8478449-8482155",
+   "title": "Anytime scorer triple \u00b7 longshot",
+   "legs": [
+    {
+     "label": "Roope Hintz anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "DAL",
+     "player": "Roope Hintz",
+     "player_id": 8478449,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3616,
+     "prob_raw": 0.3204,
+     "cal_shift": 0.1835,
+     "price": 175.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 177,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.38 goals in 16.1 minutes: 13.0 even strength, 3.0 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.34 from his own baseline)",
+      "DAL expected goals 4.06 before empty net and overtime (1.21 of it on the power play), against Kevin Lankinen (GSAx -0.41 per 60)",
+      "His share: 0.78 expected goals and 1.50 assists per 60 at even strength, 2.66 and 2.97 on the power play; on the ice for 2.9 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)",
+      "Hit in 32.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.0% raw reads 36.2% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
+     ],
+     "game": "DAL @ VAN",
+     "game_id": 2026020475
+    },
+    {
+     "label": "Adrian Kempe anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Adrian Kempe",
+     "player_id": 8477960,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3382,
+     "prob_raw": 0.2984,
+     "cal_shift": 0.1835,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 196,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.35 goals in 19.2 minutes: 16.1 even strength, 3.0 power play, 0.2 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.99 expected goals and 1.03 assists per 60 at even strength, 2.02 and 3.03 on the power play; on the ice for 3.0 team expected goals per 60",
+      "Finishing 0.99 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)",
+      "Hit in 29.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.8% raw reads 33.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    },
+    {
+     "label": "Alex Laferriere anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Alex Laferriere",
+     "player_id": 8482155,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3372,
+     "prob_raw": 0.2974,
+     "cal_shift": 0.1835,
+     "price": 205.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 197,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.35 goals in 20.3 minutes: 17.1 even strength, 2.9 power play, 0.2 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.92 expected goals and 1.18 assists per 60 at even strength, 2.42 and 2.44 on the power play; on the ice for 2.9 team expected goals per 60",
+      "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 1, 1, 0, 1, 0, 1, 0, 0, 0)",
+      "Hit in 29.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.7% raw reads 33.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +205 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.04115,
+   "miss": 0.95885,
+   "fair_price": 2330,
+   "book_price": 2332,
+   "games": [
+    "DAL @ VAN",
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020475,
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 3 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later triple shares at most 1 player with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 3,
+   "includes_early": [
+    "DAL @ VAN",
+    "UTA @ LAK"
+   ],
+   "longshot": true,
+   "id": "2026-12-05-sc3-8477960-8478449-8482155",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc3-8478550-8482699-8483431",
+   "title": "Anytime scorer triple \u00b7 longshot",
+   "legs": [
+    {
+     "label": "Logan Cooley anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "UTA",
+     "player": "Logan Cooley",
+     "player_id": 8483431,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.32,
+     "prob_raw": 0.2814,
+     "cal_shift": 0.1835,
+     "price": 160.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 212,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 19.6 minutes: 15.6 even strength, 3.4 power play, 0.6 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
+      "UTA expected goals 2.74 before empty net and overtime (0.65 of it on the power play), against Anton Forsberg (GSAx +0.04 per 60)",
+      "His share: 0.88 expected goals and 1.09 assists per 60 at even strength, 1.86 and 3.87 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.13 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 2, 0, 1, 0, 1, 0, 0, 0)",
+      "Hit in 28.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 28.1% raw reads 32.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    },
+    {
+     "label": "Artemi Panarin anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Artemi Panarin",
+     "player_id": 8478550,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3162,
+     "prob_raw": 0.2779,
+     "cal_shift": 0.1835,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 216,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 20.3 minutes: 16.8 even strength, 3.4 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.75 expected goals and 1.48 assists per 60 at even strength, 1.69 and 5.00 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.07 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 2, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 27.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 27.8% raw reads 31.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    },
+    {
+     "label": "Dylan Guenther anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "UTA",
+     "player": "Dylan Guenther",
+     "player_id": 8482699,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3032,
+     "prob_raw": 0.2659,
+     "cal_shift": 0.1835,
+     "price": 160.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 230,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.31 goals in 17.7 minutes: 14.5 even strength, 3.2 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
+      "UTA expected goals 2.74 before empty net and overtime (0.65 of it on the power play), against Anton Forsberg (GSAx +0.04 per 60)",
+      "His share: 0.88 expected goals and 1.16 assists per 60 at even strength, 2.25 and 3.41 on the power play; on the ice for 3.0 team expected goals per 60",
+      "Finishing 1.06 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 1, 0, 0, 0, 1)",
+      "Hit in 26.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 26.6% raw reads 30.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.0291,
+   "miss": 0.9709,
+   "fair_price": 3336,
+   "book_price": 1860,
+   "games": [
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 3 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later triple shares at most 1 player with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 3,
+   "includes_early": [
+    "UTA @ LAK"
+   ],
+   "longshot": true,
+   "id": "2026-12-05-sc3-8478550-8482699-8483431",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc4-8477960-8478449-8478550-8482155",
+   "title": "Anytime scorer quadruple \u00b7 longshot",
+   "legs": [
+    {
+     "label": "Roope Hintz anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "DAL",
+     "player": "Roope Hintz",
+     "player_id": 8478449,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3616,
+     "prob_raw": 0.3204,
+     "cal_shift": 0.1835,
+     "price": 175.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 177,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.38 goals in 16.1 minutes: 13.0 even strength, 3.0 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.34 from his own baseline)",
+      "DAL expected goals 4.06 before empty net and overtime (1.21 of it on the power play), against Kevin Lankinen (GSAx -0.41 per 60)",
+      "His share: 0.78 expected goals and 1.50 assists per 60 at even strength, 2.66 and 2.97 on the power play; on the ice for 2.9 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)",
+      "Hit in 32.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.0% raw reads 36.2% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
+     ],
+     "game": "DAL @ VAN",
+     "game_id": 2026020475
+    },
+    {
+     "label": "Adrian Kempe anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Adrian Kempe",
+     "player_id": 8477960,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3382,
+     "prob_raw": 0.2984,
+     "cal_shift": 0.1835,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 196,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.35 goals in 19.2 minutes: 16.1 even strength, 3.0 power play, 0.2 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.99 expected goals and 1.03 assists per 60 at even strength, 2.02 and 3.03 on the power play; on the ice for 3.0 team expected goals per 60",
+      "Finishing 0.99 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)",
+      "Hit in 29.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.8% raw reads 33.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    },
+    {
+     "label": "Alex Laferriere anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Alex Laferriere",
+     "player_id": 8482155,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3372,
+     "prob_raw": 0.2974,
+     "cal_shift": 0.1835,
+     "price": 205.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 197,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.35 goals in 20.3 minutes: 17.1 even strength, 2.9 power play, 0.2 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.92 expected goals and 1.18 assists per 60 at even strength, 2.42 and 2.44 on the power play; on the ice for 2.9 team expected goals per 60",
+      "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 1, 1, 0, 1, 0, 1, 0, 0, 0)",
+      "Hit in 29.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.7% raw reads 33.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +205 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    },
+    {
+     "label": "Artemi Panarin anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Artemi Panarin",
+     "player_id": 8478550,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3162,
+     "prob_raw": 0.2779,
+     "cal_shift": 0.1835,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 216,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 20.3 minutes: 16.8 even strength, 3.4 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.75 expected goals and 1.48 assists per 60 at even strength, 1.69 and 5.00 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 1.07 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 2, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 27.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 27.8% raw reads 31.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    }
+   ],
+   "chance": 0.01289,
+   "miss": 0.98711,
+   "fair_price": 7657,
+   "book_price": 6954,
+   "games": [
+    "DAL @ VAN",
+    "UTA @ LAK"
+   ],
+   "game_ids": [
+    2026020475,
+    2026020474
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 4 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later quadruple shares at most 1 player with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 4,
+   "includes_early": [
+    "DAL @ VAN",
+    "UTA @ LAK"
+   ],
+   "longshot": true,
+   "id": "2026-12-05-sc4-8477960-8478449-8478550-8482155",
+   "made_at": "2026-12-06T02:16:31+00:00",
+   "start_utc": "2026-12-06T03:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "scall",
+   "title": "Anytime scorer \u00b7 every game",
+   "legs": [
+    {
+     "label": "Adrian Kempe anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "LAK",
+     "player": "Adrian Kempe",
+     "player_id": 8477960,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3382,
+     "prob_raw": 0.2984,
+     "cal_shift": 0.1835,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": 196,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.35 goals in 19.2 minutes: 16.1 even strength, 3.0 power play, 0.2 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+      "LAK expected goals 2.70 before empty net and overtime (0.80 of it on the power play), against Karel Vejmelka (GSAx -0.07 per 60)",
+      "His share: 0.99 expected goals and 1.03 assists per 60 at even strength, 2.02 and 3.03 on the power play; on the ice for 3.0 team expected goals per 60",
+      "Finishing 0.99 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)",
+      "Hit in 29.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 29.8% raw reads 33.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "UTA @ LAK",
+     "game_id": 2026020474
+    },
+    {
+     "label": "Roope Hintz anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "DAL",
+     "player": "Roope Hintz",
+     "player_id": 8478449,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3616,
+     "prob_raw": 0.3204,
+     "cal_shift": 0.1835,
+     "price": 175.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 177,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.38 goals in 16.1 minutes: 13.0 even strength, 3.0 power play, 0.1 penalty kill (lines not posted)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.34 from his own baseline)",
+      "DAL expected goals 4.06 before empty net and overtime (1.21 of it on the power play), against Kevin Lankinen (GSAx -0.41 per 60)",
+      "His share: 0.78 expected goals and 1.50 assists per 60 at even strength, 2.66 and 2.97 on the power play; on the ice for 2.9 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 0, 0, 0, 0)",
+      "Hit in 32.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.0% raw reads 36.2% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
+     ],
+     "game": "DAL @ VAN",
+     "game_id": 2026020475
+    }
+   ],
+   "chance": 0.12231,
+   "miss": 0.87769,
+   "fair_price": 718,
+   "book_price": 698,
+   "games": [
+    "UTA @ LAK",
+    "DAL @ VAN"
+   ],
+   "game_ids": [
+    2026020474,
+    2026020475
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "one anytime goal scorer from every game that has not started: each game's most likely listed scorer, by the model's chance alone",
+   "size": 2,
+   "includes_early": [
+    "DAL @ VAN",
+    "UTA @ LAK"
+   ],
+   "notes": [],
+   "id": "2026-12-05-scall",
+   "made_at": "2026-12-06T02:16:31+00:00",
    "start_utc": "2026-12-06T03:00:00Z",
    "paper": false,
    "made_after_start": false,
