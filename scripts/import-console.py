@@ -155,7 +155,8 @@ js = patch(
 js = patch(
     js,
     'function route(){const h=location.hash.slice(1);',
-    'function route(){const h=location.hash.slice(1);'
+    # an extra view may carry a game ("tonight.<game id>"): the view is the part before the dot
+    'function route(){const h=location.hash.slice(1).split(".")[0];'
     'const extra=(window.GE_EXTRA_TABS||[]).includes(h);$("#main").hidden=extra;'
     'if(extra){state.tab=h;document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===h?"page":"false"));renderSlip();return}',
 )

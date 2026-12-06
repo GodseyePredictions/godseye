@@ -225,6 +225,14 @@ Owner, 6 December: "Check weather. Make a slip and larger parlay for "Weather ga
 - **The slip and the larger parlay** (`weather_combos` in `scripts/nfl-combos.py`, tests in `model/nfl/tests/test_weather_combos.py`). The slip joins the 2-leg rushing picks of the two weather games rated highest. The larger parlay joins every weather game's, dropping the least likely until it clears 5%, and names the games left off. The chance is the games' slip chances multiplied; the joiner rates nothing. Nothing under 5%; a slip not issued says why (`weather_notes`).
 - Shown on the NFL Today view under "Weather games" (`src/components/NflTonight.tsx`), with each game's forecast. They are not parts of a cross-sport slip.
 
+### Game tabs, weather flags and cross-game SGP parlays (owner, 6 December 2026)
+
+Owner, 6 December: "Can you separate each game and make it clickable for SGPs and game slips. Don't put "today's slips" "Game Slips". Flag the bad weather games. Do cross game parlays for SGPs as well".
+
+- **The NFL view is "Game Slips"** (was "Today's slips"; `src/components/NflTonight.tsx`). It opens on the core card with the weather games and the cross-game parlays, and every game has its own tab (`GameTabs`), with its own address (`#tonight.<game id>`; the console's `route` reads the view before the dot, patched in `scripts/import-console.py`).
+- **Bad-weather games are flagged** on their tab, in a line under the tabs and on the game's own header. `scripts/nfl-combos.py` writes each game's `weather` from its matchups file on every run.
+- **Cross-game SGP parlays** (`scripts/nfl-combos.py`): the two, three and four highest-chance 4-leg SGP picks of the full slate, of the early window and of the later games, and the full slate's two best 6-leg picks. Chance is the games' slip chances multiplied; nothing under 5%; a parlay whose legs repeat one already made is left out. This widens the 29 November combos rule (three best only).
+
 ### bet365 milestone format
 
 - Player props are one-sided milestone ladders (e.g. 150+/175+/200+ pass yds), not over/unders.

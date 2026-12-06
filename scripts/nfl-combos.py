@@ -113,18 +113,32 @@ def main(gids):
     times = sorted({g["kickoff"].split(" ", 1)[1].replace(" ET", "") for g in early}, key=lambda t: minutes(t))
     first = (f"{early[0]['kickoff'].split(' ')[0]} {times[0]} ET" if len(times) == 1 else
              f"{early[0]['kickoff'].split(' ')[0]} {times[0].replace(' pm', '').replace(' am', '')}–{times[-1]} ET") if early else ""
+    # cross-game SGP parlays (owner, 6 December 2026: "Do cross game parlays for SGPs as well"): the two, three and four
+    # highest-chance 4-leg SGP picks of the full slate, the early window and the later games, and the two best 6-leg picks
+    late = [g for g in games if all(g is not e for e in early)]
+    lt = sorted({g["kickoff"].split(" ", 1)[1].replace(" ET", "") for g in late}, key=lambda t: minutes(t))
+    later = (f"{late[0]['kickoff'].split(' ')[0]} {lt[0]} ET" if len(lt) == 1 else f"{late[0]['kickoff'].split(' ')[0]} {lt[0]} to {lt[-1]} ET") if late else ""
+    WORD = {2: "two", 3: "three", 4: "four"}
     out = []
-    for group, gs, name in (("full", games, "full slate"), ("early", early, f"early window ({first})")):
-        if len(gs) < 2:
+    for group, gs, name in (("full", games, "full slate"), ("early", early, f"early window ({first})"), ("late", late, f"later games ({later})")):
+        if len(gs) < 2 or (group == "late" and len(early) == len(games)):
             continue
-        top3 = sorted(gs, key=lambda g: -((pick(g, "4-leg SGP") or {}).get("p", 0)))[:3]
-        for c in (combo(f"{name[0].upper() + name[1:]}: the three best 4-leg SGPs", group, top3, "4-leg SGP"),):
+        cands = []
+        for size, n in (("4-leg SGP", 2), ("4-leg SGP", 3), ("4-leg SGP", 4), ("6-leg SGP", 2)):
+            have = sorted((g for g in gs if pick(g, size)), key=lambda g: -pick(g, size)["p"])[:n]
+            if len(have) == n and (size == "4-leg SGP" or group == "full"):
+                cands.append(combo(f"{name[0].upper() + name[1:]}: the {WORD[n]} best {size}s", group, have, size))
+        for c in cands:
             # skip a combo under the chance bar, or one whose legs repeat one already made (a window can match the full slate)
             if c and c["p"] >= MIN_CHANCE and all(sorted(l["text"] for l in c["legs"]) != sorted(l["text"] for l in o["legs"]) for o in out):
                 out.append(c)
     T["combos"] = out
     # weather games: asked for by flag, like the sizes asked for by name; without it nothing from an earlier day stays
     T["weather"], T["weather_notes"] = [], []
+    # every game carries its weather (scripts/nfl-matchups.py), so the site can flag the bad-weather games
+    for g in T["games"]:
+        mf = ROOT / f"model/output/nfl_matchups_{g['game_id']}.json"
+        g["weather"] = (json.loads(mf.read_text()).get("weather") if mf.exists() else None) or None
     if os.environ.get("NFL_WX_SLIPS"):
         bad = {}
         for g in games:
