@@ -165,7 +165,12 @@ const multiplied = (ps: (number | null)[]) => { if (ps.some((x) => x == null)) r
 const NAME: Record<number, string> = { 2: "double", 3: "triple", 4: "quadruple" };
 const twoBacks = (c: C) => [...new Set(c.legs.map((x) => x.team))].some((t) => c.legs.filter((x) => x.team === t && x.pos === "RB").length > 1);
 const stopped: string[] = [];      // sizes the 5% bar stopped, with the chance of the most likely slip
-function build(n: number, from: P[], label: (n: number) => string, extra: Record<string, unknown> = {}, minStrong = 0, cands?: C[]) {
+// Owner, 6 December 2026: "Anytime Touchdowns also need to consider best match ups for WRS and TES ... make a 6 leg ATD Slip
+// 8 Leg Atd Slip 10 Leg Atd Slip 12 Leg ATD Slip 2 variations of each." A size of LONG legs or more asked for by name is
+// shown under the 5% bar too, labelled Longshot. From AIR_FROM legs the second variation is air-led: at least half its
+// scorers are receivers and tight ends whose matchup clears, with the highest chance among those.
+const LONG = 5, AIR_FROM = 6;
+function build(n: number, from: P[], label: (n: number) => string, extra: Record<string, unknown> = {}, minStrong = 0, cands?: C[], asked = false) {
   const rated = (cands ?? search(n, from, minStrong ? NFL_ATD.lottoKeep : NFL_ATD.keep)).filter((c) => c.legs.filter((x) => x.tag === "strong").length >= minStrong).slice(0, NFL_ATD.rate).map((c) => ({ ...c, p: jointProbability(c.legs.map((x) => x.leg), cat.corr, NFL_ATD.searchSims) as number })).sort((a, b) => b.p - a.p);
   if (!rated.length) return [];
   // the pick is the highest chance, whether its scorers are backs or pass-catchers
@@ -175,11 +180,18 @@ function build(n: number, from: P[], label: (n: number) => string, extra: Record
   // 3 December: the best options, air or ground).
   const weakest = [...rated[0].legs].sort((a, b) => a.p - b.p)[0];
   const differs = (c: (typeof rated)[number]) => c.legs.filter((x) => !rated[0].legs.includes(x)).length >= Math.min(2, n - 1) && !c.legs.includes(weakest);
-  const s = rated.slice(1).find(differs);
+  const airLed = asked && n >= AIR_FROM;
+  const nAirOf = (c: C) => c.legs.filter((x) => !ground(x.pos)).length;
+  const airRated = !airLed ? [] : search(n, [...from.filter((x) => !ground(x.pos)), ...from.filter((x) => ground(x.pos)).sort((a, b) => b.p - a.p).slice(0, Math.floor(n / 2))])
+    .filter((c) => nAirOf(c) >= Math.ceil(n / 2)).slice(0, NFL_ATD.rate).map((c) => ({ ...c, p: jointProbability(c.legs.map((x) => x.leg), cat.corr, NFL_ATD.searchSims) as number })).sort((a, b) => b.p - a.p);
+  const differsBy2 = (c: C) => c.legs.filter((x) => !rated[0].legs.includes(x)).length >= 2;
+  const airPick = airRated.find(differsBy2);
+  const s = airPick ?? rated.slice(1).find(differs);
   if (s) chosen.push(s);
+  const longshotOk = asked && n >= LONG;
   return chosen.map((c, i) => {
     const p = jointProbability(c.legs.map((x) => x.leg), cat.corr, NFL_ATD.finalSims) as number;
-    if (p < NFL_ATD.slipMinChance && !extra.lotto) {                            // nothing under the chance bar is issued
+    if (p < NFL_ATD.slipMinChance && !extra.lotto && !longshotOk) {                            // nothing under the chance bar is issued
       if (i === 0) stopped.push(`${label(n)}: not issued. The algorithm gives its most likely one ${(p * 100).toFixed(1)}%, under the ${Math.round(NFL_ATD.slipMinChance * 100)}% bar.`);
       return null;
     }
@@ -193,9 +205,11 @@ function build(n: number, from: P[], label: (n: number) => string, extra: Record
     const askedLegs = c.legs.filter((x) => x.asked);
     const notes = [twoBacks(c) ? "Carries both backs from one team, on the owner's request. They share the same touchdowns, and the chance shown accounts for that."
       : shared ? "Carries more than one scorer from a team. Teammates share touchdowns, and the chance shown accounts for that." : "",
-      ...askedLegs.map((x) => `Carries ${x.name} on the owner's read. The algorithm's own bar on him: ${x.asked}.`)].filter(Boolean);
+      ...askedLegs.map((x) => `Carries ${x.name} on the owner's read. The algorithm's own bar on him: ${x.asked}.`),
+      i === 1 && airPick ? "Air-led variation: at least half the scorers are receivers and tight ends whose matchup clears." : "",
+      longshotOk && p < NFL_ATD.slipMinChance ? "A size asked for by name: shown under the 5% bar, labelled a longshot." : ""].filter(Boolean);
     return { title: label(n), size: n, ...extra, mix: `${n - nAir} ground + ${nAir} air`, pick: i === 0, p, fair: fairAmerican(p) as number,
-      listedMultiplied: multiplied(legs.map((l) => l.price)), legs, ...(askedLegs.length ? { relaxed: true } : {}),
+      listedMultiplied: multiplied(legs.map((l) => l.price)), legs, ...(askedLegs.length ? { relaxed: true } : {}), ...(longshotOk && p < NFL_ATD.slipMinChance ? { longshot: true } : {}),
       note: notes.length ? notes.join(" ") : undefined };
   }).filter((x): x is NonNullable<typeof x> => !!x).map((x, i) => ({ ...x, pick: i === 0 }));
 }
@@ -210,7 +224,7 @@ function anchored(n: number): C[] {
 }
 const title = (k: number) => (NAME[k] ? `Anytime TD ${NAME[k]}` : `${k}-leg anytime TD`);
 const slips = ANCHOR.length ? SIZES.flatMap((n) => build(n, pool, (k) => `Carry-over ${title(k).replace("Anytime TD ", "TD ")}`, { carry: true }, 0, anchored(n)))
-  : SIZES.flatMap((n) => build(n, pool, title));
+  : SIZES.flatMap((n) => build(n, pool, title, {}, 0, undefined, ASKED.includes(n)));
 // ---- lotto touchdown slips across the slate: built around the mismatches, at least half the legs strong matchups
 const lotto = NFL_ATD.lotto.flatMap((n) => build(n, pool, (k) => `Lotto · ${k}-leg anytime TD`, { lotto: true }, Math.ceil(n / 2)));
 // ---- each game's own touchdown slips: several scorers from one game

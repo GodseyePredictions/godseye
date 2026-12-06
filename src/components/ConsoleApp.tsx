@@ -18,7 +18,7 @@ import {
 } from "@/lib/bets";
 import { ScriptsTab } from "./ScriptsTab";
 import { HybridsTab, MarketsTab } from "./MarketsTab";
-import { NflTonight } from "./NflTonight";
+import { NflCross, NflTonight } from "./NflTonight";
 import { splitView } from "@/lib/gameTabs";
 import { NflAtd } from "./NflAtd";
 import { AdvisorChat } from "./AdvisorChat";
@@ -34,7 +34,7 @@ import backtest from "../../model/output/backtest.json";
 
 /* The eight console tabs are drawn by /console/app.js into #main.
    The four tracker tabs below are drawn by React into #extra. */
-const EXTRA_TABS = ["tonight", "atd", "markets", "hybrids", "advisor", "shot", "paste", "bets", "report", "bankroll", "scripts", "games"] as const;
+const EXTRA_TABS = ["tonight", "xgame", "atd", "markets", "hybrids", "advisor", "shot", "paste", "bets", "report", "bankroll", "scripts", "games"] as const;
 type ExtraTab = (typeof EXTRA_TABS)[number];
 
 declare global {
@@ -173,6 +173,10 @@ export default function ConsoleApp({ eyeSrc, homeHref }: { eyeSrc?: string; home
             <Icon d="M12 3v3M12 18v3M3 12h3M18 12h3" circle={5} />
             Game Slips
           </a>
+          <a href="#xgame" data-tab="xgame">
+            <Icon d="M4 7h16M4 12h16M4 17h16" />
+            Cross Game Parlays
+          </a>
           <a href="#atd" data-tab="atd">
             <Icon d="M5 12h14M12 5v14" circle={9} />
             Anytime TD
@@ -269,6 +273,7 @@ export default function ConsoleApp({ eyeSrc, homeHref }: { eyeSrc?: string; home
           <main id="main"></main>
           <div id="extra" hidden={!extra}>
             {extra === "tonight" && <NflTonight game={game} />}
+            {extra === "xgame" && <NflCross />}
             {extra === "atd" && <NflAtd />}
             {extra === "markets" && (
               <MarketsTab

@@ -233,6 +233,15 @@ Owner, 6 December: "Can you separate each game and make it clickable for SGPs an
 - **Bad-weather games are flagged** on their tab, in a line under the tabs and on the game's own header. `scripts/nfl-combos.py` writes each game's `weather` from its matchups file on every run.
 - **Cross-game SGP parlays** (`scripts/nfl-combos.py`): the two, three and four highest-chance 4-leg SGP picks of the full slate, of the early window and of the later games, and the full slate's two best 6-leg picks. Chance is the games' slip chances multiplied; nothing under 5%; a parlay whose legs repeat one already made is left out. This widens the 29 November combos rule (three best only).
 
+### Sizes for Sunday, Cross Game Parlays and longer touchdown slips (owner, 6 December 2026, late)
+
+Owner, 6 December: "We lost the function of buildinng your own SGP with intel on what to swap or remove while auditing your slip", "for SGPS - 4 leg 6 leg 8 leg 10 leg / 4 leg + 1 ATD … 10 Leg + 1 ATD / 4 leg + 2 ATD … 10 Leg + 2 ATD", "Create a tab for Cross Game Parlays - SGPS with only player props in the same sequence", "Anytime Touchdowns also need to consider best match ups for WRS and TES … make a 6 leg ATD Slip 8 Leg Atd Slip 10 Leg Atd Slip 12 Leg ATD Slip 2 variations of each. Keep the doubles triples quadruples 5 andd 6 leg ATds".
+
+- **The slate flags for this request:** `NFL_SGP_SIZES="4,6,8,10" NFL_SGP_TDS=2 NFL_ON_REQUEST=1 NFL_ATD_SIZES="2,3,4,5,6,8,10,12" NFL_WX_SLIPS=1`. Every re-run that day carries them. Whether they become the standing Sunday build is the owner's to say.
+- **Builder and audit stay one click from every game.** Each game's tab on Game Slips links to "Build your SGP", "Audit a slip" (which legs to swap or remove) and the console's milestone SGPs. The console's own views are not removed by the Game Slips view.
+- **Cross Game Parlays tab** (`#xgame`, `NflCross` in `src/components/NflTonight.tsx`; `cross_parlays` in `scripts/nfl-combos.py`, tests in `model/nfl/tests/test_weather_combos.py`). For each slip type, in the owner's order (4-, 6-, 8-, 10-leg SGP; each + 1 anytime TD; each + 2), the two games whose pick of that type is rated highest are joined, then the three. Only standing-rule picks are parts (never a relaxed slip or a longshot). Chance is the games' slip chances multiplied; nothing under 5%, and a join not issued says its chance (`cross_notes`). The window combos of the three best core slips are shown on the same tab. Recorded and graded like a combo.
+- **Longer touchdown slips** (`scripts/nfl-atd-slips.ts`). A size of 5 legs or more asked for by name is shown under 5% too, labelled Longshot (`LONG`). From 6 legs the second variation is air-led (`AIR_FROM`): at least half its scorers are receivers and tight ends whose matchup clears, the highest chance among those. The first variation is still the highest chance whatever the mix. Every scorer must clear his matchup and touchdown mark, as on every touchdown parlay.
+
 ### bet365 milestone format
 
 - Player props are one-sided milestone ladders (e.g. 150+/175+/200+ pass yds), not over/unders.

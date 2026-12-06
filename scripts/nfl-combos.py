@@ -36,6 +36,44 @@ def combo(title, group, games, title_in):
     return {"title": title, "group": group, "p": p, "games": [g["game"] for g, _ in picks], "slips": [{"game": g["game"], "title": s["title"], "p": s["p"]} for g, s in picks], "legs": legs}
 
 
+CROSS_TYPES = [f"{n}-leg SGP{t}" for t in ("", " + anytime TD", " + 2 anytime TDs") for n in (4, 6, 8, 10)]
+
+
+def cross_parlays(games, floor=MIN_CHANCE):
+    """Cross-game parlays by slip type (owner, 6 December 2026: "Create a tab for Cross Game Parlays", in the sequence
+    4-, 6-, 8- and 10-leg SGPs, then each with one anytime TD, then each with two).
+
+    For each type the two games whose pick of that type the algorithm rates highest are joined, and then the three.
+    Only standing-rule picks are joined: a slip built under relaxed rules or shown as a longshot is never a part.
+    Chance is the games' slip chances multiplied; nothing under 5%, and a join not issued says its chance.
+    """
+    def part(g, title):
+        s = pick(g, title)
+        return s if s and not s.get("relaxed") and not s.get("longshot") else None
+
+    out, notes = [], []
+    for title in CROSS_TYPES:
+        have = sorted((g for g in games if part(g, title)), key=lambda g: -part(g, title)["p"])
+        if len(have) < 2:
+            if any(pick(g, title) for g in games) or title in ("4-leg SGP", "6-leg SGP", "8-leg SGP"):
+                notes.append(f"{title}: no cross-game parlay. {len(have)} game{'' if len(have) == 1 else 's'} built one under the standing rules.")
+            continue
+        for n, word in ((2, "two"), (3, "three")):
+            if len(have) < n:
+                continue
+            gs = have[:n]
+            p = 1.0
+            for g in gs:
+                p *= part(g, title)["p"]
+            if p < floor:
+                notes.append(f"{title}, {word} games: not issued. The {word} likeliest join at {p * 100:.1f}%, under the 5% bar.")
+                continue
+            out.append({"title": f"{title} x {n} games", "type": title, "group": "cross", "p": p, "games": [g["game"] for g in gs],
+                        "slips": [{"game": g["game"], "title": title, "p": part(g, title)["p"]} for g in gs],
+                        "legs": [{"text": l["text"], "p": l["p"], "listed": l.get("listed", ""), "game": g["game"]} for g in gs for l in part(g, title)["legs"]]})
+    return out, notes
+
+
 def weather_combos(games, bad, floor=MIN_CHANCE):
     """Weather games (owner, 6 December 2026: "Make a slip and larger parlay for Weather games").
 
@@ -133,6 +171,7 @@ def main(gids):
             if c and c["p"] >= MIN_CHANCE and all(sorted(l["text"] for l in c["legs"]) != sorted(l["text"] for l in o["legs"]) for o in out):
                 out.append(c)
     T["combos"] = out
+    T["cross"], T["cross_notes"] = cross_parlays(games)
     # weather games: asked for by flag, like the sizes asked for by name; without it nothing from an earlier day stays
     T["weather"], T["weather_notes"] = [], []
     # every game carries its weather (scripts/nfl-matchups.py), so the site can flag the bad-weather games

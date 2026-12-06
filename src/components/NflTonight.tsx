@@ -17,7 +17,7 @@ type Game = {
 };
 type Combo = { title: string; group: string; p: number; games: string[]; slips: { game: string; title: string; p: number }[]; legs: { text: string; p: number; listed?: string; game: string }[]; weather?: string[]; note?: string };
 type Today = {
-  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[]; weather?: Combo[]; weather_notes?: string[];
+  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[]; weather?: Combo[]; weather_notes?: string[]; cross?: (Combo & { type: string })[]; cross_notes?: string[];
 };
 const chanceText = (p: number) => (p > 0 && p < 0.001 ? `1 in ${Math.round(1 / p).toLocaleString("en-US")}` : pct(p, p < 0.01 ? 2 : 1));
 const T = raw as unknown as Today;
@@ -99,6 +99,20 @@ function GamePack({ g }: { g: Game }) {
                 <b>Bad weather game:</b> {g.weather.note}.
               </p>
             )}
+            <p className="sub">
+              Build your own slip for this game, or check one you already have: the audit says which legs to swap or remove.
+            </p>
+            <div className="gstep">
+              <a className="btn sm" href="#build">
+                Build your SGP
+              </a>
+              <a className="btn sm" href="#audit">
+                Audit a slip
+              </a>
+              <a className="btn sm" href="#sgp">
+                Milestone SGPs
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -274,11 +288,86 @@ export function NflTonight({ game = null }: { game?: string | null }) {
           )}
         </section>
       )}
-      {!open && !!T.combos?.length && (
+      {!open && (!!T.combos?.length || !!T.cross?.length) && (
         <section className="panel">
           <div className="section-head">
             <div>
-              <h2>Cross-game SGP parlays</h2>
+              <h2>Cross Game Parlays</h2>
+              <p className="sub">The games&apos; SGP picks joined across games, size by size, are on their own tab.</p>
+            </div>
+            <a className="btn sm" href="#xgame">
+              Open Cross Game Parlays
+            </a>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+
+const comboSlip = (c: Combo, pick: boolean) => (
+  <Slip
+    key={c.title}
+    badge={pick ? "Algo pick" : "Godseye slip"}
+    pick={pick}
+    title={c.title}
+    meta={`${c.games.length} games · ${c.legs.length} legs`}
+    legs={c.legs.map((l) => ({ text: l.text, sub: [l.game, l.listed].filter(Boolean).join(" · "), value: pct(l.p) }))}
+    stats={[
+      { label: "Chance to hit", value: chanceText(c.p), tone: "red" },
+      { label: "Chance to miss", value: pct(1 - c.p, 1) },
+    ]}
+    note={c.slips.map((x) => `${x.game}: ${x.title} ${pct(x.p, 1)}`).join(" · ")}
+  />
+);
+
+/** Cross Game Parlays (owner, 6 December 2026): the games' own SGP picks joined across games, in the order of the sizes. */
+export function NflCross() {
+  const types = [...new Set((T.cross ?? []).map((c) => c.type))];
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Cross Game Parlays</h2>
+            <p className="sub">
+              Each parlay joins the algorithm&apos;s pick of one slip type from two or three games: the games it rates highest for that type. Props SGPs first (4,
+              6, 8 and 10 legs), then each with one anytime TD, then each with two. Games are independent, so the chance is each game&apos;s slip chance multiplied.
+              Only slips built under the standing rules are joined, and nothing under 5% is issued. ESPN carries no NFL prices, so check each price in the app.
+            </p>
+          </div>
+        </div>
+      </section>
+      {types.map((t) => (
+        <section className="panel" key={t}>
+          <div className="section-head">
+            <div>
+              <h2>{t}: across games</h2>
+            </div>
+          </div>
+          <div className="gs-slips ge-set">{(T.cross ?? []).filter((c) => c.type === t).map((c, i) => comboSlip(c, i === 0))}</div>
+        </section>
+      ))}
+      {!!T.cross_notes?.length && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Not issued</h2>
+            </div>
+          </div>
+          <ul className="why">
+            {T.cross_notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {!!T.combos?.length && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>By window: the best core slips</h2>
               <p className="sub">
                 Each joins the SGP picks of two, three or four games: the full slate, the early window (the games at the day&apos;s first kick-off) and the later
                 games. Games are independent, so the chance is each game&apos;s slip chance multiplied.
