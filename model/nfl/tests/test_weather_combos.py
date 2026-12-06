@@ -52,3 +52,22 @@ def test_cross_game_parlays_join_the_likeliest_standing_rule_picks_of_a_type():
 def test_a_cross_game_parlay_under_the_bar_is_not_issued_and_says_its_chance():
     out, notes = C.cross_parlays([sgp_game("A", 0.2), sgp_game("B", 0.2)])
     assert out == [] and any("4.0%" in n for n in notes)
+
+
+def algo_game(gid, p2, ptd=None):
+    two = {"title": "2-leg SGP", "pick": True, "p": p2, "legs": [{"text": f"{gid} a", "p": 0.9}, {"text": f"{gid} b", "p": 0.9}]}
+    hy = [] if ptd is None else [{"title": "2-leg SGP + anytime TD", "pick": True, "p": ptd, "legs": two["legs"] + [{"text": f"{gid} TD", "p": 0.6}]}]
+    return {"game": gid, "game_id": gid, "sgps": [two], "hybrids": hy}
+
+
+def test_an_algo_parlay_is_two_props_legs_a_game_plus_one_touchdown_and_takes_the_likeliest_touchdown_game():
+    games = [algo_game("A", 0.8, 0.5), algo_game("B", 0.7, 0.2), algo_game("C", 0.9), algo_game("D", 0.6)]
+    out, notes = C.algo_parlays(games, "early", sizes=(6, 8))
+    six, eight = out
+    assert six["games"] == ["A", "C", "B"] and abs(six["p"] - 0.5 * 0.9 * 0.7) < 1e-9 and len(six["legs"]) == 7
+    assert eight["games"] == ["A", "C", "B", "D"] and len(eight["legs"]) == 9 and not notes
+
+
+def test_an_algo_parlay_that_cannot_be_built_or_is_under_the_bar_says_so():
+    out, notes = C.algo_parlays([algo_game("A", 0.2, 0.1), algo_game("B", 0.2), algo_game("C", 0.2)], "early", sizes=(6, 8))
+    assert out == [] and "under the 5% bar" in notes[0] and "not built" in notes[1]

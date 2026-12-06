@@ -74,6 +74,48 @@ def cross_parlays(games, floor=MIN_CHANCE):
     return out, notes
 
 
+def algo_parlays(games, label, floor=MIN_CHANCE, sizes=(6, 8, 10)):
+    """Algo Picks parlays for one window (owner, 6 December 2026: "under algo picks do 6 leg 8 leg 10 leg parlay slips for
+    11am PST games only / for those legs add 1 ATD to all slips").
+
+    An n-leg parlay is n props legs over n / 2 games, two a game, plus one anytime TD. Each game's part is the
+    algorithm's own pick: its 2-leg SGP, or for the one game that carries the touchdown its 2-leg SGP + anytime TD,
+    whose chance the correlation engine counted with the scorer in it. Of every choice of touchdown game, the parlay with
+    the highest chance is kept. Standing-rule picks only. Chance is the parts' chances multiplied; nothing here rates a leg.
+    """
+    def part(g, title):
+        s = pick(g, title)
+        return s if s and not s.get("relaxed") and not s.get("longshot") else None
+
+    out, notes = [], []
+    for n in sizes:
+        k, best = n // 2, None
+        for h in games:
+            td = part(h, "2-leg SGP + anytime TD")
+            if not td:
+                continue
+            rest = sorted((g for g in games if g is not h and part(g, "2-leg SGP")), key=lambda g: -part(g, "2-leg SGP")["p"])[:k - 1]
+            if len(rest) < k - 1:
+                continue
+            parts = [(h, td)] + [(g, part(g, "2-leg SGP")) for g in rest]
+            p = 1.0
+            for _, s in parts:
+                p *= s["p"]
+            if not best or p > best[0]:
+                best = (p, parts)
+        title = f"{n}-leg parlay + anytime TD"
+        if not best:
+            notes.append(f"{title}: not built. Too few {label} games have a 2-leg SGP and a touchdown scorer who clears.")
+        elif best[0] < floor:
+            notes.append(f"{title}: not issued. The algorithm gives its most likely one {best[0] * 100:.1f}%, under the 5% bar.")
+        else:
+            p, parts = best
+            out.append({"title": title, "group": "algo", "window": label, "p": p, "games": [g["game"] for g, _ in parts],
+                        "slips": [{"game": g["game"], "title": s["title"], "p": s["p"]} for g, s in parts],
+                        "legs": [{"text": l["text"], "p": l["p"], "listed": l.get("listed", ""), "game": g["game"]} for g, s in parts for l in s["legs"]]})
+    return out, notes
+
+
 def weather_combos(games, bad, floor=MIN_CHANCE):
     """Weather games (owner, 6 December 2026: "Make a slip and larger parlay for Weather games").
 
@@ -172,6 +214,11 @@ def main(gids):
                 out.append(c)
     T["combos"] = out
     T["cross"], T["cross_notes"] = cross_parlays(games)
+    # Algo Picks parlays for the early window, on request (NFL_ALGO_PARLAYS=1; the games need NFL_SGP_SIZES to include 2)
+    T["algo"], T["algo_notes"], T["algo_window"] = [], [], ""
+    if os.environ.get("NFL_ALGO_PARLAYS"):
+        T["algo_window"] = first
+        T["algo"], T["algo_notes"] = algo_parlays(early, first)
     # weather games: asked for by flag, like the sizes asked for by name; without it nothing from an earlier day stays
     T["weather"], T["weather_notes"] = [], []
     # every game carries its weather (scripts/nfl-matchups.py), so the site can flag the bad-weather games

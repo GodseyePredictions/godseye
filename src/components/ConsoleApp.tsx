@@ -18,7 +18,7 @@ import {
 } from "@/lib/bets";
 import { ScriptsTab } from "./ScriptsTab";
 import { HybridsTab, MarketsTab } from "./MarketsTab";
-import { NflCross, NflTonight } from "./NflTonight";
+import { NflAlgoParlays, NflCross, NflTonight } from "./NflTonight";
 import { splitView } from "@/lib/gameTabs";
 import { NflAtd } from "./NflAtd";
 import { AdvisorChat } from "./AdvisorChat";
@@ -270,6 +270,7 @@ export default function ConsoleApp({ eyeSrc, homeHref }: { eyeSrc?: string; home
               </div>
             </section>
           )}
+          {hash === "picks" && <NflAlgoParlays />}
           <main id="main"></main>
           <div id="extra" hidden={!extra}>
             {extra === "tonight" && <NflTonight game={game} />}
