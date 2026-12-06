@@ -85,7 +85,7 @@ def issued(today: dict, atd_files: list[dict]) -> list[dict]:
             if s:
                 add("atd", s, [_leg(l, gid) for l in s["legs"]])
     # the weather games' slip and larger parlay (owner, 6 December 2026) are recorded and graded like a combo
-    for c in [*(today.get("combos") or []), *(today.get("weather") or []), *(today.get("cross") or [])]:
+    for c in [*(today.get("combos") or []), *(today.get("weather") or []), *(today.get("cross") or []), *(today.get("algo") or [])]:
         add("combo", c, [_leg(l, by_label[l["game"]]) for l in c["legs"]])
     for A in atd_files:
         for group in ("slips", "lotto", "perGame"):

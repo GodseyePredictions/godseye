@@ -17,7 +17,7 @@ type Game = {
 };
 type Combo = { title: string; group: string; p: number; games: string[]; slips: { game: string; title: string; p: number }[]; legs: { text: string; p: number; listed?: string; game: string }[]; weather?: string[]; note?: string };
 type Today = {
-  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[]; weather?: Combo[]; weather_notes?: string[]; cross?: (Combo & { type: string })[]; cross_notes?: string[];
+  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[]; weather?: Combo[]; weather_notes?: string[]; cross?: (Combo & { type: string })[]; cross_notes?: string[]; algo?: Combo[]; algo_notes?: string[]; algo_window?: string;
 };
 const chanceText = (p: number) => (p > 0 && p < 0.001 ? `1 in ${Math.round(1 / p).toLocaleString("en-US")}` : pct(p, p < 0.01 ? 2 : 1));
 const T = raw as unknown as Today;
@@ -249,6 +249,7 @@ export function NflTonight({ game = null }: { game?: string | null }) {
           </section>
         </>
       )}
+      {!open && <NflAlgoParlays />}
       {!open && <CoreCard />}
       {!open && (!!T.weather?.length || !!T.weather_notes?.length) && (
         <section className="panel">
@@ -394,5 +395,32 @@ export function NflCross() {
         </section>
       )}
     </>
+  );
+}
+
+/** Algo Picks parlays (owner, 6 December 2026): 6, 8 and 10 props legs across the early games, each with one anytime TD. */
+export function NflAlgoParlays() {
+  if (!T.algo?.length && !T.algo_notes?.length) return null;
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Algo Picks parlays: {T.algo_window} games</h2>
+          <p className="sub">
+            Six, eight and ten props legs across the {T.algo_window} games, two a game, each with one anytime TD. Every part is the algorithm&apos;s own pick for
+            its game, and the touchdown is counted with its game&apos;s legs. Games are independent, so the chance is the parts&apos; chances multiplied. ESPN
+            carries no NFL prices, so check each price in the app.
+          </p>
+        </div>
+      </div>
+      <div className="gs-slips ge-set">{(T.algo ?? []).map((c) => comboSlip(c, true))}</div>
+      {!!T.algo_notes?.length && (
+        <ul className="why">
+          {T.algo_notes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

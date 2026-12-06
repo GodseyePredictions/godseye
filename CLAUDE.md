@@ -242,6 +242,15 @@ Owner, 6 December: "We lost the function of buildinng your own SGP with intel on
 - **Cross Game Parlays tab** (`#xgame`, `NflCross` in `src/components/NflTonight.tsx`; `cross_parlays` in `scripts/nfl-combos.py`, tests in `model/nfl/tests/test_weather_combos.py`). For each slip type, in the owner's order (4-, 6-, 8-, 10-leg SGP; each + 1 anytime TD; each + 2), the two games whose pick of that type is rated highest are joined, then the three. Only standing-rule picks are parts (never a relaxed slip or a longshot). Chance is the games' slip chances multiplied; nothing under 5%, and a join not issued says its chance (`cross_notes`). The window combos of the three best core slips are shown on the same tab. Recorded and graded like a combo.
 - **Longer touchdown slips** (`scripts/nfl-atd-slips.ts`). A size of 5 legs or more asked for by name is shown under 5% too, labelled Longshot (`LONG`). From 6 legs the second variation is air-led (`AIR_FROM`): at least half its scorers are receivers and tight ends whose matchup clears, the highest chance among those. The first variation is still the highest chance whatever the mix. Every scorer must clear his matchup and touchdown mark, as on every touchdown parlay.
 
+### Algo Picks parlays for the early window (owner, 6 December 2026, morning)
+
+Owner, 6 December: "For NFL - under algo picks do 6 leg 8 leg 10 leg parlay slips for 11am PST games only / for those legs addd 1 ATD to all slips". The owner's 11:00 am is the 1:00 pm ET window.
+
+- **On request:** `NFL_ALGO_PARLAYS=1`, with 2 added to the sizes (`NFL_SGP_SIZES="2,4,6,8,10"`) so every game has a 2-leg SGP and a 2-leg SGP + anytime TD from the correlation engine.
+- **How a parlay is made** (`algo_parlays` in `scripts/nfl-combos.py`, tests in `model/nfl/tests/test_weather_combos.py`): n props legs over n / 2 early-window games, two a game, plus one anytime TD. One game gives its 2-leg SGP + anytime TD pick, so the touchdown is counted with that game's legs; the others give their 2-leg SGP picks. Of every choice of touchdown game the highest chance is kept. Standing-rule picks only; chance is the parts multiplied; nothing under 5%, and one not issued says why.
+- **Shown** above the console's "Algorithm picks" view and on the Game Slips core page (`NflAlgoParlays`). Recorded and graded like a combo.
+- **NFL prices (6 December):** ESPN's NFL prop rows still carry lines and rungs but no prices, and The Odds API key has no credits, so NFL slips show no price. A price from a chatbot or a web search is never shown: it cannot be checked against a book's listing for the exact rung.
+
 ### bet365 milestone format
 
 - Player props are one-sided milestone ladders (e.g. 150+/175+/200+ pass yds), not over/unders.
