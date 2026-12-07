@@ -151,6 +151,10 @@ def projected_defenders(season, week, sched, rosters, snaps, injuries, dg) -> pd
     wk = week if (r.week == week).any() else r.week.max()
     inactive = set(r[(r.week == wk) & (r.status != "ACT")].gsis_id)
     act = act[~act.pkey.isin(inactive)]
+    # a defender whose roster row this week is with another team has moved (trade, release and signing)
+    now = r[r.week == wk].drop_duplicates("gsis_id").set_index("gsis_id").team
+    moved = [now.get(k) is not None and now.get(k) != t for k, t in zip(act.pkey, act.team)]
+    act = act[[not m for m in moved]]
     act = act.merge(teams, on="team")
     act["season"], act["week"] = season, week
     return act[["game_id", "season", "week", "team", "pkey"]]
