@@ -251,6 +251,14 @@ Owner, 6 December: "For NFL - under algo picks do 6 leg 8 leg 10 leg parlay slip
 - **Shown** above the console's "Algorithm picks" view and on the Game Slips core page (`NflAlgoParlays`). Recorded and graded like a combo.
 - **NFL prices (6 December):** ESPN's NFL prop rows still carry lines and rungs but no prices, and The Odds API key has no credits, so NFL slips show no price. A price from a chatbot or a web search is never shown: it cannot be checked against a book's listing for the exact rung.
 
+### Relaxed props sizes for one game (owner, 6 December 2026, evening)
+
+Owner, 6 December, before HOU @ PIT, after the inactives left the game three props legs that clear: "generate 4 leg 6 leg 8 leg parlays - Consider the Rbs and Qbs ( Qb Pass Qb Int Qb Ptd)", and the same with one and two anytime TDs.
+
+- **On request only:** `NFL_PROPS_RELAX=1` to `scripts/nfl-slate.sh` (read by `scripts/nfl-today.ts`). A props size, or a size + one anytime TD, that the standing rules cannot build is built from each player's floor rung where he has one and otherwise his most likely listed rung at 55% or better; more than one leg may be under 65%. The slip says so and carries `relaxed`, so it is never a part of a cross-game or cross-sport slip. A size the standing rules can build is not touched.
+- **What it never relaxes:** a listed rung, a displaced back, a single-only player, the touchdown rules (a held player never fills a touchdown place, so SGP + 2 anytime TDs is not built when the game has one scorer who may fill).
+- **Interceptions are unrated:** the algorithm has no interception market, so no interception leg is offered.
+
 ### bet365 milestone format
 
 - Player props are one-sided milestone ladders (e.g. 150+/175+/200+ pass yds), not over/unders.
