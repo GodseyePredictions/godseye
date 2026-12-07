@@ -1053,3 +1053,88 @@ def game_line_slips(games: list, cfg) -> tuple[list, list]:
             continue
         out.append(t)
     return out, notes
+
+
+# ------------------------------------------------------------------ on request, one game
+def request_mix_on(game: dict, cfg) -> bool:
+    """Owner, 7 December 2026, for COL @ NYI only: "For this game add hits blocked shots points goals"."""
+    rm = cfg["tickets"].get("request_mix") or {}
+    return f"{game['away']}@{game['home']}" in (rm.get("games") or {}).get(str(game["date_et"]), [])
+
+
+REQUEST_NOTE = "Built on the owner's request (7 December 2026) for this game: the most likely slip that carries a points leg and a goal leg."
+
+
+def request_mix(legs: list, cfg, explain=None) -> tuple[list, list]:
+    """On-request slips for one game (owner, 7 December 2026: "For this game add hits blocked shots points goals").
+    Each size is the highest-chance set of the game's listed legs that carries at least one 1+ point leg and one anytime
+    goal scorer, the other legs from the standing SGP pool. Hits and blocked shots go on only at a listed rung. A points or
+    goal leg may be under the 70% leg floor and the slip may carry one more leg under 65% than the standing rule allows;
+    the note names each such leg. Weak matchups stay off. The slips carry `relaxed` and `filled`, so no cross-game or
+    cross-sport builder joins them. Returns (slips, notes)."""
+    c, rm = cfg["tickets"], cfg["tickets"]["request_mix"]
+    listed = lambda l: l.get("price") is not None and l.get("rung_verified") and l.get("matchup") != "weak"  # noqa: E731
+    markets = set(c.get("sgp_markets") or [])
+    base = [l for l in floor_rungs(legs, cfg) if l["market"] in markets and l["market"] != "goals" and l.get("price") is not None]
+    base = sorted(base, key=lambda l: -l["p"])[:rm.get("base_pool", 14)]
+    pts = sorted([l for l in legs if l["market"] == "pts" and l["rung"] == 1 and listed(l)], key=lambda l: -l["p"])[:rm.get("pts_candidates", 4)]
+    goals = sorted([{**l, "label": f"{l['player']} anytime goal scorer"} for l in legs if l["market"] == "goals" and l["rung"] == 1
+                    and listed(l) and l["p"] >= c["atg_min_prob"]], key=lambda l: -l["p"])[:rm.get("goal_candidates", 3)]
+    notes = []
+    if not pts or not goals:
+        return [], [f"on-request slips: no listed {'1+ point' if not pts else 'anytime goal scorer'} leg clears the bars, so none is built"]
+    rule = {**c, "max_legs_per_market": {**c.get("max_legs_per_market", {}), "goals": c.get("sgp_max_scorers", 1)}}
+    relax = {**cfg, "tickets": {**c, "max_sub65_legs": rm.get("max_sub65_legs", 2)}}
+    out = []
+    for size in rm.get("sizes", [4, 6, 8]):
+        best = None
+        for p in pts:
+            for g in goals:
+                rest = [l for l in base if l["player_id"] not in (p["player_id"], g["player_id"])]
+                for combo in combinations(rest, size - 2):
+                    sel = [p, g, *combo]
+                    if not allowed(sel, rule, False, size) or not nhl_allowed(sel, relax):
+                        continue
+                    j = float(np.array([l["hits"] for l in sel]).all(0).mean())
+                    if best is None or j > best[0]:
+                        best = (j, sel)
+        if best is None:
+            notes.append(f"no on-request {size}-leg slip: no set of {size} listed legs with a points leg and a goal leg fits the slip rules")
+            continue
+        j, sel = best
+        if j < c.get("min_chance", 0.0):
+            notes.append(f"no on-request {size}-leg slip: the most likely one is {j:.1%}, under the {c.get('min_chance', 0):.0%} a slip needs")
+            continue
+        under = [l for l in sel if l["p"] < leg_floor(l, cfg)]
+        sub65 = sum(l["p"] < c["sub65_prob"] for l in sel)
+        said = [f"{l['label']} ({l['p']:.0%}) is under the {leg_floor(l, cfg):.0%} leg floor" for l in under]
+        if sub65 > c["max_sub65_legs"]:
+            said.append(f"it carries {sub65} legs under {c['sub65_prob']:.0%} (the standing rule allows {c['max_sub65_legs']})")
+        if j < c["ticket_min_joint"].get(size, 0.0):
+            said.append(f"its chance is under the {c['ticket_min_joint'][size]:.0%} a standing {size}-leg slip needs")
+        note = REQUEST_NOTE + (" Relaxed: " + "; ".join(said) + "." if said else " Every leg clears the standing rules.")
+        sel = [{**l, "why": explain(l) if explain else l.get("why", [])} for l in sorted(sel, key=lambda l: -l["p"])]
+        out.append(_ticket(f"mix{size}", f"{size}-leg slip · points & goals (on request)", sel, cfg,
+                           {"relaxed": True, "filled": True, "note": note}))
+    return out, notes
+
+
+def unlisted_reads(PS, S, cfg, markets=("hits", "blk")) -> list:
+    """The engine's own reads for markets no feed book lists (hits, blocked shots): each player's highest paper rung at the
+    leg floor, with his matchup mark. A read, never a leg: a slip takes a rung only when a book lists it."""
+    mf = matchup_factors(PS, S, cfg)
+    cal = cfg.get("calibration_state") or {}
+    out = []
+    for j, r in enumerate(PS.players.itertuples()):
+        for m in markets:
+            counts = PS.data[m][:, j]
+            for rung in sorted(cfg["tickets"]["paper_ladders"].get(m, []), reverse=True):
+                leg = {"kind": "prop", "market": m, "player_id": int(r.player_id), "rung": rung, "p": float((counts >= rung).mean()),
+                       "hits": counts >= rung, "label": f"{r.name} {rung}+ {LABEL[m]}"}
+                calibrate.calibrate_leg(leg, cal, zlib.crc32(leg["label"].encode()))
+                if leg["p"] >= cfg["tickets"]["floor_prob"]:
+                    out.append({"player": r.name, "team": r.team, "market": m, "rung": rung, "prob": round(leg["p"], 4),
+                                "prob_raw": round(leg.get("p_raw", leg["p"]), 4), "mean": round(float(counts.mean()), 2),
+                                "matchup": matchup_grade(mf.get((m, int(r.player_id)), 1.0), cfg)})
+                    break
+    return sorted(out, key=lambda x: (x["market"], -x["rung"], -x["prob"]))

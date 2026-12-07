@@ -1079,3 +1079,31 @@ def test_game_lines_algo_pick(world):
     slips, notes = tickets.game_line_slips(games, cfg)
     assert [t["kind"] for t in slips] == ["gl3", "gl4", "gl5"]
     assert not slips[0]["relaxed"] and slips[1]["relaxed"] and "Built on the owner's request" in slips[1]["note"]
+
+
+def test_request_mix_carries_points_and_goal():
+    """Owner, 7 December 2026: on-request slips for one game carry a points leg and a goal leg, say what was relaxed,
+    and are marked so no cross builder joins them."""
+    from nhl.config import CONFIG
+    rng = np.random.default_rng(3)
+    n = 4000
+
+    def leg(market, pid, p, rung=1, price=-200, matchup="neutral"):
+        return {"kind": "prop", "market": market, "team": "COL" if pid % 2 else "NYI", "player_id": pid, "player": f"P{pid}",
+                "rung": rung, "price": price, "book": "draftkings", "p": p, "hits": rng.random(n) < p, "rung_verified": True,
+                "label": f"P{pid} {rung}+ {market}", "matchup": matchup, "script": f"shots:{'COL' if pid % 2 else 'NYI'}" if market == "sog" else None,
+                "line_slot": None, "top_line": False}
+    legs = [leg("sog", i, 0.86 - i * 0.01, price=-500) for i in range(1, 9)]
+    legs += [leg("pts", 20, 0.62, price=-150), leg("pts", 21, 0.58, price=-130, matchup="weak")]
+    legs += [leg("goals", 30, 0.36, price=170), leg("goals", 31, 0.25, price=260)]
+    cfg = {**CONFIG, "tickets": {**CONFIG["tickets"], "request_mix": {**CONFIG["tickets"]["request_mix"], "sizes": [4, 6]}}}
+    assert tickets.request_mix_on({"away": "COL", "home": "NYI", "date_et": "2026-12-07"}, cfg)
+    assert not tickets.request_mix_on({"away": "COL", "home": "NYI", "date_et": "2026-12-08"}, cfg)
+    slips, notes = tickets.request_mix(legs, cfg)
+    assert [s["kind"] for s in slips] == ["mix4", "mix6"]
+    for s in slips:
+        names = {l["player"] for l in s["legs"]}
+        assert "P20" in names and "P30" in names                     # the points leg and the scorer who clear; weak P21 stays off
+        assert "P21" not in names and "P31" not in names            # P31 is under atg_min_prob
+        assert s["relaxed"] and s["filled"] and "owner's request" in s["note"]
+        assert "P20 1+ pts (62%)" in s["note"] and "anytime goal scorer (36%)" in s["note"]
