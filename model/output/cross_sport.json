@@ -1,17 +1,118 @@
 {
- "made_at": "2026-12-07T17:19:11+00:00",
+ "made_at": "2026-12-07T21:53:44+00:00",
  "slips": [
   {
-   "id": "2026-12-07-cross-sgp-nhl-nfl",
+   "id": "2026-12-07-cross-sgp-nhl-nba",
    "kind": "sgp",
-   "title": "Cross-sport multi-SGP \u00b7 NHL + NFL",
+   "title": "Cross-sport multi-SGP \u00b7 NHL + NBA",
    "date": "2026-12-07",
    "sports": [
     "NHL",
+    "NBA"
+   ],
+   "chance": 0.37324,
+   "miss": 0.62676,
+   "book_price": -101,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "each sport's highest-chance core slip (its best 4-leg), joined; chosen by the algorithms' chance alone",
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "NJD @ NYR",
+     "game_id": "2026020484",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "core",
+     "id": "2026-12-07-NJD-NYR-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.6388,
+     "price": -195,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Nico Hischier 1+ shots on goal",
+       "p": 0.8978,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Arseny Gritsyuk 1+ shots on goal",
+       "p": 0.8922,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Dougie Hamilton 1+ shots on goal",
+       "p": 0.8893,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "J.T. Miller 1+ shots on goal",
+       "p": 0.8882,
+       "price": -800.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "GS @ NO",
+     "game_id": "401937106",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "core",
+     "id": "4bf3883f3341",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.58428,
+     "price": -319,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Trey Murphy III 1+ Threes Made",
+       "p": 0.8954,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brandin Podziemski 1+ Threes Made",
+       "p": 0.8869,
+       "price": -1520.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Yaxel Lendeborg 12+ Points",
+       "p": 0.8634,
+       "price": -960.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 12+ Points",
+       "p": 0.852,
+       "price": -1400.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-cross-sgp-nhl-nba-nfl",
+   "kind": "sgp",
+   "title": "Cross-sport multi-SGP \u00b7 NHL + NBA + NFL",
+   "date": "2026-12-07",
+   "sports": [
+    "NHL",
+    "NBA",
     "NFL"
    ],
-   "chance": 0.3546,
-   "miss": 0.6454,
+   "chance": 0.20718,
+   "miss": 0.79282,
    "book_price": null,
    "start_utc": "2026-12-08T00:00:00+00:00",
    "how_chosen": "each sport's highest-chance core slip (its best 4-leg), joined; chosen by the algorithms' chance alone",
@@ -58,6 +159,47 @@
      ]
     },
     {
+     "sport": "NBA",
+     "game": "GS @ NO",
+     "game_id": "401937106",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "core",
+     "id": "4bf3883f3341",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.58428,
+     "price": -319,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Trey Murphy III 1+ Threes Made",
+       "p": 0.8954,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brandin Podziemski 1+ Threes Made",
+       "p": 0.8869,
+       "price": -1520.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Yaxel Lendeborg 12+ Points",
+       "p": 0.8634,
+       "price": -960.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 12+ Points",
+       "p": 0.852,
+       "price": -1400.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
      "sport": "NFL",
      "game": "DAL @ SEA",
      "game_id": "2026_13_DAL_SEA",
@@ -99,7 +241,7 @@
      ]
     }
    ],
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-band-100-160",
@@ -199,7 +341,8 @@
      ]
     }
    ],
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T17:19:11+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-07-nhl-band-180-250",
@@ -311,7 +454,8 @@
      ]
     }
    ],
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T17:19:11+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-07-nhl-band-300-500",
@@ -452,7 +596,8 @@
      ]
     }
    ],
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T17:19:11+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-07-nhl-band-600-1000",
@@ -564,7 +709,777 @@
      ]
     }
    ],
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T17:19:11+00:00",
+   "locked": true
+  },
+  {
+   "id": "2026-12-07-nhl-tier-all-600",
+   "kind": "nhl-tier-all-600",
+   "title": "NHL Algo Pick \u00b7 All games \u00b7 +600",
+   "date": "2026-12-07",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.10106,
+   "miss": 0.89894,
+   "book_price": 672,
+   "start_utc": "2026-12-07T18:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +600 to +999",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "COL @ NYI",
+     "game_id": "2026020482",
+     "start_utc": "2026-12-07T18:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-07-COL-NYI-sgp6",
+     "title": "6-leg slip",
+     "chance": 0.1582,
+     "price": 410,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Brock Nelson 1+ shots on goal",
+       "p": 0.8917,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "T.J. Hughes 1+ shots on goal",
+       "p": 0.8546,
+       "price": -800.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Gabriel Landeskog 1+ shots on goal",
+       "p": 0.8531,
+       "price": -800.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mathew Barzal 1+ shots on goal",
+       "p": 0.8411,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Matias Maccelli 1+ shots on goal",
+       "p": 0.7774,
+       "price": -450.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Artturi Lehkonen anytime goal scorer",
+       "p": 0.3617,
+       "price": 170.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "NJD @ NYR",
+     "game_id": "2026020484",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-07-NJD-NYR-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.6388,
+     "price": -195,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Nico Hischier 1+ shots on goal",
+       "p": 0.8978,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Arseny Gritsyuk 1+ shots on goal",
+       "p": 0.8922,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Dougie Hamilton 1+ shots on goal",
+       "p": 0.8893,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "J.T. Miller 1+ shots on goal",
+       "p": 0.8882,
+       "price": -800.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 600,
+   "sport": "NHL",
+   "made_at": "2026-12-07T17:19:11+00:00",
+   "locked": true
+  },
+  {
+   "id": "2026-12-07-nhl-tier-all-1000",
+   "kind": "nhl-tier-all-1000",
+   "title": "NHL Algo Pick \u00b7 All games \u00b7 +1000",
+   "date": "2026-12-07",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.08269,
+   "miss": 0.91731,
+   "book_price": 1157,
+   "start_utc": "2026-12-07T18:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +1000 and longer",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "COL @ NYI",
+     "game_id": "2026020482",
+     "start_utc": "2026-12-07T18:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-07-COL-NYI-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5856,
+     "price": -189,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Artturi Lehkonen 1+ shots on goal",
+       "p": 0.9013,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Nelson 1+ shots on goal",
+       "p": 0.8917,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Gabriel Landeskog 1+ shots on goal",
+       "p": 0.8531,
+       "price": -800.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mathew Barzal 1+ shots on goal",
+       "p": 0.8411,
+       "price": -900.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "NJD @ NYR",
+     "game_id": "2026020484",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-07-NJD-NYR-sgp8",
+     "title": "8-leg slip",
+     "chance": 0.1412,
+     "price": 722,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Nico Hischier 1+ shots on goal",
+       "p": 0.8978,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Arseny Gritsyuk 1+ shots on goal",
+       "p": 0.8922,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Dougie Hamilton 1+ shots on goal",
+       "p": 0.8893,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "J.T. Miller 1+ shots on goal",
+       "p": 0.8882,
+       "price": -800.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Will Cuylle 1+ shots on goal",
+       "p": 0.8819,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Alexis Lafreni\u00e8re 1+ shots on goal",
+       "p": 0.8803,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jack Hughes 1+ points",
+       "p": 0.726,
+       "price": -285.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Timo Meier anytime goal scorer",
+       "p": 0.334,
+       "price": 220.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 1000,
+   "sport": "NHL",
+   "made_at": "2026-12-07T17:19:11+00:00",
+   "locked": true
+  },
+  {
+   "id": "2026-12-07-nba-band-100-160",
+   "kind": "nba-band-100-160",
+   "title": "NBA parlay \u00b7 +100 to +160",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.30541,
+   "miss": 0.69459,
+   "book_price": 110,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +100 to +160",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "ed1bc868ae6e",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.55233,
+     "price": -200,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Andrew Nembhard 4+ Assists",
+       "p": 0.8902,
+       "price": -830.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8613,
+       "price": -1160.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "29eac37084c8",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.55294,
+     "price": -250,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Buddy Hield 1+ Threes Made",
+       "p": 0.9021,
+       "price": -4200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Matas Buzelis 12+ Points",
+       "p": 0.8601,
+       "price": -760.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mikel Brown Jr. 1+ Threes Made",
+       "p": 0.8493,
+       "price": -1320.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Julius Randle 15+ Points",
+       "p": 0.8469,
+       "price": -810.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-band-180-250",
+   "kind": "nba-band-180-250",
+   "title": "NBA parlay \u00b7 +180 to +250",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.24947,
+   "miss": 0.75053,
+   "book_price": 193,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +180 to +250",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "1b233b278414",
+     "title": "6-leg props SGP",
+     "chance": 0.50522,
+     "price": -128,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Pascal Siakam 3+ Rebounds",
+       "p": 0.9031,
+       "price": -2700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "deb4f631588f",
+     "title": "6-leg props SGP",
+     "chance": 0.49378,
+     "price": -155,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Buddy Hield 1+ Threes Made",
+       "p": 0.9021,
+       "price": -4200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Matas Buzelis 3+ Rebounds",
+       "p": 0.8831,
+       "price": -1200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 8+ Points",
+       "p": 0.8807,
+       "price": -598.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 6+ Points",
+       "p": 0.876,
+       "price": -1080.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mikel Brown Jr. 8+ Points",
+       "p": 0.8667,
+       "price": -1220.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mikel Brown Jr. 1+ Threes Made",
+       "p": 0.8493,
+       "price": -1320.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-band-300-500",
+   "kind": "nba-band-300-500",
+   "title": "NBA parlay \u00b7 +300 to +500",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.15187,
+   "miss": 0.84813,
+   "book_price": 399,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +300 to +500",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "a261dd411cd7",
+     "title": "8-leg props SGP",
+     "chance": 0.37336,
+     "price": 125,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Andrew Nembhard 4+ Assists",
+       "p": 0.8902,
+       "price": -830.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8613,
+       "price": -1160.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 6+ Rebounds",
+       "p": 0.8583,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-band-600-1000",
+   "kind": "nba-band-600-1000",
+   "title": "NBA parlay \u00b7 +600 to +1000",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.07071,
+   "miss": 0.92929,
+   "book_price": 720,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +600 to +1000",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "a261dd411cd7",
+     "title": "8-leg props SGP",
+     "chance": 0.37336,
+     "price": 125,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Andrew Nembhard 4+ Assists",
+       "p": 0.8902,
+       "price": -830.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8613,
+       "price": -1160.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 6+ Rebounds",
+       "p": 0.8583,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "GS @ NO",
+     "game_id": "401937106",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "b36319df9e14",
+     "title": "Star 6-leg SGP",
+     "chance": 0.46563,
+     "price": -156,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Yaxel Lendeborg 1+ Threes Made",
+       "p": 0.8132,
+       "price": -506.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Yaxel Lendeborg 12+ Points",
+       "p": 0.8634,
+       "price": -960.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 3+ Rebounds",
+       "p": 0.8816,
+       "price": -1660.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Trey Murphy III 1+ Threes Made",
+       "p": 0.8954,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jeremiah Fears 8+ Points",
+       "p": 0.8871,
+       "price": -1880.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brandin Podziemski 1+ Threes Made",
+       "p": 0.8869,
+       "price": -1520.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-band-1200+",
@@ -688,7 +1603,1635 @@
      ]
     }
    ],
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-all-150",
+   "kind": "nba-tier-all-150",
+   "title": "NBA Algo Pick \u00b7 All games \u00b7 +150",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.26323,
+   "miss": 0.73677,
+   "book_price": 152,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +150 to +249",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "ed1bc868ae6e",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.55233,
+     "price": -200,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Andrew Nembhard 4+ Assists",
+       "p": 0.8902,
+       "price": -830.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8613,
+       "price": -1160.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "5acbb65686d9",
+     "title": "Star 6-leg SGP",
+     "chance": 0.47659,
+     "price": -147,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Julius Randle 3+ Assists",
+       "p": 0.842,
+       "price": -880.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Matas Buzelis 3+ Rebounds",
+       "p": 0.8831,
+       "price": -1200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Buddy Hield 1+ Threes Made",
+       "p": 0.9021,
+       "price": -4200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 8+ Points",
+       "p": 0.8807,
+       "price": -598.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mikel Brown Jr. 8+ Points",
+       "p": 0.8667,
+       "price": -1220.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mikel Brown Jr. 1+ Threes Made",
+       "p": 0.8493,
+       "price": -1320.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 150,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-all-250",
+   "kind": "nba-tier-all-250",
+   "title": "NBA Algo Pick \u00b7 All games \u00b7 +250",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.2055,
+   "miss": 0.7945,
+   "book_price": 295,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +250 to +349",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "1b233b278414",
+     "title": "6-leg props SGP",
+     "chance": 0.50522,
+     "price": -128,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Pascal Siakam 3+ Rebounds",
+       "p": 0.9031,
+       "price": -2700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 250,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-all-350",
+   "kind": "nba-tier-all-350",
+   "title": "NBA Algo Pick \u00b7 All games \u00b7 +350",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.15187,
+   "miss": 0.84813,
+   "book_price": 399,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +350 to +449",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "a261dd411cd7",
+     "title": "8-leg props SGP",
+     "chance": 0.37336,
+     "price": 125,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Andrew Nembhard 4+ Assists",
+       "p": 0.8902,
+       "price": -830.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8613,
+       "price": -1160.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 6+ Rebounds",
+       "p": 0.8583,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 350,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-all-450",
+   "kind": "nba-tier-all-450",
+   "title": "NBA Algo Pick \u00b7 All games \u00b7 +450",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.09569,
+   "miss": 0.90431,
+   "book_price": 549,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +450 to +599",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "1b233b278414",
+     "title": "6-leg props SGP",
+     "chance": 0.50522,
+     "price": -128,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Pascal Siakam 3+ Rebounds",
+       "p": 0.9031,
+       "price": -2700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "GS @ NO",
+     "game_id": "401937106",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "b36319df9e14",
+     "title": "Star 6-leg SGP",
+     "chance": 0.46563,
+     "price": -156,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Yaxel Lendeborg 1+ Threes Made",
+       "p": 0.8132,
+       "price": -506.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Yaxel Lendeborg 12+ Points",
+       "p": 0.8634,
+       "price": -960.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 3+ Rebounds",
+       "p": 0.8816,
+       "price": -1660.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Trey Murphy III 1+ Threes Made",
+       "p": 0.8954,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jeremiah Fears 8+ Points",
+       "p": 0.8871,
+       "price": -1880.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brandin Podziemski 1+ Threes Made",
+       "p": 0.8869,
+       "price": -1520.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 450,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-all-600",
+   "kind": "nba-tier-all-600",
+   "title": "NBA Algo Pick \u00b7 All games \u00b7 +600",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.07071,
+   "miss": 0.92929,
+   "book_price": 720,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +600 to +999",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "a261dd411cd7",
+     "title": "8-leg props SGP",
+     "chance": 0.37336,
+     "price": 125,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Andrew Nembhard 4+ Assists",
+       "p": 0.8902,
+       "price": -830.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8613,
+       "price": -1160.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 6+ Rebounds",
+       "p": 0.8583,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "GS @ NO",
+     "game_id": "401937106",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "b36319df9e14",
+     "title": "Star 6-leg SGP",
+     "chance": 0.46563,
+     "price": -156,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Yaxel Lendeborg 1+ Threes Made",
+       "p": 0.8132,
+       "price": -506.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Yaxel Lendeborg 12+ Points",
+       "p": 0.8634,
+       "price": -960.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 3+ Rebounds",
+       "p": 0.8816,
+       "price": -1660.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Trey Murphy III 1+ Threes Made",
+       "p": 0.8954,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jeremiah Fears 8+ Points",
+       "p": 0.8871,
+       "price": -1880.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brandin Podziemski 1+ Threes Made",
+       "p": 0.8869,
+       "price": -1520.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 600,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-early-150",
+   "kind": "nba-tier-early-150",
+   "title": "NBA Algo Pick \u00b7 Early games \u00b7 +150",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.26323,
+   "miss": 0.73677,
+   "book_price": 152,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +150 to +249; it carries a game from the first hour",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "ed1bc868ae6e",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.55233,
+     "price": -200,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Andrew Nembhard 4+ Assists",
+       "p": 0.8902,
+       "price": -830.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8613,
+       "price": -1160.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "5acbb65686d9",
+     "title": "Star 6-leg SGP",
+     "chance": 0.47659,
+     "price": -147,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Julius Randle 3+ Assists",
+       "p": 0.842,
+       "price": -880.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Matas Buzelis 3+ Rebounds",
+       "p": 0.8831,
+       "price": -1200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Buddy Hield 1+ Threes Made",
+       "p": 0.9021,
+       "price": -4200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 8+ Points",
+       "p": 0.8807,
+       "price": -598.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mikel Brown Jr. 8+ Points",
+       "p": 0.8667,
+       "price": -1220.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mikel Brown Jr. 1+ Threes Made",
+       "p": 0.8493,
+       "price": -1320.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "early",
+   "tier": 150,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-early-250",
+   "kind": "nba-tier-early-250",
+   "title": "NBA Algo Pick \u00b7 Early games \u00b7 +250",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.2055,
+   "miss": 0.7945,
+   "book_price": 295,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +250 to +349; it carries a game from the first hour",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "1b233b278414",
+     "title": "6-leg props SGP",
+     "chance": 0.50522,
+     "price": -128,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Pascal Siakam 3+ Rebounds",
+       "p": 0.9031,
+       "price": -2700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "early",
+   "tier": 250,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-early-350",
+   "kind": "nba-tier-early-350",
+   "title": "NBA Algo Pick \u00b7 Early games \u00b7 +350",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.15187,
+   "miss": 0.84813,
+   "book_price": 399,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +350 to +449; it carries a game from the first hour",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "a261dd411cd7",
+     "title": "8-leg props SGP",
+     "chance": 0.37336,
+     "price": 125,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Andrew Nembhard 4+ Assists",
+       "p": 0.8902,
+       "price": -830.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8613,
+       "price": -1160.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 6+ Rebounds",
+       "p": 0.8583,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "early",
+   "tier": 350,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-early-450",
+   "kind": "nba-tier-early-450",
+   "title": "NBA Algo Pick \u00b7 Early games \u00b7 +450",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.09569,
+   "miss": 0.90431,
+   "book_price": 549,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +450 to +599; it carries a game from the first hour",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "1b233b278414",
+     "title": "6-leg props SGP",
+     "chance": 0.50522,
+     "price": -128,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Pascal Siakam 3+ Rebounds",
+       "p": 0.9031,
+       "price": -2700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "GS @ NO",
+     "game_id": "401937106",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "b36319df9e14",
+     "title": "Star 6-leg SGP",
+     "chance": 0.46563,
+     "price": -156,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Yaxel Lendeborg 1+ Threes Made",
+       "p": 0.8132,
+       "price": -506.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Yaxel Lendeborg 12+ Points",
+       "p": 0.8634,
+       "price": -960.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 3+ Rebounds",
+       "p": 0.8816,
+       "price": -1660.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Trey Murphy III 1+ Threes Made",
+       "p": 0.8954,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jeremiah Fears 8+ Points",
+       "p": 0.8871,
+       "price": -1880.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brandin Podziemski 1+ Threes Made",
+       "p": 0.8869,
+       "price": -1520.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "early",
+   "tier": 450,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-early-600",
+   "kind": "nba-tier-early-600",
+   "title": "NBA Algo Pick \u00b7 Early games \u00b7 +600",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.07071,
+   "miss": 0.92929,
+   "book_price": 720,
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +600 to +999; it carries a game from the first hour",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "MIA @ IND",
+     "game_id": "401937103",
+     "start_utc": "2026-12-08T00:00:00+00:00",
+     "kind": "slip",
+     "id": "a261dd411cd7",
+     "title": "8-leg props SGP",
+     "chance": 0.37336,
+     "price": 125,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Andrew Nembhard 4+ Assists",
+       "p": 0.8902,
+       "price": -830.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 8+ Points",
+       "p": 0.8803,
+       "price": -553.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 12+ Points",
+       "p": 0.8673,
+       "price": -1100.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8613,
+       "price": -1160.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Bam Adebayo 6+ Rebounds",
+       "p": 0.8583,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 8+ Points",
+       "p": 0.8553,
+       "price": -1140.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tyrese Haliburton 1+ Threes Made",
+       "p": 0.8462,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Klay Thompson 2+ Threes Made",
+       "p": 0.8342,
+       "price": -1220.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "GS @ NO",
+     "game_id": "401937106",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "b36319df9e14",
+     "title": "Star 6-leg SGP",
+     "chance": 0.46563,
+     "price": -156,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Yaxel Lendeborg 1+ Threes Made",
+       "p": 0.8132,
+       "price": -506.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Yaxel Lendeborg 12+ Points",
+       "p": 0.8634,
+       "price": -960.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 3+ Rebounds",
+       "p": 0.8816,
+       "price": -1660.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Trey Murphy III 1+ Threes Made",
+       "p": 0.8954,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jeremiah Fears 8+ Points",
+       "p": 0.8871,
+       "price": -1880.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brandin Podziemski 1+ Threes Made",
+       "p": 0.8869,
+       "price": -1520.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "early",
+   "tier": 600,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-late-150",
+   "kind": "nba-tier-late-150",
+   "title": "NBA Algo Pick \u00b7 Later games \u00b7 +150",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.23766,
+   "miss": 0.76234,
+   "book_price": 192,
+   "start_utc": "2026-12-08T01:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +150 to +249",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "GS @ NO",
+     "game_id": "401937106",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4bf3883f3341",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.58428,
+     "price": -319,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Trey Murphy III 1+ Threes Made",
+       "p": 0.8954,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brandin Podziemski 1+ Threes Made",
+       "p": 0.8869,
+       "price": -1520.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Yaxel Lendeborg 12+ Points",
+       "p": 0.8634,
+       "price": -960.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 12+ Points",
+       "p": 0.852,
+       "price": -1400.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "late",
+   "tier": 150,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
+  },
+  {
+   "id": "2026-12-07-nba-tier-late-250",
+   "kind": "nba-tier-late-250",
+   "title": "NBA Algo Pick \u00b7 Later games \u00b7 +250",
+   "date": "2026-12-07",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.1894,
+   "miss": 0.8106,
+   "book_price": 264,
+   "start_utc": "2026-12-08T01:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +250 to +349",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "BKN @ CHI",
+     "game_id": "401937105",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "4b156b0703a6",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.40676,
+     "price": 122,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Noah Clowney 6+ Points",
+       "p": 0.8168,
+       "price": -314.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Josh Giddey 7+ Assists",
+       "p": 0.8136,
+       "price": -466.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tre Jones 3+ Assists",
+       "p": 0.813,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Day'Ron Sharpe 8+ Points",
+       "p": 0.7744,
+       "price": -418.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "GS @ NO",
+     "game_id": "401937106",
+     "start_utc": "2026-12-08T01:00:00+00:00",
+     "kind": "slip",
+     "id": "b36319df9e14",
+     "title": "Star 6-leg SGP",
+     "chance": 0.46563,
+     "price": -156,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Yaxel Lendeborg 1+ Threes Made",
+       "p": 0.8132,
+       "price": -506.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Yaxel Lendeborg 12+ Points",
+       "p": 0.8634,
+       "price": -960.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 3+ Rebounds",
+       "p": 0.8816,
+       "price": -1660.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Trey Murphy III 1+ Threes Made",
+       "p": 0.8954,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jeremiah Fears 8+ Points",
+       "p": 0.8871,
+       "price": -1880.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brandin Podziemski 1+ Threes Made",
+       "p": 0.8869,
+       "price": -1520.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "late",
+   "tier": 250,
+   "sport": "NBA",
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-tier-all-150",
@@ -791,7 +3334,7 @@
    "scope": "all",
    "tier": 150,
    "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-tier-all-250",
@@ -906,7 +3449,7 @@
    "scope": "all",
    "tier": 250,
    "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-tier-all-350",
@@ -1033,7 +3576,7 @@
    "scope": "all",
    "tier": 350,
    "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-tier-all-450",
@@ -1177,249 +3720,7 @@
    "scope": "all",
    "tier": 450,
    "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
-  },
-  {
-   "id": "2026-12-07-nhl-tier-all-600",
-   "kind": "nhl-tier-all-600",
-   "title": "NHL Algo Pick \u00b7 All games \u00b7 +600",
-   "date": "2026-12-07",
-   "sports": [
-    "NHL"
-   ],
-   "chance": 0.10106,
-   "miss": 0.89894,
-   "book_price": 672,
-   "start_utc": "2026-12-07T18:00:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +600 to +999",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NHL",
-     "game": "COL @ NYI",
-     "game_id": "2026020482",
-     "start_utc": "2026-12-07T18:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-07-COL-NYI-sgp6",
-     "title": "6-leg slip",
-     "chance": 0.1582,
-     "price": 410,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Brock Nelson 1+ shots on goal",
-       "p": 0.8917,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "T.J. Hughes 1+ shots on goal",
-       "p": 0.8546,
-       "price": -800.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Gabriel Landeskog 1+ shots on goal",
-       "p": 0.8531,
-       "price": -800.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Mathew Barzal 1+ shots on goal",
-       "p": 0.8411,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Matias Maccelli 1+ shots on goal",
-       "p": 0.7774,
-       "price": -450.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Artturi Lehkonen anytime goal scorer",
-       "p": 0.3617,
-       "price": 170.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "NJD @ NYR",
-     "game_id": "2026020484",
-     "start_utc": "2026-12-08T00:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-07-NJD-NYR-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.6388,
-     "price": -195,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Nico Hischier 1+ shots on goal",
-       "p": 0.8978,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Arseny Gritsyuk 1+ shots on goal",
-       "p": 0.8922,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Dougie Hamilton 1+ shots on goal",
-       "p": 0.8893,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "J.T. Miller 1+ shots on goal",
-       "p": 0.8882,
-       "price": -800.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "scope": "all",
-   "tier": 600,
-   "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
-  },
-  {
-   "id": "2026-12-07-nhl-tier-all-1000",
-   "kind": "nhl-tier-all-1000",
-   "title": "NHL Algo Pick \u00b7 All games \u00b7 +1000",
-   "date": "2026-12-07",
-   "sports": [
-    "NHL"
-   ],
-   "chance": 0.08269,
-   "miss": 0.91731,
-   "book_price": 1157,
-   "start_utc": "2026-12-07T18:00:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +1000 and longer",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NHL",
-     "game": "COL @ NYI",
-     "game_id": "2026020482",
-     "start_utc": "2026-12-07T18:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-07-COL-NYI-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.5856,
-     "price": -189,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Artturi Lehkonen 1+ shots on goal",
-       "p": 0.9013,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Brock Nelson 1+ shots on goal",
-       "p": 0.8917,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Gabriel Landeskog 1+ shots on goal",
-       "p": 0.8531,
-       "price": -800.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Mathew Barzal 1+ shots on goal",
-       "p": 0.8411,
-       "price": -900.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "NJD @ NYR",
-     "game_id": "2026020484",
-     "start_utc": "2026-12-08T00:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-07-NJD-NYR-sgp8",
-     "title": "8-leg slip",
-     "chance": 0.1412,
-     "price": 722,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Nico Hischier 1+ shots on goal",
-       "p": 0.8978,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Arseny Gritsyuk 1+ shots on goal",
-       "p": 0.8922,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Dougie Hamilton 1+ shots on goal",
-       "p": 0.8893,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "J.T. Miller 1+ shots on goal",
-       "p": 0.8882,
-       "price": -800.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Will Cuylle 1+ shots on goal",
-       "p": 0.8819,
-       "price": -700.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Alexis Lafreni\u00e8re 1+ shots on goal",
-       "p": 0.8803,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Jack Hughes 1+ points",
-       "p": 0.726,
-       "price": -285.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Timo Meier anytime goal scorer",
-       "p": 0.334,
-       "price": 220.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "scope": "all",
-   "tier": 1000,
-   "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-tier-late-150",
@@ -1522,7 +3823,7 @@
    "scope": "late",
    "tier": 150,
    "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-tier-late-250",
@@ -1637,7 +3938,7 @@
    "scope": "late",
    "tier": 250,
    "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-tier-late-350",
@@ -1764,7 +4065,7 @@
    "scope": "late",
    "tier": 350,
    "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-tier-late-450",
@@ -1908,7 +4209,7 @@
    "scope": "late",
    "tier": 450,
    "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-tier-late-600",
@@ -1999,7 +4300,7 @@
    "scope": "late",
    "tier": 600,
    "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   },
   {
    "id": "2026-12-07-nhl-tier-late-1000",
@@ -2126,16 +4427,13 @@
    "scope": "late",
    "tier": 1000,
    "sport": "NHL",
-   "made_at": "2026-12-07T17:19:11+00:00"
+   "made_at": "2026-12-07T21:53:44+00:00"
   }
  ],
  "notes": [
   "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and no sport has one that has not started.",
-  "No NBA parlay at +100 to +160: no set of tonight's NBA slips and lines from different games lands there.",
-  "No NBA parlay at +180 to +250: no set of tonight's NBA slips and lines from different games lands there.",
-  "No NBA parlay at +300 to +500: no set of tonight's NBA slips and lines from different games lands there.",
-  "No NBA parlay at +600 to +1000: no set of tonight's NBA slips and lines from different games lands there.",
-  "No NBA parlay at +1200 and longer: no set of tonight's NBA slips and lines from different games lands there."
+  "No NBA parlay at +1200 and longer: no set of tonight's NBA slips and lines from different games lands there.",
+  "No NHL parlay at +100 to +160: no set of tonight's NHL slips and lines from different games lands there."
  ],
  "algo": {
   "NBA": {
@@ -2155,11 +4453,90 @@
     "+600 to +999",
     "+1000 and longer"
    ],
-   "first": null,
-   "early_until": null,
-   "windows": [],
-   "games": [],
-   "scopes": [],
+   "first": "2026-12-08T00:00:00+00:00",
+   "early_until": "2026-12-08T01:00:00+00:00",
+   "windows": [
+    {
+     "key": "w1",
+     "from_utc": "2026-12-08T00:00:00+00:00",
+     "to_utc": "2026-12-08T01:00:00+00:00",
+     "game_ids": [
+      "401937103",
+      "401937104"
+     ]
+    },
+    {
+     "key": "w2",
+     "from_utc": "2026-12-08T01:00:00+00:00",
+     "to_utc": "2026-12-08T02:30:00+00:00",
+     "game_ids": [
+      "401937105",
+      "401937106"
+     ]
+    }
+   ],
+   "games": [
+    {
+     "id": "401937103",
+     "label": "MIA @ IND",
+     "start_utc": "2026-12-08T00:00:00+00:00"
+    },
+    {
+     "id": "401937104",
+     "label": "CHA @ TOR",
+     "start_utc": "2026-12-08T00:30:00+00:00"
+    },
+    {
+     "id": "401937105",
+     "label": "BKN @ CHI",
+     "start_utc": "2026-12-08T01:00:00+00:00"
+    },
+    {
+     "id": "401937106",
+     "label": "GS @ NO",
+     "start_utc": "2026-12-08T01:00:00+00:00"
+    }
+   ],
+   "scopes": [
+    {
+     "key": "all",
+     "title": "All games",
+     "games": [
+      "BKN @ CHI",
+      "GS @ NO",
+      "MIA @ IND"
+     ],
+     "notes": [
+      "No +1000 and longer pick: no set of tonight's NBA slips and lines from different games lands there."
+     ]
+    },
+    {
+     "key": "early",
+     "title": "Early games",
+     "games": [
+      "BKN @ CHI",
+      "GS @ NO",
+      "MIA @ IND"
+     ],
+     "notes": [
+      "No +1000 and longer pick: no set of tonight's NBA slips and lines from different games lands there."
+     ]
+    },
+    {
+     "key": "late",
+     "title": "Later games",
+     "games": [
+      "BKN @ CHI",
+      "GS @ NO"
+     ],
+     "notes": [
+      "No +350 to +449 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +450 to +599 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +600 to +999 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +1000 and longer pick: no set of tonight's NBA slips and lines from different games lands there."
+     ]
+    }
+   ],
    "lines_notes": [
     "No NBA moneyline & spread parlay: it needs a line that clears the NBA bar (75%) in two games, and none does."
    ]
@@ -2231,7 +4608,6 @@
      "title": "All games",
      "games": [
       "CBJ @ TBL",
-      "COL @ NYI",
       "NJD @ NYR",
       "WSH @ VAN"
      ],
@@ -2240,11 +4616,9 @@
     {
      "key": "early",
      "title": "Early games",
-     "games": [
-      "COL @ NYI"
-     ],
+     "games": [],
      "notes": [
-      "No new early games picks: a cross-game pick needs two games that have not started, and early games has 1."
+      "No new early games picks: the early games are under way."
      ]
     },
     {
@@ -2268,7 +4642,7 @@
  ],
  "ladder": {
   "date": "2026-12-07",
-  "made_at": "2026-12-07T17:19:11+00:00",
+  "made_at": "2026-12-07T21:53:44+00:00",
   "plan": {
    "start": 100,
    "goal": 50000,
@@ -2311,7 +4685,7 @@
       "early": false,
       "note": "A straight single. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200.",
       "parts": [],
-      "made_at": "2026-12-07T17:19:11+00:00",
+      "made_at": "2026-12-07T21:53:44+00:00",
       "legs": [
        {
         "label": "Jaxon Smith-Njigba anytime TD",
@@ -2352,7 +4726,7 @@
       "early": false,
       "note": "A straight single. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200. CeeDee Lamb: matchup does not clear: single only.",
       "parts": [],
-      "made_at": "2026-12-07T17:19:11+00:00",
+      "made_at": "2026-12-07T21:53:44+00:00",
       "legs": [
        {
         "label": "CeeDee Lamb anytime TD",
@@ -2406,7 +4780,6 @@
    {
     "sport": "NHL",
     "games": [
-     "COL @ NYI",
      "CBJ @ TBL",
      "NJD @ NYR",
      "WSH @ VAN"
@@ -2468,14 +4841,15 @@
         ],
         "early": true
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "id": "2026-12-07-ladder-nhl-2",
       "sport": "NHL",
       "date": "2026-12-07",
       "slot": 2,
-      "pick": false,
+      "pick": true,
       "kind": "parlay",
       "title": "2-leg parlay across 2 games",
       "chance": 0.54022,
@@ -2492,7 +4866,7 @@
       "early": true,
       "note": "Legs from 2 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
       "parts": [],
-      "made_at": "2026-12-07T17:19:11+00:00",
+      "made_at": "2026-12-07T21:53:44+00:00",
       "legs": [
        {
         "label": "Ilya Mikheyev 1+ shots on goal",
@@ -2527,61 +4901,460 @@
         "early": true
        }
       ]
+     },
+     {
+      "id": "2026-12-07-ladder-nhl-3",
+      "sport": "NHL",
+      "date": "2026-12-07",
+      "slot": 3,
+      "pick": false,
+      "kind": "parlay",
+      "title": "3-leg parlay across 3 games",
+      "chance": 0.53358,
+      "miss": 0.46642,
+      "price": 103,
+      "priced": true,
+      "exact": true,
+      "book": "DraftKings",
+      "start_utc": "2026-12-08T00:00:00+00:00",
+      "games": [
+       "CBJ @ TBL",
+       "NJD @ NYR",
+       "WSH @ VAN"
+      ],
+      "early": true,
+      "note": "Legs from 3 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
+      "parts": [],
+      "made_at": "2026-12-07T21:53:44+00:00",
+      "legs": [
+       {
+        "label": "Brayden Point 1+ points",
+        "p": 0.68,
+        "price": -180.0,
+        "book": "DraftKings",
+        "game": "CBJ @ TBL",
+        "start_utc": "2026-12-08T00:00:00+00:00",
+        "mark": "strong",
+        "from": "Points & assists 2-leg",
+        "why": [
+         "Projected 1.08 points in 17.8 minutes: 14.1 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
+         "Matchup: strong (tonight's opponent, rink and script move his projection x1.18 from his own baseline)",
+         "TBL expected goals 3.03 before empty net and overtime (0.47 of it on the power play), against Cam Talbot (GSAx +0.05 per 60)"
+        ],
+        "early": true
+       },
+       {
+        "label": "Nico Hischier 1+ shots on goal",
+        "p": 0.8978,
+        "price": -900.0,
+        "book": "DraftKings",
+        "game": "NJD @ NYR",
+        "start_utc": "2026-12-08T00:00:00+00:00",
+        "mark": "neutral",
+        "from": "4-leg slip",
+        "why": [
+         "Projected 2.46 shots on goal in 18.2 minutes: 13.2 even strength, 3.3 power play, PP1, 1.7 penalty kill (line 2)",
+         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+         "His rates per 60 minutes: 6.2 at even strength, 13.5 on the power play, 4.4 shorthanded (30 games this season, shrunk toward his position's rate)"
+        ],
+        "early": true
+       },
+       {
+        "label": "Boone Jenner 1+ shots on goal",
+        "p": 0.874,
+        "price": -575.0,
+        "book": "DraftKings",
+        "game": "WSH @ VAN",
+        "start_utc": "2026-12-08T02:00:00+00:00",
+        "mark": "strong",
+        "from": "4-leg slip",
+        "why": [
+         "Projected 2.17 shots on goal in 14.9 minutes: 12.1 even strength, 0.0 power play, 2.8 penalty kill (line 4)",
+         "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+         "His rates per 60 minutes: 8.4 at even strength, 10.0 on the power play, 3.2 shorthanded (27 games this season, shrunk toward his position's rate)"
+        ],
+        "early": true
+       }
+      ]
      }
     ],
     "next": [
      {
       "title": "3-leg parlay across 3 games",
-      "chance": 0.53358,
-      "price": 103,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Brayden Point 1+ points",
-       "Nico Hischier 1+ shots on goal",
-       "Boone Jenner 1+ shots on goal"
-      ],
-      "book": "DraftKings"
-     },
-     {
-      "title": "4-leg parlay across 4 games",
-      "chance": 0.49141,
+      "chance": 0.46831,
       "price": 102,
       "priced": true,
       "exact": true,
       "legs": [
-       "Brock Nelson 1+ shots on goal",
-       "J.T. Miller 1+ shots on goal",
-       "Jake Guentzel 1+ points",
-       "Tom Wilson 1+ shots on goal"
+       "Arseny Gritsyuk 1+ shots on goal",
+       "John Carlson 1+ shots on goal",
+       "Dylan Strome 1+ points"
       ],
       "book": "DraftKings"
      },
      {
-      "title": "2-leg parlay across 2 games",
-      "chance": 0.46908,
-      "price": 104,
+      "title": "Jake Guentzel anytime goal scorer",
+      "chance": 0.4538,
+      "price": 120,
       "priced": true,
       "exact": true,
       "legs": [
-       "Matias Maccelli 1+ shots on goal",
-       "Dylan Strome 1+ points"
+       "Jake Guentzel anytime goal scorer"
+      ],
+      "book": "DraftKings"
+     },
+     {
+      "title": "Jack Hughes anytime goal scorer",
+      "chance": 0.3846,
+      "price": 130,
+      "priced": true,
+      "exact": true,
+      "legs": [
+       "Jack Hughes anytime goal scorer"
       ],
       "book": "DraftKings"
      }
     ],
     "notes": [
+     "Tonight's earlier NHL option locked when its first game started. These are the next from the games still to start, sharing no player with a locked option.",
      "NHL slips are test slips: the NHL engine has not yet been checked against closing prices. Weigh that before putting a rung on one.",
      "Built on the NHL early card: goalies and lines were not all confirmed. These options are rebuilt after they are, until the first game starts."
     ]
    },
    {
     "sport": "NBA",
-    "games": [],
-    "options": [],
+    "games": [
+     "MIA @ IND",
+     "BKN @ CHI",
+     "GS @ NO"
+    ],
+    "options": [
+     {
+      "id": "2026-12-07-ladder-nba-1",
+      "sport": "NBA",
+      "date": "2026-12-07",
+      "slot": 1,
+      "pick": true,
+      "kind": "same_game",
+      "title": "MIA @ IND Lock \u00b7 4-leg props SGP + BKN @ CHI Star 6-leg SGP",
+      "chance": 0.26323,
+      "miss": 0.73677,
+      "price": 152,
+      "priced": true,
+      "exact": false,
+      "book": "DraftKings",
+      "start_utc": "2026-12-08T00:00:00+00:00",
+      "games": [
+       "MIA @ IND",
+       "BKN @ CHI"
+      ],
+      "early": false,
+      "note": "A join of same-game slips: +152 is the listed prices multiplied, and an app prices a same-game slip shorter. It is a rung only if your app shows +100 to +200.",
+      "parts": [
+       {
+        "title": "MIA @ IND Lock \u00b7 4-leg props SGP",
+        "game": "MIA @ IND",
+        "chance": 0.55233,
+        "price": -200,
+        "legs": 4
+       },
+       {
+        "title": "BKN @ CHI Star 6-leg SGP",
+        "game": "BKN @ CHI",
+        "chance": 0.47659,
+        "price": -147,
+        "legs": 6
+       }
+      ],
+      "made_at": "2026-12-07T21:53:44+00:00",
+      "legs": [
+       {
+        "label": "Andrew Nembhard 4+ Assists",
+        "p": 0.8902,
+        "price": -830.0,
+        "book": "DraftKings",
+        "game": "MIA @ IND",
+        "start_utc": "2026-12-08T00:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Aaron Nesmith 6+ Points",
+        "p": 0.8613,
+        "price": -1160.0,
+        "book": "DraftKings",
+        "game": "MIA @ IND",
+        "start_utc": "2026-12-08T00:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Klay Thompson 8+ Points",
+        "p": 0.8553,
+        "price": -1140.0,
+        "book": "DraftKings",
+        "game": "MIA @ IND",
+        "start_utc": "2026-12-08T00:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Tyrese Haliburton 1+ Threes Made",
+        "p": 0.8462,
+        "price": -750.0,
+        "book": "DraftKings",
+        "game": "MIA @ IND",
+        "start_utc": "2026-12-08T00:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Julius Randle 3+ Assists",
+        "p": 0.842,
+        "price": -880.0,
+        "book": "DraftKings",
+        "game": "BKN @ CHI",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Matas Buzelis 3+ Rebounds",
+        "p": 0.8831,
+        "price": -1200.0,
+        "book": "DraftKings",
+        "game": "BKN @ CHI",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Buddy Hield 1+ Threes Made",
+        "p": 0.9021,
+        "price": -4200.0,
+        "book": "DraftKings",
+        "game": "BKN @ CHI",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Josh Giddey 8+ Points",
+        "p": 0.8807,
+        "price": -598.0,
+        "book": "DraftKings",
+        "game": "BKN @ CHI",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Mikel Brown Jr. 8+ Points",
+        "p": 0.8667,
+        "price": -1220.0,
+        "book": "DraftKings",
+        "game": "BKN @ CHI",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Mikel Brown Jr. 1+ Threes Made",
+        "p": 0.8493,
+        "price": -1320.0,
+        "book": "DraftKings",
+        "game": "BKN @ CHI",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       }
+      ]
+     },
+     {
+      "id": "2026-12-07-ladder-nba-2",
+      "sport": "NBA",
+      "date": "2026-12-07",
+      "slot": 2,
+      "pick": false,
+      "kind": "same_game",
+      "title": "MIA @ IND Second 4-leg props SGP + GS @ NO Star 6-leg SGP",
+      "chance": 0.19743,
+      "miss": 0.80257,
+      "price": 192,
+      "priced": true,
+      "exact": false,
+      "book": "DraftKings",
+      "start_utc": "2026-12-08T00:00:00+00:00",
+      "games": [
+       "MIA @ IND",
+       "GS @ NO"
+      ],
+      "early": false,
+      "note": "A join of same-game slips: +192 is the listed prices multiplied, and an app prices a same-game slip shorter. It is a rung only if your app shows +100 to +200.",
+      "parts": [
+       {
+        "title": "MIA @ IND Second 4-leg props SGP",
+        "game": "MIA @ IND",
+        "chance": 0.424,
+        "price": -128,
+        "legs": 4
+       },
+       {
+        "title": "GS @ NO Star 6-leg SGP",
+        "game": "GS @ NO",
+        "chance": 0.46563,
+        "price": -156,
+        "legs": 6
+       }
+      ],
+      "made_at": "2026-12-07T21:53:44+00:00",
+      "legs": [
+       {
+        "label": "Pascal Siakam 15+ Points",
+        "p": 0.8235,
+        "price": -840.0,
+        "book": "DraftKings",
+        "game": "MIA @ IND",
+        "start_utc": "2026-12-08T00:00:00+00:00",
+        "mark": null,
+        "from": "Second 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Kelly Oubre Jr. 6+ Points",
+        "p": 0.8224,
+        "price": -1080.0,
+        "book": "DraftKings",
+        "game": "MIA @ IND",
+        "start_utc": "2026-12-08T00:00:00+00:00",
+        "mark": null,
+        "from": "Second 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Davion Mitchell 6+ Assists",
+        "p": 0.8208,
+        "price": -565.0,
+        "book": "DraftKings",
+        "game": "MIA @ IND",
+        "start_utc": "2026-12-08T00:00:00+00:00",
+        "mark": null,
+        "from": "Second 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Bam Adebayo 15+ Points",
+        "p": 0.7511,
+        "price": -424.0,
+        "book": "DraftKings",
+        "game": "MIA @ IND",
+        "start_utc": "2026-12-08T00:00:00+00:00",
+        "mark": null,
+        "from": "Second 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Yaxel Lendeborg 1+ Threes Made",
+        "p": 0.8132,
+        "price": -506.0,
+        "book": "DraftKings",
+        "game": "GS @ NO",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Yaxel Lendeborg 12+ Points",
+        "p": 0.8634,
+        "price": -960.0,
+        "book": "DraftKings",
+        "game": "GS @ NO",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Zion Williamson 3+ Rebounds",
+        "p": 0.8816,
+        "price": -1660.0,
+        "book": "DraftKings",
+        "game": "GS @ NO",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Trey Murphy III 1+ Threes Made",
+        "p": 0.8954,
+        "price": -2400.0,
+        "book": "DraftKings",
+        "game": "GS @ NO",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Jeremiah Fears 8+ Points",
+        "p": 0.8871,
+        "price": -1880.0,
+        "book": "DraftKings",
+        "game": "GS @ NO",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Brandin Podziemski 1+ Threes Made",
+        "p": 0.8869,
+        "price": -1520.0,
+        "book": "DraftKings",
+        "game": "GS @ NO",
+        "start_utc": "2026-12-08T01:00:00+00:00",
+        "mark": null,
+        "from": "Star 6-leg SGP",
+        "why": [],
+        "early": false
+       }
+      ]
+     }
+    ],
     "next": [],
     "notes": [
-     "No NBA game tonight that has not started."
+     "No NBA single or parlay across different games reaches +100 tonight from the legs on its slips, so these options join its same-game slips. Only joins whose listed prices multiply to +150 or longer are used, because an app prices a same-game slip shorter than its legs multiplied."
     ]
    }
   ]
