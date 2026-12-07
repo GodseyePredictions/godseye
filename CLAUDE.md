@@ -259,6 +259,17 @@ Owner, 6 December, before HOU @ PIT, after the inactives left the game three pro
 - **What it never relaxes:** a listed rung, a displaced back, a single-only player, the touchdown rules (a held player never fills a touchdown place, so SGP + 2 anytime TDs is not built when the game has one scorer who may fill).
 - **Interceptions are unrated:** the algorithm has no interception market, so no interception leg is offered.
 
+### Game intel sheet (owner, 7 December 2026)
+
+Owner, 7 December, before DAL @ SEA: "make a Gods Eye Intel sheet for this game. Go Deep into this and what this may mean for every offensive player", and then: "do not show what our metrics is just give me the result make it a pdf. Then publish the intel on Gods Eye NFL Page Under Seahawks Vs Cowboys. Place the intel sheet before you show case all of the picks."
+
+- **On request only, for the game asked for.** `model/output/nfl_intel.json` holds one sheet a game (`games`: `game_id`, `game`, `title`, `as_of`, `cards` of `title`, `lines` (`text`, `sub`, `value`) and `note`, then `closing`). A game with no sheet shows none.
+- **Results only.** The sheet says who has the edge in each matchup (play-calling on both sides of the ball, run and pass both ways, the lines, sack and pressure, receiver and tight end matchups, travel, rest and weather) and what it means for every offensive player: his mark (strong, neutral or weak) and whether his touchdown clears for parlays. It never shows a metric: no percentage, rate, rank, index or definition. The public build refuses the file if it does (`metricsShown` in `src/lib/public-build.ts`, tests beside it).
+- **Every read is the algorithm's.** Marks and touchdown status are read from the game's matchups file and the build's own features, and a verdict is written only from what the engine's numbers show. What the algorithm does not rate is said to be not rated: sack probability, interceptions, one-on-one assignments, which rusher lines up over which blocker.
+- **Shown first.** On the game's tab on Game Slips the sheet comes before every pick (`NflIntel` in `src/components/NflIntel.tsx`, placed in `GamePack`), and the core page links to it.
+- **The full sheet, with the metrics, is private:** a PDF to the owner, never on the site or in the repository. The results-only sheet goes to the owner as a PDF as well.
+- **Keep it current.** When the game is rebuilt (inactives, a new slate), the sheet is written again from the new numbers before the next publish.
+
 ### bet365 milestone format
 
 - Player props are one-sided milestone ladders (e.g. 150+/175+/200+ pass yds), not over/unders.

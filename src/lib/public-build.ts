@@ -65,7 +65,31 @@ export function publicJson(name: string, data: Json): Json {
     const cashed = ((d.cashed as Doc[]) ?? []).map((c) => ({ ...c, legs: ((c.legs as Doc[]) ?? []).map((l) => without(l, ["actual"])) }));
     return scrub({ ...d, cashed } as Json);
   }
+  if (name === "nfl_intel.json") {
+    // results only (owner, 7 December 2026): the sheet says who has the edge and what it means, never a metric
+    const shown = metricsShown(JSON.stringify(data));
+    if (shown.length) throw new Error(`nfl_intel.json is results only and shows ${shown[0]}`);
+  }
   return scrub(data);
+}
+
+/** What a results-only intel sheet may not show: [what it is, how to recognise it]. */
+export const METRIC_MARKS: [string, RegExp][] = [
+  ["a percentage", /\d\s?%/],
+  ["a decimal figure", /\d\.\d/],
+  ["a league rank", /\bof 32\b|\b\d+(st|nd|rd|th) (of|in|fewest|most|best|worst)\b/i],
+  ["a rate", /\b(yards|yds|catches|targets|carries|sacks|touchdowns|TDs) (a|per) (carry|target|attempt|catch|game|dropback|play)\b/i],
+  ["one of the algorithm's own indexes", /matchup index|run-lane number/i],
+];
+
+/** Every metric found in a results-only sheet's text: empty when it is fit to show. */
+export function metricsShown(text: string): string[] {
+  const found: string[] = [];
+  for (const [what, pattern] of METRIC_MARKS) {
+    const m = text.match(pattern);
+    if (m) found.push(`${what}: "...${text.slice(Math.max(0, (m.index ?? 0) - 40), (m.index ?? 0) + m[0].length + 20)}..."`);
+  }
+  return found;
 }
 
 /** The NFL console's data (public/console/data.js, `const D = {...};`) as the public build may carry it. */
