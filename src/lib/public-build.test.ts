@@ -98,11 +98,11 @@ test("leaks: a clean page passes and each kind of internal content is named", ()
 });
 
 test("the NFL intel sheet is results only: a metric stops the build", () => {
-  const sheet = (sub: string) => ({ made_at: "2026-12-07T23:00:00Z", games: [{ game_id: "g", game: "DAL @ SEA", title: "Dallas @ Seattle", as_of: "", cards: [{ title: "The read", lines: [{ text: "Dallas running vs Seattle's front", value: "Seattle", sub }] }] }] });
+  const sheet = (headline: string) => ({ made_at: "2026-12-07T23:00:00Z", games: [{ game_id: "g", game: "DAL @ SEA", title: "Dallas @ Seattle", as_of: "", sections: [{ title: "The read", lines: [{ label: "Dallas running vs Seattle's front", tag: "Seattle", headline }] }] }] });
   const ok = sheet("Seattle's front gives up little on the ground. Kickoff is 7:15 pm on its body clock, about 50°F, wind near 12 mph.");
   assert.deepEqual(publicJson("nfl_intel.json", ok), ok);
-  for (const sub of ["Backs get 3.3 a carry against Seattle.", "Stopped for no gain on 19% of runs.", "2nd of 32 against the run.", "Allows 98 yards a game to receivers.", "The 2nd fewest rushing yards to backs.", "Matchup index +1: strong."])
-    assert.throws(() => publicJson("nfl_intel.json", sheet(sub)), /results only/, sub);
+  for (const line of ["Backs get 3.3 a carry against Seattle.", "Stopped for no gain on 19% of runs.", "2nd of 32 against the run.", "Allows 98 yards a game to receivers.", "The 2nd fewest rushing yards to backs.", "Matchup index +1: strong."])
+    assert.throws(() => publicJson("nfl_intel.json", sheet(line)), /results only/, line);
   // the same words are fine in any other file: the rule is this sheet's
   assert.doesNotThrow(() => publicJson("nfl_today.json", sheet("Stopped for no gain on 19% of runs.")));
 });
