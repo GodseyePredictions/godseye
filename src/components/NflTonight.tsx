@@ -4,6 +4,7 @@
 import raw from "../../model/output/nfl_today.json";
 import { Slip, american, pct } from "@/components/Slip";
 import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
+import { NflIntel, intelGames } from "@/components/NflIntel";
 
 type Leg = { text: string; p: number; record?: string; listed?: string; why?: string[] };
 type S = { title: string; kind?: string; pick: boolean; p: number; fair: number; listedMultiplied?: number | null; legs: Leg[]; note?: string; longshot?: boolean };
@@ -124,6 +125,8 @@ function GamePack({ g }: { g: Game }) {
           </div>
         </div>
       </section>
+      {/* The game's intel sheet comes before every pick (owner, 7 December 2026). */}
+      <NflIntel gameId={g.game_id} />
       {bySize(g.rush ?? []).map((x) => (
         <Tier key={x[0].title} game={g.game} title={`${g.game}: ${x[0].title}`} sub={x[0].kind === "rush_td" ? "Rushing legs plus one anytime TD from a scorer whose matchup clears." : "Rushing legs only: the backs in the weather."} slips={x} />
       ))}
@@ -214,6 +217,8 @@ function GamePack({ g }: { g: Game }) {
 const BASE = "tonight";
 const wxFlag = (g: Game) => (g.weather?.bad ? ` · ⚠ ${g.weather.sky === "rain" || g.weather.sky === "snow" ? g.weather.sky : "wind"}` : "");
 const TABS: GameTab[] = T.games.map((g) => ({ id: g.game_id, label: g.game, sub: `${g.kickoff.replace(" ET", "")}${wxFlag(g)}` }));
+// Intel sheets for games on today's slate: the core page links to each one's tab.
+const INTEL = intelGames().filter((x) => T.games.some((g) => g.game_id === x.id));
 
 /** Each game has its own tab (owner, 6 December 2026); the first tab is the core card with the cross-game slips. */
 export function NflTonight({ game = null }: { game?: string | null }) {
@@ -256,6 +261,20 @@ export function NflTonight({ game = null }: { game?: string | null }) {
             <GameStep base={BASE} current={open.game_id} games={TABS} />
           </section>
         </>
+      )}
+      {!open && INTEL.length > 0 && (
+        <section className="panel">
+          <p className="sub">
+            <b>GodsEye intel:</b> the algorithm&apos;s read of the game, shown before its picks.
+          </p>
+          <div className="gstep">
+            {INTEL.map((g) => (
+              <a className="btn sm primary" href={`#${BASE}.${g.id}`} key={g.id}>
+                {g.game}: intel &amp; picks
+              </a>
+            ))}
+          </div>
+        </section>
       )}
       {!open && <NflAlgoParlays />}
       {!open && <CoreCard />}

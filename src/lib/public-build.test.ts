@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { leaks, publicConsoleApp, publicConsoleData, publicJson, publicLine, scrub } from "./public-build.ts";
+import { readFileSync } from "node:fs";
+import { leaks, metricsShown, publicConsoleApp, publicConsoleData, publicJson, publicLine, scrub } from "./public-build.ts";
 
 test("publicLine: notes that quote graded results are dropped or reworded", () => {
   assert.equal(publicLine("Calibration from graded slates (fitted on legs that made issued slips): assists 75% reads 76% (199 graded samples)"), null);
@@ -94,4 +95,18 @@ test("leaks: a clean page passes and each kind of internal content is named", ()
   assert.deepEqual(leaks("<div>Lock · 4-leg props SGP, chance to hit 56.0%. Slips are issued before tip-off.</div>"), []);
   const found = leaks('x={issued:460,cashed:158,all_net:2825.22} <meta name="godseye-build" content="internal"> <h2>Track record</h2>').join(" | ");
   for (const what of ["a count of slips issued", "private stakes and net", "the internal build's marker", "a track record panel"]) assert.ok(found.includes(what), what);
+});
+
+test("the NFL intel sheet is results only: a metric stops the build", () => {
+  const sheet = (sub: string) => ({ made_at: "2026-12-07T23:00:00Z", games: [{ game_id: "g", game: "DAL @ SEA", title: "Dallas @ Seattle", as_of: "", cards: [{ title: "The read", lines: [{ text: "Dallas running vs Seattle's front", value: "Seattle", sub }] }] }] });
+  const ok = sheet("Seattle's front gives up little on the ground. Kickoff is 7:15 pm on its body clock, about 50°F, wind near 12 mph.");
+  assert.deepEqual(publicJson("nfl_intel.json", ok), ok);
+  for (const sub of ["Backs get 3.3 a carry against Seattle.", "Stopped for no gain on 19% of runs.", "2nd of 32 against the run.", "Allows 98 yards a game to receivers.", "The 2nd fewest rushing yards to backs.", "Matchup index +1: strong."])
+    assert.throws(() => publicJson("nfl_intel.json", sheet(sub)), /results only/, sub);
+  // the same words are fine in any other file: the rule is this sheet's
+  assert.doesNotThrow(() => publicJson("nfl_today.json", sheet("Stopped for no gain on 19% of runs.")));
+});
+
+test("the NFL intel sheet in the repository shows no metric", () => {
+  assert.deepEqual(metricsShown(readFileSync(new URL("../../model/output/nfl_intel.json", import.meta.url), "utf8")), []);
 });
