@@ -288,6 +288,9 @@ def injury_table(injuries, snaps, rosters):
     from .data import id_map
     inj = injuries[injuries.report_status.isin(["Out", "Doubtful"])][
         ["season", "week", "team", "gsis_id", "position"]].drop_duplicates()
+    # one row a player: a personnel.csv scratch (roster label, e.g. "OL") and the report row (e.g. "G") for the
+    # same player would otherwise count his snap share twice. The report's row comes first and is kept.
+    inj = inj.drop_duplicates(["season", "week", "team", "gsis_id"])
     m = id_map(rosters)
     inj = inj.merge(m, on="gsis_id", how="left")
     # fallback: many linemen/defenders lack a PFR id in rosters -> match on season+team+name
