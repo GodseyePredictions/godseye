@@ -1107,3 +1107,35 @@ def test_request_mix_carries_points_and_goal():
         assert "P21" not in names and "P31" not in names            # P31 is under atg_min_prob
         assert s["relaxed"] and s["filled"] and "owner's request" in s["note"]
         assert "P20 1+ pts (62%)" in s["note"] and "anytime goal scorer (36%)" in s["note"]
+
+
+def test_request_hb_carries_each_market_and_steps_shots():
+    """Owner, 7 December 2026: hits, blocks, shots and points on one game's slips. Unlisted rungs carry no price and are no
+    calibration sample; a strong shots leg steps up a listed rung down to 65%."""
+    from nhl.config import CONFIG
+    rng = np.random.default_rng(5)
+    n = 4000
+
+    def leg(market, pid, p, rung=1, price=-200, matchup="neutral", verified=True):
+        return {"kind": "prop", "market": market, "team": "COL" if pid % 2 else "NYI", "player_id": pid, "player": f"P{pid}",
+                "rung": rung, "price": price if verified else None, "book": "draftkings" if verified else None, "p": p,
+                "hits": rng.random(n) < p, "rung_verified": verified, "fill": not verified,
+                "label": f"P{pid} {rung}+ {market}", "matchup": matchup,
+                "script": f"shots:{'COL' if pid % 2 else 'NYI'}" if market == "sog" else None, "line_slot": None, "top_line": False}
+    legs = [leg("sog", 1, 0.90, 1, -900, "strong"), leg("sog", 1, 0.68, 2, -150, "strong"), leg("sog", 1, 0.40, 3, 200, "strong"),
+            leg("sog", 2, 0.88, 1, -800), leg("sog", 2, 0.60, 2, 120), leg("sog", 3, 0.85, 1, -700),
+            leg("pts", 20, 0.58, price=-130, matchup="strong")]
+    paper = [leg("hits", 40, 0.85, verified=False), leg("blk", 50, 0.78, verified=False), leg("hits", 41, 0.80, verified=False)]
+    cfg = {**CONFIG, "tickets": {**CONFIG["tickets"], "request_hb": {**CONFIG["tickets"]["request_hb"], "sizes": [4, 6]}}}
+    assert tickets.request_mix_on({"away": "COL", "home": "NYI", "date_et": "2026-12-07"}, cfg, key="request_hb")
+    sog = {l["player_id"]: l for l in tickets.stepped_sog(legs, cfg)}
+    assert sog[1]["rung"] == 2 and sog[1]["stepped"] == 1         # strong: one listed rung up, at 68%
+    assert sog[2]["rung"] == 1 and sog[2]["stepped"] == 0         # neutral: the floor rung
+    slips, notes, steps = tickets.request_hb(legs, paper, cfg)
+    assert [s["kind"] for s in slips] == ["hb4", "hb6"] and steps[0]["player"] == "P1"
+    for s in slips:
+        markets = {l["market"] for l in s["legs"]}
+        assert {"hits", "blk", "sog", "pts"} <= markets
+        assert s["book_price"] is None and s["relaxed"] and s["filled"] and "owner's request" in s["note"]
+        assert all(l.get("fill") for l in s["legs"] if l["market"] in ("hits", "blk"))
+        assert all(l["price"] is None for l in s["legs"] if l["market"] in ("hits", "blk"))
