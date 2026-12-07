@@ -33,6 +33,8 @@ type Cashed = {
 type Ticket = {
   id: string; kind: string; title: string; chance: number; miss: number; book_price: number | null; lift: number; priced: boolean;
   rungs_verified: boolean; edge: number | null; book: string | null; kelly_stake: number | null; legs: Leg[];
+  /** Built on the owner's request for one game (7 December 2026): the note says what was relaxed. */
+  relaxed?: boolean; filled?: boolean; note?: string;
 };
 type Step = { what: string; value?: number; factor?: number };
 type Projection = {
@@ -137,9 +139,7 @@ function TicketSlip({ t, g }: { t: Ticket; g: Game }) {
           ? `The algorithm's own pick: the listed line it rates most likely. ${t.book ? bookName(t.book) : "The book"} lists it at ${american(t.legs[0].price)}; the price is not an input to the pick.`
           : t.kind === "ml"
             ? `The algorithm's own pick: the side its simulated games give the higher win chance. ${t.book ? bookName(t.book) : "The book"} lists it at ${american(t.legs[0].price)}; the price is not an input to the pick.`
-            : sameGame(t.legs, true)
-              ? SAME_GAME_PRICE
-              : undefined
+            : [t.note, sameGame(t.legs, true) ? SAME_GAME_PRICE : ""].filter(Boolean).join(" ") || undefined
       }
     />
   );

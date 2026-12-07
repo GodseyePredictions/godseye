@@ -92,6 +92,12 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
     PS = props.simulate(S, rosters, gctx, cfg, game_id=game["game_id"], goalies={t: gk[t] or {} for t in (home, away)})
     ex = explain.Explainer(PS, S, lam, gctx, recent or {}, lines_priced, summ, S.n)
     T = tickets.build(PS, S, G, flags, odds_rows, summ, lines_priced, cfg, explain=ex)
+    reads = []
+    if tickets.request_mix_on({"away": away, "home": home, "date_et": game["date_et"]}, cfg):   # owner, 7 December 2026
+        mix, mnotes = tickets.request_mix(T["legs"], cfg, explain=ex)
+        T["tickets"] += mix
+        T.setdefault("notes", []).extend(mnotes)
+        reads = tickets.unlisted_reads(PS, S, cfg)
     gates_ok = G["goalies_ok"] and all(v["ok"] for v in G["lines"].values())
     probs = game_sim.market_probs(S)
     fair = lambda k: {"prob": round(probs[k], 4), "fair_price": tickets.fair_american(probs[k])}
@@ -137,7 +143,7 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
             "paper": paper, "sims": S.n, "gates_ok": bool(gates_ok), "preview": bool(cfg["gates"].get("preview")),
             "prop_prices": bool(prop_prices or not cfg["gates"].get("require_book_rung")),
             "_legs": T["legs"], "_multi_part": T.get("multi_part"), "_line_pick": T.get("line_pick"),
-            "goalies_ok": bool(G["goalies_ok"])}
+            "goalies_ok": bool(G["goalies_ok"]), "unlisted_reads": reads}
 
 
 def _line_out(l: dict | None) -> dict | None:
@@ -203,6 +209,7 @@ def site_export(slate: dict, cfg) -> dict:
             "tickets": [{"id": t["id"], "kind": t["kind"], "title": t["title"], "chance": t["chance"], "miss": t["miss"],
                          "book_price": t.get("book_price"), "lift": t["lift"], "priced": t["priced"], "rungs_verified": t["rungs_verified"],
                          "edge": t.get("edge"), "book": t.get("book"), "kelly_stake": t.get("kelly_stake"),
+                         **({"relaxed": True, "filled": True, "note": t.get("note") or ""} if t.get("relaxed") else {}),
                          "legs": [_site_leg(l) for l in t["legs"]]}
                         for t in g["tickets"]],
             "removed_count": g["removed_count"],
