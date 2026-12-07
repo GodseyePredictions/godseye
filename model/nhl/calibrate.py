@@ -66,8 +66,8 @@ def graded_legs(ledger: dict, before: str | None = None) -> list[dict]:
         if not t.get("graded") or (before and (t.get("graded_at") or "") >= before):
             continue
         for l in t["legs"]:
-            if l.get("result") not in ("won", "lost"):
-                continue
+            if l.get("result") not in ("won", "lost") or l.get("fill"):
+                continue                                      # a leg on an unlisted rung, built on request, is no sample
             gid = l.get("game_id") or t.get("game_id")
             p = l.get("prob_raw", l.get("prob"))
             if p is None:

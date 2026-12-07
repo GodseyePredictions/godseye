@@ -273,7 +273,7 @@ def leg_out(l: dict) -> dict:
             "prob_raw": round(l.get("p_raw", l["p"]), 4), "cal_shift": l.get("cal_shift", 0.0),
             "price": l.get("price"), "book": l.get("book"), "matchup": l.get("matchup"), "rung_reason": l.get("rung_reason"),
             "fair_price": fair_american(l["p"]), "rung_verified": bool(l.get("rung_verified", True)),
-            "why": l.get("why", []), "game": l.get("game"), "game_id": l.get("game_id")}
+            "why": l.get("why", []), "game": l.get("game"), "game_id": l.get("game_id"), **({"fill": True} if l.get("fill") else {})}
 
 
 def legs_price(prices: list) -> int | None:
@@ -1056,9 +1056,9 @@ def game_line_slips(games: list, cfg) -> tuple[list, list]:
 
 
 # ------------------------------------------------------------------ on request, one game
-def request_mix_on(game: dict, cfg) -> bool:
+def request_mix_on(game: dict, cfg, key: str = "request_mix") -> bool:
     """Owner, 7 December 2026, for COL @ NYI only: "For this game add hits blocked shots points goals"."""
-    rm = cfg["tickets"].get("request_mix") or {}
+    rm = cfg["tickets"].get(key) or {}
     return f"{game['away']}@{game['home']}" in (rm.get("games") or {}).get(str(game["date_et"]), [])
 
 
@@ -1138,3 +1138,128 @@ def unlisted_reads(PS, S, cfg, markets=("hits", "blk")) -> list:
                                 "matchup": matchup_grade(mf.get((m, int(r.player_id)), 1.0), cfg)})
                     break
     return sorted(out, key=lambda x: (x["market"], -x["rung"], -x["prob"]))
+
+
+UNVERIFIED = "rung not verified: no book in the feed lists it, check your book"
+HB_NOTE = ("Built on the owner's request (7 December 2026) for this game: the most likely slip that carries a hits leg, a blocked-shots "
+           "leg, a shots-on-goal leg and a 1+ point leg, counted together from the game's simulations.")
+
+
+def paper_legs(PS, S, cfg, markets=("hits", "blk")) -> list:
+    """Each player's floor rung (the highest paper rung at the leg floor) in markets no feed book lists, as slip legs with
+    no price and `rung_verified` false. Weak matchups stay off. Used only on the owner's request for one game."""
+    mf = matchup_factors(PS, S, cfg)
+    cal = cfg.get("calibration_state") or {}
+    out = []
+    for j, r in enumerate(PS.players.itertuples()):
+        for m in markets:
+            grade = matchup_grade(mf.get((m, int(r.player_id)), 1.0), cfg)
+            if grade == "weak":
+                continue
+            counts = PS.data[m][:, j]
+            for rung in sorted(cfg["tickets"]["paper_ladders"].get(m, []), reverse=True):
+                leg = {"kind": "prop", "market": m, "team": r.team, "player_id": int(r.player_id), "player": r.name, "rung": rung,
+                       "price": None, "book": None, "p": float((counts >= rung).mean()), "hits": counts >= rung, "active": None,
+                       "rung_verified": False, "fill": True, "mean": float(counts.mean()), "matchup": grade,
+                       "label": f"{r.name} {rung}+ {LABEL[m]} ({UNVERIFIED})", "line_slot": r.ev_slot, "top_line": bool(r.top_line),
+                       "script": None, "matchup_factor": mf.get((m, int(r.player_id)), 1.0)}
+                calibrate.calibrate_leg(leg, cal, zlib.crc32(leg["label"].encode()))
+                if leg["p"] >= leg_floor(leg, cfg):
+                    out.append(leg)
+                    break
+    return out
+
+
+def stepped_sog(legs: list, cfg) -> list:
+    """Shots on goal by the matchup (owner, 7 December 2026: "Up the milestones for shots on goal for players that have a
+    higher chance to do so based on this game"). Neutral: the floor rung. Strong: the highest listed rung at the leg floor,
+    or, when the next listed rung above it is just under the floor, that rung down to `sog_step_min` (the note names it).
+    Weak: off. Each leg's `rung_reason` says how many rungs it stepped."""
+    rm = cfg["tickets"]["request_hb"]
+    by = {}
+    for l in legs:
+        if l["market"] == "sog" and l.get("price") is not None and l.get("rung_verified") and l.get("matchup") != "weak":
+            by.setdefault(l["player_id"], []).append(l)
+    out = []
+    for pid, ls in by.items():
+        ls = sorted(ls, key=lambda l: l["rung"])
+        at = [l for l in ls if l["p"] >= leg_floor(l, cfg)]
+        if not at:
+            continue
+        base = at[-1]
+        pick = base
+        if base.get("matchup") == "strong":
+            above = [l for l in ls if l["rung"] > base["rung"] and l["p"] >= rm.get("sog_step_min", 0.65)]
+            if above:
+                pick = above[0]
+        n = sum(1 for l in ls if base["rung"] < l["rung"] <= pick["rung"])
+        out.append({**pick, "rung_reason": (f"strong matchup: {n} listed rung{'s' if n > 1 else ''} above the floor rung "
+                                            f"({base['rung']}+ at {base['p']:.0%})") if n else None, "stepped": n, "floor_rung": base["rung"]})
+    return out
+
+
+def request_hb(legs: list, paper: list, cfg, explain=None) -> tuple[list, list, list]:
+    """On-request slips for one game (owner, 7 December 2026: "For this game add blocked shots and hits combined with shots on
+    goal and points. Up the milestones for shots on goal ..."). Each size is the most likely set that carries at least one
+    hits leg, one blocked-shots leg, one shots-on-goal leg and one 1+ point leg, counted together from the game's
+    simulations. Hits and blocked-shots legs are the engine's own paper rungs: no book in the feed lists them, so they carry
+    no price, the slip has no joined price, and each such leg says its rung is not verified. Returns (slips, notes, steps)."""
+    c, rm = cfg["tickets"], cfg["tickets"]["request_hb"]
+    sog = stepped_sog(legs, cfg)
+    steps = [{"player": l["player"], "team": l["team"], "rung": l["rung"], "floor_rung": l["floor_rung"], "prob": round(l["p"], 4)}
+             for l in sog if l["stepped"]]
+    sog = sorted(sog, key=lambda l: -l["p"])[:rm.get("sog_pool", 10)]
+    pts = sorted([l for l in legs if l["market"] == "pts" and l["rung"] == 1 and l.get("price") is not None and l.get("rung_verified")
+                  and l.get("matchup") != "weak"], key=lambda l: -l["p"])[:rm.get("pts_candidates", 3)]
+    hits = sorted([l for l in paper if l["market"] == "hits"], key=lambda l: -l["p"])[:rm.get("hits_candidates", 3)]
+    blk = sorted([l for l in paper if l["market"] == "blk"], key=lambda l: -l["p"])[:rm.get("blk_candidates", 3)]
+    if not (sog and pts and hits and blk):
+        return [], ["on-request hits & blocks slips: a needed market has no leg that clears"], steps
+    relax = {**cfg, "tickets": {**c, "max_sub65_legs": rm.get("max_sub65_legs", 1)}}
+    notes, out = [], []
+    for size in rm.get("sizes", [4, 6, 8]):
+        best = None
+        rest_all = sog + hits + blk + pts
+        for p in pts:
+            for h in hits:
+                for b in blk:
+                    req = [p, h, b]
+                    used = {l["player_id"] for l in req}
+                    if len(used) < 3:
+                        continue
+                    rest = [l for l in rest_all if l["player_id"] not in used]
+                    base_hit = p["hits"] & h["hits"] & b["hits"]
+                    for combo in combinations(rest, size - 3):
+                        if not any(l["market"] == "sog" for l in combo):
+                            continue
+                        sel = req + list(combo)
+                        if not allowed(sel, c, False, size) or not nhl_allowed(sel, relax):
+                            continue
+                        hit = base_hit
+                        for l in combo:
+                            hit = hit & l["hits"]
+                        j = float(hit.mean())
+                        if best is None or j > best[0]:
+                            best = (j, sel)
+        if best is None:
+            notes.append(f"no on-request hits & blocks {size}-leg slip: no set fits the slip rules")
+            continue
+        j, sel = best
+        if j < c.get("min_chance", 0.0):
+            notes.append(f"no on-request hits & blocks {size}-leg slip: the most likely one is {j:.1%}, under the {c.get('min_chance', 0):.0%} a slip needs")
+            continue
+        said = [f"{sum(not l.get('rung_verified', True) for l in sel)} hits and blocked-shots legs are the engine's own rungs, which no "
+                "book in the feed lists: they carry no price, so the slip has no joined price; check each rung at your book"]
+        said += [f"{l['label']} ({l['p']:.0%}) is under the {leg_floor(l, cfg):.0%} leg floor" + (", a stepped milestone on a strong matchup" if l.get("stepped") else "")
+                 for l in sel if l["p"] < leg_floor(l, cfg)]
+        if j < c["ticket_min_joint"].get(size, 0.0):
+            said.append(f"its chance is under the {c['ticket_min_joint'][size]:.0%} a standing {size}-leg slip needs")
+        stepped = [l for l in sel if l.get("stepped")]
+        extra = (" Shots milestones stepped up on strong matchups: " + "; ".join(f"{l['player']} {l['rung']}+ (floor rung {l['floor_rung']}+)" for l in stepped) + ".") if stepped else ""
+        note = HB_NOTE + " Relaxed: " + "; ".join(said) + "." + extra
+        sel = [{**l, "why": ([UNVERIFIED[0].upper() + UNVERIFIED[1:] + "."] if not l.get("rung_verified", True) else [])
+                + ([l["rung_reason"]] if l.get("rung_reason") else []) + (explain(l) if explain else l.get("why", []))}
+               for l in sorted(sel, key=lambda l: -l["p"])]
+        out.append(_ticket(f"hb{size}", f"{size}-leg slip · hits, blocks, shots & points (on request)", sel, cfg,
+                           {"relaxed": True, "filled": True, "note": note}))
+    return out, notes, steps

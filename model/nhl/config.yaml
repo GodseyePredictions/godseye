@@ -195,6 +195,15 @@ tickets:
     goal_candidates: 3
     base_pool: 14
     max_sub65_legs: 2              # a points leg and a goal leg may both be under 65%: the slip says so and is relaxed
+  request_hb:                     # owner, 7 December 2026, this game only: "For this game add blocked shots and hits combined with shots on goal and points. Up the milestones for shots on goal ..."
+    games: {"2026-12-07": ["COL@NYI"]}
+    sizes: [4, 6, 8]               # each the most likely set with a hits, a blocked-shots, a shots-on-goal and a 1+ point leg
+    sog_step_min: 0.65             # a strong-matchup shots leg may step to the next listed rung down to 65%; the note names it
+    sog_pool: 10
+    pts_candidates: 3
+    hits_candidates: 3
+    blk_candidates: 3
+    max_sub65_legs: 1
   min_chance: 0.05                # owner, 1 December 2026: no slip under 5% is issued, except the day's one labelled lotto ticket
   combo_component_ev_gain: 0.0
   saves_cap_blowout: true         # no saves leg on the goalie facing the favourite when the blowout flag is up

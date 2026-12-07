@@ -98,6 +98,14 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
         T["tickets"] += mix
         T.setdefault("notes", []).extend(mnotes)
         reads = tickets.unlisted_reads(PS, S, cfg)
+    if tickets.request_mix_on({"away": away, "home": home, "date_et": game["date_et"]}, cfg, key="request_hb"):  # owner, 7 December 2026
+        hb, hnotes, steps = tickets.request_hb(T["legs"], tickets.paper_legs(PS, S, cfg), cfg, explain=ex)
+        T["tickets"] += hb
+        T.setdefault("notes", []).extend(hnotes)
+        T["sog_steps"] = steps
+        T["sog_board"] = sorted([{"player": l["player"], "team": l["team"], "rung": l["rung"], "prob": round(l["p"], 4), "price": l["price"],
+                                  "matchup": l.get("matchup")} for l in T["legs"] if l["market"] == "sog" and l.get("price") is not None],
+                                key=lambda x: (x["player"], x["rung"]))
     gates_ok = G["goalies_ok"] and all(v["ok"] for v in G["lines"].values())
     probs = game_sim.market_probs(S)
     fair = lambda k: {"prob": round(probs[k], 4), "fair_price": tickets.fair_american(probs[k])}
@@ -107,7 +115,8 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
                      "line": r.ev_slot, "pp": r.pp_unit, "notes": r.notes,
                      **{m: round(float(PS.data[m][:, j].mean()), 2) for m in ("sog", "pts", "goals", "ast", "hits", "blk")},
                      "atg": round(float((PS.data["goals"][:, j] >= 1).mean()), 4)})
-    paper = not all(t["rungs_verified"] for t in T["tickets"]) if T["tickets"] else True
+    standing = [t for t in T["tickets"] if not t.get("filled")]       # an on-request slip with unlisted rungs says so on itself
+    paper = not all(t["rungs_verified"] for t in standing) if standing else True
     label = f"{away} @ {home}"
     for t in T["tickets"]:
         t["id"] = f"{game['date_et']}-{away}-{home}-{t['kind']}"
@@ -143,7 +152,8 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
             "paper": paper, "sims": S.n, "gates_ok": bool(gates_ok), "preview": bool(cfg["gates"].get("preview")),
             "prop_prices": bool(prop_prices or not cfg["gates"].get("require_book_rung")),
             "_legs": T["legs"], "_multi_part": T.get("multi_part"), "_line_pick": T.get("line_pick"),
-            "goalies_ok": bool(G["goalies_ok"]), "unlisted_reads": reads}
+            "goalies_ok": bool(G["goalies_ok"]), "unlisted_reads": reads,
+            "sog_steps": T.get("sog_steps", []), "sog_board": T.get("sog_board", [])}
 
 
 def _line_out(l: dict | None) -> dict | None:

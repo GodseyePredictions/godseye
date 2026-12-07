@@ -78532,7 +78532,7 @@
      "prob": 0.3092,
      "prob_raw": 0.2784,
      "cal_shift": 0.1484,
-     "price": 205.0,
+     "price": 210.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -78548,7 +78548,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 3, 0, 0, 2, 0, 1, 0)",
       "Hit in 27.8% of 20,000 simulated games",
       "Calibrated from graded legs: 27.8% raw reads 30.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +205 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +210 for this rung; the price is not an input to the pick"
      ],
      "game": "COL @ NYI",
      "game_id": 2026020482
@@ -78561,13 +78561,721 @@
    "markets": [
     "goals"
    ],
-   "book_price": 724,
+   "book_price": 737,
    "priced": true,
    "rungs_verified": true,
    "id": "2026-12-07-COL-NYI-atg",
    "game": "COL @ NYI",
    "game_id": 2026020482,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
+   "start_utc": "2026-12-07T18:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": true
+  },
+  {
+   "kind": "hb4",
+   "title": "4-leg slip \u00b7 hits, blocks, shots & points (on request)",
+   "legs": [
+    {
+     "label": "Brayden Schenn 1+ hits (rung not verified: no book in the feed lists it, check your book)",
+     "kind": "prop",
+     "market": "hits",
+     "team": "NYI",
+     "player": "Brayden Schenn",
+     "player_id": 8475170,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8719,
+     "prob_raw": 0.8622,
+     "cal_shift": 0.0831,
+     "price": null,
+     "book": null,
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -680,
+     "rung_verified": false,
+     "why": [
+      "Rung not verified: no book in the feed lists it, check your book.",
+      "Projected 2.30 hits in 15.3 minutes: 13.4 even strength, 1.9 power play, PP2, 0.0 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+      "His rates per 60 minutes: 8.8 at even strength, 0.2 on the power play, 1.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+      "Adjustments: hits taken by COL index x1.12; NYI rink hits bias x1.02",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -11s EV, pp2: 38% of 258s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 3, 1, 0, 1, 4, 1, 2, 2, 1)",
+      "Script: when NYI lead after two periods the score moves its hits -4%, when it trails +5% (NYI lead after two in 30% of games)",
+      "Hit in 86.2% of 20,000 simulated games; the rung is not checked at the book",
+      "Calibrated from graded legs: 86.2% raw reads 87.2% (this market's graded legs hit over the model's call)"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482,
+     "fill": true
+    },
+    {
+     "label": "Gabriel Landeskog 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "COL",
+     "player": "Gabriel Landeskog",
+     "player_id": 8476455,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8551,
+     "prob_raw": 0.8706,
+     "cal_shift": -0.1308,
+     "price": -900.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -590,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.05 shots on goal in 16.7 minutes: 14.2 even strength, 2.3 power play, PP1, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.6 at even strength, 8.5 on the power play, 3.4 shorthanded (29 games this season, shrunk toward his position's rate)",
+      "Adjustments: NYI shots allowed index x1.05; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
+      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 140s until lines are confirmed",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 4, 2, 1, 1, 2, 2, 0, 1, 0, 4)",
+      "Script: COL project for 31.0 shots on goal against NYI",
+      "Hit in 87.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.1% raw reads 85.5% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482
+    },
+    {
+     "label": "Logan Stanley 1+ blocked shots (rung not verified: no book in the feed lists it, check your book)",
+     "kind": "prop",
+     "market": "blk",
+     "team": "NYI",
+     "player": "Logan Stanley",
+     "player_id": 8479378,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.7823,
+     "prob_raw": 0.7567,
+     "cal_shift": 0.1447,
+     "price": null,
+     "book": null,
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -359,
+     "rung_verified": false,
+     "why": [
+      "Rung not verified: no book in the feed lists it, check your book.",
+      "Projected 1.73 blocked shots in 19.7 minutes: 17.5 even strength, 0.0 power play, 2.2 penalty kill (pair 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.15 from his own baseline)",
+      "His rates per 60 minutes: 3.9 at even strength, 0.5 on the power play, 10.1 shorthanded (27 games this season, shrunk toward his position's rate)",
+      "Adjustments: COL shot attempts index x1.15; NYI rink blocks bias x1.00",
+      "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 0, 2, 0, 5, 0, 1, 1, 2, 0, 4)",
+      "Script: when NYI lead after two periods the score moves its blocked shots +9%, when it trails -10% (NYI lead after two in 30% of games)",
+      "Hit in 75.7% of 20,000 simulated games; the rung is not checked at the book",
+      "Calibrated from graded legs: 75.7% raw reads 78.2% (this market's graded legs hit over the model's call)"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482,
+     "fill": true
+    },
+    {
+     "label": "Martin Necas 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "COL",
+     "player": "Martin Necas",
+     "player_id": 8480039,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6128,
+     "prob_raw": 0.594,
+     "cal_shift": 0.0781,
+     "price": -180.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -158,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.89 points in 19.2 minutes: 15.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
+      "COL expected goals 3.03 before empty net and overtime (0.53 of it on the power play), against Ilya Sorokin (GSAx +0.36 per 60)",
+      "His share: 0.78 expected goals and 1.90 assists per 60 at even strength, 1.59 and 2.95 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -27s EV, pp1: 62% of 336s team PP, plus part of his surplus",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 1, 3, 2, 0, 0, 0, 1, 4, 1, 0)",
+      "Hit in 59.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 59.4% raw reads 61.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482
+    }
+   ],
+   "chance": 0.3652,
+   "miss": 0.6348,
+   "fair_price": 174,
+   "lift": 1.022,
+   "markets": [
+    "blk",
+    "hits",
+    "pts",
+    "sog"
+   ],
+   "book_price": null,
+   "priced": false,
+   "rungs_verified": false,
+   "relaxed": true,
+   "filled": true,
+   "note": "Built on the owner's request (7 December 2026) for this game: the most likely slip that carries a hits leg, a blocked-shots leg, a shots-on-goal leg and a 1+ point leg, counted together from the game's simulations. Relaxed: 2 hits and blocked-shots legs are the engine's own rungs, which no book in the feed lists: they carry no price, so the slip has no joined price; check each rung at your book; Martin Necas 1+ points (61%) is under the 70% leg floor.",
+   "id": "2026-12-07-COL-NYI-hb4",
+   "game": "COL @ NYI",
+   "game_id": 2026020482,
+   "made_at": "2026-12-07T15:26:26+00:00",
+   "start_utc": "2026-12-07T18:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": true
+  },
+  {
+   "kind": "hb6",
+   "title": "6-leg slip \u00b7 hits, blocks, shots & points (on request)",
+   "legs": [
+    {
+     "label": "Brayden Schenn 1+ hits (rung not verified: no book in the feed lists it, check your book)",
+     "kind": "prop",
+     "market": "hits",
+     "team": "NYI",
+     "player": "Brayden Schenn",
+     "player_id": 8475170,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8719,
+     "prob_raw": 0.8622,
+     "cal_shift": 0.0831,
+     "price": null,
+     "book": null,
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -680,
+     "rung_verified": false,
+     "why": [
+      "Rung not verified: no book in the feed lists it, check your book.",
+      "Projected 2.30 hits in 15.3 minutes: 13.4 even strength, 1.9 power play, PP2, 0.0 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+      "His rates per 60 minutes: 8.8 at even strength, 0.2 on the power play, 1.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+      "Adjustments: hits taken by COL index x1.12; NYI rink hits bias x1.02",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -11s EV, pp2: 38% of 258s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 3, 1, 0, 1, 4, 1, 2, 2, 1)",
+      "Script: when NYI lead after two periods the score moves its hits -4%, when it trails +5% (NYI lead after two in 30% of games)",
+      "Hit in 86.2% of 20,000 simulated games; the rung is not checked at the book",
+      "Calibrated from graded legs: 86.2% raw reads 87.2% (this market's graded legs hit over the model's call)"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482,
+     "fill": true
+    },
+    {
+     "label": "Noah Juulsen 1+ hits (rung not verified: no book in the feed lists it, check your book)",
+     "kind": "prop",
+     "market": "hits",
+     "team": "COL",
+     "player": "Noah Juulsen",
+     "player_id": 8478454,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8718,
+     "prob_raw": 0.8621,
+     "cal_shift": 0.0831,
+     "price": null,
+     "book": null,
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -680,
+     "rung_verified": false,
+     "why": [
+      "Rung not verified: no book in the feed lists it, check your book.",
+      "Projected 2.28 hits in 12.8 minutes: 12.7 even strength, 0.0 power play, 0.2 penalty kill (pair 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.11 from his own baseline)",
+      "His rates per 60 minutes: 9.8 at even strength, 0.5 on the power play, 3.2 shorthanded (21 games this season, shrunk toward his position's rate)",
+      "Adjustments: hits taken by NYI index x1.09; NYI rink hits bias x1.02",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 1, 2, 5, 2, 1, 3, 3, 5, 2, 3)",
+      "Script: when COL lead after two periods the score moves its hits -5%, when it trails +4% (COL lead after two in 48% of games)",
+      "Hit in 86.2% of 20,000 simulated games; the rung is not checked at the book",
+      "Calibrated from graded legs: 86.2% raw reads 87.2% (this market's graded legs hit over the model's call)"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482,
+     "fill": true
+    },
+    {
+     "label": "T.J. Hughes 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "COL",
+     "player": "T.J. Hughes",
+     "player_id": 8486171,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8566,
+     "prob_raw": 0.872,
+     "cal_shift": -0.1308,
+     "price": -1000.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -597,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.11 shots on goal in 14.9 minutes: 12.2 even strength, 2.7 power play, PP2, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.3 at even strength, 11.1 on the power play, 3.5 shorthanded (29 games this season, shrunk toward his position's rate)",
+      "Adjustments: NYI shots allowed index x1.05; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
+      "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2: 38% of 336s team PP, plus part of his surplus",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 3, 1, 6, 3, 2, 1, 3, 0)",
+      "Script: COL project for 31.0 shots on goal against NYI",
+      "Hit in 87.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.2% raw reads 85.7% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482
+    },
+    {
+     "label": "Gabriel Landeskog 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "COL",
+     "player": "Gabriel Landeskog",
+     "player_id": 8476455,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8551,
+     "prob_raw": 0.8706,
+     "cal_shift": -0.1308,
+     "price": -900.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -590,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.05 shots on goal in 16.7 minutes: 14.2 even strength, 2.3 power play, PP1, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.6 at even strength, 8.5 on the power play, 3.4 shorthanded (29 games this season, shrunk toward his position's rate)",
+      "Adjustments: NYI shots allowed index x1.05; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
+      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 140s until lines are confirmed",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 4, 2, 1, 1, 2, 2, 0, 1, 0, 4)",
+      "Script: COL project for 31.0 shots on goal against NYI",
+      "Hit in 87.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.1% raw reads 85.5% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482
+    },
+    {
+     "label": "Logan Stanley 1+ blocked shots (rung not verified: no book in the feed lists it, check your book)",
+     "kind": "prop",
+     "market": "blk",
+     "team": "NYI",
+     "player": "Logan Stanley",
+     "player_id": 8479378,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.7823,
+     "prob_raw": 0.7567,
+     "cal_shift": 0.1447,
+     "price": null,
+     "book": null,
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -359,
+     "rung_verified": false,
+     "why": [
+      "Rung not verified: no book in the feed lists it, check your book.",
+      "Projected 1.73 blocked shots in 19.7 minutes: 17.5 even strength, 0.0 power play, 2.2 penalty kill (pair 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.15 from his own baseline)",
+      "His rates per 60 minutes: 3.9 at even strength, 0.5 on the power play, 10.1 shorthanded (27 games this season, shrunk toward his position's rate)",
+      "Adjustments: COL shot attempts index x1.15; NYI rink blocks bias x1.00",
+      "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 0, 2, 0, 5, 0, 1, 1, 2, 0, 4)",
+      "Script: when NYI lead after two periods the score moves its blocked shots +9%, when it trails -10% (NYI lead after two in 30% of games)",
+      "Hit in 75.7% of 20,000 simulated games; the rung is not checked at the book",
+      "Calibrated from graded legs: 75.7% raw reads 78.2% (this market's graded legs hit over the model's call)"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482,
+     "fill": true
+    },
+    {
+     "label": "Martin Necas 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "COL",
+     "player": "Martin Necas",
+     "player_id": 8480039,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6128,
+     "prob_raw": 0.594,
+     "cal_shift": 0.0781,
+     "price": -180.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -158,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.89 points in 19.2 minutes: 15.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
+      "COL expected goals 3.03 before empty net and overtime (0.53 of it on the power play), against Ilya Sorokin (GSAx +0.36 per 60)",
+      "His share: 0.78 expected goals and 1.90 assists per 60 at even strength, 1.59 and 2.95 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -27s EV, pp1: 62% of 336s team PP, plus part of his surplus",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 1, 3, 2, 0, 0, 0, 1, 4, 1, 0)",
+      "Hit in 59.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 59.4% raw reads 61.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482
+    }
+   ],
+   "chance": 0.2754,
+   "miss": 0.7246,
+   "fair_price": 263,
+   "lift": 1.032,
+   "markets": [
+    "blk",
+    "hits",
+    "pts",
+    "sog"
+   ],
+   "book_price": null,
+   "priced": false,
+   "rungs_verified": false,
+   "relaxed": true,
+   "filled": true,
+   "note": "Built on the owner's request (7 December 2026) for this game: the most likely slip that carries a hits leg, a blocked-shots leg, a shots-on-goal leg and a 1+ point leg, counted together from the game's simulations. Relaxed: 3 hits and blocked-shots legs are the engine's own rungs, which no book in the feed lists: they carry no price, so the slip has no joined price; check each rung at your book; Martin Necas 1+ points (61%) is under the 70% leg floor.",
+   "id": "2026-12-07-COL-NYI-hb6",
+   "game": "COL @ NYI",
+   "game_id": 2026020482,
+   "made_at": "2026-12-07T15:26:26+00:00",
+   "start_utc": "2026-12-07T18:00:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": true
+  },
+  {
+   "kind": "hb8",
+   "title": "8-leg slip \u00b7 hits, blocks, shots & points (on request)",
+   "legs": [
+    {
+     "label": "Brayden Schenn 1+ hits (rung not verified: no book in the feed lists it, check your book)",
+     "kind": "prop",
+     "market": "hits",
+     "team": "NYI",
+     "player": "Brayden Schenn",
+     "player_id": 8475170,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8719,
+     "prob_raw": 0.8622,
+     "cal_shift": 0.0831,
+     "price": null,
+     "book": null,
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -680,
+     "rung_verified": false,
+     "why": [
+      "Rung not verified: no book in the feed lists it, check your book.",
+      "Projected 2.30 hits in 15.3 minutes: 13.4 even strength, 1.9 power play, PP2, 0.0 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+      "His rates per 60 minutes: 8.8 at even strength, 0.2 on the power play, 1.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+      "Adjustments: hits taken by COL index x1.12; NYI rink hits bias x1.02",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -11s EV, pp2: 38% of 258s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 3, 1, 0, 1, 4, 1, 2, 2, 1)",
+      "Script: when NYI lead after two periods the score moves its hits -4%, when it trails +5% (NYI lead after two in 30% of games)",
+      "Hit in 86.2% of 20,000 simulated games; the rung is not checked at the book",
+      "Calibrated from graded legs: 86.2% raw reads 87.2% (this market's graded legs hit over the model's call)"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482,
+     "fill": true
+    },
+    {
+     "label": "Noah Juulsen 1+ hits (rung not verified: no book in the feed lists it, check your book)",
+     "kind": "prop",
+     "market": "hits",
+     "team": "COL",
+     "player": "Noah Juulsen",
+     "player_id": 8478454,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8718,
+     "prob_raw": 0.8621,
+     "cal_shift": 0.0831,
+     "price": null,
+     "book": null,
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -680,
+     "rung_verified": false,
+     "why": [
+      "Rung not verified: no book in the feed lists it, check your book.",
+      "Projected 2.28 hits in 12.8 minutes: 12.7 even strength, 0.0 power play, 0.2 penalty kill (pair 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.11 from his own baseline)",
+      "His rates per 60 minutes: 9.8 at even strength, 0.5 on the power play, 3.2 shorthanded (21 games this season, shrunk toward his position's rate)",
+      "Adjustments: hits taken by NYI index x1.09; NYI rink hits bias x1.02",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 1, 2, 5, 2, 1, 3, 3, 5, 2, 3)",
+      "Script: when COL lead after two periods the score moves its hits -5%, when it trails +4% (COL lead after two in 48% of games)",
+      "Hit in 86.2% of 20,000 simulated games; the rung is not checked at the book",
+      "Calibrated from graded legs: 86.2% raw reads 87.2% (this market's graded legs hit over the model's call)"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482,
+     "fill": true
+    },
+    {
+     "label": "T.J. Hughes 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "COL",
+     "player": "T.J. Hughes",
+     "player_id": 8486171,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8566,
+     "prob_raw": 0.872,
+     "cal_shift": -0.1308,
+     "price": -1000.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -597,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.11 shots on goal in 14.9 minutes: 12.2 even strength, 2.7 power play, PP2, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.3 at even strength, 11.1 on the power play, 3.5 shorthanded (29 games this season, shrunk toward his position's rate)",
+      "Adjustments: NYI shots allowed index x1.05; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
+      "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2: 38% of 336s team PP, plus part of his surplus",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 3, 1, 6, 3, 2, 1, 3, 0)",
+      "Script: COL project for 31.0 shots on goal against NYI",
+      "Hit in 87.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.2% raw reads 85.7% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482
+    },
+    {
+     "label": "Gabriel Landeskog 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "COL",
+     "player": "Gabriel Landeskog",
+     "player_id": 8476455,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8551,
+     "prob_raw": 0.8706,
+     "cal_shift": -0.1308,
+     "price": -900.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -590,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.05 shots on goal in 16.7 minutes: 14.2 even strength, 2.3 power play, PP1, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.6 at even strength, 8.5 on the power play, 3.4 shorthanded (29 games this season, shrunk toward his position's rate)",
+      "Adjustments: NYI shots allowed index x1.05; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
+      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 140s until lines are confirmed",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 4, 2, 1, 1, 2, 2, 0, 1, 0, 4)",
+      "Script: COL project for 31.0 shots on goal against NYI",
+      "Hit in 87.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.1% raw reads 85.5% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482
+    },
+    {
+     "label": "Mathew Barzal 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "NYI",
+     "player": "Mathew Barzal",
+     "player_id": 8478445,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8333,
+     "prob_raw": 0.8507,
+     "cal_shift": -0.1308,
+     "price": -900.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -500,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.98 shots on goal in 16.8 minutes: 14.7 even strength, 2.0 power play, PP1, 0.1 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.7 at even strength, 8.5 on the power play, 3.9 shorthanded (11 games this season, shrunk toward his position's rate)",
+      "Adjustments: COL shots allowed index x0.97; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x1.00",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -57s EV, pp1 on the projected lines: power-play time kept at his usual 119s until lines are confirmed",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 0, 3, 3, 2, 3, 2, 1, 4, 2)",
+      "Script: NYI project for 26.8 shots on goal against COL",
+      "Hit in 85.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 85.1% raw reads 83.3% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482
+    },
+    {
+     "label": "Devon Toews 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "COL",
+     "player": "Devon Toews",
+     "player_id": 8478038,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8241,
+     "prob_raw": 0.8423,
+     "cal_shift": -0.1308,
+     "price": -500.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -469,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.95 shots on goal in 23.2 minutes: 18.0 even strength, 2.4 power play, PP2, 2.8 penalty kill (pair 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "His rates per 60 minutes: 4.8 at even strength, 7.5 on the power play, 2.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+      "Adjustments: NYI shots allowed index x1.05; NYI rink SOG bias x1.00; scaled toward the team's simulated shots x0.99",
+      "Tonight's deployment: d2 tonight, usually d1 minutes: -35s EV, pp2: 38% of 336s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 4, 1, 4, 3, 1, 3, 2, 2, 1, 0)",
+      "Script: COL project for 31.0 shots on goal against NYI",
+      "Hit in 84.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 84.2% raw reads 82.4% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482
+    },
+    {
+     "label": "Logan Stanley 1+ blocked shots (rung not verified: no book in the feed lists it, check your book)",
+     "kind": "prop",
+     "market": "blk",
+     "team": "NYI",
+     "player": "Logan Stanley",
+     "player_id": 8479378,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.7823,
+     "prob_raw": 0.7567,
+     "cal_shift": 0.1447,
+     "price": null,
+     "book": null,
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -359,
+     "rung_verified": false,
+     "why": [
+      "Rung not verified: no book in the feed lists it, check your book.",
+      "Projected 1.73 blocked shots in 19.7 minutes: 17.5 even strength, 0.0 power play, 2.2 penalty kill (pair 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.15 from his own baseline)",
+      "His rates per 60 minutes: 3.9 at even strength, 0.5 on the power play, 10.1 shorthanded (27 games this season, shrunk toward his position's rate)",
+      "Adjustments: COL shot attempts index x1.15; NYI rink blocks bias x1.00",
+      "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 0, 2, 0, 5, 0, 1, 1, 2, 0, 4)",
+      "Script: when NYI lead after two periods the score moves its blocked shots +9%, when it trails -10% (NYI lead after two in 30% of games)",
+      "Hit in 75.7% of 20,000 simulated games; the rung is not checked at the book",
+      "Calibrated from graded legs: 75.7% raw reads 78.2% (this market's graded legs hit over the model's call)"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482,
+     "fill": true
+    },
+    {
+     "label": "Martin Necas 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "COL",
+     "player": "Martin Necas",
+     "player_id": 8480039,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6128,
+     "prob_raw": 0.594,
+     "cal_shift": 0.0781,
+     "price": -180.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -158,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.89 points in 19.2 minutes: 15.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
+      "COL expected goals 3.03 before empty net and overtime (0.53 of it on the power play), against Ilya Sorokin (GSAx +0.36 per 60)",
+      "His share: 0.78 expected goals and 1.90 assists per 60 at even strength, 1.59 and 2.95 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -27s EV, pp1: 62% of 336s team PP, plus part of his surplus",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 1, 3, 2, 0, 0, 0, 1, 4, 1, 0)",
+      "Hit in 59.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 59.4% raw reads 61.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -180 for this rung; the price is not an input to the pick"
+     ],
+     "game": "COL @ NYI",
+     "game_id": 2026020482
+    }
+   ],
+   "chance": 0.1925,
+   "miss": 0.8075,
+   "fair_price": 419,
+   "lift": 1.05,
+   "markets": [
+    "blk",
+    "hits",
+    "pts",
+    "sog"
+   ],
+   "book_price": null,
+   "priced": false,
+   "rungs_verified": false,
+   "relaxed": true,
+   "filled": true,
+   "note": "Built on the owner's request (7 December 2026) for this game: the most likely slip that carries a hits leg, a blocked-shots leg, a shots-on-goal leg and a 1+ point leg, counted together from the game's simulations. Relaxed: 3 hits and blocked-shots legs are the engine's own rungs, which no book in the feed lists: they carry no price, so the slip has no joined price; check each rung at your book; Martin Necas 1+ points (61%) is under the 70% leg floor.",
+   "id": "2026-12-07-COL-NYI-hb8",
+   "game": "COL @ NYI",
+   "game_id": 2026020482,
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -78659,7 +79367,7 @@
      "prob": 0.5591,
      "prob_raw": 0.5397,
      "cal_shift": 0.0781,
-     "price": -140.0,
+     "price": -145.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -78674,7 +79382,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 1, 4, 1, 2, 3, 0, 1, 1)",
       "Hit in 54.0% of 20,000 simulated games",
       "Calibrated from graded legs: 54.0% raw reads 55.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -140 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -145 for this rung; the price is not an input to the pick"
      ],
      "game": "COL @ NYI",
      "game_id": 2026020482
@@ -78723,7 +79431,7 @@
     "pts",
     "sog"
    ],
-   "book_price": 466,
+   "book_price": 458,
    "priced": true,
    "rungs_verified": true,
    "relaxed": true,
@@ -78732,7 +79440,7 @@
    "id": "2026-12-07-COL-NYI-mix4",
    "game": "COL @ NYI",
    "game_id": 2026020482,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -78892,7 +79600,7 @@
      "prob": 0.5591,
      "prob_raw": 0.5397,
      "cal_shift": 0.0781,
-     "price": -140.0,
+     "price": -145.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -78907,7 +79615,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 1, 4, 1, 2, 3, 0, 1, 1)",
       "Hit in 54.0% of 20,000 simulated games",
       "Calibrated from graded legs: 54.0% raw reads 55.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -140 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -145 for this rung; the price is not an input to the pick"
      ],
      "game": "COL @ NYI",
      "game_id": 2026020482
@@ -78956,7 +79664,7 @@
     "pts",
     "sog"
    ],
-   "book_price": 654,
+   "book_price": 643,
    "priced": true,
    "rungs_verified": true,
    "relaxed": true,
@@ -78965,7 +79673,7 @@
    "id": "2026-12-07-COL-NYI-mix6",
    "game": "COL @ NYI",
    "game_id": 2026020482,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -79193,7 +79901,7 @@
      "prob": 0.5591,
      "prob_raw": 0.5397,
      "cal_shift": 0.0781,
-     "price": -140.0,
+     "price": -145.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -79208,7 +79916,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 1, 4, 1, 2, 3, 0, 1, 1)",
       "Hit in 54.0% of 20,000 simulated games",
       "Calibrated from graded legs: 54.0% raw reads 55.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -140 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -145 for this rung; the price is not an input to the pick"
      ],
      "game": "COL @ NYI",
      "game_id": 2026020482
@@ -79257,7 +79965,7 @@
     "pts",
     "sog"
    ],
-   "book_price": 1039,
+   "book_price": 1022,
    "priced": true,
    "rungs_verified": true,
    "relaxed": true,
@@ -79266,7 +79974,7 @@
    "id": "2026-12-07-COL-NYI-mix8",
    "game": "COL @ NYI",
    "game_id": 2026020482,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -79427,7 +80135,7 @@
    "id": "2026-12-07-COL-NYI-sgp4",
    "game": "COL @ NYI",
    "game_id": 2026020482,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -79656,7 +80364,7 @@
    "id": "2026-12-07-COL-NYI-sgp6",
    "game": "COL @ NYI",
    "game_id": 2026020482,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -79800,7 +80508,7 @@
     "WSH @ VAN"
    ],
    "id": "2026-12-07-gl4",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -79917,7 +80625,7 @@
     "WSH @ VAN"
    ],
    "id": "2026-12-07-mlp3",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -80066,7 +80774,7 @@
     "WSH @ VAN"
    ],
    "id": "2026-12-07-mlp4",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -80192,7 +80900,7 @@
      "prob": 0.874,
      "prob_raw": 0.8877,
      "cal_shift": -0.1308,
-     "price": -550.0,
+     "price": -575.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -80208,7 +80916,7 @@
       "Script: WSH project for 32.3 shots on goal against VAN",
       "Hit in 88.8% of 20,000 simulated games",
       "Calibrated from graded legs: 88.8% raw reads 87.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ VAN",
      "game_id": 2026020485
@@ -80387,7 +81095,7 @@
    "chance": 0.29317,
    "miss": 0.70683,
    "fair_price": 241,
-   "book_price": 180,
+   "book_price": 178,
    "games": [
     "NJD @ NYR",
     "WSH @ VAN",
@@ -80406,7 +81114,7 @@
    "lift": 1.0,
    "how_chosen": "the 3 games whose best 3-leg combination has the highest counted chance",
    "id": "2026-12-07-multi3",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -80463,7 +81171,7 @@
      "prob": 0.7289,
      "prob_raw": 0.7133,
      "cal_shift": 0.0781,
-     "price": -270.0,
+     "price": -265.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -80478,7 +81186,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 1, 2, 1, 1, 1, 2, 0, 2)",
       "Hit in 71.3% of 20,000 simulated games",
       "Calibrated from graded legs: 71.3% raw reads 72.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -80553,7 +81261,7 @@
    "chance": 0.21891,
    "miss": 0.78109,
    "fair_price": 357,
-   "book_price": 380,
+   "book_price": 382,
    "games": [
     "NJD @ NYR",
     "CBJ @ TBL",
@@ -80574,7 +81282,7 @@
    "lift": 1.0,
    "how_chosen": "the 4 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "id": "2026-12-07-ptsx4",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -80642,7 +81350,7 @@
     "COL @ NYI"
    ],
    "id": "2026-12-07-sc1-8477476",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -80747,7 +81455,7 @@
     "WSH @ VAN"
    ],
    "id": "2026-12-07-sc2-8477476-8484186",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -80805,7 +81513,7 @@
      "prob": 0.3609,
      "prob_raw": 0.3274,
      "cal_shift": 0.1484,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -80821,7 +81529,7 @@
       "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 32.7% of 20,000 simulated games",
       "Calibrated from graded legs: 32.7% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -80864,7 +81572,7 @@
    "chance": 0.04461,
    "miss": 0.95539,
    "fair_price": 2142,
-   "book_price": 2190,
+   "book_price": 2233,
    "games": [
     "COL @ NYI",
     "CBJ @ TBL",
@@ -80890,7 +81598,7 @@
    ],
    "longshot": true,
    "id": "2026-12-07-sc3-8477476-8478010-8478414",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -80914,7 +81622,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -80930,7 +81638,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -81041,7 +81749,7 @@
    "chance": 0.02402,
    "miss": 0.97598,
    "fair_price": 4063,
-   "book_price": 4222,
+   "book_price": 4316,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR",
@@ -81070,7 +81778,7 @@
    ],
    "longshot": true,
    "id": "2026-12-07-sc4-8477404-8477476-8481559-8484186",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -81128,7 +81836,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -81144,7 +81852,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -81221,7 +81929,7 @@
    "chance": 0.02402,
    "miss": 0.97598,
    "fair_price": 4063,
-   "book_price": 4222,
+   "book_price": 4316,
    "games": [
     "COL @ NYI",
     "CBJ @ TBL",
@@ -81253,7 +81961,7 @@
     "The every-game anytime scorer slip is 2.4%, under the 5% a slip needs: it is shown labelled as a longshot."
    ],
    "id": "2026-12-07-scall",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-07T18:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -81277,7 +81985,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -81293,7 +82001,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -81311,7 +82019,7 @@
      "prob": 0.3609,
      "prob_raw": 0.3274,
      "cal_shift": 0.1484,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -81327,7 +82035,7 @@
       "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 32.7% of 20,000 simulated games",
       "Calibrated from graded legs: 32.7% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -81340,13 +82048,13 @@
    "markets": [
     "goals"
    ],
-   "book_price": 510,
+   "book_price": 535,
    "priced": true,
    "rungs_verified": true,
    "id": "2026-12-07-CBJ-TBL-atg",
    "game": "CBJ @ TBL",
    "game_id": 2026020483,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -81438,7 +82146,7 @@
      "prob": 0.7289,
      "prob_raw": 0.7133,
      "cal_shift": 0.0781,
-     "price": -270.0,
+     "price": -265.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -81453,7 +82161,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 1, 2, 1, 1, 1, 2, 0, 2)",
       "Hit in 71.3% of 20,000 simulated games",
       "Calibrated from graded legs: 71.3% raw reads 72.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -81471,7 +82179,7 @@
      "prob": 0.7239,
      "prob_raw": 0.7492,
      "cal_shift": -0.1308,
-     "price": -425.0,
+     "price": -450.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -81487,7 +82195,7 @@
       "Script: TBL project for 28.2 shots on goal against CBJ; when it trails after two periods it shoots +2% against its average",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 72.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -425 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -450 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -81501,13 +82209,13 @@
     "pts",
     "sog"
    ],
-   "book_price": 125,
+   "book_price": 124,
    "priced": true,
    "rungs_verified": true,
    "id": "2026-12-07-CBJ-TBL-sgp4",
    "game": "CBJ @ TBL",
    "game_id": 2026020483,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -81600,7 +82308,7 @@
    "id": "2026-12-07-NJD-NYR-atg",
    "game": "NJD @ NYR",
    "game_id": 2026020484,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -81761,7 +82469,7 @@
    "id": "2026-12-07-NJD-NYR-sgp4",
    "game": "NJD @ NYR",
    "game_id": 2026020484,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -81990,7 +82698,7 @@
    "id": "2026-12-07-NJD-NYR-sgp6",
    "game": "NJD @ NYR",
    "game_id": 2026020484,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -82288,7 +82996,7 @@
    "id": "2026-12-07-NJD-NYR-sgp8",
    "game": "NJD @ NYR",
    "game_id": 2026020484,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -82312,7 +83020,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -82328,7 +83036,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -82371,7 +83079,7 @@
    "chance": 0.413,
    "miss": 0.587,
    "fair_price": 142,
-   "book_price": 153,
+   "book_price": 159,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR"
@@ -82389,7 +83097,7 @@
    "lift": 1.0,
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 2 different players, same-game legs counted together from the simulations",
    "id": "2026-12-07-anyx2",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -82413,7 +83121,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -82429,7 +83137,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -82506,7 +83214,7 @@
    "chance": 0.36978,
    "miss": 0.63022,
    "fair_price": 170,
-   "book_price": 178,
+   "book_price": 184,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR"
@@ -82524,7 +83232,7 @@
    "lift": 1.0,
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 3 different players, same-game legs counted together from the simulations",
    "id": "2026-12-07-anyx3",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -82548,7 +83256,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -82564,7 +83272,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -82675,7 +83383,7 @@
    "chance": 0.33219,
    "miss": 0.66781,
    "fair_price": 201,
-   "book_price": 209,
+   "book_price": 216,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR"
@@ -82693,7 +83401,7 @@
    "lift": 1.0,
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 4 different players, same-game legs counted together from the simulations",
    "id": "2026-12-07-anyx4",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -82717,7 +83425,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -82733,7 +83441,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -82878,7 +83586,7 @@
    "chance": 0.29379,
    "miss": 0.70621,
    "fair_price": 240,
-   "book_price": 240,
+   "book_price": 248,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR"
@@ -82896,7 +83604,7 @@
    "lift": 1.0,
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 5 different players, same-game legs counted together from the simulations",
    "id": "2026-12-07-anyx5",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -82920,7 +83628,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -82936,7 +83644,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -83090,7 +83798,7 @@
      "prob": 0.874,
      "prob_raw": 0.8877,
      "cal_shift": -0.1308,
-     "price": -550.0,
+     "price": -575.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -83106,7 +83814,7 @@
       "Script: WSH project for 32.3 shots on goal against VAN",
       "Hit in 88.8% of 20,000 simulated games",
       "Calibrated from graded legs: 88.8% raw reads 87.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ VAN",
      "game_id": 2026020485
@@ -83115,7 +83823,7 @@
    "chance": 0.25675,
    "miss": 0.74325,
    "fair_price": 289,
-   "book_price": 302,
+   "book_price": 308,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR",
@@ -83135,7 +83843,7 @@
    "lift": 1.0,
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 6 different players, same-game legs counted together from the simulations",
    "id": "2026-12-07-anyx6",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -83253,7 +83961,7 @@
     "WSH @ VAN"
    ],
    "id": "2026-12-07-gl3",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -83379,7 +84087,7 @@
      "prob": 0.874,
      "prob_raw": 0.8877,
      "cal_shift": -0.1308,
-     "price": -550.0,
+     "price": -575.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -83395,7 +84103,7 @@
       "Script: WSH project for 32.3 shots on goal against VAN",
       "Hit in 88.8% of 20,000 simulated games",
       "Calibrated from graded legs: 88.8% raw reads 87.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ VAN",
      "game_id": 2026020485
@@ -83472,7 +84180,7 @@
    "chance": 0.47833,
    "miss": 0.52167,
    "fair_price": 109,
-   "book_price": 106,
+   "book_price": 105,
    "games": [
     "NJD @ NYR",
     "WSH @ VAN"
@@ -83489,7 +84197,7 @@
    "lift": 1.0,
    "how_chosen": "the 2 games whose best 3-leg combination has the highest counted chance",
    "id": "2026-12-07-multi2",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -83513,7 +84221,7 @@
      "prob": 0.7289,
      "prob_raw": 0.7133,
      "cal_shift": 0.0781,
-     "price": -270.0,
+     "price": -265.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -83528,7 +84236,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 1, 2, 1, 1, 1, 2, 0, 2)",
       "Hit in 71.3% of 20,000 simulated games",
       "Calibrated from graded legs: 71.3% raw reads 72.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -83546,7 +84254,7 @@
      "prob": 0.6873,
      "prob_raw": 0.6703,
      "cal_shift": 0.0781,
-     "price": -205.0,
+     "price": -200.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -83561,7 +84269,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 1, 1, 0, 2)",
       "Hit in 67.0% of 20,000 simulated games",
       "Calibrated from graded legs: 67.0% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -200 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -83570,7 +84278,7 @@
    "chance": 0.5561,
    "miss": 0.4439,
    "fair_price": -125,
-   "book_price": 104,
+   "book_price": 107,
    "games": [
     "CBJ @ TBL"
    ],
@@ -83585,7 +84293,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 2 different players, same-game legs counted together from the simulations",
    "id": "2026-12-07-pax2",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -83609,7 +84317,7 @@
      "prob": 0.7289,
      "prob_raw": 0.7133,
      "cal_shift": 0.0781,
-     "price": -270.0,
+     "price": -265.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -83624,7 +84332,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 1, 2, 1, 1, 1, 2, 0, 2)",
       "Hit in 71.3% of 20,000 simulated games",
       "Calibrated from graded legs: 71.3% raw reads 72.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -83642,7 +84350,7 @@
      "prob": 0.6873,
      "prob_raw": 0.6703,
      "cal_shift": 0.0781,
-     "price": -205.0,
+     "price": -200.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -83657,7 +84365,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 1, 1, 0, 2)",
       "Hit in 67.0% of 20,000 simulated games",
       "Calibrated from graded legs: 67.0% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -200 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -83699,7 +84407,7 @@
    "chance": 0.41076,
    "miss": 0.58924,
    "fair_price": 143,
-   "book_price": 168,
+   "book_price": 171,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR"
@@ -83716,7 +84424,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 3 different players, same-game legs counted together from the simulations",
    "id": "2026-12-07-pax3",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -83740,7 +84448,7 @@
      "prob": 0.7289,
      "prob_raw": 0.7133,
      "cal_shift": 0.0781,
-     "price": -270.0,
+     "price": -265.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -83755,7 +84463,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 1, 2, 1, 1, 1, 2, 0, 2)",
       "Hit in 71.3% of 20,000 simulated games",
       "Calibrated from graded legs: 71.3% raw reads 72.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -83773,7 +84481,7 @@
      "prob": 0.6873,
      "prob_raw": 0.6703,
      "cal_shift": 0.0781,
-     "price": -205.0,
+     "price": -200.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -83788,7 +84496,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 1, 1, 0, 2)",
       "Hit in 67.0% of 20,000 simulated games",
       "Calibrated from graded legs: 67.0% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -200 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -83863,7 +84571,7 @@
    "chance": 0.27254,
    "miss": 0.72746,
    "fair_price": 267,
-   "book_price": 359,
+   "book_price": 365,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR",
@@ -83882,7 +84590,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 4 different players, same-game legs counted together from the simulations",
    "id": "2026-12-07-pax4",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -83906,7 +84614,7 @@
      "prob": 0.7289,
      "prob_raw": 0.7133,
      "cal_shift": 0.0781,
-     "price": -270.0,
+     "price": -265.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -83921,7 +84629,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 1, 2, 1, 1, 1, 2, 0, 2)",
       "Hit in 71.3% of 20,000 simulated games",
       "Calibrated from graded legs: 71.3% raw reads 72.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -83939,7 +84647,7 @@
      "prob": 0.6873,
      "prob_raw": 0.6703,
      "cal_shift": 0.0781,
-     "price": -205.0,
+     "price": -200.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -83954,7 +84662,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 1, 1, 0, 2)",
       "Hit in 67.0% of 20,000 simulated games",
       "Calibrated from graded legs: 67.0% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -200 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84062,7 +84770,7 @@
    "chance": 0.18985,
    "miss": 0.81015,
    "fair_price": 427,
-   "book_price": 634,
+   "book_price": 644,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR"
@@ -84079,7 +84787,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 5 different players, same-game legs counted together from the simulations",
    "id": "2026-12-07-pax5",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -84103,7 +84811,7 @@
      "prob": 0.7289,
      "prob_raw": 0.7133,
      "cal_shift": 0.0781,
-     "price": -270.0,
+     "price": -265.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -84118,7 +84826,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 1, 2, 1, 1, 1, 2, 0, 2)",
       "Hit in 71.3% of 20,000 simulated games",
       "Calibrated from graded legs: 71.3% raw reads 72.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84136,7 +84844,7 @@
      "prob": 0.6873,
      "prob_raw": 0.6703,
      "cal_shift": 0.0781,
-     "price": -205.0,
+     "price": -200.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -84151,7 +84859,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 1, 1, 0, 2)",
       "Hit in 67.0% of 20,000 simulated games",
       "Calibrated from graded legs: 67.0% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -200 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84292,7 +85000,7 @@
    "chance": 0.12597,
    "miss": 0.87403,
    "fair_price": 694,
-   "book_price": 1158,
+   "book_price": 1175,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR",
@@ -84311,7 +85019,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 6 different players, same-game legs counted together from the simulations",
    "id": "2026-12-07-pax6",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -84335,7 +85043,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -84351,7 +85059,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84369,7 +85077,7 @@
      "prob": 0.6873,
      "prob_raw": 0.6703,
      "cal_shift": 0.0781,
-     "price": -205.0,
+     "price": -200.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -84384,7 +85092,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 1, 1, 0, 2)",
       "Hit in 67.0% of 20,000 simulated games",
       "Calibrated from graded legs: 67.0% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -200 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84393,7 +85101,7 @@
    "chance": 0.35925,
    "miss": 0.64075,
    "fair_price": 178,
-   "book_price": 242,
+   "book_price": 253,
    "games": [
     "CBJ @ TBL"
    ],
@@ -84409,7 +85117,7 @@
    "lift": 1.0,
    "how_chosen": "the highest-chance 2 different players from anytime goal scorer, 1+ point and 1+ assist legs, at least 2 of the three kinds on the slip; same-game legs counted together from the simulations",
    "id": "2026-12-07-pgax2",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -84433,7 +85141,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -84449,7 +85157,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84467,7 +85175,7 @@
      "prob": 0.6873,
      "prob_raw": 0.6703,
      "cal_shift": 0.0781,
-     "price": -205.0,
+     "price": -200.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -84482,7 +85190,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 1, 1, 0, 2)",
       "Hit in 67.0% of 20,000 simulated games",
       "Calibrated from graded legs: 67.0% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -200 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84524,7 +85232,7 @@
    "chance": 0.26536,
    "miss": 0.73464,
    "fair_price": 277,
-   "book_price": 349,
+   "book_price": 363,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR"
@@ -84542,7 +85250,7 @@
    "lift": 1.0,
    "how_chosen": "the highest-chance 3 different players from anytime goal scorer, 1+ point and 1+ assist legs, at least 2 of the three kinds on the slip; same-game legs counted together from the simulations",
    "id": "2026-12-07-pgax3",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -84566,7 +85274,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -84582,7 +85290,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84600,7 +85308,7 @@
      "prob": 0.6873,
      "prob_raw": 0.6703,
      "cal_shift": 0.0781,
-     "price": -205.0,
+     "price": -200.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -84615,7 +85323,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 1, 1, 0, 2)",
       "Hit in 67.0% of 20,000 simulated games",
       "Calibrated from graded legs: 67.0% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -200 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84690,7 +85398,7 @@
    "chance": 0.17607,
    "miss": 0.82393,
    "fair_price": 468,
-   "book_price": 670,
+   "book_price": 693,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR",
@@ -84710,7 +85418,7 @@
    "lift": 1.0,
    "how_chosen": "the highest-chance 4 different players from anytime goal scorer, 1+ point and 1+ assist legs, at least 2 of the three kinds on the slip; same-game legs counted together from the simulations",
    "id": "2026-12-07-pgax4",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -84734,7 +85442,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -84750,7 +85458,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84768,7 +85476,7 @@
      "prob": 0.6873,
      "prob_raw": 0.6703,
      "cal_shift": 0.0781,
-     "price": -205.0,
+     "price": -200.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -84783,7 +85491,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 1, 1, 0, 2)",
       "Hit in 67.0% of 20,000 simulated games",
       "Calibrated from graded legs: 67.0% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -205 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -200 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -84891,7 +85599,7 @@
    "chance": 0.12265,
    "miss": 0.87735,
    "fair_price": 715,
-   "book_price": 1131,
+   "book_price": 1169,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR"
@@ -84909,7 +85617,7 @@
    "lift": 1.0,
    "how_chosen": "the highest-chance 5 different players from anytime goal scorer, 1+ point and 1+ assist legs, at least 2 of the three kinds on the slip; same-game legs counted together from the simulations",
    "id": "2026-12-07-pgax5",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -84972,7 +85680,7 @@
    "lift": 1.0,
    "how_chosen": "the 1 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "id": "2026-12-07-ptsx1",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85029,7 +85737,7 @@
      "prob": 0.7289,
      "prob_raw": 0.7133,
      "cal_shift": 0.0781,
-     "price": -270.0,
+     "price": -265.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -85044,7 +85752,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 1, 2, 1, 1, 1, 2, 0, 2)",
       "Hit in 71.3% of 20,000 simulated games",
       "Calibrated from graded legs: 71.3% raw reads 72.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -85053,7 +85761,7 @@
    "chance": 0.53844,
    "miss": 0.46156,
    "fair_price": -117,
-   "book_price": -125,
+   "book_price": -124,
    "games": [
     "NJD @ NYR",
     "CBJ @ TBL"
@@ -85070,7 +85778,7 @@
    "lift": 1.0,
    "how_chosen": "the 2 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "id": "2026-12-07-ptsx2",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85127,7 +85835,7 @@
      "prob": 0.7289,
      "prob_raw": 0.7133,
      "cal_shift": 0.0781,
-     "price": -270.0,
+     "price": -265.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -85142,7 +85850,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 1, 2, 1, 1, 1, 2, 0, 2)",
       "Hit in 71.3% of 20,000 simulated games",
       "Calibrated from graded legs: 71.3% raw reads 72.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -265 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -85184,7 +85892,7 @@
    "chance": 0.35725,
    "miss": 0.64275,
    "fair_price": 180,
-   "book_price": 208,
+   "book_price": 210,
    "games": [
     "NJD @ NYR",
     "CBJ @ TBL",
@@ -85203,7 +85911,7 @@
    "lift": 1.0,
    "how_chosen": "the 3 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "id": "2026-12-07-ptsx3",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85271,7 +85979,7 @@
     "NJD @ NYR"
    ],
    "id": "2026-12-07-sc1-8476468",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85339,7 +86047,7 @@
     "NJD @ NYR"
    ],
    "id": "2026-12-07-sc1-8477015",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85363,7 +86071,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -85379,7 +86087,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -85388,7 +86096,7 @@
    "chance": 0.46055,
    "miss": 0.53945,
    "fair_price": 117,
-   "book_price": 130,
+   "book_price": 135,
    "games": [
     "CBJ @ TBL"
    ],
@@ -85407,7 +86115,7 @@
     "CBJ @ TBL"
    ],
    "id": "2026-12-07-sc1-8477404",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85431,7 +86139,7 @@
      "prob": 0.3609,
      "prob_raw": 0.3274,
      "cal_shift": 0.1484,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -85447,7 +86155,7 @@
       "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 32.7% of 20,000 simulated games",
       "Calibrated from graded legs: 32.7% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -85456,7 +86164,7 @@
    "chance": 0.3609,
    "miss": 0.6391,
    "fair_price": 177,
-   "book_price": 165,
+   "book_price": 170,
    "games": [
     "CBJ @ TBL"
    ],
@@ -85475,7 +86183,7 @@
     "CBJ @ TBL"
    ],
    "id": "2026-12-07-sc1-8478010",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85543,7 +86251,7 @@
     "NJD @ NYR"
    ],
    "id": "2026-12-07-sc1-8478414",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85611,7 +86319,7 @@
     "NJD @ NYR"
    ],
    "id": "2026-12-07-sc1-8481559",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85716,7 +86424,7 @@
     "WSH @ VAN"
    ],
    "id": "2026-12-07-sc2-8476880-8477015",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85740,7 +86448,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -85756,7 +86464,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -85799,7 +86507,7 @@
    "chance": 0.18229,
    "miss": 0.81771,
    "fair_price": 449,
-   "book_price": 452,
+   "book_price": 464,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR"
@@ -85821,7 +86529,7 @@
     "NJD @ NYR"
    ],
    "id": "2026-12-07-sc2-8477404-8481559",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -85845,7 +86553,7 @@
      "prob": 0.3609,
      "prob_raw": 0.3274,
      "cal_shift": 0.1484,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -85861,7 +86569,7 @@
       "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 32.7% of 20,000 simulated games",
       "Calibrated from graded legs: 32.7% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -85904,7 +86612,7 @@
    "chance": 0.12305,
    "miss": 0.87695,
    "fair_price": 713,
-   "book_price": 748,
+   "book_price": 764,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR"
@@ -85926,7 +86634,7 @@
     "NJD @ NYR"
    ],
    "id": "2026-12-07-sc2-8478010-8478414",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -86066,7 +86774,7 @@
    ],
    "longshot": true,
    "id": "2026-12-07-sc3-8476432-8476880-8477015",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -86090,7 +86798,7 @@
      "prob": 0.4606,
      "prob_raw": 0.4239,
      "cal_shift": 0.1484,
-     "price": 130.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -86106,7 +86814,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 2, 0, 0, 0, 2, 0, 1)",
       "Hit in 42.4% of 20,000 simulated games",
       "Calibrated from graded legs: 42.4% raw reads 46.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -86183,7 +86891,7 @@
    "chance": 0.06626,
    "miss": 0.93374,
    "fair_price": 1409,
-   "book_price": 1501,
+   "book_price": 1536,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR",
@@ -86208,7 +86916,7 @@
     "WSH @ VAN"
    ],
    "id": "2026-12-07-sc3-8477404-8481559-8484186",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -86232,7 +86940,7 @@
      "prob": 0.3609,
      "prob_raw": 0.3274,
      "cal_shift": 0.1484,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -86248,7 +86956,7 @@
       "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 32.7% of 20,000 simulated games",
       "Calibrated from graded legs: 32.7% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "CBJ @ TBL",
      "game_id": 2026020483
@@ -86359,7 +87067,7 @@
    "chance": 0.01364,
    "miss": 0.98636,
    "fair_price": 7232,
-   "book_price": 8564,
+   "book_price": 8728,
    "games": [
     "CBJ @ TBL",
     "NJD @ NYR",
@@ -86385,7 +87093,7 @@
    ],
    "longshot": true,
    "id": "2026-12-07-sc4-8476880-8477015-8478010-8478414",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T00:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -86478,7 +87186,7 @@
    "id": "2026-12-07-WSH-VAN-atg",
    "game": "WSH @ VAN",
    "game_id": 2026020485,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T02:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -86502,7 +87210,7 @@
      "prob": 0.874,
      "prob_raw": 0.8877,
      "cal_shift": -0.1308,
-     "price": -550.0,
+     "price": -575.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -86518,7 +87226,7 @@
       "Script: WSH project for 32.3 shots on goal against VAN",
       "Hit in 88.8% of 20,000 simulated games",
       "Calibrated from graded legs: 88.8% raw reads 87.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ VAN",
      "game_id": 2026020485
@@ -86633,13 +87341,13 @@
    "markets": [
     "sog"
    ],
-   "book_price": -138,
+   "book_price": -140,
    "priced": true,
    "rungs_verified": true,
    "id": "2026-12-07-WSH-VAN-sgp4",
    "game": "WSH @ VAN",
    "game_id": 2026020485,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T02:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -86663,7 +87371,7 @@
      "prob": 0.874,
      "prob_raw": 0.8877,
      "cal_shift": -0.1308,
-     "price": -550.0,
+     "price": -575.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -86679,7 +87387,7 @@
       "Script: WSH project for 32.3 shots on goal against VAN",
       "Hit in 88.8% of 20,000 simulated games",
       "Calibrated from graded legs: 88.8% raw reads 87.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": "WSH @ VAN",
      "game_id": 2026020485
@@ -86862,13 +87570,13 @@
    "markets": [
     "sog"
    ],
-   "book_price": 138,
+   "book_price": 136,
    "priced": true,
    "rungs_verified": true,
    "id": "2026-12-07-WSH-VAN-sgp6",
    "game": "WSH @ VAN",
    "game_id": 2026020485,
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T02:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -86936,7 +87644,7 @@
     "WSH @ VAN"
    ],
    "id": "2026-12-07-sc1-8476432",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T02:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -87004,7 +87712,7 @@
     "WSH @ VAN"
    ],
    "id": "2026-12-07-sc1-8476880",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T02:00:00Z",
    "paper": false,
    "made_after_start": false,
@@ -87072,7 +87780,7 @@
     "WSH @ VAN"
    ],
    "id": "2026-12-07-sc1-8484186",
-   "made_at": "2026-12-07T15:11:39+00:00",
+   "made_at": "2026-12-07T15:26:26+00:00",
    "start_utc": "2026-12-08T02:00:00Z",
    "paper": false,
    "made_after_start": false,
