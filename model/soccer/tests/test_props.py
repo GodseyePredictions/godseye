@@ -53,6 +53,33 @@ def test_running_history_is_what_came_before_and_fades():
     assert r.loc[("m3", "p"), "pre_shots"] < 9                                                    # the match itself is not in its own history
 
 
+def test_current_history_does_not_move_with_the_second_a_run_starts():
+    """A slate counts its form weights back from the end of its match day. Two runs a minute apart on the same stored
+    matches must give the same history to the last bit: the simulator's draws follow from it."""
+    rows = pd.DataFrame([line("m1", "2026-01-01T15:00Z", "p", 90, shots=4, team_shots=10), line("m2", "2026-09-01T15:00Z", "p", 45, shots=1, team_shots=20),
+                         line("m3", "2026-09-08T15:00Z", "q", 90, shots=2, team_shots=9)])
+    end = "2026-09-10T00:00:00+00:00"
+    a = base.current(rows, 240.0, "2026-09-09T15:53:44+00:00", decay_to=end)
+    b = base.current(rows, 240.0, "2026-09-09T15:54:32+00:00", decay_to=end)
+    pd.testing.assert_frame_equal(a, b, check_exact=True)
+    free = [base.current(rows, 240.0, at) for at in ("2026-09-09T15:53:44+00:00", "2026-09-09T15:54:32+00:00")]
+    assert not free[0].equals(free[1])                                       # counted back from the run's clock, 48 seconds move every weight
+    days = lambda kick_off: (pd.Timestamp(end) - pd.Timestamp(kick_off)).total_seconds() / 86400.0
+    p = a.set_index("player_id").loc["p"]
+    assert p.pre_shots == pytest.approx(4 * 0.5 ** (days("2026-01-01T15:00Z") / 240.0) + 0.5 ** (days("2026-09-01T15:00Z") / 240.0), rel=1e-12)
+    assert (a[[c for c in a.columns if c.startswith("pre_")]].to_numpy() >= 0).all() and p.pre_matches < 2          # no weight above one
+    # what is counted still follows the run's clock: a match that kicks off after the run started is not in it
+    early = base.current(rows, 240.0, "2026-09-08T14:00:00+00:00", decay_to=end)
+    assert "q" not in set(early.player_id) and "q" in set(a.player_id)
+    assert early.set_index("player_id").loc["p"].pre_shots == p.pre_shots    # and the earlier run weighs what it does count the same
+
+
+def test_a_slates_form_clock_is_the_end_of_its_match_day():
+    from soccer import slate
+    assert slate.form_clock("2026-12-08") == "2026-12-09T00:00:00+00:00"
+    assert pd.Timestamp(slate.form_clock("2026-12-31")) == pd.Timestamp("2027-01-01", tz="UTC")
+
+
 def test_share_is_shrunk_toward_the_position(cfg):
     pre = pd.DataFrame({"group": ["F", "F", "D"], "pre_shots": [0.0, 60.0, 0.0], "pre_team_shots": [0.0, 200.0, 0.0]})
     prior = {"F": 0.19, "D": 0.05}
