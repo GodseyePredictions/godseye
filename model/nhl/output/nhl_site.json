@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "made_at": "2026-12-08T22:18:53+00:00",
+ "made_at": "2026-12-08T23:26:54+00:00",
  "status": "early card: issued before goalies and lines were confirmed; each game is re-issued once they are",
  "preview": false,
  "early": true,
@@ -22,8 +22,8 @@
    "notes": [
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip",
     "no 4-leg slip: the most likely 4 that fits the slip rules is 24.1%, under the 25% joint floor",
-    "no 6-leg slip: the 7 floor rungs (4 sog, 3 goals) make no 6 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
-    "no 8-leg slip: only 7 floor rungs at a listed price (4 sog, 3 goals)"
+    "no 6-leg slip: the 9 floor rungs (6 sog, 3 goals) make no 6 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
+    "no 8-leg slip: the 9 floor rungs (6 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
    ],
    "prop_prices": true,
    "goalies": {
@@ -409,7 +409,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.126,
      "miss": 0.874,
-     "book_price": 593,
+     "book_price": 596,
      "lift": 1.021,
      "priced": true,
      "rungs_verified": true,
@@ -422,7 +422,7 @@
        "market": "goals",
        "team": "MTL",
        "prob": 0.37,
-       "price": 135.0,
+       "price": 140.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -436,7 +436,7 @@
         "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
         "Hit in 33.2% of 20,000 simulated games",
         "Calibrated from graded legs: 33.2% raw reads 37.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
        ],
        "game": "VGK @ MTL"
       },
@@ -445,7 +445,7 @@
        "market": "goals",
        "team": "MTL",
        "prob": 0.3336,
-       "price": 195.0,
+       "price": 190.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -459,14 +459,14 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 1, 1, 0, 0, 1, 0, 0, 0, 0, 1)",
         "Hit in 29.8% of 20,000 simulated games",
         "Calibrated from graded legs: 29.8% raw reads 33.4% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
        ],
        "game": "VGK @ MTL"
       }
      ]
     }
    ],
-   "removed_count": 482,
+   "removed_count": 474,
    "projections": [
     {
      "player": "Lane Hutson",
@@ -1165,14 +1165,36 @@
    "game_lines": [
     {
      "book": "fanduel",
+     "market": "total",
+     "side": "under",
+     "line": 6.5,
+     "price": -105.0,
+     "model_prob": 0.529,
+     "implied_prob": 0.4892,
+     "edge": 0.0398,
+     "tier": "lean"
+    },
+    {
+     "book": "draftkings",
+     "market": "total",
+     "side": "under",
+     "line": 6.5,
+     "price": -108.0,
+     "model_prob": 0.529,
+     "implied_prob": 0.4957,
+     "edge": 0.0333,
+     "tier": "lean"
+    },
+    {
+     "book": "fanduel",
      "market": "ml",
      "side": "ANA",
      "line": 0.0,
-     "price": 160.0,
+     "price": 162.0,
      "model_prob": 0.388,
-     "implied_prob": 0.3682,
-     "edge": 0.0198,
-     "tier": null
+     "implied_prob": 0.3656,
+     "edge": 0.0224,
+     "tier": "lean"
     },
     {
      "book": "draftkings",
@@ -1183,28 +1205,6 @@
      "model_prob": 0.388,
      "implied_prob": 0.3691,
      "edge": 0.0189,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "under",
-     "line": 6.5,
-     "price": -115.0,
-     "model_prob": 0.529,
-     "implied_prob": 0.5108,
-     "edge": 0.0182,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "total",
-     "side": "under",
-     "line": 6.5,
-     "price": -115.0,
-     "model_prob": 0.529,
-     "implied_prob": 0.5108,
-     "edge": 0.0182,
      "tier": null
     },
     {
@@ -1223,10 +1223,10 @@
      "market": "spread",
      "side": "ANA",
      "line": 1.5,
-     "price": -154.0,
+     "price": -158.0,
      "model_prob": 0.5899,
-     "implied_prob": 0.5781,
-     "edge": 0.0118,
+     "implied_prob": 0.5827,
+     "edge": 0.0072,
      "tier": null
     },
     {
@@ -1267,32 +1267,10 @@
      "market": "spread",
      "side": "OTT",
      "line": -1.5,
-     "price": 126.0,
+     "price": 128.0,
      "model_prob": 0.4101,
-     "implied_prob": 0.4219,
-     "edge": -0.0118,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "over",
-     "line": 6.5,
-     "price": -105.0,
-     "model_prob": 0.471,
-     "implied_prob": 0.4892,
-     "edge": -0.0182,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "total",
-     "side": "over",
-     "line": 6.5,
-     "price": -105.0,
-     "model_prob": 0.471,
-     "implied_prob": 0.4892,
-     "edge": -0.0182,
+     "implied_prob": 0.4173,
+     "edge": -0.0072,
      "tier": null
     },
     {
@@ -1308,17 +1286,6 @@
     },
     {
      "book": "fanduel",
-     "market": "ml",
-     "side": "OTT",
-     "line": 0.0,
-     "price": -194.0,
-     "model_prob": 0.612,
-     "implied_prob": 0.6318,
-     "edge": -0.0198,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
      "market": "ml3",
      "side": "OTT",
      "line": 0.0,
@@ -1326,6 +1293,39 @@
      "model_prob": 0.498,
      "implied_prob": 0.5183,
      "edge": -0.0202,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "OTT",
+     "line": 0.0,
+     "price": -196.0,
+     "model_prob": 0.612,
+     "implied_prob": 0.6344,
+     "edge": -0.0224,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "total",
+     "side": "over",
+     "line": 6.5,
+     "price": -112.0,
+     "model_prob": 0.471,
+     "implied_prob": 0.5043,
+     "edge": -0.0333,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "over",
+     "line": 6.5,
+     "price": -115.0,
+     "model_prob": 0.471,
+     "implied_prob": 0.5108,
+     "edge": -0.0398,
      "tier": null
     }
    ],
@@ -1345,7 +1345,7 @@
     "side": "OTT",
     "p": 0.612,
     "p_raw": 0.612,
-    "price": -194.0,
+    "price": -196.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -1357,7 +1357,7 @@
     "line": 0.0,
     "prob": 0.612,
     "prob_raw": 0.612,
-    "price": -194.0,
+    "price": -196.0,
     "book": "fanduel",
     "bar": 0.7,
     "clears": false,
@@ -1370,7 +1370,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.1251,
      "miss": 0.8749,
-     "book_price": 652,
+     "book_price": 625,
      "lift": 0.995,
      "priced": true,
      "rungs_verified": true,
@@ -1383,7 +1383,7 @@
        "market": "goals",
        "team": "OTT",
        "prob": 0.3598,
-       "price": 195.0,
+       "price": 190.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -1397,7 +1397,7 @@
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)",
         "Hit in 32.3% of 20,000 simulated games",
         "Calibrated from graded legs: 32.3% raw reads 36.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
        ],
        "game": "ANA @ OTT"
       },
@@ -1406,7 +1406,7 @@
        "market": "goals",
        "team": "OTT",
        "prob": 0.3493,
-       "price": 155.0,
+       "price": 150.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -1420,14 +1420,14 @@
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 2, 0, 0, 2, 0)",
         "Hit in 31.3% of 20,000 simulated games",
         "Calibrated from graded legs: 31.3% raw reads 34.9% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
        ],
        "game": "ANA @ OTT"
       }
      ]
     }
    ],
-   "removed_count": 513,
+   "removed_count": 501,
    "projections": [
     {
      "player": "Jackson LaCombe",
@@ -2203,10 +2203,10 @@
      "market": "spread",
      "side": "BOS",
      "line": 1.5,
-     "price": -220.0,
+     "price": -215.0,
      "model_prob": 0.7056,
-     "implied_prob": 0.6549,
-     "edge": 0.0507,
+     "implied_prob": 0.6499,
+     "edge": 0.0556,
      "tier": "play"
     },
     {
@@ -2219,17 +2219,6 @@
      "implied_prob": 0.6575,
      "edge": 0.0481,
      "tier": "play"
-    },
-    {
-     "book": "fanduel",
-     "market": "total",
-     "side": "under",
-     "line": 6.5,
-     "price": -134.0,
-     "model_prob": 0.5566,
-     "implied_prob": 0.546,
-     "edge": 0.0107,
-     "tier": null
     },
     {
      "book": "fanduel",
@@ -2254,6 +2243,28 @@
      "tier": null
     },
     {
+     "book": "fanduel",
+     "market": "total",
+     "side": "under",
+     "line": 6.5,
+     "price": -140.0,
+     "model_prob": 0.5566,
+     "implied_prob": 0.5552,
+     "edge": 0.0014,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "over",
+     "line": 6.5,
+     "price": 114.0,
+     "model_prob": 0.4434,
+     "implied_prob": 0.4448,
+     "edge": -0.0014,
+     "tier": null
+    },
+    {
      "book": "draftkings",
      "market": "total",
      "side": "over",
@@ -2262,17 +2273,6 @@
      "model_prob": 0.4434,
      "implied_prob": 0.4486,
      "edge": -0.0052,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "total",
-     "side": "over",
-     "line": 6.5,
-     "price": 110.0,
-     "model_prob": 0.4434,
-     "implied_prob": 0.454,
-     "edge": -0.0107,
      "tier": null
     },
     {
@@ -2291,10 +2291,10 @@
      "market": "spread",
      "side": "FLA",
      "line": -1.5,
-     "price": 176.0,
+     "price": 172.0,
      "model_prob": 0.2944,
-     "implied_prob": 0.3451,
-     "edge": -0.0507,
+     "implied_prob": 0.3501,
+     "edge": -0.0556,
      "tier": null
     },
     {
@@ -2359,7 +2359,7 @@
     "line": 1.5,
     "prob": 0.6876,
     "prob_raw": 0.7056,
-    "price": -220.0,
+    "price": -215.0,
     "book": "fanduel",
     "bar": 0.8,
     "clears": false,
@@ -2634,7 +2634,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.1202,
      "miss": 0.8798,
-     "book_price": 682,
+     "book_price": 629,
      "lift": 0.971,
      "priced": true,
      "rungs_verified": true,
@@ -2647,7 +2647,7 @@
        "market": "goals",
        "team": "FLA",
        "prob": 0.357,
-       "price": 195.0,
+       "price": 175.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -2661,7 +2661,7 @@
         "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 0, 0, 0, 0, 1)",
         "Hit in 32.0% of 20,000 simulated games",
         "Calibrated from graded legs: 32.0% raw reads 35.7% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
        ],
        "game": "BOS @ FLA"
       },
@@ -3246,11 +3246,10 @@
    "early": true,
    "made_after_start": false,
    "notes": [
-    "CAR lines are stale: legs that depend on it are re-run once it is confirmed",
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip",
-    "no 4-leg slip: the most likely 4 that fits the slip rules is 17.0%, under the 25% joint floor",
-    "no 6-leg slip: the 6 floor rungs (3 sog, 3 goals) make no 6 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
-    "no 8-leg slip: only 6 floor rungs at a listed price (3 sog, 3 goals)"
+    "no 4-leg slip: the most likely 4 that fits the slip rules is 24.9%, under the 25% joint floor",
+    "no 6-leg slip: the 12 floor rungs (10 sog, 2 goals) make no 6 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
+    "no 8-leg slip: the 12 floor rungs (10 sog, 2 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
    ],
    "prop_prices": true,
    "goalies": {
@@ -3266,7 +3265,7 @@
     }
    },
    "lines_ok": {
-    "CAR": false,
+    "CAR": true,
     "NYR": true
    },
    "referees": [
@@ -3276,23 +3275,23 @@
    "sim": {
     "home": "CAR",
     "away": "NYR",
-    "home_goals": 4.342,
-    "away_goals": 2.375,
-    "total": 6.718,
-    "home_win": 0.783,
-    "overtime": 0.1644,
-    "shootout": 0.0539,
-    "home_sog": 35.7,
-    "away_sog": 22.49,
-    "empty_net_goals": 0.314,
-    "blowout_prob": 0.2873,
+    "home_goals": 4.316,
+    "away_goals": 2.387,
+    "total": 6.703,
+    "home_win": 0.7781,
+    "overtime": 0.1695,
+    "shootout": 0.0558,
+    "home_sog": 35.74,
+    "away_sog": 22.47,
+    "empty_net_goals": 0.316,
+    "blowout_prob": 0.289,
     "favourite": "CAR",
-    "favourite_blowout_prob": 0.2645,
+    "favourite_blowout_prob": 0.2647,
     "blowout_flag": true
    },
    "expected": {
     "CAR": {
-     "goals": 4.157,
+     "goals": 4.123,
      "sog": 36.5,
      "pp_min": 5.51,
      "steps": [
@@ -3323,6 +3322,10 @@
       {
        "what": "opponent on a back-to-back",
        "factor": 1.03
+      },
+      {
+       "what": "out: Jesperi Kotkaniemi",
+       "factor": 0.9916
       }
      ]
     },
@@ -3369,54 +3372,54 @@
    "fair": {
     "moneyline": {
      "CAR": {
-      "prob": 0.783,
-      "fair_price": -361
+      "prob": 0.7781,
+      "fair_price": -351
      },
      "NYR": {
-      "prob": 0.217,
-      "fair_price": 361
+      "prob": 0.222,
+      "fair_price": 351
      }
     },
     "puck_line": {
      "CAR -1.5": {
-      "prob": 0.5998,
-      "fair_price": -150
+      "prob": 0.5968,
+      "fair_price": -148
      },
      "NYR +1.5": {
-      "prob": 0.4002,
-      "fair_price": 150
+      "prob": 0.4032,
+      "fair_price": 148
      },
      "NYR -1.5": {
-      "prob": 0.1031,
-      "fair_price": 870
+      "prob": 0.1067,
+      "fair_price": 837
      },
      "CAR +1.5": {
-      "prob": 0.897,
-      "fair_price": -870
+      "prob": 0.8933,
+      "fair_price": -837
      }
     },
     "totals": {
      "over 5.5": {
-      "prob": 0.6396,
-      "fair_price": -177
+      "prob": 0.6399,
+      "fair_price": -178
      },
      "over 6.5": {
-      "prob": 0.5299,
-      "fair_price": -113
+      "prob": 0.5292,
+      "fair_price": -112
      }
     },
     "regulation": {
      "CAR": {
-      "prob": 0.6917,
-      "fair_price": -224
+      "prob": 0.6838,
+      "fair_price": -216
      },
      "draw": {
-      "prob": 0.1644,
-      "fair_price": 508
+      "prob": 0.1695,
+      "fair_price": 490
      },
      "NYR": {
-      "prob": 0.1439,
-      "fair_price": 595
+      "prob": 0.1467,
+      "fair_price": 582
      }
     }
    },
@@ -3426,10 +3429,10 @@
      "market": "total",
      "side": "over",
      "line": 6.5,
-     "price": 100.0,
-     "model_prob": 0.5299,
-     "implied_prob": 0.4764,
-     "edge": 0.0535,
+     "price": 102.0,
+     "model_prob": 0.5292,
+     "implied_prob": 0.4721,
+     "edge": 0.0572,
      "tier": "play"
     },
     {
@@ -3438,9 +3441,9 @@
      "side": "over",
      "line": 6.5,
      "price": -105.0,
-     "model_prob": 0.5299,
+     "model_prob": 0.5292,
      "implied_prob": 0.4892,
-     "edge": 0.0407,
+     "edge": 0.0401,
      "tier": "play"
     },
     {
@@ -3448,10 +3451,10 @@
      "market": "spread",
      "side": "CAR",
      "line": -1.5,
-     "price": -144.0,
-     "model_prob": 0.5998,
-     "implied_prob": 0.5627,
-     "edge": 0.0371,
+     "price": -150.0,
+     "model_prob": 0.5968,
+     "implied_prob": 0.5712,
+     "edge": 0.0257,
      "tier": "lean"
     },
     {
@@ -3459,21 +3462,10 @@
      "market": "spread",
      "side": "CAR",
      "line": -1.5,
-     "price": -148.0,
-     "model_prob": 0.5998,
-     "implied_prob": 0.5721,
-     "edge": 0.0277,
-     "tier": "lean"
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "CAR",
-     "line": 0.0,
-     "price": -410.0,
-     "model_prob": 0.783,
-     "implied_prob": 0.7694,
-     "edge": 0.0136,
+     "price": -155.0,
+     "model_prob": 0.5968,
+     "implied_prob": 0.583,
+     "edge": 0.0139,
      "tier": null
     },
     {
@@ -3481,10 +3473,43 @@
      "market": "ml3",
      "side": "CAR",
      "line": 0.0,
-     "price": -270.0,
-     "model_prob": 0.6917,
-     "implied_prob": 0.679,
-     "edge": 0.0127,
+     "price": -260.0,
+     "model_prob": 0.6838,
+     "implied_prob": 0.6724,
+     "edge": 0.0114,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "NYR",
+     "line": 0.0,
+     "price": 350.0,
+     "model_prob": 0.222,
+     "implied_prob": 0.2133,
+     "edge": 0.0087,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "CAR",
+     "line": 0.0,
+     "price": -420.0,
+     "model_prob": 0.7781,
+     "implied_prob": 0.7764,
+     "edge": 0.0016,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "NYR",
+     "line": 0.0,
+     "price": 330.0,
+     "model_prob": 0.222,
+     "implied_prob": 0.2236,
+     "edge": -0.0016,
      "tier": null
     },
     {
@@ -3492,43 +3517,10 @@
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 470.0,
-     "model_prob": 0.1644,
-     "implied_prob": 0.1633,
-     "edge": 0.0011,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "CAR",
-     "line": 0.0,
-     "price": -440.0,
-     "model_prob": 0.783,
-     "implied_prob": 0.7819,
-     "edge": 0.001,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "NYR",
-     "line": 0.0,
-     "price": 340.0,
-     "model_prob": 0.217,
-     "implied_prob": 0.2181,
-     "edge": -0.001,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "NYR",
-     "line": 0.0,
-     "price": 315.0,
-     "model_prob": 0.217,
-     "implied_prob": 0.2306,
-     "edge": -0.0136,
+     "price": 440.0,
+     "model_prob": 0.1695,
+     "implied_prob": 0.1724,
+     "edge": -0.0029,
      "tier": null
     },
     {
@@ -3536,10 +3528,21 @@
      "market": "ml3",
      "side": "NYR",
      "line": 0.0,
-     "price": 490.0,
-     "model_prob": 0.1439,
-     "implied_prob": 0.1577,
-     "edge": -0.0138,
+     "price": 500.0,
+     "model_prob": 0.1467,
+     "implied_prob": 0.1552,
+     "edge": -0.0085,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "CAR",
+     "line": 0.0,
+     "price": -455.0,
+     "model_prob": 0.7781,
+     "implied_prob": 0.7867,
+     "edge": -0.0087,
      "tier": null
     },
     {
@@ -3547,10 +3550,10 @@
      "market": "spread",
      "side": "NYR",
      "line": 1.5,
-     "price": 124.0,
-     "model_prob": 0.4002,
-     "implied_prob": 0.4279,
-     "edge": -0.0277,
+     "price": 130.0,
+     "model_prob": 0.4032,
+     "implied_prob": 0.417,
+     "edge": -0.0139,
      "tier": null
     },
     {
@@ -3558,10 +3561,10 @@
      "market": "spread",
      "side": "NYR",
      "line": 1.5,
-     "price": 118.0,
-     "model_prob": 0.4002,
-     "implied_prob": 0.4373,
-     "edge": -0.0371,
+     "price": 122.0,
+     "model_prob": 0.4032,
+     "implied_prob": 0.4288,
+     "edge": -0.0257,
      "tier": null
     },
     {
@@ -3570,9 +3573,9 @@
      "side": "under",
      "line": 6.5,
      "price": -115.0,
-     "model_prob": 0.4702,
+     "model_prob": 0.4708,
      "implied_prob": 0.5108,
-     "edge": -0.0407,
+     "edge": -0.0401,
      "tier": null
     },
     {
@@ -3580,30 +3583,30 @@
      "market": "total",
      "side": "under",
      "line": 6.5,
-     "price": -122.0,
-     "model_prob": 0.4702,
-     "implied_prob": 0.5236,
-     "edge": -0.0535,
+     "price": -124.0,
+     "model_prob": 0.4708,
+     "implied_prob": 0.5279,
+     "edge": -0.0572,
      "tier": null
     }
    ],
    "saves": {
     "CAR": {
      "name": "Pyotr Kochetkov",
-     "expected": 20.17,
-     "pull_prob": 0.0096
+     "expected": 20.14,
+     "pull_prob": 0.0109
     },
     "NYR": {
      "name": "Dylan Garand",
-     "expected": 30.42,
-     "pull_prob": 0.119
+     "expected": 30.49,
+     "pull_prob": 0.1197
     }
    },
    "moneyline": {
     "side": "CAR",
-    "p": 0.783,
-    "p_raw": 0.783,
-    "price": -410.0,
+    "p": 0.7781,
+    "p_raw": 0.7781,
+    "price": -420.0,
     "book": "fanduel",
     "pick": true,
     "status": "pick"
@@ -3613,23 +3616,23 @@
     "market": "ml",
     "side": "CAR",
     "line": 0.0,
-    "prob": 0.783,
-    "prob_raw": 0.783,
-    "price": -410.0,
+    "prob": 0.7781,
+    "prob_raw": 0.7781,
+    "price": -420.0,
     "book": "fanduel",
     "bar": 0.7,
     "clears": true,
-    "fair_price": -361
+    "fair_price": -351
    },
    "tickets": [
     {
      "id": "2026-12-08-NYR-CAR-atg",
      "kind": "atg",
      "title": "Anytime goal scorer",
-     "chance": 0.1216,
-     "miss": 0.8784,
-     "book_price": 1089,
-     "lift": 0.976,
+     "chance": 0.1447,
+     "miss": 0.8553,
+     "book_price": 527,
+     "lift": 0.998,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -3637,48 +3640,48 @@
      "kelly_stake": null,
      "legs": [
       {
-       "label": "Seth Jarvis anytime goal scorer",
+       "label": "Andrei Svechnikov anytime goal scorer",
        "market": "goals",
        "team": "CAR",
-       "prob": 0.4016,
-       "price": 190.0,
+       "prob": 0.3995,
+       "price": 120.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 0.45 goals in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
+        "Projected 0.45 goals in 17.0 minutes: 13.5 even strength, 3.5 power play, PP1, 0.0 penalty kill (line 1)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-        "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-        "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-        "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-        "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
-        "Hit in 36.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 36.3% raw reads 40.2% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+        "CAR expected goals 4.12 before empty net and overtime (0.96 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
+        "His share: 1.01 expected goals and 1.16 assists per 60 at even strength, 2.40 and 2.92 on the power play; on the ice for 3.6 team expected goals per 60",
+        "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 326s team PP, plus part of his surplus",
+        "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 0, 2, 0, 2, 0, 2, 1)",
+        "Hit in 36.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 36.1% raw reads 40.0% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ CAR"
       },
       {
-       "label": "Mark Jankowski anytime goal scorer",
+       "label": "Seth Jarvis anytime goal scorer",
        "market": "goals",
        "team": "CAR",
-       "prob": 0.3103,
-       "price": 310.0,
+       "prob": 0.3628,
+       "price": 185.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 0.32 goals in 13.7 minutes: 10.9 even strength, 1.3 power play, PP2, 1.5 penalty kill (line 4)",
+        "Projected 0.39 goals in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-        "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-        "His share: 1.02 expected goals and 0.72 assists per 60 at even strength, 1.68 and 3.05 on the power play; on the ice for 3.4 team expected goals per 60",
-        "Finishing 1.05 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 79s until lines are confirmed",
-        "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 2, 0)",
-        "Hit in 27.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 27.6% raw reads 31.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +310 for this rung; the price is not an input to the pick"
+        "CAR expected goals 4.12 before empty net and overtime (0.96 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
+        "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
+        "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+        "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
+        "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
+        "Hit in 32.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 32.6% raw reads 36.3% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ CAR"
       }
@@ -3688,9 +3691,9 @@
      "id": "2026-12-08-NYR-CAR-closer",
      "kind": "closer",
      "title": "Game-line closer",
-     "chance": 0.783,
-     "miss": 0.217,
-     "book_price": -410,
+     "chance": 0.7781,
+     "miss": 0.2219,
+     "book_price": -420,
      "lift": 1.0,
      "priced": true,
      "rungs_verified": true,
@@ -3702,17 +3705,17 @@
        "label": "CAR moneyline",
        "market": "ml",
        "team": "CAR",
-       "prob": 0.783,
-       "price": -410.0,
+       "prob": 0.7781,
+       "price": -420.0,
        "book": "fanduel",
        "matchup": null,
        "rung_verified": true,
        "why": [
-        "Simulated score: NYR 2.38, CAR 4.34 (total 6.72); CAR win 78%, overtime 16%",
+        "Simulated score: NYR 2.39, CAR 4.32 (total 6.70); CAR win 78%, overtime 17%",
         "NYR: 1.72 expected goals at 5v5, 0.39 on 4.5 power-play minutes; this season's goals per expected goal x1.024; facing Pyotr Kochetkov (GSAx/60 +0.24) x0.925; road x0.967; second night of a back-to-back x0.970; out: Mika Zibanejad, Eeli Tolvanen, Glenn Gawdin x0.937",
-        "CAR: 2.98 expected goals at 5v5, 0.97 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030",
-        "Hit in 78.3% of 20,000 simulated games",
-        "Listed at fanduel at -410 for this rung; the price is not an input to the pick"
+        "CAR: 2.96 expected goals at 5v5, 0.96 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030; out: Jesperi Kotkaniemi x0.992",
+        "Hit in 77.8% of 20,000 simulated games",
+        "Listed at fanduel at -420 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ CAR"
       }
@@ -3722,9 +3725,9 @@
      "id": "2026-12-08-NYR-CAR-ml",
      "kind": "ml",
      "title": "Moneyline",
-     "chance": 0.783,
-     "miss": 0.217,
-     "book_price": -410,
+     "chance": 0.7781,
+     "miss": 0.2219,
+     "book_price": -420,
      "lift": 1.0,
      "priced": true,
      "rungs_verified": true,
@@ -3736,24 +3739,24 @@
        "label": "CAR moneyline",
        "market": "ml",
        "team": "CAR",
-       "prob": 0.783,
-       "price": -410.0,
+       "prob": 0.7781,
+       "price": -420.0,
        "book": "fanduel",
        "matchup": null,
        "rung_verified": true,
        "why": [
-        "Simulated score: NYR 2.38, CAR 4.34 (total 6.72); CAR win 78%, overtime 16%",
+        "Simulated score: NYR 2.39, CAR 4.32 (total 6.70); CAR win 78%, overtime 17%",
         "NYR: 1.72 expected goals at 5v5, 0.39 on 4.5 power-play minutes; this season's goals per expected goal x1.024; facing Pyotr Kochetkov (GSAx/60 +0.24) x0.925; road x0.967; second night of a back-to-back x0.970; out: Mika Zibanejad, Eeli Tolvanen, Glenn Gawdin x0.937",
-        "CAR: 2.98 expected goals at 5v5, 0.97 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030",
-        "Hit in 78.3% of 20,000 simulated games",
-        "Listed at fanduel at -410 for this rung; the price is not an input to the pick"
+        "CAR: 2.96 expected goals at 5v5, 0.96 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030; out: Jesperi Kotkaniemi x0.992",
+        "Hit in 77.8% of 20,000 simulated games",
+        "Listed at fanduel at -420 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ CAR"
       }
      ]
     }
    ],
-   "removed_count": 562,
+   "removed_count": 538,
    "projections": [
     {
      "player": "Adam Fox",
@@ -3766,9 +3769,9 @@
      "pts": 0.62,
      "goals": 0.13,
      "ast": 0.49,
-     "hits": 0.45,
+     "hits": 0.46,
      "blk": 1.62,
-     "atg": 0.1218
+     "atg": 0.121
     },
     {
      "player": "Marcus Pettersson",
@@ -3777,13 +3780,13 @@
      "toi_min": 21.3,
      "line": "d2",
      "pp": null,
-     "sog": 0.73,
-     "pts": 0.21,
-     "goals": 0.05,
+     "sog": 0.72,
+     "pts": 0.2,
+     "goals": 0.04,
      "ast": 0.16,
      "hits": 1.31,
-     "blk": 1.9,
-     "atg": 0.0462
+     "blk": 1.88,
+     "atg": 0.0432
     },
     {
      "player": "Jaccob Slavin",
@@ -3792,13 +3795,13 @@
      "toi_min": 21.0,
      "line": "d1",
      "pp": null,
-     "sog": 1.67,
-     "pts": 0.36,
-     "goals": 0.1,
-     "ast": 0.25,
+     "sog": 1.6,
+     "pts": 0.33,
+     "goals": 0.09,
+     "ast": 0.24,
      "hits": 0.24,
-     "blk": 1.63,
-     "atg": 0.0946
+     "blk": 1.6,
+     "atg": 0.0865
     },
     {
      "player": "Vladislav Gavrikov",
@@ -3810,10 +3813,10 @@
      "sog": 1.24,
      "pts": 0.24,
      "goals": 0.07,
-     "ast": 0.17,
-     "hits": 0.84,
-     "blk": 1.42,
-     "atg": 0.0634
+     "ast": 0.18,
+     "hits": 0.85,
+     "blk": 1.41,
+     "atg": 0.0639
     },
     {
      "player": "Jalen Chatfield",
@@ -3822,13 +3825,13 @@
      "toi_min": 20.6,
      "line": "d1",
      "pp": null,
-     "sog": 1.56,
-     "pts": 0.31,
-     "goals": 0.09,
-     "ast": 0.22,
+     "sog": 1.47,
+     "pts": 0.29,
+     "goals": 0.08,
+     "ast": 0.21,
      "hits": 0.44,
      "blk": 1.13,
-     "atg": 0.0863
+     "atg": 0.0761
     },
     {
      "player": "Sean Durzi",
@@ -3838,12 +3841,12 @@
      "line": "d2",
      "pp": "pp2",
      "sog": 1.12,
-     "pts": 0.3,
+     "pts": 0.31,
      "goals": 0.06,
-     "ast": 0.24,
-     "hits": 0.84,
-     "blk": 1.63,
-     "atg": 0.0573
+     "ast": 0.25,
+     "hits": 0.86,
+     "blk": 1.65,
+     "atg": 0.0574
     },
     {
      "player": "Sean Walker",
@@ -3852,13 +3855,13 @@
      "toi_min": 20.3,
      "line": "d2",
      "pp": "pp2",
-     "sog": 2.26,
-     "pts": 0.47,
-     "goals": 0.16,
-     "ast": 0.31,
+     "sog": 2.17,
+     "pts": 0.43,
+     "goals": 0.15,
+     "ast": 0.28,
      "hits": 1.45,
      "blk": 1.57,
-     "atg": 0.1505
+     "atg": 0.1404
     },
     {
      "player": "K'Andre Miller",
@@ -3867,13 +3870,13 @@
      "toi_min": 20.1,
      "line": "d2",
      "pp": null,
-     "sog": 1.55,
-     "pts": 0.5,
-     "goals": 0.1,
-     "ast": 0.4,
-     "hits": 1.31,
-     "blk": 1.18,
-     "atg": 0.0965
+     "sog": 1.52,
+     "pts": 0.47,
+     "goals": 0.09,
+     "ast": 0.38,
+     "hits": 1.32,
+     "blk": 1.15,
+     "atg": 0.0881
     },
     {
      "player": "J.T. Miller",
@@ -3882,13 +3885,13 @@
      "toi_min": 19.9,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.01,
+     "sog": 1.99,
      "pts": 0.73,
      "goals": 0.27,
      "ast": 0.46,
      "hits": 1.55,
-     "blk": 0.54,
-     "atg": 0.238
+     "blk": 0.55,
+     "atg": 0.2362
     },
     {
      "player": "Sebastian Aho",
@@ -3897,13 +3900,13 @@
      "toi_min": 19.6,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.82,
-     "pts": 1.32,
-     "goals": 0.53,
+     "sog": 2.68,
+     "pts": 1.25,
+     "goals": 0.46,
      "ast": 0.79,
      "hits": 0.92,
      "blk": 0.35,
-     "atg": 0.4151
+     "atg": 0.3703
     },
     {
      "player": "Alexis Lafreni\u00e8re",
@@ -3912,13 +3915,13 @@
      "toi_min": 18.1,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.02,
-     "pts": 0.67,
-     "goals": 0.26,
+     "sog": 2.01,
+     "pts": 0.68,
+     "goals": 0.27,
      "ast": 0.41,
-     "hits": 1.36,
+     "hits": 1.38,
      "blk": 0.56,
-     "atg": 0.2309
+     "atg": 0.2341
     },
     {
      "player": "Tye Kartye",
@@ -3931,9 +3934,9 @@
      "pts": 0.53,
      "goals": 0.23,
      "ast": 0.3,
-     "hits": 3.2,
+     "hits": 3.21,
      "blk": 0.69,
-     "atg": 0.2054
+     "atg": 0.2057
     },
     {
      "player": "Braden Schneider",
@@ -3942,13 +3945,13 @@
      "toi_min": 18.1,
      "line": "d3",
      "pp": null,
-     "sog": 1.07,
+     "sog": 1.08,
      "pts": 0.16,
      "goals": 0.04,
-     "ast": 0.11,
+     "ast": 0.12,
      "hits": 2.53,
      "blk": 1.69,
-     "atg": 0.0411
+     "atg": 0.0424
     },
     {
      "player": "Will Cuylle",
@@ -3957,13 +3960,13 @@
      "toi_min": 17.8,
      "line": "f2",
      "pp": "pp2",
-     "sog": 1.96,
-     "pts": 0.46,
-     "goals": 0.25,
+     "sog": 1.97,
+     "pts": 0.47,
+     "goals": 0.27,
      "ast": 0.21,
-     "hits": 4.21,
+     "hits": 4.19,
      "blk": 0.73,
-     "atg": 0.222
+     "atg": 0.2331
     },
     {
      "player": "Shayne Gostisbehere",
@@ -3972,13 +3975,13 @@
      "toi_min": 17.6,
      "line": "d3",
      "pp": "pp1",
-     "sog": 1.96,
-     "pts": 0.91,
-     "goals": 0.19,
-     "ast": 0.72,
+     "sog": 1.89,
+     "pts": 0.82,
+     "goals": 0.16,
+     "ast": 0.66,
      "hits": 0.46,
-     "blk": 0.96,
-     "atg": 0.1752
+     "blk": 0.94,
+     "atg": 0.1519
     },
     {
      "player": "Jackson Blake",
@@ -3987,13 +3990,13 @@
      "toi_min": 17.4,
      "line": "f2",
      "pp": "pp1",
-     "sog": 2.71,
-     "pts": 1.18,
-     "goals": 0.49,
-     "ast": 0.69,
+     "sog": 2.6,
+     "pts": 1.04,
+     "goals": 0.42,
+     "ast": 0.62,
      "hits": 0.26,
      "blk": 0.41,
-     "atg": 0.3906
+     "atg": 0.3509
     },
     {
      "player": "Seth Jarvis",
@@ -4002,13 +4005,28 @@
      "toi_min": 17.4,
      "line": "f3",
      "pp": "pp1",
-     "sog": 2.84,
-     "pts": 1.12,
-     "goals": 0.45,
-     "ast": 0.68,
-     "hits": 1.12,
+     "sog": 2.7,
+     "pts": 1.01,
+     "goals": 0.39,
+     "ast": 0.62,
+     "hits": 1.14,
      "blk": 0.45,
-     "atg": 0.3626
+     "atg": 0.3255
+    },
+    {
+     "player": "Andrei Svechnikov",
+     "team": "CAR",
+     "pos": "F",
+     "toi_min": 17.0,
+     "line": "f1",
+     "pp": "pp1",
+     "sog": 2.81,
+     "pts": 0.97,
+     "goals": 0.45,
+     "ast": 0.53,
+     "hits": 1.93,
+     "blk": 0.23,
+     "atg": 0.3606
     },
     {
      "player": "Alexander Nikishin",
@@ -4017,13 +4035,13 @@
      "toi_min": 16.4,
      "line": "d3",
      "pp": "pp2",
-     "sog": 1.52,
-     "pts": 0.44,
-     "goals": 0.12,
-     "ast": 0.32,
-     "hits": 1.42,
-     "blk": 1.11,
-     "atg": 0.1161
+     "sog": 1.46,
+     "pts": 0.4,
+     "goals": 0.11,
+     "ast": 0.29,
+     "hits": 1.43,
+     "blk": 1.12,
+     "atg": 0.1081
     },
     {
      "player": "Logan Stankoven",
@@ -4032,13 +4050,13 @@
      "toi_min": 15.8,
      "line": "f2",
      "pp": "pp2",
-     "sog": 2.56,
-     "pts": 0.92,
-     "goals": 0.39,
-     "ast": 0.53,
+     "sog": 2.47,
+     "pts": 0.82,
+     "goals": 0.35,
+     "ast": 0.47,
      "hits": 0.71,
      "blk": 0.52,
-     "atg": 0.3296
+     "atg": 0.2984
     },
     {
      "player": "Vladimir Tarasenko",
@@ -4047,13 +4065,13 @@
      "toi_min": 15.6,
      "line": "f2",
      "pp": "pp1",
-     "sog": 1.76,
-     "pts": 0.51,
+     "sog": 1.77,
+     "pts": 0.52,
      "goals": 0.22,
-     "ast": 0.29,
-     "hits": 1.03,
+     "ast": 0.3,
+     "hits": 1.01,
      "blk": 0.49,
-     "atg": 0.199
+     "atg": 0.1969
     },
     {
      "player": "Scott Morrow",
@@ -4062,13 +4080,13 @@
      "toi_min": 15.0,
      "line": "d3",
      "pp": "pp1",
-     "sog": 1.15,
+     "sog": 1.14,
      "pts": 0.18,
-     "goals": 0.04,
-     "ast": 0.14,
-     "hits": 0.63,
+     "goals": 0.05,
+     "ast": 0.13,
+     "hits": 0.62,
      "blk": 1.02,
-     "atg": 0.0425
+     "atg": 0.0442
     },
     {
      "player": "Jordan Staal",
@@ -4077,13 +4095,13 @@
      "toi_min": 14.4,
      "line": "f3",
      "pp": null,
-     "sog": 1.53,
-     "pts": 0.59,
-     "goals": 0.25,
-     "ast": 0.34,
-     "hits": 1.95,
+     "sog": 1.45,
+     "pts": 0.54,
+     "goals": 0.22,
+     "ast": 0.31,
+     "hits": 1.96,
      "blk": 0.58,
-     "atg": 0.22
+     "atg": 0.1986
     },
     {
      "player": "Taylor Hall",
@@ -4092,13 +4110,13 @@
      "toi_min": 14.2,
      "line": "f2",
      "pp": "pp2",
-     "sog": 2.19,
-     "pts": 0.92,
-     "goals": 0.32,
-     "ast": 0.6,
+     "sog": 2.08,
+     "pts": 0.81,
+     "goals": 0.29,
+     "ast": 0.52,
      "hits": 0.72,
      "blk": 0.38,
-     "atg": 0.2735
+     "atg": 0.2501
     },
     {
      "player": "Jordan Martinook",
@@ -4107,13 +4125,13 @@
      "toi_min": 14.1,
      "line": "f3",
      "pp": null,
-     "sog": 1.66,
-     "pts": 0.59,
-     "goals": 0.25,
-     "ast": 0.34,
-     "hits": 1.33,
-     "blk": 0.68,
-     "atg": 0.22
+     "sog": 1.57,
+     "pts": 0.54,
+     "goals": 0.22,
+     "ast": 0.31,
+     "hits": 1.35,
+     "blk": 0.69,
+     "atg": 0.2006
     },
     {
      "player": "Noah Laba",
@@ -4122,13 +4140,13 @@
      "toi_min": 14.1,
      "line": "f2",
      "pp": null,
-     "sog": 1.05,
+     "sog": 1.02,
      "pts": 0.38,
      "goals": 0.14,
      "ast": 0.24,
-     "hits": 1.8,
-     "blk": 0.76,
-     "atg": 0.1351
+     "hits": 1.83,
+     "blk": 0.77,
+     "atg": 0.134
     },
     {
      "player": "Mark Jankowski",
@@ -4137,13 +4155,13 @@
      "toi_min": 13.7,
      "line": "f4",
      "pp": "pp2",
-     "sog": 1.8,
-     "pts": 0.58,
-     "goals": 0.32,
-     "ast": 0.26,
-     "hits": 0.77,
-     "blk": 0.65,
-     "atg": 0.2761
+     "sog": 1.74,
+     "pts": 0.52,
+     "goals": 0.29,
+     "ast": 0.23,
+     "hits": 0.76,
+     "blk": 0.66,
+     "atg": 0.252
     },
     {
      "player": "William Carrier",
@@ -4152,13 +4170,13 @@
      "toi_min": 13.3,
      "line": "f1",
      "pp": null,
-     "sog": 1.8,
-     "pts": 0.64,
-     "goals": 0.23,
-     "ast": 0.4,
-     "hits": 2.93,
-     "blk": 0.45,
-     "atg": 0.2105
+     "sog": 1.71,
+     "pts": 0.63,
+     "goals": 0.22,
+     "ast": 0.41,
+     "hits": 2.92,
+     "blk": 0.44,
+     "atg": 0.1955
     },
     {
      "player": "Eric Robinson",
@@ -4167,13 +4185,13 @@
      "toi_min": 11.7,
      "line": "f4",
      "pp": null,
-     "sog": 1.48,
-     "pts": 0.47,
-     "goals": 0.18,
-     "ast": 0.29,
-     "hits": 1.6,
+     "sog": 1.43,
+     "pts": 0.43,
+     "goals": 0.17,
+     "ast": 0.26,
+     "hits": 1.59,
      "blk": 0.24,
-     "atg": 0.1663
+     "atg": 0.1585
     },
     {
      "player": "Max Sasson",
@@ -4186,9 +4204,9 @@
      "pts": 0.24,
      "goals": 0.12,
      "ast": 0.12,
-     "hits": 0.59,
-     "blk": 0.75,
-     "atg": 0.1127
+     "hits": 0.6,
+     "blk": 0.74,
+     "atg": 0.1114
     },
     {
      "player": "Jaroslav Chmelar",
@@ -4198,12 +4216,12 @@
      "line": "f3",
      "pp": null,
      "sog": 0.9,
-     "pts": 0.25,
+     "pts": 0.24,
      "goals": 0.11,
-     "ast": 0.14,
-     "hits": 2.55,
-     "blk": 0.51,
-     "atg": 0.1026
+     "ast": 0.13,
+     "hits": 2.52,
+     "blk": 0.53,
+     "atg": 0.1003
     },
     {
      "player": "Taylor Raddysh",
@@ -4212,13 +4230,13 @@
      "toi_min": 9.9,
      "line": "f3",
      "pp": "pp2",
-     "sog": 0.73,
+     "sog": 0.74,
      "pts": 0.27,
      "goals": 0.1,
      "ast": 0.17,
      "hits": 0.7,
-     "blk": 0.42,
-     "atg": 0.0936
+     "blk": 0.43,
+     "atg": 0.0926
     },
     {
      "player": "Nicolas Deslauriers",
@@ -4227,13 +4245,13 @@
      "toi_min": 8.8,
      "line": "f4",
      "pp": null,
-     "sog": 0.97,
-     "pts": 0.29,
-     "goals": 0.13,
-     "ast": 0.16,
+     "sog": 0.92,
+     "pts": 0.26,
+     "goals": 0.12,
+     "ast": 0.15,
      "hits": 3.28,
-     "blk": 0.39,
-     "atg": 0.1213
+     "blk": 0.4,
+     "atg": 0.1116
     },
     {
      "player": "Matt Rempe",
@@ -4246,9 +4264,9 @@
      "pts": 0.15,
      "goals": 0.08,
      "ast": 0.07,
-     "hits": 3.37,
-     "blk": 0.36,
-     "atg": 0.074
+     "hits": 3.41,
+     "blk": 0.37,
+     "atg": 0.0761
     },
     {
      "player": "Anton Blidh",
@@ -4257,13 +4275,13 @@
      "toi_min": 7.7,
      "line": "f4",
      "pp": null,
-     "sog": 0.77,
+     "sog": 0.78,
      "pts": 0.22,
      "goals": 0.09,
      "ast": 0.13,
-     "hits": 1.13,
+     "hits": 1.12,
      "blk": 0.27,
-     "atg": 0.0875
+     "atg": 0.0853
     },
     {
      "player": "Justin Dowling",
@@ -4277,8 +4295,8 @@
      "goals": 0.08,
      "ast": 0.13,
      "hits": 0.87,
-     "blk": 0.35,
-     "atg": 0.079
+     "blk": 0.34,
+     "atg": 0.0783
     }
    ]
   },
@@ -4294,7 +4312,7 @@
    "made_after_start": false,
    "notes": [
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip",
-    "no 8-leg slip: the 14 floor rungs (11 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
+    "no 8-leg slip: the 15 floor rungs (12 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
    ],
    "prop_prices": true,
    "goalies": {
@@ -4478,17 +4496,6 @@
    },
    "game_lines": [
     {
-     "book": "fanduel",
-     "market": "total",
-     "side": "over",
-     "line": 5.5,
-     "price": -130.0,
-     "model_prob": 0.5639,
-     "implied_prob": 0.538,
-     "edge": 0.026,
-     "tier": "lean"
-    },
-    {
      "book": "draftkings",
      "market": "total",
      "side": "over",
@@ -4501,13 +4508,13 @@
     },
     {
      "book": "fanduel",
-     "market": "spread",
-     "side": "WPG",
-     "line": -1.5,
-     "price": 194.0,
-     "model_prob": 0.3374,
-     "implied_prob": 0.3239,
-     "edge": 0.0135,
+     "market": "total",
+     "side": "over",
+     "line": 5.5,
+     "price": -138.0,
+     "model_prob": 0.5639,
+     "implied_prob": 0.5514,
+     "edge": 0.0125,
      "tier": null
     },
     {
@@ -4522,6 +4529,17 @@
      "tier": null
     },
     {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "WPG",
+     "line": 0.0,
+     "price": -125.0,
+     "model_prob": 0.5388,
+     "implied_prob": 0.5325,
+     "edge": 0.0063,
+     "tier": null
+    },
+    {
      "book": "fanduel",
      "market": "ml3",
      "side": "WPG",
@@ -4533,14 +4551,14 @@
      "tier": null
     },
     {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "PHI",
-     "line": 0.0,
-     "price": 110.0,
-     "model_prob": 0.4612,
-     "implied_prob": 0.4573,
-     "edge": 0.0039,
+     "book": "fanduel",
+     "market": "spread",
+     "side": "WPG",
+     "line": -1.5,
+     "price": 186.0,
+     "model_prob": 0.3374,
+     "implied_prob": 0.3326,
+     "edge": 0.0048,
      "tier": null
     },
     {
@@ -4588,14 +4606,25 @@
      "tier": null
     },
     {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "PHI",
+     "line": 1.5,
+     "price": -235.0,
+     "model_prob": 0.6626,
+     "implied_prob": 0.6674,
+     "edge": -0.0048,
+     "tier": null
+    },
+    {
      "book": "draftkings",
      "market": "ml",
-     "side": "WPG",
+     "side": "PHI",
      "line": 0.0,
-     "price": -130.0,
-     "model_prob": 0.5388,
-     "implied_prob": 0.5427,
-     "edge": -0.0039,
+     "price": 105.0,
+     "model_prob": 0.4612,
+     "implied_prob": 0.4675,
+     "edge": -0.0063,
      "tier": null
     },
     {
@@ -4611,13 +4640,13 @@
     },
     {
      "book": "fanduel",
-     "market": "spread",
-     "side": "PHI",
-     "line": 1.5,
-     "price": -245.0,
-     "model_prob": 0.6626,
-     "implied_prob": 0.6761,
-     "edge": -0.0135,
+     "market": "total",
+     "side": "under",
+     "line": 5.5,
+     "price": 112.0,
+     "model_prob": 0.436,
+     "implied_prob": 0.4486,
+     "edge": -0.0125,
      "tier": null
     },
     {
@@ -4629,17 +4658,6 @@
      "model_prob": 0.436,
      "implied_prob": 0.4573,
      "edge": -0.0212,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "total",
-     "side": "under",
-     "line": 5.5,
-     "price": 106.0,
-     "model_prob": 0.436,
-     "implied_prob": 0.462,
-     "edge": -0.026,
      "tier": null
     }
    ],
@@ -4671,7 +4689,7 @@
     "line": 1.5,
     "prob": 0.6433,
     "prob_raw": 0.6626,
-    "price": -245.0,
+    "price": -235.0,
     "book": "fanduel",
     "bar": 0.8,
     "clears": false,
@@ -5003,7 +5021,7 @@
      ]
     }
    ],
-   "removed_count": 519,
+   "removed_count": 515,
    "projections": [
     {
      "player": "Josh Morrissey",
@@ -5758,76 +5776,21 @@
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 360.0,
+     "price": 370.0,
      "model_prob": 0.222,
-     "implied_prob": 0.2027,
-     "edge": 0.0192,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "PIT",
-     "line": 0.0,
-     "price": -218.0,
-     "model_prob": 0.6613,
-     "implied_prob": 0.6575,
-     "edge": 0.0039,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "PIT",
-     "line": -1.5,
-     "price": 114.0,
-     "model_prob": 0.4481,
-     "implied_prob": 0.4448,
-     "edge": 0.0033,
-     "tier": null
+     "implied_prob": 0.199,
+     "edge": 0.023,
+     "tier": "lean"
     },
     {
      "book": "fanduel",
      "market": "ml",
      "side": "CHI",
      "line": 0.0,
-     "price": 184.0,
+     "price": 198.0,
      "model_prob": 0.3387,
-     "implied_prob": 0.3371,
-     "edge": 0.0015,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "spread",
-     "side": "CHI",
-     "line": 1.5,
-     "price": -135.0,
-     "model_prob": 0.552,
-     "implied_prob": 0.5514,
-     "edge": 0.0005,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "spread",
-     "side": "PIT",
-     "line": -1.5,
-     "price": 114.0,
-     "model_prob": 0.4481,
-     "implied_prob": 0.4486,
-     "edge": -0.0005,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "PIT",
-     "line": 0.0,
-     "price": -225.0,
-     "model_prob": 0.6613,
-     "implied_prob": 0.6629,
-     "edge": -0.0015,
+     "implied_prob": 0.3209,
+     "edge": 0.0177,
      "tier": null
     },
     {
@@ -5835,10 +5798,10 @@
      "market": "spread",
      "side": "CHI",
      "line": 1.5,
-     "price": -140.0,
+     "price": -130.0,
      "model_prob": 0.552,
-     "implied_prob": 0.5552,
-     "edge": -0.0033,
+     "implied_prob": 0.538,
+     "edge": 0.014,
      "tier": null
     },
     {
@@ -5846,21 +5809,21 @@
      "market": "ml",
      "side": "CHI",
      "line": 0.0,
-     "price": 180.0,
+     "price": 195.0,
      "model_prob": 0.3387,
-     "implied_prob": 0.3425,
-     "edge": -0.0039,
+     "implied_prob": 0.325,
+     "edge": 0.0137,
      "tier": null
     },
     {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "PIT",
-     "line": 0.0,
-     "price": -145.0,
-     "model_prob": 0.5445,
-     "implied_prob": 0.5519,
-     "edge": -0.0073,
+     "book": "draftkings",
+     "market": "spread",
+     "side": "CHI",
+     "line": 1.5,
+     "price": -130.0,
+     "model_prob": 0.552,
+     "implied_prob": 0.5427,
+     "edge": 0.0092,
      "tier": null
     },
     {
@@ -5868,10 +5831,65 @@
      "market": "ml3",
      "side": "CHI",
      "line": 0.0,
-     "price": 280.0,
+     "price": 290.0,
      "model_prob": 0.2335,
-     "implied_prob": 0.2454,
-     "edge": -0.0119,
+     "implied_prob": 0.2398,
+     "edge": -0.0063,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "spread",
+     "side": "PIT",
+     "line": -1.5,
+     "price": 110.0,
+     "model_prob": 0.4481,
+     "implied_prob": 0.4573,
+     "edge": -0.0092,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "PIT",
+     "line": 0.0,
+     "price": -238.0,
+     "model_prob": 0.6613,
+     "implied_prob": 0.675,
+     "edge": -0.0137,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "PIT",
+     "line": -1.5,
+     "price": 106.0,
+     "model_prob": 0.4481,
+     "implied_prob": 0.462,
+     "edge": -0.014,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "PIT",
+     "line": 0.0,
+     "price": -150.0,
+     "model_prob": 0.5445,
+     "implied_prob": 0.5612,
+     "edge": -0.0166,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "PIT",
+     "line": 0.0,
+     "price": -245.0,
+     "model_prob": 0.6613,
+     "implied_prob": 0.6791,
+     "edge": -0.0177,
      "tier": null
     },
     {
@@ -5913,7 +5931,7 @@
     "side": "PIT",
     "p": 0.6613,
     "p_raw": 0.6613,
-    "price": -225.0,
+    "price": -245.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -5925,7 +5943,7 @@
     "line": 0.0,
     "prob": 0.6613,
     "prob_raw": 0.6613,
-    "price": -225.0,
+    "price": -245.0,
     "book": "fanduel",
     "bar": 0.7,
     "clears": false,
@@ -6046,7 +6064,7 @@
      "title": "6-leg slip",
      "chance": 0.3417,
      "miss": 0.6583,
-     "book_price": 182,
+     "book_price": 178,
      "lift": 1.046,
      "priced": true,
      "rungs_verified": true,
@@ -6151,7 +6169,7 @@
        "market": "sog",
        "team": "PIT",
        "prob": 0.8205,
-       "price": -500.0,
+       "price": -525.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -6165,7 +6183,7 @@
         "Script: PIT project for 32.3 shots on goal against CHI; when it trails after two periods it shoots +2% against its average",
         "Hit in 83.5% of 20,000 simulated games",
         "Calibrated from graded legs: 83.5% raw reads 82.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ PIT"
       },
@@ -6174,7 +6192,7 @@
        "market": "sog",
        "team": "PIT",
        "prob": 0.7457,
-       "price": -360.0,
+       "price": -370.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -6188,7 +6206,7 @@
         "Script: PIT project for 32.3 shots on goal against CHI; when it trails after two periods it shoots +2% against its average",
         "Hit in 76.4% of 20,000 simulated games",
         "Calibrated from graded legs: 76.4% raw reads 74.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
        ],
        "game": "CHI @ PIT"
       }
@@ -7016,10 +7034,10 @@
      "market": "ml3",
      "side": "COL",
      "line": 0.0,
-     "price": 130.0,
+     "price": 135.0,
      "model_prob": 0.4629,
-     "implied_prob": 0.4074,
-     "edge": 0.0556,
+     "implied_prob": 0.403,
+     "edge": 0.0599,
      "tier": "play"
     },
     {
@@ -7060,10 +7078,10 @@
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 330.0,
+     "price": 320.0,
      "model_prob": 0.2318,
-     "implied_prob": 0.2179,
-     "edge": 0.0139,
+     "implied_prob": 0.2255,
+     "edge": 0.0063,
      "tier": null
     },
     {
@@ -7111,6 +7129,17 @@
      "tier": null
     },
     {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "STL",
+     "line": 0.0,
+     "price": 155.0,
+     "model_prob": 0.3053,
+     "implied_prob": 0.3714,
+     "edge": -0.0662,
+     "tier": null
+    },
+    {
      "book": "draftkings",
      "market": "spread",
      "side": "STL",
@@ -7130,17 +7159,6 @@
      "model_prob": 0.4203,
      "implied_prob": 0.4892,
      "edge": -0.0689,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "STL",
-     "line": 0.0,
-     "price": 150.0,
-     "model_prob": 0.3053,
-     "implied_prob": 0.3748,
-     "edge": -0.0695,
      "tier": null
     }
    ],
@@ -7447,7 +7465,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.1095,
      "miss": 0.8905,
-     "book_price": 906,
+     "book_price": 922,
      "lift": 1.01,
      "priced": true,
      "rungs_verified": true,
@@ -7483,7 +7501,7 @@
        "market": "goals",
        "team": "COL",
        "prob": 0.3041,
-       "price": 230.0,
+       "price": 235.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -7497,7 +7515,7 @@
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 0, 3, 0, 0, 2, 0, 1)",
         "Hit in 27.0% of 20,000 simulated games",
         "Calibrated from graded legs: 27.0% raw reads 30.4% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +230 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
        ],
        "game": "COL @ STL"
       }
@@ -8440,7 +8458,7 @@
      "title": "4-leg slip",
      "chance": 0.5873,
      "miss": 0.4127,
-     "book_price": -172,
+     "book_price": -167,
      "lift": 1.01,
      "priced": true,
      "rungs_verified": true,
@@ -8476,7 +8494,7 @@
        "market": "sog",
        "team": "NSH",
        "prob": 0.8815,
-       "price": -1000.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -8489,7 +8507,7 @@
         "Script: NSH project for 27.9 shots on goal against CGY",
         "Hit in 89.1% of 20,000 simulated games",
         "Calibrated from graded legs: 89.1% raw reads 88.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "NSH @ CGY"
       },
@@ -8547,7 +8565,7 @@
      "title": "6-leg slip",
      "chance": 0.4285,
      "miss": 0.5715,
-     "book_price": 117,
+     "book_price": 120,
      "lift": 1.023,
      "priced": true,
      "rungs_verified": true,
@@ -8583,7 +8601,7 @@
        "market": "sog",
        "team": "NSH",
        "prob": 0.8815,
-       "price": -1000.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -8596,7 +8614,7 @@
         "Script: NSH project for 27.9 shots on goal against CGY",
         "Hit in 89.1% of 20,000 simulated games",
         "Calibrated from graded legs: 89.1% raw reads 88.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "NSH @ CGY"
       },
@@ -9495,6 +9513,17 @@
      "tier": "strong"
     },
     {
+     "book": "draftkings",
+     "market": "total",
+     "side": "under",
+     "line": 6.5,
+     "price": -135.0,
+     "model_prob": 0.7089,
+     "implied_prob": 0.5514,
+     "edge": 0.1575,
+     "tier": "strong"
+    },
+    {
      "book": "fanduel",
      "market": "total",
      "side": "under",
@@ -9624,6 +9653,17 @@
      "model_prob": 0.2793,
      "implied_prob": 0.3127,
      "edge": -0.0334,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "total",
+     "side": "over",
+     "line": 6.5,
+     "price": 114.0,
+     "model_prob": 0.291,
+     "implied_prob": 0.4486,
+     "edge": -0.1575,
      "tier": null
     },
     {
@@ -10334,7 +10374,7 @@
    "notes": [
     "SEA starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip",
-    "no 8-leg slip: the 21 floor rungs (17 sog, 3 goals, 1 pts) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
+    "no 8-leg slip: the 24 floor rungs (20 sog, 3 goals, 1 pts) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
    ],
    "prop_prices": true,
    "goalies": {
@@ -10506,17 +10546,6 @@
    },
    "game_lines": [
     {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "SJS",
-     "line": 0.0,
-     "price": -135.0,
-     "model_prob": 0.5817,
-     "implied_prob": 0.5514,
-     "edge": 0.0302,
-     "tier": "lean"
-    },
-    {
      "book": "fanduel",
      "market": "spread",
      "side": "SJS",
@@ -10583,6 +10612,17 @@
      "tier": "lean"
     },
     {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "SJS",
+     "line": 0.0,
+     "price": -142.0,
+     "model_prob": 0.5817,
+     "implied_prob": 0.5635,
+     "edge": 0.0182,
+     "tier": null
+    },
+    {
      "book": "fanduel",
      "market": "ml3",
      "side": "draw",
@@ -10591,6 +10631,17 @@
      "model_prob": 0.2208,
      "implied_prob": 0.2092,
      "edge": 0.0115,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "SEA",
+     "line": 0.0,
+     "price": 120.0,
+     "model_prob": 0.4183,
+     "implied_prob": 0.4365,
+     "edge": -0.0182,
      "tier": null
     },
     {
@@ -10649,17 +10700,6 @@
      "tier": null
     },
     {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "SEA",
-     "line": 0.0,
-     "price": 114.0,
-     "model_prob": 0.4183,
-     "implied_prob": 0.4486,
-     "edge": -0.0302,
-     "tier": null
-    },
-    {
      "book": "fanduel",
      "market": "ml3",
      "side": "SEA",
@@ -10710,10 +10750,10 @@
      "id": "2026-12-08-SEA-SJS-sgp4",
      "kind": "sgp4",
      "title": "4-leg slip",
-     "chance": 0.5652,
-     "miss": 0.4348,
-     "book_price": -131,
-     "lift": 1.011,
+     "chance": 0.5839,
+     "miss": 0.4161,
+     "book_price": -139,
+     "lift": 1.016,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -10744,11 +10784,34 @@
        "game": "SEA @ SJS"
       },
       {
+       "label": "Jordan Eberle 1+ shots on goal",
+       "market": "sog",
+       "team": "SEA",
+       "prob": 0.8798,
+       "price": -800.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.22 shots on goal in 16.1 minutes: 13.7 even strength, 2.4 power play, PP2, 0.1 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.13 from his own baseline)",
+        "His rates per 60 minutes: 6.2 at even strength, 11.5 on the power play, 3.2 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: SJS shots allowed index x1.11; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+        "Tonight's deployment: pp2: 38% of 300s team PP, plus part of his surplus",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 1, 1, 3, 1, 3, 3, 2, 1, 1, 3)",
+        "Script: SEA project for 27.0 shots on goal against SJS",
+        "Hit in 89.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.0% raw reads 88.0% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+       ],
+       "game": "SEA @ SJS"
+      },
+      {
        "label": "Kiefer Sherwood 1+ shots on goal",
        "market": "sog",
        "team": "SJS",
        "prob": 0.8701,
-       "price": -550.0,
+       "price": -525.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -10762,30 +10825,7 @@
         "Script: SJS project for 29.4 shots on goal against SEA",
         "Hit in 88.1% of 20,000 simulated games",
         "Calibrated from graded legs: 88.1% raw reads 87.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
-       ],
-       "game": "SEA @ SJS"
-      },
-      {
-       "label": "Vince Dunn 1+ shots on goal",
-       "market": "sog",
-       "team": "SEA",
-       "prob": 0.8556,
-       "price": -650.0,
-       "book": "draftkings",
-       "matchup": "strong",
-       "rung_verified": true,
-       "why": [
-        "Projected 2.19 shots on goal in 21.3 minutes: 18.6 even strength, 2.3 power play, PP2, 0.4 penalty kill (pair 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.13 from his own baseline)",
-        "His rates per 60 minutes: 4.4 at even strength, 12.4 on the power play, 0.8 shorthanded (28 games this season, shrunk toward his position's rate)",
-        "Adjustments: SJS shots allowed index x1.11; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
-        "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed, pp2: 38% of 300s team PP, plus part of his surplus",
-        "Reached 1+ in 7 of his last 10 games (most recent first: 0, 0, 1, 2, 0, 5, 2, 2, 3, 2)",
-        "Script: SEA project for 27.0 shots on goal against SJS",
-        "Hit in 86.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.7% raw reads 85.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
        ],
        "game": "SEA @ SJS"
       },
@@ -10794,7 +10834,7 @@
        "market": "sog",
        "team": "SJS",
        "prob": 0.8498,
-       "price": -575.0,
+       "price": -600.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -10808,7 +10848,7 @@
         "Script: SJS project for 29.4 shots on goal against SEA",
         "Hit in 86.2% of 20,000 simulated games",
         "Calibrated from graded legs: 86.2% raw reads 85.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
        ],
        "game": "SEA @ SJS"
       }
@@ -10818,10 +10858,10 @@
      "id": "2026-12-08-SEA-SJS-sgp6",
      "kind": "sgp6",
      "title": "6-leg slip",
-     "chance": 0.1487,
-     "miss": 0.8514,
-     "book_price": 549,
-     "lift": 1.167,
+     "chance": 0.3901,
+     "miss": 0.6099,
+     "book_price": 143,
+     "lift": 1.048,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -10852,11 +10892,34 @@
        "game": "SEA @ SJS"
       },
       {
+       "label": "Jordan Eberle 1+ shots on goal",
+       "market": "sog",
+       "team": "SEA",
+       "prob": 0.8798,
+       "price": -800.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.22 shots on goal in 16.1 minutes: 13.7 even strength, 2.4 power play, PP2, 0.1 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.13 from his own baseline)",
+        "His rates per 60 minutes: 6.2 at even strength, 11.5 on the power play, 3.2 shorthanded (28 games this season, shrunk toward his position's rate)",
+        "Adjustments: SJS shots allowed index x1.11; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+        "Tonight's deployment: pp2: 38% of 300s team PP, plus part of his surplus",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 1, 1, 3, 1, 3, 3, 2, 1, 1, 3)",
+        "Script: SEA project for 27.0 shots on goal against SJS",
+        "Hit in 89.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.0% raw reads 88.0% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+       ],
+       "game": "SEA @ SJS"
+      },
+      {
        "label": "Kiefer Sherwood 1+ shots on goal",
        "market": "sog",
        "team": "SJS",
        "prob": 0.8701,
-       "price": -550.0,
+       "price": -525.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -10870,7 +10933,7 @@
         "Script: SJS project for 29.4 shots on goal against SEA",
         "Hit in 88.1% of 20,000 simulated games",
         "Calibrated from graded legs: 88.1% raw reads 87.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
        ],
        "game": "SEA @ SJS"
       },
@@ -10879,7 +10942,7 @@
        "market": "sog",
        "team": "SEA",
        "prob": 0.8556,
-       "price": -650.0,
+       "price": -750.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -10893,30 +10956,30 @@
         "Script: SEA project for 27.0 shots on goal against SJS",
         "Hit in 86.7% of 20,000 simulated games",
         "Calibrated from graded legs: 86.7% raw reads 85.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
        ],
        "game": "SEA @ SJS"
       },
       {
-       "label": "Tyler Toffoli 1+ shots on goal",
+       "label": "Ivar Stenberg 1+ shots on goal",
        "market": "sog",
        "team": "SJS",
-       "prob": 0.8389,
-       "price": -900.0,
+       "prob": 0.8498,
+       "price": -600.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.91 shots on goal in 12.9 minutes: 10.9 even strength, 2.0 power play, PP1, 0.0 penalty kill (line 2)",
+        "Projected 1.94 shots on goal in 17.4 minutes: 14.3 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.8 at even strength, 14.2 on the power play, 3.5 shorthanded (33 games this season, shrunk toward his position's rate)",
+        "His rates per 60 minutes: 5.2 at even strength, 9.5 on the power play, 3.5 shorthanded (33 games this season, shrunk toward his position's rate)",
         "Adjustments: SEA shots allowed index x1.06; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
-        "Tonight's deployment: f2 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 122s until lines are confirmed",
-        "Reached 1+ in 10 of his last 10 games (most recent first: 1, 1, 1, 1, 2, 2, 1, 2, 2, 1)",
+        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 185s until lines are confirmed",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 3, 0, 0, 1, 2, 2, 1, 1, 2, 1)",
         "Script: SJS project for 29.4 shots on goal against SEA",
-        "Hit in 85.2% of 20,000 simulated games",
-        "Calibrated from graded legs: 85.2% raw reads 83.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+        "Hit in 86.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.2% raw reads 85.0% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
        ],
        "game": "SEA @ SJS"
       },
@@ -10925,7 +10988,7 @@
        "market": "pts",
        "team": "SJS",
        "prob": 0.7565,
-       "price": -390.0,
+       "price": -400.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -10938,30 +11001,7 @@
         "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
         "Hit in 74.9% of 20,000 simulated games",
         "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
-       ],
-       "game": "SEA @ SJS"
-      },
-      {
-       "label": "Ivar Stenberg anytime goal scorer",
-       "market": "goals",
-       "team": "SJS",
-       "prob": 0.3049,
-       "price": 210.0,
-       "book": "draftkings",
-       "matchup": "strong",
-       "rung_verified": true,
-       "why": [
-        "Projected 0.32 goals in 17.4 minutes: 14.3 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
-        "SJS expected goals 3.18 before empty net and overtime (0.84 of it on the power play), against Nikke Kokko (too few starts to rate, priced as league average)",
-        "His share: 0.74 expected goals and 0.98 assists per 60 at even strength, 1.75 and 3.46 on the power play; on the ice for 2.7 team expected goals per 60",
-        "Finishing 1.02 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 185s until lines are confirmed",
-        "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 0, 0, 1, 0, 0, 0, 1, 0)",
-        "Hit in 27.1% of 20,000 simulated games",
-        "Calibrated from graded legs: 27.1% raw reads 30.5% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +210 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
        ],
        "game": "SEA @ SJS"
       }
@@ -10973,7 +11013,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.1434,
      "miss": 0.8566,
-     "book_price": 524,
+     "book_price": 515,
      "lift": 0.996,
      "priced": true,
      "rungs_verified": true,
@@ -10986,7 +11026,7 @@
        "market": "goals",
        "team": "SJS",
        "prob": 0.4537,
-       "price": 115.0,
+       "price": 105.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -11000,7 +11040,7 @@
         "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 1, 1, 1, 0, 0, 1, 0)",
         "Hit in 41.3% of 20,000 simulated games",
         "Calibrated from graded legs: 41.3% raw reads 45.4% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +115 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
        ],
        "game": "SEA @ SJS"
       },
@@ -11009,7 +11049,7 @@
        "market": "goals",
        "team": "SJS",
        "prob": 0.3174,
-       "price": 190.0,
+       "price": 200.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -11023,14 +11063,14 @@
         "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 0, 0, 1, 0, 0, 0, 0, 0)",
         "Hit in 28.3% of 20,000 simulated games",
         "Calibrated from graded legs: 28.3% raw reads 31.7% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +200 for this rung; the price is not an input to the pick"
        ],
        "game": "SEA @ SJS"
       }
      ]
     }
    ],
-   "removed_count": 428,
+   "removed_count": 416,
    "projections": [
     {
      "player": "Brandon Montour",
@@ -11550,17 +11590,17 @@
    "id": "2026-12-08-multi2",
    "kind": "multi2",
    "title": "2-game slip",
-   "chance": 0.462,
-   "miss": 0.538,
-   "book_price": -111,
+   "chance": 0.47295,
+   "miss": 0.52705,
+   "book_price": 104,
    "games": [
     "NSH @ CGY",
-    "BOS @ FLA"
+    "SEA @ SJS"
    ],
    "how_chosen": "the 2 games whose best 3-leg combination has the highest counted chance",
    "rungs_verified": true,
    "priced": true,
-   "start_utc": "2026-12-09T00:00:00Z",
+   "start_utc": "2026-12-09T01:00:00Z",
    "includes_early": [],
    "longshot": false,
    "relaxed": false,
@@ -11594,7 +11634,7 @@
      "market": "sog",
      "team": "NSH",
      "prob": 0.8815,
-     "price": -1000.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -11607,7 +11647,7 @@
       "Script: NSH project for 27.9 shots on goal against CGY",
       "Hit in 89.1% of 20,000 simulated games",
       "Calibrated from graded legs: 89.1% raw reads 88.1% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
      ],
      "game": "NSH @ CGY"
     },
@@ -11633,73 +11673,73 @@
      "game": "NSH @ CGY"
     },
     {
-     "label": "Carter Verhaeghe 1+ shots on goal",
+     "label": "Will Smith 1+ shots on goal",
      "market": "sog",
-     "team": "FLA",
-     "prob": 0.88,
-     "price": -900.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.26 shots on goal in 17.0 minutes: 14.3 even strength, 2.6 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
-      "His rates per 60 minutes: 7.0 at even strength, 11.7 on the power play, 3.3 shorthanded (30 games this season, shrunk toward his position's rate)",
-      "Adjustments: BOS shots allowed index x1.00; FLA rink SOG bias x1.04; scaled toward the team's simulated shots x0.96",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -34s EV, pp2: 38% of 364s team PP, plus part of his surplus",
-      "Reached 1+ in 9 of his last 10 games (most recent first: 3, 0, 5, 1, 5, 1, 3, 2, 1, 2)",
-      "Script: FLA project for 28.2 shots on goal against BOS",
-      "Hit in 89.0% of 20,000 simulated games",
-      "Calibrated from graded legs: 89.0% raw reads 88.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
-     ],
-     "game": "BOS @ FLA"
-    },
-    {
-     "label": "Sam Bennett 1+ shots on goal",
-     "market": "sog",
-     "team": "FLA",
-     "prob": 0.8774,
+     "team": "SJS",
+     "prob": 0.884,
      "price": -1000.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 2.25 shots on goal in 16.2 minutes: 14.3 even strength, 1.8 power play, PP2, 0.1 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
-      "His rates per 60 minutes: 7.7 at even strength, 11.2 on the power play, 4.6 shorthanded (30 games this season, shrunk toward his position's rate)",
-      "Adjustments: BOS shots allowed index x1.00; FLA rink SOG bias x1.04; scaled toward the team's simulated shots x0.96",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -34s EV, pp2 on the projected lines: power-play time kept at his usual 106s until lines are confirmed",
-      "Reached 1+ in 8 of his last 10 games (most recent first: 2, 2, 3, 1, 4, 1, 4, 0, 5, 0)",
-      "Script: FLA project for 28.2 shots on goal against BOS",
-      "Hit in 88.8% of 20,000 simulated games",
-      "Calibrated from graded legs: 88.8% raw reads 87.7% (this market's graded legs hit under the model's call)",
+      "Projected 2.22 shots on goal in 16.7 minutes: 14.1 even strength, 2.6 power play, PP2, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.5 at even strength, 10.8 on the power play, 4.1 shorthanded (33 games this season, shrunk toward his position's rate)",
+      "Adjustments: SEA shots allowed index x1.06; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
+      "Tonight's deployment: pp2: 38% of 343s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 3, 2, 3, 1, 0, 1, 1, 2)",
+      "Script: SJS project for 29.4 shots on goal against SEA",
+      "Hit in 89.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 89.4% raw reads 88.4% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
      ],
-     "game": "BOS @ FLA"
+     "game": "SEA @ SJS"
     },
     {
-     "label": "Morgan Geekie 1+ shots on goal",
+     "label": "Jordan Eberle 1+ shots on goal",
      "market": "sog",
-     "team": "BOS",
-     "prob": 0.8582,
-     "price": -750.0,
+     "team": "SEA",
+     "prob": 0.8798,
+     "price": -800.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 2.22 shots on goal in 16.1 minutes: 13.7 even strength, 2.4 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.13 from his own baseline)",
+      "His rates per 60 minutes: 6.2 at even strength, 11.5 on the power play, 3.2 shorthanded (28 games this season, shrunk toward his position's rate)",
+      "Adjustments: SJS shots allowed index x1.11; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+      "Tonight's deployment: pp2: 38% of 300s team PP, plus part of his surplus",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 1, 1, 3, 1, 3, 3, 2, 1, 1, 3)",
+      "Script: SEA project for 27.0 shots on goal against SJS",
+      "Hit in 89.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 89.0% raw reads 88.0% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+     ],
+     "game": "SEA @ SJS"
+    },
+    {
+     "label": "Kiefer Sherwood 1+ shots on goal",
+     "market": "sog",
+     "team": "SJS",
+     "prob": 0.8701,
+     "price": -525.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 2.03 shots on goal in 16.8 minutes: 13.7 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
-      "His rates per 60 minutes: 6.1 at even strength, 12.1 on the power play, 3.5 shorthanded (28 games this season, shrunk toward his position's rate)",
-      "Adjustments: FLA shots allowed index x0.92; FLA rink SOG bias x1.04; scaled toward the team's simulated shots x0.99",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 187s until lines are confirmed",
-      "Reached 1+ in 8 of his last 10 games (most recent first: 3, 1, 4, 3, 2, 3, 2, 3, 0, 0)",
-      "Script: BOS project for 25.2 shots on goal against FLA",
-      "Hit in 87.0% of 20,000 simulated games",
-      "Calibrated from graded legs: 87.0% raw reads 85.8% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+      "Projected 2.17 shots on goal in 16.0 minutes: 13.3 even strength, 1.4 power play, PP2, 1.3 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.3 at even strength, 10.0 on the power play, 5.4 shorthanded (25 games this season, shrunk toward his position's rate)",
+      "Adjustments: SEA shots allowed index x1.06; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
+      "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 86s until lines are confirmed",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 5, 1, 2, 0, 2, 3, 1, 1, 2, 2)",
+      "Script: SJS project for 29.4 shots on goal against SEA",
+      "Hit in 88.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 88.1% raw reads 87.0% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
      ],
-     "game": "BOS @ FLA"
+     "game": "SEA @ SJS"
     }
    ]
   },
@@ -11707,13 +11747,13 @@
    "id": "2026-12-08-multi3",
    "kind": "multi3",
    "title": "3-game slip",
-   "chance": 0.30557,
-   "miss": 0.69443,
-   "book_price": 190,
+   "chance": 0.31437,
+   "miss": 0.68563,
+   "book_price": 183,
    "games": [
     "NSH @ CGY",
-    "BOS @ FLA",
-    "SEA @ SJS"
+    "SEA @ SJS",
+    "BOS @ FLA"
    ],
    "how_chosen": "the 3 games whose best 3-leg combination has the highest counted chance",
    "rungs_verified": true,
@@ -11752,7 +11792,7 @@
      "market": "sog",
      "team": "NSH",
      "prob": 0.8815,
-     "price": -1000.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -11765,7 +11805,7 @@
       "Script: NSH project for 27.9 shots on goal against CGY",
       "Hit in 89.1% of 20,000 simulated games",
       "Calibrated from graded legs: 89.1% raw reads 88.1% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
      ],
      "game": "NSH @ CGY"
     },
@@ -11789,6 +11829,75 @@
       "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
      ],
      "game": "NSH @ CGY"
+    },
+    {
+     "label": "Will Smith 1+ shots on goal",
+     "market": "sog",
+     "team": "SJS",
+     "prob": 0.884,
+     "price": -1000.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 2.22 shots on goal in 16.7 minutes: 14.1 even strength, 2.6 power play, PP2, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.5 at even strength, 10.8 on the power play, 4.1 shorthanded (33 games this season, shrunk toward his position's rate)",
+      "Adjustments: SEA shots allowed index x1.06; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
+      "Tonight's deployment: pp2: 38% of 343s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 3, 2, 3, 1, 0, 1, 1, 2)",
+      "Script: SJS project for 29.4 shots on goal against SEA",
+      "Hit in 89.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 89.4% raw reads 88.4% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+     ],
+     "game": "SEA @ SJS"
+    },
+    {
+     "label": "Jordan Eberle 1+ shots on goal",
+     "market": "sog",
+     "team": "SEA",
+     "prob": 0.8798,
+     "price": -800.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 2.22 shots on goal in 16.1 minutes: 13.7 even strength, 2.4 power play, PP2, 0.1 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.13 from his own baseline)",
+      "His rates per 60 minutes: 6.2 at even strength, 11.5 on the power play, 3.2 shorthanded (28 games this season, shrunk toward his position's rate)",
+      "Adjustments: SJS shots allowed index x1.11; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
+      "Tonight's deployment: pp2: 38% of 300s team PP, plus part of his surplus",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 1, 1, 3, 1, 3, 3, 2, 1, 1, 3)",
+      "Script: SEA project for 27.0 shots on goal against SJS",
+      "Hit in 89.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 89.0% raw reads 88.0% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+     ],
+     "game": "SEA @ SJS"
+    },
+    {
+     "label": "Kiefer Sherwood 1+ shots on goal",
+     "market": "sog",
+     "team": "SJS",
+     "prob": 0.8701,
+     "price": -525.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 2.17 shots on goal in 16.0 minutes: 13.3 even strength, 1.4 power play, PP2, 1.3 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.3 at even strength, 10.0 on the power play, 5.4 shorthanded (25 games this season, shrunk toward his position's rate)",
+      "Adjustments: SEA shots allowed index x1.06; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
+      "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 86s until lines are confirmed",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 5, 1, 2, 0, 2, 3, 1, 1, 2, 2)",
+      "Script: SJS project for 29.4 shots on goal against SEA",
+      "Hit in 88.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 88.1% raw reads 87.0% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+     ],
+     "game": "SEA @ SJS"
     },
     {
      "label": "Carter Verhaeghe 1+ shots on goal",
@@ -11858,75 +11967,6 @@
       "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
      ],
      "game": "BOS @ FLA"
-    },
-    {
-     "label": "Will Smith 1+ shots on goal",
-     "market": "sog",
-     "team": "SJS",
-     "prob": 0.884,
-     "price": -1000.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.22 shots on goal in 16.7 minutes: 14.1 even strength, 2.6 power play, PP2, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
-      "His rates per 60 minutes: 6.5 at even strength, 10.8 on the power play, 4.1 shorthanded (33 games this season, shrunk toward his position's rate)",
-      "Adjustments: SEA shots allowed index x1.06; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
-      "Tonight's deployment: pp2: 38% of 343s team PP, plus part of his surplus",
-      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 3, 2, 3, 1, 0, 1, 1, 2)",
-      "Script: SJS project for 29.4 shots on goal against SEA",
-      "Hit in 89.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 89.4% raw reads 88.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
-     ],
-     "game": "SEA @ SJS"
-    },
-    {
-     "label": "Kiefer Sherwood 1+ shots on goal",
-     "market": "sog",
-     "team": "SJS",
-     "prob": 0.8701,
-     "price": -550.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.17 shots on goal in 16.0 minutes: 13.3 even strength, 1.4 power play, PP2, 1.3 penalty kill (line 3)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
-      "His rates per 60 minutes: 7.3 at even strength, 10.0 on the power play, 5.4 shorthanded (25 games this season, shrunk toward his position's rate)",
-      "Adjustments: SEA shots allowed index x1.06; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
-      "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 86s until lines are confirmed",
-      "Reached 1+ in 9 of his last 10 games (most recent first: 5, 1, 2, 0, 2, 3, 1, 1, 2, 2)",
-      "Script: SJS project for 29.4 shots on goal against SEA",
-      "Hit in 88.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 88.1% raw reads 87.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
-     ],
-     "game": "SEA @ SJS"
-    },
-    {
-     "label": "Ivar Stenberg 1+ shots on goal",
-     "market": "sog",
-     "team": "SJS",
-     "prob": 0.8498,
-     "price": -575.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 1.94 shots on goal in 17.4 minutes: 14.3 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
-      "His rates per 60 minutes: 5.2 at even strength, 9.5 on the power play, 3.5 shorthanded (33 games this season, shrunk toward his position's rate)",
-      "Adjustments: SEA shots allowed index x1.06; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.01",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 185s until lines are confirmed",
-      "Reached 1+ in 8 of his last 10 games (most recent first: 3, 0, 0, 1, 2, 2, 1, 1, 2, 1)",
-      "Script: SJS project for 29.4 shots on goal against SEA",
-      "Hit in 86.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 86.2% raw reads 85.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
-     ],
-     "game": "SEA @ SJS"
     }
    ]
   },
@@ -11934,9 +11974,9 @@
    "id": "2026-12-08-lotto",
    "kind": "lotto",
    "title": "Lotto ticket",
-   "chance": 0.00941,
-   "miss": 0.99059,
-   "book_price": 5027,
+   "chance": 0.00551,
+   "miss": 0.99449,
+   "book_price": 8503,
    "games": [
     "NSH @ CGY",
     "SEA @ SJS",
@@ -11944,7 +11984,8 @@
     "COL @ STL",
     "PHI @ WPG",
     "VGK @ MTL",
-    "CHI @ PIT"
+    "CHI @ PIT",
+    "ANA @ OTT"
    ],
    "how_chosen": "each player's most likely listed longshot rung (33% to 60%), strongest first, at most 2 a game, until the book's leg prices multiplied passes +5000",
    "rungs_verified": true,
@@ -12003,7 +12044,7 @@
      "market": "sog",
      "team": "SJS",
      "prob": 0.5907,
-     "price": -220.0,
+     "price": -225.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -12017,7 +12058,7 @@
       "Script: SJS project for 29.4 shots on goal against SEA",
       "Hit in 61.4% of 20,000 simulated games",
       "Calibrated from graded legs: 61.4% raw reads 59.1% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -220 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -225 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     },
@@ -12156,6 +12197,28 @@
       "Listed at draftkings at -150 for this rung; the price is not an input to the pick"
      ],
      "game": "CHI @ PIT"
+    },
+    {
+     "label": "Dylan Cozens 1+ points",
+     "market": "pts",
+     "team": "OTT",
+     "prob": 0.585,
+     "price": -145.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.85 points in 17.4 minutes: 14.5 even strength, 2.8 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
+      "OTT expected goals 3.26 before empty net and overtime (0.55 of it on the power play), against Lukas Dostal (GSAx -0.18 per 60)",
+      "His share: 0.93 expected goals and 1.17 assists per 60 at even strength, 1.91 and 2.39 on the power play; on the ice for 3.1 team expected goals per 60",
+      "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 170s until lines are confirmed",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 1, 2, 0, 1, 0, 1, 1, 0, 2, 2)",
+      "Hit in 57.5% of 20,000 simulated games",
+      "Calibrated from graded legs: 57.5% raw reads 58.5% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -145 for this rung; the price is not an input to the pick"
+     ],
+     "game": "ANA @ OTT"
     }
    ]
   },
@@ -12165,7 +12228,7 @@
    "title": "Anytime scorer single",
    "chance": 0.4537,
    "miss": 0.5463,
-   "book_price": 115,
+   "book_price": 105,
    "games": [
     "SEA @ SJS"
    ],
@@ -12185,7 +12248,7 @@
      "market": "goals",
      "team": "SJS",
      "prob": 0.4537,
-     "price": 115.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -12199,7 +12262,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 1, 1, 1, 0, 0, 1, 0)",
       "Hit in 41.3% of 20,000 simulated games",
       "Calibrated from graded legs: 41.3% raw reads 45.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +115 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -12252,12 +12315,12 @@
    ]
   },
   {
-   "id": "2026-12-08-sc1-8482093",
-   "kind": "sc1-8482093",
+   "id": "2026-12-08-sc1-8480830",
+   "kind": "sc1-8480830",
    "title": "Anytime scorer single",
-   "chance": 0.4016,
-   "miss": 0.5984,
-   "book_price": 190,
+   "chance": 0.3995,
+   "miss": 0.6005,
+   "book_price": 120,
    "games": [
     "NYR @ CAR"
    ],
@@ -12273,25 +12336,25 @@
    "note": "",
    "legs": [
     {
-     "label": "Seth Jarvis anytime goal scorer",
+     "label": "Andrei Svechnikov anytime goal scorer",
      "market": "goals",
      "team": "CAR",
-     "prob": 0.4016,
-     "price": 190.0,
+     "prob": 0.3995,
+     "price": 120.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
-      "Projected 0.45 goals in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
+      "Projected 0.45 goals in 17.0 minutes: 13.5 even strength, 3.5 power play, PP1, 0.0 penalty kill (line 1)",
       "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-      "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
-      "Hit in 36.3% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.3% raw reads 40.2% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+      "CAR expected goals 4.12 before empty net and overtime (0.96 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
+      "His share: 1.01 expected goals and 1.16 assists per 60 at even strength, 2.40 and 2.92 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 326s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 0, 2, 0, 2, 0, 2, 1)",
+      "Hit in 36.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 36.1% raw reads 40.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     }
@@ -12395,7 +12458,7 @@
    "title": "Anytime scorer single",
    "chance": 0.37,
    "miss": 0.63,
-   "book_price": 135,
+   "book_price": 140,
    "games": [
     "VGK @ MTL"
    ],
@@ -12415,7 +12478,7 @@
      "market": "goals",
      "team": "MTL",
      "prob": 0.37,
-     "price": 135.0,
+     "price": 140.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -12429,9 +12492,55 @@
       "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 33.2% of 20,000 simulated games",
       "Calibrated from graded legs: 33.2% raw reads 37.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "VGK @ MTL"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-08-sc1-8482093",
+   "kind": "sc1-8482093",
+   "title": "Anytime scorer single",
+   "chance": 0.36275,
+   "miss": 0.63725,
+   "book_price": 185,
+   "games": [
+    "NYR @ CAR"
+   ],
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-09T00:00:00Z",
+   "includes_early": [
+    "NYR @ CAR"
+   ],
+   "longshot": false,
+   "relaxed": false,
+   "note": "",
+   "legs": [
+    {
+     "label": "Seth Jarvis anytime goal scorer",
+     "market": "goals",
+     "team": "CAR",
+     "prob": 0.3628,
+     "price": 185.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.39 goals in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
+      "CAR expected goals 4.12 before empty net and overtime (0.96 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
+      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 32.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.6% raw reads 36.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
+     ],
+     "game": "NYR @ CAR"
     }
    ]
   },
@@ -12486,7 +12595,7 @@
    "title": "Anytime scorer single",
    "chance": 0.3598,
    "miss": 0.6402,
-   "book_price": 195,
+   "book_price": 190,
    "games": [
     "ANA @ OTT"
    ],
@@ -12506,7 +12615,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3598,
-     "price": 195.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -12520,7 +12629,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)",
       "Hit in 32.3% of 20,000 simulated games",
       "Calibrated from graded legs: 32.3% raw reads 36.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "ANA @ OTT"
     }
@@ -12573,58 +12682,12 @@
    ]
   },
   {
-   "id": "2026-12-08-sc1-8477933",
-   "kind": "sc1-8477933",
-   "title": "Anytime scorer single",
-   "chance": 0.357,
-   "miss": 0.643,
-   "book_price": 195,
-   "games": [
-    "BOS @ FLA"
-   ],
-   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
-   "rungs_verified": true,
-   "priced": true,
-   "start_utc": "2026-12-09T00:00:00Z",
-   "includes_early": [
-    "BOS @ FLA"
-   ],
-   "longshot": false,
-   "relaxed": false,
-   "note": "",
-   "legs": [
-    {
-     "label": "Sam Reinhart anytime goal scorer",
-     "market": "goals",
-     "team": "FLA",
-     "prob": 0.357,
-     "price": 195.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.39 goals in 20.0 minutes: 15.1 even strength, 3.6 power play, PP1, 1.3 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
-      "FLA expected goals 2.76 before empty net and overtime (0.99 of it on the power play), against Jeremy Swayman (GSAx +0.25 per 60)",
-      "His share: 0.85 expected goals and 1.12 assists per 60 at even strength, 3.06 and 2.68 on the power play; on the ice for 2.9 team expected goals per 60",
-      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 217s until lines are confirmed",
-      "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 0, 0, 0, 0, 1)",
-      "Hit in 32.0% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.0% raw reads 35.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
-     ],
-     "game": "BOS @ FLA"
-    }
-   ]
-  },
-  {
    "id": "2026-12-08-sc2-8478398-8484801",
    "kind": "sc2-8478398-8484801",
    "title": "Anytime scorer double",
    "chance": 0.1864,
    "miss": 0.8136,
-   "book_price": 351,
+   "book_price": 330,
    "games": [
     "SEA @ SJS",
     "PHI @ WPG"
@@ -12646,7 +12709,7 @@
      "market": "goals",
      "team": "SJS",
      "prob": 0.4537,
-     "price": 115.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -12660,7 +12723,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 1, 1, 1, 0, 0, 1, 0)",
       "Hit in 41.3% of 20,000 simulated games",
       "Calibrated from graded legs: 41.3% raw reads 45.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +115 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     },
@@ -12690,12 +12753,12 @@
    ]
   },
   {
-   "id": "2026-12-08-sc2-8478864-8482093",
-   "kind": "sc2-8478864-8482093",
+   "id": "2026-12-08-sc2-8478864-8480830",
+   "kind": "sc2-8478864-8480830",
    "title": "Anytime scorer double",
-   "chance": 0.15361,
-   "miss": 0.84639,
-   "book_price": 480,
+   "chance": 0.15281,
+   "miss": 0.84719,
+   "book_price": 340,
    "games": [
     "NYR @ CAR",
     "EDM @ MIN"
@@ -12713,25 +12776,25 @@
    "note": "",
    "legs": [
     {
-     "label": "Seth Jarvis anytime goal scorer",
+     "label": "Andrei Svechnikov anytime goal scorer",
      "market": "goals",
      "team": "CAR",
-     "prob": 0.4016,
-     "price": 190.0,
+     "prob": 0.3995,
+     "price": 120.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
-      "Projected 0.45 goals in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
+      "Projected 0.45 goals in 17.0 minutes: 13.5 even strength, 3.5 power play, PP1, 0.0 penalty kill (line 1)",
       "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-      "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
-      "Hit in 36.3% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.3% raw reads 40.2% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+      "CAR expected goals 4.12 before empty net and overtime (0.96 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
+      "His share: 1.01 expected goals and 1.16 assists per 60 at even strength, 2.40 and 2.92 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 326s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 0, 2, 0, 2, 0, 2, 1)",
+      "Hit in 36.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 36.1% raw reads 40.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     },
@@ -12766,7 +12829,7 @@
    "title": "Anytime scorer double",
    "chance": 0.1408,
    "miss": 0.8592,
-   "book_price": 499,
+   "book_price": 512,
    "games": [
     "CHI @ PIT",
     "VGK @ MTL"
@@ -12811,7 +12874,7 @@
      "market": "goals",
      "team": "MTL",
      "prob": 0.37,
-     "price": 135.0,
+     "price": 140.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -12825,35 +12888,58 @@
       "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 33.2% of 20,000 simulated games",
       "Calibrated from graded legs: 33.2% raw reads 37.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "VGK @ MTL"
     }
    ]
   },
   {
-   "id": "2026-12-08-sc2-8474564-8481596",
-   "kind": "sc2-8474564-8481596",
+   "id": "2026-12-08-sc2-8474564-8482093",
+   "kind": "sc2-8474564-8482093",
    "title": "Anytime scorer double",
-   "chance": 0.13034,
-   "miss": 0.86966,
-   "book_price": 578,
+   "chance": 0.13141,
+   "miss": 0.86859,
+   "book_price": 556,
    "games": [
-    "NSH @ CGY",
-    "ANA @ OTT"
+    "NYR @ CAR",
+    "NSH @ CGY"
    ],
    "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-09T00:00:00Z",
    "includes_early": [
-    "ANA @ OTT",
-    "NSH @ CGY"
+    "NSH @ CGY",
+    "NYR @ CAR"
    ],
    "longshot": false,
    "relaxed": false,
    "note": "",
    "legs": [
+    {
+     "label": "Seth Jarvis anytime goal scorer",
+     "market": "goals",
+     "team": "CAR",
+     "prob": 0.3628,
+     "price": 185.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.39 goals in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
+      "CAR expected goals 4.12 before empty net and overtime (0.96 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
+      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 32.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.6% raw reads 36.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
+     ],
+     "game": "NYR @ CAR"
+    },
     {
      "label": "Steven Stamkos anytime goal scorer",
      "market": "goals",
@@ -12875,39 +12961,16 @@
       "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "NSH @ CGY"
-    },
-    {
-     "label": "Shane Pinto anytime goal scorer",
-     "market": "goals",
-     "team": "OTT",
-     "prob": 0.3598,
-     "price": 195.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.39 goals in 19.7 minutes: 14.4 even strength, 2.4 power play, PP2, 2.8 penalty kill (line 2)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
-      "OTT expected goals 3.26 before empty net and overtime (0.55 of it on the power play), against Lukas Dostal (GSAx -0.18 per 60)",
-      "His share: 1.05 expected goals and 1.03 assists per 60 at even strength, 2.06 and 1.31 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp2: 38% of 344s team PP, plus part of his surplus",
-      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)",
-      "Hit in 32.3% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.3% raw reads 36.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
-     ],
-     "game": "ANA @ OTT"
     }
    ]
   },
   {
-   "id": "2026-12-08-sc3-8478398-8482093-8484801",
-   "kind": "sc3-8478398-8482093-8484801",
+   "id": "2026-12-08-sc3-8478398-8480830-8484801",
+   "kind": "sc3-8478398-8480830-8484801",
    "title": "Anytime scorer triple",
-   "chance": 0.07486,
-   "miss": 0.92514,
-   "book_price": 1209,
+   "chance": 0.07447,
+   "miss": 0.92553,
+   "book_price": 847,
    "games": [
     "SEA @ SJS",
     "PHI @ WPG",
@@ -12931,7 +12994,7 @@
      "market": "goals",
      "team": "SJS",
      "prob": 0.4537,
-     "price": 115.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -12945,7 +13008,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 1, 1, 1, 0, 0, 1, 0)",
       "Hit in 41.3% of 20,000 simulated games",
       "Calibrated from graded legs: 41.3% raw reads 45.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +115 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     },
@@ -12973,25 +13036,25 @@
      "game": "PHI @ WPG"
     },
     {
-     "label": "Seth Jarvis anytime goal scorer",
+     "label": "Andrei Svechnikov anytime goal scorer",
      "market": "goals",
      "team": "CAR",
-     "prob": 0.4016,
-     "price": 190.0,
+     "prob": 0.3995,
+     "price": 120.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
-      "Projected 0.45 goals in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
+      "Projected 0.45 goals in 17.0 minutes: 13.5 even strength, 3.5 power play, PP1, 0.0 penalty kill (line 1)",
       "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-      "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
-      "Hit in 36.3% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.3% raw reads 40.2% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+      "CAR expected goals 4.12 before empty net and overtime (0.96 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
+      "His share: 1.01 expected goals and 1.16 assists per 60 at even strength, 2.40 and 2.92 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 326s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 0, 2, 0, 2, 0, 2, 1)",
+      "Hit in 36.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 36.1% raw reads 40.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     }
@@ -13003,7 +13066,7 @@
    "title": "Anytime scorer triple",
    "chance": 0.05386,
    "miss": 0.94614,
-   "book_price": 1098,
+   "book_price": 1124,
    "games": [
     "EDM @ MIN",
     "CHI @ PIT",
@@ -13073,7 +13136,7 @@
      "market": "goals",
      "team": "MTL",
      "prob": 0.37,
-     "price": 135.0,
+     "price": 140.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -13087,23 +13150,23 @@
       "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 33.2% of 20,000 simulated games",
       "Calibrated from graded legs: 33.2% raw reads 37.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "VGK @ MTL"
     }
    ]
   },
   {
-   "id": "2026-12-08-sc3-8474564-8481557-8481596",
-   "kind": "sc3-8474564-8481557-8481596",
+   "id": "2026-12-08-sc3-8474564-8481596-8482093",
+   "kind": "sc3-8474564-8481596-8482093",
    "title": "Anytime scorer triple \u00b7 longshot",
-   "chance": 0.0467,
-   "miss": 0.9533,
-   "book_price": 1562,
+   "chance": 0.04728,
+   "miss": 0.95272,
+   "book_price": 1801,
    "games": [
+    "NYR @ CAR",
     "NSH @ CGY",
-    "ANA @ OTT",
-    "EDM @ MIN"
+    "ANA @ OTT"
    ],
    "how_chosen": "the most likely sets of 3 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later triple shares at most 1 player with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "rungs_verified": true,
@@ -13111,13 +13174,36 @@
    "start_utc": "2026-12-09T00:00:00Z",
    "includes_early": [
     "ANA @ OTT",
-    "EDM @ MIN",
-    "NSH @ CGY"
+    "NSH @ CGY",
+    "NYR @ CAR"
    ],
    "longshot": true,
    "relaxed": false,
    "note": "",
    "legs": [
+    {
+     "label": "Seth Jarvis anytime goal scorer",
+     "market": "goals",
+     "team": "CAR",
+     "prob": 0.3628,
+     "price": 185.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.39 goals in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
+      "CAR expected goals 4.12 before empty net and overtime (0.96 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
+      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 32.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.6% raw reads 36.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
+     ],
+     "game": "NYR @ CAR"
+    },
     {
      "label": "Steven Stamkos anytime goal scorer",
      "market": "goals",
@@ -13145,7 +13231,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3598,
-     "price": 195.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -13159,42 +13245,19 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)",
       "Hit in 32.3% of 20,000 simulated games",
       "Calibrated from graded legs: 32.3% raw reads 36.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "ANA @ OTT"
-    },
-    {
-     "label": "Matt Boldy anytime goal scorer",
-     "market": "goals",
-     "team": "MIN",
-     "prob": 0.3583,
-     "price": 145.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.39 goals in 21.2 minutes: 16.9 even strength, 3.6 power play, PP1, 0.8 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
-      "MIN expected goals 2.60 before empty net and overtime (0.56 of it on the power play), against Devon Levi (GSAx +0.05 per 60)",
-      "His share: 1.05 expected goals and 1.54 assists per 60 at even strength, 1.72 and 3.27 on the power play; on the ice for 3.6 team expected goals per 60",
-      "Finishing 1.07 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1: 62% of 324s team PP, plus part of his surplus",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 0, 1, 1, 2)",
-      "Hit in 32.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.1% raw reads 35.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
-     ],
-     "game": "EDM @ MIN"
     }
    ]
   },
   {
-   "id": "2026-12-08-sc4-8478398-8478864-8482093-8484801",
-   "kind": "sc4-8478398-8478864-8482093-8484801",
+   "id": "2026-12-08-sc4-8478398-8478864-8480830-8484801",
+   "kind": "sc4-8478398-8478864-8480830-8484801",
    "title": "Anytime scorer quadruple \u00b7 longshot",
-   "chance": 0.02863,
-   "miss": 0.97137,
-   "book_price": 2519,
+   "chance": 0.02848,
+   "miss": 0.97152,
+   "book_price": 1794,
    "games": [
     "SEA @ SJS",
     "PHI @ WPG",
@@ -13220,7 +13283,7 @@
      "market": "goals",
      "team": "SJS",
      "prob": 0.4537,
-     "price": 115.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -13234,7 +13297,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 1, 1, 1, 0, 0, 1, 0)",
       "Hit in 41.3% of 20,000 simulated games",
       "Calibrated from graded legs: 41.3% raw reads 45.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +115 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     },
@@ -13262,25 +13325,25 @@
      "game": "PHI @ WPG"
     },
     {
-     "label": "Seth Jarvis anytime goal scorer",
+     "label": "Andrei Svechnikov anytime goal scorer",
      "market": "goals",
      "team": "CAR",
-     "prob": 0.4016,
-     "price": 190.0,
+     "prob": 0.3995,
+     "price": 120.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
-      "Projected 0.45 goals in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
+      "Projected 0.45 goals in 17.0 minutes: 13.5 even strength, 3.5 power play, PP1, 0.0 penalty kill (line 1)",
       "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-      "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
-      "Hit in 36.3% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.3% raw reads 40.2% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+      "CAR expected goals 4.12 before empty net and overtime (0.96 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
+      "His share: 1.01 expected goals and 1.16 assists per 60 at even strength, 2.40 and 2.92 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 326s team PP, plus part of his surplus",
+      "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 0, 2, 0, 2, 0, 2, 1)",
+      "Hit in 36.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 36.1% raw reads 40.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     },
@@ -13310,26 +13373,26 @@
    ]
   },
   {
-   "id": "2026-12-08-sc4-8474564-8476483-8481540-8481596",
-   "kind": "sc4-8474564-8476483-8481540-8481596",
+   "id": "2026-12-08-sc4-8474564-8476483-8481540-8482093",
+   "kind": "sc4-8474564-8476483-8481540-8482093",
    "title": "Anytime scorer quadruple \u00b7 longshot",
-   "chance": 0.01835,
-   "miss": 0.98165,
-   "book_price": 3966,
+   "chance": 0.0185,
+   "miss": 0.9815,
+   "book_price": 3912,
    "games": [
     "CHI @ PIT",
     "VGK @ MTL",
-    "NSH @ CGY",
-    "ANA @ OTT"
+    "NYR @ CAR",
+    "NSH @ CGY"
    ],
    "how_chosen": "the most likely sets of 4 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later quadruple shares at most 1 player with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-09T00:00:00Z",
    "includes_early": [
-    "ANA @ OTT",
     "CHI @ PIT",
     "NSH @ CGY",
+    "NYR @ CAR",
     "VGK @ MTL"
    ],
    "longshot": true,
@@ -13364,7 +13427,7 @@
      "market": "goals",
      "team": "MTL",
      "prob": 0.37,
-     "price": 135.0,
+     "price": 140.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -13378,9 +13441,32 @@
       "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 33.2% of 20,000 simulated games",
       "Calibrated from graded legs: 33.2% raw reads 37.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "VGK @ MTL"
+    },
+    {
+     "label": "Seth Jarvis anytime goal scorer",
+     "market": "goals",
+     "team": "CAR",
+     "prob": 0.3628,
+     "price": 185.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.39 goals in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
+      "CAR expected goals 4.12 before empty net and overtime (0.96 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
+      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
+      "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 32.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.6% raw reads 36.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
+     ],
+     "game": "NYR @ CAR"
     },
     {
      "label": "Steven Stamkos anytime goal scorer",
@@ -13403,29 +13489,6 @@
       "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "NSH @ CGY"
-    },
-    {
-     "label": "Shane Pinto anytime goal scorer",
-     "market": "goals",
-     "team": "OTT",
-     "prob": 0.3598,
-     "price": 195.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.39 goals in 19.7 minutes: 14.4 even strength, 2.4 power play, PP2, 2.8 penalty kill (line 2)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
-      "OTT expected goals 3.26 before empty net and overtime (0.55 of it on the power play), against Lukas Dostal (GSAx -0.18 per 60)",
-      "His share: 1.05 expected goals and 1.03 assists per 60 at even strength, 2.06 and 1.31 on the power play; on the ice for 3.1 team expected goals per 60",
-      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp2: 38% of 344s team PP, plus part of his surplus",
-      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 0, 1, 0, 0, 1, 0, 0)",
-      "Hit in 32.3% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.3% raw reads 36.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
-     ],
-     "game": "ANA @ OTT"
     }
    ]
   },
@@ -13435,7 +13498,7 @@
    "title": "Points & assists single",
    "chance": 0.75655,
    "miss": 0.24345,
-   "book_price": -390,
+   "book_price": -400,
    "games": [
     "SEA @ SJS"
    ],
@@ -13453,7 +13516,7 @@
      "market": "pts",
      "team": "SJS",
      "prob": 0.7565,
-     "price": -390.0,
+     "price": -400.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -13466,7 +13529,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -13476,12 +13539,12 @@
    "id": "2026-12-08-ptsx2",
    "kind": "ptsx2",
    "title": "Points & assists double",
-   "chance": 0.52028,
-   "miss": 0.47972,
-   "book_price": -107,
+   "chance": 0.52001,
+   "miss": 0.47999,
+   "book_price": -132,
    "games": [
     "SEA @ SJS",
-    "NYR @ CAR"
+    "PHI @ WPG"
    ],
    "how_chosen": "the 2 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "rungs_verified": true,
@@ -13497,7 +13560,7 @@
      "market": "pts",
      "team": "SJS",
      "prob": 0.7565,
-     "price": -390.0,
+     "price": -400.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -13510,98 +13573,9 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
-    },
-    {
-     "label": "Seth Jarvis 1+ points",
-     "market": "pts",
-     "team": "CAR",
-     "prob": 0.6877,
-     "price": -185.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 1.12 points in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-      "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 3, 0, 1, 1, 0, 0, 1, 0)",
-      "Hit in 67.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 67.9% raw reads 68.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
-     ],
-     "game": "NYR @ CAR"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-08-ptsx3",
-   "kind": "ptsx3",
-   "title": "Points & assists triple",
-   "chance": 0.35761,
-   "miss": 0.64239,
-   "book_price": 173,
-   "games": [
-    "SEA @ SJS",
-    "NYR @ CAR",
-    "PHI @ WPG"
-   ],
-   "how_chosen": "the 3 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
-   "rungs_verified": true,
-   "priced": true,
-   "start_utc": "2026-12-09T00:00:00Z",
-   "includes_early": [],
-   "longshot": false,
-   "relaxed": false,
-   "note": "",
-   "legs": [
-    {
-     "label": "Macklin Celebrini 1+ points",
-     "market": "pts",
-     "team": "SJS",
-     "prob": 0.7565,
-     "price": -390.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 1.38 points in 21.6 minutes: 17.7 even strength, 3.6 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
-      "SJS expected goals 3.18 before empty net and overtime (0.84 of it on the power play), against Nikke Kokko (too few starts to rate, priced as league average)",
-      "His share: 1.13 expected goals and 1.57 assists per 60 at even strength, 1.61 and 4.90 on the power play; on the ice for 3.2 team expected goals per 60",
-      "Tonight's deployment: pp1: 62% of 343s team PP, plus part of his surplus",
-      "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
-      "Hit in 74.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
-     ],
-     "game": "SEA @ SJS"
-    },
-    {
-     "label": "Seth Jarvis 1+ points",
-     "market": "pts",
-     "team": "CAR",
-     "prob": 0.6877,
-     "price": -185.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 1.12 points in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-      "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 3, 0, 1, 1, 0, 0, 1, 0)",
-      "Hit in 67.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 67.9% raw reads 68.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
-     ],
-     "game": "NYR @ CAR"
     },
     {
      "label": "Mark Scheifele 1+ points",
@@ -13628,19 +13602,18 @@
    ]
   },
   {
-   "id": "2026-12-08-ptsx4",
-   "kind": "ptsx4",
-   "title": "Points & assists quadruple",
-   "chance": 0.23819,
-   "miss": 0.76181,
-   "book_price": 296,
+   "id": "2026-12-08-ptsx3",
+   "kind": "ptsx3",
+   "title": "Points & assists triple",
+   "chance": 0.34636,
+   "miss": 0.65364,
+   "book_price": 156,
    "games": [
     "SEA @ SJS",
-    "NYR @ CAR",
     "PHI @ WPG",
     "VGK @ MTL"
    ],
-   "how_chosen": "the 4 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
+   "how_chosen": "the 3 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-09T00:00:00Z",
@@ -13654,7 +13627,7 @@
      "market": "pts",
      "team": "SJS",
      "prob": 0.7565,
-     "price": -390.0,
+     "price": -400.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -13667,31 +13640,9 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
-    },
-    {
-     "label": "Seth Jarvis 1+ points",
-     "market": "pts",
-     "team": "CAR",
-     "prob": 0.6877,
-     "price": -185.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 1.12 points in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-      "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 3, 0, 1, 1, 0, 0, 1, 0)",
-      "Hit in 67.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 67.9% raw reads 68.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
-     ],
-     "game": "NYR @ CAR"
     },
     {
      "label": "Mark Scheifele 1+ points",
@@ -13740,12 +13691,124 @@
    ]
   },
   {
+   "id": "2026-12-08-ptsx4",
+   "kind": "ptsx4",
+   "title": "Points & assists quadruple",
+   "chance": 0.23001,
+   "miss": 0.76999,
+   "book_price": 225,
+   "games": [
+    "SEA @ SJS",
+    "PHI @ WPG",
+    "VGK @ MTL",
+    "EDM @ MIN"
+   ],
+   "how_chosen": "the 4 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-09T00:00:00Z",
+   "includes_early": [],
+   "longshot": false,
+   "relaxed": false,
+   "note": "",
+   "legs": [
+    {
+     "label": "Macklin Celebrini 1+ points",
+     "market": "pts",
+     "team": "SJS",
+     "prob": 0.7565,
+     "price": -400.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.38 points in 21.6 minutes: 17.7 even strength, 3.6 power play, PP1, 0.3 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+      "SJS expected goals 3.18 before empty net and overtime (0.84 of it on the power play), against Nikke Kokko (too few starts to rate, priced as league average)",
+      "His share: 1.13 expected goals and 1.57 assists per 60 at even strength, 1.61 and 4.90 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 343s team PP, plus part of his surplus",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
+      "Hit in 74.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
+     ],
+     "game": "SEA @ SJS"
+    },
+    {
+     "label": "Mark Scheifele 1+ points",
+     "market": "pts",
+     "team": "WPG",
+     "prob": 0.6874,
+     "price": -245.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.14 points in 21.7 minutes: 18.7 even strength, 3.0 power play, PP1, 0.1 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "WPG expected goals 3.01 before empty net and overtime (0.55 of it on the power play), against Joseph Woll (GSAx -0.07 per 60)",
+      "His share: 0.89 expected goals and 1.85 assists per 60 at even strength, 1.55 and 3.72 on the power play; on the ice for 3.4 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 278s team PP, plus part of his surplus",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 1, 1, 0, 1, 0, 1, 2, 1, 1, 3)",
+      "Hit in 67.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 67.8% raw reads 68.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -245 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PHI @ WPG"
+    },
+    {
+     "label": "Nick Suzuki 1+ points",
+     "market": "pts",
+     "team": "MTL",
+     "prob": 0.6661,
+     "price": -220.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.07 points in 20.2 minutes: 16.9 even strength, 3.1 power play, PP1, 0.1 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
+      "MTL expected goals 2.85 before empty net and overtime (0.59 of it on the power play), against Adin Hill (GSAx -0.11 per 60)",
+      "His share: 0.85 expected goals and 1.46 assists per 60 at even strength, 1.95 and 3.86 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 287s team PP, plus part of his surplus",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 2, 0, 0, 1, 0, 0, 0, 2, 1)",
+      "Hit in 65.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.7% raw reads 66.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -220 for this rung; the price is not an input to the pick"
+     ],
+     "game": "VGK @ MTL"
+    },
+    {
+     "label": "Kirill Kaprizov 1+ points",
+     "market": "pts",
+     "team": "MIN",
+     "prob": 0.6641,
+     "price": -370.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.06 points in 21.6 minutes: 17.9 even strength, 3.6 power play, PP1, 0.1 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
+      "MIN expected goals 2.60 before empty net and overtime (0.56 of it on the power play), against Devon Levi (GSAx +0.05 per 60)",
+      "His share: 1.02 expected goals and 1.89 assists per 60 at even strength, 2.61 and 2.63 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 324s team PP, plus part of his surplus",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 0, 0, 0, 4, 2, 3, 3)",
+      "Hit in 65.5% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.5% raw reads 66.4% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
+     ],
+     "game": "EDM @ MIN"
+    }
+   ]
+  },
+  {
    "id": "2026-12-08-anyx2",
    "kind": "anyx2",
    "title": "Anytime props 2-leg",
    "chance": 0.41904,
    "miss": 0.58096,
-   "book_price": 137,
+   "book_price": 125,
    "games": [
     "CHI @ PIT",
     "SEA @ SJS"
@@ -13776,7 +13839,7 @@
      "market": "goals",
      "team": "SJS",
      "prob": 0.4537,
-     "price": 115.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -13790,7 +13853,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 1, 1, 1, 0, 0, 1, 0)",
       "Hit in 41.3% of 20,000 simulated games",
       "Calibrated from graded legs: 41.3% raw reads 45.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +115 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -13802,7 +13865,7 @@
    "title": "Anytime props 3-leg",
    "chance": 0.38109,
    "miss": 0.61891,
-   "book_price": 160,
+   "book_price": 148,
    "games": [
     "CHI @ PIT",
     "COL @ STL",
@@ -13846,7 +13909,7 @@
      "market": "goals",
      "team": "SJS",
      "prob": 0.4537,
-     "price": 115.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -13860,7 +13923,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 1, 1, 1, 0, 0, 1, 0)",
       "Hit in 41.3% of 20,000 simulated games",
       "Calibrated from graded legs: 41.3% raw reads 45.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +115 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -13872,7 +13935,7 @@
    "title": "Anytime props 4-leg",
    "chance": 0.34577,
    "miss": 0.65423,
-   "book_price": 193,
+   "book_price": 176,
    "games": [
     "CHI @ PIT",
     "COL @ STL",
@@ -13916,7 +13979,7 @@
      "market": "goals",
      "team": "SJS",
      "prob": 0.4537,
-     "price": 115.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -13930,7 +13993,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 1, 1, 1, 0, 0, 1, 0)",
       "Hit in 41.3% of 20,000 simulated games",
       "Calibrated from graded legs: 41.3% raw reads 45.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +115 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     },
@@ -13939,7 +14002,7 @@
      "market": "sog",
      "team": "SEA",
      "prob": 0.903,
-     "price": -800.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -13954,7 +14017,7 @@
    "title": "Anytime props 5-leg",
    "chance": 0.31245,
    "miss": 0.68755,
-   "book_price": 225,
+   "book_price": 206,
    "games": [
     "CHI @ PIT",
     "COL @ STL",
@@ -14010,7 +14073,7 @@
      "market": "goals",
      "team": "SJS",
      "prob": 0.4537,
-     "price": 115.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14024,7 +14087,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 1, 1, 1, 0, 0, 1, 0)",
       "Hit in 41.3% of 20,000 simulated games",
       "Calibrated from graded legs: 41.3% raw reads 45.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +115 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     },
@@ -14033,7 +14096,7 @@
      "market": "sog",
      "team": "SEA",
      "prob": 0.903,
-     "price": -800.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14048,7 +14111,7 @@
    "title": "Anytime props 6-leg",
    "chance": 0.28023,
    "miss": 0.71977,
-   "book_price": 258,
+   "book_price": 240,
    "games": [
     "CHI @ PIT",
     "COL @ STL",
@@ -14104,7 +14167,7 @@
      "market": "goals",
      "team": "SJS",
      "prob": 0.4537,
-     "price": 115.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14118,7 +14181,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 0, 1, 1, 1, 1, 1, 0, 0, 1, 0)",
       "Hit in 41.3% of 20,000 simulated games",
       "Calibrated from graded legs: 41.3% raw reads 45.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +115 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     },
@@ -14127,7 +14190,7 @@
      "market": "sog",
      "team": "SEA",
      "prob": 0.903,
-     "price": -800.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14139,7 +14202,7 @@
      "market": "sog",
      "team": "SEA",
      "prob": 0.8893,
-     "price": -1000.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14219,7 +14282,7 @@
    "title": "Points & assists 3-leg",
    "chance": 0.39692,
    "miss": 0.60308,
-   "book_price": 144,
+   "book_price": 142,
    "games": [
     "PHI @ WPG",
     "SEA @ SJS"
@@ -14282,7 +14345,7 @@
      "market": "pts",
      "team": "SJS",
      "prob": 0.7565,
-     "price": -390.0,
+     "price": -400.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14295,7 +14358,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -14305,11 +14368,11 @@
    "id": "2026-12-08-pax4",
    "kind": "pax4",
    "title": "Points & assists 4-leg",
-   "chance": 0.27296,
-   "miss": 0.72704,
-   "book_price": 275,
+   "chance": 0.26437,
+   "miss": 0.73563,
+   "book_price": 253,
    "games": [
-    "NYR @ CAR",
+    "VGK @ MTL",
     "PHI @ WPG",
     "SEA @ SJS"
    ],
@@ -14323,26 +14386,26 @@
    "note": "",
    "legs": [
     {
-     "label": "Seth Jarvis 1+ points",
+     "label": "Nick Suzuki 1+ points",
      "market": "pts",
-     "team": "CAR",
-     "prob": 0.6877,
-     "price": -185.0,
+     "team": "MTL",
+     "prob": 0.6661,
+     "price": -220.0,
      "book": "draftkings",
-     "matchup": "strong",
+     "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 1.12 points in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-      "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 3, 0, 1, 1, 0, 0, 1, 0)",
-      "Hit in 67.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 67.9% raw reads 68.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
+      "Projected 1.07 points in 20.2 minutes: 16.9 even strength, 3.1 power play, PP1, 0.1 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
+      "MTL expected goals 2.85 before empty net and overtime (0.59 of it on the power play), against Adin Hill (GSAx -0.11 per 60)",
+      "His share: 0.85 expected goals and 1.46 assists per 60 at even strength, 1.95 and 3.86 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 287s team PP, plus part of his surplus",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 2, 0, 0, 1, 0, 0, 0, 2, 1)",
+      "Hit in 65.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.7% raw reads 66.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -220 for this rung; the price is not an input to the pick"
      ],
-     "game": "NYR @ CAR"
+     "game": "VGK @ MTL"
     },
     {
      "label": "Mark Scheifele 1+ points",
@@ -14393,7 +14456,7 @@
      "market": "pts",
      "team": "SJS",
      "prob": 0.7565,
-     "price": -390.0,
+     "price": -400.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14406,7 +14469,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -14418,7 +14481,7 @@
    "title": "Points & assists 5-leg",
    "chance": 0.19046,
    "miss": 0.80954,
-   "book_price": 316,
+   "book_price": 314,
    "games": [
     "PHI @ WPG",
     "EDM @ MIN",
@@ -14526,7 +14589,7 @@
      "market": "pts",
      "team": "SJS",
      "prob": 0.7565,
-     "price": -390.0,
+     "price": -400.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14539,7 +14602,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -14549,11 +14612,11 @@
    "id": "2026-12-08-pax6",
    "kind": "pax6",
    "title": "Points & assists 6-leg",
-   "chance": 0.13098,
-   "miss": 0.86902,
-   "book_price": 541,
+   "chance": 0.12686,
+   "miss": 0.87314,
+   "book_price": 502,
    "games": [
-    "NYR @ CAR",
+    "VGK @ MTL",
     "PHI @ WPG",
     "EDM @ MIN",
     "SEA @ SJS"
@@ -14568,26 +14631,26 @@
    "note": "",
    "legs": [
     {
-     "label": "Seth Jarvis 1+ points",
+     "label": "Nick Suzuki 1+ points",
      "market": "pts",
-     "team": "CAR",
-     "prob": 0.6877,
-     "price": -185.0,
+     "team": "MTL",
+     "prob": 0.6661,
+     "price": -220.0,
      "book": "draftkings",
-     "matchup": "strong",
+     "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 1.12 points in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-      "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 3, 0, 1, 1, 0, 0, 1, 0)",
-      "Hit in 67.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 67.9% raw reads 68.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
+      "Projected 1.07 points in 20.2 minutes: 16.9 even strength, 3.1 power play, PP1, 0.1 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
+      "MTL expected goals 2.85 before empty net and overtime (0.59 of it on the power play), against Adin Hill (GSAx -0.11 per 60)",
+      "His share: 0.85 expected goals and 1.46 assists per 60 at even strength, 1.95 and 3.86 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 287s team PP, plus part of his surplus",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 2, 0, 0, 1, 0, 0, 0, 2, 1)",
+      "Hit in 65.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.7% raw reads 66.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -220 for this rung; the price is not an input to the pick"
      ],
-     "game": "NYR @ CAR"
+     "game": "VGK @ MTL"
     },
     {
      "label": "Mark Scheifele 1+ points",
@@ -14682,7 +14745,7 @@
      "market": "pts",
      "team": "SJS",
      "prob": 0.7565,
-     "price": -390.0,
+     "price": -400.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14695,7 +14758,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -14773,7 +14836,7 @@
    "title": "Points, goals & assists 3-leg",
    "chance": 0.24705,
    "miss": 0.75295,
-   "book_price": 272,
+   "book_price": 270,
    "games": [
     "PHI @ WPG",
     "SEA @ SJS"
@@ -14837,7 +14900,7 @@
      "market": "pts",
      "team": "SJS",
      "prob": 0.7565,
-     "price": -390.0,
+     "price": -400.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14850,7 +14913,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -14860,11 +14923,11 @@
    "id": "2026-12-08-pgax4",
    "kind": "pgax4",
    "title": "Points, goals & assists 4-leg",
-   "chance": 0.1699,
-   "miss": 0.8301,
-   "book_price": 472,
+   "chance": 0.16455,
+   "miss": 0.83545,
+   "book_price": 438,
    "games": [
-    "NYR @ CAR",
+    "VGK @ MTL",
     "PHI @ WPG",
     "SEA @ SJS"
    ],
@@ -14878,26 +14941,26 @@
    "note": "",
    "legs": [
     {
-     "label": "Seth Jarvis 1+ points",
+     "label": "Nick Suzuki 1+ points",
      "market": "pts",
-     "team": "CAR",
-     "prob": 0.6877,
-     "price": -185.0,
+     "team": "MTL",
+     "prob": 0.6661,
+     "price": -220.0,
      "book": "draftkings",
-     "matchup": "strong",
+     "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 1.12 points in 17.4 minutes: 13.0 even strength, 2.6 power play, PP1, 1.8 penalty kill (line 3)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.31 from his own baseline)",
-      "CAR expected goals 4.16 before empty net and overtime (0.97 of it on the power play), against Dylan Garand (GSAx +0.01 per 60)",
-      "His share: 1.02 expected goals and 1.33 assists per 60 at even strength, 1.91 and 3.76 on the power play; on the ice for 3.3 team expected goals per 60",
-      "Tonight's deployment: f3 tonight, usually f2 minutes: -18s EV, pp1 on the projected lines: power-play time kept at his usual 157s until lines are confirmed",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 3, 0, 1, 1, 0, 0, 1, 0)",
-      "Hit in 67.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 67.9% raw reads 68.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
+      "Projected 1.07 points in 20.2 minutes: 16.9 even strength, 3.1 power play, PP1, 0.1 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
+      "MTL expected goals 2.85 before empty net and overtime (0.59 of it on the power play), against Adin Hill (GSAx -0.11 per 60)",
+      "His share: 0.85 expected goals and 1.46 assists per 60 at even strength, 1.95 and 3.86 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 287s team PP, plus part of his surplus",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 2, 0, 0, 1, 0, 0, 0, 2, 1)",
+      "Hit in 65.7% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.7% raw reads 66.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -220 for this rung; the price is not an input to the pick"
      ],
-     "game": "NYR @ CAR"
+     "game": "VGK @ MTL"
     },
     {
      "label": "Kyle Connor anytime goal scorer",
@@ -14949,7 +15012,7 @@
      "market": "pts",
      "team": "SJS",
      "prob": 0.7565,
-     "price": -390.0,
+     "price": -400.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -14962,7 +15025,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -14974,7 +15037,7 @@
    "title": "Points, goals & assists 5-leg",
    "chance": 0.11855,
    "miss": 0.88145,
-   "book_price": 535,
+   "book_price": 531,
    "games": [
     "PHI @ WPG",
     "EDM @ MIN",
@@ -15083,7 +15146,7 @@
      "market": "pts",
      "team": "SJS",
      "prob": 0.7565,
-     "price": -390.0,
+     "price": -400.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -15096,7 +15159,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 2, 0, 2, 2, 0)",
       "Hit in 74.9% of 20,000 simulated games",
       "Calibrated from graded legs: 74.9% raw reads 75.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
      ],
      "game": "SEA @ SJS"
     }
@@ -15105,7 +15168,7 @@
  ],
  "multi_notes": [
   "Some anytime scorer triple tonight is under the 5% a slip needs (the most likely of those is 4.7%): each is shown labelled as a longshot.",
-  "Every anytime scorer quadruple tonight is under the 5% a slip needs (the most likely of those is 2.9%): each is shown labelled as a longshot.",
+  "Every anytime scorer quadruple tonight is under the 5% a slip needs (the most likely of those is 2.8%): each is shown labelled as a longshot.",
   "No every-game anytime scorer slip: with 10 games it is 0.01%, under the 5% a slip needs, and only scorer triples and quadruples are shown under it."
  ],
  "moneyline_parlays": [
@@ -15113,9 +15176,9 @@
    "id": "2026-12-08-mlp3",
    "kind": "mlp3",
    "title": "3-game moneyline parlay",
-   "chance": 0.3169,
-   "miss": 0.6831,
-   "book_price": 172,
+   "chance": 0.31491,
+   "miss": 0.68509,
+   "book_price": 163,
    "games": [
     "NYR @ CAR",
     "CHI @ PIT",
@@ -15138,17 +15201,17 @@
      "label": "CAR moneyline",
      "market": "ml",
      "team": "CAR",
-     "prob": 0.783,
-     "price": -410.0,
+     "prob": 0.7781,
+     "price": -420.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
      "why": [
-      "Simulated score: NYR 2.38, CAR 4.34 (total 6.72); CAR win 78%, overtime 16%",
+      "Simulated score: NYR 2.39, CAR 4.32 (total 6.70); CAR win 78%, overtime 17%",
       "NYR: 1.72 expected goals at 5v5, 0.39 on 4.5 power-play minutes; this season's goals per expected goal x1.024; facing Pyotr Kochetkov (GSAx/60 +0.24) x0.925; road x0.967; second night of a back-to-back x0.970; out: Mika Zibanejad, Eeli Tolvanen, Glenn Gawdin x0.937",
-      "CAR: 2.98 expected goals at 5v5, 0.97 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030",
-      "Hit in 78.3% of 20,000 simulated games",
-      "Listed at fanduel at -410 for this rung; the price is not an input to the pick"
+      "CAR: 2.96 expected goals at 5v5, 0.96 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030; out: Jesperi Kotkaniemi x0.992",
+      "Hit in 77.8% of 20,000 simulated games",
+      "Listed at fanduel at -420 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     },
@@ -15157,7 +15220,7 @@
      "market": "ml",
      "team": "PIT",
      "prob": 0.6613,
-     "price": -225.0,
+     "price": -245.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15169,7 +15232,7 @@
      "market": "ml",
      "team": "OTT",
      "prob": 0.612,
-     "price": -194.0,
+     "price": -196.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15182,9 +15245,9 @@
    "id": "2026-12-08-mlp4",
    "kind": "mlp4",
    "title": "4-game moneyline parlay",
-   "chance": 0.1909,
-   "miss": 0.8091,
-   "book_price": 340,
+   "chance": 0.1897,
+   "miss": 0.8103,
+   "book_price": 326,
    "games": [
     "NYR @ CAR",
     "CHI @ PIT",
@@ -15209,17 +15272,17 @@
      "label": "CAR moneyline",
      "market": "ml",
      "team": "CAR",
-     "prob": 0.783,
-     "price": -410.0,
+     "prob": 0.7781,
+     "price": -420.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
      "why": [
-      "Simulated score: NYR 2.38, CAR 4.34 (total 6.72); CAR win 78%, overtime 16%",
+      "Simulated score: NYR 2.39, CAR 4.32 (total 6.70); CAR win 78%, overtime 17%",
       "NYR: 1.72 expected goals at 5v5, 0.39 on 4.5 power-play minutes; this season's goals per expected goal x1.024; facing Pyotr Kochetkov (GSAx/60 +0.24) x0.925; road x0.967; second night of a back-to-back x0.970; out: Mika Zibanejad, Eeli Tolvanen, Glenn Gawdin x0.937",
-      "CAR: 2.98 expected goals at 5v5, 0.97 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030",
-      "Hit in 78.3% of 20,000 simulated games",
-      "Listed at fanduel at -410 for this rung; the price is not an input to the pick"
+      "CAR: 2.96 expected goals at 5v5, 0.96 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030; out: Jesperi Kotkaniemi x0.992",
+      "Hit in 77.8% of 20,000 simulated games",
+      "Listed at fanduel at -420 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     },
@@ -15228,7 +15291,7 @@
      "market": "ml",
      "team": "PIT",
      "prob": 0.6613,
-     "price": -225.0,
+     "price": -245.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15240,7 +15303,7 @@
      "market": "ml",
      "team": "OTT",
      "prob": 0.612,
-     "price": -194.0,
+     "price": -196.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15265,9 +15328,9 @@
    "id": "2026-12-08-mlp5",
    "kind": "mlp5",
    "title": "5-game moneyline parlay",
-   "chance": 0.11104,
-   "miss": 0.88896,
-   "book_price": 650,
+   "chance": 0.11034,
+   "miss": 0.88966,
+   "book_price": 626,
    "games": [
     "NYR @ CAR",
     "CHI @ PIT",
@@ -15294,17 +15357,17 @@
      "label": "CAR moneyline",
      "market": "ml",
      "team": "CAR",
-     "prob": 0.783,
-     "price": -410.0,
+     "prob": 0.7781,
+     "price": -420.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
      "why": [
-      "Simulated score: NYR 2.38, CAR 4.34 (total 6.72); CAR win 78%, overtime 16%",
+      "Simulated score: NYR 2.39, CAR 4.32 (total 6.70); CAR win 78%, overtime 17%",
       "NYR: 1.72 expected goals at 5v5, 0.39 on 4.5 power-play minutes; this season's goals per expected goal x1.024; facing Pyotr Kochetkov (GSAx/60 +0.24) x0.925; road x0.967; second night of a back-to-back x0.970; out: Mika Zibanejad, Eeli Tolvanen, Glenn Gawdin x0.937",
-      "CAR: 2.98 expected goals at 5v5, 0.97 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030",
-      "Hit in 78.3% of 20,000 simulated games",
-      "Listed at fanduel at -410 for this rung; the price is not an input to the pick"
+      "CAR: 2.96 expected goals at 5v5, 0.96 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030; out: Jesperi Kotkaniemi x0.992",
+      "Hit in 77.8% of 20,000 simulated games",
+      "Listed at fanduel at -420 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     },
@@ -15313,7 +15376,7 @@
      "market": "ml",
      "team": "PIT",
      "prob": 0.6613,
-     "price": -225.0,
+     "price": -245.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15325,7 +15388,7 @@
      "market": "ml",
      "team": "OTT",
      "prob": 0.612,
-     "price": -194.0,
+     "price": -196.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15368,9 +15431,9 @@
    "id": "2026-12-08-mlp6",
    "kind": "mlp6",
    "title": "6-game moneyline parlay",
-   "chance": 0.06437,
-   "miss": 0.93563,
-   "book_price": 1287,
+   "chance": 0.06397,
+   "miss": 0.93603,
+   "book_price": 1241,
    "games": [
     "NYR @ CAR",
     "CHI @ PIT",
@@ -15399,17 +15462,17 @@
      "label": "CAR moneyline",
      "market": "ml",
      "team": "CAR",
-     "prob": 0.783,
-     "price": -410.0,
+     "prob": 0.7781,
+     "price": -420.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
      "why": [
-      "Simulated score: NYR 2.38, CAR 4.34 (total 6.72); CAR win 78%, overtime 16%",
+      "Simulated score: NYR 2.39, CAR 4.32 (total 6.70); CAR win 78%, overtime 17%",
       "NYR: 1.72 expected goals at 5v5, 0.39 on 4.5 power-play minutes; this season's goals per expected goal x1.024; facing Pyotr Kochetkov (GSAx/60 +0.24) x0.925; road x0.967; second night of a back-to-back x0.970; out: Mika Zibanejad, Eeli Tolvanen, Glenn Gawdin x0.937",
-      "CAR: 2.98 expected goals at 5v5, 0.97 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030",
-      "Hit in 78.3% of 20,000 simulated games",
-      "Listed at fanduel at -410 for this rung; the price is not an input to the pick"
+      "CAR: 2.96 expected goals at 5v5, 0.96 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030; out: Jesperi Kotkaniemi x0.992",
+      "Hit in 77.8% of 20,000 simulated games",
+      "Listed at fanduel at -420 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     },
@@ -15418,7 +15481,7 @@
      "market": "ml",
      "team": "PIT",
      "prob": 0.6613,
-     "price": -225.0,
+     "price": -245.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15430,7 +15493,7 @@
      "market": "ml",
      "team": "OTT",
      "prob": 0.612,
-     "price": -194.0,
+     "price": -196.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15493,9 +15556,9 @@
    "id": "2026-12-08-gl3",
    "kind": "gl3",
    "title": "Game lines \u00b7 3 games",
-   "chance": 0.39024,
-   "miss": 0.60976,
-   "book_price": 197,
+   "chance": 0.3878,
+   "miss": 0.6122,
+   "book_price": 196,
    "games": [
     "NYR @ CAR",
     "EDM @ MIN",
@@ -15518,17 +15581,17 @@
      "label": "CAR moneyline",
      "market": "ml",
      "team": "CAR",
-     "prob": 0.783,
-     "price": -410.0,
+     "prob": 0.7781,
+     "price": -420.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
      "why": [
-      "Simulated score: NYR 2.38, CAR 4.34 (total 6.72); CAR win 78%, overtime 16%",
+      "Simulated score: NYR 2.39, CAR 4.32 (total 6.70); CAR win 78%, overtime 17%",
       "NYR: 1.72 expected goals at 5v5, 0.39 on 4.5 power-play minutes; this season's goals per expected goal x1.024; facing Pyotr Kochetkov (GSAx/60 +0.24) x0.925; road x0.967; second night of a back-to-back x0.970; out: Mika Zibanejad, Eeli Tolvanen, Glenn Gawdin x0.937",
-      "CAR: 2.98 expected goals at 5v5, 0.97 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030",
-      "Hit in 78.3% of 20,000 simulated games",
-      "Listed at fanduel at -410 for this rung; the price is not an input to the pick"
+      "CAR: 2.96 expected goals at 5v5, 0.96 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030; out: Jesperi Kotkaniemi x0.992",
+      "Hit in 77.8% of 20,000 simulated games",
+      "Listed at fanduel at -420 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     },
@@ -15562,9 +15625,9 @@
    "id": "2026-12-08-gl4",
    "kind": "gl4",
    "title": "Game lines \u00b7 4 games",
-   "chance": 0.26833,
-   "miss": 0.73167,
-   "book_price": 332,
+   "chance": 0.26665,
+   "miss": 0.73335,
+   "book_price": 333,
    "games": [
     "NYR @ CAR",
     "EDM @ MIN",
@@ -15589,17 +15652,17 @@
      "label": "CAR moneyline",
      "market": "ml",
      "team": "CAR",
-     "prob": 0.783,
-     "price": -410.0,
+     "prob": 0.7781,
+     "price": -420.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
      "why": [
-      "Simulated score: NYR 2.38, CAR 4.34 (total 6.72); CAR win 78%, overtime 16%",
+      "Simulated score: NYR 2.39, CAR 4.32 (total 6.70); CAR win 78%, overtime 17%",
       "NYR: 1.72 expected goals at 5v5, 0.39 on 4.5 power-play minutes; this season's goals per expected goal x1.024; facing Pyotr Kochetkov (GSAx/60 +0.24) x0.925; road x0.967; second night of a back-to-back x0.970; out: Mika Zibanejad, Eeli Tolvanen, Glenn Gawdin x0.937",
-      "CAR: 2.98 expected goals at 5v5, 0.97 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030",
-      "Hit in 78.3% of 20,000 simulated games",
-      "Listed at fanduel at -410 for this rung; the price is not an input to the pick"
+      "CAR: 2.96 expected goals at 5v5, 0.96 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030; out: Jesperi Kotkaniemi x0.992",
+      "Hit in 77.8% of 20,000 simulated games",
+      "Listed at fanduel at -420 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     },
@@ -15632,7 +15695,7 @@
      "market": "spread",
      "team": "BOS",
      "prob": 0.6876,
-     "price": -220.0,
+     "price": -215.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15645,9 +15708,9 @@
    "id": "2026-12-08-gl5",
    "kind": "gl5",
    "title": "Game lines \u00b7 5 games",
-   "chance": 0.17746,
-   "miss": 0.82254,
-   "book_price": 524,
+   "chance": 0.17635,
+   "miss": 0.82365,
+   "book_price": 510,
    "games": [
     "NYR @ CAR",
     "EDM @ MIN",
@@ -15674,17 +15737,17 @@
      "label": "CAR moneyline",
      "market": "ml",
      "team": "CAR",
-     "prob": 0.783,
-     "price": -410.0,
+     "prob": 0.7781,
+     "price": -420.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
      "why": [
-      "Simulated score: NYR 2.38, CAR 4.34 (total 6.72); CAR win 78%, overtime 16%",
+      "Simulated score: NYR 2.39, CAR 4.32 (total 6.70); CAR win 78%, overtime 17%",
       "NYR: 1.72 expected goals at 5v5, 0.39 on 4.5 power-play minutes; this season's goals per expected goal x1.024; facing Pyotr Kochetkov (GSAx/60 +0.24) x0.925; road x0.967; second night of a back-to-back x0.970; out: Mika Zibanejad, Eeli Tolvanen, Glenn Gawdin x0.937",
-      "CAR: 2.98 expected goals at 5v5, 0.97 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030",
-      "Hit in 78.3% of 20,000 simulated games",
-      "Listed at fanduel at -410 for this rung; the price is not an input to the pick"
+      "CAR: 2.96 expected goals at 5v5, 0.96 on 5.5 power-play minutes; this season's goals per expected goal x1.024; facing Dylan Garand (GSAx/60 +0.01) x0.996; home ice x1.034; opponent on a back-to-back x1.030; out: Jesperi Kotkaniemi x0.992",
+      "Hit in 77.8% of 20,000 simulated games",
+      "Listed at fanduel at -420 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ CAR"
     },
@@ -15717,7 +15780,7 @@
      "market": "spread",
      "team": "BOS",
      "prob": 0.6876,
-     "price": -220.0,
+     "price": -215.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15729,7 +15792,7 @@
      "market": "ml",
      "team": "PIT",
      "prob": 0.6613,
-     "price": -225.0,
+     "price": -245.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -15749,7 +15812,7 @@
    "game_id": 2026020495,
    "prob": 0.4537,
    "prob_raw": 0.4132,
-   "price": 115.0,
+   "price": 105.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -15767,13 +15830,13 @@
    "early": true
   },
   {
-   "player": "Seth Jarvis",
+   "player": "Andrei Svechnikov",
    "team": "CAR",
    "game": "NYR @ CAR",
    "game_id": 2026020490,
-   "prob": 0.4016,
-   "prob_raw": 0.3626,
-   "price": 190.0,
+   "prob": 0.3995,
+   "prob_raw": 0.3606,
+   "price": 120.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -15809,9 +15872,21 @@
    "game_id": 2026020486,
    "prob": 0.37,
    "prob_raw": 0.3324,
-   "price": 135.0,
+   "price": 140.0,
    "book": "draftkings",
    "matchup": "neutral",
+   "early": true
+  },
+  {
+   "player": "Seth Jarvis",
+   "team": "CAR",
+   "game": "NYR @ CAR",
+   "game_id": 2026020490,
+   "prob": 0.3628,
+   "prob_raw": 0.3255,
+   "price": 185.0,
+   "book": "draftkings",
+   "matchup": "strong",
    "early": true
   },
   {
@@ -15833,7 +15908,7 @@
    "game_id": 2026020487,
    "prob": 0.3598,
    "prob_raw": 0.3227,
-   "price": 195.0,
+   "price": 190.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -15857,7 +15932,7 @@
    "game_id": 2026020488,
    "prob": 0.357,
    "prob_raw": 0.3201,
-   "price": 195.0,
+   "price": 175.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
@@ -15881,7 +15956,7 @@
    "game_id": 2026020487,
    "prob": 0.3493,
    "prob_raw": 0.3128,
-   "price": 155.0,
+   "price": 150.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -15929,7 +16004,7 @@
    "game_id": 2026020488,
    "prob": 0.3353,
    "prob_raw": 0.2995,
-   "price": 165.0,
+   "price": 170.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
@@ -15941,7 +16016,7 @@
    "game_id": 2026020486,
    "prob": 0.3336,
    "prob_raw": 0.2979,
-   "price": 195.0,
+   "price": 190.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
@@ -15977,7 +16052,7 @@
    "game_id": 2026020486,
    "prob": 0.3267,
    "prob_raw": 0.2914,
-   "price": 255.0,
+   "price": 270.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
@@ -16037,7 +16112,7 @@
    "game_id": 2026020486,
    "prob": 0.319,
    "prob_raw": 0.2842,
-   "price": 205.0,
+   "price": 210.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
@@ -16061,7 +16136,7 @@
    "game_id": 2026020495,
    "prob": 0.3174,
    "prob_raw": 0.2828,
-   "price": 190.0,
+   "price": 200.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -16073,33 +16148,9 @@
    "game_id": 2026020488,
    "prob": 0.3172,
    "prob_raw": 0.2826,
-   "price": 215.0,
+   "price": 210.0,
    "book": "draftkings",
    "matchup": "neutral",
-   "early": true
-  },
-  {
-   "player": "Mark Jankowski",
-   "team": "CAR",
-   "game": "NYR @ CAR",
-   "game_id": 2026020490,
-   "prob": 0.3103,
-   "prob_raw": 0.2761,
-   "price": 310.0,
-   "book": "draftkings",
-   "matchup": "strong",
-   "early": true
-  },
-  {
-   "player": "Taylor Hall",
-   "team": "CAR",
-   "game": "NYR @ CAR",
-   "game_id": 2026020490,
-   "prob": 0.3075,
-   "prob_raw": 0.2735,
-   "price": 310.0,
-   "book": "draftkings",
-   "matchup": "strong",
    "early": true
   },
   {
@@ -16133,7 +16184,7 @@
    "game_id": 2026020491,
    "prob": 0.3041,
    "prob_raw": 0.2703,
-   "price": 230.0,
+   "price": 235.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -16157,7 +16208,7 @@
    "game_id": 2026020491,
    "prob": 0.302,
    "prob_raw": 0.2683,
-   "price": 210.0,
+   "price": 205.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
