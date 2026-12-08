@@ -157,6 +157,83 @@ def test_europe_fills_a_game_with_no_slip_from_the_moneyline_and_says_so():
     assert none["europe_tickets"] == [] and "No same-game slip" in none["notes"][0]
 
 
+def test_europe_both_teams_to_score_is_its_own_place_and_the_slip_says_how_it_is_priced():
+    cfg = {"slips": {**CFG["slips"], "min_chance": 0.05, "europe_request": {"moneyline_min_prob": 0.6}}, "props": CFG["props"]}
+    def eu(label, btts):
+        g = game(label)
+        return g | {"sim": {"home_win": 0.65, "away_win": 0.15}, "sot_all": g.pop("pool"), "notes": [], "btts_legs": btts}
+    yes = arr(0.7)
+    sided = [leg("btts", "draftkings", yes, side="yes", price=-235.0, price_by_order=True), leg("btts", "draftkings", ~yes, side="no", price=180.0, price_by_order=True)]
+    g = eu("A v B", sided)
+    rp.europe([g], cfg, [])
+    t = g["europe_tickets"][0]
+    assert [l["market"] for l in t["legs"]] == ["ml", "total_goals", "btts", "sot", "goals"] and t["title"] == "5-leg same-game slip"
+    assert next(l for l in t["legs"] if l["market"] == "btts")["side"] == "yes"       # "no" never lands with the home win in these runs: the legs are counted together
+    assert abs(t["chance"] - 0.5) < 1e-12 and abs(t["price_decimal"] - 1.5 ** 4 * (1 + 100 / 235)) < 1e-3       # the listed prices multiplied, -235 for the yes
+    assert "treat the leg as untested" in t["how_chosen"] and "read from the feed's row order (yes first)" in t["how_chosen"]
+    assert "The feed has no both-teams-to-score price" not in t["how_chosen"]
+    # listed, but the feed could not tie a price to a side: the leg carries no price, the slip shows none, and it says so
+    g = eu("A v B", [{k: v for k, v in l.items() if k != "price_by_order"} | {"price": None, "price_in_app": True} for l in sided])
+    rp.europe([g], cfg, [])
+    t = g["europe_tickets"][0]
+    assert "btts" in {l["market"] for l in t["legs"]} and t["price_decimal"] is None
+    assert "that leg shows no price and the slip shows none" in t["how_chosen"] and "row order" not in t["how_chosen"]
+    # a hand-entered price names its side: nothing to say about the feed's order
+    g = eu("A v B", [{k: v for k, v in l.items() if k != "price_by_order"} for l in sided])
+    rp.europe([g], cfg, [])
+    assert "row order" not in g["europe_tickets"][0]["how_chosen"] and "untested" in g["europe_tickets"][0]["how_chosen"]
+    # no both-teams-to-score price in the feed for the book: the place is empty and the slip says the feed has none, not that the book lists none
+    g = eu("A v B", [])
+    rp.europe([g], cfg, [])
+    t = g["europe_tickets"][0]
+    assert "btts" not in {l["market"] for l in t["legs"]} and "The feed has no both-teams-to-score price from DraftKings for this game" in t["how_chosen"]
+    assert "untested" not in t["how_chosen"]
+    # a place left off to clear the bar is named in words
+    high = {**cfg, "slips": {**cfg["slips"], "min_chance": 0.55}}
+    g = eu("A v B", sided)
+    rp.europe([g], high, [])
+    t = g["europe_tickets"][0]
+    assert [l["market"] for l in t["legs"]] == ["ml", "total_goals", "btts", "sot"] and abs(t["chance"] - 0.6) < 1e-12
+    assert "Left off to clear the 55% bar, or because the only candidates were the same player: anytime scorer." in t["how_chosen"]
+    # across the rated games it is one more candidate for a game's most likely leg
+    likely = [leg("btts", "draftkings", arr(0.95), side="yes", price=-900.0, price_by_order=True)]
+    slips, _ = rp.europe([eu("A v B", likely), eu("C v D", likely)], cfg, [])
+    assert slips[0]["book"] == "draftkings" and [l["market"] for l in slips[0]["legs"]] == ["btts", "btts"] and abs(slips[0]["chance"] - 0.95 ** 2) < 1e-12
+    assert "treat the leg as untested" in slips[0]["how_chosen"]
+    slips, _ = rp.europe([eu("A v B", likely), eu("C v D", [])], cfg, [])                 # bet365's double chance in both games is likelier: no such leg, no such note
+    assert slips[0]["book"] == "bet365" and "untested" not in slips[0]["how_chosen"]
+
+
+def test_a_leg_whose_price_is_in_the_app_reaches_the_site_file_with_no_price(tmp_path, monkeypatch):
+    import json
+    from soccer import slate
+    monkeypatch.setattr(slate, "OUT", tmp_path)
+    cfg = {"slips": {**CFG["slips"], "min_chance": 0.05, "europe_request": {"moneyline_min_prob": 0.6}}, "props": CFG["props"]}
+    games = []
+    for i, label in enumerate(("A v B", "C v D")):
+        g = game(label)
+        bt = [leg("btts", "draftkings", arr(0.95), side="yes", price=None, price_in_app=True, breakdown=["Listed by DraftKings; price in app."])]
+        games.append(g | {"sim": {"home_win": 0.65, "away_win": 0.15}, "sot_all": g.pop("pool"), "notes": [], "btts_legs": bt, "match_id": f"espn:{i}", "league": "ucl",
+                          "home": label[0], "away": label[-1], "start_utc": "2099-01-01T20:00Z", "skipped": [], "status": "provisional", "pool": []})
+    slips, notes = rp.europe(games, cfg, [])
+    out = {"date": "2099-01-01", "made_at": "2098-12-31T10:00:00+00:00", "status": "test slips", "games": [], "multi": [], "sims": N, "floor": 0.7,
+           "book_names": CFG["slips"]["book_names"], "league_names": {"ucl": "Champions League"}, "competition": "Champions League", "build_notes": [], "unrated": [],
+           "request_parlays": slips, "request_notes": notes}
+    for p in out["request_parlays"]:                                    # as run_europe does
+        p["legs"] = [slate.clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in p["legs"]]
+    for g in games:
+        g["tickets"] = g.pop("europe_tickets")
+    slate.write(out, games, 0.05)
+    site = json.loads((tmp_path / "soccer_site_2099-01-01.json").read_text())
+    own = site["games"][0]["tickets"][0]
+    bt = next(l for l in own["legs"] if l["market"] == "btts")
+    assert bt["price"] is None and bt["price_in_app"] is True and own["book_price"] is None and own["kind"] == "ucl_sgp"
+    assert all("price_in_app" not in l and l["price"] == -200.0 for l in own["legs"] if l["market"] != "btts")
+    across = site["parlays"][0]
+    assert across["kind"] == "ucl_all" and across["book_price"] is None and all(l["price_in_app"] is True and l["price"] is None for l in across["legs"])
+    assert "that leg shows no price and the slip shows none" in across["how_chosen"]
+
+
 def test_cross_league_fit_recovers_a_league_gap():
     from soccer import cross_league as cl
     rng = np.random.default_rng(1)

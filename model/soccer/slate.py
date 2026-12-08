@@ -220,6 +220,34 @@ def latest_prices(con, fx: dict, cfg) -> tuple[pd.DataFrame, pd.DataFrame]:
     return props, main
 
 
+def btts_legs(main: pd.DataFrame, ml: dict, fx: dict, lam: dict, names: dict) -> list[dict]:
+    """Both teams to score, yes and no, at every book that lists it, with the simulation's chance: for slips asked
+    for by name (owner, 8 December 2026). These legs are never in the pool, so the slate's own slips do not carry
+    the market. A book whose two prices the feed could not tie to a side (`first`, `second`) still lists the market:
+    its legs carry no price and read "price in app"."""
+    out = []
+    rows = main[main.market == "btts"] if len(main) else main
+    for book in (sorted(set(rows.book)) if len(rows) else []):
+        mine = rows[rows.book == book]
+        mine = mine[mine.known_at == mine.known_at.max()]                  # one reading of the market: the latest
+        price = {r.side: float(r.price) for r in mine.itertuples()}
+        if not ({"yes", "no"} <= set(price) or {"first", "second"} <= set(price)):
+            continue
+        feed = bool((mine.source == "espn").all())
+        for side in ("yes", "no"):
+            hits = ml[("btts", side, 0.0)]
+            leg = {"kind": "match", "market": "btts", "side": side, "line": 0.0, "p": correlation.chance(hits), "price": price.get(side), "book": book,
+                   "book_name": names.get(book, book), "label": explain.match_label("btts", side, 0.0, fx["home"], fx["away"]), "hits": hits, "active": None,
+                   "home": fx["home"], "away": fx["away"], "lam_home": lam["home"], "lam_away": lam["away"], "why": "the simulation's chance for this listed market"}
+            if leg["price"] is None:
+                leg["price_in_app"] = True
+            elif feed:
+                leg["price_by_order"] = True                               # the feed's yes-first order, checked on the match's half-time rows (ingest/espn_odds.py)
+            leg["breakdown"] = explain.match_breakdown(leg)
+            out.append(leg)
+    return out
+
+
 def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
     sc = cfg["slips"]
     label = f"{fx['home']} v {fx['away']}"
@@ -347,6 +375,7 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
         game.setdefault("match_legs", []).append(leg | {"why": "the simulation's chance for this listed line"})   # every listed line, for slips asked for by shape
         if pr >= floor_of(r.market):
             game["pool"].append(leg)
+    game["btts_legs"] = btts_legs(main, ml, fx, team["goals"], names)
     # the simulation's read of the match result and double chance, with the listed price: shown for every match
     h_goals, a_goals = sim["home"]["team_goals"], sim["away"]["team_goals"]
     game["sim"] = {"home_goals": round(float(h_goals.mean()), 2), "away_goals": round(float(a_goals.mean()), 2),
@@ -648,7 +677,8 @@ def espn_norm(name: str) -> str:
 
 # ------------------------------------------------------------------ the day
 def clean_leg(l: dict) -> dict:
-    keep = ("label", "market", "rung", "side", "line", "p", "price", "book", "book_name", "mark", "why", "breakdown", "player", "team_name", "confirmed", "p_start", "kind", "match", "lineup_confirmed")
+    keep = ("label", "market", "rung", "side", "line", "p", "price", "price_in_app", "book", "book_name", "mark", "why", "breakdown", "player", "team_name", "confirmed", "p_start", "kind",
+            "match", "lineup_confirmed")
     out = {k: (round(float(l[k]), 4) if k in ("p", "p_start") and l.get(k) is not None else l[k]) for k in keep if k in l}
     return out
 
@@ -771,7 +801,7 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
                 **{k: t[k] for k in ("how_chosen", "relaxed", "filled") if k in t},
                 **({"early": not all(l.get("lineup_confirmed") for l in t["legs"])} if gid == "multi" else {}),
                 "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), **({"game": l["match"]} if l.get("match") else {}),
-                          "prob": l["p"], "price": l["price"],
+                          "prob": l["p"], "price": l["price"], **({"price_in_app": True} if l.get("price_in_app") else {}),
                           "book": l["book_name"], "matchup": l.get("mark"), "why": l.get("breakdown", [])} for l in t["legs"]]}
     def site_parlay(p: dict, kind: str, title: str, how: str, legs: list | None = None, chance=None, price=None) -> dict:
         legs = p["legs"] if legs is None else legs
@@ -780,7 +810,8 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
                 "book": out["book_names"].get(p["book"], p["book"]), "lift": None, "games": sorted({l["match"] for l in legs}), "how_chosen": how,
                 "early": not all(l.get("lineup_confirmed") for l in legs),
                 "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), "game": l["match"], "prob": l["p"],
-                          "price": l["price"], "book": l["book_name"], "matchup": l.get("mark"), "why": l.get("breakdown", [])} for l in legs]}
+                          "price": l["price"], **({"price_in_app": True} if l.get("price_in_app") else {}), "book": l["book_name"], "matchup": l.get("mark"),
+                          "why": l.get("breakdown", [])} for l in legs]}
     extra = []
     bar = cfg_bar
     for p in out.get("parlays", []):
