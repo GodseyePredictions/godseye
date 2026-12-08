@@ -108,8 +108,8 @@ sources:
                                   # Set true on a machine that can; see Gaps in README.md.
   understat_max_age_sec: 43200
   espn_btts_by_order: true        # DraftKings' both-teams-to-score rows carry no label; the feed lists yes first. On: a match whose first-half
-                                  # and second-half rows confirm that order (yes can only be the longer price in a half) stores yes and no with
-                                  # their prices. Off, or a match that fails the check: the market is stored as listed with no side, and its
+                                  # and second-half rows confirm that order (yes can only be the longer price in a half), and whose full-time
+                                  # yes is likelier than each half's yes, stores yes and no with their prices. Off, or a match that fails the check: the market is stored as listed with no side, and its
                                   # legs read "price in app". Master session, 8 December 2026, until the owner says otherwise.
 
 # Phase 1 checks (python3 -m soccer.run_daily check).
@@ -302,7 +302,7 @@ slips:
 sim:
   runs: 20000
   pilot_runs: 4000                # a short first pass that sets each side's totals to its pre-match expectation (sim/match_sim.py scale_from)
-  seed: 20261201
+  seed: 20261201                  # every match starts from this seed; squads go in ordered by player id, so the same inputs give the same chances
   max_subs: 5
   tempo_shape: 40.0               # match pace shared by both sides (gamma shape; 40 is a spread of about 16%)
   player_shape: {shots: 40.0, offsides: 3.0}    # each player's own run-to-run spread, set with the tempo to match the fitted market spreads

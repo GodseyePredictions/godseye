@@ -159,6 +159,14 @@ def cross_numbers(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
     return out
 
 
+def squad_order(probs: pd.DataFrame) -> pd.DataFrame:
+    """A squad in one order, whatever order its pool came in. The simulator deals its random draws player by player, so
+    the same seed on the same inputs must meet the same players in the same places. The pool is built from a set of
+    player ids, whose order changes from one run to the next: until 8 December 2026 a re-run on the same inputs was a
+    different random sample, and two legs within a point of each other could change places."""
+    return probs.sort_values("player_id", kind="stable")
+
+
 def side_players(con, cfg, prep: dict, models: dict, fx: dict, side: str, team: dict, xi: dict) -> tuple[list[dict], bool]:
     """The squad of one side with everything the simulator needs. Returns (players, whether the XI is confirmed)."""
     club = fx[f"{side}_id"]
@@ -173,6 +181,7 @@ def side_players(con, cfg, prep: dict, models: dict, fx: dict, side: str, team: 
         probs = lineups.apply_confirmed(probs, {club: xi[club]})
         probs = probs[probs.club_id == club]
     probs = probs[(probs.p_start >= sc["pool_min_start_prob"]) | (probs.get("regular", 0) > 0)].copy() if not confirmed else probs.copy()
+    probs = squad_order(probs)
     probs["group"] = probs.group.fillna("M")
     pre = prep["cur"].reindex(probs.player_id).fillna(0.0).reset_index()
     pre["group"] = probs.group.to_numpy()
