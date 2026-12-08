@@ -176,6 +176,7 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
 
 # ------------------------------------------------------------------ Champions League request (owner, 8 December 2026)
 EU_MARKETS = "shots on target, match result, double chance, score or assist, anytime scorer, total goals"
+PLAYER_PLACES = ("shots on target", "anytime scorer")
 
 
 def _weak(l: dict) -> bool:
@@ -266,8 +267,12 @@ def europe(games: list[dict], cfg, unrated: list[str]) -> tuple[list[dict], list
             under = next(l for l in legs if l["market"] == "ml")
             why += (f" Filled so that this game has a slip: the request's own rules build none, and {names.get(b, b)} lists no double chance "
                     f"for this game, so the result leg is the favourite's moneyline at {under['p']:.0%}, under that {ml_bar:.0%} bar.")
-        if missing:
-            why += f" {names.get(b, b)} lists no {', no '.join(missing)} for this game, so that place is empty."
+        lines, players = [m for m in missing if m not in PLAYER_PLACES], [m for m in missing if m in PLAYER_PLACES]
+        if lines:                                            # a market line the book does not list for this game
+            why += f" {names.get(b, b)} lists no {', no '.join(lines)} for this game, so that place is empty."
+        if players:                                          # a player place: listed players may all be held off the slip
+            why += (f" No {' or '.join(players)} leg is used: the feed has none at {names.get(b, b)} for a player who clears the rules "
+                    f"(expected to start, matchup not weak).")
         if dropped:
             why += f" Left off to clear the {bar:.0%} bar, or because the only candidates were the same player: {', '.join(dropped)}."
         if any(l["market"] == "goals" for l in legs):
