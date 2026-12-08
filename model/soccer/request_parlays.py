@@ -225,7 +225,7 @@ def _btts_note(legs: list[dict], book: str) -> str:
         note += (f" {book} lists both teams to score, but the feed gives its two prices without saying which is yes, so that leg shows no price and the slip shows none: "
                  f"check the app.")
     elif any(l.get("price_by_order") for l in bt):
-        note += f" {book}'s both-teams-to-score price is read from the feed's row order (yes first), checked on the match's own first-half and second-half rows."
+        note += f" The both-teams-to-score price at {book} is read from the feed's row order (yes first), checked on the match's own first-half and second-half rows."
     return note
 
 
