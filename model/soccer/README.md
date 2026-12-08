@@ -260,12 +260,19 @@ booking or straight red leaves a side a man down. A slip's chance is the share o
 Measured from 5,842 league matches: a side one goal down shoots about 15% more than average and one goal up about 15%
 less; blowouts cool cards (two up: about a quarter fewer); corners barely move with the score.
 
-**One sample per set of inputs** (8 December 2026). Every match is simulated from the same seed (`sim.seed`), and each
-side's squad goes in ordered by player id (`squad_order` in `slate.py`), so a re-run on the same prices, squads and
-line-ups should give the same chances. Until then the squad came in the order of a Python set, which changes from run
-to run: each re-run was a different random sample (about a third of a point either way on a 45% leg), and two legs
-within a point of each other could change places with nothing new behind it. A slip's chance still carries that
-sampling error; it just no longer moves by itself.
+**One sample per set of inputs** (8 December 2026). Every match is simulated from the same seed (`sim.seed`), so a
+re-run on the same prices, squads and line-ups should give the same chances. Two things used to move them, and two
+legs within a point of each other could change places with nothing new behind it:
+
+- The squad came in the order of a Python set, which changes from run to run, so each re-run was a different random
+  sample (about a third of a point either way on a 45% leg). Each side's squad now goes in ordered by player id
+  (`squad_order` in `slate.py`).
+- Each player's form weights were counted back from the second the run started, which moved his rates in about the
+  ninth figure: now and then enough to send the draws another way. They are now counted back from the end of the
+  slate's match day (`form_clock` in `slate.py`, `decay_to` in `props/base.py`), as the training rows count back from
+  the match being priced. Which matches are counted still follows the run's clock.
+
+A slip's chance still carries its sampling error; it just no longer moves by itself.
 
 **The four steps and the ticket rules** (`tickets.py`): matchup mark from tonight's team volume against its usual (7%
 either way); weak off, neutral the highest listed rung at or above the floor, strong one listed rung higher if the model

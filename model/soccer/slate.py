@@ -84,10 +84,21 @@ def stat_frame(con, slug: str, stat: str) -> pd.DataFrame:
     return m.assign(xg_home=m.vh, xg_away=m.va, goals_home=m.vh, goals_away=m.va, date=pd.to_datetime(m.date_utc, utc=True)).sort_values("date")
 
 
-def prepare(con, cfg, as_of: str) -> dict:
-    """Everything shared by the day's matches: each player's history as it stands, the pool rows, habits, names."""
+def form_clock(day: str) -> str:
+    """The moment a slate's form weights are counted back from: the end of its match day (UTC). The training rows count
+    back from each match's own kick-off; a slate has one history for the day's matches, so it uses the day. Counted
+    back from the run's own clock, the weights moved with the second a run started: a re-run on the same inputs gave
+    each player's rates a different ninth figure, and now and then that was enough to send the simulation's draws
+    another way (8 December 2026)."""
+    return (pd.Timestamp(day, tz="UTC") + pd.Timedelta(days=1)).isoformat()
+
+
+def prepare(con, cfg, as_of: str, day: str | None = None) -> dict:
+    """Everything shared by the day's matches: each player's history as it stands, the pool rows, habits, names.
+    `day` is the slate's match day (default: the day of `as_of`)."""
     rows = bp.player_rows(con, cfg)
-    cur = base.current(rows, cfg["props"]["half_life_days"], as_of, float(cfg["minutes"]["match_minutes"])).set_index("player_id")
+    cur = base.current(rows, cfg["props"]["half_life_days"], as_of, float(cfg["minutes"]["match_minutes"]),
+                       form_clock(day or as_of[:10])).set_index("player_id")
     d = bl.prepare(con, cfg)
     subs = store.read(con, "SELECT match_id, club_id, minute FROM substitutions")
     habit, habit_avg = bl.club_habit(subs, d["inp"]["spots"], cfg["minutes"]["club_sub_window"], d["full"])
@@ -741,7 +752,7 @@ def run(con, cfg, day: str | None = None, europe: bool = False) -> dict:
         out["notes"] = [f"no league match still to kick off on {day}"]
         return write(out, [])
     log(f"slate {day}: {len(fx)} matches; preparing player histories and squads")
-    prep = prepare(con, cfg, now)
+    prep = prepare(con, cfg, now, day)
     games = []
     for r in fx.to_dict("records"):
         g = build_match(con, cfg, prep, models, r)
@@ -782,7 +793,7 @@ def run_europe(con, cfg, day: str, now: str, models: dict) -> dict:
            "build_notes": cfg["slips"]["site_notes"] + spec["notes"], "unrated": unrated}
     games = []
     if len(fx):
-        prep = prepare(con, cfg, now)
+        prep = prepare(con, cfg, now, day)
         prep["cross_theta"] = json.loads(cross_league.REPORT.read_text())["theta"]
         for r in fx.to_dict("records"):
             g = build_match(con, cfg, prep, models, r)
