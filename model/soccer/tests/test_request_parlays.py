@@ -199,7 +199,7 @@ def test_europe_both_teams_to_score_is_its_own_place_and_the_slip_says_how_it_is
     likely = [leg("btts", "draftkings", arr(0.95), side="yes", price=-900.0, price_by_order=True)]
     slips, _ = rp.europe([eu("A v B", likely), eu("C v D", likely)], cfg, [])
     assert slips[0]["book"] == "draftkings" and [l["market"] for l in slips[0]["legs"]] == ["btts", "btts"] and abs(slips[0]["chance"] - 0.95 ** 2) < 1e-12
-    assert "treat the leg as untested" in slips[0]["how_chosen"]
+    assert "treat these legs as untested" in slips[0]["how_chosen"] and "checked on each match's own first-half" in slips[0]["how_chosen"]
     slips, _ = rp.europe([eu("A v B", likely), eu("C v D", [])], cfg, [])                 # bet365's double chance in both games is likelier: no such leg, no such note
     assert slips[0]["book"] == "bet365" and "untested" not in slips[0]["how_chosen"]
 
@@ -232,6 +232,138 @@ def test_a_leg_whose_price_is_in_the_app_reaches_the_site_file_with_no_price(tmp
     across = site["parlays"][0]
     assert across["kind"] == "ucl_all" and across["book_price"] is None and all(l["price_in_app"] is True and l["price"] is None for l in across["legs"])
     assert "that leg shows no price and the slip shows none" in across["how_chosen"]
+
+
+ECFG = {"slips": {**CFG["slips"], "min_chance": 0.05,
+                  "europe_request": {"moneyline_min_prob": 0.6, "locks": {"min_prob": 0.7, "min_price": -300, "parlay_min_legs": 2}, "btts_parlay": True}},
+        "props": CFG["props"]}
+
+
+def lock_game(label, legs=(), btts=()):
+    return {"label": label, "match_legs": [l for l in legs if l["market"] in ("ml", "double_chance", "total_goals")], "sot_all": [l for l in legs if l["market"] == "sot"],
+            "scorers_all": [l for l in legs if l["market"] == "goals"], "btts_legs": list(btts), "lineups_confirmed": False, "notes": []}
+
+
+def both(p_yes, **k):
+    """A game's two both-teams-to-score legs at DraftKings."""
+    yes = arr(p_yes)
+    return [leg("btts", "draftkings", yes, side="yes", price=-150.0, price_by_order=True, label="Both teams to score") | k,
+            leg("btts", "draftkings", ~yes, side="no", price=120.0, price_by_order=True, label="Both teams to score: no") | k]
+
+
+def test_algo_locks_are_the_surest_listed_legs_at_minus_300_or_longer():
+    """Owner, 8 December 2026: a lock is a listed leg at 70% or better and -300 or longer. The price keeps a short leg off; it never ranks one."""
+    a = lock_game("A v B", [leg("double_chance", "bet365", arr(0.9), side="12", price=-500.0, label="A or B"),                      # the surest leg of the day, but too short
+                            leg("double_chance", "bet365", arr(0.78), side="1X", price=-275.0, label="A or draw"),
+                            leg("double_chance", "draftkings", arr(0.78), side="1X", price=-280.0, label="A or draw"),
+                            leg("ml", "draftkings", arr(0.6), side="home", label="A to win"),                                         # under 70%
+                            leg("sot", "draftkings", arr(0.95), kind="prop", mark="weak", player_id="p1", rung=1, label="P 1+ shots on target")],   # a weak matchup gives no leg
+                  both(0.68))
+    c = lock_game("C v D", [leg("double_chance", "draftkings", arr(0.72), side="1X", price=-300.0, label="C or draw"),               # exactly -300 is in
+                            leg("total_goals", "draftkings", arr(0.75), side="over", line=1.5, price=-301.0, label="Over 1.5 goals"),  # a cent shorter is out
+                            leg("total_goals", "bet365", arr(0.75), side="over", line=1.5, price=None, label="Over 1.5 goals")])
+    e = lock_game("E v F", [leg("ml", "bet365", arr(0.5), side="home", label="E to win"), leg("double_chance", "bet365", arr(0.8), side="12", price=float("nan"), label="E or F")])
+    board, slips, notes = rp.europe_extras([a, c, e], ECFG, slots=1)
+    assert [(l["label"], l["match"], l["book"]) for l in board["legs"]] == [("A or draw", "A v B", "bet365"), ("C or draw", "C v D", "draftkings")]
+    assert board["legs"][0]["listed"] == [{"book": "bet365", "price": -275.0}, {"book": "draftkings", "price": -280.0}]      # every book that lists it in the range, bet365 first
+    assert board["min_prob"] == 0.7 and board["min_price"] == -300
+    said = " ".join(board["notes"])
+    assert "70% or better, at a price of -300 or longer" in said and "takes no part in the chance and chooses no leg" in said
+    assert "2 more legs clear 70% but are priced shorter than -300, so they are left off." in said
+    assert "1 more leg clears 70% but the feed has no price for it, so it is left off." in said
+    assert "Both teams to score was considered in 1 match: its likeliest call is 68%, under the 70% a lock needs." in said
+    assert "No lock in: E v F." in said
+    # the parlay: each match's surest lock at the one book with the most of them
+    lock = next(s for s in slips if s["kind"] == "ucl_locks")
+    assert lock["book"] == "draftkings" and [(l["label"], l["price"]) for l in lock["legs"]] == [("A or draw", -280.0), ("C or draw", -300.0)]
+    assert abs(lock["chance"] - 0.78 * 0.72) < 1e-12 and lock["price_decimal"] == round((1 + 100 / 280) * (1 + 100 / 300), 3)
+    assert lock["slot"] == 2 and lock["title"] == "Algo Locks parlay" and lock["relaxed"] is False and lock["matches"] == ["A v B", "C v D"]
+    assert "No lock at DraftKings in: E v F." in lock["how_chosen"] and "Only the games the engine rates are used." in lock["how_chosen"] and "untested" not in lock["how_chosen"]
+    assert "the listed prices multiplied are the parlay's price" in lock["how_chosen"]
+    assert notes == ["Both teams to score parlay: not issued. The feed has a both-teams-to-score price for 1 rated game, and a parlay needs two."]
+    # one lock at a book is not a parlay, and a day with none says so
+    _, slips, notes = rp.europe_extras([a, e], ECFG)
+    assert not [s for s in slips if s["kind"] == "ucl_locks"] and "Algo Locks parlay: not issued" in notes[0] and "bet365 has 1 today" in notes[0]
+    board, slips, notes = rp.europe_extras([e], ECFG)
+    assert board["legs"] == [] and "no book has a lock today" in notes[0] and not any("No lock in" in n for n in board["notes"])
+    # both teams to score is a lock when it clears the same two bars, and says it is untested
+    hot = lock_game("H v I", [], [leg("btts", "draftkings", arr(0.74), side="yes", price=-250.0, price_by_order=True, label="Both teams to score")])
+    board, slips, _ = rp.europe_extras([hot, c], ECFG)
+    assert board["legs"][0]["market"] == "btts" and "Both teams to score is a lock in 1 match" in " ".join(board["notes"])
+    lock = next(s for s in slips if s["kind"] == "ucl_locks")
+    assert lock["relaxed"] is True and "treat the leg as untested" in lock["how_chosen"] and "row order (yes first)" in lock["how_chosen"]
+
+
+def test_both_teams_to_score_gets_its_own_parlay_across_the_rated_games():
+    """Owner, 8 December 2026: each rated game's both-teams-to-score leg, yes or no by the simulation's chance alone, one leg a game."""
+    games = [lock_game("A v B", btts=both(0.62)), lock_game("C v D", btts=both(0.4)), lock_game("E v F", btts=both(0.55)), lock_game("G v H")]
+    _, slips, notes = rp.europe_extras(games, ECFG, slots=1)
+    s = next(x for x in slips if x["kind"] == "ucl_btts")
+    assert [(l["match"], l["side"]) for l in s["legs"]] == [("A v B", "yes"), ("C v D", "no"), ("E v F", "yes")]      # C v D: "no" is the likelier call there
+    assert abs(s["chance"] - 0.62 * 0.6 * 0.55) < 1e-12 and s["title"] == "Both teams to score: 3 games" and s["relaxed"] is True and s["book"] == "draftkings"
+    assert s["price_decimal"] == round((1 + 100 / 150) * 2.2 * (1 + 100 / 150), 3)                                    # -150, +120, -150: one leg a game, so this is the parlay's price
+    assert "No both-teams-to-score price at DraftKings in the feed for: G v H." in s["how_chosen"]
+    assert "treat these legs as untested" in s["how_chosen"] and "whichever the simulation gives the higher chance" in s["how_chosen"]
+    assert s["slot"] == 2 and "Algo Locks parlay: not issued" in notes[0]                                             # no leg here reaches 70%: no lock, and the day says so
+    # under the bar the least likely game comes off and is named; with two games still under it, none is issued
+    bar = lambda x: {**ECFG, "slips": {**ECFG["slips"], "min_chance": x}}
+    _, slips, _ = rp.europe_extras(games, bar(0.25))
+    s = next(x for x in slips if x["kind"] == "ucl_btts")
+    assert [l["match"] for l in s["legs"]] == ["A v B", "C v D"] and "Left off to clear the 25% bar, least likely first: E v F." in s["how_chosen"]
+    _, slips, notes = rp.europe_extras(games, bar(0.5))
+    assert not slips and any(n == "Both teams to score parlay: not issued. Its likeliest two games give 37.2%, under the 50% bar." for n in notes)
+    # a price the feed could not tie to a side: the legs carry none and the parlay shows none
+    blind = [lock_game(x, btts=[l | {"price": None, "price_in_app": True} for l in both(0.6)]) for x in ("A v B", "C v D")]
+    _, slips, _ = rp.europe_extras(blind, ECFG)
+    s = next(x for x in slips if x["kind"] == "ucl_btts")
+    assert s["price_decimal"] is None and "that leg shows no price and the slip shows none" in s["how_chosen"]
+    # switched off in the settings: no parlay and nothing said about it
+    off = {**ECFG, "slips": {**ECFG["slips"], "europe_request": {**ECFG["slips"]["europe_request"], "btts_parlay": False}}}
+    _, slips, notes = rp.europe_extras(games, off)
+    assert not slips and not any("Both teams to score parlay" in n for n in notes)
+
+
+def test_algo_locks_reach_the_site_file_and_stay_as_issued_after_kick_off(tmp_path, monkeypatch):
+    import json
+    from soccer import slate
+    monkeypatch.setattr(slate, "OUT", tmp_path)
+
+    def day(labels, made_at):
+        games = []
+        for i, (label, start) in enumerate(labels):
+            g = game(label)
+            games.append(g | {"sim": {"home_win": 0.65, "away_win": 0.15}, "sot_all": g.pop("pool"), "notes": [], "btts_legs": both(0.6), "match_id": f"espn:{label[0]}",
+                              "league": "ucl", "home": label[0], "away": label[-1], "start_utc": start, "skipped": [], "status": "provisional", "pool": []})
+        out = {"date": "2099-01-01", "made_at": made_at, "status": "test slips", "games": [], "multi": [], "sims": N, "floor": 0.7, "book_names": CFG["slips"]["book_names"],
+               "league_names": {"ucl": "Champions League"}, "competition": "Champions League", "build_notes": [], "unrated": []}
+        out["request_parlays"], out["request_notes"], out["locks"] = slate.europe_request(games, ECFG, [])
+        for g in games:
+            g["tickets"] = g.pop("europe_tickets")
+        slate.write(out, games, 0.05)
+        return json.loads((tmp_path / "soccer_site_2099-01-01.json").read_text())
+
+    first = day([("A v B", "2099-01-01T17:45Z"), ("C v D", "2099-01-01T20:00Z")], "2098-12-31T10:00:00+00:00")
+    assert [p["kind"] for p in first["parlays"]] == ["ucl_all", "ucl_locks", "ucl_btts"] and [p["slot"] for p in first["parlays"]] == [1, 2, 3]
+    assert [p["relaxed"] for p in first["parlays"]] == [True, False, True]
+    locks = first["locks"]
+    assert locks["min_prob"] == 0.7 and locks["min_price"] == -300 and len(locks["notes"]) >= 2
+    top = locks["legs"][0]
+    assert top["label"] == "double_chance" and top["prob"] == 0.9 and top["price"] == -200.0 and top["game"] in ("A v B", "C v D") and "hits" not in top
+    goals = next(l for l in locks["legs"] if l["market"] == "total_goals" and l["game"] == "A v B")
+    assert goals["listed"] == [{"book": "bet365", "price": -200.0}, {"book": "draftkings", "price": -200.0}]          # one row for the leg, with every book that lists it
+    assert len(locks["legs"]) == 6 and not any(l.get("locked") for l in locks["legs"])                               # per game: double chance 90%, total goals 80%, shots on target 75%
+    lock = first["parlays"][1]
+    assert lock["title"] == "Algo Locks parlay" and lock["book"] == "bet365" and abs(lock["chance"] - 0.81) < 1e-4 and len(lock["legs"]) == 2
+    # the second run of the day, after A v B has kicked off: only C v D is rebuilt, and A v B's locks stay on the board as issued
+    later = day([("C v D", "2099-01-01T20:00Z")], "2099-01-01T18:50:00+00:00")
+    kept = [l for l in later["locks"]["legs"] if l["game"] == "A v B"]
+    assert len(kept) == 3 and all(l["locked"] is True for l in kept)
+    assert len([l for l in later["locks"]["legs"] if l["game"] == "C v D"]) == 3 and not any(l.get("locked") for l in later["locks"]["legs"] if l["game"] == "C v D")
+    held = {p["kind"]: p for p in later["parlays"]}
+    assert held["ucl_locks"]["locked"] is True and len(held["ucl_locks"]["legs"]) == 2 and held["ucl_btts"]["locked"] is True       # slips with a leg in A v B are locked as issued
+    assert later["parlay_notes"] == []          # one game left: the rebuilt parlays are not issued, but the ones held as issued are on the page, so nothing says they are missing
+    # a league day carries no locks
+    assert "locks" not in slate.keep_issued({"date": "2099-01-02", "made_at": "2099-01-02T10:00:00+00:00", "games": [], "multi": []}, tmp_path / "none.json")
 
 
 def test_a_request_day_drops_the_notes_about_slips_it_does_not_build():

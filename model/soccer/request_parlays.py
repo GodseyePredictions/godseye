@@ -16,6 +16,7 @@ from itertools import combinations, product
 
 import numpy as np
 
+from common.odds_math import to_decimal
 from common.tickets import joint
 from soccer import tickets
 
@@ -219,14 +220,26 @@ def _btts_note(legs: list[dict], book: str) -> str:
     bt = [l for l in legs if l["market"] == "btts"]
     if not bt:
         return ""
+    many = len(bt) > 1
     note = (" Both teams to score is the simulation's read of the score. That market has not passed the engine's own backtest check, and nothing has been "
-            "checked for it in Europe, so treat the leg as untested.")
+            f"checked for it in Europe, so treat {'these legs' if many else 'the leg'} as untested.")
     if any(l.get("price_in_app") for l in bt):
         note += (f" {book} lists both teams to score, but the feed gives its two prices without saying which is yes, so that leg shows no price and the slip shows none: "
                  f"check the app.")
     elif any(l.get("price_by_order") for l in bt):
-        note += f" The both-teams-to-score price at {book} is read from the feed's row order (yes first), checked on the match's own first-half and second-half rows."
+        note += (f" The both-teams-to-score price at {book} is read from the feed's row order (yes first), checked on {'each' if many else 'the'} match's own first-half "
+                 f"and second-half rows.")
     return note
+
+
+def _eu_pool(g: dict, book: str | None = None) -> list[dict]:
+    """A game's listed legs among the markets the request names, at one book or at every book. A player whose matchup
+    is marked weak gives none."""
+    cand = [l for l in g.get("match_legs", []) if l["market"] in ("ml", "double_chance", "total_goals")]
+    cand += list(g.get("btts_legs", []))
+    cand += [l for l in g.get("sot_all", []) if l.get("market") == "sot" and not _weak(l)]
+    cand += [l for l in g.get("scorers_all", []) if not _weak(l)]
+    return [l for l in cand if book is None or l["book"] == book]
 
 
 def _best(groups: list[list[dict]]) -> dict | None:
@@ -312,10 +325,7 @@ def europe(games: list[dict], cfg, unrated: list[str]) -> tuple[list[dict], list
     for b in books:
         rows = []
         for g in games:
-            cand = [l for l in g.get("match_legs", []) if l["book"] == b and l["market"] in ("ml", "double_chance", "total_goals")]
-            cand += [l for l in g.get("btts_legs", []) if l["book"] == b]
-            cand += [l for l in g.get("sot_all", []) if l["book"] == b and l.get("market") == "sot" and not _weak(l)]
-            cand += [l for l in g.get("scorers_all", []) if l["book"] == b and not _weak(l)]
+            cand = _eu_pool(g, b)
             if cand:
                 top = max(cand, key=lambda l: l["p"])
                 rows.append(top | {"match": g["label"], "lineup_confirmed": bool(g.get("lineups_confirmed"))})
@@ -349,3 +359,146 @@ def europe(games: list[dict], cfg, unrated: list[str]) -> tuple[list[dict], list
         else:
             notes.append(f"No set of two or more rated games clears {bar:.0%}.")
     return out, notes
+
+
+# ------------------------------------------------------------------ Algo Locks and the both-teams-to-score parlay (owner, 8 December 2026)
+LOCK_MARKETS = "the match result, double chance, total goals, both teams to score, shots on target and anytime scorer"
+
+
+def _priced(l: dict) -> bool:
+    """Whether the leg carries a listed price (the feed can list a leg with none)."""
+    price = l.get("price")
+    return price is not None and price == price and price != 0
+
+
+def _longer(price: float, floor: float) -> bool:
+    """Whether a listed price is `floor` or longer (-280 is longer than -300)."""
+    return to_decimal(price) >= to_decimal(floor) - 1e-9
+
+
+def _prod(legs: list[dict]) -> float:
+    return float(np.prod([l["p"] for l in legs])) if legs else 0.0
+
+
+def europe_extras(games: list[dict], cfg, slots: int = 0) -> tuple[dict, list[dict], list[str]]:
+    """Owner, 8 December 2026: "Add a BTTS as a prop to consider for the parlay", "Establish Algo locks", "Get pricing".
+
+    Algo Locks: every listed leg, among the markets the request names, that the simulation gives `locks.min_prob` or
+    better at a price of `locks.min_price` or longer (the owner's choice: the surest legs, nothing shorter than -300,
+    as the NBA's locks of the evening). The price takes no part in the chance; it only keeps very short legs off.
+    The locks parlay joins each match's surest lock at one book. Both teams to score is a candidate like any other
+    leg, and it also gets its own parlay across the rated games (the owner's choice): each game's leg, yes or no,
+    whichever the simulation gives the higher chance. One leg a game on both parlays, so the chances multiply and
+    the listed prices multiplied are the parlay's price.
+
+    Returns (the locks board, the slips issued, notes on what was not issued). `slots` is how many request slips the
+    day already has: these follow them."""
+    spec = cfg["slips"]["europe_request"]
+    lk = spec["locks"]
+    books, names, bar = cfg["slips"]["book_priority"], cfg["slips"]["book_names"], cfg["slips"]["min_chance"]
+    p_min, floor, need = lk["min_prob"], lk["min_price"], lk["parlay_min_legs"]
+    rank = {b: i for i, b in enumerate(books)}
+    tag = lambda g, l: l | {"match": g["label"], "lineup_confirmed": bool(g.get("lineups_confirmed"))}
+    key = lambda g, l: (g["label"], l["market"], l.get("side"), l.get("line"), l.get("player_id"), l.get("rung"))
+    found, short, unpriced = {}, set(), set()
+    for g in games:
+        for l in _eu_pool(g):
+            if l["p"] < p_min:
+                continue
+            if not _priced(l):
+                unpriced.add(key(g, l))
+            elif _longer(l["price"], floor):
+                found.setdefault(key(g, l), []).append(tag(g, l))
+            else:
+                short.add(key(g, l))
+    legs = []
+    for rows in found.values():
+        rows = sorted(rows, key=lambda l: rank.get(l["book"], len(rank)))
+        listed = []
+        for l in rows:
+            if l["book_name"] not in {x["book"] for x in listed}:
+                listed.append({"book": l["book_name"], "price": l["price"]})
+        legs.append(rows[0] | {"listed": listed})
+    legs.sort(key=lambda l: (-l["p"], l["match"], l["label"]))
+    short, unpriced = short - set(found), unpriced - set(found) - short
+    board_notes = [f"A lock is a listed leg the simulation gives {p_min:.0%} or better, at a price of {floor:+.0f} or longer, among {LOCK_MARKETS}. "
+                   f"The price only keeps very short legs off: it takes no part in the chance and chooses no leg."]
+    if short:
+        one = len(short) == 1
+        board_notes.append(f"{len(short)} more leg{'' if one else 's'} clear{'s' if one else ''} {p_min:.0%} but {'is' if one else 'are'} priced shorter than {floor:+.0f}, "
+                           f"so {'it is' if one else 'they are'} left off.")
+    if unpriced:
+        one = len(unpriced) == 1
+        board_notes.append(f"{len(unpriced)} more leg{'' if one else 's'} clear{'s' if one else ''} {p_min:.0%} but the feed has no price for {'it' if one else 'them'}, "
+                           f"so {'it is' if one else 'they are'} left off.")
+    bt = [max(l["p"] for l in g["btts_legs"]) for g in games if g.get("btts_legs")]
+    bt_locks = sum(1 for l in legs if l["market"] == "btts")
+    if bt_locks:
+        board_notes.append(f"Both teams to score is a lock in {bt_locks} match{'' if bt_locks == 1 else 'es'}. That market has not passed the engine's own backtest check, "
+                           f"so treat {'it' if bt_locks == 1 else 'them'} as untested.")
+    elif bt:
+        board_notes.append(f"Both teams to score was considered in {len(bt)} match{'' if len(bt) == 1 else 'es'}: its likeliest call is {max(bt):.0%}, under the {p_min:.0%} a lock needs.")
+    elif games:
+        board_notes.append("The feed has no both-teams-to-score price for these matches, so none could be considered.")
+    none = [g["label"] for g in games if g["label"] not in {l["match"] for l in legs}]
+    if legs and none:
+        board_notes.append(f"No lock in: {', '.join(none)}.")
+    board = {"min_prob": p_min, "min_price": floor, "legs": legs, "notes": board_notes}
+
+    slips, notes = [], []
+    tail = " Only the games the engine rates are used."
+    mk = lambda rows, b, kind, title, shape, how, relaxed: {
+        "slot": slots + len(slips) + 1, "kind": kind, "shape": shape, "title": title, "book": b, "chance": _prod(rows), "price_decimal": tickets.product_decimal(rows),
+        "legs": rows, "matches": [l["match"] for l in rows], "relaxed": relaxed, "how_chosen": how + _btts_note(rows, names.get(b, b))}
+
+    # the locks parlay: each match's surest lock, at one book
+    per = {}
+    for b in books:
+        best = {}
+        for rows in found.values():
+            for l in rows:
+                if l["book"] == b and (l["match"] not in best or l["p"] > best[l["match"]]["p"]):
+                    best[l["match"]] = l
+        per[b] = sorted(best.values(), key=lambda l: (-l["p"], l["match"]))
+    b = max(books, key=lambda k: (len(per[k]), _prod(per[k])))
+    rows = list(per[b])
+    while len(rows) > need and _prod(rows) < bar:
+        rows.pop()
+    if len(per[b]) < need:
+        notes.append(f"Algo Locks parlay: not issued. It joins each match's surest lock at one book and needs {need}; "
+                     f"{'no book has a lock' if not per[b] else f'{names.get(b, b)} has {len(per[b])}'} today.")
+    elif _prod(rows) < bar:
+        notes.append(f"Algo Locks parlay: not issued. Its likeliest {need} locks give {_prod(rows):.1%}, under the {bar:.0%} bar.")
+    else:
+        off = [g["label"] for g in games if g["label"] not in {l["match"] for l in rows}]
+        how = (f"Made on the owner's request: the day's Algo Locks joined, one a match. A lock is a listed leg the simulation gives {p_min:.0%} or better at a price of "
+               f"{floor:+.0f} or longer; each match gives its surest one at {names.get(b, b)}. Matches are independent, so the chance is the legs' chances multiplied, and "
+               f"with one leg a match the listed prices multiplied are the parlay's price. The price only keeps very short legs off: it chooses no leg."
+               + (f" No lock at {names.get(b, b)} in: {', '.join(off)}." if off else "") + tail)
+        slips.append(mk(rows, b, "ucl_locks", "Algo Locks parlay", "Each match's surest lock", how, any(l["market"] == "btts" for l in rows)))
+
+    # both teams to score: its own parlay across the rated games
+    if spec.get("btts_parlay"):
+        per = {}
+        for b in books:
+            per[b] = sorted([tag(g, max(own, key=lambda l: l["p"])) for g in games if (own := [l for l in g.get("btts_legs", []) if l["book"] == b])],
+                            key=lambda l: (-l["p"], l["match"]))
+        b = max(books, key=lambda k: (len(per[k]), _prod(per[k])))
+        rows = list(per[b])
+        while len(rows) > 2 and _prod(rows) < bar:
+            rows.pop()
+        if len(per[b]) < 2:
+            notes.append(f"Both teams to score parlay: not issued. The feed has a both-teams-to-score price for {len(per[b])} rated game{'' if len(per[b]) == 1 else 's'}, "
+                         f"and a parlay needs two.")
+        elif _prod(rows) < bar:
+            notes.append(f"Both teams to score parlay: not issued. Its likeliest two games give {_prod(rows):.1%}, under the {bar:.0%} bar.")
+        else:
+            left = [l["match"] for l in per[b] if l["match"] not in {r["match"] for r in rows}]
+            off = [g["label"] for g in games if g["label"] not in {l["match"] for l in per[b]}]
+            how = (f"Made on the owner's request: each rated game's both-teams-to-score leg, yes or no, whichever the simulation gives the higher chance, at "
+                   f"{names.get(b, b)}. Games are independent, so the chance is the games' chances multiplied, and with one leg a game the listed prices multiplied are "
+                   f"the parlay's price. Legs are not held to the {cfg['props']['floor']['default']:.0%} leg floor."
+                   + (f" Left off to clear the {bar:.0%} bar, least likely first: {', '.join(left)}." if left else "")
+                   + (f" No both-teams-to-score price at {names.get(b, b)} in the feed for: {', '.join(off)}." if off else "") + tail)
+            slips.append(mk(rows, b, "ucl_btts", f"Both teams to score: {len(rows)} games", "Each rated game's both-teams-to-score leg", how, True))
+    return board, slips, notes

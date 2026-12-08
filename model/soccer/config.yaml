@@ -294,6 +294,11 @@ slips:
     key: ucl
     name: Champions League
     moneyline_min_prob: 0.60      # the result leg is the favourite's moneyline at this win chance or more, else its double chance
+    locks:                        # owner, 8 December 2026: "Establish Algo locks" (chose: the surest legs, nothing shorter than -300)
+      min_prob: 0.70              # a lock is a listed leg the simulation gives this or better (the engine's leg floor)
+      min_price: -300             # at a price no shorter than this, as the NBA's locks of the evening; the price takes no part in the chance
+      parlay_min_legs: 2          # the locks parlay joins each match's surest lock at one book; with fewer it is not issued
+    btts_parlay: true             # owner, 8 December 2026: both teams to score gets its own parlay across the rated games
     notes:
       - "Champions League: rated by the cross-league model (each club's own league rating joined by the league gap). Only games with both clubs in the five leagues are rated."
   match_markets_on_slips: [ml, double_chance, total_goals]   # priced from the score matrix, which passed its Phase 3 check

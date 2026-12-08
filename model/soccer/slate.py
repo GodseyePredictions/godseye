@@ -483,6 +483,12 @@ def keep_issued(site: dict, path) -> dict:
     kp = {m["kind"] for m in heldp}
     site["parlays"] = sorted(heldp + [m for m in site.get("parlays", []) if m["kind"] not in kp], key=lambda m: m["slot"])
     site["parlay_notes"] = [n for n in site.get("parlay_notes", []) if not any(n.startswith(f"Slip {m['slot']} ") for m in heldp)]
+    said = {"ucl_all": "Slip across all games", "ucl_locks": "Algo Locks parlay", "ucl_btts": "Both teams to score parlay"}      # how each slip's "not issued" note starts
+    site["parlay_notes"] = [n for n in site["parlay_notes"] if not any(n.startswith(said[k]) for k in kp if k in said)]         # a slip held as issued is not also said to be missing
+    was = [l | {"locked": True} for l in (prev.get("locks") or {}).get("legs", []) if l.get("locked") or l.get("game") in started]
+    if was:                                                            # a lock in a match that has kicked off stays on the board as issued
+        board = site.get("locks") or {k: v for k, v in prev["locks"].items() if k != "legs"} | {"legs": []}
+        site["locks"] = board | {"legs": sorted(was + board["legs"], key=lambda l: -l["prob"])}
     return site
 
 
@@ -783,6 +789,17 @@ def request_notes(notes: list[str]) -> list[str]:
     return [n for n in notes if not STANDING_NOTE.match(n)]
 
 
+def europe_request(games: list[dict], cfg, unrated: list[str]) -> tuple[list[dict], list[str], dict]:
+    """The slips across a Champions League day's rated games (each game's own slip is put on the game), the notes on
+    what was not issued, and the Algo Locks board, each leg tidied for output."""
+    parlays, notes = request_parlays.europe(games, cfg, unrated)
+    locks, more, why = request_parlays.europe_extras(games, cfg, len(parlays))               # Algo Locks and the both-teams-to-score parlay
+    tidy = lambda l: clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]}
+    for p in parlays + more:
+        p["legs"] = [tidy(l) for l in p["legs"]]
+    return parlays + more, notes + why, locks | {"legs": [tidy(l) | {"listed": l["listed"]} for l in locks["legs"]]}
+
+
 def run_europe(con, cfg, day: str, now: str, models: dict) -> dict:
     """The owner's Champions League request (8 December 2026): one same-game slip per rated match and one slip across
     the day's rated matches. No other slip is built for these matches."""
@@ -800,9 +817,7 @@ def run_europe(con, cfg, day: str, now: str, models: dict) -> dict:
             g["tickets"] = []
             g["notes"] = request_notes(g["notes"])
             games.append(g)
-    out["request_parlays"], out["request_notes"] = request_parlays.europe(games, cfg, unrated)
-    for p in out["request_parlays"]:
-        p["legs"] = [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in p["legs"]]
+    out["request_parlays"], out["request_notes"], out["locks"] = europe_request(games, cfg, unrated)
     for g in games:
         g["tickets"] = [t for t in g.pop("europe_tickets", [])]
         log(f"  {g['label']}: {g.get('status', 'no slips')}, {len(g['tickets'])} slips")
@@ -834,15 +849,18 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
                 "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), **({"game": l["match"]} if l.get("match") else {}),
                           "prob": l["p"], "price": l["price"], **({"price_in_app": True} if l.get("price_in_app") else {}),
                           "book": l["book_name"], "matchup": l.get("mark"), "why": l.get("breakdown", [])} for l in t["legs"]]}
+    def site_leg(l: dict) -> dict:
+        return {"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), "game": l["match"], "prob": l["p"],
+                "price": l["price"], **({"price_in_app": True} if l.get("price_in_app") else {}), "book": l["book_name"], "matchup": l.get("mark"),
+                "why": l.get("breakdown", [])}
+
     def site_parlay(p: dict, kind: str, title: str, how: str, legs: list | None = None, chance=None, price=None) -> dict:
         legs = p["legs"] if legs is None else legs
         return {"id": f"multi:{kind}", "kind": kind, "title": title, "chance": round(float(p["chance"] if chance is None else chance), 4),
                 "miss": round(1 - float(p["chance"] if chance is None else chance), 4), "book_price": p.get("price_decimal") if price is None else price,
                 "book": out["book_names"].get(p["book"], p["book"]), "lift": None, "games": sorted({l["match"] for l in legs}), "how_chosen": how,
                 "early": not all(l.get("lineup_confirmed") for l in legs),
-                "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), "game": l["match"], "prob": l["p"],
-                          "price": l["price"], **({"price_in_app": True} if l.get("price_in_app") else {}), "book": l["book_name"], "matchup": l.get("mark"),
-                          "why": l.get("breakdown", [])} for l in legs]}
+                "legs": [site_leg(l) for l in legs]}
     extra = []
     bar = cfg_bar
     for p in out.get("parlays", []):
@@ -881,9 +899,13 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
                        "scorer_reads": g.get("scorer_reads") or [],
                        "tickets": [site_ticket(t, g["match_id"]) for t in g["tickets"]]} for g in out["games"]],
             "multi": [site_ticket(t, "multi") | {"how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best."} for t in out["multi"]] + extra,
-            "parlays": [site_parlay(p, p["kind"], p["title"], p["how_chosen"]) | {"id": f"parlay:{p['kind']}", "slot": p["slot"], "shape": p["shape"], "relaxed": True}
+            "parlays": [site_parlay(p, p["kind"], p["title"], p["how_chosen"]) | {"id": f"parlay:{p['kind']}", "slot": p["slot"], "shape": p["shape"],
+                                                                                   "relaxed": bool(p.get("relaxed", True))}
                         for p in out.get("request_parlays", [])],
             "parlay_notes": out.get("request_notes", []),
+            # Algo Locks (owner, 8 December 2026): the day's surest listed legs, each with every book that lists it in the price range
+            **({"locks": {"min_prob": out["locks"]["min_prob"], "min_price": out["locks"]["min_price"], "notes": out["locks"]["notes"],
+                          "legs": [site_leg(l) | {"listed": l["listed"]} for l in out["locks"]["legs"]]}} if out.get("locks") else {}),
             **({"competition": out["competition"], "unrated": out.get("unrated", [])} if out.get("competition") else {}),
             "cashed": [],
             "skipped": [f"{g['label']}: {n}" for g in out["games"] for n in g["notes"] if n.startswith("no ") or n.startswith("No ")]}
