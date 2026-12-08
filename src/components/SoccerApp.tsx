@@ -18,7 +18,10 @@ import round from "../../model/soccer/output/soccer_round.json";
    When no round is written, the page shows the single day's slate (model/soccer/output/soccer_site.json). */
 
 type Leg = { label: string; market: string; team?: string | null; game?: string | null; prob: number; price: number | null; book?: string | null; matchup?: string | null; why?: string[] };
-type Ticket = { id: string; kind: string; title: string; chance: number; miss?: number; book_price: number | null; book?: string | null; lift?: number | null; legs: Leg[] };
+type Ticket = {
+  id: string; kind: string; title: string; chance: number; miss?: number; book_price: number | null; book?: string | null; lift?: number | null; legs: Leg[];
+  how_chosen?: string | null; relaxed?: boolean;
+};
 type Read = { side: string; p: number; price: number | null; book: string | null; pick: boolean; status: string };
 type ScorerRead = { player: string; team: string; start: number; score: number; score_or_assist: number; listed?: boolean; price: number | null; book: string | null };
 type Game = {
@@ -28,13 +31,18 @@ type Game = {
   sim?: { home_goals: number; away_goals: number; home_win: number; draw: number; away_win: number } | null;
   moneyline?: Read | null; double_chance?: Read | null; tickets?: Ticket[];
 };
-type Multi = Ticket & { games?: string[]; how_chosen?: string | null; slot?: number; shape?: string | null; locked?: boolean };
+type Multi = Ticket & { games?: string[]; slot?: number; shape?: string | null; locked?: boolean };
 /* `parlays`: the day's four parlays across its matches (owner, 4 December 2026), in the owner's order (`slot` 1 to 4):
    goal scorer + result or double chance + match goals; match result + match goals; double chance + match goals; a mix
-   of the algorithm's markets. `parlay_notes` says why one of the four was not issued. */
+   of the algorithm's markets. `parlay_notes` says why one of the four was not issued.
+
+   A day of a European competition (owner, 8 December 2026: the Champions League) carries `competition` and `unrated`.
+   Each rated match has one same-game slip made on request (kind `ucl_sgp`), `parlays` holds the slip across the day's
+   rated matches, and `unrated` names every match the algorithm does not rate, with the reason. */
 type Slate = {
   date: string; made_at: string; status: string; early?: boolean; sims?: number; notes?: string[]; games: Game[];
   multi?: Multi[]; parlays?: Multi[]; parlay_notes?: string[]; skipped?: string[];
+  competition?: string | null; unrated?: string[];
 };
 
 const days = roundDays(round as unknown as { days?: Slate[] }, site as unknown as Slate).map((s) => ({
@@ -76,7 +84,9 @@ const BOOKS: Record<string, string> = { draftkings: "DraftKings", bet365: "bet36
 const bookName = (b: string | null | undefined) => (b ? BOOKS[b.toLowerCase()] ?? b : "book");
 const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
 const matches = (n: number) => `${n} ${n === 1 ? "match" : "matches"}`;
-const tiersOf = (g: G) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4"], ["sgp6"], ["ml", "dc", "atg"]);
+const tiersOf = (g: G) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4", "ucl_sgp"], ["sgp6"], ["ml", "dc", "atg"]);
+/** A book prices legs from one match together: said on every slip made on request with more than one leg in a match. */
+const SAME_MATCH = "A book prices legs from the same match together, so its price for this slip will differ from the listed prices multiplied.";
 /** The engine writes a slip's price as the legs' decimal prices multiplied; slips show American prices. */
 const slipPrice = (d: number | null | undefined) => (d == null || d <= 1 ? null : d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)));
 const TEST = "Test slip: the soccer algorithm is new and has not been checked against closing prices. No stake is suggested.";
@@ -109,14 +119,16 @@ function TicketSlip({ t, g }: { t: Ticket; g: G }) {
       stats={[
         { label: "Chance to hit", value: pct(t.chance, 1), tone: "good" },
         { label: "Chance to miss", value: pct(t.miss ?? 1 - t.chance, 1), tone: "bad" },
-        { label: "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
+        { label: t.how_chosen && t.legs.length > 1 ? "Listed prices multiplied" : "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
       ]}
       why={{ intel, legs: t.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
       warn={g.early ? `Early test slip: this match's line-ups were not confirmed when it was made. ${TEST}` : TEST}
       note={
         t.kind === "ml" || t.kind === "dc"
           ? `The algorithm's own pick: the side its simulated matches rate most likely. ${bookName(t.book ?? t.legs[0]?.book)} lists it at ${american(t.legs[0]?.price)}; the price is not an input to the pick.`
-          : undefined
+          : t.how_chosen
+            ? [t.how_chosen, t.legs.length > 1 ? SAME_MATCH : null].filter(Boolean).join(" ")
+            : undefined
       }
     />
   );
@@ -171,6 +183,7 @@ function ScorerReads({ g }: { g: G }) {
 function GamePanel({ g, base, cardAt, tabs }: { g: G; base: string; cardAt: string; tabs: GameTab[] }) {
   const { core, next, rest } = tiersOf(g);
   const off = kickedOff(g, useNow());
+  const request = !!useDay().competition;
   return (
     <section className="panel">
       <div className="section-head">
@@ -192,12 +205,12 @@ function GamePanel({ g, base, cardAt, tabs }: { g: G; base: string; cardAt: stri
       )}
       {g.tickets.length > 0 ? (
         <>
-          <SlipSet title="Core slip" tickets={core ? [core] : []} g={g} />
+          <SlipSet title={request ? "Same-game slip" : "Core slip"} tickets={core ? [core] : []} g={g} />
           <SlipSet title="More slips for this match" sub="More legs, so a lower chance than the core slip." tickets={next} g={g} />
           <SlipSet title={core || next.length ? "Match result and scorers" : "Slips for this match"} tickets={rest} g={g} />
         </>
       ) : (
-        <p className="sub" style={{ marginTop: 12 }}>No slip: not enough legs passed the gates.</p>
+        <p className="sub" style={{ marginTop: 12 }}>{request ? "No same-game slip for this match: the notes above say why." : "No slip: not enough legs passed the gates."}</p>
       )}
       <ScorerReads g={g} />
       <GameStep base={base} core={cardAt} current={g.id} games={tabs} />
@@ -205,28 +218,65 @@ function GamePanel({ g, base, cardAt, tabs }: { g: G; base: string; cardAt: stri
   );
 }
 
-function CoreCard({ parlaysAt }: { parlaysAt: string }) {
-  const { games } = useDay();
-  const cores = games.map((g) => ({ g, t: tiersOf(g).core }));
-  const none = cores.filter((c) => !c.t).map((c) => c.g.label);
+/** The matches of a competition day the algorithm does not rate, each with the reason. They carry no slip. */
+function Unrated() {
+  const day = useDay();
+  const rows = day.unrated ?? [];
+  if (!rows.length) return null;
   return (
     <section className="panel">
       <div className="section-head">
         <div>
-          <h2>Core card</h2>
-          <p className="sub">One slip per match: its 4-leg. Each match&apos;s other slips are on its own tab.</p>
+          <h2>Not rated</h2>
+          <p className="sub">
+            {day.competition ?? "This competition"}: the algorithm rates a match only when it holds a rating and a squad for both clubs. These matches carry
+            no slip and no read.
+          </p>
         </div>
       </div>
-      {cores.some((c) => c.t) ? (
-        <div className="nba-tickets">{cores.map(({ g, t }) => t && <TicketSlip t={t} g={g} key={t.id} />)}</div>
-      ) : (
-        <p className="sub">No core slip yet: no match has a 4-leg that passed the gates.</p>
-      )}
-      {none.length > 0 && cores.some((c) => c.t) && <p className="sub" style={{ marginTop: 12 }}>No 4-leg passed the gates in: {none.join(", ")}.</p>}
-      <p className="sub" style={{ marginTop: 12 }}>
-        The day&apos;s four parlays and the slips with legs from more than one match are on the <a href={`#${parlaysAt}`}>Parlays</a> view.
-      </p>
+      <ul className="sub" style={{ margin: 0, paddingLeft: 18 }}>
+        {rows.map((n) => <li key={n}>{n}</li>)}
+      </ul>
     </section>
+  );
+}
+
+function CoreCard({ parlaysAt }: { parlaysAt: string }) {
+  const day = useDay();
+  const { games } = day;
+  const request = !!day.competition;
+  const cores = games.map((g) => ({ g, t: tiersOf(g).core }));
+  const none = cores.filter((c) => !c.t).map((c) => c.g.label);
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>{request ? `${day.competition}: one slip per rated match` : "Core card"}</h2>
+            <p className="sub">
+              {request
+                ? "Each rated match's same-game slip, made on request from shots on target, the match result, double chance, anytime scorer and total goals. Every leg and every chance is the algorithm's own."
+                : "One slip per match: its 4-leg. Each match's other slips are on its own tab."}
+            </p>
+          </div>
+        </div>
+        {cores.some((c) => c.t) ? (
+          <div className="nba-tickets">{cores.map(({ g, t }) => t && <TicketSlip t={t} g={g} key={t.id} />)}</div>
+        ) : (
+          <p className="sub">{request ? "No same-game slip was issued for this day." : "No core slip yet: no match has a 4-leg that passed the gates."}</p>
+        )}
+        {none.length > 0 && cores.some((c) => c.t) && (
+          <p className="sub" style={{ marginTop: 12 }}>
+            {request ? `No same-game slip in: ${none.join(", ")}. The match's own tab says why.` : `No 4-leg passed the gates in: ${none.join(", ")}.`}
+          </p>
+        )}
+        <p className="sub" style={{ marginTop: 12 }}>
+          {request ? "The slip across the day's rated matches is" : "The day's four parlays and the slips with legs from more than one match are"} on the{" "}
+          <a href={`#${parlaysAt}`}>Parlays</a> view.
+        </p>
+      </section>
+      <Unrated />
+    </>
   );
 }
 
@@ -307,25 +357,26 @@ function ParlaysTab() {
       </section>
     );
   }
+  const request = !!day.competition;
   return (
     <>
       <section className="panel">
         <div className="section-head">
           <div>
-            <h2>The day&apos;s four parlays</h2>
+            <h2>{request ? "Across the day's rated matches" : "The day's four parlays"}</h2>
             <p className="sub">
-              Four parlays across the day&apos;s matches, each built to its own shape: a goal scorer with the result and match goals; match result
-              with match goals; double chance with match goals; and a mix of the algorithm&apos;s markets. Every leg and every chance is the
-              algorithm&apos;s own, and a price only says what a book lists.
+              {request
+                ? "One leg from every match the algorithm rates: each match's most likely leg among shots on target, the match result, double chance, anytime scorer and total goals, at one book. Every leg and every chance is the algorithm's own, and a price only says what a book lists."
+                : "Four parlays across the day's matches, each built to its own shape: a goal scorer with the result and match goals; match result with match goals; double chance with match goals; and a mix of the algorithm's markets. Every leg and every chance is the algorithm's own, and a price only says what a book lists."}
             </p>
           </div>
         </div>
         {parlays.length > 0 ? (
           <div className="nba-tickets">
-            {parlays.map((t) => <CrossSlip t={t} badge={t.slot ? `Slip ${t.slot}` : undefined} key={t.id} />)}
+            {parlays.map((t) => <CrossSlip t={t} badge={request ? (/longshot/i.test(t.title) ? "Longshot" : undefined) : t.slot ? `Slip ${t.slot}` : undefined} key={t.id} />)}
           </div>
         ) : (
-          <p className="sub">{notes.length ? "None of the four was issued for this day." : "No parlay for this day yet."}</p>
+          <p className="sub">{request ? "No slip across the day's matches was issued." : notes.length ? "None of the four was issued for this day." : "No parlay for this day yet."}</p>
         )}
         {notes.length > 0 && (
           <ul className="sub" style={{ margin: "12px 0 0", paddingLeft: 18 }}>
@@ -334,6 +385,7 @@ function ParlaysTab() {
         )}
       </section>
       <MultiSlips />
+      <Unrated />
     </>
   );
 }
@@ -442,7 +494,7 @@ function HomeTab({ prefix }: { prefix: string }) {
         <p className="sub">{TEST} Bet smarter, survive the variance.</p>
         {(slate.parlays ?? []).length > 0 && (
           <p style={{ margin: "12px 0 0" }}>
-            <a className="btn sm" href={`#${prefix}parlays${dayPart(slate)}`}>The day&apos;s four parlays →</a>
+            <a className="btn sm" href={`#${prefix}parlays${dayPart(slate)}`}>{slate.competition ? "The slip across the rated matches →" : "The day's four parlays →"}</a>
           </p>
         )}
         {(slate.notes ?? []).length > 0 && (
@@ -470,6 +522,7 @@ function HomeTab({ prefix }: { prefix: string }) {
           </table>
         </div>
       </section>
+      <Unrated />
     </>
   );
 }
@@ -512,7 +565,7 @@ function DayTabs({ base, current }: { base: string; current: string }) {
         {days.map((d) => (
           <a className="gchip" href={`#${base}.${d.date}`} aria-current={d.date === current ? "page" : undefined} key={d.date}>
             <b>{dayLabel(d.date)}</b>
-            <small>{matches(d.games.length)} · {slipCount(d) ? slips(slipCount(d)) : "no slip"}</small>
+            <small>{d.competition ? `${d.competition} · ` : ""}{matches(d.games.length)} · {slipCount(d) ? slips(slipCount(d)) : "no slip"}</small>
           </a>
         ))}
       </nav>

@@ -52,6 +52,10 @@ chose "Build for the 7 games": only games with both clubs in the five leagues ar
   does not list is empty and said; a place is dropped when needed to clear 5%. Score or assist: no book lists it.
 - Across the day: each rated game's most likely leg among those markets at one book, multiplied. Under 5% it is the
   day's longshot, with the most games that clear 5% beside it. It names every unrated game.
+- **Fill step (master session, 8 December, on the owner's "1 SGP for each game").** A game the rules above give no
+  slip is searched once more with one thing relaxed: at a book that lists no double chance for the favourite, the
+  result place takes the favourite's moneyline under the 60% bar. The slip says so and carries `filled`. A game the
+  rules above build a slip for is never touched, and a weak-marked player still fills no place.
 - All legs may be under the 70% floor; every slip says it was made on request and carries `relaxed`. Test slips.
 
 ## Owner request (4 December 2026, relayed by the master session)

@@ -131,6 +131,29 @@ def test_europe_per_game_slip_and_all_games_slip():
     assert abs(allg["chance"] - np.prod([l["p"] for l in allg["legs"]])) < 1e-12
 
 
+def test_europe_fills_a_game_with_no_slip_from_the_moneyline_and_says_so():
+    cfg = {"slips": {**CFG["slips"], "min_chance": 0.05, "europe_request": {"moneyline_min_prob": 0.6}}, "props": CFG["props"]}
+    win, over = arr(0.44), arr(0.62)
+    weak = leg("goals", "draftkings", arr(0.25), kind="prop", active=np.ones(N, bool), mark="weak", player_id=7)
+    bare = {"label": "G v H", "sim": {"home_win": 0.44, "away_win": 0.30}, "notes": [], "lineups_confirmed": False, "sot_all": [], "scorers_all": [weak],
+            "match_legs": [leg("ml", "draftkings", win, side="home"), leg("ml", "draftkings", arr(0.30), side="away"),
+                           leg("total_goals", "draftkings", over, side="under", line=3.5), leg("double_chance", "bet365", arr(0.7), side="1X")]}
+    usual = game("C v D")                                   # builds under the request's own rules: never filled
+    usual |= {"sim": {"home_win": 0.45, "away_win": 0.35}, "sot_all": usual.pop("pool"), "notes": []}
+    rp.europe([bare, usual], cfg, [])
+    t = bare["europe_tickets"][0]
+    assert t["filled"] and t["relaxed"] and t["book"] == "draftkings" and [l["market"] for l in t["legs"]] == ["ml", "total_goals"]
+    assert abs(t["chance"] - float((win & over).mean())) < 1e-12                 # counted together, not multiplied
+    assert "Filled so that this game has a slip" in t["how_chosen"] and "moneyline at 44%, under that 60% bar" in t["how_chosen"]
+    assert not bare["notes"]
+    u = usual["europe_tickets"][0]
+    assert "filled" not in u and "ml" not in {l["market"] for l in u["legs"]} and "Filled" not in u["how_chosen"]
+    # the weak scorer never fills a place, and with no moneyline listed the game still has no slip and says why
+    none = {**bare, "notes": [], "match_legs": [l for l in bare["match_legs"] if l["market"] != "ml"]}
+    rp.europe([none], cfg, [])
+    assert none["europe_tickets"] == [] and "No same-game slip" in none["notes"][0]
+
+
 def test_cross_league_fit_recovers_a_league_gap():
     from soccer import cross_league as cl
     rng = np.random.default_rng(1)
