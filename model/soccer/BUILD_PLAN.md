@@ -68,6 +68,17 @@ chose "Build for the 7 games": only games with both clubs in the five leagues ar
     in the match); otherwise the market is stored with no side, the leg reads "price in app" and the slip shows no price
     (`sources.espn_btts_by_order`, `ingest/espn_odds.py` `parse_match_props`). The master session's reading, until the
     owner says otherwise. The feed has no bet365 price for it; the bet365 sheet takes one.
+- **Algo Locks and the both-teams-to-score parlay (owner, 8 December 2026: "1. Add a BTTS as a prop to consider for the
+  parlay 2. Establish Algo locks 3. Get pricing."; asked which, the owner chose "Surest legs, -300 or longer" and "Its
+  own BTTS parlay").** `request_parlays.europe_extras`, settings `slips.europe_request.locks` and `btts_parlay`.
+  - A lock is a listed leg the simulation gives 70% or better at a listed price of -300 or longer, among the request's
+    markets (a weak-marked player gives none; no listed price, no lock). The price ranks nothing: it only keeps very
+    short legs off. The board lists every lock with every book that lists it in the range.
+  - The Algo Locks parlay (`ucl_locks`) joins each match's surest lock at one book; fewer than two, none is issued.
+  - The both-teams-to-score parlay (`ucl_btts`) takes each rated game's leg, yes or no by the simulation's chance alone;
+    nothing under 5%, the least likely game off first. Untested, and it says so.
+  - One leg a game on both, so the chances multiply and the listed prices multiplied are the parlay's price.
+  - Every run pulls prices again. Champions League days only, until the owner says otherwise.
 - **DraftKings double chance and listed prices (master session, 8 December).** For every slate from now on:
   - The feed's DraftKings double chance rows are read by their club tag (home club: home or draw; away club: draw or
     away; no club: home or away), and kept only when they agree with DraftKings' own three-way prices for the match.

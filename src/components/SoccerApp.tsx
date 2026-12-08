@@ -36,17 +36,24 @@ type Game = {
   moneyline?: Read | null; double_chance?: Read | null; tickets?: Ticket[];
 };
 type Multi = Ticket & { games?: string[]; slot?: number; shape?: string | null; locked?: boolean };
+/** A leg on the Algo Locks board: `listed` names every book that lists it inside the board's price range. */
+type LockLeg = Leg & { listed?: { book: string; price: number }[]; locked?: boolean };
 /* `parlays`: the day's four parlays across its matches (owner, 4 December 2026), in the owner's order (`slot` 1 to 4):
    goal scorer + result or double chance + match goals; match result + match goals; double chance + match goals; a mix
    of the algorithm's markets. `parlay_notes` says why one of the four was not issued.
 
    A day of a European competition (owner, 8 December 2026: the Champions League) carries `competition` and `unrated`.
    Each rated match has one same-game slip made on request (kind `ucl_sgp`), `parlays` holds the slip across the day's
-   rated matches, and `unrated` names every match the algorithm does not rate, with the reason. */
+   rated matches, and `unrated` names every match the algorithm does not rate, with the reason.
+
+   Algo Locks (owner, 8 December 2026): `locks` is the day's board of the algorithm's surest listed legs (its chance at
+   `min_prob` or better, a listed price of `min_price` or longer). `parlays` then also holds the parlay built from them
+   (kind `ucl_locks`) and the both-teams-to-score parlay across the rated matches (kind `ucl_btts`). */
 type Slate = {
   date: string; made_at: string; status: string; early?: boolean; sims?: number; notes?: string[]; games: Game[];
   multi?: Multi[]; parlays?: Multi[]; parlay_notes?: string[]; skipped?: string[];
   competition?: string | null; unrated?: string[];
+  locks?: { min_prob: number; min_price: number; notes?: string[]; legs: LockLeg[] } | null;
 };
 
 const days = roundDays(round as unknown as { days?: Slate[] }, site as unknown as Slate).map((s) => ({
@@ -283,7 +290,11 @@ function CoreCard({ parlaysAt }: { parlaysAt: string }) {
           </p>
         )}
         <p className="sub" style={{ marginTop: 12 }}>
-          {request ? "The slip across the day's rated matches is" : "The day's four parlays and the slips with legs from more than one match are"} on the{" "}
+          {request
+            ? day.locks
+              ? "Algo Locks, the slip across the day's rated matches and the both-teams-to-score parlay are"
+              : "The slip across the day's rated matches is"
+            : "The day's four parlays and the slips with legs from more than one match are"} on the{" "}
           <a href={`#${parlaysAt}`}>Parlays</a> view.
         </p>
       </section>
@@ -334,6 +345,98 @@ function CrossSlip({ t, badge }: { t: Multi; badge?: string }) {
   );
 }
 
+/* The parlay notes of a request day say which slip each is about by how they start. */
+const LOCKS_NOTE = /^Algo Locks/;
+const BTTS_NOTE = /^Both teams to score parlay/;
+
+function NoteList({ notes }: { notes: string[] }) {
+  if (!notes.length) return null;
+  return (
+    <ul className="sub" style={{ margin: "12px 0 0", paddingLeft: 18 }}>
+      {notes.map((n) => <li key={n}>{n}</li>)}
+    </ul>
+  );
+}
+
+/** Algo Locks (owner, 8 December 2026): the day's surest listed legs by the algorithm's own chance, and the parlay
+    built from them. The price range only keeps very short legs off the board. */
+function AlgoLocks() {
+  const day = useDay();
+  const now = useNow();
+  const board = day.locks;
+  if (!board) return null;
+  const parlay = (day.parlays ?? []).filter((t) => t.kind === "ucl_locks");
+  const notes = [...(board.notes ?? []), ...(day.parlay_notes ?? []).filter((n) => LOCKS_NOTE.test(n))];
+  const off = (l: LockLeg) => !!l.locked || day.games.some((g) => g.label === l.game && kickedOff(g, now));
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Algo Locks</h2>
+          <p className="sub">
+            The algorithm&apos;s surest listed legs across the day&apos;s rated matches: every leg its simulated matches give {pct(board.min_prob)} or
+            better, at a listed price of {american(board.min_price)} or longer. A lock is its most likely call, not a promise. {TEST}
+          </p>
+        </div>
+      </div>
+      {board.legs.length > 0 ? (
+        <div className="scroll">
+          <table className="tbl">
+            <thead>
+              <tr><th>Leg</th><th>Match</th><th>Model</th><th>Listed</th></tr>
+            </thead>
+            <tbody>
+              {board.legs.map((l) => (
+                <tr key={`${l.game}-${l.label}`}>
+                  <td><b>{l.label}</b></td>
+                  <td>{l.game}{off(l) ? " · kicked off" : ""}</td>
+                  <td className="num">{pct(l.prob, 1)}</td>
+                  <td className="num">{l.listed?.length ? l.listed.map((x) => `${bookName(x.book)} ${american(x.price)}`).join(" · ") : legListing(l)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="sub">No leg clears both bars for this day.</p>
+      )}
+      {parlay.length > 0 && (
+        <div className="nba-tickets" style={{ marginTop: 12 }}>
+          {parlay.map((t) => <CrossSlip t={t} badge="Algo Locks" key={t.id} />)}
+        </div>
+      )}
+      <NoteList notes={notes} />
+    </section>
+  );
+}
+
+/** Both teams to score across the day's rated matches (owner, 8 December 2026): its own parlay, one leg a match. */
+function BttsParlay() {
+  const day = useDay();
+  const parlay = (day.parlays ?? []).filter((t) => t.kind === "ucl_btts");
+  const notes = (day.parlay_notes ?? []).filter((n) => BTTS_NOTE.test(n));
+  if (!parlay.length && !notes.length) return null;
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Both teams to score parlay</h2>
+          <p className="sub">
+            Each rated match&apos;s both-teams-to-score leg, yes or no, whichever the algorithm&apos;s simulated matches rate likelier. This market has
+            not passed the algorithm&apos;s own check yet, so these legs are untested.
+          </p>
+        </div>
+      </div>
+      {parlay.length > 0 && (
+        <div className="nba-tickets">
+          {parlay.map((t) => <CrossSlip t={t} badge="Untested market" key={t.id} />)}
+        </div>
+      )}
+      <NoteList notes={notes} />
+    </section>
+  );
+}
+
 function MultiSlips() {
   const multi = useDay().multi ?? [];
   if (!multi.length) return null;
@@ -355,8 +458,10 @@ function MultiSlips() {
 /** The day's parlays across its matches: the four shapes the owner set (4 December 2026), then the multi-match slips. */
 function ParlaysTab() {
   const day = useDay();
-  const parlays = [...(day.parlays ?? [])].sort((a, b) => (a.slot ?? 99) - (b.slot ?? 99));
-  const notes = day.parlay_notes ?? [];
+  // Algo Locks and the both-teams-to-score parlay have their own panels; the rest are the slips across the day's matches.
+  const own = (t: Multi) => t.kind === "ucl_locks" || t.kind === "ucl_btts";
+  const parlays = [...(day.parlays ?? [])].filter((t) => !own(t)).sort((a, b) => (a.slot ?? 99) - (b.slot ?? 99));
+  const notes = (day.parlay_notes ?? []).filter((n) => !LOCKS_NOTE.test(n) && !BTTS_NOTE.test(n));
   // A day the engine built no parlays for (a slate from before 4 December) shows its multi-match slips alone.
   const built = day.parlays !== undefined || notes.length > 0;
   if (!built) {
@@ -372,6 +477,7 @@ function ParlaysTab() {
   const request = !!day.competition;
   return (
     <>
+      <AlgoLocks />
       <section className="panel">
         <div className="section-head">
           <div>
@@ -390,12 +496,9 @@ function ParlaysTab() {
         ) : (
           <p className="sub">{request ? "No slip across the day's matches was issued." : notes.length ? "None of the four was issued for this day." : "No parlay for this day yet."}</p>
         )}
-        {notes.length > 0 && (
-          <ul className="sub" style={{ margin: "12px 0 0", paddingLeft: 18 }}>
-            {notes.map((n) => <li key={n}>{n}</li>)}
-          </ul>
-        )}
+        <NoteList notes={notes} />
       </section>
+      <BttsParlay />
       <MultiSlips />
       <Unrated />
     </>
@@ -506,7 +609,9 @@ function HomeTab({ prefix }: { prefix: string }) {
         <p className="sub">{TEST} Bet smarter, survive the variance.</p>
         {(slate.parlays ?? []).length > 0 && (
           <p style={{ margin: "12px 0 0" }}>
-            <a className="btn sm" href={`#${prefix}parlays${dayPart(slate)}`}>{slate.competition ? "The slip across the rated matches →" : "The day's four parlays →"}</a>
+            <a className="btn sm" href={`#${prefix}parlays${dayPart(slate)}`}>
+              {slate.competition ? (slate.locks ? "Algo Locks and the parlays →" : "The slip across the rated matches →") : "The day's four parlays →"}
+            </a>
           </p>
         )}
         {(slate.notes ?? []).length > 0 && (

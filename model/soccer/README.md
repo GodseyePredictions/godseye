@@ -260,6 +260,12 @@ booking or straight red leaves a side a man down. A slip's chance is the share o
 Measured from 5,842 league matches: a side one goal down shoots about 15% more than average and one goal up about 15%
 less; blowouts cool cards (two up: about a quarter fewer); corners barely move with the score.
 
+**Algo Locks** (owner, 8 December 2026; Champions League days). `request_parlays.europe_extras` writes the day's
+board of locks (a listed leg the simulation gives 70% or better at a listed price of -300 or longer, among the
+request's markets), the parlay that joins each match's surest lock at one book, and a both-teams-to-score parlay
+across the rated games (each game's leg, yes or no by the simulation's chance). The price range only keeps very short
+legs off the board; no price ranks a leg. Settings: `slips.europe_request.locks`, `btts_parlay`.
+
 **One sample per set of inputs** (8 December 2026). Every match is simulated from the same seed (`sim.seed`), so a
 re-run on the same prices, squads and line-ups should give the same chances. Two things used to move them, and two
 legs within a point of each other could change places with nothing new behind it:
