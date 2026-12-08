@@ -804,7 +804,7 @@ def test_anytime_scorer_singles_to_quadruples(world):
               "legs": [{**l, "player_id": l["player_id"] * 10 + i} if l.get("player_id") else l for l in out["legs"]]} for i in range(5)]
     src = {(g["game_id"], l["player_id"]): l for g in games for l in g["legs"] if l["market"] == "goals" and l.get("rung") == 1}
     a = cfg["tickets"]["scorer_props"]
-    assert a["counts"] == {1: 6, 2: 4, 3: 3, 4: 2} and a["shown_under_bar"] == [3, 4]
+    assert a["counts"] == {1: 10, 2: 4, 3: 3, 4: 2} and a["shown_under_bar"] == [3, 4]
     slips, notes = tickets.scorer_props(games, cfg)
     assert slips and len({t["kind"] for t in slips}) == len(slips)                                     # a kind names its players, so it is stable between runs
     best = max(l["p"] for (gid, _), l in src.items() if gid != 4 and l["p"] >= 0.05 and l.get("matchup") != "weak")
@@ -919,7 +919,7 @@ def test_anytime_props_two_to_six_legs(world):
             assert len(mine) <= per_game and len({l["player_id"] for l in mine}) == len(mine)            # different players in a game
         if k.startswith("any"):
             assert any(l["market"] == "goals" for l in t["legs"])                                         # carries an anytime scorer
-            assert all(l["market"] in ("goals", "pts", "ast") for l in t["legs"])
+            assert all(l["market"] in ("goals", "pts", "ast", "sog") for l in t["legs"])                 # shots legs since 4 December
         else:
             assert all(l["market"] in ("pts", "ast") for l in t["legs"])
     # two legs in one game are counted together, not multiplied: the 2-leg is at least as likely as any split across games
@@ -933,3 +933,209 @@ def test_anytime_props_two_to_six_legs(world):
     assert sum(1 for t in lot if t.get("longshot")) == 1 and any("one labelled longshot" in n for n in why)
     assert tickets.anytime_props(games, hard)[0] == []
     assert tickets.anytime_props(games, {**cfg, "tickets": {**cfg["tickets"], "anytime_props": {}}}) == ([], [])
+
+
+def test_the_days_minimum_price_keeps_slips_in_range_and_picks_no_leg():
+    """Owner, 4 December 2026: every slip pays at least +100 at its listed price, +150 with two legs in one game."""
+    from nhl.tests.conftest import paper_config
+    cfg = paper_config()
+    cfg["tickets"]["min_slip_price"], cfg["tickets"]["min_slip_price_same_game"] = 100, 150
+    leg = lambda price, gid=1: {"price": price, "game_id": gid}   # noqa: E731
+    assert tickets.pays_minimum([leg(110)], cfg) and not tickets.pays_minimum([leg(-150)], cfg)      # a single: +100
+    assert not tickets.pays_minimum([leg(-300, 1), leg(-300, 2)], cfg)                               # two games, -300 each: -128
+    assert tickets.pays_minimum([leg(-200, 1), leg(-200, 2)], cfg)                                   # -200 each: +125
+    assert tickets.min_price([leg(-110, 1), leg(-110, 2)], cfg) == 100
+    assert tickets.min_price([leg(-110, 1), leg(-110, 1)], cfg) == 150                               # same game needs +150
+    assert tickets.pays_minimum([leg(120, 1), leg(120, 1)], cfg)                                      # +384
+    assert not tickets.pays_minimum([leg(None)], cfg)                                                 # no listed price, no slip
+    off = {**cfg, "tickets": {**cfg["tickets"], "min_slip_price": None}}
+    assert tickets.pays_minimum([leg(-500)], off)
+    rng = np.random.default_rng(5)
+    base = rng.random(4000)
+    pool = [{"label": f"L{i}", "market": m, "player_id": i, "team": "A", "kind": "prop", "line_slot": None, "top_line": False,
+             "script": None, "hits": base < q, "p": float((base < q).mean()), "price": pr}
+            for i, (m, q, pr) in enumerate([("sog", 0.92, -900.0), ("pts", 0.90, -800.0), ("hits", 0.75, 150.0), ("blk", 0.72, 140.0)])]
+    best = tickets.best_sgp(pool, 2, cfg, floor_joint=0.0)
+    assert {l["label"] for l in best["legs"]} != {"L0", "L1"}                                        # the likeliest pair pays too little
+    assert tickets.pays_minimum(best["legs"], cfg)
+    j = lambda ls: float(np.all([l["hits"] for l in ls], axis=0).mean())                            # noqa: E731
+    from itertools import combinations
+    ok = [c for c in combinations(pool, 2) if tickets.pays_minimum(list(c), cfg)]
+    assert best["joint"] == pytest.approx(max(j(list(c)) for c in ok))                             # still the highest chance in range
+    loose = tickets.best_sgp(pool, 2, off, floor_joint=0.0)
+    assert {l["label"] for l in loose["legs"]} == {"L0", "L1"}
+    none = tickets.best_sgp(pool[:2], 2, cfg, floor_joint=0.0)
+    assert none["short"] and tickets.short_note(tickets._ticket("sgp2", "2-leg slip", none["legs"], cfg), cfg).startswith("no 2-leg slip")
+
+
+def test_a_missing_size_gives_its_one_reason():
+    from nhl.tests.conftest import paper_config
+    cfg = paper_config()
+    pool = [{"market": "sog"}] * 3
+    assert "only 3 floor rungs" in tickets.missing_reason(4, pool, {}, {"goalies_ok": True}, cfg)
+    assert "goalie is not confirmed" in tickets.missing_reason(4, pool, {}, {"goalies_ok": False}, cfg)
+    assert "fits the slip rules" in tickets.missing_reason(4, [{"market": "sog"}] * 9, {}, {"goalies_ok": True}, cfg)
+    assert "joint floor" in tickets.missing_reason(4, [{"market": "sog"}] * 9, {"fit": 3, "top": 0.2}, {"goalies_ok": True}, cfg)
+
+
+def test_points_parlay_takes_the_likeliest_set_that_reaches_the_minimum():
+    from nhl.tests.conftest import paper_config
+    cfg = paper_config()
+    cfg["tickets"]["min_slip_price"], cfg["tickets"]["min_slip_price_same_game"] = 100, 100
+    mk = lambda pid, p, price: {"market": "pts", "rung": 1, "matchup": "neutral", "p": p, "price": price, "player_id": pid,  # noqa: E731
+                                "label": f"P{pid} 1+ points", "hits": np.ones(10, bool), "kind": "prop", "book": "dk", "rung_verified": True}
+    games = [{"game_id": 1, "label": "A", "gates_ok": True, "legs": [mk(1, 0.73, -270.0), mk(2, 0.66, -110.0)]},
+             {"game_id": 2, "label": "B", "gates_ok": True, "legs": [mk(3, 0.70, -250.0), mk(4, 0.64, -105.0)]}]
+    dbl = [t for t in tickets.player_parlays(games, cfg) if t["kind"] == "ptsx2"][0]
+    assert dbl["book_price"] >= 100
+    assert {l["label"] for l in dbl["legs"]} == {"P2 1+ points", "P4 1+ points"} or tickets.pays_minimum(dbl["legs"], cfg)
+
+
+def test_sgp_markets_are_the_owners_six_with_one_scorer_at_most(world):
+    """Owner, 4 December 2026: "NHL SGP: metrics here are goalscorer assists points shots on goal hits blocked shots"."""
+    S, PS, cfg = world["S"], world["PS"], world["cfg"]
+    cfg = {**cfg, "tickets": {**cfg["tickets"], "atg_min_prob": 0.05}}
+    out = tickets.build(PS, S, open_gates(), {}, [], {**game_sim.summary(S, cfg), "blowout_flag": False}, [], cfg)
+    allowed_mk = set(cfg["tickets"]["sgp_markets"])
+    for t in out["tickets"]:
+        if t["kind"].startswith("sgp"):
+            assert {l["market"] for l in t["legs"]} <= allowed_mk                                    # no saves, moneyline, puck line or total
+            assert sum(l["market"] == "goals" for l in t["legs"]) <= cfg["tickets"]["sgp_max_scorers"]
+
+
+def _five_games(world, cfg):
+    S, PS = world["S"], world["PS"]
+    out = tickets.build(PS, S, open_gates(), {}, [], {**game_sim.summary(S, cfg), "blowout_flag": False}, [], cfg)
+    return out, [{"game_id": i, "label": f"G{i}", "gates_ok": True, "goalies_ok": i != 2, "multi_part": out["multi_part"],
+                  "legs": [{**l, "player_id": l["player_id"] * 10 + i} if l.get("player_id") else l for l in out["legs"]]} for i in range(6)]
+
+
+def test_scorer_slips_spread_over_more_scorers(world):
+    """Owner, 5 December 2026: "you essentially chose the same players for NHL Goal Scorers". After a size's most likely
+    slip, later ones share no player with those before it while scorers allow, then at most `max_shared`."""
+    cfg = {**world["cfg"], "tickets": {**world["cfg"]["tickets"], "atg_min_prob": 0.05, "min_chance": 0.0}}
+    _, games = _five_games(world, cfg)
+    slips, _ = tickets.scorer_props(games, cfg)
+    doubles = [t for t in slips if t["size"] == 2]
+    ids = [{(l["game_id"], l["player_id"]) for l in t["legs"]} for t in doubles]
+    assert len(doubles) == 4 and all(not (a & b) for i, a in enumerate(ids) for b in ids[i + 1:])     # doubles share no player
+    triples = [{(l["game_id"], l["player_id"]) for l in t["legs"]} for t in slips if t["size"] == 3]
+    assert all(len(a & b) <= 1 for i, a in enumerate(triples) for b in triples[i + 1:])
+    # the most likely double is still issued
+    free = {**cfg, "tickets": {**cfg["tickets"], "scorer_props": {**cfg["tickets"]["scorer_props"], "max_shared": {}}}}
+    top, _ = tickets.scorer_props(games, free)
+    assert max(t["chance"] for t in doubles) == pytest.approx(max(t["chance"] for t in top if t["size"] == 2))
+    board = tickets.scorer_board(games, cfg)
+    assert board and [r["prob"] for r in board] == sorted((r["prob"] for r in board), reverse=True)
+
+
+def test_points_goals_assists_combos(world):
+    """Owner, 5 December 2026: anytime props combos of points, goals and assists, a double to a 5-leg, at least two of the
+    three kinds a slip, different players, no shots legs."""
+    cfg = {**world["cfg"], "tickets": {**world["cfg"]["tickets"], "atg_min_prob": 0.05, "min_chance": 0.0}}
+    _, games = _five_games(world, cfg)
+    slips, notes = tickets.combo_props(games, cfg)
+    assert [len(t["legs"]) for t in slips] == [2, 3, 4, 5]
+    for t in slips:
+        assert t["kind"] == f"pgax{len(t['legs'])}"
+        assert {l["market"] for l in t["legs"]} <= {"goals", "pts", "ast"} and len({l["market"] for l in t["legs"]}) >= 2
+        assert len({(l["game_id"], l["player_id"]) for l in t["legs"]}) == len(t["legs"])
+    high = {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999}}
+    none, why = tickets.combo_props(games, high)
+    assert none == [] and len(why) == 4
+
+
+def test_moneyline_parlays_on_request(world):
+    """Owner, 5 December 2026: 3- to 6-game moneyline parlays: the most likely side a game, sides under the bar named and
+    the slip relaxed; an unconfirmed goalie named; kept out of the cross-game list."""
+    cfg = {**world["cfg"], "tickets": {**world["cfg"]["tickets"], "min_chance": 0.0}}
+    _, games = _five_games(world, cfg)
+    for g in games:
+        for l in g["legs"]:
+            if l.get("market") == "ml":
+                l["price"] = -150
+    slips, notes = tickets.moneyline_parlays(games, cfg)
+    assert [t["kind"] for t in slips] == ["mlp3", "mlp4", "mlp5", "mlp6"] and all(t["section"] == "moneyline" for t in slips)
+    for t in slips:
+        assert len({l["game_id"] for l in t["legs"]}) == len(t["legs"]) and all(l["market"] == "ml" for l in t["legs"])
+        under = any(l["prob"] < cfg["tickets"]["moneyline_min_prob"] for l in t["legs"])
+        assert t["relaxed"] == under and (not under or t["note"].startswith("Built on the owner's request"))
+        assert "G2" in t["note"] if 2 in t["game_ids"] else True
+    few, why = tickets.moneyline_parlays(games[:4], cfg)
+    assert [t["kind"] for t in few] == ["mlp3", "mlp4"] and len(why) == 2
+
+
+def test_game_lines_algo_pick(world):
+    """Owner, 5 December 2026: each game's most likely listed moneyline, puck line or total at its bar, joined one a game."""
+    cfg = {**world["cfg"], "tickets": {**world["cfg"]["tickets"], "min_chance": 0.0}}
+    out, games = _five_games(world, cfg)
+    lines = [l for l in out["legs"] if l.get("kind") == "game"]
+    for l in lines:
+        l["price"] = -120
+    pick = tickets.line_pick(lines, cfg)
+    ok = [l for l in lines if l["p"] >= tickets.line_bar(l, cfg)]
+    assert pick["clears"] == bool(ok) and pick["p"] == max(l["p"] for l in (ok or lines))
+    games = [{**g, "line_pick": {**pick, "clears": i % 2 == 0}} for i, g in enumerate(games)]
+    slips, notes = tickets.game_line_slips(games, cfg)
+    assert [t["kind"] for t in slips] == ["gl3", "gl4", "gl5"]
+    assert not slips[0]["relaxed"] and slips[1]["relaxed"] and "Built on the owner's request" in slips[1]["note"]
+
+
+def test_request_mix_carries_points_and_goal():
+    """Owner, 7 December 2026: on-request slips for one game carry a points leg and a goal leg, say what was relaxed,
+    and are marked so no cross builder joins them."""
+    from nhl.config import CONFIG
+    rng = np.random.default_rng(3)
+    n = 4000
+
+    def leg(market, pid, p, rung=1, price=-200, matchup="neutral"):
+        return {"kind": "prop", "market": market, "team": "COL" if pid % 2 else "NYI", "player_id": pid, "player": f"P{pid}",
+                "rung": rung, "price": price, "book": "draftkings", "p": p, "hits": rng.random(n) < p, "rung_verified": True,
+                "label": f"P{pid} {rung}+ {market}", "matchup": matchup, "script": f"shots:{'COL' if pid % 2 else 'NYI'}" if market == "sog" else None,
+                "line_slot": None, "top_line": False}
+    legs = [leg("sog", i, 0.86 - i * 0.01, price=-500) for i in range(1, 9)]
+    legs += [leg("pts", 20, 0.62, price=-150), leg("pts", 21, 0.58, price=-130, matchup="weak")]
+    legs += [leg("goals", 30, 0.36, price=170), leg("goals", 31, 0.25, price=260)]
+    cfg = {**CONFIG, "tickets": {**CONFIG["tickets"], "request_mix": {**CONFIG["tickets"]["request_mix"], "sizes": [4, 6]}}}
+    assert tickets.request_mix_on({"away": "COL", "home": "NYI", "date_et": "2026-12-07"}, cfg)
+    assert not tickets.request_mix_on({"away": "COL", "home": "NYI", "date_et": "2026-12-08"}, cfg)
+    slips, notes = tickets.request_mix(legs, cfg)
+    assert [s["kind"] for s in slips] == ["mix4", "mix6"]
+    for s in slips:
+        names = {l["player"] for l in s["legs"]}
+        assert "P20" in names and "P30" in names                     # the points leg and the scorer who clear; weak P21 stays off
+        assert "P21" not in names and "P31" not in names            # P31 is under atg_min_prob
+        assert s["relaxed"] and s["filled"] and "owner's request" in s["note"]
+        assert "P20 1+ pts (62%)" in s["note"] and "anytime goal scorer (36%)" in s["note"]
+
+
+def test_request_hb_carries_each_market_and_steps_shots():
+    """Owner, 7 December 2026: hits, blocks, shots and points on one game's slips. Unlisted rungs carry no price and are no
+    calibration sample; a strong shots leg steps up a listed rung down to 65%."""
+    from nhl.config import CONFIG
+    rng = np.random.default_rng(5)
+    n = 4000
+
+    def leg(market, pid, p, rung=1, price=-200, matchup="neutral", verified=True):
+        return {"kind": "prop", "market": market, "team": "COL" if pid % 2 else "NYI", "player_id": pid, "player": f"P{pid}",
+                "rung": rung, "price": price if verified else None, "book": "draftkings" if verified else None, "p": p,
+                "hits": rng.random(n) < p, "rung_verified": verified, "fill": not verified,
+                "label": f"P{pid} {rung}+ {market}", "matchup": matchup,
+                "script": f"shots:{'COL' if pid % 2 else 'NYI'}" if market == "sog" else None, "line_slot": None, "top_line": False}
+    legs = [leg("sog", 1, 0.90, 1, -900, "strong"), leg("sog", 1, 0.68, 2, -150, "strong"), leg("sog", 1, 0.40, 3, 200, "strong"),
+            leg("sog", 2, 0.88, 1, -800), leg("sog", 2, 0.60, 2, 120), leg("sog", 3, 0.85, 1, -700),
+            leg("pts", 20, 0.58, price=-130, matchup="strong")]
+    paper = [leg("hits", 40, 0.85, verified=False), leg("blk", 50, 0.78, verified=False), leg("hits", 41, 0.80, verified=False)]
+    cfg = {**CONFIG, "tickets": {**CONFIG["tickets"], "request_hb": {**CONFIG["tickets"]["request_hb"], "sizes": [4, 6]}}}
+    assert tickets.request_mix_on({"away": "COL", "home": "NYI", "date_et": "2026-12-07"}, cfg, key="request_hb")
+    sog = {l["player_id"]: l for l in tickets.stepped_sog(legs, cfg)}
+    assert sog[1]["rung"] == 2 and sog[1]["stepped"] == 1         # strong: one listed rung up, at 68%
+    assert sog[2]["rung"] == 1 and sog[2]["stepped"] == 0         # neutral: the floor rung
+    slips, notes, steps = tickets.request_hb(legs, paper, cfg)
+    assert [s["kind"] for s in slips] == ["hb4", "hb6"] and steps[0]["player"] == "P1"
+    for s in slips:
+        markets = {l["market"] for l in s["legs"]}
+        assert {"hits", "blk", "sog", "pts"} <= markets
+        assert s["book_price"] is None and s["relaxed"] and s["filled"] and "owner's request" in s["note"]
+        assert all(l.get("fill") for l in s["legs"] if l["market"] in ("hits", "blk"))
+        assert all(l["price"] is None for l in s["legs"] if l["market"] in ("hits", "blk"))

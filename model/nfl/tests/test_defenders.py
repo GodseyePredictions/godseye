@@ -52,3 +52,11 @@ def test_the_week_runs_to_its_last_game_day(tmp_path):
                   ("After", "AAA", "OUT", "inactive", "2026-12-08")],
                  columns=["name", "team", "status", "note", "as_of"]).to_csv(tmp_path / "personnel.csv", index=False)
     assert DF.personnel_out(sched, 2026, 13, tmp_path / "personnel.csv") == {("AAA", "mondaynight")}
+
+
+def test_a_defender_now_rostered_elsewhere_is_dropped(tmp_path, monkeypatch):
+    sched, dg, rosters, injuries = frames()
+    personnel(tmp_path, monkeypatch, [])
+    rosters.loc[rosters.gsis_id == "g5", "team"] = "ZZZ"   # moved on; still ACT with his new team
+    up = DF.projected_defenders(2026, 13, sched, rosters, None, injuries, dg)
+    assert set(up.pkey) == {"g1", "g2", "g3"}

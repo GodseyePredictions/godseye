@@ -131,11 +131,11 @@ CONFIG = {
     # every game carries each size (owner, 2 December): when the standing rules build none, the first step that builds one
     # is used and the slip says what was relaxed. Confirmed players, listed rungs, rebound rules and big-slip guards stay.
     "sgp_fill_every_size": True,
-    "sgp_fill_ladder": [
+    "sgp_fill_ladder": [                 # floors first, weak-matchup legs last (master session's reading of the owner's words, 4 December)
         {"floor": 0.75, "weak_min_prob": None, "team_cap": True},
-        {"floor": 0.75, "weak_min_prob": 0.85, "team_cap": True},
+        {"floor": 0.70, "weak_min_prob": None, "team_cap": False},
+        {"floor": 0.65, "weak_min_prob": None, "team_cap": False},
         {"floor": 0.70, "weak_min_prob": 0.85, "team_cap": False},
-        {"floor": 0.70, "weak_min_prob": 0.80, "team_cap": False},
         {"floor": 0.65, "weak_min_prob": 0.75, "team_cap": False},
     ],
     "sgp_fill_min_joint": 0.05,
@@ -222,11 +222,20 @@ CONFIG = {
     "script_bias_shrink_n": 40,          # shift = mean miss x n / (n + this)
     "script_bias_cap_total": 6.0,        # points
     "script_bias_cap_margin": 2.0,       # points of home margin
-    "strong_rung_prob": 0.80,            # a strong mismatch may take the next listed rung above his floor rung if the model gives it this
-                                         # much; kept at the 75% leg floor (owner, 20 November) until the owner sets a lower bar for strong legs
+    "strong_rung_prob": 0.75,            # owner, 4 December: a strong matchup may take higher listed milestones ("maybe 5 7 or 10")
+                                         # while the model still gives the rung this much; any number of rungs up (was 0.80 = never)
     "single_min_prob": 0.30,             # no long-shot singles: the model's far tails are its least reliable part
     "kelly_fraction": 0.25, "kelly_cap": 0.03,
     "sgp_candidate_pool": 14,
+    # range limit (owner via the master session, 4 December: "minimum +100 odds"). Every slip issued pays at least this at its
+    # listed price (leg prices multiplied, one book): +100 for every slip, same-game slips included. The price only limits the range: each slip is still the highest-chance combination its rules allow among those
+    # that reach it. None turns the limit off.
+    "slip_min_price": None,              # was 100 for 4 December only (owner); off from the 5 December slate unless the owner says to keep it
+    "slip_min_price_same_game": 100,     # owner, 4 December: "+100 for SGPs please" (was 150)
+    # with the limit on, the standing-rule search sees every qualifying leg (up to this many, by chance), because the legs that
+    # reach the minimum are the longer-priced ones a short list would cut (master session, 4 December)
+    "sgp_candidate_pool_min_price": 26,      # 26 keeps an 8-leg search near a minute a game
+    "sgp_fill_candidate_pool": 22,           # legs searched on a fill step (its lower floor lets many more legs in)
     # With no book prices loaded, publish model-only tickets on standard milestone thresholds, clearly labelled
     # "rung and price not checked at the book". They cannot be marked as placed. Set False to print "no bet" instead.
     "preview_tickets_without_prices": False,   # off: step 4 of "How every slip is made" (owner, 25 November) allows no leg without a listed price

@@ -6,7 +6,10 @@ import pandas as pd
 
 from common import tickets as tk
 from nba import grading, ledger, sgp
-from nba.config import CONFIG
+from nba.config import CONFIG as LIVE_CONFIG
+
+# the standing rules without the day's price range limit; the limit has its own test against the live config
+CONFIG = {**LIVE_CONFIG, "slip_min_price": None}
 from nba.store import SCHEMA, upsert
 
 N = 4000
@@ -361,7 +364,7 @@ def test_star_slips_carry_each_star_whose_leg_clears_and_say_why_a_star_is_left_
 
 
 def test_core_card_settings_owner_1_december():
-    assert CONFIG["sgp_leg_floor"] == 0.80 and CONFIG["sgp_leg_floor_by_market"]["reb"] == 0.80 and CONFIG["strong_rung_prob"] == 0.80
+    assert CONFIG["sgp_leg_floor"] == 0.80 and CONFIG["sgp_leg_floor_by_market"]["reb"] == 0.80 and CONFIG["strong_rung_prob"] == 0.75   # owner, 4 December: strong legs step up again
     assert [b["key"] for b in CONFIG["price_band_slips"]] == ["band_up6"]                    # Safe and Realistic bands stopped
     assert CONFIG["multi_legs_per_game"] == [] and CONFIG["lotto_slip"] is False
     assert CONFIG["star_slip_sizes"] == [6, 8] and 6 in CONFIG["sgp_sizes"] and CONFIG["second_four_leg"]
@@ -422,7 +425,7 @@ def test_every_size_is_filled_with_a_labelled_slip_when_the_standing_rules_build
     weak = [leg(f"w{i}", "ast", 0.86, seed=10 + i, matchup="weak", team_id="A", min_mean=30) for i in range(4)]
     assert all(not sgp.sgp_eligible(l, CONFIG)[0] for l in weak)
     t = sgp.fill_ticket(weak, 4, CONFIG)
-    assert t["fill_step"] == 2 and "weak-matchup legs allowed at 85%" in t["note"]
+    assert t["fill_step"] == 4 and "weak-matchup legs allowed at 85%" in t["note"]   # floors first, weak legs last (4 December)
     low_weak = [leg(f"w{i}", "ast", 0.78, seed=20 + i, matchup="weak", team_id="A") for i in range(4)]
     assert sgp.fill_ticket(low_weak, 4, {**CONFIG, "sgp_fill_ladder": CONFIG["sgp_fill_ladder"][:3]}) is None
     # kept on every step: confirmed players, a listed price, the slip minimum
@@ -445,3 +448,65 @@ def test_cashed_showcase_leaves_off_a_won_slip_with_a_void_leg():
         {"id": "w1", "game": "X @ Y", "type": "props_4", "result": "won", "joint": 0.6, "price": -250.0, "n": 4, "legs": [won]}]}]}
     c = run_slate.cashed_showcase(track, CONFIG)
     assert [s["id"] for s in c["slips"]] == ["w1"]
+
+
+def test_minimum_price_limits_the_range_but_the_chance_still_chooses():
+    # owner via the master session, 4 December: every slip pays at least +100 (+150 with two or more legs from one game)
+    from common import tickets as tk
+    from nba import moneyline
+    CONFIG = {**LIVE_CONFIG, "slip_min_price": 100, "slip_min_price_same_game": 150}
+    assert LIVE_CONFIG["slip_min_price"] is None and LIVE_CONFIG["slip_min_price_same_game"] == 100   # 4 December only
+    short = [leg(f"s{i}", "pts", 0.95, price=-1000, seed=i, team_id="A" if i % 2 else "B", min_mean=30) for i in range(6)]
+    longer = [leg(f"l{i}", "ast", 0.82, price=-200, seed=20 + i, team_id="A" if i % 2 else "B", min_mean=30) for i in range(6)]
+    off = tk.best_ticket(short + longer, 4, {**CONFIG, "slip_min_price": None})
+    assert all(l["price"] == -1000 for l in off["legs"])                       # without the limit: the four most likely legs
+    on = tk.best_ticket(short + longer, 4, CONFIG)
+    assert on["decimal"] >= 2.5 - 1e-9                                           # +150 for a same-game slip
+    assert on["joint"] <= off["joint"]
+    assert tk.best_ticket(short, 4, CONFIG) is None                              # nothing reaches the minimum: no slip
+    res = sgp.build_tickets(short, None, {"blowout_prob": 0.1, "matchup": "A @ B"}, {**CONFIG, "sgp_fill_ladder": []})
+    assert not any(t["type"] == "props_4" for t in res["tickets"])
+    assert any(n.startswith("props_4: no bet (no combination reaches the minimum price of +150; the best that fell short:")
+               for n in res["notes"])
+    # a single needs +100: the moneyline pick is held back and says why
+    card = {"win_prob_home": 0.85, "margin_home": {"blend": 9.0}}
+    ml = [{"kind": "game", "market": "ml", "team_id": "H", "price": -400, "book": "DraftKings", "label": "H ML", "id": "g|ml"}]
+    line, t = moneyline.pick(card, ml, "H", "A", {"H": "HOM"}, None, CONFIG)
+    assert t is None and line["pick"] is False and "under the +100 minimum" in line["why"]
+    line, t = moneyline.pick(card, ml, "H", "A", {"H": "HOM"}, None, {**CONFIG, "slip_min_price": None})
+    assert t is not None and line["pick"] is True
+    # cross-game: one leg a game needs only +100
+    a = leg("x", "pts", 0.8, price=-110, game_id="g1")
+    b = leg("y", "pts", 0.8, price=-110, game_id="g2")
+    assert abs(tk.min_decimal([a, b], CONFIG) - 2.0) < 1e-9 and abs(tk.min_decimal([a, a], CONFIG) - 2.5) < 1e-9
+
+
+def test_with_a_minimum_the_standing_search_sees_every_qualifying_leg_and_the_fill_note_says_why():
+    # master session, 4 December: the legs that reach the minimum are the longer-priced ones; a short list cut them
+    from common import tickets as tk
+    cfg = {**LIVE_CONFIG, "slip_min_price": 100, "slip_min_price_same_game": 100}
+    assert cfg["sgp_candidate_pool_min_price"] >= 24
+    sure = [leg(f"s{i}", "pts", 0.97, price=-3000, seed=i, team_id="A" if i % 2 else "B") for i in range(22)]
+    long_ = [leg(f"l{i}", "ast", 0.81, price=-150, seed=40 + i, team_id="A" if i % 2 else "B") for i in range(2)]
+    t = tk.best_ticket(sure + long_, 4, cfg)
+    assert t is not None and {l["player_id"] for l in long_} <= {l["player_id"] for l in t["legs"]}
+    assert "at the +100 minimum price" in sgp.fill_note(cfg["sgp_fill_ladder"][0], cfg)
+    assert "minimum price" not in sgp.fill_note(cfg["sgp_fill_ladder"][0], {**cfg, "slip_min_price": None})
+
+
+def test_a_strong_matchup_steps_up_any_number_of_rungs_and_with_a_minimum_both_rungs_are_offered():
+    # owner, 4 December: "add higher milestones when the algorithm clears the props for the player ... maybe 5 7 or 10"
+    rung = lambda line, p, m="strong": leg("a", "reb", p, seed=int(line), line=line, matchup=m, label=f"A {int(line) + 1}+ Rebounds")
+    ladder = [rung(2.5, 0.95), rung(4.5, 0.86), rung(6.5, 0.79), rung(9.5, 0.76), rung(11.5, 0.60)]
+    out = sgp.floor_rungs(ladder, CONFIG)                      # no minimum: the highest rung still at the strong bar
+    assert len(out) == 1 and out[0]["line"] == 9.5 and "2 rungs above the floor rung (A 5+ Rebounds" in out[0]["reason"]
+    on = sgp.floor_rungs(ladder, {**CONFIG, "slip_min_price": 100})
+    assert sorted(l["line"] for l in on) == [4.5, 6.5, 9.5]   # floor rung plus each stepped rung; the search picks one
+    from common import tickets as tk
+    assert not tk.allowed([on[0], on[1]], CONFIG)              # never two rungs of one player's market on a slip
+    neutral = [rung(4.5, 0.86, "neutral"), rung(6.5, 0.79, "neutral")]
+    assert [l["line"] for l in sgp.floor_rungs(neutral, CONFIG)] == [4.5]
+    # the fill ladder relaxes the floor before it lets weak-matchup legs in
+    lad = CONFIG["sgp_fill_ladder"]
+    first_weak = next(i for i, s in enumerate(lad) if s.get("weak_min_prob") is not None)
+    assert all(s.get("weak_min_prob") is None for s in lad[:first_weak]) and min(s["floor"] for s in lad[:first_weak]) <= 0.65

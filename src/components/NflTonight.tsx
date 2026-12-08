@@ -3,6 +3,8 @@
    The core card comes first (owner, 1 December 2026): each game's 4-leg SGP pick. */
 import raw from "../../model/output/nfl_today.json";
 import { Slip, american, pct } from "@/components/Slip";
+import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
+import { NflIntel, intelGames } from "@/components/NflIntel";
 
 type Leg = { text: string; p: number; record?: string; listed?: string; why?: string[] };
 type S = { title: string; kind?: string; pick: boolean; p: number; fair: number; listedMultiplied?: number | null; legs: Leg[]; note?: string; longshot?: boolean };
@@ -11,11 +13,12 @@ type Single = { name: string; team: string; pos: string; p: number; fair: number
 type Game = {
   game: string; game_id: string; kickoff: string; venue: string; listings: { source: string; pulled_at: string };
   sgps: S[]; hybrids: S[]; lotto: S | null; rush?: S[]; qb?: Qb[]; unbuilt?: string[];
+  weather?: { sky: string; temp: number; wind: number; bad: boolean; note: string } | null;
   atd: { singles: Single[]; double: S | null; held: { name: string; why: string }[] };
 };
-type Combo = { title: string; group: string; p: number; games: string[]; slips: { game: string; title: string; p: number }[]; legs: { text: string; p: number; listed?: string; game: string }[] };
+type Combo = { title: string; group: string; p: number; games: string[]; slips: { game: string; title: string; p: number }[]; legs: { text: string; p: number; listed?: string; game: string }[]; weather?: string[]; note?: string };
 type Today = {
-  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[];
+  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[]; weather?: Combo[]; weather_notes?: string[]; cross?: (Combo & { type: string })[]; cross_notes?: string[]; algo?: Combo[]; algo_notes?: string[]; algo_window?: string;
 };
 const chanceText = (p: number) => (p > 0 && p < 0.001 ? `1 in ${Math.round(1 / p).toLocaleString("en-US")}` : pct(p, p < 0.01 ? 2 : 1));
 const T = raw as unknown as Today;
@@ -73,11 +76,19 @@ function CoreCard() {
       <div className="section-head">
         <div>
           <h2>Core card</h2>
-          <p className="sub">One slip per game: the algorithm&apos;s 4-leg props SGP pick. Each game&apos;s other slips follow in its pack below.</p>
+          <p className="sub">One slip per game: the algorithm&apos;s 4-leg props SGP pick. Each game&apos;s other slips are on its own tab.</p>
         </div>
       </div>
       <div className="gs-slips ge-set">{cores.map(({ g, s }) => s && <Card s={s} game={`${g.game} · ${g.kickoff}`} key={g.game_id} />)}</div>
       {none.length > 0 && <p className="sub">No 4-leg SGP cleared the rules in: {none.join(", ")}.</p>}
+      <div className="gstep">
+        <a className="btn sm primary" href="#mysgp">
+          Build Your Slip: props &amp; milestones for every game
+        </a>
+        <a className="btn sm" href="#audit">
+          Audit a slip
+        </a>
+      </div>
     </section>
   );
 }
@@ -92,9 +103,30 @@ function GamePack({ g }: { g: Game }) {
             <p className="sub">
               {g.kickoff} · {g.venue}. Prices pulled {et(g.listings.pulled_at)} ET.
             </p>
+            {g.weather?.bad && (
+              <p className="sub">
+                <b>Bad weather game:</b> {g.weather.note}.
+              </p>
+            )}
+            <p className="sub">
+              Build your own slip for this game from every player&apos;s milestone rungs, or check one you already have: the audit says which legs to swap or remove.
+            </p>
+            <div className="gstep">
+              <a className="btn sm primary" href={`#mysgp.${g.game_id}`}>
+                Build Your Slip: props &amp; milestones
+              </a>
+              <a className="btn sm" href="#audit">
+                Audit a slip
+              </a>
+              <a className="btn sm" href="#sgp">
+                Milestone SGPs
+              </a>
+            </div>
           </div>
         </div>
       </section>
+      {/* The game's intel sheet comes before every pick (owner, 7 December 2026). */}
+      <NflIntel gameId={g.game_id} />
       {bySize(g.rush ?? []).map((x) => (
         <Tier key={x[0].title} game={g.game} title={`${g.game}: ${x[0].title}`} sub={x[0].kind === "rush_td" ? "Rushing legs plus one anytime TD from a scorer whose matchup clears." : "Rushing legs only: the backs in the weather."} slips={x} />
       ))}
@@ -182,16 +214,25 @@ function GamePack({ g }: { g: Game }) {
   );
 }
 
-export function NflTonight() {
+const BASE = "tonight";
+const wxFlag = (g: Game) => (g.weather?.bad ? ` · ⚠ ${g.weather.sky === "rain" || g.weather.sky === "snow" ? g.weather.sky : "wind"}` : "");
+const TABS: GameTab[] = T.games.map((g) => ({ id: g.game_id, label: g.game, sub: `${g.kickoff.replace(" ET", "")}${wxFlag(g)}` }));
+// Intel sheets for games on today's slate: the core page links to each one's tab.
+const INTEL = intelGames().filter((x) => T.games.some((g) => g.game_id === x.id));
+
+/** Each game has its own tab (owner, 6 December 2026); the first tab is the core card with the cross-game slips. */
+export function NflTonight({ game = null }: { game?: string | null }) {
+  const open = T.games.find((g) => g.game_id === game) ?? null;
+  const bad = T.games.filter((g) => g.weather?.bad);
   const made = new Date(T.made_at).toLocaleString("en-CA", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" });
   return (
     <>
       <section className="panel">
         <div className="section-head">
           <div>
-            <h2>Today: {T.games.map((g) => g.game).join(" · ")}</h2>
+            <h2>Game Slips</h2>
             <p className="sub">
-              Made {made} ET from the algorithm&apos;s build of {T.built_from}. One pack per game. Each leg is set by its matchup and carries the price a sportsbook
+              Made {made} ET from the algorithm&apos;s build of {T.built_from}. Pick a game for its SGPs and game slips. Each leg is set by its matchup and carries the price a sportsbook
               lists for that rung. The slip outlined in red in each tier is the algorithm&apos;s pick.
             </p>
           </div>
@@ -204,18 +245,160 @@ export function NflTonight() {
           <li>Prices from {T.listings.source}. &ldquo;Books&apos; leg prices combined&rdquo; multiplies each leg&apos;s listed price; a book prices the same legs as a same-game parlay shorter than that.</li>
         </ul>
       </section>
-      <CoreCard />
-      {T.games.map((g) => (
-        <GamePack g={g} key={g.game_id} />
+      <section className="panel">
+        <GameTabs base={BASE} current={open ? open.game_id : null} coreSub={`${T.games.length} games · core slips and cross-game parlays`} games={TABS} />
+        {bad.length > 0 && (
+          <p className="sub">
+            <b>⚠ Bad weather games:</b> {bad.map((g) => `${g.game} (${g.weather!.note.split(":")[0]})`).join(" · ")}. In these the passing game is stepped down and a
+            back up when his run matchup is not weak. The forecast can change before kick-off.
+          </p>
+        )}
+      </section>
+      {open && (
+        <>
+          <GamePack g={open} />
+          <section className="panel">
+            <GameStep base={BASE} current={open.game_id} games={TABS} />
+          </section>
+        </>
+      )}
+      {!open && INTEL.length > 0 && (
+        <section className="panel">
+          <p className="sub">
+            <b>GodsEye intel:</b> the algorithm&apos;s read of the game, shown before its picks.
+          </p>
+          <div className="gstep">
+            {INTEL.map((g) => (
+              <a className="btn sm primary" href={`#${BASE}.${g.id}`} key={g.id}>
+                {g.game}: intel &amp; picks
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      {!open && <NflAlgoParlays />}
+      {!open && <CoreCard />}
+      {!open && (!!T.weather?.length || !!T.weather_notes?.length) && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Weather games</h2>
+              <p className="sub">
+                Games the forecast gives rain, snow or wind of 15 mph or more outdoors. In those the algorithm steps the passing game down and a back up when
+                his run matchup is not weak. Each slip joins the weather games&apos; rushing picks: backs&apos; listed rushing rungs, made on request for the
+                weather. Games are independent, so the chance is each game&apos;s slip chance multiplied. The forecast can change before kick-off.
+              </p>
+            </div>
+          </div>
+          <div className="gs-slips ge-set">
+            {(T.weather ?? []).map((c, i) => (
+              <Slip
+                key={c.title}
+                badge={i === 0 ? "Algo pick" : "Godseye slip"}
+                pick={i === 0}
+                title={c.title}
+                meta={`${c.games.length} games · ${c.legs.length} legs`}
+                legs={c.legs.map((l) => ({ text: l.text, sub: [l.game, l.listed].filter(Boolean).join(" · "), value: pct(l.p) }))}
+                stats={[
+                  { label: "Chance to hit", value: chanceText(c.p), tone: "red" },
+                  { label: "Chance to miss", value: pct(1 - c.p, 1) },
+                ]}
+                note={[c.slips.map((x) => `${x.game}: ${x.title} ${pct(x.p, 1)}`).join(" · "), (c.weather ?? []).join(" · "), c.note].filter(Boolean).join(" ")}
+              />
+            ))}
+          </div>
+          {!!T.weather_notes?.length && (
+            <ul className="why">
+              {T.weather_notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+      {!open && (!!T.combos?.length || !!T.cross?.length) && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Cross Game Parlays</h2>
+              <p className="sub">The games&apos; SGP picks joined across games, size by size, are on their own tab.</p>
+            </div>
+            <a className="btn sm" href="#xgame">
+              Open Cross Game Parlays
+            </a>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+
+const comboSlip = (c: Combo, pick: boolean) => (
+  <Slip
+    key={c.title}
+    badge={pick ? "Algo pick" : "Godseye slip"}
+    pick={pick}
+    title={c.title}
+    meta={`${c.games.length} games · ${c.legs.length} legs`}
+    legs={c.legs.map((l) => ({ text: l.text, sub: [l.game, l.listed].filter(Boolean).join(" · "), value: pct(l.p) }))}
+    stats={[
+      { label: "Chance to hit", value: chanceText(c.p), tone: "red" },
+      { label: "Chance to miss", value: pct(1 - c.p, 1) },
+    ]}
+    note={c.slips.map((x) => `${x.game}: ${x.title} ${pct(x.p, 1)}`).join(" · ")}
+  />
+);
+
+/** Cross Game Parlays (owner, 6 December 2026): the games' own SGP picks joined across games, in the order of the sizes. */
+export function NflCross() {
+  const types = [...new Set((T.cross ?? []).map((c) => c.type))];
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Cross Game Parlays</h2>
+            <p className="sub">
+              Each parlay joins the algorithm&apos;s pick of one slip type from two or three games: the games it rates highest for that type. Props SGPs first (4,
+              6, 8 and 10 legs), then each with one anytime TD, then each with two. Games are independent, so the chance is each game&apos;s slip chance multiplied.
+              Only slips built under the standing rules are joined, and nothing under 5% is issued. ESPN carries no NFL prices, so check each price in the app.
+            </p>
+          </div>
+        </div>
+      </section>
+      {types.map((t) => (
+        <section className="panel" key={t}>
+          <div className="section-head">
+            <div>
+              <h2>{t}: across games</h2>
+            </div>
+          </div>
+          <div className="gs-slips ge-set">{(T.cross ?? []).filter((c) => c.type === t).map((c, i) => comboSlip(c, i === 0))}</div>
+        </section>
       ))}
+      {!!T.cross_notes?.length && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Not issued</h2>
+            </div>
+          </div>
+          <ul className="why">
+            {T.cross_notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       {!!T.combos?.length && (
         <section className="panel">
           <div className="section-head">
             <div>
-              <h2>Across games: the three best core slips</h2>
+              <h2>By window: the best core slips</h2>
               <p className="sub">
-                Each joins the 4-leg SGP pick of three games. Games are independent, so the chance is each game&apos;s slip chance multiplied. Early window =
-                the games at the day&apos;s first kick-off.
+                Each joins the SGP picks of two, three or four games: the full slate, the early window (the games at the day&apos;s first kick-off) and the later
+                games. Games are independent, so the chance is each game&apos;s slip chance multiplied.
               </p>
             </div>
           </div>
@@ -239,5 +422,32 @@ export function NflTonight() {
         </section>
       )}
     </>
+  );
+}
+
+/** Algo Picks parlays (owner, 6 December 2026): 6, 8 and 10 props legs across the early games, each with one anytime TD. */
+export function NflAlgoParlays() {
+  if (!T.algo?.length && !T.algo_notes?.length) return null;
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>Algo Picks parlays: {T.algo_window} games</h2>
+          <p className="sub">
+            Six, eight and ten props legs across the {T.algo_window} games, two a game, each with one anytime TD. Every part is the algorithm&apos;s own pick for
+            its game, and the touchdown is counted with its game&apos;s legs. Games are independent, so the chance is the parts&apos; chances multiplied. ESPN
+            carries no NFL prices, so check each price in the app.
+          </p>
+        </div>
+      </div>
+      <div className="gs-slips ge-set">{(T.algo ?? []).map((c) => comboSlip(c, true))}</div>
+      {!!T.algo_notes?.length && (
+        <ul className="why">
+          {T.algo_notes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

@@ -378,7 +378,7 @@ function playerRow(p){
   return `<div class="prow" style="border-left:3px solid ${tcol(p.team)};padding-left:8px"><div class="line1"><span class="nm">${esc(p.name)}<small>${p.pos}</small></span>${flags}
       <span class="bar" aria-hidden="true"><i style="width:${Math.round(p.p*100)}%"></i></span><span class="prob">${pct(p.p,0)}</span>
       <button class="btn sm" data-add-atd="${p.id}">+ ATD</button></div>
-    <details><summary>Intel & props</summary>${intelHTML(p)}${pg?`<div class="propgrid">${pg}</div>`:""}</details></div>`;
+    <details open><summary>Intel & props</summary>${intelHTML(p)}${pg?`<div class="propgrid">${pg}</div>`:""}</details></div>`;
 }
 function renderBuild(){
   const g=G[state.game]||D.games[0];
@@ -528,7 +528,7 @@ function render(){
   if(sameTab) requestAnimationFrame(()=>window.scrollTo(0,y));   // never jump the page on an add/remove
 }
 function cashedNav(){const a=document.querySelector('nav.tabs a[data-tab="cashed"]');if(a)a.hidden=!(D.cashed||D.cashed_nba)}
-function route(){const h=location.hash.slice(1);const extra=(window.GE_EXTRA_TABS||[]).includes(h);$("#main").hidden=extra;if(extra){state.tab=h;document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===h?"page":"false"));renderSlip();return}cashedNav();state.tab=["home","picks","sgp","mysgp","build","board","audit","cashed","model"].includes(h)?h:"home";render()}
+function route(){const h=location.hash.slice(1).split(".")[0];const hg=location.hash.slice(1).split(".")[1];if(hg&&G[hg])state.game=hg;const extra=(window.GE_EXTRA_TABS||[]).includes(h);$("#main").hidden=extra;if(extra){state.tab=h;document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===h?"page":"false"));renderSlip();return}cashedNav();state.tab=["home","picks","sgp","mysgp","build","board","audit","cashed","model"].includes(h)?h:"home";render()}
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;

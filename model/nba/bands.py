@@ -88,7 +88,11 @@ def value_parlay(per_game: dict, cfg=CONFIG) -> dict | None:
         cur.append(l)
         count += 1
     parts = [(gid, mu, ls) for gid, (mu, ls) in chosen.items() if ls]
-    return _cross("value_locks", parts) if count >= cfg["value_parlay_min_legs"] else None
+    if count < cfg["value_parlay_min_legs"]:
+        return None
+    t = _cross("value_locks", parts)
+    lo = tk.min_decimal([l for _, _, ls in parts for l in ls], cfg)
+    return None if lo is not None and to_decimal(t["book_price"]) < lo - 1e-9 else t
 
 
 def lotto(per_game: dict, cfg=CONFIG) -> dict | None:
@@ -142,7 +146,8 @@ def star_tickets(legs: list, players, cfg=CONFIG, star_map: dict | None = None) 
         notes.append(f"{name} (star) left off the star slips: " + (why[0] if why else "no listed leg on him tonight"))
     star_legs = [l for l in pool_all if l["player_id"] in star_ids]
     others = sorted((l for l in pool_all if l["player_id"] not in star_ids), key=lambda l: -l["p"])
-    pool = star_legs + others[:max(0, cfg["star_pool"] - len(star_legs))]
+    n_pool = cfg.get("sgp_fill_candidate_pool", cfg["star_pool"]) if cfg.get("slip_min_price") is not None else cfg["star_pool"]
+    pool = star_legs + others[:max(0, n_pool - len(star_legs))]          # a wider search when a price minimum is on
     out = []
     for n in sizes:
         best = None
@@ -152,11 +157,15 @@ def star_tickets(legs: list, players, cfg=CONFIG, star_map: dict | None = None) 
                     continue
                 if not tk.allowed(list(combo), cfg, False, n):
                     continue
+                lo = tk.min_decimal(list(combo), cfg)
+                if lo is not None and float(np.prod([to_decimal(l["price"]) for l in combo])) < lo - 1e-9:
+                    continue                 # the range limit: under the minimum price it is not a candidate
                 j = tk.joint(list(combo))
                 if j >= cfg["ticket_min_joint"].get(n, 0) and (best is None or j > best[0]):
                     best = (j, list(combo))
         if best is None:
-            notes.append(f"star_{n}: no bet (no {n}-leg combination with the stars clears the rules)")
+            notes.append(f"star_{n}: no bet (no {n}-leg combination with the stars clears the rules"
+                         + (f" at the {cfg['slip_min_price_same_game']:+d} minimum price" if cfg.get("slip_min_price") is not None else "") + ")")
             continue
         d = float(np.prod([to_decimal(l["price"]) for l in best[1]]))
         out.append(_ticket(f"star_{n}", best[1], best[0], d))

@@ -1,7 +1,75 @@
-# Watch · 2026 Week 13 · 2026-12-03T18:16Z
+# Watch · 2026 Week 13 · 2026-12-07T23:53Z
+
+## Roster moves
+- Case Keenum: CHI ACT → CHI INA
+- Phillip Dorsett: ARI DEV → ARI ACT
+- Carson Wentz: MIN ACT → MIN INA
+- Dallas Goedert: PHI ACT → PHI INA
+- Jake Browning: LAC ACT → LAC INA
+- Easton Stick: TB ACT → TB INA
+- Lil'Jordan Humphrey: DEN ACT → DEN INA
+- Deebo Samuel Sr.: SF ACT → SF INA
+- AJ Dillon: PHI DEV → PHI ACT
+- K.J. Osborn: TEN DEV → TEN ACT
+- Tee Higgins: CIN ACT → CIN INA
+- Dyami Brown: WAS RES → WAS ACT
+- Sam Ehlinger: DEN ACT → DEN INA
+- Bam Knight: ARI ACT → ARI INA
+- Jerome Ford: ARI DEV → ARI ACT
+- Zaire Mitchell-Paden: CLE DEV → CLE ACT
+- Jahan Dotson: ATL ACT → ATL INA
+- Romeo Doubs: NE RES → NE ACT
+- Sean Clifford: CIN DEV → CIN ACT
+- Nikko Remigio: HOU ACT → HOU INA
+- Derius Davis: LAC ACT → LAC INA
+- Parker Washington: JAX ACT → JAX INA
+- Kayshon Boutte: HOU ACT → HOU INA
+- Jared Wayne: MIA ACT → MIA INA
+- Jaleel McLaughlin: LAC ACT → LAC INA
+- Brenton Strange: JAX ACT → JAX INA
+- Luke McCaffrey: WAS ACT → WAS INA
+- Ja'Tavion Sanders: CAR ACT → CAR INA
+- Kimani Vidal: LAC ACT → LAC INA
+- MarShawn Lloyd: GB ACT → GB INA
+- Qadir Ismail: CHI DEV → CHI ACT
+- Theo Johnson: NYG ACT → NYG INA
+- Drake Maye: NE ACT → NE INA
+- Jalen McMillan: TB RES → TB ACT
+- Keon Coleman: BUF ACT → BUF INA
+- Malachi Corley: CLE ACT → CLE INA
+- Phil Mafah: NYG DEV → NYG ACT
+- Amar Johnson: LAC DEV → LAC ACT
+- Josh Kelly: HOU DEV → HOU ACT
+- Colston Loveland: CHI ACT → CHI INA
+- Jimmy Horn Jr.: CLE DEV → CLE INA
+- Theo Wease Jr.: LAC DEV → LAC ACT
+- Josh Williams: TB DEV → TB ACT
+- Max Brosmer: MIN ACT → MIN INA
+- Myles Price: MIN ACT → MIN INA
+- Kurtis Rourke: SF ACT → SF INA
+- Chimere Dike: TEN ACT → TEN RES
+- Cam Skattebo: NYG ACT → NYG INA
+- Bhayshul Tuten: JAX ACT → JAX INA
+- RJ Harvey: DEN RES → DEN ACT
+- Tyler Shough: NO ACT → NO INA
+- Cole Payton: PHI ACT → PHI INA
+- Antonio Williams: WAS ACT → WAS INA
+- Justin Joly: MIA ACT → MIA INA
+- Taylen Green: CLE ACT → CLE INA
+- Athan Kaliakmanis: WAS ACT → WAS INA
+- Jam Miller: ATL DEV → ATL ACT
+- Carsen Ryan: CLE DEV → CLE ACT
+- Dallen Bentley: DEN ACT → DEN INA
+- Haynes King: CAR ACT → CAR INA
+- Robert Henry Jr.: WAS ACT → WAS INA
+- Jack Strand: ATL ACT → ATL INA
+- Joey Aguilar: ARI ACT → ARI INA
+- Nick DeGennaro: WAS DEV → WAS ACT
+- Kaden Wetjen: PIT ACT → PIT INA
+- Eli Heidenreich: PIT ACT → PIT INA
+- Brenen Thompson: LAC ACT → LAC RES
+- Carson Beck: ARI ACT → ARI INA
+- Drew Allar: PIT ACT → PIT INA
 
 ## Line moves
-- 2026_13_DET_ATL: spread -4.5 → -5.5, total 54.5 → 54.5
-- 2026_13_JAX_CHI: spread 3.0 → 3.0, total 45.5 → 44.5
-- 2026_13_LAC_TB: spread 6.5 → 6.0, total 40.5 → 40.5
-- 2026_13_BUF_NE: spread -9.5 → -8.5, total 43.5 → 43.5
+- 2026_13_DAL_SEA: spread 7.0 → 6.0, total 51.5 → 51.5

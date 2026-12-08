@@ -4,6 +4,7 @@ A leg carries the true/false result of every simulated game (`hits`). A ticket's
 simulated games in which all its legs are true. Probabilities are never multiplied together.
 Slip legs come out in the site's shape (src/lib/bets.ts: description, odds, game) so the tracker can take them.
 """
+import math
 from itertools import combinations
 
 import numpy as np
@@ -84,19 +85,45 @@ def score(combo, sgp_price_decimal=None) -> dict:
             "price_is_estimate": sgp_price_decimal is None}
 
 
+def min_decimal(legs: list, cfg: dict) -> float | None:
+    """The shortest decimal price a slip may pay under an optional range limit (`slip_min_price`, American; a slip with
+    two or more legs from one game uses `slip_min_price_same_game`, because a book prices same-game legs together and
+    shorter). None when no limit is set. The price only limits the range; it never chooses a leg."""
+    lo = cfg.get("slip_min_price")
+    if lo is None:
+        return None
+    games = [l.get("game_id") or str(l.get("id", "")).split("|")[0] for l in legs]
+    same = len(games) != len(set(games))
+    am = cfg.get("slip_min_price_same_game", lo) if same else lo
+    return to_decimal(am)
+
+
 def best_ticket(pool: list, size: int, cfg: dict, require_price: bool = True, extra: list | None = None) -> dict | None:
     """Best `size`-leg ticket from the pool: highest expected value among combinations whose joint chance
     clears the configured minimum. With no prices (backtest only) the highest joint chance wins."""
+    limited = cfg.get("slip_min_price") is not None and require_price
     if cfg.get("ticket_rank") == "joint":            # odds never choose a leg: the candidates are the most likely legs
-        pool = sorted(pool, key=lambda l: -l["p"])[:cfg["sgp_candidate_pool"]]
+        n = cfg.get("sgp_candidate_pool_min_price", cfg["sgp_candidate_pool"]) if limited else cfg["sgp_candidate_pool"]
+        pool = sorted(pool, key=lambda l: -l["p"])[:n]
     else:
         pool = sorted(pool, key=lambda l: -(l["p"] * to_decimal(l["price"]) if l.get("price") else l["p"]))[:cfg["sgp_candidate_pool"]]
     floor = cfg["ticket_min_joint"].get(size + (1 if extra else 0), 0.0)
     best, best_key = None, None
     # a combo may sit with its own component only when prices show it adds value; without prices it never does
-    for allow in ((False, True) if require_price else (False,)):
-        for combo in combinations(pool, size):
-            legs = list(combo) + (extra or [])
+    has_combo = any(l.get("market") in COMBO_PARTS for l in pool + (extra or []))
+    for allow in ((False, True) if require_price and has_combo else (False,)):   # without combo legs the second pass is the same
+        if limited:
+            dec = [to_decimal(l["price"]) if l.get("price") is not None else 0.0 for l in pool]
+            ext = product_price(extra) if extra else 1.0
+            lo_any = to_decimal(min(cfg["slip_min_price"], cfg.get("slip_min_price_same_game", cfg["slip_min_price"])))
+        for idx in combinations(range(len(pool)), size):
+            if limited:                                  # the range limit: a slip that pays less is not a candidate
+                d = math.prod(dec[i] for i in idx) * (ext or 0.0)
+                if d < lo_any - 1e-9:                   # cheap first check at the shorter of the two minimums
+                    continue
+            legs = [pool[i] for i in idx] + (extra or [])
+            if limited and d < min_decimal(legs, cfg) - 1e-9:
+                continue
             if not allowed(legs, cfg, allow, size):
                 continue
             s = score(legs)

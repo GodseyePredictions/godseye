@@ -50,7 +50,7 @@ const nbaCashedNights = [...new Set(nbaCashed.slips.map((x) => x.date))]
 /* Tonight's NBA board for the landing page, straight from the NBA algorithm's output: per game the Lock (its
    highest-chance 4-leg slip) and the price-band 6-leg slips, then the multi-game slips with the lotto ticket last. */
 type NbaSiteLeg = { label: string; p: number };
-type NbaSiteTicket = { type: string; joint: number; book_price: number | null; legs: NbaSiteLeg[] };
+type NbaSiteTicket = { type: string; joint: number; book_price: number | null; legs: NbaSiteLeg[]; filled?: boolean; note?: string | null };
 type NbaSiteMulti = { type: string; n_legs: number; joint: number; book_price: number | null; parts: { matchup: string; legs: NbaSiteLeg[] }[] };
 const NBA_BANDS: [string, string][] = [
   ["band_safe6", "Safe 6-leg"],
@@ -68,7 +68,7 @@ function nbaBoardOf(site: unknown) {
       const fours = g.tickets.filter((t) => t.type === "props_4" || t.type === "props_4b");
       const lock = fours.length ? fours.reduce((a, b) => (b.joint > a.joint ? b : a)) : null;
       const bands = NBA_BANDS.flatMap(([k, name]) => g.tickets.filter((t) => t.type === k).map((t) => ({ ...t, meta: name })));
-      return { game: `${g.away} @ ${g.home}`, slips: [...(lock ? [{ ...lock, meta: "Lock" }] : []), ...bands] };
+      return { game: `${g.away} @ ${g.home}`, slips: [...(lock ? [{ ...lock, meta: lock.filled ? "4-leg" : "Lock" }] : []), ...bands] };
     })
     .filter((g) => g.slips.length > 0);
   const multi = [...(S.multi ?? [])]
@@ -480,12 +480,13 @@ export default function Home() {
             {nbaBoard.games.length > 0 && (
               <>
                 <h3 className="lp-sub" id="nba-slips">
-                  NBA: every game, by price
+                  NBA: every game
                 </h3>
                 <p className="lp-intro">
-                  For each game: the Lock (the algorithm&apos;s highest-chance 4-leg slip), then three 6-leg slips chosen by price. Safe pays
-                  +100 to +200, realistic +201 to +300, upside +301 to +400. Every leg is rated 75% or better. Prices are the book&apos;s
-                  leg prices multiplied together; a real same-game price pays less.
+                  For each game: the algorithm&apos;s highest-chance 4-leg slip, then its star and upside slips when they are built. Under the
+                  standing rules every leg is rated 80% or better (75% for a higher milestone on a strong matchup) and the 4-leg is marked
+                  Lock; a slip built under relaxed rules says what
+                  was relaxed. Prices are the book&apos;s leg prices multiplied together; a real same-game price pays less.
                 </p>
                 {nbaBoard.games.map((g) => (
                   <div key={g.game}>
@@ -502,6 +503,7 @@ export default function Home() {
                             { label: "Chance to miss", value: pc(1 - t.joint, 1) },
                             ...(t.book_price != null ? [{ label: "Legs multiplied", value: american(t.book_price) }] : []),
                           ]}
+                          warn={t.note || undefined}
                         />
                       ))}
                     </div>

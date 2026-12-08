@@ -92,6 +92,20 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
     PS = props.simulate(S, rosters, gctx, cfg, game_id=game["game_id"], goalies={t: gk[t] or {} for t in (home, away)})
     ex = explain.Explainer(PS, S, lam, gctx, recent or {}, lines_priced, summ, S.n)
     T = tickets.build(PS, S, G, flags, odds_rows, summ, lines_priced, cfg, explain=ex)
+    reads = []
+    if tickets.request_mix_on({"away": away, "home": home, "date_et": game["date_et"]}, cfg):   # owner, 7 December 2026
+        mix, mnotes = tickets.request_mix(T["legs"], cfg, explain=ex)
+        T["tickets"] += mix
+        T.setdefault("notes", []).extend(mnotes)
+        reads = tickets.unlisted_reads(PS, S, cfg)
+    if tickets.request_mix_on({"away": away, "home": home, "date_et": game["date_et"]}, cfg, key="request_hb"):  # owner, 7 December 2026
+        hb, hnotes, steps = tickets.request_hb(T["legs"], tickets.paper_legs(PS, S, cfg), cfg, explain=ex)
+        T["tickets"] += hb
+        T.setdefault("notes", []).extend(hnotes)
+        T["sog_steps"] = steps
+        T["sog_board"] = sorted([{"player": l["player"], "team": l["team"], "rung": l["rung"], "prob": round(l["p"], 4), "price": l["price"],
+                                  "matchup": l.get("matchup")} for l in T["legs"] if l["market"] == "sog" and l.get("price") is not None],
+                                key=lambda x: (x["player"], x["rung"]))
     gates_ok = G["goalies_ok"] and all(v["ok"] for v in G["lines"].values())
     probs = game_sim.market_probs(S)
     fair = lambda k: {"prob": round(probs[k], 4), "fair_price": tickets.fair_american(probs[k])}
@@ -101,7 +115,8 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
                      "line": r.ev_slot, "pp": r.pp_unit, "notes": r.notes,
                      **{m: round(float(PS.data[m][:, j].mean()), 2) for m in ("sog", "pts", "goals", "ast", "hits", "blk")},
                      "atg": round(float((PS.data["goals"][:, j] >= 1).mean()), 4)})
-    paper = not all(t["rungs_verified"] for t in T["tickets"]) if T["tickets"] else True
+    standing = [t for t in T["tickets"] if not t.get("filled")]       # an on-request slip with unlisted rungs says so on itself
+    paper = not all(t["rungs_verified"] for t in standing) if standing else True
     label = f"{away} @ {home}"
     for t in T["tickets"]:
         t["id"] = f"{game['date_et']}-{away}-{home}-{t['kind']}"
@@ -131,11 +146,23 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
             "game_lines": lines_priced,
             "goalies": {t: {k: v for k, v in PS.goalies[t].items() if k not in ("saves", "pulled")} for t in (home, away)},
             "moneyline": T.get("moneyline"),
+            "line_pick": _line_out(T.get("line_pick")),
             "tickets": T["tickets"], "pool": T["pool"], "removed": T["removed"][:60], "removed_count": len(T["removed"]),
             "notes": G["notes"] + T.get("notes", []), "projections": sorted(proj, key=lambda x: -x["toi_min"]),
             "paper": paper, "sims": S.n, "gates_ok": bool(gates_ok), "preview": bool(cfg["gates"].get("preview")),
             "prop_prices": bool(prop_prices or not cfg["gates"].get("require_book_rung")),
-            "_legs": T["legs"], "_multi_part": T.get("multi_part")}
+            "_legs": T["legs"], "_multi_part": T.get("multi_part"), "_line_pick": T.get("line_pick"),
+            "goalies_ok": bool(G["goalies_ok"]), "unlisted_reads": reads,
+            "sog_steps": T.get("sog_steps", []), "sog_board": T.get("sog_board", [])}
+
+
+def _line_out(l: dict | None) -> dict | None:
+    """The game-lines Algo Pick of one game (owner, 5 December 2026), without its simulated hits."""
+    if not l:
+        return None
+    return {"label": l["label"], "market": l["market"], "side": l["side"], "line": l["line"], "prob": round(l["p"], 4),
+            "prob_raw": round(l.get("p_raw", l["p"]), 4), "price": l.get("price"), "book": l.get("book"), "bar": l["bar"], "clears": l["clears"],
+            "fair_price": tickets.fair_american(l["p"])}
 
 
 def _site_leg(l: dict) -> dict:
@@ -188,25 +215,34 @@ def site_export(slate: dict, cfg) -> dict:
                            for l in g["game_lines"]],
             "saves": {t: {"name": v.get("name"), "expected": v.get("expected_saves"), "pull_prob": v.get("pull_prob")}
                       for t, v in g["goalies"].items()},
-            "moneyline": g.get("moneyline"),
+            "moneyline": g.get("moneyline"), "line_pick": g.get("line_pick"),
             "tickets": [{"id": t["id"], "kind": t["kind"], "title": t["title"], "chance": t["chance"], "miss": t["miss"],
                          "book_price": t.get("book_price"), "lift": t["lift"], "priced": t["priced"], "rungs_verified": t["rungs_verified"],
                          "edge": t.get("edge"), "book": t.get("book"), "kelly_stake": t.get("kelly_stake"),
+                         **({"relaxed": True, "filled": True, "note": t.get("note") or ""} if t.get("relaxed") else {}),
                          "legs": [_site_leg(l) for l in t["legs"]]}
                         for t in g["tickets"]],
             "removed_count": g["removed_count"],
             "projections": [{k: p[k] for k in ("player", "team", "pos", "toi_min", "line", "pp", "sog", "pts", "goals", "ast", "hits", "blk", "atg")}
                             for p in g["projections"][:40]]})
-    multi = [{"id": t["id"], "kind": t["kind"], "title": t["title"], "chance": t["chance"], "miss": t["miss"], "book_price": t.get("book_price"),
-              "games": t["games"], "how_chosen": t.get("how_chosen"), "rungs_verified": t["rungs_verified"], "priced": t["priced"],
-              "start_utc": t["start_utc"], "includes_early": t.get("includes_early", []), "longshot": bool(t.get("longshot")),
-              "legs": [_site_leg(l) for l in t["legs"]]} for t in slate.get("multi", [])]
+    out = lambda t: {"id": t["id"], "kind": t["kind"], "title": t["title"], "chance": t["chance"], "miss": t["miss"], "book_price": t.get("book_price"),  # noqa: E731
+                     "games": t["games"], "how_chosen": t.get("how_chosen"), "rungs_verified": t["rungs_verified"], "priced": t["priced"],
+                     "start_utc": t["start_utc"], "includes_early": t.get("includes_early", []), "longshot": bool(t.get("longshot")),
+                     "relaxed": bool(t.get("relaxed")), "note": t.get("note") or "",
+                     "legs": [_site_leg(l) for l in t["legs"]]}
+    # the moneyline parlays and the game-lines Algo Pick (owner, 5 December 2026) have their own lists: several are built
+    # on the owner's request under the bar, so the cross-game builders, which read `multi`, never join them
+    multi = [out(t) for t in slate.get("multi", []) if not t.get("section")]
+    sections = {k: [out(t) for t in slate.get("multi", []) if t.get("section") == k] for k in ("moneyline", "lines")}
     cashed = json.loads(CASHED.read_text()) if CASHED.exists() else {"slips": []}
     return {"date": slate["date"], "made_at": slate["made_at"], "status": slate["status"], "preview": slate.get("preview", False),
             "early": slate.get("early", False), "mixed": slate.get("mixed", False),
             "prop_prices_unavailable": bool(games) and not any(g["prop_prices"] for g in games),
             "sims": cfg["sim"]["n_sims"], "floor": cfg["tickets"]["floor_prob"], "games": games, "multi": multi,
             "multi_notes": slate.get("multi_notes", []),
+            "moneyline_parlays": sections["moneyline"], "game_line_slips": sections["lines"],
+            "moneyline_parlay_notes": slate.get("moneyline_parlay_notes", []), "game_line_notes": slate.get("game_line_notes", []),
+            "scorer_board": slate.get("scorer_board", []),
             "cashed": cashed["slips"], "skipped": slate["skipped"]}
 
 
@@ -260,7 +296,8 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
             skipped.append(f"{g['away']} @ {g['home']}: not run ({type(e).__name__}: {e})")
     live = [g for g in games if "_legs" in g and not g.get("made_after_start")]
     ready = [{"game_id": g["game_id"], "label": g["label"], "legs": g["_legs"], "multi_part": g["_multi_part"],
-              "gates_ok": g["gates_ok"] or preview} for g in live]
+              "gates_ok": g["gates_ok"] or preview, "goalies_ok": g.get("goalies_ok", True), "line_pick": g.get("_line_pick"),
+              "early": bool(g.get("early"))} for g in live]
     multis = tickets.multi_game(ready, cfg)
     lot = tickets.lotto(ready, cfg)
     if lot is None and fallback:                                  # too few confirmed games for a longshot: early games may join, labelled
@@ -308,16 +345,39 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
                 t["includes_early"] = sorted({l["game"] for l in t["legs"]} & early_games)
                 ap.append(t)
     multis += ap
+    # owner, 5 December 2026: points, goals & assists combos; moneyline parlays; the game-lines Algo Pick; the scorer board
+    every_ready = [{**r, "gates_ok": True} for r in ready] if fallback else ready
+    cp, cp_notes = tickets.combo_props(ready, cfg)
+    if fallback:
+        have = {t["kind"] for t in cp}
+        more, cp_notes = tickets.combo_props(every_ready, cfg)
+        for t in more:
+            if t["kind"] not in have:
+                t["includes_early"] = sorted({l["game"] for l in t["legs"]} & early_games)
+                cp.append(t)
+    multis += cp
+    ap_notes += cp_notes
+    mlp, mlp_notes = tickets.moneyline_parlays(ready, cfg)
+    gls, gl_notes = tickets.game_line_slips(ready, cfg)
+    multis += mlp + gls
+    board = tickets.scorer_board(usable, cfg)
+    # the day's minimum price (owner, 4 December): a slip under it is not issued, and the notes give its chance and price
+    price_notes = []
+    for t in [t for t in multis if not tickets.pays_minimum(t["legs"], cfg)]:
+        multis.remove(t)
+        n = tickets.short_note(t, cfg)
+        price_notes.append(n[0].upper() + n[1:] + ".")
     starts = {g["game_id"]: g["start_utc"] for g in games}
     for t in multis:
         t["id"] = f"{date_et}-{t['kind']}"
         t["made_at"], t["start_utc"] = as_of, min(starts[i] for i in t["game_ids"])
     multis = [locked.get(t["kind"], t) for t in multis] + [t for k, t in locked.items() if k not in {m["kind"] for m in multis}]
     for g in games:
-        g.pop("_legs", None); g.pop("_multi_part", None)
+        g.pop("_legs", None); g.pop("_multi_part", None); g.pop("_line_pick", None)
     mixed = any(g.get("early") for g in games) and not early
-    multi_notes = merge_notes(sp_notes + ap_notes, prev.get("multi_notes", []) if prev.get("date") == date_et else [], locked)
-    slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "multi_notes": multi_notes, "skipped": skipped, "preview": preview and not early,
+    multi_notes = merge_notes(sp_notes + ap_notes + price_notes, prev.get("multi_notes", []) if prev.get("date") == date_et else [], locked)
+    slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "multi_notes": multi_notes,
+             "moneyline_parlay_notes": mlp_notes, "game_line_notes": gl_notes, "scorer_board": board, "skipped": skipped, "preview": preview and not early,
              "early": early, "mixed": mixed, "calibration": calibrate.describe(cal),
              "status": ("gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop"
                         if mixed else"early card: issued before goalies and lines were confirmed; each game is re-issued once they are" if early else

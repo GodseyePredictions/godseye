@@ -71,6 +71,9 @@ const SIZES = askedSizes(process.env.NFL_SGP_SIZES, 2).length ? askedSizes(proce
 const TWO_TDS = Number(process.env.NFL_SGP_TDS ?? 1) >= 2;
 const TD_SIZES = askedSizes(process.env.NFL_TD_SIZES, 2).length ? askedSizes(process.env.NFL_TD_SIZES, 2) : [2];
 const ON_REQUEST = process.env.NFL_ON_REQUEST === "1";
+// NFL_PROPS_RELAX=1 (owner, 6 December 2026, HOU @ PIT: "generate 4 leg 6 leg 8 leg parlays"): a size the standing rules cannot
+// build is built from every listed rung the algorithm rates 55% or better, and the slip says so.
+const PROPS_RELAX = process.env.NFL_PROPS_RELAX === "1";
 const INCLUDE = new Set((process.env.NFL_TD_INCLUDE ?? "").split(",").map((x) => x.trim()).filter(Boolean));
 const GID_ARG = process.argv[2];
 if (!GID_ARG) throw new Error("Usage: node scripts/nfl-today.ts <game_id>");
@@ -139,6 +142,17 @@ for (const k of new Set(listedOk.map((l) => `${l.player}|${l.market}`))) {
   if (rung) floorPool.push(rung);
 }
 const aggressivePool = cat.legs.filter((l) => propsOk(l, NFL_TODAY.aggressive[0], NFL_TODAY.aggressive[1]));
+// the relaxed pool: each player's floor rung where he has one, otherwise his most likely listed rung at 55% or better
+const relaxPool: RatedLeg[] = [...floorPool];
+{
+  const wide = cat.legs.filter((l) => propsOk(l, NFL_TODAY.aggressive[0], 1));
+  for (const k of new Set(wide.map((l) => `${l.player}|${l.market}`))) {
+    if (floorPool.some((l) => `${l.player}|${l.market}` === k)) continue;
+    relaxPool.push(wide.filter((l) => `${l.player}|${l.market}` === k).sort((a, b) => b.prob - a.prob)[0]);
+  }
+}
+let relaxing = false;
+const RELAX_NOTE = "Built on the owner's request outside the standing rules: the game has too few legs that clear, so it carries listed rungs the algorithm rates 55% or better, below their matchup rung, and more than one leg may be under 65%.";
 // ---- touchdown scorers the algorithm clears for parlays, this game
 const held = new Map(atd.held.map((h) => [h[0], h[2]]));
 const tdLeg = (name: string) => cat.legs.find((l) => l.player === name && l.market === "atd" && l.game !== undefined) as RatedLeg | undefined;
@@ -199,7 +213,7 @@ function tdSets(k: number, keep = 3): { legs: RatedLeg[]; p: number }[] {
 
 type Built = { legs: RatedLeg[]; p: number };
 const allowed = (legs: RatedLeg[], c: RatedLeg) =>
-  !(c.prob < UNDER && c.market !== "atd" && legs.some((l) => l.prob < UNDER && l.market !== "atd")) &&
+  !(!relaxing && c.prob < UNDER && c.market !== "atd" && legs.some((l) => l.prob < UNDER && l.market !== "atd")) &&
   !legs.some((l) => l.player === c.player && l.market === c.market) && legs.filter((l) => l.player === c.player).length < NFL_TODAY.maxLegsPerPlayer;
 
 /** The `count` highest-chance slips of `n` legs from `pool` (plus `fixed` legs), each differing from the ones before it by at least two legs. */
@@ -250,7 +264,7 @@ const whyOf = (l: RatedLeg) => {
   const m = MATCH.players[l.player];
   // the rung note says how this rung sits against the mark; an anytime TD has no rung, so it carries none
   const tg = tagOf(l.player);
-  const rung = l.market === "atd" ? "" : l.prob < RUNG_BY_MATCHUP[tg] ? "below its matchup rung (rushing and lotto slips only)" : tg === "strong" && l.prob < RUNG_BY_MATCHUP.neutral ? "stepped up a rung on the mismatch" : tg === "strong" ? "the algorithm still rates this rung high" : tg === "weak" ? "conservative rung" : "floor rung";
+  const rung = l.market === "atd" ? "" : l.prob < RUNG_BY_MATCHUP[tg] ? "below its matchup rung (rushing, lotto and on-request slips only)" : tg === "strong" && l.prob < RUNG_BY_MATCHUP.neutral ? "stepped up a rung on the mismatch" : tg === "strong" ? "the algorithm still rates this rung high" : tg === "weak" ? "conservative rung" : "floor rung";
   const head = m ? `${tg[0].toUpperCase()}${tg.slice(1)} matchup: ${m.defence}${rung ? `; ${rung}` : ""}.` : "";
   const wx = MATCH.weather?.bad && m?.weather_step ? `Weather: ${MATCH.weather.note}.` : "";
   const rz = l.market === "atd" && m?.td_defence ? `Touchdown mark ${tdTagOf(l.player)}: the defence is ${m.td_defence}.` : "";
@@ -282,13 +296,15 @@ const issue = (bs: Built[]) => bs.filter((b, i) => b.p >= NFL_TODAY.minChance ||
 const sgps: Slip[] = [], hybrids: Slip[] = [], unbuilt: string[] = [];
 const short = (what: string, n: number) => `${what}: not built. ${floorPool.length} props legs clear the rules, and ${n} that fit one slip (at most ${NFL_TODAY.maxLegsPerPlayer} a player, one under 65%) cannot be drawn from them.`;
 for (const n of SIZES) {
-  const props = issue(topSlips(floorPool, n));
-  props.forEach((b, i) => sgps.push(toSlip(`${n}-leg SGP`, "sgp", b, i === 0)));
+  let props = issue(topSlips(floorPool, n)), relProps = false;
+  if (!props.length && PROPS_RELAX) { relaxing = true; props = issue(topSlips(relaxPool, n, [], 2, () => true, false)); relaxing = false; relProps = true; }
+  props.forEach((b, i) => sgps.push(relProps ? { ...toSlip(`${n}-leg SGP`, "sgp", b, i === 0, RELAX_NOTE), relaxed: true } : toSlip(`${n}-leg SGP`, "sgp", b, i === 0)));
   if (!props.length) unbuilt.push(short(`${n}-leg SGP`, n));
   // n props legs plus one anytime TD (owner, 1 December: one at most; slips with two went 0 of 29 in Week 12), from a scorer
   // who clears. When none clears, on request only, the place is filled and the slip says so.
-  const one = issue(tdSets(1, 6).flatMap((t) => topSlips(floorPool, n + 1, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 2));
-  one.forEach((b, i) => hybrids.push(toSlip(`${n}-leg SGP + anytime TD`, "sgp_atd", b, i === 0)));
+  let one = issue(tdSets(1, 6).flatMap((t) => topSlips(floorPool, n + 1, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 2)), relOne = false;
+  if (!one.length && PROPS_RELAX) { relaxing = true; one = issue(tdSets(1, 6).flatMap((t) => topSlips(relaxPool, n + 1, t.legs, 1, () => true, false)).sort((a, b) => b.p - a.p).slice(0, 2)); relaxing = false; relOne = true; }
+  one.forEach((b, i) => hybrids.push(relOne ? { ...toSlip(`${n}-leg SGP + anytime TD`, "sgp_atd", b, i === 0, RELAX_NOTE), relaxed: true } : toSlip(`${n}-leg SGP + anytime TD`, "sgp_atd", b, i === 0)));
   // n props legs plus two anytime TDs: only when the owner asks for the tier (NFL_SGP_TDS=2)
   if (TWO_TDS) {
     const two = issue(tdSets(2).flatMap((t) => topSlips(floorPool, n + 2, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 1));
@@ -299,7 +315,9 @@ for (const n of SIZES) {
 // ---- rushing-only SGPs (on request, e.g. a rain game; NFL_RUSH_SGP=1): backs' listed rush-yards rungs the algorithm rates
 // 55% or better, one rung per player, at most one leg under 65%; the highest-chance slip at each size and the next best
 const rush: Slip[] = [];
-if (process.env.NFL_RUSH_SGP) {
+// NFL_WX_SLIPS=1 (owner, 6 December 2026: a slip and a larger parlay for "weather games") builds them only in a game whose
+// weather is bad (rain, snow or wind of 15 mph or more outdoors); scripts/nfl-combos.py joins them across the weather games
+if (process.env.NFL_RUSH_SGP || (process.env.NFL_WX_SLIPS && MATCH.weather?.bad)) {
   const rushPool = cat.legs.filter((l) => propsOk(l, NFL_TODAY.aggressive[0], 1) && l.market === "rush_yds");
   for (const n of [2, 3]) issue(topSlips(rushPool, n, [], 2, () => true, false)).forEach((b, i) =>
     rush.push(toSlip(`${n}-leg rushing SGP`, "rush", b, i === 0, "Rushing legs only, made on request for the weather. A leg may sit below its matchup rung; at most one is under 65%.")));

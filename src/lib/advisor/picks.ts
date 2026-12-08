@@ -16,6 +16,8 @@ export type Pick = {
   /** The book's listed price if the output has one, and whether it is only leg prices multiplied together. */
   book_price?: number | null;
   price_is_estimate?: boolean;
+  /** What the engine says about the slip, when it says anything: a slip built under relaxed rules, and what was relaxed. */
+  note?: string;
 };
 export type GameLine = { game: string; date: string; started: boolean; lines: Record<string, unknown>; prop_prices: { leg: string; market: string; price: number; probability: number }[] };
 export type PicksIndex = { sport: Sport; built: string; dates: string[]; picks: (Pick & { date: string })[]; games: GameLine[]; book: string | null };
@@ -68,7 +70,7 @@ type NbaLeg = { label?: string; market?: string; p?: number; price?: number | nu
 type NbaRaw = {
   run_at?: string; book?: string;
   games: { home: string; away: string; tip_utc?: string; preview?: boolean; notes?: string[]; card?: { date?: string; matchup?: string };
-           tickets?: { type: string; joint: number; book_price?: number | null; price_is_estimate?: boolean; legs: NbaLeg[] }[]; singles?: NbaLeg[] }[];
+           tickets?: { type: string; joint: number; book_price?: number | null; price_is_estimate?: boolean; note?: string | null; legs: NbaLeg[] }[]; singles?: NbaLeg[] }[];
 };
 const NBA_KIND: Record<string, string> = { props_4: "4-leg props same-game parlay", props_4b: "second 4-leg props same-game parlay", props_6: "6-leg props same-game parlay",
   band_safe6: "safe 6-leg same-game parlay (+100 to +200)", band_real6: "realistic 6-leg same-game parlay (+201 to +300)",
@@ -84,6 +86,7 @@ export function nbaPicks(data: unknown): PicksIndex {
     const date = g.card?.date ?? (g.tip_utc ? new Date(new Date(g.tip_utc).getTime() - 5 * 3600e3).toISOString().slice(0, 10) : "");
     for (const t of g.tickets ?? [])
       picks.push({ kind: NBA_KIND[t.type] ?? t.type, game, date, joint_probability: t.joint, book_price: t.book_price ?? null, price_is_estimate: !!t.price_is_estimate,
+                   ...(t.note ? { note: t.note } : {}),
                    legs: t.legs.filter((l) => l.label && typeof l.p === "number").map((l) => ({ leg: l.label as string, probability: l.p as number, price: l.price ?? null })) });
     const priced = new Map<string, { leg: string; market: string; price: number; probability: number }>();
     for (const l of [...(g.singles ?? []), ...(g.tickets ?? []).flatMap((t) => t.legs)])

@@ -181,8 +181,29 @@ tickets:
                                   # 3 shots legs on one team's shot script, so a slip spreads across both teams
   max_game_line_legs: 2           # at most one side (moneyline or puck line) and one total
   sgp_candidate_pool: 18
+  sgp_markets: [goals, ast, pts, sog, hits, blk]   # owner, 4 December: "NHL SGP: metrics here are goalscorer assists points shots on goal hits blocked shots"
+  sgp_max_scorers: 1              # an anytime scorer on an SGP: at most one a slip, at atg_min_prob, a listed price, no weak matchup
+  sgp_scorer_candidates: 3        # the game's most likely listed scorers kept in the SGP search
   sgp_candidate_pool_by_size: {8: 16}
   ticket_min_joint: {4: 0.25, 6: 0.12, 8: 0.06}
+  min_slip_price: null             # owner, 4 December 2026: +100 minimum for the 4 December slate only; off from 5 December unless the owner asks again
+  min_slip_price_same_game: null   # same-game slips: was +100 on 4 December only
+  request_mix:                    # owner, 7 December 2026, this game only: "For this game add hits blocked shots points goals"
+    games: {"2026-12-07": ["COL@NYI"]}
+    sizes: [4, 6, 8]               # each the most likely set that carries a 1+ point leg and an anytime goal scorer
+    pts_candidates: 4
+    goal_candidates: 3
+    base_pool: 14
+    max_sub65_legs: 2              # a points leg and a goal leg may both be under 65%: the slip says so and is relaxed
+  request_hb:                     # owner, 7 December 2026, this game only: "For this game add blocked shots and hits combined with shots on goal and points. Up the milestones for shots on goal ..."
+    games: {"2026-12-07": ["COL@NYI"]}
+    sizes: [4, 6, 8]               # each the most likely set with a hits, a blocked-shots, a shots-on-goal and a 1+ point leg
+    sog_step_min: 0.65             # a strong-matchup shots leg may step to the next listed rung down to 65%; the note names it
+    sog_pool: 10
+    pts_candidates: 3
+    hits_candidates: 3
+    blk_candidates: 3
+    max_sub65_legs: 1
   min_chance: 0.05                # owner, 1 December 2026: no slip under 5% is issued, except the day's one labelled lotto ticket
   combo_component_ev_gain: 0.0
   saves_cap_blowout: true         # no saves leg on the goalie facing the favourite when the blowout flag is up
@@ -215,15 +236,28 @@ tickets:
     spread: [-1.5, 1.5, 2.5]
     total: [4.5, 5.5, 6.5, 7.5]
   scorer_props:                   # owner, 2 December 2026: "Any Time Goal Scorer Props for NHL: singles doubles triples quadruples"
-    counts: {1: 6, 2: 4, 3: 3, 4: 2}   # how many of each size are issued, most likely first
+    counts: {1: 10, 2: 4, 3: 3, 4: 2}  # how many of each size are issued, most likely first (singles 6 until 5 December: more scorers clear than six)
     max_legs_per_game: 3          # scorers from one game on a slip; they are counted together from its simulations
-    pool: 8                       # the eight most likely qualifying scorers are searched (confirmed games; early games have their own eight)
+    pool: 30                      # owner, 5 December 2026: "go deeper for NHL Scorers": every qualifying scorer is searched (was the top 8)
+    max_shared: {2: 0, 3: 1, 4: 1}  # owner, 5 December: after a size's most likely slip, a later one shares no player with those before it, then at most this many
     shown_under_bar: [3, 4]       # owner, 2 December 2026: "yes show the triples and quadruples as longshots". These sizes are issued under min_chance too, each labelled a longshot; singles and doubles are not
     every_game: true              # owner, 2 December 2026: "between all NHL games do a multi game Anytime Goal Scorer": one scorer from every game on one slip
   anytime_props:                  # owner, 2 December 2026: 2- to 6-leg anytime-scorer, points and assists parlays (the "Anytime Props" tab)
     sizes: [2, 3, 4, 5, 6]
     max_legs_per_game: 3          # several players may come from one game; a game's legs are counted together from its simulations
     pool_per_game: 10             # the search looks at each game's ten most likely point and assist legs, and its five most likely scorers
+    shots_legs: true              # owner, 4 December: "Anytime props : Goal Points or Assists or Shots on goals": a player's shots floor rung may be a leg too
+  combo_props:                    # owner, 5 December 2026: "Create an Anytime Props combos ( Points - Goals - Assists ) double triple Qua dand 5 legs"
+    sizes: [2, 3, 4, 5]
+    min_kinds: 2                  # each slip carries at least two of anytime scorer, 1+ point and 1+ assist; no shots legs
+    max_legs_per_game: 3
+    pool_per_game: 10
+  moneyline_parlays:              # owner, 5 December 2026: "For Money Line tab add slips - 3 game ML 4 game ML - 5 game Ml - 6 leg ML"
+    sizes: [3, 4, 5, 6]           # one side a game, the most likely sides; a side under moneyline_min_prob is named and the slip is relaxed (on request)
+  game_line_picks:                # owner, 5 December 2026: "slips for Spreads ML or Total Goals for NHL under Algo Picks for Core Card - make this an Algo Pick"
+    sizes: [3, 4, 5]
+    totals: true                  # totals are shown here on the owner's request, labelled not yet backtested; they stay off the SGPs (totals_on_slips)
+    bars: {ml: 0.70, spread_minus: 0.70, spread_plus: 0.80, total: 0.70}
   multi:                          # owner, 24 November 2026: one 2-game slip, one 3-game slip, one lotto ticket
     games: [2, 3]
     legs_per_game: 3

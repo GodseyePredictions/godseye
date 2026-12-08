@@ -182,7 +182,7 @@ ${cssText}
 <div id="root"></div>
 ${umd("react.production.min.js")}
 ${umd("react-dom.production.min.js")}
-<script>window.GE_EYE=${JSON.stringify(b64("public/brand/eye.jpg"))};window.GE_BANNER=${JSON.stringify(b64("public/brand/banner.jpg"))};window.GE_PHOTOS=${JSON.stringify(photos)};window.GE_EXTRA_TABS=["tonight","atd","markets","hybrids","paste","bets","report","scripts","games"];</script>
+<script>window.GE_EYE=${JSON.stringify(b64("public/brand/eye.jpg"))};window.GE_BANNER=${JSON.stringify(b64("public/brand/banner.jpg"))};window.GE_PHOTOS=${JSON.stringify(photos)};window.GE_EXTRA_TABS=["tonight","xgame","atd","markets","hybrids","paste","bets","report","scripts","games"];</script>
 <script>
 ${safe(INTERNAL ? consoleData : publicConsoleData(consoleData))}
 </script>

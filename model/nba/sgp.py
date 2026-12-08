@@ -201,8 +201,11 @@ def big_slip_ok(leg: dict, cfg=CONFIG) -> tuple[bool, str]:
 
 
 def floor_rungs(legs: list, cfg=CONFIG) -> list:
-    """Step 3: for each player and market, the floor rung is the highest rung at the leg floor. A strong mismatch may take
-    the next listed rung above it, if the model still gives that rung strong_rung_prob; a neutral one keeps the floor rung."""
+    """Step 3: for each player and market, the floor rung is the highest rung at the leg floor. A strong mismatch may take a
+    higher listed rung, any number of rungs up, while the model still gives it strong_rung_prob (owner, 4 December: "add higher
+    milestones when the algorithm clears the props for the player"); a neutral one keeps the floor rung. With no price minimum
+    the strong leg takes its highest such rung. With a minimum on, the floor rung and every stepped rung are offered and the
+    search takes the highest-chance set that reaches it (never two rungs of one player's market on a slip)."""
     best, above = {}, {}
     for l in legs:
         k = (l["player_id"], l["market"], l["side"])
@@ -215,10 +218,16 @@ def floor_rungs(legs: list, cfg=CONFIG) -> list:
     out = []
     for k, l in best.items():
         up = sorted((x for x in above.get(k, []) if x["side"] == "over" and x["line"] > l["line"]), key=lambda x: x["line"])
-        if l.get("matchup") == "strong" and up and up[0]["p"] >= cfg.get("strong_rung_prob", 1.0):
-            out.append({**up[0], "reason": up[0]["reason"] + "; strong matchup: one rung above the floor"})
-        else:
+        ok = [(i + 1, x) for i, x in enumerate(up) if x["p"] >= cfg.get("strong_rung_prob", 1.0)] if l.get("matchup") == "strong" else []
+        step = lambda n, x: {**x, "stepped_from": l["label"], "reason": x["reason"] + f"; strong matchup: {n} rung{'s' if n > 1 else ''} "
+                             f"above the floor rung ({l['label']}, {l['p']:.0%})"}
+        if not ok:
             out.append(l)
+        elif cfg.get("slip_min_price") is not None:
+            out.append(l)
+            out += [step(n, x) for n, x in ok]
+        else:
+            out.append(step(*ok[-1]))
     return out
 
 
@@ -271,12 +280,19 @@ def script_card(card: dict, sims, players, cfg=CONFIG) -> dict:
     return out
 
 
+def short_of_min(use: list, size: int, cfg=CONFIG) -> str:
+    """The chance and listed price of the best slip the range limit stopped, for the no-bet note."""
+    t = tk.best_ticket(use, size, {**cfg, "slip_min_price": None}) if len(use) >= size else None
+    return "" if t is None or not t.get("decimal") else f"{t['joint']:.0%} at {decimal_to_american(t['decimal']):+d}"
+
+
 def fill_cfg(step: dict, size: int, cfg=CONFIG) -> dict:
     """The config one fill step builds under: only what the step names is relaxed, everything else is the standing config."""
     c = {**cfg, "sgp_leg_floor": step["floor"], "strong_rung_prob": step["floor"],
          "sgp_leg_floor_by_market": {m: min(v, step["floor"]) for m, v in cfg.get("sgp_leg_floor_by_market", {}).items()},
          "weak_min_prob": step.get("weak_min_prob"),
-         "ticket_min_joint": {**cfg["ticket_min_joint"], size: cfg["sgp_fill_min_joint"]}}
+         "ticket_min_joint": {**cfg["ticket_min_joint"], size: cfg["sgp_fill_min_joint"]},
+         "sgp_candidate_pool_min_price": cfg.get("sgp_fill_candidate_pool", cfg.get("sgp_candidate_pool_min_price"))}
     if not step.get("team_cap", True):
         c["max_legs_per_team_by_size"] = {}
     return c
@@ -288,7 +304,9 @@ def fill_note(step: dict, cfg=CONFIG) -> str:
         parts.append(f"weak-matchup legs allowed at {step['weak_min_prob']:.0%} or better")
     if not step.get("team_cap", True):
         parts.append("no cap on legs from one team")
-    return ("Filled on the owner's request (every game carries a 4, 6 and 8-leg): no combination cleared the standing rules, "
+    why = (f"no combination cleared the standing rules at the {cfg['slip_min_price_same_game']:+d} minimum price"
+           if cfg.get("slip_min_price") is not None else "no combination cleared the standing rules")
+    return ("Filled on the owner's request (every game carries a 4, 6 and 8-leg): " + why + ", "
             "so this slip is built with " + ", ".join(parts) + ". Lower confidence than a standing-rule slip.")
 
 
@@ -324,8 +342,14 @@ def build_tickets(legs: list, sims, card: dict, cfg=CONFIG, require_price=True, 
         if t is None:
             n = len(pool_for.get(kind, pool))
             players_n = len({l["player_id"] for l in pool_for.get(kind, pool)})
-            out["notes"].append(f"{kind}: no bet (no combination clears the rules; {n} legs on {players_n} players cleared "
-                                f"every leg rule{' and the big-slip guards' if kind in pool_for else ''})")
+            msg = (f"{kind}: no bet (no combination clears the rules; {n} legs on {players_n} players cleared "
+                   f"every leg rule{' and the big-slip guards' if kind in pool_for else ''})")
+            if cfg.get("slip_min_price") is not None and require_price:
+                short = short_of_min(pool_for.get(kind, pool), int(kind.split("_")[1][0]), cfg)
+                if short:
+                    msg = (f"{kind}: no bet (no combination reaches the minimum price of "
+                           f"{cfg['slip_min_price_same_game']:+d}; the best that fell short: {short})")
+            out["notes"].append(msg)
             return None
         real = sgp_prices.get(kind)
         if real:
