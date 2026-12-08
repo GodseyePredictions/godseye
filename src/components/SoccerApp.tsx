@@ -383,15 +383,22 @@ function AlgoLocks() {
         <div className="scroll">
           <table className="tbl">
             <thead>
-              <tr><th>Leg</th><th>Match</th><th>Model</th><th>Listed</th></tr>
+              <tr><th>Leg</th><th>Model</th><th>Listed</th></tr>
             </thead>
             <tbody>
+              {/* Three columns, the match under its leg and one book a line, so the board reads on a phone without a sideways swipe. */}
               {board.legs.map((l) => (
                 <tr key={`${l.game}-${l.label}`}>
-                  <td><b>{l.label}</b></td>
-                  <td>{l.game}{off(l) ? " · kicked off" : ""}</td>
+                  <td>
+                    <b>{l.label}</b>
+                    <div className="sub">{l.game}{off(l) ? " · kicked off" : ""}</div>
+                  </td>
                   <td className="num">{pct(l.prob, 1)}</td>
-                  <td className="num">{l.listed?.length ? l.listed.map((x) => `${bookName(x.book)} ${american(x.price)}`).join(" · ") : legListing(l)}</td>
+                  <td className="num">
+                    {l.listed?.length
+                      ? l.listed.map((x) => <div key={x.book} style={{ whiteSpace: "nowrap" }}>{bookName(x.book)} {american(x.price)}</div>)
+                      : legListing(l)}
+                  </td>
                 </tr>
               ))}
             </tbody>
