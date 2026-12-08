@@ -657,7 +657,7 @@ def clean_ticket(t: dict) -> dict:
     dec = t.get("price_decimal")
     return {"kind": t["kind"], "title": t.get("title"), "size": t["size"], "chance": round(float(t["chance"]), 4), "miss": round(1 - float(t["chance"]), 4),
             "book": t["book"], "price_decimal": dec, "price_note": "leg prices multiplied; the book's own same-game price will differ",
-            "games": t.get("games"), "legs": [clean_leg(l) for l in t["legs"]], **{k: t[k] for k in ("how_chosen", "relaxed") if k in t}}
+            "games": t.get("games"), "legs": [clean_leg(l) for l in t["legs"]], **{k: t[k] for k in ("how_chosen", "relaxed", "filled") if k in t}}
 
 
 def europe_fixtures(con, cfg, day: str, now: str) -> tuple[pd.DataFrame, list[str]]:
@@ -768,7 +768,7 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
     def site_ticket(t: dict, gid: str) -> dict:
         return {"id": f"{gid}:{t['kind']}", "kind": site_kind.get(t["kind"], t["kind"]), "title": t["title"], "chance": t["chance"], "miss": t["miss"],
                 "book_price": t["price_decimal"], "book": out["book_names"].get(t["book"], t["book"]), "lift": None, "games": t.get("games"),
-                **{k: t[k] for k in ("how_chosen", "relaxed") if k in t},
+                **{k: t[k] for k in ("how_chosen", "relaxed", "filled") if k in t},
                 **({"early": not all(l.get("lineup_confirmed") for l in t["legs"])} if gid == "multi" else {}),
                 "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), **({"game": l["match"]} if l.get("match") else {}),
                           "prob": l["p"], "price": l["price"],

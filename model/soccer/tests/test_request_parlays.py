@@ -126,6 +126,7 @@ def test_europe_per_game_slip_and_all_games_slip():
     t = games[0]["europe_tickets"][0]
     assert t["book"] == "draftkings" and {l["market"] for l in t["legs"]} == {"ml", "total_goals", "sot", "goals"}   # favourite at 65%: moneyline
     assert games[1]["europe_tickets"][0]["chance"] >= 0.05
+    assert "DraftKings lists no double chance for this game" in games[1]["europe_tickets"][0]["how_chosen"]      # a market line the book does not list
     allg = slips[0]
     assert len(allg["legs"]) == 2 and "E v F: not rated" in allg["how_chosen"] and "all the games the engine rates" in allg["how_chosen"]
     assert abs(allg["chance"] - np.prod([l["p"] for l in allg["legs"]])) < 1e-12
@@ -146,6 +147,8 @@ def test_europe_fills_a_game_with_no_slip_from_the_moneyline_and_says_so():
     assert abs(t["chance"] - float((win & over).mean())) < 1e-12                 # counted together, not multiplied
     assert "Filled so that this game has a slip" in t["how_chosen"] and "moneyline at 44%, under that 60% bar" in t["how_chosen"]
     assert not bare["notes"]
+    # DraftKings lists a scorer here (marked weak, so held off): the note must not say the book lists none
+    assert "No shots on target or anytime scorer leg is used" in t["how_chosen"] and "lists no shots on target" not in t["how_chosen"]
     u = usual["europe_tickets"][0]
     assert "filled" not in u and "ml" not in {l["market"] for l in u["legs"]} and "Filled" not in u["how_chosen"]
     # the weak scorer never fills a place, and with no moneyline listed the game still has no slip and says why
