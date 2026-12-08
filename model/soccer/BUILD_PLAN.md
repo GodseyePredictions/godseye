@@ -35,6 +35,25 @@ Rules that hold in every phase:
 ---
 
 
+## Owner request (8 December 2026, relayed by the master session): Champions League
+
+"Run all Soccer games for Champions League. Do a an SGP Slip across ALL games. Metrics to consider Shots on Target - ML -
+Double Chance - Score or assist - Score - total goals. Then do 1 SGP for each game considering the same." The owner then
+chose "Build for the 7 games": only games with both clubs in the five leagues are rated.
+
+- Sets aside "cups and Europe are intel only" for this request. `python3 -m soccer.run_daily slate DATE --europe`.
+- `soccer/cross_league.py`: each club's own league rating joined by the league gap from the engine's own Elo, fitted
+  (Poisson) on earlier European matches between five-league clubs. Its check, walk-forward by season, must beat base
+  rates or nothing is rated (`output/cross_league_report.json`; 8 December: 1X2 log loss 0.960 against 1.027).
+- Squads, start chances and minutes from each club's next league match. Volumes are each club's usual volume in its own
+  league, scaled by tonight's expected goals against its usual goals there. Rotation for Europe is not modelled.
+- Per rated game, one same-game slip at one book: result (the favourite's moneyline at 60%+, else its double chance),
+  total goals, shots on target (lowest listed rung, matchup not weak), anytime scorer; highest chance; a place the book
+  does not list is empty and said; a place is dropped when needed to clear 5%. Score or assist: no book lists it.
+- Across the day: each rated game's most likely leg among those markets at one book, multiplied. Under 5% it is the
+  day's longshot, with the most games that clear 5% beside it. It names every unrated game.
+- All legs may be under the 70% floor; every slip says it was made on request and carries `relaxed`. Test slips.
+
 ## Owner request (4 December 2026, relayed by the master session)
 
 "Build out soccer SGPs for tomorrow. Consider double chance + goals or money line factor in goal scorers or targets as

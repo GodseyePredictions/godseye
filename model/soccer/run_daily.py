@@ -378,10 +378,20 @@ def main(argv):
     elif cmd == "slate":
         from soccer import slate
         day = next((x for x in argv[1:] if not x.startswith("--")), None)
+        europe = "--europe" in argv                 # the owner's Champions League request (8 December 2026)
         if "--no-refresh" not in argv:
             ingest_fixtures(con, CONFIG)        # kick-off changes; cheap, the season lists are cached for six hours
             log(json.dumps(ingest_prices(con, CONFIG)))
-        out = slate.run(con, CONFIG, day)
+            if europe:
+                comp = CONFIG["slips"]["europe_request"]["comp"]
+                fx = store.read(con, "SELECT * FROM fixtures WHERE comp = ? AND substr(date_utc, 1, 10) = ?", [comp, day])
+                for r in fx.to_dict("records"):
+                    got = espn_odds.match_rows(r, store.RAW, CONFIG)
+                    store.write(con, "odds_main", got["odds_main"]), store.write(con, "odds_props", got["odds_props"])
+        if europe:
+            from soccer import cross_league
+            log(json.dumps({k: v for k, v in cross_league.check(con, CONFIG).items() if k in ("log_loss", "passes", "matches")}))
+        out = slate.run(con, CONFIG, day, europe=europe)
         for g in out["games"]:
             log(f"{g['label']} ({g.get('status')}): " + "; ".join(f"{t['title']} {t['chance']:.0%}" for t in g["tickets"]))
         log("sim against the Phase 5 models: " + json.dumps(out.get("sim_check", {})))

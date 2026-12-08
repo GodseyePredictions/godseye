@@ -111,3 +111,34 @@ def test_lotto_search_matches_every_combination_on_a_small_day(tmp_path, monkeyp
         if len(legs) >= 4 and 0.05 <= ch <= 1 / 11:
             best = max(best, ch)
     assert got["legs"] and abs(got["chance"] - best) < best * 0.003      # the walk rounds chances to 0.2% steps
+
+
+def test_europe_per_game_slip_and_all_games_slip():
+    cfg = {"slips": {**CFG["slips"], "min_chance": 0.05, "europe_request": {"moneyline_min_prob": 0.6}}, "props": CFG["props"]}
+    def eu(label, home_win):
+        g = game(label)
+        g["sim"] = {"home_win": home_win, "away_win": 1 - home_win - 0.2}
+        g["sot_all"] = g.pop("pool")
+        g["notes"] = []
+        return g
+    games = [eu("A v B", 0.65), eu("C v D", 0.45)]
+    slips, notes = rp.europe(games, cfg, ["E v F: not rated"])
+    t = games[0]["europe_tickets"][0]
+    assert t["book"] == "draftkings" and {l["market"] for l in t["legs"]} == {"ml", "total_goals", "sot", "goals"}   # favourite at 65%: moneyline
+    assert games[1]["europe_tickets"][0]["chance"] >= 0.05
+    allg = slips[0]
+    assert len(allg["legs"]) == 2 and "E v F: not rated" in allg["how_chosen"] and "all the games the engine rates" in allg["how_chosen"]
+    assert abs(allg["chance"] - np.prod([l["p"] for l in allg["legs"]])) < 1e-12
+
+
+def test_cross_league_fit_recovers_a_league_gap():
+    from soccer import cross_league as cl
+    rng = np.random.default_rng(1)
+    rows = []
+    for _ in range(3000):
+        gap = rng.uniform(-0.5, 0.5)
+        f = {"gap": gap, "xh": 0.0, "xa": 0.0}
+        lh, la = cl.goals((0.3, 0.1, 0.8), f)
+        rows.append((f, rng.poisson(lh), rng.poisson(la)))
+    t = cl.fit(rows)
+    assert abs(t[2] - 0.8) < 0.1 and abs(t[0] - 0.3) < 0.05
