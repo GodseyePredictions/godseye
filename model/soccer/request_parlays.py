@@ -227,13 +227,13 @@ def europe(games: list[dict], cfg, unrated: list[str]) -> tuple[list[dict], list
             groups, missing = _eu_groups(g, b, spec["moneyline_min_prob"])
             if len(groups) < 2:
                 continue
-            best = _best(groups)
-            dropped = []
-            while best and best["chance"] < bar and len(groups) > 2:     # drop the place that costs the most chance
-                alts = [(_best(groups[:i] + groups[i + 1:]), i) for i in range(len(groups))]
-                nb, i = max(((a, i) for a, i in alts if a), key=lambda x: x[0]["chance"])
-                dropped.append(groups[i][0]["market"])
-                groups, best = groups[:i] + groups[i + 1:], nb
+            from itertools import combinations
+            best, dropped = None, []
+            for k in range(len(groups), 1, -1):              # every place first; drop places only when needed
+                for keep in combinations(range(len(groups)), k):
+                    b2 = _best([groups[i] for i in keep])
+                    if b2 and (best is None or (b2["chance"] >= bar, len(b2["legs"]), b2["chance"]) > (best["chance"] >= bar, len(best["legs"]), best["chance"])):
+                        best, dropped = b2, [groups[i][0]["market"] for i in range(len(groups)) if i not in keep]
             if best:
                 tries.append((len(best["legs"]), best["chance"], b, best, missing, dropped))
         if not tries:
@@ -252,7 +252,7 @@ def europe(games: list[dict], cfg, unrated: list[str]) -> tuple[list[dict], list
         if missing:
             why += f" {names.get(b, b)} lists no {', no '.join(missing)} for this game, so that place is empty."
         if dropped:
-            why += f" Dropped to clear the {bar:.0%} bar: {', '.join(dropped)}."
+            why += f" Left off to clear the {bar:.0%} bar, or because the only candidates were the same player: {', '.join(dropped)}."
         if any(l["market"] == "goals" for l in legs):
             why += " A scorer leg is void if he does not start."
         g["europe_tickets"].append({"kind": "ucl_sgp", "title": f"{len(legs)}-leg same-game slip", "size": len(legs), "chance": ch, "book": b,
