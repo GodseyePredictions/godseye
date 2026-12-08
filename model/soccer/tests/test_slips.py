@@ -216,6 +216,81 @@ def test_listed_prices_are_read_as_listed():
     assert len(skipped) == 1 and "neither squad" in skipped[0]                                                  # corners are not read; an unknown player gets no row
 
 
+def test_a_draftkings_price_is_its_american_price_not_the_cut_decimal():
+    assert espn_odds.listed({"american": "-235", "decimal": 1.42}) == -235.0          # 1.42 converts back to -238
+    assert espn_odds.listed({"american": "+180", "decimal": 2.8}) == 180.0 and espn_odds.listed({"american": "EVEN", "decimal": 2.0}) == 100.0
+    assert espn_odds.listed({"decimal": 1.5}) == -200.0 and espn_odds.listed({"american": "3.5"}) is None and espn_odds.listed(None) is None
+    fx = {"match_id": "espn:1", "home": "Home", "away": "Away"}
+    main = {"items": [{"provider": {"id": "100"}, "homeTeamOdds": {"current": {"moneyLine": {"american": "+260", "decimal": 3.6}}},
+                       "awayTeamOdds": {"current": {"moneyLine": {"american": "-105", "decimal": 1.95}}},
+                       "current": {"draw": {"american": "+290", "decimal": 3.9}, "total": {"american": "3.5"}, "over": {"american": "+120", "decimal": 2.2},
+                                   "under": {"american": "-145", "decimal": 1.68}}}]}
+    rows = {(r["market"], r["side"]): r["price"] for r in espn_odds.parse_main(main, fx, "t")}
+    assert rows == {("ml", "home"): 260.0, ("ml", "away"): -105.0, ("ml", "draw"): 290.0, ("total_goals", "over"): 120.0, ("total_goals", "under"): -145.0}
+
+
+def _board(dc, btts, h1=("+225", "-320"), h2=("+150", "-200")):
+    """A DraftKings prop board: double chance rows as (team id or None, price), both-teams-to-score rows in feed order."""
+    row = lambda kind, am, team=None: {"type": {"name": kind}, "current": {"over": {"american": am}}} | ({"team": {"$ref": f"http://x/seasons/2026/teams/{team}?lang=en"}} if team else {})
+    items = [row("Double Chance", am, t) for t, am in dc] + [row("Both Teams To Score", am) for am in btts]
+    items += [row("Both Teams to Score - 1st Half", am) for am in h1 or ()] + [row("Both Teams to Score - 2nd Half", am) for am in h2 or ()]
+    return items + [{"type": {"name": "Correct Score"}, "current": {"over": {"american": "+900"}}}]
+
+
+FX = {"match_id": "espn:1", "home": "Home", "away": "Away", "home_id": "espn:362", "away_id": "espn:160"}
+DK_ML = [{"book": "draftkings", "market": "ml", "side": s, "price": pr} for s, pr in (("home", 260.0), ("draw", 290.0), ("away", -105.0))]
+
+
+def test_double_chance_is_read_by_its_club_tag_and_checked_against_the_books_own_result_prices():
+    dc = [("160", "-330"), ("362", "-125"), (None, "-380")]              # the feed's order is not fixed: the away club's row comes first here
+    rows, notes = espn_odds.parse_match_props(_board(dc, ("-235", "+180")), FX, "t", DK_ML)
+    got = {(r["market"], r["side"]): r["price"] for r in rows}
+    assert got[("double_chance", "1X")] == -125.0 and got[("double_chance", "X2")] == -330.0 and got[("double_chance", "12")] == -380.0
+    assert all(r["book"] == "draftkings" and r["line"] == 0.0 and r["source"] == "espn" for r in rows) and not notes
+    # tags that would make the underdog's double chance the short one disagree with the book's own result prices: nothing is kept
+    rows, notes = espn_odds.parse_match_props(_board([("362", "-330"), ("160", "-125"), (None, "-380")], ()), FX, "t", DK_ML)
+    assert not rows and "disagree with the book's own three-way prices" in notes[0]
+    # no result prices from the book to check against, or rows that are not one a club and one for neither: not read
+    rows, notes = espn_odds.parse_match_props(_board(dc, ()), FX, "t", [])
+    assert not rows and "no three-way prices" in notes[0]
+    rows, notes = espn_odds.parse_match_props(_board([("160", "-330"), ("999", "-125"), (None, "-380")], ()), FX, "t", DK_ML)
+    assert not rows and "not one for each club" in notes[0]
+
+
+def test_both_teams_to_score_takes_a_side_only_when_the_half_time_rows_confirm_the_order():
+    rows, notes = espn_odds.parse_match_props(_board([], ("-235", "+180")), FX, "t", DK_ML)
+    assert [(r["market"], r["side"], r["price"]) for r in rows] == [("btts", "yes", -235.0), ("btts", "no", 180.0)] and not notes
+    # in one half "yes" can only be the longer price; a half whose first row is the short one does not confirm the order
+    for h1, h2 in ((("-320", "+225"), ("+150", "-200")), (None, ("+150", "-200")), (("+225", "-320"), ("-110", "-110"))):
+        rows, notes = espn_odds.parse_match_props(_board([], ("-235", "+180"), h1, h2), FX, "t", DK_ML)
+        assert [(r["side"], r["price"]) for r in rows] == [("first", -235.0), ("second", 180.0)] and "stored without a side" in notes[0]
+    rows, notes = espn_odds.parse_match_props(_board([], ("-235", "+180")), FX, "t", DK_ML, btts_by_order=False)      # the setting off: never a side
+    assert [r["side"] for r in rows] == ["first", "second"]
+    rows, notes = espn_odds.parse_match_props(_board([], ("-235", "+180", "+500")), FX, "t", DK_ML)
+    assert not rows and "3 rows where two are expected" in notes[0]
+
+
+def test_both_teams_to_score_legs_carry_the_simulations_chance_and_a_price_only_when_it_has_a_side():
+    import pandas as pd
+    from soccer import slate
+    h, a = np.array([1, 0, 2, 1, 0, 3, 1, 1]), np.array([1, 1, 0, 2, 0, 1, 0, 1])
+    ml = correlation.match_legs({"home": {"team_goals": h, "corners": h}, "away": {"team_goals": a, "corners": a}}, [2.5])
+    row = lambda book, side, price, at="t2", source="espn": {"book": book, "market": "btts", "side": side, "line": 0.0, "price": price, "known_at": at, "source": source}
+    main = pd.DataFrame([row("draftkings", "first", -235.0), row("draftkings", "second", 180.0), row("draftkings", "yes", -250.0, "t1"), row("draftkings", "no", 190.0, "t1"),
+                         row("bet365", "yes", -200.0, source="bet365_sheet"), row("bet365", "no", 150.0, source="bet365_sheet"),
+                         {"book": "bet365", "market": "ml", "side": "home", "line": 0.0, "price": 100.0, "known_at": "t2", "source": "espn"}])
+    legs = slate.btts_legs(main, ml, {"home": "Home", "away": "Away"}, {"home": 1.4, "away": 1.1}, {"draftkings": "DraftKings"})
+    by = {(l["book"], l["side"]): l for l in legs}
+    assert len(legs) == 4 and by[("bet365", "yes")]["p"] == 0.5 and by[("bet365", "no")]["p"] == 0.5
+    assert by[("bet365", "yes")]["price"] == -200.0 and "price_in_app" not in by[("bet365", "yes")] and "price_by_order" not in by[("bet365", "yes")]
+    dk = by[("draftkings", "yes")]                                       # the latest reading has no side: listed, no price, and the older sided one is not used
+    assert dk["price"] is None and dk["price_in_app"] and dk["label"] == "Both teams to score" and by[("draftkings", "no")]["label"] == "Both teams to score: no"
+    assert "price in app" in dk["breakdown"][-1] and (dk["hits"] == ((h > 0) & (a > 0))).all()
+    sided = slate.btts_legs(main[main.known_at == "t1"], ml, {"home": "Home", "away": "Away"}, {"home": 1.4, "away": 1.1}, {})
+    assert [(l["side"], l["price"], l.get("price_by_order")) for l in sided] == [("yes", -250.0, True), ("no", 190.0, True)]
+    assert slate.btts_legs(main[main.market == "ml"], ml, {"home": "Home", "away": "Away"}, {"home": 1.4, "away": 1.1}, {}) == []
+
+
 def test_a_favourite_is_not_marked_down_twice(cfg):
     """Rates fall for a side in front. Without the pilot scaling a strong favourite's totals drift under its pre-match
     numbers; with it they match, while the score still moves rates inside each run."""

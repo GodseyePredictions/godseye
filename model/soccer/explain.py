@@ -36,5 +36,9 @@ def player_breakdown(leg: dict) -> list[str]:
 
 
 def match_breakdown(leg: dict) -> list[str]:
+    if leg.get("price") is None:
+        listed = f"Listed by {leg['book_name']}; price in app: the feed gives the two prices of this market without saying which side each is."
+    else:
+        listed = f"Listed by {leg['book_name']} at {leg['price']:+.0f}."
     return [f"Expected goals: {leg['home']} {leg['lam_home']:.2f}, {leg['away']} {leg['lam_away']:.2f}, from the engine's own ratings.",
-            f"Simulated chance: {leg['p']:.1%}.", f"Listed by {leg['book_name']} at {leg['price']:+.0f}."]
+            f"Simulated chance: {leg['p']:.1%}.", listed]

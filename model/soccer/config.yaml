@@ -107,6 +107,10 @@ sources:
   clubelo_enabled: false          # ClubElo serves plain http only, which a cloud session cannot reach (1 December 2026).
                                   # Set true on a machine that can; see Gaps in README.md.
   understat_max_age_sec: 43200
+  espn_btts_by_order: true        # DraftKings' both-teams-to-score rows carry no label; the feed lists yes first. On: a match whose first-half
+                                  # and second-half rows confirm that order (yes can only be the longer price in a half) stores yes and no with
+                                  # their prices. Off, or a match that fails the check: the market is stored as listed with no side, and its
+                                  # legs read "price in app". Master session, 8 December 2026, until the owner says otherwise.
 
 # Phase 1 checks (python3 -m soccer.run_daily check).
 checks:
@@ -293,6 +297,8 @@ slips:
     notes:
       - "Champions League: rated by the cross-league model (each club's own league rating joined by the league gap). Only games with both clubs in the five leagues are rated."
   match_markets_on_slips: [ml, double_chance, total_goals]   # priced from the score matrix, which passed its Phase 3 check
+                                  # Both teams to score is not here: its calls did not pass that check. It goes only on slips asked for by
+                                  # name (slate.btts_legs, request_parlays.europe: owner, 8 December 2026), and each says it is untested.
 sim:
   runs: 20000
   pilot_runs: 4000                # a short first pass that sets each side's totals to its pre-match expectation (sim/match_sim.py scale_from)

@@ -17,7 +17,11 @@ import round from "../../model/soccer/output/soccer_round.json";
    (model/soccer/output/soccer_round.json, "days") and the page shows one day at a time, with a tab for each day.
    When no round is written, the page shows the single day's slate (model/soccer/output/soccer_site.json). */
 
-type Leg = { label: string; market: string; team?: string | null; game?: string | null; prob: number; price: number | null; book?: string | null; matchup?: string | null; why?: string[] };
+type Leg = {
+  label: string; market: string; team?: string | null; game?: string | null; prob: number; price: number | null; book?: string | null; matchup?: string | null; why?: string[];
+  /** The book lists the leg, but the feed could not tie a price to it: the price is in the book's app. */
+  price_in_app?: boolean;
+};
 type Ticket = {
   id: string; kind: string; title: string; chance: number; miss?: number; book_price: number | null; book?: string | null; lift?: number | null; legs: Leg[];
   how_chosen?: string | null; relaxed?: boolean;
@@ -90,6 +94,14 @@ const SAME_MATCH = "A book prices legs from the same match together, so its pric
 /** The engine writes a slip's price as the legs' decimal prices multiplied; slips show American prices. */
 const slipPrice = (d: number | null | undefined) => (d == null || d <= 1 ? null : d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)));
 const TEST = "Test slip: the soccer algorithm is new and has not been checked against closing prices. No stake is suggested.";
+/** What a leg says about its price: the listed price; "price in app" when the book lists the leg and the feed has no price for it; or that no book lists it. */
+const legListing = (l: Leg) => (l.price != null ? `${bookName(l.book)} ${american(l.price)}` : l.price_in_app ? `${bookName(l.book)} · price in app` : "no listed price");
+const legValue = (l: Leg) => (l.price != null ? american(l.price) : l.price_in_app ? "in app" : pct(l.prob));
+/** A slip's price: the listed prices multiplied, or "in app" when a leg's price is only in the book's app. */
+const slipValue = (t: Ticket) => {
+  const price = slipPrice(t.book_price);
+  return price != null ? american(price) : t.legs.some((l) => l.price_in_app) ? "in app" : "not listed";
+};
 
 function Icon({ d }: { d: string }) {
   return (
@@ -113,13 +125,13 @@ function TicketSlip({ t, g }: { t: Ticket; g: G }) {
       meta={kickOff(g.start_utc)}
       legs={t.legs.map((l) => ({
         text: l.label,
-        sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${l.price == null ? "no listed price" : `${bookName(l.book)} ${american(l.price)}`}`,
-        value: l.price == null ? pct(l.prob) : american(l.price),
+        sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${legListing(l)}`,
+        value: legValue(l),
       }))}
       stats={[
         { label: "Chance to hit", value: pct(t.chance, 1), tone: "good" },
         { label: "Chance to miss", value: pct(t.miss ?? 1 - t.chance, 1), tone: "bad" },
-        { label: t.how_chosen && t.legs.length > 1 ? "Listed prices multiplied" : "Price", value: slipPrice(t.book_price) == null ? "not listed" : american(slipPrice(t.book_price)), tone: "red" },
+        { label: t.how_chosen && t.legs.length > 1 && slipPrice(t.book_price) != null ? "Listed prices multiplied" : "Price", value: slipValue(t), tone: "red" },
       ]}
       why={{ intel, legs: t.legs.map((l) => ({ text: l.label, why: l.why ?? [] })) }}
       warn={g.early ? `Early test slip: this match's line-ups were not confirmed when it was made. ${TEST}` : TEST}
@@ -300,13 +312,13 @@ function CrossSlip({ t, badge }: { t: Multi; badge?: string }) {
       meta={`${matches(from.size || (t.games ?? []).length)} · ${t.legs.length} legs`}
       legs={t.legs.map((l) => ({
         text: l.game ? `${l.label} · ${l.game}` : l.label,
-        sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${l.price == null ? "no listed price" : `${bookName(l.book)} ${american(l.price)}`}`,
-        value: l.price == null ? pct(l.prob) : american(l.price),
+        sub: `model ${pct(l.prob)}${l.matchup ? ` · ${l.matchup} matchup` : ""} · ${legListing(l)}`,
+        value: legValue(l),
       }))}
       stats={[
         { label: "Chance to hit", value: pct(t.chance, 1), tone: "good" },
         { label: "Chance to miss", value: pct(t.miss ?? 1 - t.chance, 1), tone: "bad" },
-        { label: sameMatch ? "Listed prices multiplied" : "Price", value: price == null ? "not listed" : american(price), tone: "red" },
+        { label: sameMatch && price != null ? "Listed prices multiplied" : "Price", value: slipValue(t), tone: "red" },
       ]}
       why={{ legs: t.legs.map((l) => ({ text: l.game ? `${l.label} · ${l.game}` : l.label, why: l.why ?? [] })) }}
       badge={badge ?? (t.kind === "lotto" ? "Longshot" : undefined)}
@@ -366,7 +378,7 @@ function ParlaysTab() {
             <h2>{request ? "Across the day's rated matches" : "The day's four parlays"}</h2>
             <p className="sub">
               {request
-                ? "One leg from every match the algorithm rates: each match's most likely leg among shots on target, the match result, double chance, anytime scorer and total goals, at one book. Every leg and every chance is the algorithm's own, and a price only says what a book lists."
+                ? "One leg from every match the algorithm rates: each match's most likely leg among shots on target, the match result, double chance, anytime scorer, total goals and both teams to score, at one book. Every leg and every chance is the algorithm's own, and a price only says what a book lists."
                 : "Four parlays across the day's matches, each built to its own shape: a goal scorer with the result and match goals; match result with match goals; double chance with match goals; and a mix of the algorithm's markets. Every leg and every chance is the algorithm's own, and a price only says what a book lists."}
             </p>
           </div>
