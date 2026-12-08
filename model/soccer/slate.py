@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 from common.http import FetchError
-from soccer import request_parlays
+from soccer import cross_league, request_parlays
 from soccer import backtest, backtest_lineups as bl, backtest_props as bp, correlation, explain, lineups, minutes, store, tickets
 from soccer.ingest import espn
 from soccer.props import base, cards, goals, offsides, shots, sot
@@ -98,6 +98,8 @@ def prepare(con, cfg, as_of: str) -> dict:
 # ------------------------------------------------------------------ one match
 def team_numbers(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
     """Expected goals and volumes for both sides tonight, and each side's usual level (against an average opponent)."""
+    if fx.get("cross"):
+        return cross_numbers(con, cfg, prep, models, fx)
     slug, day = fx["comp"], pd.Timestamp(fx["date_utc"]).normalize()
     rc, pc = cfg["ratings"], cfg["props"]
     rep = models["backtest_report"]
@@ -127,12 +129,41 @@ def team_numbers(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
     return out
 
 
+def cross_numbers(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
+    """A European match between clubs of two leagues (soccer/cross_league.py). Expected goals from each club's own league
+    rating joined by the league gap; each side's volumes are its usual volume in its own league, scaled by how far
+    tonight's expected goals sit from its usual goals in that league."""
+    f, th = fx["cross"], prep["cross_theta"]
+    lam = cross_league.goals((th["a_home"], th["a_away"], th["beta"]), f)
+    day = pd.Timestamp(fx["date_utc"]).normalize()
+    rep = models["backtest_report"]["leagues"]
+    out = {"goals": {"home": lam[0], "away": lam[1]}, "rho": (rep[fx["league_of"]["home"]]["rho"] + rep[fx["league_of"]["away"]]["rho"]) / 2,
+           "usual": {}, "vol": {}, "league_avg": {}}
+    vp = {"half_life_days": cfg["props"]["team_half_life_days"], "prior_matches": cfg["props"]["team_prior_matches"], "goal_mix": 0.0, "rounds": cfg["ratings"]["rounds"]}
+    ratio = {s: lam[i] / max(f[s]["rate"] * f[s]["attack"], 1e-9) for i, s in enumerate(("home", "away"))}
+    for stat in ("shots", "corners", "fouls", "offsides"):
+        mids = []
+        for side in ("home", "away"):
+            slug = cfg["leagues"][fx["league_of"][side]]["espn"]
+            key = (slug, stat)
+            if key not in prep["frames"]:
+                prep["frames"][key] = stat_frame(con, slug, stat)
+            rr = ratings.fit(prep["frames"][key], day, vp)
+            mid = (rr["home"] + rr["away"]) / 2
+            usual = mid * rr["clubs"].get(fx[f"{side}_id"], {"attack": 1.0})["attack"]
+            out["usual"].setdefault(stat, {})[side] = usual
+            out["vol"].setdefault(stat, {})[side] = usual * (ratio[side] if stat in ("shots", "corners") else 1.0)
+            mids.append(mid)
+        out["league_avg"][stat] = float(np.mean(mids))
+    return out
+
+
 def side_players(con, cfg, prep: dict, models: dict, fx: dict, side: str, team: dict, xi: dict) -> tuple[list[dict], bool]:
     """The squad of one side with everything the simulator needs. Returns (players, whether the XI is confirmed)."""
     club = fx[f"{side}_id"]
     pc, sc = cfg["props"], cfg["slips"]
     f = prep["frame"]
-    pool = f[(f.match_id == fx["match_id"]) & (f.club_id == club)]
+    pool = f[(f.match_id == fx.get("pool_from", {}).get(side, fx["match_id"])) & (f.club_id == club)]
     if pool.empty and club not in xi:
         return [], False
     probs = lineups.start_probs(pool, models["lineup_models"]["start"]) if len(pool) else pool.assign(p_start=[])
@@ -239,6 +270,18 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
                     hits_of[rung] = correlation.player_leg(sim[side], i, market, rung)
                 probs = {r: correlation.chance(h, a) for r, (h, a) in hits_of.items()}
                 check += [{"market": market, "rung": r, "sim": pr, "model": p["model_p"][f"{market}:{r}"]} for r, pr in probs.items() if r <= 3]
+                if market == "sot" and the_mark != "weak":         # for slips asked for by name: the lowest listed rung, under the floor if need be
+                    for book in sc["book_priority"]:
+                        lad = [r for r in ladders[ladders.book == book].itertuples() if r.rung == r.rung and int(r.rung) in hits_of]
+                        if lad:
+                            r0 = min(lad, key=lambda r: r.rung)
+                            h, a = hits_of[int(r0.rung)]
+                            leg = common | {"market": "sot", "rung": int(r0.rung), "p": probs[int(r0.rung)], "price": float(r0.price), "book": book,
+                                            "book_name": names.get(book, book), "label": explain.player_label(p["name"], "sot", int(r0.rung)),
+                                            "why": "the lowest rung the book lists, on the owner's request", "mean90": p["shots"] * p["sot_rate"], "hits": h, "active": a}
+                            leg["breakdown"] = explain.player_breakdown(leg)
+                            game.setdefault("sot_all", []).append(leg)
+                            break
                 if not status.get(market, {}).get("on_slips"):
                     continue
                 for book in sc["book_priority"]:
@@ -614,13 +657,42 @@ def clean_ticket(t: dict) -> dict:
     dec = t.get("price_decimal")
     return {"kind": t["kind"], "title": t.get("title"), "size": t["size"], "chance": round(float(t["chance"]), 4), "miss": round(1 - float(t["chance"]), 4),
             "book": t["book"], "price_decimal": dec, "price_note": "leg prices multiplied; the book's own same-game price will differ",
-            "games": t.get("games"), "legs": [clean_leg(l) for l in t["legs"]]}
+            "games": t.get("games"), "legs": [clean_leg(l) for l in t["legs"]], **{k: t[k] for k in ("how_chosen", "relaxed") if k in t}}
 
 
-def run(con, cfg, day: str | None = None) -> dict:
+def europe_fixtures(con, cfg, day: str, now: str) -> tuple[pd.DataFrame, list[str]]:
+    """The day's matches in the competition the owner asked for (`slips.europe_request`), each rated by the cross-league
+    model when both clubs are in the five leagues and the model passed its check; the rest are named as unrated."""
+    spec = cfg["slips"]["europe_request"]
+    rep = json.loads(cross_league.REPORT.read_text()) if cross_league.REPORT.exists() else {}
+    fx = store.read(con, "SELECT * FROM fixtures WHERE comp = ? AND state != 'final' AND substr(date_utc, 1, 10) = ? ORDER BY date_utc", [spec["comp"], day])
+    fx = fx[fx.date_utc > now[:16]]
+    if not rep.get("passes"):
+        return fx.iloc[0:0], [f"{r.home} v {r.away}: not rated, the cross-league model has not passed its check" for r in fx.itertuples()]
+    dom = cross_league.Domestic(con, cfg, json.loads((OUT / "backtest_report.json").read_text()))
+    slug_key = {v["espn"]: k for k, v in cfg["leagues"].items()}
+    keep, unrated, cache = [], [], {}
+    for r in fx.to_dict("records"):
+        f = cross_league.features(dom, con, r, cache)
+        if f is None:
+            out = [r[s] for s in ("home", "away") if not dom.league_of(r[f"{s}_id"])]
+            unrated.append(f"{r['home']} v {r['away']}: not rated, {' and '.join(out) or 'a club'} {'is' if len(out) < 2 else 'are'} not in the five leagues, so the engine has no rating or squad on file")
+            continue
+        nxt = {}
+        for side in ("home", "away"):
+            row = con.execute("SELECT match_id FROM fixtures WHERE league IS NOT NULL AND date_utc > ? AND (home_id = ? OR away_id = ?) ORDER BY date_utc LIMIT 1",
+                              [r["date_utc"], r[f"{side}_id"], r[f"{side}_id"]]).fetchone()
+            nxt[side] = row[0] if row else None
+        keep.append(r | {"cross": f, "league": spec["key"], "league_of": {s: slug_key[f[f"{s}_league"]] for s in ("home", "away")}, "pool_from": nxt})
+    return pd.DataFrame(keep), unrated
+
+
+def run(con, cfg, day: str | None = None, europe: bool = False) -> dict:
     day = day or now_utc().date().isoformat()
     now = now_utc().isoformat(timespec="seconds")
     models = load_models(con, cfg)
+    if europe:
+        return run_europe(con, cfg, day, now, models)
     fx = store.read(con, "SELECT * FROM fixtures WHERE league IS NOT NULL AND state != 'final' AND substr(date_utc, 1, 10) = ? ORDER BY date_utc", [day])
     fx = fx[fx.date_utc > now[:16]]
     out = {"date": day, "made_at": now, "status": "test slips", "games": [], "multi": [], "sims": cfg["sim"]["runs"], "floor": cfg["props"]["floor"]["default"],
@@ -651,6 +723,31 @@ def run(con, cfg, day: str | None = None) -> dict:
     return write(out, games, cfg["slips"]["min_chance"])
 
 
+def run_europe(con, cfg, day: str, now: str, models: dict) -> dict:
+    """The owner's Champions League request (8 December 2026): one same-game slip per rated match and one slip across
+    the day's rated matches. No other slip is built for these matches."""
+    spec = cfg["slips"]["europe_request"]
+    fx, unrated = europe_fixtures(con, cfg, day, now)
+    out = {"date": day, "made_at": now, "status": "test slips", "games": [], "multi": [], "sims": cfg["sim"]["runs"], "floor": cfg["props"]["floor"]["default"],
+           "book_names": cfg["slips"]["book_names"], "league_names": {spec["key"]: spec["name"]}, "competition": spec["name"],
+           "build_notes": cfg["slips"]["site_notes"] + spec["notes"], "unrated": unrated}
+    games = []
+    if len(fx):
+        prep = prepare(con, cfg, now)
+        prep["cross_theta"] = json.loads(cross_league.REPORT.read_text())["theta"]
+        for r in fx.to_dict("records"):
+            g = build_match(con, cfg, prep, models, r)
+            g["tickets"] = []
+            games.append(g)
+    out["request_parlays"], out["request_notes"] = request_parlays.europe(games, cfg, unrated)
+    for p in out["request_parlays"]:
+        p["legs"] = [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in p["legs"]]
+    for g in games:
+        g["tickets"] = [t for t in g.pop("europe_tickets", [])]
+        log(f"  {g['label']}: {g.get('status', 'no slips')}, {len(g['tickets'])} slips")
+    return write(out, games, cfg["slips"]["min_chance"])
+
+
 def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
     check = [c for g in games for c in g.get("sim_check", [])]
     out["sim_check"] = {}
@@ -671,6 +768,7 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
     def site_ticket(t: dict, gid: str) -> dict:
         return {"id": f"{gid}:{t['kind']}", "kind": site_kind.get(t["kind"], t["kind"]), "title": t["title"], "chance": t["chance"], "miss": t["miss"],
                 "book_price": t["price_decimal"], "book": out["book_names"].get(t["book"], t["book"]), "lift": None, "games": t.get("games"),
+                **{k: t[k] for k in ("how_chosen", "relaxed") if k in t},
                 **({"early": not all(l.get("lineup_confirmed") for l in t["legs"])} if gid == "multi" else {}),
                 "legs": [{"label": l["label"], "market": site_market.get(l["market"], l["market"]), "team": l.get("team_name"), **({"game": l["match"]} if l.get("match") else {}),
                           "prob": l["p"], "price": l["price"],
@@ -724,6 +822,7 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
             "parlays": [site_parlay(p, p["kind"], p["title"], p["how_chosen"]) | {"id": f"parlay:{p['kind']}", "slot": p["slot"], "shape": p["shape"], "relaxed": True}
                         for p in out.get("request_parlays", [])],
             "parlay_notes": out.get("request_notes", []),
+            **({"competition": out["competition"], "unrated": out.get("unrated", [])} if out.get("competition") else {}),
             "cashed": [],
             "skipped": [f"{g['label']}: {n}" for g in out["games"] for n in g["notes"] if n.startswith("no ") or n.startswith("No ")]}
     dated = OUT / f"soccer_site_{out['date']}.json"
@@ -738,7 +837,7 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
             days = {}
     days[site["date"]] = site
     today = now_utc().date().isoformat()
-    keep = [days[k] for k in sorted(days) if k >= today or k == site["date"]]
+    keep = [days[k] for k in sorted(days)]                             # days already issued stay on the page as issued
     rp.write_text(json.dumps({"made_at": site.get("made_at"), "days": keep}, indent=1, default=float))
     if out["date"] == now_utc().date().isoformat() or not (OUT / "soccer_site.json").exists():
         (OUT / "soccer_site.json").write_text(json.dumps(site, indent=1, default=float))    # the current day's slate
