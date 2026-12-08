@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-08T00:10:35+00:00",
+ "made_at": "2026-12-08T01:17:03+00:00",
  "slips": [
   {
    "id": "2026-12-07-cross-sgp-nhl-nba",
@@ -3996,7 +3996,8 @@
    "scope": "late",
    "tier": 150,
    "sport": "NBA",
-   "made_at": "2026-12-08T00:10:35+00:00"
+   "made_at": "2026-12-08T00:10:35+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-07-nba-tier-late-250",
@@ -4111,11 +4112,15 @@
    "scope": "late",
    "tier": 250,
    "sport": "NBA",
-   "made_at": "2026-12-08T00:10:35+00:00"
+   "made_at": "2026-12-08T00:10:35+00:00",
+   "locked": true
   }
  ],
  "notes": [
+  "No cross-sport multi-SGP: it needs a core slip in at least 2 sports that have not started, and no sport has one.",
   "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and only NHL has one that has not started.",
+  "No NBA parlay at +100 to +160: no set of tonight's NBA slips and lines from different games lands there.",
+  "No NBA parlay at +180 to +250: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +300 to +500: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +600 to +1000: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +1200 and longer: no set of tonight's NBA slips and lines from different games lands there.",
@@ -4191,40 +4196,25 @@
     {
      "key": "all",
      "title": "All games",
-     "games": [
-      "BKN @ CHI",
-      "GS @ NO"
-     ],
+     "games": [],
      "notes": [
-      "No +350 to +449 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +450 to +599 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +600 to +999 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +1000 and longer pick: no set of tonight's NBA slips and lines from different games lands there."
+      "No new all games picks: a cross-game pick needs two games that have not started, and all games has 0."
      ]
     },
     {
      "key": "early",
      "title": "Early games",
-     "games": [
-      "BKN @ CHI",
-      "GS @ NO"
-     ],
+     "games": [],
      "notes": [
-      "No new early games picks: an early pick carries a game from the first hour, and CHA @ TOR has no standing-rule slip or line that clears the bar."
+      "No new early games picks: the early games are under way."
      ]
     },
     {
      "key": "late",
      "title": "Later games",
-     "games": [
-      "BKN @ CHI",
-      "GS @ NO"
-     ],
+     "games": [],
      "notes": [
-      "No +350 to +449 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +450 to +599 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +600 to +999 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +1000 and longer pick: no set of tonight's NBA slips and lines from different games lands there."
+      "No new later games picks: a cross-game pick needs two games that have not started, and later games has 0."
      ]
     }
    ],
@@ -4333,7 +4323,7 @@
  ],
  "ladder": {
   "date": "2026-12-07",
-  "made_at": "2026-12-08T00:10:35+00:00",
+  "made_at": "2026-12-08T01:17:03+00:00",
   "plan": {
    "start": 100,
    "goal": 50000,
@@ -4351,9 +4341,7 @@
   "sports": [
    {
     "sport": "NFL",
-    "games": [
-     "DAL @ SEA"
-    ],
+    "games": [],
     "options": [
      {
       "id": "2026-12-07-ladder-nfl-1",
@@ -4394,7 +4382,8 @@
         ],
         "early": false
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "id": "2026-12-07-ladder-nfl-2",
@@ -4435,27 +4424,12 @@
         ],
         "early": false
        }
-      ]
-     }
-    ],
-    "next": [
-     {
-      "title": "George Pickens anytime TD",
-      "chance": 0.37681,
-      "price": null,
-      "priced": false,
-      "exact": true,
-      "legs": [
-       "George Pickens anytime TD"
       ],
-      "book": "DraftKings"
+      "locked": true
      }
     ],
-    "notes": [
-     "No NFL price is in today's feed, so the range is checked by the algorithm's chance: a slip that pays +100 breaks even at 50% and one that pays +200 at 33.3%. Each option is a rung only when your app shows +100 to +200.",
-     "Javonte Williams anytime TD (58.1%, matchup does not clear: single only) sits above that range by the algorithm's chance, so a book would normally price it shorter than +100: it is a rung only if your app lists it at +100 or longer.",
-     "Both options are in DAL @ SEA: a split rung needs its second slip from another game."
-    ]
+    "next": [],
+    "notes": []
    },
    {
     "sport": "NHL",
@@ -4619,7 +4593,7 @@
       "early": true,
       "note": "A straight single at DraftKings: the listed price is exact. No play in the range keeps clear of tonight's locked NHL options. This one carries Ryan Leonard from a locked option, so it does not go beside that slip.",
       "parts": [],
-      "made_at": "2026-12-08T00:10:35+00:00",
+      "made_at": "2026-12-08T01:17:03+00:00",
       "legs": [
        {
         "label": "Ryan Leonard anytime goal scorer",
@@ -4653,10 +4627,7 @@
    },
    {
     "sport": "NBA",
-    "games": [
-     "BKN @ CHI",
-     "GS @ NO"
-    ],
+    "games": [],
     "options": [
      {
       "id": "2026-12-07-ladder-nba-1",
@@ -4955,15 +4926,12 @@
         "why": [],
         "early": false
        }
-      ]
+      ],
+      "locked": true
      }
     ],
     "next": [],
-    "notes": [
-     "One new NBA option: no other play in the range shares no player with it.",
-     "Tonight's earlier NBA option locked when its first game started. This is the next from the games still to start, sharing no player with a locked option.",
-     "No NBA single or parlay across different games reaches +100 tonight from the legs on its slips, so these options join its same-game slips. Only joins whose listed prices multiply to +150 or longer are used, because an app prices a same-game slip shorter than its legs multiplied."
-    ]
+    "notes": []
    }
   ]
  }
