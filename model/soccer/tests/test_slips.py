@@ -350,3 +350,15 @@ def test_what_was_issued_stays_after_kick_off(tmp_path):
     assert multi["late"]["chance"] == 0.7 and not multi["late"]["locked"]
     other_day = slate.keep_issued({"date": "2026-12-03", "made_at": "2026-12-03T10:00:00+00:00", "games": [], "multi": []}, path)
     assert other_day["games"] == [] and other_day["multi"] == []                                                   # a new day starts clean
+
+
+def test_a_squad_reaches_the_simulator_in_one_order_whatever_order_its_pool_came_in():
+    """The pool is built from a set of player ids, so its row order changes from run to run. The simulator deals its
+    draws player by player: the same seed must meet the same players in the same places."""
+    from soccer import slate
+    a = pd.DataFrame({"player_id": ["espn:30", "espn:4", "espn:112", "espn:29"], "p_start": [0.2, 0.9, 0.5, 0.7], "group": ["F", "G", "M", "D"]})
+    orders = ([0, 1, 2, 3], [3, 2, 1, 0], [2, 0, 3, 1])
+    out = [slate.squad_order(a.iloc[o]) for o in orders]
+    assert all(o.player_id.tolist() == out[0].player_id.tolist() for o in out)
+    assert all(o.p_start.tolist() == out[0].p_start.tolist() and o.group.tolist() == out[0].group.tolist() for o in out)
+    assert sorted(out[0].player_id) == out[0].player_id.tolist() and len(out[0]) == 4      # nobody added, nobody dropped
