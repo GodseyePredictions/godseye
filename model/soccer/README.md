@@ -260,6 +260,13 @@ booking or straight red leaves a side a man down. A slip's chance is the share o
 Measured from 5,842 league matches: a side one goal down shoots about 15% more than average and one goal up about 15%
 less; blowouts cool cards (two up: about a quarter fewer); corners barely move with the score.
 
+**One sample per set of inputs** (8 December 2026). Every match is simulated from the same seed (`sim.seed`), and each
+side's squad goes in ordered by player id (`squad_order` in `slate.py`), so a re-run on the same prices, squads and
+line-ups should give the same chances. Until then the squad came in the order of a Python set, which changes from run
+to run: each re-run was a different random sample (about a third of a point either way on a 45% leg), and two legs
+within a point of each other could change places with nothing new behind it. A slip's chance still carries that
+sampling error; it just no longer moves by itself.
+
 **The four steps and the ticket rules** (`tickets.py`): matchup mark from tonight's team volume against its usual (7%
 either way); weak off, neutral the highest listed rung at or above the floor, strong one listed rung higher if the model
 still gives it 66%; every leg a rung a book lists at its price; one slip is one book; at most one leg under 65%; a 4-leg
