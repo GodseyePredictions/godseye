@@ -234,6 +234,14 @@ def test_a_leg_whose_price_is_in_the_app_reaches_the_site_file_with_no_price(tmp
     assert "that leg shows no price and the slip shows none" in across["how_chosen"]
 
 
+def test_a_request_day_drops_the_notes_about_slips_it_does_not_build():
+    from soccer import slate
+    notes = ["no 4-leg slip: not enough legs clear the rules at one book", "no 6-leg slip: not enough legs clear the rules at one book",
+             "Scorer leg: scorer leg at 24% is under the 70% floor: on its own slip.", "No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+             "official lineups could not be checked (timeout)", "no squad on file for one side: no slips"]
+    assert slate.request_notes(notes) == notes[4:]
+
+
 def test_cross_league_fit_recovers_a_league_gap():
     from soccer import cross_league as cl
     rng = np.random.default_rng(1)
