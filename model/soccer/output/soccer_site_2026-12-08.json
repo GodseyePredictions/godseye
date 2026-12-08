@@ -1,0 +1,558 @@
+{
+ "date": "2026-12-08",
+ "made_at": "2026-12-08T14:31:25+00:00",
+ "status": "test slips",
+ "early": true,
+ "sims": 20000,
+ "floor": 0.7,
+ "notes": [
+  "Test slips: the soccer engine has not been graded on a live slate yet. No stake is suggested.",
+  "Before the official XI is posted a slip is early: only likely starters are used, and a leg is void if the player does not start.",
+  "Player legs are DraftKings rungs and say so; bet365 player prices are not in any feed in use.",
+  "Not in the engine: the referee before kick-off (so no card legs), injury and team news, manager data, and a test against closing prices.",
+  "Expected goals are the engine's own, from shot positions.",
+  "Champions League: rated by the cross-league model (each club's own league rating joined by the league gap). Only games with both clubs in the five leagues are rated."
+ ],
+ "games": [
+  {
+   "id": "espn:401915286",
+   "league": "Champions League",
+   "label": "Aston Villa v Paris Saint-Germain",
+   "home": "Aston Villa",
+   "away": "Paris Saint-Germain",
+   "start_utc": "2026-12-08T20:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 27% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 1.57,
+    "away_goals": 1.56,
+    "home_win": 0.3719,
+    "draw": 0.2606,
+    "away_win": 0.3675
+   },
+   "moneyline": {
+    "side": "Aston Villa to win",
+    "p": 0.3719,
+    "price": 270.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Aston Villa or Paris Saint-Germain",
+    "p": 0.7393,
+    "price": -400.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Nicolas Jackson",
+     "team": "Aston Villa",
+     "start": 0.8453,
+     "score": 0.2737,
+     "score_or_assist": 0.3419,
+     "listed": true,
+     "price": 125.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Johan Manzambi",
+     "team": "Aston Villa",
+     "start": 0.8133,
+     "score": 0.1917,
+     "score_or_assist": 0.2583,
+     "listed": true,
+     "price": 310.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Pau Torres",
+     "team": "Aston Villa",
+     "start": 0.8739,
+     "score": 0.0709,
+     "score_or_assist": 0.1002,
+     "listed": true,
+     "price": 2500.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Warren Za\u00efre-Emery",
+     "team": "Paris Saint-Germain",
+     "start": 0.8127,
+     "score": 0.0683,
+     "score_or_assist": 0.1391,
+     "listed": false,
+     "price": null,
+     "book": null
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401915286:ucl_sgp",
+     "kind": "ucl_sgp",
+     "title": "3-leg same-game slip",
+     "chance": 0.0818,
+     "miss": 0.9182,
+     "book_price": 7.779,
+     "book": "DraftKings",
+     "lift": null,
+     "games": [
+      "Aston Villa v Paris Saint-Germain"
+     ],
+     "how_chosen": "Made on the owner's request: a same-game slip from shots on target, match result, double chance, score or assist, anytime scorer, total goals. One leg from each place (result, total goals, shots on target at the lowest rung the book lists for a player whose matchup is not weak, scorer) at DraftKings; the set the simulation gives the highest chance, its legs counted together from this match's simulations. The result leg is the moneyline when the favourite's win chance is 60% or more, otherwise its double chance. Legs are not held to the 70% leg floor. Rated by the cross-league model: each club's own league rating joined by the league gap. Score or assist is not listed by any book in the feed for these games, so no such leg is used. DraftKings lists no double chance for this game, so that place is empty. A scorer leg is void if he does not start.",
+     "relaxed": true,
+     "legs": [
+      {
+       "label": "Over 3.5 goals",
+       "market": "total_goals",
+       "team": null,
+       "game": "Aston Villa v Paris Saint-Germain",
+       "prob": 0.3792,
+       "price": 120.0,
+       "book": "DraftKings",
+       "matchup": null,
+       "why": [
+        "Expected goals: Aston Villa 1.55, Paris Saint-Germain 1.58, from the engine's own ratings.",
+        "Simulated chance: 37.9%.",
+        "Listed by DraftKings at +120."
+       ]
+      },
+      {
+       "label": "Johan Manzambi 1+ shots on target",
+       "market": "sot",
+       "team": "Aston Villa",
+       "game": "Aston Villa v Paris Saint-Germain",
+       "prob": 0.4744,
+       "price": -175.0,
+       "book": "DraftKings",
+       "matchup": "neutral",
+       "why": [
+        "Matchup neutral: Aston Villa are expected 13.4 shots at home against Paris Saint-Germain, 0% below their usual 13.5.",
+        "His share while on the pitch: 19% of the team's shots, so 0.77 shots on target over a full match.",
+        "Expected on the pitch for 78 minutes (chance to start 81%; void if he does not).",
+        "Simulated chance of 1+: 47.4%. Rung: the lowest rung the book lists, on the owner's request.",
+        "Listed by DraftKings at -175."
+       ]
+      },
+      {
+       "label": "Nicolas Jackson to score",
+       "market": "atg",
+       "team": "Aston Villa",
+       "game": "Aston Villa v Paris Saint-Germain",
+       "prob": 0.2737,
+       "price": 125.0,
+       "book": "DraftKings",
+       "matchup": "neutral",
+       "why": [
+        "His share of Aston Villa's chances gives 0.34 expected goals over a full match (Aston Villa expected 1.55).",
+        "Simulated chance to score: 27.4%.",
+        "Listed by DraftKings at +125."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401915285",
+   "league": "Champions League",
+   "label": "Barcelona v Manchester City",
+   "home": "Barcelona",
+   "away": "Manchester City",
+   "start_utc": "2026-12-08T20:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 38% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 2.25,
+    "away_goals": 1.36,
+    "home_win": 0.5703,
+    "draw": 0.2192,
+    "away_win": 0.2106
+   },
+   "moneyline": {
+    "side": "Barcelona to win",
+    "p": 0.5703,
+    "price": 105.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Barcelona or draw",
+    "p": 0.7894,
+    "price": -275.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Raphinha",
+     "team": "Barcelona",
+     "start": 0.8314,
+     "score": 0.3847,
+     "score_or_assist": 0.4884,
+     "listed": true,
+     "price": -116.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Gerard Mart\u00edn",
+     "team": "Barcelona",
+     "start": 0.8474,
+     "score": 0.0384,
+     "score_or_assist": 0.0742,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Erling Haaland",
+     "team": "Manchester City",
+     "start": 0.8429,
+     "score": 0.3065,
+     "score_or_assist": 0.3391,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "J\u00e9r\u00e9my Doku",
+     "team": "Manchester City",
+     "start": 0.8087,
+     "score": 0.1018,
+     "score_or_assist": 0.2241,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Elliot Anderson",
+     "team": "Manchester City",
+     "start": 0.8178,
+     "score": 0.0996,
+     "score_or_assist": 0.1789,
+     "listed": true,
+     "price": 750.0,
+     "book": "DraftKings"
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401915285:ucl_sgp",
+     "kind": "ucl_sgp",
+     "title": "2-leg same-game slip",
+     "chance": 0.3966,
+     "miss": 0.6035,
+     "book_price": 2.688,
+     "book": "bet365",
+     "lift": null,
+     "games": [
+      "Barcelona v Manchester City"
+     ],
+     "how_chosen": "Made on the owner's request: a same-game slip from shots on target, match result, double chance, score or assist, anytime scorer, total goals. One leg from each place (result, total goals, shots on target at the lowest rung the book lists for a player whose matchup is not weak, scorer) at bet365; the set the simulation gives the highest chance, its legs counted together from this match's simulations. The result leg is the moneyline when the favourite's win chance is 60% or more, otherwise its double chance. Legs are not held to the 70% leg floor. Rated by the cross-league model: each club's own league rating joined by the league gap. Score or assist is not listed by any book in the feed for these games, so no such leg is used. bet365 lists no shots on target, no anytime scorer for this game, so that place is empty.",
+     "relaxed": true,
+     "legs": [
+      {
+       "label": "Barcelona or draw",
+       "market": "dc",
+       "team": null,
+       "game": "Barcelona v Manchester City",
+       "prob": 0.7894,
+       "price": -275.0,
+       "book": "bet365",
+       "matchup": null,
+       "why": [
+        "Expected goals: Barcelona 2.24, Manchester City 1.36, from the engine's own ratings.",
+        "Simulated chance: 78.9%.",
+        "Listed by bet365 at -275."
+       ]
+      },
+      {
+       "label": "Under 3.5 goals",
+       "market": "total_goals",
+       "team": null,
+       "game": "Barcelona v Manchester City",
+       "prob": 0.5181,
+       "price": -103.0,
+       "book": "bet365",
+       "matchup": null,
+       "why": [
+        "Expected goals: Barcelona 2.24, Manchester City 1.36, from the engine's own ratings.",
+        "Simulated chance: 51.8%.",
+        "Listed by bet365 at -103."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  },
+  {
+   "id": "espn:401915371",
+   "league": "Champions League",
+   "label": "Manchester United v RB Leipzig",
+   "home": "Manchester United",
+   "away": "RB Leipzig",
+   "start_utc": "2026-12-08T20:00Z",
+   "early": true,
+   "lineups_ok": {
+    "home": false,
+    "away": false
+   },
+   "notes": [
+    "no 4-leg slip: not enough legs clear the rules at one book",
+    "no 6-leg slip: not enough legs clear the rules at one book",
+    "Scorer leg: scorer leg at 31% is under the 70% floor: on its own slip."
+   ],
+   "sim": {
+    "home_goals": 2.01,
+    "away_goals": 1.55,
+    "home_win": 0.478,
+    "draw": 0.2326,
+    "away_win": 0.2893
+   },
+   "moneyline": {
+    "side": "Manchester United to win",
+    "p": 0.478,
+    "price": 100.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "double_chance": {
+    "side": "Manchester United or RB Leipzig",
+    "p": 0.7673,
+    "price": -450.0,
+    "book": "bet365",
+    "pick": false,
+    "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
+   },
+   "scorer_reads": [
+    {
+     "player": "Bruno Fernandes",
+     "team": "Manchester United",
+     "start": 0.9191,
+     "score": 0.3053,
+     "score_or_assist": 0.4434,
+     "listed": true,
+     "price": 145.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Youri Tielemans",
+     "team": "Manchester United",
+     "start": 0.8315,
+     "score": 0.1078,
+     "score_or_assist": 0.2478,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Kobbie Mainoo",
+     "team": "Manchester United",
+     "start": 0.9145,
+     "score": 0.0717,
+     "score_or_assist": 0.1265,
+     "listed": true,
+     "price": 850.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "R\u00f4mulo",
+     "team": "RB Leipzig",
+     "start": 0.8515,
+     "score": 0.2494,
+     "score_or_assist": 0.29,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Ezechiel Banzuzi",
+     "team": "RB Leipzig",
+     "start": 0.8071,
+     "score": 0.1418,
+     "score_or_assist": 0.17,
+     "listed": true,
+     "price": 650.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Willi Orb\u00e1n",
+     "team": "RB Leipzig",
+     "start": 0.8625,
+     "score": 0.0953,
+     "score_or_assist": 0.1075,
+     "listed": false,
+     "price": null,
+     "book": null
+    }
+   ],
+   "tickets": [
+    {
+     "id": "espn:401915371:ucl_sgp",
+     "kind": "ucl_sgp",
+     "title": "2-leg same-game slip",
+     "chance": 0.3117,
+     "miss": 0.6883,
+     "book_price": 2.611,
+     "book": "DraftKings",
+     "lift": null,
+     "games": [
+      "Manchester United v RB Leipzig"
+     ],
+     "how_chosen": "Made on the owner's request: a same-game slip from shots on target, match result, double chance, score or assist, anytime scorer, total goals. One leg from each place (result, total goals, shots on target at the lowest rung the book lists for a player whose matchup is not weak, scorer) at DraftKings; the set the simulation gives the highest chance, its legs counted together from this match's simulations. The result leg is the moneyline when the favourite's win chance is 60% or more, otherwise its double chance. Legs are not held to the 70% leg floor. Rated by the cross-league model: each club's own league rating joined by the league gap. Score or assist is not listed by any book in the feed for these games, so no such leg is used. DraftKings lists no double chance for this game, so that place is empty. Left off to clear the 5% bar, or because the only candidates were the same player: goals.",
+     "relaxed": true,
+     "legs": [
+      {
+       "label": "Over 3.5 goals",
+       "market": "total_goals",
+       "team": null,
+       "game": "Manchester United v RB Leipzig",
+       "prob": 0.4685,
+       "price": -125.0,
+       "book": "DraftKings",
+       "matchup": null,
+       "why": [
+        "Expected goals: Manchester United 2.05, RB Leipzig 1.56, from the engine's own ratings.",
+        "Simulated chance: 46.9%.",
+        "Listed by DraftKings at -125."
+       ]
+      },
+      {
+       "label": "Bruno Fernandes 1+ shots on target",
+       "market": "sot",
+       "team": "Manchester United",
+       "game": "Manchester United v RB Leipzig",
+       "prob": 0.5869,
+       "price": -222.0,
+       "book": "DraftKings",
+       "matchup": "strong",
+       "why": [
+        "Matchup strong: Manchester United are expected 20.3 shots at home against RB Leipzig, 29% above their usual 15.8.",
+        "His share while on the pitch: 18% of the team's shots, so 1.07 shots on target over a full match.",
+        "Expected on the pitch for 77 minutes (chance to start 92%; void if he does not).",
+        "Simulated chance of 1+: 58.7%. Rung: the lowest rung the book lists, on the owner's request.",
+        "Listed by DraftKings at -222."
+       ]
+      }
+     ]
+    }
+   ],
+   "started": false,
+   "locked": false
+  }
+ ],
+ "multi": [],
+ "parlays": [
+  {
+   "id": "parlay:ucl_all",
+   "kind": "ucl_all",
+   "title": "All 3 rated games",
+   "chance": 0.4479,
+   "miss": 0.5521,
+   "book_price": 2.083,
+   "book": "bet365",
+   "lift": null,
+   "games": [
+    "Aston Villa v Paris Saint-Germain",
+    "Barcelona v Manchester City",
+    "Manchester United v RB Leipzig"
+   ],
+   "how_chosen": "Made on the owner's request: one leg from every rated game, each game's most likely leg among shots on target, match result, double chance, score or assist, anytime scorer, total goals at a line bet365 lists. Games are independent, so the chance is the games' chances multiplied. Legs are not held to the 70% leg floor. Score or assist is not listed by any book in the feed for these games, so no such leg is used. All games means all the games the engine rates. Not rated: Viking FK v Feyenoord Rotterdam: not rated, Viking FK and Feyenoord Rotterdam are not in the five leagues, so the engine has no rating or squad on file; Villarreal v Sabah FK: not rated, Sabah FK is not in the five leagues, so the engine has no rating or squad on file; AEK Athens v Galatasaray: not rated, AEK Athens and Galatasaray are not in the five leagues, so the engine has no rating or squad on file; AS Roma v Sporting CP: not rated, Sporting CP is not in the five leagues, so the engine has no rating or squad on file; Bayern Munich v Slavia Prague: not rated, Slavia Prague is not in the five leagues, so the engine has no rating or squad on file; Napoli v Club Brugge: not rated, Club Brugge is not in the five leagues, so the engine has no rating or squad on file.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Barcelona or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Barcelona v Manchester City",
+     "prob": 0.7894,
+     "price": -275.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Barcelona 2.24, Manchester City 1.36, from the engine's own ratings.",
+      "Simulated chance: 78.9%.",
+      "Listed by bet365 at -275."
+     ]
+    },
+    {
+     "label": "Manchester United or RB Leipzig",
+     "market": "dc",
+     "team": null,
+     "game": "Manchester United v RB Leipzig",
+     "prob": 0.7673,
+     "price": -450.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Manchester United 2.05, RB Leipzig 1.56, from the engine's own ratings.",
+      "Simulated chance: 76.7%.",
+      "Listed by bet365 at -450."
+     ]
+    },
+    {
+     "label": "Aston Villa or Paris Saint-Germain",
+     "market": "dc",
+     "team": null,
+     "game": "Aston Villa v Paris Saint-Germain",
+     "prob": 0.7393,
+     "price": -400.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Aston Villa 1.55, Paris Saint-Germain 1.58, from the engine's own ratings.",
+      "Simulated chance: 73.9%.",
+      "Listed by bet365 at -400."
+     ]
+    }
+   ],
+   "slot": 1,
+   "shape": "One leg from every rated game",
+   "relaxed": true
+  }
+ ],
+ "parlay_notes": [],
+ "competition": "Champions League",
+ "unrated": [
+  "Viking FK v Feyenoord Rotterdam: not rated, Viking FK and Feyenoord Rotterdam are not in the five leagues, so the engine has no rating or squad on file",
+  "Villarreal v Sabah FK: not rated, Sabah FK is not in the five leagues, so the engine has no rating or squad on file",
+  "AEK Athens v Galatasaray: not rated, AEK Athens and Galatasaray are not in the five leagues, so the engine has no rating or squad on file",
+  "AS Roma v Sporting CP: not rated, Sporting CP is not in the five leagues, so the engine has no rating or squad on file",
+  "Bayern Munich v Slavia Prague: not rated, Slavia Prague is not in the five leagues, so the engine has no rating or squad on file",
+  "Napoli v Club Brugge: not rated, Club Brugge is not in the five leagues, so the engine has no rating or squad on file"
+ ],
+ "cashed": [],
+ "skipped": [
+  "Aston Villa v Paris Saint-Germain: no 4-leg slip: not enough legs clear the rules at one book",
+  "Aston Villa v Paris Saint-Germain: no 6-leg slip: not enough legs clear the rules at one book",
+  "Barcelona v Manchester City: no 4-leg slip: not enough legs clear the rules at one book",
+  "Barcelona v Manchester City: no 6-leg slip: not enough legs clear the rules at one book",
+  "Manchester United v RB Leipzig: no 4-leg slip: not enough legs clear the rules at one book",
+  "Manchester United v RB Leipzig: no 6-leg slip: not enough legs clear the rules at one book"
+ ]
+}

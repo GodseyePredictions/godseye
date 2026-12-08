@@ -12,7 +12,7 @@ matches first (`slips.request_parlays.max_matches`), dropping the least likely u
 Nothing here reads a price to choose a leg. These slips are made on the owner's request: their legs are not held to
 the slate's leg floor, and each slip says so.
 """
-from itertools import product
+from itertools import combinations, product
 
 import numpy as np
 
@@ -171,4 +171,147 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
         weak = [l["label"] for l in p["legs"] if l.get("mark") == "weak"]
         if weak:
             p["how_chosen"] += f" Relaxed on request: {', '.join(weak)} {'is' if len(weak) == 1 else 'are'} marked a weak matchup, which the slate's own slips leave off."
+    return out, notes
+
+
+# ------------------------------------------------------------------ Champions League request (owner, 8 December 2026)
+EU_MARKETS = "shots on target, match result, double chance, score or assist, anytime scorer, total goals"
+
+
+def _weak(l: dict) -> bool:
+    return l.get("mark") == "weak"
+
+
+def _eu_groups(game: dict, book: str, bar: float, fill: bool = False) -> tuple[list[list[dict]], list[str]]:
+    """The four places of a game's slip at one book, and what is missing. Result: the moneyline of the simulation's
+    favourite when its win chance clears `bar`, otherwise its double chance. With `fill` (a game the request's own
+    rules give no slip), a book that lists no double chance for the favourite gives its moneyline under the bar."""
+    m = [l for l in game.get("match_legs", []) if l["book"] == book]
+    sim = game.get("sim") or {}
+    fav = "home" if sim.get("home_win", 0) >= sim.get("away_win", 0) else "away"
+    ml = [l for l in m if l["market"] == "ml" and l["side"] == fav]
+    if sim.get(f"{fav}_win", 0) >= bar:
+        res, what = ml, "moneyline"
+    else:
+        res, what = [l for l in m if l["market"] == "double_chance" and l["side"] == ("1X" if fav == "home" else "X2")], "double chance"
+        if fill and not res and ml:
+            res, what = ml, "moneyline"
+    tg = [l for l in m if l["market"] == "total_goals"]
+    sot = [l for l in game.get("sot_all", []) if l["book"] == book and l.get("market") == "sot" and not _weak(l)]
+    sc = [l for l in game.get("scorers_all", []) if l["book"] == book and not _weak(l)]
+    groups, missing = [], []
+    for g, name in ((res, what), (tg, "total goals"), (sot, "shots on target"), (sc, "anytime scorer")):
+        (groups if g else missing).append(g if g else name)
+    return groups, missing
+
+
+def _best(groups: list[list[dict]]) -> dict | None:
+    best = None
+    for combo in product(*groups):
+        legs = list(combo)
+        if len({l.get("player_id") for l in legs if l.get("player_id")}) < len([l for l in legs if l.get("player_id")]):
+            continue
+        c = joint(legs)
+        if best is None or c > best["chance"]:
+            best = {"chance": c, "legs": legs}
+    return best
+
+
+def europe(games: list[dict], cfg, unrated: list[str]) -> tuple[list[dict], list[str]]:
+    """Per rated game, one same-game slip; then one slip across the day's rated games. Returns (multi slips, notes);
+    each game's own slip is put on the game as `europe_tickets`."""
+    spec = cfg["slips"]["europe_request"]
+    books, names, bar = cfg["slips"]["book_priority"], cfg["slips"]["book_names"], cfg["slips"]["min_chance"]
+    ml_bar = spec["moneyline_min_prob"]
+    notes, out = [], []
+    soa = "Score or assist is not listed by any book in the feed for these games, so no such leg is used."
+    def search(g, fill):
+        """The game's slip at each book, and the one kept: most places that clear the bar, then the highest chance."""
+        tries = []
+        for b in books:
+            groups, missing = _eu_groups(g, b, ml_bar, fill)
+            if len(groups) < 2:
+                continue
+            best, dropped = None, []
+            for k in range(len(groups), 1, -1):              # every place first; drop places only when needed
+                for keep in combinations(range(len(groups)), k):
+                    b2 = _best([groups[i] for i in keep])
+                    if b2 and (best is None or (b2["chance"] >= bar, len(b2["legs"]), b2["chance"]) > (best["chance"] >= bar, len(best["legs"]), best["chance"])):
+                        best, dropped = b2, [groups[i][0]["market"] for i in range(len(groups)) if i not in keep]
+            if best:
+                tries.append((len(best["legs"]), best["chance"], b, best, missing, dropped))
+        return max(tries, key=lambda t: (t[1] >= bar, t[0], t[1])) if tries else None
+
+    for g in games:
+        g["europe_tickets"] = []
+        found, filled = search(g, False), False
+        if not found or found[1] < bar:                      # the fill step: only for a game the request's own rules give no slip
+            again = search(g, True)
+            if again and again[1] >= bar:
+                found, filled = again, True
+        if not found:
+            g["notes"].append("No same-game slip: no book lists two of the asked-for markets for this game.")
+            continue
+        n, ch, b, best, missing, dropped = found
+        if ch < bar:
+            g["notes"].append(f"No same-game slip: the likeliest set is at {ch:.1%}, under the {bar:.0%} bar.")
+            continue
+        legs = [l | {"match": g["label"], "lineup_confirmed": bool(g.get("lineups_confirmed"))} for l in best["legs"]]
+        why = (f"Made on the owner's request: a same-game slip from {EU_MARKETS}. One leg from each place (result, total goals, shots on target at the lowest rung the "
+               f"book lists for a player whose matchup is not weak, scorer) at {names.get(b, b)}; the set the simulation gives the highest chance, its legs counted together from this match's "
+               f"simulations. The result leg is the moneyline when the favourite's win chance is {spec['moneyline_min_prob']:.0%} or more, "
+               f"otherwise its double chance. Legs are not held to the {cfg['props']['floor']['default']:.0%} leg floor. Rated by the "
+               f"cross-league model: each club's own league rating joined by the league gap. {soa}")
+        if filled:
+            under = next(l for l in legs if l["market"] == "ml")
+            why += (f" Filled so that this game has a slip: the request's own rules build none, and {names.get(b, b)} lists no double chance "
+                    f"for this game, so the result leg is the favourite's moneyline at {under['p']:.0%}, under that {ml_bar:.0%} bar.")
+        if missing:
+            why += f" {names.get(b, b)} lists no {', no '.join(missing)} for this game, so that place is empty."
+        if dropped:
+            why += f" Left off to clear the {bar:.0%} bar, or because the only candidates were the same player: {', '.join(dropped)}."
+        if any(l["market"] == "goals" for l in legs):
+            why += " A scorer leg is void if he does not start."
+        g["europe_tickets"].append({"kind": "ucl_sgp", "title": f"{len(legs)}-leg same-game slip", "size": len(legs), "chance": ch, "book": b,
+                                    "price_decimal": tickets.product_decimal(legs), "games": [g["label"]], "legs": legs, "how_chosen": why, "relaxed": True,
+                                    **({"filled": True} if filled else {})})
+    # across the day's rated games: each game's most likely leg among the six markets, at one book
+    per_book = {}
+    for b in books:
+        rows = []
+        for g in games:
+            cand = [l for l in g.get("match_legs", []) if l["book"] == b and l["market"] in ("ml", "double_chance", "total_goals")]
+            cand += [l for l in g.get("sot_all", []) if l["book"] == b and l.get("market") == "sot" and not _weak(l)]
+            cand += [l for l in g.get("scorers_all", []) if l["book"] == b and not _weak(l)]
+            if cand:
+                top = max(cand, key=lambda l: l["p"])
+                rows.append(top | {"match": g["label"], "lineup_confirmed": bool(g.get("lineups_confirmed"))})
+        per_book[b] = sorted(rows, key=lambda l: -l["p"])
+    b = max(per_book, key=lambda k: (len(per_book[k]), float(np.prod([l["p"] for l in per_book[k]])) if per_book[k] else 0))
+    rows = per_book[b]
+    off = [g["label"] for g in games if g["label"] not in {l["match"] for l in rows}]
+    tail = (" All games means all the games the engine rates." + (f" Not rated: {'; '.join(unrated)}." if unrated else "")
+            + (f" No listed leg at {names.get(b, b)}: {', '.join(off)}." if off else ""))
+    base = (f"Made on the owner's request: one leg from every rated game, each game's most likely leg among {EU_MARKETS} "
+            f"at a line {names.get(b, b)} lists. Games are independent, so the chance is the games' chances multiplied. "
+            f"Legs are not held to the {cfg['props']['floor']['default']:.0%} leg floor. {soa}")
+    if len(rows) < 2:
+        notes.append(f"Slip across all games: not issued, only {len(rows)} rated game{'s' if len(rows) != 1 else ''} with a listed leg." + tail)
+        return out, notes
+    ch = float(np.prod([l["p"] for l in rows]))
+    mk = lambda legs, kind, title, how, extra=None: {"slot": len(out) + 1, "kind": kind, "shape": "One leg from every rated game", "title": title, "book": b,
+                                                       "chance": float(np.prod([l["p"] for l in legs])), "price_decimal": tickets.product_decimal(legs), "legs": legs,
+                                                       "matches": [l["match"] for l in legs], "relaxed": True, "how_chosen": how, **(extra or {})}
+    if ch >= bar:
+        out.append(mk(rows, "ucl_all", f"All {len(rows)} rated games", base + tail))
+    else:
+        out.append(mk(rows, "ucl_all", f"All {len(rows)} rated games (longshot)", base + f" Under {bar:.0%}: the day's one labelled longshot." + tail, {"longshot": True}))
+        part = list(rows)
+        while len(part) > 2 and float(np.prod([l["p"] for l in part])) < bar:
+            part.pop()
+        if float(np.prod([l["p"] for l in part])) >= bar:
+            left = [l["match"] for l in rows if l not in part]
+            out.append(mk(part, "ucl_most", f"{len(part)} of the rated games", base + f" The most games that still clear {bar:.0%}, least likely dropped first; left off: {', '.join(left)}." + tail))
+        else:
+            notes.append(f"No set of two or more rated games clears {bar:.0%}.")
     return out, notes
