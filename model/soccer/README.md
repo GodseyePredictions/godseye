@@ -268,7 +268,11 @@ Slips are ranked by simulated chance alone. Every leg carries its breakdown from
 
 **Prices** (`ingest/espn_odds.py`): bet365's match result, double chance and goal line, and DraftKings' match result,
 total and prop ladders, both through ESPN at no cost. bet365 props still need the hand-entered sheet; none is entered,
-so every prop leg below is a DraftKings rung and says so.
+so every prop leg below is a DraftKings rung and says so. Since 8 December 2026 the reader also takes DraftKings'
+double chance (rows read by their club tag, kept only when they agree with DraftKings' own three-way prices) and its
+both teams to score (two unlabelled rows, yes first; a side is given only when the match's half-time rows confirm
+that order, otherwise the market is stored as listed with no side), and every DraftKings price is its American price
+as the feed gives it, not the feed's two-place decimal converted.
 
 **First slate, 2 December 2026 (10 matches, all provisional: no XI is confirmed until about an hour before kick-off).**
 Made 2026-12-01 20:18 UTC; full detail in `output/soccer_slate.json`.
@@ -286,7 +290,8 @@ Made 2026-12-01 20:18 UTC; full detail in `output/soccer_slate.json`.
   rules pick legs by chance alone, as they must; the owner should see that floor rungs at these prices do not pay for
   the risk.
 
-Not done in Phase 6: the corner, BTTS and card legs (no listed price whose side can be read, or no referee); an 8-leg
+Not done in Phase 6: the corner, BTTS and card legs (no listed price whose side can be read, or no referee; BTTS went
+on the Champions League request slips on 8 December, labelled untested, see `BUILD_PLAN.md`); an 8-leg
 slip; grading (Phase 7); anything on the site (Phase 8).
 
 ## Gaps

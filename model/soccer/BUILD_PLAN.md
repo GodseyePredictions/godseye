@@ -57,6 +57,21 @@ chose "Build for the 7 games": only games with both clubs in the five leagues ar
   result place takes the favourite's moneyline under the 60% bar. The slip says so and carries `filled`. A game the
   rules above build a slip for is never touched, and a weak-marked player still fills no place.
 - All legs may be under the 70% floor; every slip says it was made on request and carries `relaxed`. Test slips.
+- **Both teams to score (owner, 8 December 2026: "Consider Both Teams to Score").** One more place on each rated
+  game's slip (yes or no, whichever the simulation counts highest with the other legs: `slate.btts_legs`) and one more
+  candidate on the slip across the rated games. On these request slips only; `match_markets_on_slips` is unchanged.
+  - Untested, and each slip that carries it says so: the market's calls did not pass the Phase 3 check
+    (`output/backtest_report.json`, `by_market`), and the cross-league check covers the match result only.
+  - Price: DraftKings lists it and the feed gives its two rows with no label, yes first. A match's rows are read in
+    that order only when its first-half and second-half rows confirm it (in one half, yes can only be the longer
+    price); otherwise the market is stored with no side, the leg reads "price in app" and the slip shows no price
+    (`sources.espn_btts_by_order`, `ingest/espn_odds.py` `parse_match_props`). The master session's reading, until the
+    owner says otherwise. The feed has no bet365 price for it; the bet365 sheet takes one.
+- **DraftKings double chance and listed prices (master session, 8 December).** For every slate from now on:
+  - The feed's DraftKings double chance rows are read by their club tag (home club: home or draw; away club: draw or
+    away; no club: home or away), and kept only when they agree with DraftKings' own three-way prices for the match.
+  - A DraftKings price is its American price as the feed gives it. The feed's decimal is cut to two places (-235 reads
+    1.42, which converts back to -238), and the reader used to convert that.
 
 ## Owner request (4 December 2026, relayed by the master session)
 
@@ -74,9 +89,10 @@ chance combo with match goals. Slip 4 hybrid between metrics."
 - A slip goes down to one match (a same-game slip) before anything else, and says so with the two-match chance.
 - Slip 1: only when not even one match clears 5% are its three parts (scorer, result, total) spread over two or three
   matches, and the slip says so. This is the engine's reading, not yet confirmed by the owner.
-- Slip 3 needs double chance and a total at one book. The feed has double chance from bet365 only, and bet365's goal
-  lines are mostly whole or quarter lines, which the engine does not rate as a single hit. Where that is so, the slip
-  is not issued and the note says why.
+- Slip 3 needs double chance and a total at one book. bet365's goal lines in the feed are mostly whole or quarter
+  lines, which the engine does not rate as a single hit. Until 8 December the feed's double chance was read from
+  bet365 only, so the slip was not issued and its note said why; DraftKings' double chance is read since then (see
+  the Champions League request above), which lets the slip be built at DraftKings.
 - Slip 4 is one match-market leg and one player leg (shots, shots on target, or a scorer) from each match.
 
 ## [x] Phase 1: data foundation (built 1 December 2026)
