@@ -17,6 +17,7 @@ Writes output/soccer_slate.json (everything) and output/soccer_site.json (the si
 Soccer slips are test slips until validated, as NHL: no stake is suggested.
 """
 import json
+import re
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -753,6 +754,15 @@ def run(con, cfg, day: str | None = None, europe: bool = False) -> dict:
     return write(out, games, cfg["slips"]["min_chance"])
 
 
+STANDING_NOTE = re.compile(r"no \d+-leg slip:|Scorer leg:|No scorer slip:")
+
+
+def request_notes(notes: list[str]) -> list[str]:
+    """A match's notes without the ones about the slate's own slips (the 4-leg, the 6-leg, the scorer slip): a day
+    built on request issues none of those, so a note about one would describe a slip that is not there."""
+    return [n for n in notes if not STANDING_NOTE.match(n)]
+
+
 def run_europe(con, cfg, day: str, now: str, models: dict) -> dict:
     """The owner's Champions League request (8 December 2026): one same-game slip per rated match and one slip across
     the day's rated matches. No other slip is built for these matches."""
@@ -768,6 +778,7 @@ def run_europe(con, cfg, day: str, now: str, models: dict) -> dict:
         for r in fx.to_dict("records"):
             g = build_match(con, cfg, prep, models, r)
             g["tickets"] = []
+            g["notes"] = request_notes(g["notes"])
             games.append(g)
     out["request_parlays"], out["request_notes"] = request_parlays.europe(games, cfg, unrated)
     for p in out["request_parlays"]:
