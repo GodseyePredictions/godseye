@@ -264,6 +264,9 @@ def test_both_teams_to_score_takes_a_side_only_when_the_half_time_rows_confirm_t
     for h1, h2 in ((("-320", "+225"), ("+150", "-200")), (None, ("+150", "-200")), (("+225", "-320"), ("-110", "-110"))):
         rows, notes = espn_odds.parse_match_props(_board([], ("-235", "+180"), h1, h2), FX, "t", DK_ML)
         assert [(r["side"], r["price"]) for r in rows] == [("first", -235.0), ("second", 180.0)] and "stored without a side" in notes[0]
+    # both scoring in one half means both score in the match: a first row less likely than a half's yes cannot be the full-time yes
+    rows, notes = espn_odds.parse_match_props(_board([], ("+180", "-235")), FX, "t", DK_ML)
+    assert [(r["side"], r["price"]) for r in rows] == [("first", 180.0), ("second", -235.0)] and "stored without a side" in notes[0]
     rows, notes = espn_odds.parse_match_props(_board([], ("-235", "+180")), FX, "t", DK_ML, btts_by_order=False)      # the setting off: never a side
     assert [r["side"] for r in rows] == ["first", "second"]
     rows, notes = espn_odds.parse_match_props(_board([], ("-235", "+180", "+500")), FX, "t", DK_ML)

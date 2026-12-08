@@ -18,8 +18,9 @@ Two markets come as rows that carry no label, and each is read only where the fe
 - Double chance: "home or draw" is tagged with the home club, "draw or away" with the away club, "home or away" with
   neither. The reading must agree with DraftKings' own three-way prices for the match, or no row is kept.
 - Both teams to score: two untagged rows, "yes" first. That order is checked on the match's first-half and
-  second-half rows, where "yes" can only be the longer price. When the check fails the market is still stored as
-  listed (sides `first` and `second`) and no price is tied to a side.
+  second-half rows, where "yes" can only be the longer price; and the full-time "yes" must be likelier than each
+  half's "yes", because both teams scoring in one half means both score in the match. When a check fails the market
+  is still stored as listed (sides `first` and `second`) and no price is tied to a side.
 
 Not read: corners and team goals. ESPN lists the over and the under as two rows that both say "over", and nothing
 in the feed says which is which, so a price cannot be tied to its side.
@@ -205,6 +206,8 @@ def parse_match_props(items: list[dict], fx: dict, known_at: str, main: list[dic
     if len(bt) == 2 and None not in bt:
         halves = [[price(it) for it in by.get(h, [])] for h in BTTS_HALVES]
         yes_first = all(len(h) == 2 and None not in h and implied(h[1]) - implied(h[0]) > TIE for h in halves)
+        # both teams scoring in one half means both score in the match: the full-time yes is likelier than each half's yes
+        yes_first = yes_first and all(implied(bt[0]) > implied(h[0]) for h in halves)
         if btts_by_order and yes_first:
             add("btts", "yes", bt[0]), add("btts", "no", bt[1])
         else:

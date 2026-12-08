@@ -64,7 +64,8 @@ chose "Build for the 7 games": only games with both clubs in the five leagues ar
     (`output/backtest_report.json`, `by_market`), and the cross-league check covers the match result only.
   - Price: DraftKings lists it and the feed gives its two rows with no label, yes first. A match's rows are read in
     that order only when its first-half and second-half rows confirm it (in one half, yes can only be the longer
-    price); otherwise the market is stored with no side, the leg reads "price in app" and the slip shows no price
+    price) and the full-time yes comes out likelier than each half's yes (both scoring in one half means both score
+    in the match); otherwise the market is stored with no side, the leg reads "price in app" and the slip shows no price
     (`sources.espn_btts_by_order`, `ingest/espn_odds.py` `parse_match_props`). The master session's reading, until the
     owner says otherwise. The feed has no bet365 price for it; the bet365 sheet takes one.
 - **DraftKings double chance and listed prices (master session, 8 December).** For every slate from now on:
