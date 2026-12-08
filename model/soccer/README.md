@@ -271,7 +271,8 @@ total and prop ladders, both through ESPN at no cost. bet365 props still need th
 so every prop leg below is a DraftKings rung and says so. Since 8 December 2026 the reader also takes DraftKings'
 double chance (rows read by their club tag, kept only when they agree with DraftKings' own three-way prices) and its
 both teams to score (two unlabelled rows, yes first; a side is given only when the match's half-time rows confirm
-that order, otherwise the market is stored as listed with no side), and every DraftKings price is its American price
+that order and the full-time yes is likelier than each half's yes, otherwise the market is stored as listed with no
+side), and every DraftKings price is its American price
 as the feed gives it, not the feed's two-place decimal converted.
 
 **First slate, 2 December 2026 (10 matches, all provisional: no XI is confirmed until about an hour before kick-off).**
