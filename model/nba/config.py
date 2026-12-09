@@ -204,6 +204,7 @@ CONFIG = {
     "matchup_groups": ["opp_position", "opp_shot_profile", "rim_protection"],
     "matchup_strong": 1.03,              # the opponent and the game pace move his projection up at least 3%: strong (owner, 28 November)
     "matchup_weak": 0.97,                # ... down at least 3%: weak, kept off every slip
+    "site_keep_started": True,           # a re-run keeps a started game of the same slate date in nba_site.json as issued, marked locked
     "matchup_pace": True,                # the game's projected pace against his own team's season pace counts in the mark
     # Big-slip guards (owner, 28 November, after 0 of 11 six-legs cashed on 27 November):
     "big_slip_size": 6,                  # these apply to slips of this many legs or more (the 6-leg and the price-band slips)
