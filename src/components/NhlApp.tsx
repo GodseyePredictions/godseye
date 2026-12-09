@@ -7,6 +7,8 @@ import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
 import { splitView, tierSlips } from "@/lib/gameTabs";
 import { AlgoPicks, LineParlays } from "@/components/AlgoPicks";
 import { CASHED_WAGER_RANGE, cashedReturn, cashedWager, dollars } from "@/lib/cashed";
+import { hasStarted } from "@/lib/started";
+import { useOpened } from "@/components/useOpened";
 import raw from "../../model/nhl/output/nhl_site.json";
 
 /* The NHL side of the console. It mirrors the NBA console's layout and reads the latest slate written by
@@ -80,6 +82,10 @@ const dropTime = (iso: string) =>
   new Date(iso).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
 const builtAt = (iso: string) =>
   new Date(iso).toLocaleString("en-CA", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
+/** A game has started when its puck drop has passed on the reader's clock. The engine keeps a started game's slips as
+    issued, so they stay on the page; a slip across games locks at its first start. */
+const startedAt = (g: { started?: boolean; locked?: boolean; start_utc: string }, now: number) => hasStarted(g, g.start_utc, now);
+const STARTED_NOTE = "Started: slips shown as issued";
 
 function Icon({ d }: { d: string }) {
   return (
@@ -98,6 +104,7 @@ function legSub(l: Leg) {
 }
 
 function TicketSlip({ t, g }: { t: Ticket; g: Game }) {
+  const off = startedAt(g, useOpened());
   const why = {
     intel: [
       `${g.away} ${g.sim.away_goals.toFixed(2)}, ${g.home} ${g.sim.home_goals.toFixed(2)} on average over ${slate.sims.toLocaleString()} simulated games`,
@@ -111,7 +118,7 @@ function TicketSlip({ t, g }: { t: Ticket; g: Game }) {
   return (
     <Slip
       title={t.title}
-      meta={`${g.label} · ${dropTime(g.start_utc)}`}
+      meta={`${g.label} · ${dropTime(g.start_utc)}${off ? " · started" : ""}`}
       legs={t.legs.map((l) => ({
         text: l.label,
         sub: legSub(l),
@@ -146,6 +153,7 @@ function TicketSlip({ t, g }: { t: Ticket; g: Game }) {
 }
 
 function GameHead({ g }: { g: Game }) {
+  const off = startedAt(g, useOpened());
   return (
     <>
       <div className="section-head">
@@ -170,6 +178,7 @@ function GameHead({ g }: { g: Game }) {
             {t} goalie: {g.goalies[t]?.name ?? "not listed"} ({g.goalies[t]?.status.toLowerCase()})
           </span>
         ))}
+        {off && <span className="pill">{STARTED_NOTE}</span>}
       </div>
     </>
   );
@@ -179,6 +188,9 @@ function GameHead({ g }: { g: Game }) {
    4-leg comes first, then the 6-leg and 8-leg, then the game-line pick and the scorer slip. */
 const tiersOf = (g: Game) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4"], ["sgp6", "sgp8"], ["ml", "closer", "atg"]);
 const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
+/** One tab a game. A game that has started says so where its puck drop was. */
+const gameTabs = (now: number): GameTab[] =>
+  slate.games.map((g) => ({ id: g.id, label: g.label, sub: `${startedAt(g, now) ? "started" : dropTime(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
 
 function SlipSet({ title, sub, tickets, g }: { title: string; sub?: string; tickets: Ticket[]; g: Game }) {
   if (!tickets.length) return null;
@@ -251,7 +263,7 @@ function CoreCard() {
 function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
   const base = `${prefix}sgp`;
   const open = slate.games.find((g) => g.id === game) ?? null;
-  const tabs: GameTab[] = slate.games.map((g) => ({ id: g.id, label: g.label, sub: `${dropTime(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
+  const tabs = gameTabs(useOpened());
   const nCore = slate.games.filter((g) => tiersOf(g).core).length;
   return (
     <>
@@ -355,6 +367,7 @@ function GameLinesPick() {
 
 /** Moneylines (owner, 1 December): the picks that clear the bar as slips, then every game's read on one board. */
 function MoneylineTab() {
+  const now = useOpened();
   const picks = slate.games.flatMap((g) => g.tickets.filter((t) => t.kind === "ml").map((t) => ({ g, t })));
   const rows = slate.games.filter((g) => g.moneyline);
   return (
@@ -413,7 +426,7 @@ function MoneylineTab() {
                     <td>
                       <b>{g.label}</b>
                     </td>
-                    <td>{dropTime(g.start_utc)}</td>
+                    <td>{dropTime(g.start_utc)}{startedAt(g, now) ? " · started" : ""}</td>
                     <td>{m.side}</td>
                     <td className="num">{pct(m.p, 1)}</td>
                     <td className="num">{m.price == null ? "not listed" : `${bookName(m.book)} ${american(m.price)}`}</td>
@@ -454,11 +467,12 @@ function sameGame(legs: Leg[], oneGame: boolean): boolean {
 }
 
 function MultiSlip({ t }: { t: Multi }) {
+  const off = startedAt(t, useOpened());
   return (
     <Slip
       note={[t.note, sameGame(t.legs, false) ? SAME_GAME_PRICE : ""].filter(Boolean).join(" ") || undefined}
       title={t.title}
-      meta={`${t.games.length} ${t.games.length === 1 ? "game" : "games"} · ${dropTime(t.start_utc)}`}
+      meta={`${t.games.length} ${t.games.length === 1 ? "game" : "games"} · ${dropTime(t.start_utc)}${off ? " · locked" : ""}`}
       legs={t.legs.map((l) => ({
         text: l.label,
         sub: `${l.game ?? ""} · ${legSub(l)}`,
@@ -794,7 +808,7 @@ function PricesUnavailable() {
 }
 
 function HomeTab({ prefix }: { prefix: string }) {
-  const tabs: GameTab[] = slate.games.map((g) => ({ id: g.id, label: g.label, sub: `${dropTime(g.start_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no slip"}` }));
+  const tabs = gameTabs(useOpened());
   return (
     <>
       <AlgoPicks sport="NHL" base={`${prefix}sgp`} tabs={tabs} />
@@ -805,6 +819,7 @@ function HomeTab({ prefix }: { prefix: string }) {
 }
 
 function SlateHome({ prefix }: { prefix: string }) {
+  const now = useOpened();
   const tickets = slate.games.reduce((n, g) => n + g.tickets.length, 0);
   return (
     <section className="panel">
@@ -830,7 +845,7 @@ function SlateHome({ prefix }: { prefix: string }) {
         {slate.games.map((g) => (
           <a className="nba-card" href={`#${prefix}sgp.${g.id}`} key={g.id}>
             <h3>{g.label}</h3>
-            <span className="sub">Puck drop {dropTime(g.start_utc)}</span>
+            <span className="sub">Puck drop {dropTime(g.start_utc)}{startedAt(g, now) ? " · started" : ""}</span>
             <span>
               <span className="pill gold">
                 {g.sim.home_win >= 0.5 ? g.home : g.away} {pct(Math.max(g.sim.home_win, 1 - g.sim.home_win))}

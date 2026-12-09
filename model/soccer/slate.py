@@ -489,7 +489,15 @@ def keep_issued(site: dict, path) -> dict:
     if was:                                                            # a lock in a match that has kicked off stays on the board as issued
         board = site.get("locks") or {k: v for k, v in prev["locks"].items() if k != "legs"} | {"legs": []}
         site["locks"] = board | {"legs": sorted(was + board["legs"], key=lambda l: -l["prob"])}
+    if "unrated" in site:                                              # an unrated match that has kicked off is still named, with its reason
+        named = {unrated_match(u) for u in site["unrated"]} | {g["label"] for g in site["games"]}
+        site["unrated"] = [u for u in prev.get("unrated", []) if unrated_match(u) not in named] + site["unrated"]
     return site
+
+
+def unrated_match(note: str) -> str:
+    """The match an unrated note names: the note reads "Home v Away: not rated, ..."."""
+    return note.split(": not rated")[0]
 
 
 def owner_parlays(games: list[dict], cfg) -> list[dict]:

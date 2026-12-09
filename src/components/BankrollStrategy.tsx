@@ -159,13 +159,16 @@ function Head({ title, sub }: { title: string; sub?: string }) {
 /**
  * `bets`: the tracked bets, when the page already holds them (the NFL console). Left out, they are read from storage.
  * `picks`: the algorithm's slips for a page with no bet slip (NBA). Given, a "size a pick" box replaces the bet-slip box.
+ * `noPicks`: what that box says when the list is empty, where the page knows why (every game has started).
  */
 export function BankrollStrategy({
   bets: given,
   picks,
+  noPicks,
 }: {
   bets?: Bet[];
   picks?: Pick[];
+  noPicks?: string;
 }) {
   const stored = useSyncExternalStore(
     subscribeBets,
@@ -441,7 +444,7 @@ export function BankrollStrategy({
                 sub="Choose one of tonight's algorithm picks and type the price your book is offering for it."
               />
               {!pick && (
-                <p className="empty">No picks are posted for tonight yet.</p>
+                <p className="empty">{noPicks ?? "No picks are posted for tonight yet."}</p>
               )}
               {pick && pickSizing && (
                 <>

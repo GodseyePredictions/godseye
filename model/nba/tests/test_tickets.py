@@ -510,3 +510,25 @@ def test_a_strong_matchup_steps_up_any_number_of_rungs_and_with_a_minimum_both_r
     lad = CONFIG["sgp_fill_ladder"]
     first_weak = next(i for i, s in enumerate(lad) if s.get("weak_min_prob") is not None)
     assert all(s.get("weak_min_prob") is None for s in lad[:first_weak]) and min(s["floor"] for s in lad[:first_weak]) <= 0.65
+
+
+def test_started_game_is_kept_as_issued_on_a_rerun():
+    """A re-run rates only games still to start; a started game of the same slate date stays in the site file as issued."""
+    from nba import run_slate
+    slip = {"id": "t1", "type": "props_4", "joint": 0.55, "legs": [{"label": "A 10+ Points", "p": 0.86, "price": -500.0}]}
+    prev = {"run_at": "2026-12-08T22:18:04+00:00", "games": [
+        {"id": "g1", "tip_utc": "2026-12-09T00:00:00+00:00", "card": {"date": "2026-12-08"}, "tickets": [slip]},
+        {"id": "g2", "tip_utc": "2026-12-09T02:30:00+00:00", "card": {"date": "2026-12-08"}, "tickets": []},
+        {"id": "g0", "tip_utc": "2026-12-08T00:00:00+00:00", "card": {"date": "2026-12-07"}, "tickets": [slip]}]}
+    new = [{"id": "g2", "tip_utc": "2026-12-09T02:30:00+00:00", "card": {"date": "2026-12-08"}, "tickets": []}]
+    kept = run_slate.kept_games(prev, new, "2026-12-09T01:03:53+00:00", CONFIG)
+    assert [g["id"] for g in kept] == ["g1"]                         # the started game of tonight; not yesterday's, not the re-run one
+    g = kept[0]
+    assert g["tickets"] == [slip]                                    # copied, not re-rated
+    assert g["started"] and g["locked"] and g["kept"] and g["kept_from"] == prev["run_at"]
+    again = run_slate.kept_games({"run_at": "2026-12-09T01:03:53+00:00", "games": kept + new}, new, "2026-12-09T02:00:00+00:00", CONFIG)
+    assert again[0]["kept_from"] == prev["run_at"]                   # a later re-run keeps the run it was issued in
+    assert run_slate.kept_games(prev, new, "2026-12-08T23:00:00+00:00", CONFIG) == []          # before its tip nothing is kept
+    assert run_slate.kept_games(prev, [], "2026-12-09T01:03:53+00:00", CONFIG) == []           # no open game: the file is not rewritten
+    assert run_slate.kept_games(None, new, "2026-12-09T01:03:53+00:00", CONFIG) == []
+    assert run_slate.kept_games(prev, new, "2026-12-09T01:03:53+00:00", {**CONFIG, "site_keep_started": False}) == []

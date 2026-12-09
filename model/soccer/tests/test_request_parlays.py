@@ -328,21 +328,22 @@ def test_algo_locks_reach_the_site_file_and_stay_as_issued_after_kick_off(tmp_pa
     from soccer import slate
     monkeypatch.setattr(slate, "OUT", tmp_path)
 
-    def day(labels, made_at):
+    def day(labels, made_at, unrated=()):
         games = []
         for i, (label, start) in enumerate(labels):
             g = game(label)
             games.append(g | {"sim": {"home_win": 0.65, "away_win": 0.15}, "sot_all": g.pop("pool"), "notes": [], "btts_legs": both(0.6), "match_id": f"espn:{label[0]}",
                               "league": "ucl", "home": label[0], "away": label[-1], "start_utc": start, "skipped": [], "status": "provisional", "pool": []})
         out = {"date": "2099-01-01", "made_at": made_at, "status": "test slips", "games": [], "multi": [], "sims": N, "floor": 0.7, "book_names": CFG["slips"]["book_names"],
-               "league_names": {"ucl": "Champions League"}, "competition": "Champions League", "build_notes": [], "unrated": []}
+               "league_names": {"ucl": "Champions League"}, "competition": "Champions League", "build_notes": [], "unrated": list(unrated)}
         out["request_parlays"], out["request_notes"], out["locks"] = slate.europe_request(games, ECFG, [])
         for g in games:
             g["tickets"] = g.pop("europe_tickets")
         slate.write(out, games, 0.05)
         return json.loads((tmp_path / "soccer_site_2099-01-01.json").read_text())
 
-    first = day([("A v B", "2099-01-01T17:45Z"), ("C v D", "2099-01-01T20:00Z")], "2098-12-31T10:00:00+00:00")
+    early_one, late_one = "E v F: not rated, F is not in the five leagues", "G v H: not rated, G and H are not in the five leagues"
+    first = day([("A v B", "2099-01-01T17:45Z"), ("C v D", "2099-01-01T20:00Z")], "2098-12-31T10:00:00+00:00", [early_one, late_one])
     assert [p["kind"] for p in first["parlays"]] == ["ucl_all", "ucl_locks", "ucl_btts"] and [p["slot"] for p in first["parlays"]] == [1, 2, 3]
     assert [p["relaxed"] for p in first["parlays"]] == [True, False, True]
     locks = first["locks"]
@@ -355,7 +356,11 @@ def test_algo_locks_reach_the_site_file_and_stay_as_issued_after_kick_off(tmp_pa
     lock = first["parlays"][1]
     assert lock["title"] == "Algo Locks parlay" and lock["book"] == "bet365" and abs(lock["chance"] - 0.81) < 1e-4 and len(lock["legs"]) == 2
     # the second run of the day, after A v B has kicked off: only C v D is rebuilt, and A v B's locks stay on the board as issued
-    later = day([("C v D", "2099-01-01T20:00Z")], "2099-01-01T18:50:00+00:00")
+    later = day([("C v D", "2099-01-01T20:00Z")], "2099-01-01T18:50:00+00:00", [late_one])     # the feed now gives only the matches still to start
+    was, now = (next(g for g in d["games"] if g["label"] == "A v B") for d in (first, later))
+    assert now["started"] and now["locked"] and now["tickets"] == was["tickets"] and now["tickets"][0]["kind"] == "ucl_sgp"      # its same-game slip stays, as issued
+    assert not next(g for g in later["games"] if g["label"] == "C v D")["started"]
+    assert later["unrated"] == [early_one, late_one]            # an unrated match that has kicked off is still named, once, ahead of the later ones
     kept = [l for l in later["locks"]["legs"] if l["game"] == "A v B"]
     assert len(kept) == 3 and all(l["locked"] is True for l in kept)
     assert len([l for l in later["locks"]["legs"] if l["game"] == "C v D"]) == 3 and not any(l.get("locked") for l in later["locks"]["legs"] if l["game"] == "C v D")

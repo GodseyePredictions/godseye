@@ -11,6 +11,7 @@ import { CASHED_WAGER_RANGE, cashedReturn, cashedWager } from "@/lib/cashed";
 import { nbaPicks } from "@/lib/advisor/picks";
 import { nbaWhy, nhlTopSlips } from "@/lib/lock-intel";
 import { picksOfTheDay } from "@/lib/picks-of-day";
+import { flaggedStarted } from "@/lib/started";
 import { ADVISOR_LIMITS } from "@/lib/advisor/subscription";
 
 /* The shape of model/output/locks.json (scripts/build-locks.py). Written out here so the page still builds
@@ -61,9 +62,10 @@ const NBA_BANDS: [string, string][] = [
 ];
 const NBA_MULTI_TITLE: Record<string, string> = { value_locks: "Locks parlay", lotto: "Lotto ticket" };
 function nbaBoardOf(site: unknown) {
-  const S = site as { games: { home: string; away: string; preview?: boolean; tickets: NbaSiteTicket[] }[]; multi?: NbaSiteMulti[] };
+  const S = site as { games: { home: string; away: string; preview?: boolean; started?: boolean; locked?: boolean; tickets: NbaSiteTicket[] }[]; multi?: NbaSiteMulti[] };
+  // a game the engine kept after its tip is shown on its own NBA tab as issued; the board here is for slips still to place
   const games = S.games
-    .filter((g) => !g.preview)
+    .filter((g) => !g.preview && !flaggedStarted(g))
     .map((g) => {
       const fours = g.tickets.filter((t) => t.type === "props_4" || t.type === "props_4b");
       const lock = fours.length ? fours.reduce((a, b) => (b.joint > a.joint ? b : a)) : null;
@@ -243,7 +245,9 @@ const NBA_FEATURED = Object.keys(NBA_ART);
 export default function Home() {
   // The single-file preview carries the banner inline (window.GE_BANNER); the site serves it from /brand.
   const banner = (typeof window !== "undefined" && (window as { GE_BANNER?: string }).GE_BANNER) || "/brand/banner.jpg";
-  const nbaTickets = nba.games.reduce((n, g) => n + g.tickets.length, 0);
+  // the count is of the board: a game the engine kept after its tip is on its own NBA tab as issued, not on the board
+  const nbaOpen = (nba.games as unknown as { started?: boolean; locked?: boolean; tickets: unknown[] }[]).filter((g) => !flaggedStarted(g));
+  const nbaTickets = nbaOpen.reduce((n, g) => n + g.tickets.length, 0);
   // Player photos are optional files in public/players (none ship with the repo); the preview carries them inline.
   const inlinePhotos = typeof window !== "undefined" ? (window as { GE_PHOTOS?: Record<string, string> }).GE_PHOTOS : undefined;
   const photo = (name: string) =>
@@ -400,7 +404,7 @@ export default function Home() {
               <Link href="/nba" className="lp-sport nba">
                 <span className="lp-sport-name">NBA</span>
                 <span className="lp-sport-line">
-                  {nba.games.length} games and {nbaTickets} slips on the board
+                  {nbaOpen.length} games and {nbaTickets} slips on the board
                 </span>
                 <ul>
                   <li>Props same-game parlays for every game</li>
