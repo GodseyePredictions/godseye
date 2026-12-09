@@ -379,6 +379,24 @@ def _clean(o):
     return o
 
 
+def kept_games(prev: dict | None, games: list, run_at: str, cfg=CONFIG) -> list:
+    """Games of the same slate date that have started since the last file was written, as they were issued.
+    A re-run rates only games still to start, so without this a started game's slips left the page. Nothing is
+    re-rated: the game is copied from the previous file and marked started, locked and kept."""
+    if not cfg.get("site_keep_started") or not prev or not games:
+        return []
+    dates = {g["card"]["date"] for g in games}
+    have = {str(g["id"]) for g in games}
+    now = pd.Timestamp(run_at)
+    out = []
+    for g in prev.get("games", []):
+        tip = pd.Timestamp(g["tip_utc"]) if g.get("tip_utc") else None
+        if str(g.get("id")) in have or (g.get("card") or {}).get("date") not in dates or tip is None or tip > now:
+            continue
+        out.append({**g, "started": True, "locked": True, "kept": True, "kept_from": g.get("kept_from") or prev.get("run_at")})
+    return out
+
+
 def write_site_file(payload: dict) -> None:
     """A slim copy of the slate for the website's NBA page (src/components/NbaApp.tsx reads it)."""
     keep_leg = ("label", "market", "line", "side", "p", "p_blowout", "p_close", "price", "reason", "name")
@@ -400,6 +418,11 @@ def write_site_file(payload: dict) -> None:
                         | {"adjustments": json.loads(p["adjustments"])[:6], "team": abbr.get(p["team_id"], "")}
                         for p in sorted(g["projections"], key=lambda x: -x["min_mean"]) if p["min_mean"] >= 10],
             "availability": [a for a in g["availability"] if a["status"] != "confirmed_in"]})
+    try:
+        prev = json.loads((OUT / "nba_site.json").read_text())
+    except (OSError, ValueError):
+        prev = None
+    games = sorted(kept_games(prev, games, payload["run_at"]) + games, key=lambda g: str(g["tip_utc"]))
     site = {"run_at": payload["run_at"], "n_sims": payload["n_sims"], "games": games, "book": payload.get("book"),
             "value_locks": [{"matchup": v["matchup"], "legs": [{k: l.get(k) for k in keep_leg} for l in v["legs"]]}
                             for v in payload.get("value_locks", [])],
