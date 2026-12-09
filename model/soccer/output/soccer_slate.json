@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "made_at": "2026-12-09T15:44:08+00:00",
+ "made_at": "2026-12-09T16:47:09+00:00",
  "status": "test slips",
  "games": [
   {
@@ -11,91 +11,111 @@
    "away": "Como",
    "start_utc": "2026-12-09T17:45Z",
    "venue": "Estadio La Cartuja",
-   "status": "provisional",
-   "lineups_confirmed": false,
+   "status": "final",
+   "lineups_confirmed": true,
    "expected_goals": {
     "home": 1.63,
     "away": 1.17
    },
    "notes": [],
    "sim": {
-    "home_goals": 1.6,
-    "away_goals": 1.17,
-    "home_win": 0.4631,
-    "draw": 0.2671,
-    "away_win": 0.2698
+    "home_goals": 1.63,
+    "away_goals": 1.22,
+    "home_win": 0.4605,
+    "draw": 0.2611,
+    "away_win": 0.2784
    },
    "moneyline": {
     "side": "Real Betis to win",
-    "p": 0.4631,
-    "price": 160.0,
+    "p": 0.4605,
+    "price": 170.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
    },
    "double_chance": {
     "side": "Real Betis or Como",
-    "p": 0.7329,
-    "price": -400.0,
+    "p": 0.7389,
+    "price": -350.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
    },
    "lineups_ok": {
-    "home": false,
-    "away": false
+    "home": true,
+    "away": true
    },
    "scorer_reads": [
     {
      "player": "Isco",
      "team": "Real Betis",
-     "start": 0.8134,
-     "score": 0.2788,
-     "score_or_assist": 0.3854,
+     "start": 1.0,
+     "score": 0.2712,
+     "score_or_assist": 0.384,
      "listed": false,
      "price": null,
      "book": null
     },
     {
-     "player": "Pablo Fornals",
+     "player": "Abde Ezzalzouli",
      "team": "Real Betis",
-     "start": 0.8341,
-     "score": 0.1206,
-     "score_or_assist": 0.2357,
+     "start": 1.0,
+     "score": 0.2433,
+     "score_or_assist": 0.3488,
      "listed": true,
-     "price": 700.0,
+     "price": 330.0,
      "book": "DraftKings"
     },
     {
-     "player": "Tasos Douvikas",
-     "team": "Como",
-     "start": 0.8532,
-     "score": 0.2494,
-     "score_or_assist": 0.2762,
+     "player": "Troy Parrott",
+     "team": "Real Betis",
+     "start": 1.0,
+     "score": 0.2399,
+     "score_or_assist": 0.3184,
      "listed": true,
-     "price": 155.0,
+     "price": 185.0,
      "book": "DraftKings"
     },
     {
-     "player": "Jacobo Ram\u00f3n",
+     "player": "Nico Paz",
      "team": "Como",
-     "start": 0.8408,
-     "score": 0.0951,
-     "score_or_assist": 0.1155,
-     "listed": false,
-     "price": null,
-     "book": null
+     "start": 1.0,
+     "score": 0.2224,
+     "score_or_assist": 0.3023,
+     "listed": true,
+     "price": 220.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Assane Diao",
+     "team": "Como",
+     "start": 1.0,
+     "score": 0.1482,
+     "score_or_assist": 0.2209,
+     "listed": true,
+     "price": 235.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Lucas Da Cunha",
+     "team": "Como",
+     "start": 1.0,
+     "score": 0.1468,
+     "score_or_assist": 0.2028,
+     "listed": true,
+     "price": 290.0,
+     "book": "DraftKings"
     }
    ],
    "tickets": [
     {
      "kind": "ucl_sgp",
-     "title": "4-leg same-game slip",
-     "size": 4,
-     "chance": 0.0906,
-     "miss": 0.9094,
+     "title": "5-leg same-game slip",
+     "size": 5,
+     "chance": 0.0622,
+     "miss": 0.9377,
      "book": "draftkings",
-     "price_decimal": 16.968,
+     "price_decimal": 23.187,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": [
       "Real Betis v Como"
@@ -106,93 +126,134 @@
        "market": "double_chance",
        "side": "1X",
        "line": 0.0,
-       "p": 0.7301,
-       "price": -190.0,
+       "p": 0.7216,
+       "price": -185.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Real Betis 1.63, Como 1.17, from the engine's own ratings.",
-        "Simulated chance: 73.0%.",
-        "Listed by DraftKings at -190."
+        "Simulated chance: 72.2%.",
+        "Listed by DraftKings at -185."
        ],
        "kind": "match",
        "match": "Real Betis v Como",
-       "lineup_confirmed": false
+       "lineup_confirmed": true
       },
       {
-       "label": "Under 3.5 goals",
+       "label": "Over 3.5 goals",
        "market": "total_goals",
-       "side": "under",
+       "side": "over",
        "line": 3.5,
-       "p": 0.6933,
-       "price": -150.0,
+       "p": 0.3203,
+       "price": 140.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Real Betis 1.63, Como 1.17, from the engine's own ratings.",
-        "Simulated chance: 69.3%.",
-        "Listed by DraftKings at -150."
+        "Simulated chance: 32.0%.",
+        "Listed by DraftKings at +140."
        ],
        "kind": "match",
        "match": "Real Betis v Como",
-       "lineup_confirmed": false
+       "lineup_confirmed": true
       },
       {
-       "label": "Both teams to score: no",
+       "label": "Both teams to score",
        "market": "btts",
-       "side": "no",
+       "side": "yes",
        "line": 0.0,
-       "p": 0.4504,
-       "price": 190.0,
+       "p": 0.5757,
+       "price": -220.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed market",
        "breakdown": [
         "Expected goals: Real Betis 1.63, Como 1.17, from the engine's own ratings.",
-        "Simulated chance: 45.0%.",
-        "Listed by DraftKings at +190."
+        "Simulated chance: 57.6%.",
+        "Listed by DraftKings at -220."
        ],
        "kind": "match",
        "match": "Real Betis v Como",
-       "lineup_confirmed": false
+       "lineup_confirmed": true
       },
       {
-       "label": "Pablo Fornals 1+ shots on target",
+       "label": "Abde Ezzalzouli 1+ shots on target",
        "market": "sot",
        "rung": 1,
-       "p": 0.338,
-       "price": 130.0,
+       "p": 0.581,
+       "price": -195.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "neutral",
        "why": "the lowest rung the book lists, on the owner's request",
        "breakdown": [
         "Matchup neutral: Real Betis are expected 15.3 shots at home against Como, 4% above their usual 14.7.",
-        "His share while on the pitch: 10% of the team's shots, so 0.48 shots on target over a full match.",
-        "Expected on the pitch for 78 minutes (chance to start 83%; void if he does not).",
-        "Simulated chance of 1+: 33.8%. Rung: the lowest rung the book lists, on the owner's request.",
-        "Listed by DraftKings at +130."
+        "His share while on the pitch: 19% of the team's shots, so 1.02 shots on target over a full match.",
+        "Expected on the pitch for 78 minutes (confirmed starter).",
+        "Simulated chance of 1+: 58.1%. Rung: the lowest rung the book lists, on the owner's request.",
+        "Listed by DraftKings at -195."
        ],
-       "player": "Pablo Fornals",
+       "player": "Abde Ezzalzouli",
        "team_name": "Real Betis",
-       "confirmed": false,
-       "p_start": 0.8341,
+       "confirmed": true,
+       "p_start": 1.0,
        "kind": "prop",
        "match": "Real Betis v Como",
-       "lineup_confirmed": false
+       "lineup_confirmed": true
+      },
+      {
+       "label": "Troy Parrott to score",
+       "market": "goals",
+       "rung": 1,
+       "p": 0.2399,
+       "price": 185.0,
+       "book": "draftkings",
+       "book_name": "DraftKings",
+       "mark": "neutral",
+       "why": "the likeliest scorer the book lists",
+       "breakdown": [
+        "His share of Real Betis's chances gives 0.34 expected goals over a full match (Real Betis expected 1.63).",
+        "Simulated chance to score: 24.0%.",
+        "Listed by DraftKings at +185."
+       ],
+       "player": "Troy Parrott",
+       "team_name": "Real Betis",
+       "confirmed": true,
+       "p_start": 1.0,
+       "kind": "prop",
+       "match": "Real Betis v Como",
+       "lineup_confirmed": true
       }
      ],
-     "how_chosen": "Made on the owner's request: a same-game slip from shots on target, match result, double chance, score or assist, anytime scorer, total goals, both teams to score. One leg from each place (result, total goals, both teams to score, shots on target at the lowest rung the book lists for a player whose matchup is not weak, scorer) at DraftKings; the set the simulation gives the highest chance, its legs counted together from this match's simulations. The result leg is the moneyline when the favourite's win chance is 60% or more, otherwise its double chance. Legs are not held to the 70% leg floor. Rated by the cross-league model: each club's own league rating joined by the league gap. Score or assist is not listed by any book in the feed for these games, so no such leg is used. Left off to clear the 5% bar, or because the only candidates were the same player: anytime scorer. Both teams to score is the simulation's read of the score. That market has not passed the engine's own backtest check, and nothing has been checked for it in Europe, so treat the leg as untested. The both-teams-to-score price at DraftKings is read from the feed's row order (yes first), checked on the match's own first-half and second-half rows.",
+     "how_chosen": "Made on the owner's request: a same-game slip from shots on target, match result, double chance, score or assist, anytime scorer, total goals, both teams to score. One leg from each place (result, total goals, both teams to score, shots on target at the lowest rung the book lists for a player whose matchup is not weak, scorer) at DraftKings; the set the simulation gives the highest chance, its legs counted together from this match's simulations. The result leg is the moneyline when the favourite's win chance is 60% or more, otherwise its double chance. Legs are not held to the 70% leg floor. Rated by the cross-league model: each club's own league rating joined by the league gap. Score or assist is not listed by any book in the feed for these games, so no such leg is used. A scorer leg is void if he does not start. Both teams to score is the simulation's read of the score. That market has not passed the engine's own backtest check, and nothing has been checked for it in Europe, so treat the leg as untested. The both-teams-to-score price at DraftKings is read from the feed's row order (yes first), checked on the match's own first-half and second-half rows.",
      "relaxed": true
     }
    ],
    "legs_in_pool": 5,
    "skipped": [
-    "Pablo Fornals sot (DraftKings): no listed rung at or above the 70% floor",
-    "Tasos Douvikas shots (DraftKings): weak matchup: off the slip",
-    "Tasos Douvikas sot (DraftKings): weak matchup: off the slip"
+    "Diego Llorente shots (DraftKings): no listed rung at or above the 70% floor",
+    "Diego Llorente sot (DraftKings): no listed rung at or above the 70% floor",
+    "Dani Ceballos shots (DraftKings): no listed rung at or above the 70% floor",
+    "Dani Ceballos sot (DraftKings): no listed rung at or above the 70% floor",
+    "Aitor Ruibal sot (DraftKings): no listed rung at or above the 70% floor",
+    "Troy Parrott shots (DraftKings): no listed rung at or above the 70% floor",
+    "Troy Parrott sot (DraftKings): no listed rung at or above the 70% floor",
+    "Abde Ezzalzouli shots (DraftKings): no listed rung at or above the 70% floor",
+    "Abde Ezzalzouli sot (DraftKings): no listed rung at or above the 70% floor",
+    "Trevoh Chalobah shots (DraftKings): weak matchup: off the slip",
+    "Trevoh Chalobah sot (DraftKings): weak matchup: off the slip",
+    "Maxence Caqueret shots (DraftKings): weak matchup: off the slip",
+    "Maxence Caqueret sot (DraftKings): weak matchup: off the slip",
+    "Lucas Da Cunha shots (DraftKings): weak matchup: off the slip",
+    "Lucas Da Cunha sot (DraftKings): weak matchup: off the slip",
+    "Yan Couto shots (DraftKings): weak matchup: off the slip",
+    "Yan Couto sot (DraftKings): weak matchup: off the slip",
+    "Nico Paz shots (DraftKings): weak matchup: off the slip",
+    "Nico Paz sot (DraftKings): weak matchup: off the slip",
+    "Assane Diao shots (DraftKings): weak matchup: off the slip",
+    "Assane Diao sot (DraftKings): weak matchup: off the slip"
    ]
   },
   {
@@ -307,7 +368,7 @@
      "chance": 0.1854,
      "miss": 0.8146,
      "book": "draftkings",
-     "price_decimal": 5.484,
+     "price_decimal": 5.552,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": [
       "Arsenal v Real Madrid"
@@ -338,14 +399,14 @@
        "side": "over",
        "line": 2.5,
        "p": 0.5397,
-       "price": -160.0,
+       "price": -155.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Arsenal 1.79, Real Madrid 1.05, from the engine's own ratings.",
         "Simulated chance: 54.0%.",
-        "Listed by DraftKings at -160."
+        "Listed by DraftKings at -155."
        ],
        "kind": "match",
        "match": "Arsenal v Real Madrid",
@@ -622,7 +683,7 @@
    "moneyline": {
     "side": "VfB Stuttgart to win",
     "p": 0.5201,
-    "price": 105.0,
+    "price": 100.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -846,8 +907,8 @@
    "shape": "One leg from every rated game",
    "title": "All 4 rated games",
    "book": "bet365",
-   "chance": 0.3346579897895776,
-   "price_decimal": 3.0,
+   "chance": 0.3373977195463486,
+   "price_decimal": 3.086,
    "legs": [
     {
      "label": "Arsenal or draw",
@@ -911,19 +972,19 @@
      "market": "double_chance",
      "side": "12",
      "line": 0.0,
-     "p": 0.7329,
-     "price": -400.0,
+     "p": 0.7389,
+     "price": -350.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Real Betis 1.63, Como 1.17, from the engine's own ratings.",
-      "Simulated chance: 73.3%.",
-      "Listed by bet365 at -400."
+      "Simulated chance: 73.9%.",
+      "Listed by bet365 at -350."
      ],
      "kind": "match",
      "match": "Real Betis v Como",
-     "lineup_confirmed": false
+     "lineup_confirmed": true
     }
    ],
    "matches": [
@@ -941,8 +1002,8 @@
    "shape": "Each match's surest lock",
    "title": "Algo Locks parlay",
    "book": "bet365",
-   "chance": 0.3141963079770958,
-   "price_decimal": 4.289,
+   "chance": 0.3105170935236216,
+   "price_decimal": 4.381,
    "legs": [
     {
      "label": "Arsenal or draw",
@@ -987,19 +1048,19 @@
      "market": "double_chance",
      "side": "1X",
      "line": 0.0,
-     "p": 0.7301,
-     "price": -200.0,
+     "p": 0.7216,
+     "price": -188.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Real Betis 1.63, Como 1.17, from the engine's own ratings.",
-      "Simulated chance: 73.0%.",
-      "Listed by bet365 at -200."
+      "Simulated chance: 72.2%.",
+      "Listed by bet365 at -188."
      ],
      "kind": "match",
      "match": "Real Betis v Como",
-     "lineup_confirmed": false
+     "lineup_confirmed": true
     },
     {
      "label": "Borussia Dortmund or draw",
@@ -1036,8 +1097,8 @@
    "shape": "Each rated game's both-teams-to-score leg",
    "title": "Both teams to score: 4 games",
    "book": "draftkings",
-   "chance": 0.11184029019750599,
-   "price_decimal": 4.302,
+   "chance": 0.1171616577169106,
+   "price_decimal": 4.443,
    "legs": [
     {
      "label": "Both teams to score",
@@ -1082,19 +1143,19 @@
      "market": "btts",
      "side": "yes",
      "line": 0.0,
-     "p": 0.5496,
-     "price": -245.0,
+     "p": 0.5757,
+     "price": -220.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed market",
      "breakdown": [
       "Expected goals: Real Betis 1.63, Como 1.17, from the engine's own ratings.",
-      "Simulated chance: 55.0%.",
-      "Listed by DraftKings at -245."
+      "Simulated chance: 57.6%.",
+      "Listed by DraftKings at -220."
      ],
      "kind": "match",
      "match": "Real Betis v Como",
-     "lineup_confirmed": false
+     "lineup_confirmed": true
     },
     {
      "label": "Both teams to score",
@@ -1190,27 +1251,27 @@
     "market": "double_chance",
     "side": "1X",
     "line": 0.0,
-    "p": 0.7301,
-    "price": -200.0,
+    "p": 0.7216,
+    "price": -188.0,
     "book": "bet365",
     "book_name": "bet365",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "Expected goals: Real Betis 1.63, Como 1.17, from the engine's own ratings.",
-     "Simulated chance: 73.0%.",
-     "Listed by bet365 at -200."
+     "Simulated chance: 72.2%.",
+     "Listed by bet365 at -188."
     ],
     "kind": "match",
     "match": "Real Betis v Como",
-    "lineup_confirmed": false,
+    "lineup_confirmed": true,
     "listed": [
      {
       "book": "bet365",
-      "price": -200.0
+      "price": -188.0
      },
      {
       "book": "DraftKings",
-      "price": -190.0
+      "price": -185.0
      }
     ]
    },
@@ -1252,17 +1313,17 @@
  },
  "sim_check": {
   "shots": {
-   "legs": 41,
-   "simulated": 0.299,
-   "phase_5_model": 0.3062,
-   "gap_points": -0.72,
+   "legs": 65,
+   "simulated": 0.2986,
+   "phase_5_model": 0.3055,
+   "gap_points": -0.69,
    "within_1_point": true
   },
   "sot": {
-   "legs": 34,
-   "simulated": 0.1691,
-   "phase_5_model": 0.1707,
-   "gap_points": -0.16,
+   "legs": 56,
+   "simulated": 0.1601,
+   "phase_5_model": 0.1606,
+   "gap_points": -0.05,
    "within_1_point": true
   }
  }
