@@ -5,13 +5,15 @@ import { ScreenshotAudit } from "./ScreenshotAudit";
 import { PasteTab } from "./PasteSlip";
 import { NO_BETS, readBets, subscribeBets, writeBets } from "./betsStore";
 import { BankrollStrategy, type Pick as StakePick } from "./BankrollStrategy";
-import { useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/Logo";
 import { CashedSlip, Slip } from "@/components/Slip";
 import { GameStep, GameTabs, type GameTab } from "@/components/GameTabs";
 import { splitView, tierSlips } from "@/lib/gameTabs";
 import { AlgoPicks, LineParlays, WindowStrategy, algoStakePicks, type CoreRead } from "@/components/AlgoPicks";
 import { CASHED_WAGER_RANGE, cashedReturn, cashedWager } from "@/lib/cashed";
+import { hasStarted } from "@/lib/started";
+import { useOpened } from "@/components/useOpened";
 import raw from "../../model/nba/output/nba_site.json";
 import rawStrategy from "../../model/nba/output/nba_strategy.json";
 import rawCashed from "../../model/nba/output/nba_cashed.json";
@@ -64,6 +66,9 @@ type Game = {
   away: string;
   tip_utc: string;
   preview: boolean;
+  /** Set by the engine on a game it kept on a re-run after its tip (`kept_games` in model/nba/run_slate.py): shown as issued. */
+  started?: boolean;
+  locked?: boolean;
   notes: string[];
   tickets: Ticket[];
   moneyline?: Moneyline | null;
@@ -136,6 +141,10 @@ const heat = (p: number) => (p >= 0.85 ? 5 : p >= 0.75 ? 4 : p >= 0.65 ? 3 : p >
 function tipTime(iso: string) {
   return new Date(iso).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }) + " ET";
 }
+/** A game has started when the engine says so, or when its tip has passed on the reader's clock. Its slips stay on the
+    page as issued; they are no longer picks to place. */
+const startedAt = (g: { started?: boolean; locked?: boolean; tip_utc: string }, now: number) => hasStarted(g, g.tip_utc, now);
+const STARTED_NOTE = "Started: slips shown as issued";
 function builtAt(iso: string) {
   return (
     new Date(iso).toLocaleString("en-CA", {
@@ -174,6 +183,7 @@ const reasons = (r: string | null | undefined) => (r ?? "").split(";").map((x) =
 
 /** One algorithm ticket, drawn as the Godseye slip: the same slip as on the landing page, NFL and NHL. */
 function TicketCard({ t, game, lock, when }: { t: Ticket; game: Game; lock?: boolean; when?: boolean }) {
+  const off = startedAt(game, useOpened());
   const kind = t.type.replace("preview_", "");
   const single = kind === "moneyline";
   const notes: string[] = single
@@ -185,7 +195,7 @@ function TicketCard({ t, game, lock, when }: { t: Ticket; game: Game; lock?: boo
   return (
     <Slip
       title={`${lock && !t.filled ? "Lock · " : ""}${TICKET_NAMES[kind] ?? kind}`}
-      meta={`${game.away} @ ${game.home}${when ? ` · ${tipTime(game.tip_utc)}` : ""}`}
+      meta={`${game.away} @ ${game.home}${when ? ` · ${tipTime(game.tip_utc)}${off ? " · started" : ""}` : ""}`}
       legs={t.legs.map((l) => ({ text: l.label, sub: l.price != null ? `${BOOK} ${american(l.price)}` : undefined, value: pct(l.p) }))}
       why={{ legs: t.legs.map((l) => ({ text: l.label, why: reasons(l.reason) })) }}
       stats={[
@@ -203,6 +213,7 @@ function TicketCard({ t, game, lock, when }: { t: Ticket; game: Game; lock?: boo
 
 function GameHeader({ g }: { g: Game }) {
   const c = g.card;
+  const off = startedAt(g, useOpened());
   return (
     <>
       <div className="section-head">
@@ -223,6 +234,7 @@ function GameHeader({ g }: { g: Game }) {
         </span>
         <span className={`pill ${c.blowout_warning ? "bad" : ""}`}>Blowout {pct(c.blowout_prob)}</span>
         <span className="pill">Close game {pct(c.close_prob)}</span>
+        {off && <span className="pill">{STARTED_NOTE}</span>}
       </div>
     </>
   );
@@ -290,9 +302,11 @@ function ScriptCard({ g }: { g: Game }) {
 }
 
 function HomeTab({ prefix }: { prefix: string }) {
-  const tickets = slate.games.flatMap((g) => g.tickets.map((t) => ({ g, t })));
+  const now = useOpened();
+  // the highlights are picks to place, so a game that has started is left out of them; its slips stay on its own tab
+  const tickets = slate.games.filter((g) => !startedAt(g, now)).flatMap((g) => g.tickets.map((t) => ({ g, t })));
   const best = [...tickets].filter((x) => x.t.type.endsWith("props_4")).sort((a, b) => b.t.joint - a.t.joint).slice(0, 3);
-  const tabs: GameTab[] = slate.games.map((g) => ({ id: g.id, label: matchup(g), sub: `${tipTime(g.tip_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no bet"}` }));
+  const tabs = gameTabs(now);
   return (
     <>
       <AlgoPicks sport="NBA" base={`${prefix}sgp`} tabs={tabs} />
@@ -311,7 +325,7 @@ function HomeTab({ prefix }: { prefix: string }) {
               <h3>
                 {g.away} @ {g.home}
               </h3>
-              <span className="sub">Tip {tipTime(g.tip_utc)}</span>
+              <span className="sub">Tip {tipTime(g.tip_utc)}{startedAt(g, now) ? " · started" : ""}</span>
               <span>
                 <span className="pill gold">
                   {g.card.margin_home.blend >= 0 ? g.home : g.away} by {Math.abs(g.card.margin_home.blend).toFixed(1)}
@@ -412,6 +426,9 @@ const moneylineOf = (g: Game): Moneyline =>
 const heldBack = (m: Moneyline): string | undefined => (m.pick ? undefined : m.why?.split("; not issued: ")[1]);
 const matchup = (g: Game) => `${g.away} @ ${g.home}`;
 const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
+/** One tab a game. A game that has started says so where its tip time was. */
+const gameTabs = (now: number): GameTab[] =>
+  slate.games.map((g) => ({ id: g.id, label: matchup(g), sub: `${startedAt(g, now) ? "started" : tipTime(g.tip_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no bet"}` }));
 
 function CoreCard() {
   const cores = slate.games.map((g) => ({ g, t: tiersOf(g).core }));
@@ -536,7 +553,7 @@ function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
   const anyPreview = slate.games.some((g) => g.preview);
   const base = `${prefix}sgp`;
   const open = slate.games.find((g) => g.id === game) ?? null;
-  const tabs: GameTab[] = slate.games.map((g) => ({ id: g.id, label: matchup(g), sub: `${tipTime(g.tip_utc)} · ${g.tickets.length ? slips(g.tickets.length) : "no bet"}` }));
+  const tabs = gameTabs(useOpened());
   const nCore = slate.games.filter((g) => tiersOf(g).core).length;
   return (
     <>
@@ -567,6 +584,7 @@ function SgpTab({ prefix, game }: { prefix: string; game: string | null }) {
 
 /** Moneylines (owner, 1 December): the picks that clear the bar as slips, then every game's read on one board. */
 function MoneylineTab() {
+  const now = useOpened();
   const picks = slate.games.flatMap((g) => g.tickets.filter(isMl).map((t) => ({ g, t })));
   return (
     <>
@@ -614,7 +632,7 @@ function MoneylineTab() {
                     <td>
                       <b>{matchup(g)}</b>
                     </td>
-                    <td>{tipTime(g.tip_utc)}</td>
+                    <td>{tipTime(g.tip_utc)}{startedAt(g, now) ? " · started" : ""}</td>
                     <td>{m.side}</td>
                     <td className="num">{pct(m.p, 1)}</td>
                     <td className="num">{m.price == null ? "not listed" : `${BOOK} ${american(m.price)}`}</td>
@@ -729,14 +747,14 @@ function StrategyHead({ title, sub }: { title: string; sub?: string }) {
 }
 
 /** Staking plans for one night's slips at two bankroll sizes. Hidden once that night is over. */
-const TICKET_NAME: Record<string, string> = { props_4: "4-leg props SGP", props_4b: "Second 4-leg props SGP", props_6: "6-leg props SGP" };
-/** Tonight's slips and singles for the "size a pick" box. A slip's multiplied leg prices are an estimate, so no price is filled in for it. */
-const stakePicks: StakePick[] = slate.games
-  .filter((g) => !g.preview)
+/** Tonight's slips and singles for the "size a pick" box. A slip's multiplied leg prices are an estimate, so no price is filled in for it.
+    A game that has started, and a cross-game pick that has locked, can no longer be placed, so neither is offered. */
+const stakePicksAt = (now: number): StakePick[] => slate.games
+  .filter((g) => !g.preview && !startedAt(g, now))
   .flatMap((g) => [
     ...g.tickets.map((t) => ({
       id: t.id,
-      label: `${g.away} @ ${g.home}: ${TICKET_NAME[t.type] ?? t.type}`,
+      label: `${g.away} @ ${g.home}: ${TICKET_NAMES[t.type] ?? t.type}`,
       chance: t.joint,
       price: t.price_is_estimate ? null : t.book_price,
     })),
@@ -744,7 +762,7 @@ const stakePicks: StakePick[] = slate.games
       .filter((l) => l.price != null)
       .map((l, i) => ({ id: `${g.id}-single-${i}`, label: `${g.away} @ ${g.home}: ${l.label} (single)`, chance: l.p, price: l.price })),
   ])
-  .concat(algoStakePicks("NBA"));
+  .concat(algoStakePicks("NBA", now));
 /** Each game's core slip, for the strategy's windows. */
 const coreReads: Record<string, CoreRead | undefined> = Object.fromEntries(
   slate.games.map((g) => {
@@ -758,16 +776,20 @@ const coreReads: Record<string, CoreRead | undefined> = Object.fromEntries(
 function StrategyTab({ prefix }: { prefix: string }) {
   // the plan is for the slate dated `strategy.date` (Eastern); it goes stale the next morning
   const [stale] = useState(() => new Date(Date.now() - 11 * 3600e3).toISOString().slice(0, 10) > strategy.date);
+  const now = useOpened();
+  const stakePicks = useMemo(() => stakePicksAt(now), [now]);
+  // with slips issued and none left to place, the box says the games have started rather than that none is posted yet
+  const noPicks = slate.games.some((g) => !g.preview && g.tickets.length > 0) ? "Tonight's games have started, so there is no pick left to size." : undefined;
   if (stale)
     return (
       <>
-        <BankrollStrategy picks={stakePicks} />
+        <BankrollStrategy picks={stakePicks} noPicks={noPicks} />
         <WindowStrategy sport="NBA" base={`${prefix}sgp`} core={coreReads} />
       </>
     );
   return (
     <>
-      <BankrollStrategy picks={stakePicks} />
+      <BankrollStrategy picks={stakePicks} noPicks={noPicks} />
       <WindowStrategy sport="NBA" base={`${prefix}sgp`} core={coreReads} />
       <section className="panel">
         <StrategyHead title="Posted plan for tonight" sub={strategy.built} />

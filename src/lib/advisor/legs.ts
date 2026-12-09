@@ -4,6 +4,7 @@
  * The advisor and the slip audit read a rating from here or say "unrated". Nothing in this folder
  * works out a probability: every number is one the NFL or NBA algorithm wrote to its own output.
  */
+import { flaggedStarted } from "../started.ts";
 
 export type Sport = "NFL" | "NBA";
 export type Side = "over" | "under";
@@ -125,7 +126,8 @@ export function parseConsoleData(source: string): unknown {
 type NbaLeg = { name?: string; market?: string; line?: number; side?: string; p?: number };
 type NbaData = {
   run_at?: string;
-  games: { home: string; away: string; preview?: boolean; singles?: NbaLeg[]; tickets?: { legs: NbaLeg[] }[] }[];
+  games: { home: string; away: string; preview?: boolean; started?: boolean; locked?: boolean; singles?: NbaLeg[]; tickets?: { legs: NbaLeg[] }[];
+           players?: { name?: string }[] }[];
 };
 type NbaAudit = {
   run_at?: string;
@@ -144,14 +146,22 @@ const nbaThreshold = (side: Side, line: number) => (side === "over" ? Math.floor
  * offered rung for every confirmed player, with the ids and correlations the joint-probability engine needs.
  * Without it, or if it is from a different run, only the legs on the posted slips are rated and a multi-leg
  * slip gets no combined chance.
+ *
+ * A game the engine kept on the page after its tip (`started`, `locked`) is left out, as on the NFL side: a rating
+ * made before the tip says nothing once the game is under way. Its players are listed in `startedPlayers`.
  */
 export function nbaCatalog(data: unknown, audit?: unknown): Catalog {
   const D = data as NbaData;
   const seen = new Map<string, RatedLeg>();
+  const off = new Set<string>();
   for (const g of D.games) {
     if (g.preview) continue;
     const game = `${g.away} @ ${g.home}`;
     const all = [...(g.singles ?? []), ...(g.tickets ?? []).flatMap((t) => t.legs)];
+    if (flaggedStarted(g)) {
+      for (const n of [...(g.players ?? []).map((p) => p.name), ...all.map((l) => l.name)]) if (n) off.add(n);
+      continue;
+    }
     for (const l of all) {
       if (!l.name || !l.market || !NBA_MARKETS.has(l.market) || typeof l.line !== "number" || typeof l.p !== "number") continue;
       const side: Side = l.side === "under" ? "under" : "over";
@@ -162,9 +172,10 @@ export function nbaCatalog(data: unknown, audit?: unknown): Catalog {
   }
   const A = audit as NbaAudit | undefined;
   // numbers from two different runs must never be mixed
-  if (!A?.games?.length || !D.run_at || A.run_at !== D.run_at) return { sport: "NBA", built: D.run_at ?? "", legs: [...seen.values()] };
+  const startedPlayers = off.size ? { startedPlayers: [...off] } : {};
+  if (!A?.games?.length || !D.run_at || A.run_at !== D.run_at) return { sport: "NBA", built: D.run_at ?? "", legs: [...seen.values()], ...startedPlayers };
 
-  const live = new Set(D.games.filter((g) => !g.preview).map((g) => `${g.away} @ ${g.home}`));
+  const live = new Set(D.games.filter((g) => !g.preview && !flaggedStarted(g)).map((g) => `${g.away} @ ${g.home}`));
   const pairs: NbaCorr["pairs"] = {};
   for (const g of A.games) {
     const game = `${g.away} @ ${g.home}`;
@@ -181,7 +192,7 @@ export function nbaCatalog(data: unknown, audit?: unknown): Catalog {
     }
   }
   // a posted leg whose player is not in the audit data has no id; the engine then declines to combine it
-  return { sport: "NBA", built: D.run_at, legs: [...seen.values()], corr: { kind: "nba", pairs } };
+  return { sport: "NBA", built: D.run_at, legs: [...seen.values()], corr: { kind: "nba", pairs }, ...startedPlayers };
 }
 
 // ---------- names ----------

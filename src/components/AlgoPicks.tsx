@@ -4,6 +4,7 @@ import { useState } from "react";
 import { american, pct } from "@/components/Slip";
 import { CrossCard, X, et, type AlgoMeta, type CrossSlip } from "@/components/CrossApp";
 import type { GameTab } from "@/components/GameTabs";
+import { hasStarted } from "@/lib/started";
 
 /* A sport's Algo Picks (owner, 2 December 2026): "When you click NBA do Algo Picks right at the screen where you can
    see all the other games. Issue Algo Picks but only Cross Game picks from the Algo. Make this a tiered approach. Also
@@ -20,10 +21,13 @@ const linesOf = (sport: Sport): CrossSlip[] =>
 const metaOf = (sport: Sport): AlgoMeta | undefined => X.algo?.[sport];
 
 /** Algo Picks a member can size in the bankroll box. A price is filled in only when every part is a single line: a
-    part that is a same-game slip is priced by the book at its own same-game price, so the figure here is an estimate. */
-export function algoStakePicks(sport: Sport) {
+    part that is a same-game slip is priced by the book at its own same-game price, so the figure here is an estimate.
+    A pick that has locked (its first game has started, by the builder's flag or the reader's clock `now`) can no longer
+    be placed, so it is not offered. */
+export function algoStakePicks(sport: Sport, now = 0) {
   return X.slips
     .filter((s) => s.kind.startsWith(`${sport.toLowerCase()}-tier-`) || s.kind.startsWith(`${sport.toLowerCase()}-lines-`))
+    .filter((s) => !hasStarted({ locked: s.locked }, s.start_utc, now))
     .map((s) => ({ id: s.id, label: s.title, chance: s.chance, price: s.parts.every((p) => p.kind === "line") ? s.book_price : null }));
 }
 

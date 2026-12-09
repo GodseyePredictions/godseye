@@ -5,6 +5,7 @@
  * returns nothing, with a note saying so; the advisor then has no picks to give.
  */
 import { MARKET_LABEL, type Market, type Sport } from "./legs.ts";
+import { flaggedStarted } from "../started.ts";
 
 export type PickLeg = { leg: string; probability: number; price?: number | null };
 export type Pick = {
@@ -69,22 +70,25 @@ export function nflPicks(data: unknown): PicksIndex {
 type NbaLeg = { label?: string; market?: string; p?: number; price?: number | null };
 type NbaRaw = {
   run_at?: string; book?: string;
-  games: { home: string; away: string; tip_utc?: string; preview?: boolean; notes?: string[]; card?: { date?: string; matchup?: string };
+  games: { home: string; away: string; tip_utc?: string; preview?: boolean; started?: boolean; locked?: boolean; notes?: string[]; card?: { date?: string; matchup?: string };
            tickets?: { type: string; joint: number; book_price?: number | null; price_is_estimate?: boolean; note?: string | null; legs: NbaLeg[] }[]; singles?: NbaLeg[] }[];
 };
 const NBA_KIND: Record<string, string> = { props_4: "4-leg props same-game parlay", props_4b: "second 4-leg props same-game parlay", props_6: "6-leg props same-game parlay",
   band_safe6: "safe 6-leg same-game parlay (+100 to +200)", band_real6: "realistic 6-leg same-game parlay (+201 to +300)",
   band_up6: "upside 6-leg same-game parlay (+301 to +400)", star_6: "star 6-leg same-game parlay", star_8: "star 8-leg same-game parlay" };
 
+/** A game the engine kept on the page after its tip (`started`, `locked`) has no picks here, as on the NFL side: its
+    slips are shown on its own tab as issued and can no longer be placed. */
 export function nbaPicks(data: unknown): PicksIndex {
   const D = data as NbaRaw;
   const picks: PicksIndex["picks"] = [];
   const games: GameLine[] = [];
   for (const g of D.games) {
     if (g.preview) continue;
+    const off = flaggedStarted(g);
     const game = `${g.away} @ ${g.home}`;
     const date = g.card?.date ?? (g.tip_utc ? new Date(new Date(g.tip_utc).getTime() - 5 * 3600e3).toISOString().slice(0, 10) : "");
-    for (const t of g.tickets ?? [])
+    for (const t of off ? [] : g.tickets ?? [])
       picks.push({ kind: NBA_KIND[t.type] ?? t.type, game, date, joint_probability: t.joint, book_price: t.book_price ?? null, price_is_estimate: !!t.price_is_estimate,
                    ...(t.note ? { note: t.note } : {}),
                    legs: t.legs.filter((l) => l.label && typeof l.p === "number").map((l) => ({ leg: l.label as string, probability: l.p as number, price: l.price ?? null })) });
@@ -92,9 +96,9 @@ export function nbaPicks(data: unknown): PicksIndex {
     for (const l of [...(g.singles ?? []), ...(g.tickets ?? []).flatMap((t) => t.legs)])
       if (l.label && l.market && typeof l.price === "number" && typeof l.p === "number") priced.set(l.label, { leg: l.label, market: l.market, price: l.price, probability: l.p });
     const gameLines = (g.notes ?? []).find((n) => n.startsWith("Game lines")) ?? null;
-    games.push({ game, date, started: false, lines: { game_lines_with_algorithm_chance: gameLines }, prop_prices: [...priced.values()] });
+    games.push({ game, date, started: off, lines: { game_lines_with_algorithm_chance: gameLines }, prop_prices: [...priced.values()] });
   }
-  return { sport: "NBA", built: D.run_at ?? "", dates: [...new Set(games.map((g) => g.date).filter(Boolean))].sort(), picks, games, book: D.book ?? null };
+  return { sport: "NBA", built: D.run_at ?? "", dates: [...new Set(games.filter((g) => !g.started).map((g) => g.date).filter(Boolean))].sort(), picks, games, book: D.book ?? null };
 }
 
 const sameGame = (query: string, game: string) => {

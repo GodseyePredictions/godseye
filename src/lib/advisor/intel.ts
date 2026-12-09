@@ -6,6 +6,7 @@
  * are deliberately left out: they are never shown on the site.
  */
 import { matchPlayers, normName, type Catalog, type Sport } from "./legs.ts";
+import { flaggedStarted } from "../started.ts";
 
 export type PlayerIntel = { sport: Sport; player: string; team?: string; position?: string; game?: string; [k: string]: unknown };
 export type GameIntel = { sport: Sport; game: string; [k: string]: unknown };
@@ -48,7 +49,7 @@ export function nflIntel(data: unknown): Intel {
 
 type NbaRaw = {
   run_at?: string;
-  games: { home: string; away: string; tip_utc?: string; preview?: boolean; notes?: string[];
+  games: { home: string; away: string; tip_utc?: string; preview?: boolean; started?: boolean; locked?: boolean; notes?: string[];
            card?: { pace?: { ours?: number }; margin_home?: Record<string, number>; total?: Record<string, number>; win_prob_home?: number; blowout_prob?: number;
                     close_prob?: number; scripts?: { script: string; probability: number; who?: string }[]; blowout_warning?: unknown };
            players?: { name: string; status?: string; role?: string; role_change?: string; min_mean?: number; min_p10?: number; min_p90?: number;
@@ -63,7 +64,7 @@ export function nbaIntel(data: unknown): Intel {
     sport: "NBA",
     built: D.run_at ?? "",
     games: games.map((g) => ({
-      sport: "NBA" as const, game: `${g.away} @ ${g.home}`, tip_utc: g.tip_utc, pace: g.card?.pace?.ours, home_margin: g.card?.margin_home, total: g.card?.total,
+      sport: "NBA" as const, game: `${g.away} @ ${g.home}`, tip_utc: g.tip_utc, already_started: flaggedStarted(g), pace: g.card?.pace?.ours, home_margin: g.card?.margin_home, total: g.card?.total,
       home_win_probability: g.card?.win_prob_home, blowout_probability: g.card?.blowout_prob, close_game_probability: g.card?.close_prob,
       algorithm_game_scripts: (g.card?.scripts ?? []).map((s) => ({ script: s.script, probability: s.probability, who_gains_or_loses: s.who })),
       algorithm_notes: g.notes ?? [],
