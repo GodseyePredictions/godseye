@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-09T00:38:05+00:00",
+ "made_at": "2026-12-09T01:06:13+00:00",
  "slips": [
   {
    "id": "2026-12-08-cross-sgp-nhl-nba",
@@ -2057,7 +2057,8 @@
    "scope": "all",
    "tier": 150,
    "sport": "NHL",
-   "made_at": "2026-12-09T00:38:05+00:00"
+   "made_at": "2026-12-09T00:38:05+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-08-nhl-tier-all-250",
@@ -2172,7 +2173,8 @@
    "scope": "all",
    "tier": 250,
    "sport": "NHL",
-   "made_at": "2026-12-09T00:38:05+00:00"
+   "made_at": "2026-12-09T00:38:05+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-08-nhl-tier-all-350",
@@ -2257,7 +2259,8 @@
    "scope": "all",
    "tier": 350,
    "sport": "NHL",
-   "made_at": "2026-12-09T00:38:05+00:00"
+   "made_at": "2026-12-09T00:38:05+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-08-nhl-tier-late-150",
@@ -2360,7 +2363,8 @@
    "scope": "late",
    "tier": 150,
    "sport": "NHL",
-   "made_at": "2026-12-09T00:38:05+00:00"
+   "made_at": "2026-12-09T00:38:05+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-08-nhl-tier-late-250",
@@ -2475,7 +2479,8 @@
    "scope": "late",
    "tier": 250,
    "sport": "NHL",
-   "made_at": "2026-12-09T00:38:05+00:00"
+   "made_at": "2026-12-09T00:38:05+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-08-nhl-tier-late-350",
@@ -2560,7 +2565,8 @@
    "scope": "late",
    "tier": 350,
    "sport": "NHL",
-   "made_at": "2026-12-09T00:38:05+00:00"
+   "made_at": "2026-12-09T00:38:05+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-08-nhl-tier-late-450",
@@ -2716,7 +2722,8 @@
    "scope": "late",
    "tier": 450,
    "sport": "NHL",
-   "made_at": "2026-12-09T00:38:05+00:00"
+   "made_at": "2026-12-09T00:38:05+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-08-nhl-tier-late-600",
@@ -2813,7 +2820,8 @@
    "scope": "late",
    "tier": 600,
    "sport": "NHL",
-   "made_at": "2026-12-09T00:38:05+00:00"
+   "made_at": "2026-12-09T00:38:05+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-08-nhl-tier-late-1000",
@@ -2951,7 +2959,8 @@
    "scope": "late",
    "tier": 1000,
    "sport": "NHL",
-   "made_at": "2026-12-09T00:38:05+00:00"
+   "made_at": "2026-12-09T00:38:05+00:00",
+   "locked": true
   }
  ],
  "notes": [
@@ -2960,7 +2969,12 @@
   "No NBA parlay at +180 to +250: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +300 to +500: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +600 to +1000: no set of tonight's NBA slips and lines from different games lands there.",
-  "No NBA parlay at +1200 and longer: no set of tonight's NBA slips and lines from different games lands there."
+  "No NBA parlay at +1200 and longer: no set of tonight's NBA slips and lines from different games lands there.",
+  "No NHL parlay at +100 to +160: no set of tonight's NHL slips and lines from different games lands there.",
+  "No NHL parlay at +180 to +250: no set of tonight's NHL slips and lines from different games lands there.",
+  "No NHL parlay at +300 to +500: no set of tonight's NHL slips and lines from different games lands there.",
+  "No NHL parlay at +600 to +1000: no set of tonight's NHL slips and lines from different games lands there.",
+  "No NHL parlay at +1200 and longer: no set of tonight's NHL slips and lines from different games lands there."
  ],
  "algo": {
   "NBA": {
@@ -2980,32 +2994,19 @@
     "+600 to +999",
     "+1000 and longer"
    ],
-   "first": "2026-12-09T00:00:00+00:00",
-   "early_until": "2026-12-09T01:00:00+00:00",
+   "first": "2026-12-09T02:30:00+00:00",
+   "early_until": "2026-12-09T03:30:00+00:00",
    "windows": [
     {
      "key": "w1",
-     "from_utc": "2026-12-09T00:00:00+00:00",
-     "to_utc": "2026-12-09T01:00:00+00:00",
-     "game_ids": [
-      "401937079"
-     ]
-    },
-    {
-     "key": "w3",
      "from_utc": "2026-12-09T02:30:00+00:00",
-     "to_utc": null,
+     "to_utc": "2026-12-09T03:30:00+00:00",
      "game_ids": [
       "401937080"
      ]
     }
    ],
    "games": [
-    {
-     "id": "401937079",
-     "label": "BOS @ ATL",
-     "start_utc": "2026-12-09T00:00:00+00:00"
-    },
     {
      "id": "401937080",
      "label": "SA @ MEM",
@@ -3026,19 +3027,19 @@
     {
      "key": "early",
      "title": "Early games",
-     "games": [],
+     "games": [
+      "SA @ MEM"
+     ],
      "notes": [
-      "No new early games picks: the early games are under way."
+      "No new early games picks: a cross-game pick needs two games that have not started, and early games has 1."
      ]
     },
     {
      "key": "late",
      "title": "Later games",
-     "games": [
-      "SA @ MEM"
-     ],
+     "games": [],
      "notes": [
-      "No new later games picks: a cross-game pick needs two games that have not started, and later games has 1."
+      "No new later games picks: a cross-game pick needs two games that have not started, and later games has 0."
      ]
     }
    ],
@@ -3155,21 +3156,16 @@
      "key": "all",
      "title": "All games",
      "games": [
-      "COL @ STL",
-      "EDM @ MIN",
-      "NSH @ CGY",
       "SEA @ SJS"
      ],
-     "notes": []
+     "notes": [
+      "No new all games picks: a cross-game pick needs two games that have not started, and all games has 1."
+     ]
     },
     {
      "key": "early",
      "title": "Early games",
-     "games": [
-      "COL @ STL",
-      "EDM @ MIN",
-      "NSH @ CGY"
-     ],
+     "games": [],
      "notes": [
       "No new early games picks: the early games are under way."
      ]
@@ -3178,12 +3174,11 @@
      "key": "late",
      "title": "Later games",
      "games": [
-      "COL @ STL",
-      "EDM @ MIN",
-      "NSH @ CGY",
       "SEA @ SJS"
      ],
-     "notes": []
+     "notes": [
+      "No new later games picks: a cross-game pick needs two games that have not started, and later games has 1."
+     ]
     }
    ],
    "lines_notes": [
@@ -3196,7 +3191,7 @@
  ],
  "ladder": {
   "date": "2026-12-08",
-  "made_at": "2026-12-09T00:38:05+00:00",
+  "made_at": "2026-12-09T01:06:13+00:00",
   "plan": {
    "start": 100,
    "goal": 50000,
@@ -3224,105 +3219,9 @@
    {
     "sport": "NHL",
     "games": [
-     "COL @ STL",
-     "EDM @ MIN",
-     "NSH @ CGY",
      "SEA @ SJS"
     ],
     "options": [
-     {
-      "id": "2026-12-08-ladder-nhl-1",
-      "sport": "NHL",
-      "date": "2026-12-08",
-      "slot": 1,
-      "pick": true,
-      "kind": "parlay",
-      "title": "4-leg parlay across 4 games",
-      "chance": 0.55592,
-      "miss": 0.44408,
-      "price": 101,
-      "priced": true,
-      "exact": true,
-      "book": "DraftKings",
-      "start_utc": "2026-12-09T00:00:00+00:00",
-      "games": [
-       "PHI @ WPG",
-       "CHI @ PIT",
-       "NSH @ CGY",
-       "SEA @ SJS"
-      ],
-      "early": true,
-      "note": "Legs from 4 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
-      "parts": [],
-      "made_at": "2026-12-08T23:34:03+00:00",
-      "legs": [
-       {
-        "label": "Porter Martone 1+ shots on goal",
-        "p": 0.8573,
-        "price": -550.0,
-        "book": "DraftKings",
-        "game": "PHI @ WPG",
-        "start_utc": "2026-12-09T00:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.09 shots on goal in 16.0 minutes: 12.7 even strength, 3.3 power play, PP1, 0.0 penalty kill (line 1)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
-         "His rates per 60 minutes: 5.8 at even strength, 15.2 on the power play, 3.5 shorthanded (32 games this season, shrunk toward his position's rate)"
-        ],
-        "early": false
-       },
-       {
-        "label": "Tommy Novak 1+ shots on goal",
-        "p": 0.8774,
-        "price": -500.0,
-        "book": "DraftKings",
-        "game": "CHI @ PIT",
-        "start_utc": "2026-12-09T00:30:00+00:00",
-        "mark": "strong",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.20 shots on goal in 16.3 minutes: 14.6 even strength, 1.7 power play, PP2, 0.0 penalty kill (line 2)",
-         "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
-         "His rates per 60 minutes: 6.4 at even strength, 9.7 on the power play, 3.5 shorthanded (30 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       },
-       {
-        "label": "Ryan O'Reilly 1+ shots on goal",
-        "p": 0.8494,
-        "price": -525.0,
-        "book": "DraftKings",
-        "game": "NSH @ CGY",
-        "start_utc": "2026-12-09T01:00:00+00:00",
-        "mark": "neutral",
-        "from": "6-leg slip",
-        "why": [
-         "Projected 2.01 shots on goal in 19.9 minutes: 15.0 even strength, 3.3 power play, 1.6 penalty kill (lines not posted)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
-         "His rates per 60 minutes: 5.0 at even strength, 9.3 on the power play, 3.9 shorthanded (30 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       },
-       {
-        "label": "Kiefer Sherwood 1+ shots on goal",
-        "p": 0.8701,
-        "price": -525.0,
-        "book": "DraftKings",
-        "game": "SEA @ SJS",
-        "start_utc": "2026-12-09T03:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.17 shots on goal in 16.0 minutes: 13.3 even strength, 1.4 power play, PP2, 1.3 penalty kill (line 3)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.08 from his own baseline); floor rung",
-         "His rates per 60 minutes: 7.3 at even strength, 10.0 on the power play, 5.4 shorthanded (25 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       }
-      ],
-      "locked": true
-     },
      {
       "id": "2026-12-08-ladder-nhl-2",
       "sport": "NHL",
@@ -3437,7 +3336,7 @@
       "early": true,
       "note": "A straight single at DraftKings: the listed price is exact.",
       "parts": [],
-      "made_at": "2026-12-09T00:38:05+00:00",
+      "made_at": "2026-12-09T01:06:13+00:00",
       "legs": [
        {
         "label": "Macklin Celebrini anytime goal scorer",
@@ -3496,46 +3395,55 @@
         ],
         "early": true
        }
+      ],
+      "locked": true
+     },
+     {
+      "id": "2026-12-08-ladder-nhl-5",
+      "sport": "NHL",
+      "date": "2026-12-08",
+      "slot": 5,
+      "pick": false,
+      "kind": "single",
+      "title": "Will Smith anytime goal scorer",
+      "chance": 0.3174,
+      "miss": 0.6826,
+      "price": 200,
+      "priced": true,
+      "exact": true,
+      "book": "DraftKings",
+      "start_utc": "2026-12-09T03:00:00+00:00",
+      "games": [
+       "SEA @ SJS"
+      ],
+      "early": true,
+      "note": "A straight single at DraftKings: the listed price is exact.",
+      "parts": [],
+      "made_at": "2026-12-09T01:06:13+00:00",
+      "legs": [
+       {
+        "label": "Will Smith anytime goal scorer",
+        "p": 0.3174,
+        "price": 200.0,
+        "book": "DraftKings",
+        "game": "SEA @ SJS",
+        "start_utc": "2026-12-09T03:00:00+00:00",
+        "mark": "strong",
+        "from": "Anytime goal scorer",
+        "why": [
+         "Projected 0.33 goals in 16.7 minutes: 14.1 even strength, 2.6 power play, PP2, 0.0 penalty kill (line 1)",
+         "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+         "SJS expected goals 3.18 before empty net and overtime (0.84 of it on the power play), against Nikke Kokko (too few starts to rate, priced as league average)"
+        ],
+        "early": true
+       }
       ]
      }
     ],
-    "next": [
-     {
-      "title": "Steven Stamkos anytime goal scorer",
-      "chance": 0.3623,
-      "price": 125,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Steven Stamkos anytime goal scorer"
-      ],
-      "book": "DraftKings"
-     },
-     {
-      "title": "Matt Boldy anytime goal scorer",
-      "chance": 0.3583,
-      "price": 145,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Matt Boldy anytime goal scorer"
-      ],
-      "book": "DraftKings"
-     },
-     {
-      "title": "Filip Forsberg anytime goal scorer",
-      "chance": 0.3452,
-      "price": 140,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Filip Forsberg anytime goal scorer"
-      ],
-      "book": "DraftKings"
-     }
-    ],
+    "next": [],
     "notes": [
      "Tonight's earlier NHL options locked when their first game started. These are the next from the games still to start, sharing no player with a locked option.",
+     "Both options are in SEA @ SJS: a split rung needs its second slip from another game.",
      "NHL slips are test slips: the NHL engine has not yet been checked against closing prices. Weigh that before putting a rung on one.",
      "Built on the NHL early card: goalies and lines were not all confirmed. These options are rebuilt after they are, until the first game starts."
     ]
