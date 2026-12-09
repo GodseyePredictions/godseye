@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "made_at": "2026-12-09T21:56:52+00:00",
+ "made_at": "2026-12-09T22:50:44+00:00",
  "status": "gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop",
  "preview": false,
  "early": false,
@@ -21,7 +21,6 @@
    "made_after_start": false,
    "notes": [
     "NJD starting goalie is likely: legs that depend on it are re-run once it is confirmed",
-    "DET lines are stale: legs that depend on it are re-run once it is confirmed",
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip"
    ],
    "prop_prices": true,
@@ -39,7 +38,7 @@
    },
    "lines_ok": {
     "NJD": true,
-    "DET": false
+    "DET": true
    },
    "referees": [
     "Carter Sandlak",
@@ -48,18 +47,18 @@
    "sim": {
     "home": "NJD",
     "away": "DET",
-    "home_goals": 3.349,
-    "away_goals": 2.518,
-    "total": 5.867,
-    "home_win": 0.6352,
-    "overtime": 0.2228,
-    "shootout": 0.0757,
-    "home_sog": 29.32,
-    "away_sog": 26.37,
-    "empty_net_goals": 0.386,
-    "blowout_prob": 0.1842,
+    "home_goals": 3.344,
+    "away_goals": 2.461,
+    "total": 5.805,
+    "home_win": 0.6453,
+    "overtime": 0.2264,
+    "shootout": 0.0728,
+    "home_sog": 29.35,
+    "away_sog": 26.42,
+    "empty_net_goals": 0.371,
+    "blowout_prob": 0.1818,
     "favourite": "NJD",
-    "favourite_blowout_prob": 0.1392,
+    "favourite_blowout_prob": 0.1416,
     "blowout_flag": false
    },
    "expected": {
@@ -103,7 +102,7 @@
      ]
     },
     "DET": {
-     "goals": 2.247,
+     "goals": 2.19,
      "sog": 25.6,
      "pp_min": 2.31,
      "steps": [
@@ -134,6 +133,10 @@
       {
        "what": "rest differential +2 days",
        "factor": 1.01
+      },
+      {
+       "what": "out: Michael Rasmussen, Mason Appleton, Andreas Englund",
+       "factor": 0.9746
       }
      ]
     }
@@ -141,54 +144,54 @@
    "fair": {
     "moneyline": {
      "NJD": {
-      "prob": 0.6352,
-      "fair_price": -174
+      "prob": 0.6453,
+      "fair_price": -182
      },
      "DET": {
-      "prob": 0.3648,
-      "fair_price": 174
+      "prob": 0.3547,
+      "fair_price": 182
      }
     },
     "puck_line": {
      "NJD -1.5": {
-      "prob": 0.4258,
+      "prob": 0.4261,
       "fair_price": 135
      },
      "DET +1.5": {
-      "prob": 0.5742,
+      "prob": 0.5738,
       "fair_price": -135
      },
      "DET -1.5": {
-      "prob": 0.1966,
-      "fair_price": 409
+      "prob": 0.186,
+      "fair_price": 438
      },
      "NJD +1.5": {
-      "prob": 0.8034,
-      "fair_price": -409
+      "prob": 0.814,
+      "fair_price": -438
      }
     },
     "totals": {
      "over 5.5": {
-      "prob": 0.5014,
-      "fair_price": -101
+      "prob": 0.4874,
+      "fair_price": 105
      },
      "over 6.5": {
-      "prob": 0.3932,
-      "fair_price": 154
+      "prob": 0.3839,
+      "fair_price": 160
      }
     },
     "regulation": {
      "NJD": {
-      "prob": 0.5184,
-      "fair_price": -108
+      "prob": 0.5258,
+      "fair_price": -111
      },
      "draw": {
-      "prob": 0.2228,
-      "fair_price": 349
+      "prob": 0.2264,
+      "fair_price": 342
      },
      "DET": {
-      "prob": 0.2587,
-      "fair_price": 286
+      "prob": 0.2478,
+      "fair_price": 303
      }
     }
    },
@@ -199,9 +202,9 @@
      "side": "under",
      "line": 6.5,
      "price": -135.0,
-     "model_prob": 0.6068,
+     "model_prob": 0.6161,
      "implied_prob": 0.5514,
-     "edge": 0.0553,
+     "edge": 0.0647,
      "tier": "play"
     },
     {
@@ -210,9 +213,9 @@
      "side": "under",
      "line": 5.5,
      "price": 110.0,
-     "model_prob": 0.4985,
+     "model_prob": 0.5127,
      "implied_prob": 0.4573,
-     "edge": 0.0413,
+     "edge": 0.0554,
      "tier": "play"
     },
     {
@@ -221,75 +224,53 @@
      "side": "under",
      "line": 5.5,
      "price": 106.0,
-     "model_prob": 0.4985,
+     "model_prob": 0.5127,
      "implied_prob": 0.462,
-     "edge": 0.0365,
+     "edge": 0.0506,
+     "tier": "play"
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "NJD",
+     "line": 0.0,
+     "price": -184.0,
+     "model_prob": 0.6453,
+     "implied_prob": 0.6202,
+     "edge": 0.0252,
      "tier": "lean"
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "NJD",
+     "line": 0.0,
+     "price": -185.0,
+     "model_prob": 0.6453,
+     "implied_prob": 0.6225,
+     "edge": 0.0229,
+     "tier": "lean"
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "NJD",
+     "line": 0.0,
+     "price": -120.0,
+     "model_prob": 0.5258,
+     "implied_prob": 0.507,
+     "edge": 0.0187,
+     "tier": null
     },
     {
      "book": "fanduel",
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 370.0,
-     "model_prob": 0.2228,
-     "implied_prob": 0.2,
-     "edge": 0.0228,
-     "tier": "lean"
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "DET",
-     "line": 1.5,
-     "price": -144.0,
-     "model_prob": 0.5742,
-     "implied_prob": 0.5627,
-     "edge": 0.0115,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "DET",
-     "line": 0.0,
-     "price": 168.0,
-     "model_prob": 0.3648,
-     "implied_prob": 0.357,
-     "edge": 0.0078,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "spread",
-     "side": "DET",
-     "line": 1.5,
-     "price": -148.0,
-     "model_prob": 0.5742,
-     "implied_prob": 0.5721,
-     "edge": 0.0021,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "DET",
-     "line": 0.0,
-     "price": 164.0,
-     "model_prob": 0.3648,
-     "implied_prob": 0.3631,
-     "edge": 0.0017,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "NJD",
-     "line": 0.0,
-     "price": -198.0,
-     "model_prob": 0.6352,
-     "implied_prob": 0.6369,
-     "edge": -0.0017,
+     "price": 340.0,
+     "model_prob": 0.2264,
+     "implied_prob": 0.2113,
+     "edge": 0.0151,
      "tier": null
     },
     {
@@ -297,32 +278,10 @@
      "market": "spread",
      "side": "NJD",
      "line": -1.5,
-     "price": 124.0,
-     "model_prob": 0.4258,
-     "implied_prob": 0.4279,
-     "edge": -0.0021,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "NJD",
-     "line": 0.0,
-     "price": -205.0,
-     "model_prob": 0.6352,
-     "implied_prob": 0.643,
-     "edge": -0.0078,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "DET",
-     "line": 0.0,
-     "price": 250.0,
-     "model_prob": 0.2587,
-     "implied_prob": 0.2686,
-     "edge": -0.0099,
+     "price": 130.0,
+     "model_prob": 0.4261,
+     "implied_prob": 0.417,
+     "edge": 0.0091,
      "tier": null
     },
     {
@@ -330,21 +289,65 @@
      "market": "spread",
      "side": "NJD",
      "line": -1.5,
-     "price": 118.0,
-     "model_prob": 0.4258,
-     "implied_prob": 0.4373,
-     "edge": -0.0115,
+     "price": 126.0,
+     "model_prob": 0.4261,
+     "implied_prob": 0.4219,
+     "edge": 0.0043,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "DET",
+     "line": 1.5,
+     "price": -154.0,
+     "model_prob": 0.5738,
+     "implied_prob": 0.5781,
+     "edge": -0.0043,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "spread",
+     "side": "DET",
+     "line": 1.5,
+     "price": -155.0,
+     "model_prob": 0.5738,
+     "implied_prob": 0.583,
+     "edge": -0.0091,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "DET",
+     "line": 0.0,
+     "price": 154.0,
+     "model_prob": 0.3547,
+     "implied_prob": 0.3775,
+     "edge": -0.0229,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "DET",
+     "line": 0.0,
+     "price": 152.0,
+     "model_prob": 0.3547,
+     "implied_prob": 0.3798,
+     "edge": -0.0252,
      "tier": null
     },
     {
      "book": "fanduel",
      "market": "ml3",
-     "side": "NJD",
+     "side": "DET",
      "line": 0.0,
-     "price": -130.0,
-     "model_prob": 0.5184,
-     "implied_prob": 0.5314,
-     "edge": -0.0129,
+     "price": 230.0,
+     "model_prob": 0.2478,
+     "implied_prob": 0.2817,
+     "edge": -0.0338,
      "tier": null
     },
     {
@@ -353,9 +356,9 @@
      "side": "over",
      "line": 5.5,
      "price": -130.0,
-     "model_prob": 0.5014,
+     "model_prob": 0.4874,
      "implied_prob": 0.538,
-     "edge": -0.0365,
+     "edge": -0.0506,
      "tier": null
     },
     {
@@ -364,9 +367,9 @@
      "side": "over",
      "line": 5.5,
      "price": -130.0,
-     "model_prob": 0.5014,
+     "model_prob": 0.4874,
      "implied_prob": 0.5427,
-     "edge": -0.0413,
+     "edge": -0.0554,
      "tier": null
     },
     {
@@ -375,29 +378,29 @@
      "side": "over",
      "line": 6.5,
      "price": 114.0,
-     "model_prob": 0.3932,
+     "model_prob": 0.3839,
      "implied_prob": 0.4486,
-     "edge": -0.0553,
+     "edge": -0.0647,
      "tier": null
     }
    ],
    "saves": {
     "NJD": {
      "name": "Connor Hellebuyck",
-     "expected": 23.91,
-     "pull_prob": 0.0196
+     "expected": 24.0,
+     "pull_prob": 0.0185
     },
     "DET": {
      "name": "Daniil Tarasov",
-     "expected": 25.73,
-     "pull_prob": 0.063
+     "expected": 25.74,
+     "pull_prob": 0.0653
     }
    },
    "moneyline": {
     "side": "NJD",
-    "p": 0.6719,
-    "p_raw": 0.6352,
-    "price": -205.0,
+    "p": 0.6815,
+    "p_raw": 0.6453,
+    "price": -184.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -407,23 +410,23 @@
     "market": "ml",
     "side": "NJD",
     "line": 0.0,
-    "prob": 0.6719,
-    "prob_raw": 0.6352,
-    "price": -205.0,
+    "prob": 0.6815,
+    "prob_raw": 0.6453,
+    "price": -184.0,
     "book": "fanduel",
     "bar": 0.7,
     "clears": false,
-    "fair_price": -205
+    "fair_price": -214
    },
    "tickets": [
     {
      "id": "2026-12-09-DET-NJD-sgp4",
      "kind": "sgp4",
      "title": "4-leg slip",
-     "chance": 0.5496,
-     "miss": 0.4504,
+     "chance": 0.5434,
+     "miss": 0.4566,
      "book_price": -188,
-     "lift": 1.014,
+     "lift": 1.013,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -434,21 +437,21 @@
        "label": "Lucas Raymond 1+ shots on goal",
        "market": "sog",
        "team": "DET",
-       "prob": 0.871,
+       "prob": 0.8647,
        "price": -1000.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.20 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "Projected 2.14 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.4 at even strength, 11.0 on the power play, 3.3 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
+        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.00",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 124s until lines are confirmed",
         "Reached 1+ in 8 of his last 10 games (most recent first: 2, 2, 1, 3, 0, 3, 0, 1, 2, 3)",
         "Script: DET project for 26.4 shots on goal against NJD",
-        "Hit in 87.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 87.9% raw reads 87.1% (this market's graded legs hit under the model's call)",
+        "Hit in 87.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.3% raw reads 86.5% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
@@ -457,45 +460,22 @@
        "label": "Luke Hughes 1+ shots on goal",
        "market": "sog",
        "team": "NJD",
-       "prob": 0.8597,
+       "prob": 0.8575,
        "price": -1000.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.14 shots on goal in 24.9 minutes: 19.8 even strength, 3.2 power play, PP1, 1.9 penalty kill (pair 1)",
+        "Projected 2.15 shots on goal in 24.9 minutes: 19.8 even strength, 3.2 power play, PP1, 1.9 penalty kill (pair 1)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
         "His rates per 60 minutes: 5.0 at even strength, 9.1 on the power play, 1.6 shorthanded (31 games this season, shrunk toward his position's rate)",
         "Adjustments: DET shots allowed index x0.91; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.08",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 194s until lines are confirmed",
         "Reached 1+ in 10 of his last 10 games (most recent first: 3, 3, 2, 2, 1, 2, 1, 1, 5, 1)",
         "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
-        "Hit in 86.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.8% raw reads 86.0% (this market's graded legs hit under the model's call)",
+        "Hit in 86.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.6% raw reads 85.7% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
-       ],
-       "game": "DET @ NJD"
-      },
-      {
-       "label": "Connor Brown 1+ shots on goal",
-       "market": "sog",
-       "team": "NJD",
-       "prob": 0.8541,
-       "price": -800.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.91 shots on goal in 17.4 minutes: 12.5 even strength, 2.7 power play, PP1, 2.2 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.1 at even strength, 11.7 on the power play, 3.4 shorthanded (23 games this season, shrunk toward his position's rate)",
-        "Adjustments: DET shots allowed index x0.91; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.08",
-        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 161s until lines are confirmed",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 4, 3, 5, 0, 4, 1, 4, 2, 2)",
-        "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
-        "Hit in 86.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.3% raw reads 85.4% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
       },
@@ -503,7 +483,7 @@
        "label": "Luke Evangelista 1+ shots on goal",
        "market": "sog",
        "team": "NJD",
-       "prob": 0.8479,
+       "prob": 0.8515,
        "price": -800.0,
        "book": "draftkings",
        "matchup": "neutral",
@@ -516,8 +496,31 @@
         "Tonight's deployment: f2 tonight, usually f1 minutes: -67s EV, pp2: 38% of 316s team PP, plus part of his surplus",
         "Reached 1+ in 9 of his last 10 games (most recent first: 3, 3, 0, 2, 1, 1, 2, 3, 4, 1)",
         "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
-        "Hit in 85.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 85.7% raw reads 84.8% (this market's graded legs hit under the model's call)",
+        "Hit in 86.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.1% raw reads 85.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+       ],
+       "game": "DET @ NJD"
+      },
+      {
+       "label": "Connor Brown 1+ shots on goal",
+       "market": "sog",
+       "team": "NJD",
+       "prob": 0.8499,
+       "price": -800.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.92 shots on goal in 17.4 minutes: 12.5 even strength, 2.7 power play, PP1, 2.2 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.1 at even strength, 11.7 on the power play, 3.4 shorthanded (23 games this season, shrunk toward his position's rate)",
+        "Adjustments: DET shots allowed index x0.91; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.08",
+        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 161s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 4, 3, 5, 0, 4, 1, 4, 2, 2)",
+        "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
+        "Hit in 85.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 85.9% raw reads 85.0% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
@@ -528,10 +531,10 @@
      "id": "2026-12-09-DET-NJD-sgp6",
      "kind": "sgp6",
      "title": "6-leg slip",
-     "chance": 0.379,
-     "miss": 0.621,
-     "book_price": 114,
-     "lift": 1.03,
+     "chance": 0.3691,
+     "miss": 0.6309,
+     "book_price": 107,
+     "lift": 1.031,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -542,21 +545,21 @@
        "label": "Lucas Raymond 1+ shots on goal",
        "market": "sog",
        "team": "DET",
-       "prob": 0.871,
+       "prob": 0.8647,
        "price": -1000.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.20 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "Projected 2.14 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.4 at even strength, 11.0 on the power play, 3.3 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
+        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.00",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 124s until lines are confirmed",
         "Reached 1+ in 8 of his last 10 games (most recent first: 2, 2, 1, 3, 0, 3, 0, 1, 2, 3)",
         "Script: DET project for 26.4 shots on goal against NJD",
-        "Hit in 87.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 87.9% raw reads 87.1% (this market's graded legs hit under the model's call)",
+        "Hit in 87.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.3% raw reads 86.5% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
@@ -565,45 +568,22 @@
        "label": "Luke Hughes 1+ shots on goal",
        "market": "sog",
        "team": "NJD",
-       "prob": 0.8597,
+       "prob": 0.8575,
        "price": -1000.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.14 shots on goal in 24.9 minutes: 19.8 even strength, 3.2 power play, PP1, 1.9 penalty kill (pair 1)",
+        "Projected 2.15 shots on goal in 24.9 minutes: 19.8 even strength, 3.2 power play, PP1, 1.9 penalty kill (pair 1)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
         "His rates per 60 minutes: 5.0 at even strength, 9.1 on the power play, 1.6 shorthanded (31 games this season, shrunk toward his position's rate)",
         "Adjustments: DET shots allowed index x0.91; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.08",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 194s until lines are confirmed",
         "Reached 1+ in 10 of his last 10 games (most recent first: 3, 3, 2, 2, 1, 2, 1, 1, 5, 1)",
         "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
-        "Hit in 86.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.8% raw reads 86.0% (this market's graded legs hit under the model's call)",
+        "Hit in 86.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.6% raw reads 85.7% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
-       ],
-       "game": "DET @ NJD"
-      },
-      {
-       "label": "Connor Brown 1+ shots on goal",
-       "market": "sog",
-       "team": "NJD",
-       "prob": 0.8541,
-       "price": -800.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.91 shots on goal in 17.4 minutes: 12.5 even strength, 2.7 power play, PP1, 2.2 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.1 at even strength, 11.7 on the power play, 3.4 shorthanded (23 games this season, shrunk toward his position's rate)",
-        "Adjustments: DET shots allowed index x0.91; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.08",
-        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 161s until lines are confirmed",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 4, 3, 5, 0, 4, 1, 4, 2, 2)",
-        "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
-        "Hit in 86.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.3% raw reads 85.4% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
       },
@@ -611,7 +591,7 @@
        "label": "Luke Evangelista 1+ shots on goal",
        "market": "sog",
        "team": "NJD",
-       "prob": 0.8479,
+       "prob": 0.8515,
        "price": -800.0,
        "book": "draftkings",
        "matchup": "neutral",
@@ -624,8 +604,31 @@
         "Tonight's deployment: f2 tonight, usually f1 minutes: -67s EV, pp2: 38% of 316s team PP, plus part of his surplus",
         "Reached 1+ in 9 of his last 10 games (most recent first: 3, 3, 0, 2, 1, 1, 2, 3, 4, 1)",
         "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
-        "Hit in 85.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 85.7% raw reads 84.8% (this market's graded legs hit under the model's call)",
+        "Hit in 86.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.1% raw reads 85.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+       ],
+       "game": "DET @ NJD"
+      },
+      {
+       "label": "Connor Brown 1+ shots on goal",
+       "market": "sog",
+       "team": "NJD",
+       "prob": 0.8499,
+       "price": -800.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.92 shots on goal in 17.4 minutes: 12.5 even strength, 2.7 power play, PP1, 2.2 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.1 at even strength, 11.7 on the power play, 3.4 shorthanded (23 games this season, shrunk toward his position's rate)",
+        "Adjustments: DET shots allowed index x0.91; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.08",
+        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 161s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 4, 3, 5, 0, 4, 1, 4, 2, 2)",
+        "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
+        "Hit in 85.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 85.9% raw reads 85.0% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
@@ -634,21 +637,21 @@
        "label": "Emmitt Finnie 1+ shots on goal",
        "market": "sog",
        "team": "DET",
-       "prob": 0.8327,
+       "prob": 0.8271,
        "price": -550.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.88 shots on goal in 17.9 minutes: 15.2 even strength, 1.4 power play, PP1, 1.3 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "Projected 1.85 shots on goal in 17.9 minutes: 15.2 even strength, 1.4 power play, PP1, 1.3 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.1 at even strength, 10.2 on the power play, 3.4 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
+        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.00",
         "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 86s until lines are confirmed",
         "Reached 1+ in 9 of his last 10 games (most recent first: 0, 3, 4, 2, 1, 2, 1, 2, 2, 3)",
         "Script: DET project for 26.4 shots on goal against NJD",
-        "Hit in 84.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.3% raw reads 83.3% (this market's graded legs hit under the model's call)",
+        "Hit in 83.7% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.7% raw reads 82.7% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
@@ -657,22 +660,22 @@
        "label": "Moritz Seider 1+ shots on goal",
        "market": "sog",
        "team": "DET",
-       "prob": 0.8154,
-       "price": -550.0,
+       "prob": 0.8065,
+       "price": -700.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.91 shots on goal in 25.6 minutes: 21.8 even strength, 2.0 power play, PP1, 1.8 penalty kill (pair 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "Projected 1.87 shots on goal in 25.6 minutes: 21.8 even strength, 2.0 power play, PP1, 1.8 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
         "His rates per 60 minutes: 4.1 at even strength, 10.7 on the power play, 1.3 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
+        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.00",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 122s until lines are confirmed",
         "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 3, 2, 1, 1, 1, 0, 0, 2)",
         "Script: DET project for 26.4 shots on goal against NJD",
-        "Hit in 82.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 82.6% raw reads 81.5% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+        "Hit in 81.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.8% raw reads 80.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
       }
@@ -682,10 +685,10 @@
      "id": "2026-12-09-DET-NJD-sgp8",
      "kind": "sgp8",
      "title": "8-leg slip",
-     "chance": 0.1235,
-     "miss": 0.8765,
-     "book_price": 666,
-     "lift": 1.223,
+     "chance": 0.1176,
+     "miss": 0.8824,
+     "book_price": 649,
+     "lift": 1.184,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -696,21 +699,21 @@
        "label": "Lucas Raymond 1+ shots on goal",
        "market": "sog",
        "team": "DET",
-       "prob": 0.871,
+       "prob": 0.8647,
        "price": -1000.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.20 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "Projected 2.14 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.4 at even strength, 11.0 on the power play, 3.3 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
+        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.00",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 124s until lines are confirmed",
         "Reached 1+ in 8 of his last 10 games (most recent first: 2, 2, 1, 3, 0, 3, 0, 1, 2, 3)",
         "Script: DET project for 26.4 shots on goal against NJD",
-        "Hit in 87.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 87.9% raw reads 87.1% (this market's graded legs hit under the model's call)",
+        "Hit in 87.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.3% raw reads 86.5% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
@@ -719,45 +722,22 @@
        "label": "Luke Hughes 1+ shots on goal",
        "market": "sog",
        "team": "NJD",
-       "prob": 0.8597,
+       "prob": 0.8575,
        "price": -1000.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.14 shots on goal in 24.9 minutes: 19.8 even strength, 3.2 power play, PP1, 1.9 penalty kill (pair 1)",
+        "Projected 2.15 shots on goal in 24.9 minutes: 19.8 even strength, 3.2 power play, PP1, 1.9 penalty kill (pair 1)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
         "His rates per 60 minutes: 5.0 at even strength, 9.1 on the power play, 1.6 shorthanded (31 games this season, shrunk toward his position's rate)",
         "Adjustments: DET shots allowed index x0.91; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.08",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 194s until lines are confirmed",
         "Reached 1+ in 10 of his last 10 games (most recent first: 3, 3, 2, 2, 1, 2, 1, 1, 5, 1)",
         "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
-        "Hit in 86.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.8% raw reads 86.0% (this market's graded legs hit under the model's call)",
+        "Hit in 86.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.6% raw reads 85.7% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
-       ],
-       "game": "DET @ NJD"
-      },
-      {
-       "label": "Connor Brown 1+ shots on goal",
-       "market": "sog",
-       "team": "NJD",
-       "prob": 0.8541,
-       "price": -800.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.91 shots on goal in 17.4 minutes: 12.5 even strength, 2.7 power play, PP1, 2.2 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.1 at even strength, 11.7 on the power play, 3.4 shorthanded (23 games this season, shrunk toward his position's rate)",
-        "Adjustments: DET shots allowed index x0.91; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.08",
-        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 161s until lines are confirmed",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 4, 3, 5, 0, 4, 1, 4, 2, 2)",
-        "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
-        "Hit in 86.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.3% raw reads 85.4% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
       },
@@ -765,7 +745,7 @@
        "label": "Luke Evangelista 1+ shots on goal",
        "market": "sog",
        "team": "NJD",
-       "prob": 0.8479,
+       "prob": 0.8515,
        "price": -800.0,
        "book": "draftkings",
        "matchup": "neutral",
@@ -778,8 +758,31 @@
         "Tonight's deployment: f2 tonight, usually f1 minutes: -67s EV, pp2: 38% of 316s team PP, plus part of his surplus",
         "Reached 1+ in 9 of his last 10 games (most recent first: 3, 3, 0, 2, 1, 1, 2, 3, 4, 1)",
         "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
-        "Hit in 85.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 85.7% raw reads 84.8% (this market's graded legs hit under the model's call)",
+        "Hit in 86.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.1% raw reads 85.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+       ],
+       "game": "DET @ NJD"
+      },
+      {
+       "label": "Connor Brown 1+ shots on goal",
+       "market": "sog",
+       "team": "NJD",
+       "prob": 0.8499,
+       "price": -800.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.92 shots on goal in 17.4 minutes: 12.5 even strength, 2.7 power play, PP1, 2.2 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.1 at even strength, 11.7 on the power play, 3.4 shorthanded (23 games this season, shrunk toward his position's rate)",
+        "Adjustments: DET shots allowed index x0.91; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.08",
+        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 161s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 4, 3, 5, 0, 4, 1, 4, 2, 2)",
+        "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
+        "Hit in 85.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 85.9% raw reads 85.0% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
@@ -788,21 +791,21 @@
        "label": "Emmitt Finnie 1+ shots on goal",
        "market": "sog",
        "team": "DET",
-       "prob": 0.8327,
+       "prob": 0.8271,
        "price": -550.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.88 shots on goal in 17.9 minutes: 15.2 even strength, 1.4 power play, PP1, 1.3 penalty kill (line 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "Projected 1.85 shots on goal in 17.9 minutes: 15.2 even strength, 1.4 power play, PP1, 1.3 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
         "His rates per 60 minutes: 6.1 at even strength, 10.2 on the power play, 3.4 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
+        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.00",
         "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 86s until lines are confirmed",
         "Reached 1+ in 9 of his last 10 games (most recent first: 0, 3, 4, 2, 1, 2, 1, 2, 2, 3)",
         "Script: DET project for 26.4 shots on goal against NJD",
-        "Hit in 84.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.3% raw reads 83.3% (this market's graded legs hit under the model's call)",
+        "Hit in 83.7% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.7% raw reads 82.7% (this market's graded legs hit under the model's call)",
         "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
@@ -811,22 +814,22 @@
        "label": "Moritz Seider 1+ shots on goal",
        "market": "sog",
        "team": "DET",
-       "prob": 0.8154,
-       "price": -550.0,
+       "prob": 0.8065,
+       "price": -700.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.91 shots on goal in 25.6 minutes: 21.8 even strength, 2.0 power play, PP1, 1.8 penalty kill (pair 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "Projected 1.87 shots on goal in 25.6 minutes: 21.8 even strength, 2.0 power play, PP1, 1.8 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
         "His rates per 60 minutes: 4.1 at even strength, 10.7 on the power play, 1.3 shorthanded (29 games this season, shrunk toward his position's rate)",
-        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
+        "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.00",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 122s until lines are confirmed",
         "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 3, 2, 1, 1, 1, 0, 0, 2)",
         "Script: DET project for 26.4 shots on goal against NJD",
-        "Hit in 82.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 82.6% raw reads 81.5% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+        "Hit in 81.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.8% raw reads 80.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
       },
@@ -834,21 +837,21 @@
        "label": "Jack Hughes 1+ points",
        "market": "pts",
        "team": "NJD",
-       "prob": 0.7427,
-       "price": -390.0,
+       "prob": 0.7499,
+       "price": -370.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
         "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
         "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
         "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
         "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
         "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-        "Hit in 72.1% of 20,000 simulated games",
-        "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+        "Hit in 72.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
       },
@@ -856,21 +859,21 @@
        "label": "Timo Meier anytime goal scorer",
        "market": "goals",
        "team": "NJD",
-       "prob": 0.3693,
+       "prob": 0.3702,
        "price": 185.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
         "Projected 0.39 goals in 17.8 minutes: 15.3 even strength, 2.2 power play, PP1, 0.3 penalty kill (line 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
         "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
         "His share: 1.14 expected goals and 0.98 assists per 60 at even strength, 2.77 and 1.63 on the power play; on the ice for 3.5 team expected goals per 60",
         "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 134s until lines are confirmed",
         "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 1, 0, 1, 1, 1)",
-        "Hit in 32.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 32.7% raw reads 36.9% (this market's graded legs hit over the model's call)",
+        "Hit in 32.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 32.8% raw reads 37.0% (this market's graded legs hit over the model's call)",
         "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
@@ -881,10 +884,10 @@
      "id": "2026-12-09-DET-NJD-atg",
      "kind": "atg",
      "title": "Anytime goal scorer",
-     "chance": 0.1535,
-     "miss": 0.8466,
-     "book_price": 541,
-     "lift": 1.011,
+     "chance": 0.1473,
+     "miss": 0.8527,
+     "book_price": 556,
+     "lift": 0.969,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -895,22 +898,22 @@
        "label": "Jack Hughes anytime goal scorer",
        "market": "goals",
        "team": "NJD",
-       "prob": 0.411,
-       "price": 125.0,
+       "prob": 0.4104,
+       "price": 130.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
         "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
         "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
         "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
         "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
         "Hit in 36.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+        "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
       },
@@ -918,21 +921,21 @@
        "label": "Timo Meier anytime goal scorer",
        "market": "goals",
        "team": "NJD",
-       "prob": 0.3693,
+       "prob": 0.3702,
        "price": 185.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
         "Projected 0.39 goals in 17.8 minutes: 15.3 even strength, 2.2 power play, PP1, 0.3 penalty kill (line 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
         "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
         "His share: 1.14 expected goals and 0.98 assists per 60 at even strength, 2.77 and 1.63 on the power play; on the ice for 3.5 team expected goals per 60",
         "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 134s until lines are confirmed",
         "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 1, 0, 1, 1, 1)",
-        "Hit in 32.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 32.7% raw reads 36.9% (this market's graded legs hit over the model's call)",
+        "Hit in 32.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 32.8% raw reads 37.0% (this market's graded legs hit over the model's call)",
         "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NJD"
@@ -940,7 +943,7 @@
      ]
     }
    ],
-   "removed_count": 492,
+   "removed_count": 506,
    "projections": [
     {
      "player": "Moritz Seider",
@@ -949,13 +952,13 @@
      "toi_min": 25.6,
      "line": "d1",
      "pp": "pp1",
-     "sog": 1.91,
-     "pts": 0.49,
-     "goals": 0.08,
-     "ast": 0.41,
-     "hits": 1.46,
-     "blk": 2.51,
-     "atg": 0.0772
+     "sog": 1.87,
+     "pts": 0.45,
+     "goals": 0.07,
+     "ast": 0.38,
+     "hits": 1.44,
+     "blk": 2.5,
+     "atg": 0.07
     },
     {
      "player": "Luke Hughes",
@@ -964,13 +967,28 @@
      "toi_min": 24.9,
      "line": "d1",
      "pp": "pp1",
-     "sog": 2.14,
+     "sog": 2.15,
      "pts": 0.53,
      "goals": 0.17,
      "ast": 0.36,
      "hits": 0.43,
      "blk": 0.93,
-     "atg": 0.1558
+     "atg": 0.1571
+    },
+    {
+     "player": "Simon Edvinsson",
+     "team": "DET",
+     "pos": "D",
+     "toi_min": 21.5,
+     "line": "d2",
+     "pp": null,
+     "sog": 1.2,
+     "pts": 0.25,
+     "goals": 0.08,
+     "ast": 0.18,
+     "hits": 1.25,
+     "blk": 2.05,
+     "atg": 0.0752
     },
     {
      "player": "Ben Chiarot",
@@ -979,13 +997,13 @@
      "toi_min": 21.4,
      "line": "d1",
      "pp": null,
-     "sog": 1.27,
-     "pts": 0.2,
+     "sog": 1.23,
+     "pts": 0.18,
      "goals": 0.05,
-     "ast": 0.15,
+     "ast": 0.13,
      "hits": 1.53,
-     "blk": 2.03,
-     "atg": 0.0526
+     "blk": 2.06,
+     "atg": 0.0483
     },
     {
      "player": "Jack Hughes",
@@ -994,13 +1012,13 @@
      "toi_min": 20.7,
      "line": "f1",
      "pp": "pp1",
-     "sog": 3.29,
+     "sog": 3.31,
      "pts": 1.28,
      "goals": 0.46,
      "ast": 0.83,
-     "hits": 0.17,
-     "blk": 0.59,
-     "atg": 0.3671
+     "hits": 0.16,
+     "blk": 0.6,
+     "atg": 0.3665
     },
     {
      "player": "Dougie Hamilton",
@@ -1009,13 +1027,13 @@
      "toi_min": 20.5,
      "line": "d2",
      "pp": "pp2",
-     "sog": 2.29,
+     "sog": 2.28,
      "pts": 0.46,
      "goals": 0.14,
      "ast": 0.33,
-     "hits": 0.98,
+     "hits": 0.99,
      "blk": 1.27,
-     "atg": 0.128
+     "atg": 0.129
     },
     {
      "player": "Justin Faulk",
@@ -1024,13 +1042,13 @@
      "toi_min": 20.2,
      "line": "d3",
      "pp": "pp2",
-     "sog": 1.57,
-     "pts": 0.26,
-     "goals": 0.09,
-     "ast": 0.17,
+     "sog": 1.54,
+     "pts": 0.24,
+     "goals": 0.08,
+     "ast": 0.16,
      "hits": 0.95,
-     "blk": 1.7,
-     "atg": 0.0902
+     "blk": 1.73,
+     "atg": 0.081
     },
     {
      "player": "Jonas Siegenthaler",
@@ -1039,13 +1057,13 @@
      "toi_min": 20.1,
      "line": "d1",
      "pp": null,
-     "sog": 0.87,
+     "sog": 0.86,
      "pts": 0.37,
      "goals": 0.05,
      "ast": 0.31,
-     "hits": 1.04,
-     "blk": 1.74,
-     "atg": 0.0533
+     "hits": 1.03,
+     "blk": 1.73,
+     "atg": 0.0531
     },
     {
      "player": "Andrew Copp",
@@ -1054,13 +1072,13 @@
      "toi_min": 19.2,
      "line": "f1",
      "pp": "pp2",
-     "sog": 1.79,
-     "pts": 0.59,
-     "goals": 0.21,
-     "ast": 0.38,
-     "hits": 0.81,
-     "blk": 0.78,
-     "atg": 0.1887
+     "sog": 1.76,
+     "pts": 0.55,
+     "goals": 0.19,
+     "ast": 0.36,
+     "hits": 0.79,
+     "blk": 0.77,
+     "atg": 0.1734
     },
     {
      "player": "Lucas Raymond",
@@ -1069,13 +1087,13 @@
      "toi_min": 18.9,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.2,
-     "pts": 0.73,
+     "sog": 2.14,
+     "pts": 0.7,
      "goals": 0.24,
-     "ast": 0.49,
-     "hits": 0.56,
-     "blk": 0.34,
-     "atg": 0.2102
+     "ast": 0.46,
+     "hits": 0.55,
+     "blk": 0.35,
+     "atg": 0.2115
     },
     {
      "player": "Alex DeBrincat",
@@ -1084,13 +1102,13 @@
      "toi_min": 18.2,
      "line": "f2",
      "pp": "pp1",
-     "sog": 2.96,
-     "pts": 0.66,
-     "goals": 0.3,
-     "ast": 0.36,
+     "sog": 2.92,
+     "pts": 0.63,
+     "goals": 0.29,
+     "ast": 0.34,
      "hits": 0.73,
      "blk": 0.58,
-     "atg": 0.258
+     "atg": 0.2467
     },
     {
      "player": "Nico Hischier",
@@ -1100,12 +1118,12 @@
      "line": "f2",
      "pp": "pp1",
      "sog": 2.16,
-     "pts": 0.83,
+     "pts": 0.82,
      "goals": 0.32,
-     "ast": 0.51,
+     "ast": 0.5,
      "hits": 0.85,
-     "blk": 0.65,
-     "atg": 0.2725
+     "blk": 0.66,
+     "atg": 0.2727
     },
     {
      "player": "Emmitt Finnie",
@@ -1114,13 +1132,13 @@
      "toi_min": 17.9,
      "line": "f1",
      "pp": "pp1",
-     "sog": 1.88,
-     "pts": 0.48,
+     "sog": 1.85,
+     "pts": 0.46,
      "goals": 0.23,
-     "ast": 0.25,
+     "ast": 0.23,
      "hits": 1.42,
-     "blk": 0.76,
-     "atg": 0.206
+     "blk": 0.75,
+     "atg": 0.2021
     },
     {
      "player": "Timo Meier",
@@ -1130,12 +1148,12 @@
      "line": "f1",
      "pp": "pp1",
      "sog": 3.08,
-     "pts": 0.8,
+     "pts": 0.81,
      "goals": 0.39,
      "ast": 0.41,
-     "hits": 1.67,
+     "hits": 1.68,
      "blk": 0.76,
-     "atg": 0.3273
+     "atg": 0.3282
     },
     {
      "player": "Albert Johansson",
@@ -1144,13 +1162,13 @@
      "toi_min": 17.5,
      "line": "d3",
      "pp": null,
-     "sog": 1.04,
-     "pts": 0.2,
+     "sog": 1.02,
+     "pts": 0.18,
      "goals": 0.05,
-     "ast": 0.15,
-     "hits": 0.65,
+     "ast": 0.13,
+     "hits": 0.64,
      "blk": 1.19,
-     "atg": 0.047
+     "atg": 0.045
     },
     {
      "player": "Connor Brown",
@@ -1159,12 +1177,12 @@
      "toi_min": 17.4,
      "line": "f1",
      "pp": "pp1",
-     "sog": 1.91,
-     "pts": 0.78,
+     "sog": 1.92,
+     "pts": 0.79,
      "goals": 0.34,
-     "ast": 0.44,
-     "hits": 0.56,
-     "blk": 0.5,
+     "ast": 0.45,
+     "hits": 0.57,
+     "blk": 0.49,
      "atg": 0.2893
     },
     {
@@ -1174,13 +1192,13 @@
      "toi_min": 16.9,
      "line": "f2",
      "pp": "pp1",
-     "sog": 2.57,
-     "pts": 0.65,
-     "goals": 0.28,
-     "ast": 0.37,
-     "hits": 0.42,
+     "sog": 2.52,
+     "pts": 0.62,
+     "goals": 0.27,
+     "ast": 0.35,
+     "hits": 0.43,
      "blk": 0.58,
-     "atg": 0.2436
+     "atg": 0.2362
     },
     {
      "player": "Arseny Gritsyuk",
@@ -1194,8 +1212,8 @@
      "goals": 0.28,
      "ast": 0.42,
      "hits": 1.06,
-     "blk": 0.48,
-     "atg": 0.2462
+     "blk": 0.49,
+     "atg": 0.2465
     },
     {
      "player": "Luke Evangelista",
@@ -1205,12 +1223,12 @@
      "line": "f2",
      "pp": "pp2",
      "sog": 1.98,
-     "pts": 0.78,
-     "goals": 0.26,
+     "pts": 0.77,
+     "goals": 0.25,
      "ast": 0.52,
-     "hits": 0.49,
-     "blk": 0.3,
-     "atg": 0.2265
+     "hits": 0.5,
+     "blk": 0.29,
+     "atg": 0.2243
     },
     {
      "player": "J.T. Compher",
@@ -1220,12 +1238,12 @@
      "line": "f3",
      "pp": "pp2",
      "sog": 1.35,
-     "pts": 0.37,
+     "pts": 0.35,
      "goals": 0.14,
-     "ast": 0.23,
-     "hits": 0.42,
-     "blk": 0.6,
-     "atg": 0.133
+     "ast": 0.21,
+     "hits": 0.43,
+     "blk": 0.61,
+     "atg": 0.13
     },
     {
      "player": "Anton Silaev",
@@ -1238,9 +1256,9 @@
      "pts": 0.24,
      "goals": 0.06,
      "ast": 0.18,
-     "hits": 2.46,
-     "blk": 1.05,
-     "atg": 0.0588
+     "hits": 2.45,
+     "blk": 1.06,
+     "atg": 0.0585
     },
     {
      "player": "Declan Chisholm",
@@ -1249,13 +1267,13 @@
      "toi_min": 14.2,
      "line": "d3",
      "pp": null,
-     "sog": 0.77,
+     "sog": 0.76,
      "pts": 0.19,
      "goals": 0.04,
      "ast": 0.15,
-     "hits": 0.39,
+     "hits": 0.38,
      "blk": 0.98,
-     "atg": 0.0396
+     "atg": 0.0393
     },
     {
      "player": "Anton Johansson",
@@ -1264,13 +1282,13 @@
      "toi_min": 14.2,
      "line": "d2",
      "pp": null,
-     "sog": 1.1,
-     "pts": 0.18,
+     "sog": 1.06,
+     "pts": 0.16,
      "goals": 0.04,
-     "ast": 0.13,
-     "hits": 1.17,
+     "ast": 0.12,
+     "hits": 1.16,
      "blk": 0.91,
-     "atg": 0.0437
+     "atg": 0.0394
     },
     {
      "player": "Brenden Dillon",
@@ -1283,9 +1301,9 @@
      "pts": 0.15,
      "goals": 0.03,
      "ast": 0.12,
-     "hits": 1.97,
-     "blk": 1.01,
-     "atg": 0.029
+     "hits": 1.98,
+     "blk": 1.02,
+     "atg": 0.0289
     },
     {
      "player": "Marco Kasper",
@@ -1294,13 +1312,13 @@
      "toi_min": 13.6,
      "line": "f3",
      "pp": "pp2",
-     "sog": 1.63,
-     "pts": 0.36,
-     "goals": 0.16,
-     "ast": 0.2,
-     "hits": 1.82,
+     "sog": 1.56,
+     "pts": 0.33,
+     "goals": 0.14,
+     "ast": 0.19,
+     "hits": 1.85,
      "blk": 0.6,
-     "atg": 0.1454
+     "atg": 0.1313
     },
     {
      "player": "Michael Brandsegg-Nyg\u00e5rd",
@@ -1309,13 +1327,13 @@
      "toi_min": 13.5,
      "line": "f3",
      "pp": null,
-     "sog": 1.47,
-     "pts": 0.41,
-     "goals": 0.18,
-     "ast": 0.22,
-     "hits": 3.98,
+     "sog": 1.43,
+     "pts": 0.38,
+     "goals": 0.17,
+     "ast": 0.21,
+     "hits": 4.0,
      "blk": 0.3,
-     "atg": 0.1653
+     "atg": 0.1596
     },
     {
      "player": "Kirby Dach",
@@ -1324,13 +1342,13 @@
      "toi_min": 12.3,
      "line": "f4",
      "pp": "pp2",
-     "sog": 1.04,
-     "pts": 0.31,
+     "sog": 1.03,
+     "pts": 0.29,
      "goals": 0.13,
-     "ast": 0.18,
-     "hits": 1.16,
-     "blk": 0.69,
-     "atg": 0.1228
+     "ast": 0.17,
+     "hits": 1.18,
+     "blk": 0.7,
+     "atg": 0.1181
     },
     {
      "player": "Jesper Boqvist",
@@ -1339,13 +1357,13 @@
      "toi_min": 11.4,
      "line": "f4",
      "pp": "pp2",
-     "sog": 1.11,
-     "pts": 0.35,
+     "sog": 1.12,
+     "pts": 0.36,
      "goals": 0.16,
      "ast": 0.19,
-     "hits": 1.64,
+     "hits": 1.62,
      "blk": 0.37,
-     "atg": 0.1499
+     "atg": 0.151
     },
     {
      "player": "Riley Tufte",
@@ -1354,12 +1372,12 @@
      "toi_min": 11.1,
      "line": "f3",
      "pp": null,
-     "sog": 1.18,
+     "sog": 1.17,
      "pts": 0.38,
      "goals": 0.17,
      "ast": 0.21,
-     "hits": 1.41,
-     "blk": 0.35,
+     "hits": 1.42,
+     "blk": 0.36,
      "atg": 0.1583
     },
     {
@@ -1369,13 +1387,13 @@
      "toi_min": 11.1,
      "line": "f2",
      "pp": null,
-     "sog": 0.97,
-     "pts": 0.3,
-     "goals": 0.1,
-     "ast": 0.2,
-     "hits": 0.79,
+     "sog": 0.95,
+     "pts": 0.28,
+     "goals": 0.09,
+     "ast": 0.19,
+     "hits": 0.78,
      "blk": 0.36,
-     "atg": 0.0941
+     "atg": 0.0882
     },
     {
      "player": "Stefan Noesen",
@@ -1384,13 +1402,13 @@
      "toi_min": 10.6,
      "line": "f3",
      "pp": "pp2",
-     "sog": 1.12,
+     "sog": 1.11,
      "pts": 0.33,
      "goals": 0.17,
      "ast": 0.16,
-     "hits": 1.52,
-     "blk": 0.37,
-     "atg": 0.1587
+     "hits": 1.51,
+     "blk": 0.39,
+     "atg": 0.1569
     },
     {
      "player": "Lenni Hameenaho",
@@ -1399,12 +1417,12 @@
      "toi_min": 10.4,
      "line": "f4",
      "pp": null,
-     "sog": 1.21,
-     "pts": 0.43,
+     "sog": 1.19,
+     "pts": 0.42,
      "goals": 0.15,
      "ast": 0.28,
-     "hits": 0.74,
-     "blk": 0.41,
+     "hits": 0.73,
+     "blk": 0.4,
      "atg": 0.1384
     },
     {
@@ -1414,13 +1432,13 @@
      "toi_min": 10.4,
      "line": "f4",
      "pp": null,
-     "sog": 0.78,
-     "pts": 0.2,
+     "sog": 0.76,
+     "pts": 0.18,
      "goals": 0.08,
-     "ast": 0.12,
-     "hits": 2.52,
-     "blk": 0.51,
-     "atg": 0.075
+     "ast": 0.11,
+     "hits": 2.51,
+     "blk": 0.53,
+     "atg": 0.0731
     },
     {
      "player": "Carter Mazur",
@@ -1429,13 +1447,13 @@
      "toi_min": 10.1,
      "line": "f4",
      "pp": null,
-     "sog": 0.87,
-     "pts": 0.29,
-     "goals": 0.11,
-     "ast": 0.19,
-     "hits": 1.43,
-     "blk": 0.36,
-     "atg": 0.0998
+     "sog": 0.86,
+     "pts": 0.27,
+     "goals": 0.1,
+     "ast": 0.17,
+     "hits": 1.44,
+     "blk": 0.37,
+     "atg": 0.0919
     },
     {
      "player": "Marc McLaughlin",
@@ -1444,13 +1462,13 @@
      "toi_min": 8.2,
      "line": "f3",
      "pp": null,
-     "sog": 0.8,
+     "sog": 0.81,
      "pts": 0.29,
      "goals": 0.12,
      "ast": 0.17,
-     "hits": 0.76,
-     "blk": 0.31,
-     "atg": 0.1132
+     "hits": 0.75,
+     "blk": 0.3,
+     "atg": 0.113
     }
    ]
   },
@@ -1968,6 +1986,475 @@
         "Hit in 67.7% of 20,000 simulated games",
         "Calibrated from graded legs: 67.7% raw reads 71.1% (this market's graded legs hit over the model's call)",
         "Listed at fanduel at -192 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-09-TOR-DAL-deep4",
+     "kind": "deep4",
+     "title": "4-leg slip \u00b7 deeper SGP (on request)",
+     "chance": 0.2312,
+     "miss": 0.7688,
+     "book_price": 231,
+     "lift": 1.021,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": null,
+     "kelly_stake": null,
+     "relaxed": true,
+     "filled": true,
+     "note": "Built on the owner's request (9 December 2026) for this game: a deeper same-game slip, the most likely set of the game's listed legs. Relaxed: its chance is under the 25% a standing 4-leg slip needs.",
+     "legs": [
+      {
+       "label": "Roope Hintz 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8636,
+       "price": -900.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.05 shots on goal in 15.8 minutes: 13.0 even strength, 2.8 power play, PP1, 0.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.3 at even strength, 12.3 on the power play, 3.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 257s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 3, 1, 2, 2, 1, 3, 2, 0, 0)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 87.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.2% raw reads 86.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Miro Heiskanen 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8112,
+       "price": -750.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.84 shots on goal in 25.0 minutes: 18.5 even strength, 2.9 power play, PP1, 3.5 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.4 at even strength, 5.0 on the power play, 2.7 shorthanded (24 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 257s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 0, 3, 3, 2, 2, 2, 1, 1, 0)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 82.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 82.2% raw reads 81.1% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Tyler Seguin 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8022,
+       "price": -600.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.71 shots on goal in 14.3 minutes: 13.3 even strength, 1.0 power play, PP2, 0.0 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.4 at even strength, 12.2 on the power play, 4.2 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f3 tonight, usually f2 minutes: -37s EV, pp2 on the projected lines: power-play time kept at his usual 60s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 3, 0, 2, 1, 4, 1, 1, 1, 3)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 81.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.4% raw reads 80.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Jason Robertson anytime goal scorer",
+       "market": "goals",
+       "team": "DAL",
+       "prob": 0.4028,
+       "price": 125.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 0.44 goals in 19.8 minutes: 16.6 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.21 from his own baseline)",
+        "DAL expected goals 2.92 before empty net and overtime (0.71 of it on the power play), against Sergei Bobrovsky (GSAx -0.13 per 60)",
+        "His share: 1.03 expected goals and 1.45 assists per 60 at even strength, 2.24 and 4.48 on the power play; on the ice for 3.2 team expected goals per 60",
+        "Finishing 1.07 goals per expected goal (shrunk hard toward 1.00)",
+        "Tonight's deployment: pp1: 62% of 257s team PP, plus part of his surplus",
+        "Reached 1+ in 4 of his last 10 games (most recent first: 0, 1, 0, 2, 2, 0, 0, 0, 0, 1)",
+        "Hit in 35.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 35.9% raw reads 40.3% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-09-TOR-DAL-deep6",
+     "kind": "deep6",
+     "title": "6-leg slip \u00b7 deeper SGP (on request)",
+     "chance": 0.3105,
+     "miss": 0.6895,
+     "book_price": 143,
+     "lift": 1.116,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": null,
+     "kelly_stake": null,
+     "relaxed": true,
+     "filled": true,
+     "note": "Built on the owner's request (9 December 2026) for this game: a deeper same-game slip, the most likely set of the game's listed legs. Relaxed: it carries 6 shots legs on DAL's shot script (the standing rule allows 3).",
+     "legs": [
+      {
+       "label": "Roope Hintz 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8636,
+       "price": -900.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.05 shots on goal in 15.8 minutes: 13.0 even strength, 2.8 power play, PP1, 0.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.3 at even strength, 12.3 on the power play, 3.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 257s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 3, 1, 2, 2, 1, 3, 2, 0, 0)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 87.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.2% raw reads 86.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Miro Heiskanen 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8112,
+       "price": -750.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.84 shots on goal in 25.0 minutes: 18.5 even strength, 2.9 power play, PP1, 3.5 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.4 at even strength, 5.0 on the power play, 2.7 shorthanded (24 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 257s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 0, 3, 3, 2, 2, 2, 1, 1, 0)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 82.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 82.2% raw reads 81.1% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Thomas Harley 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8025,
+       "price": -600.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.78 shots on goal in 24.0 minutes: 21.2 even strength, 1.5 power play, PP2, 1.3 penalty kill (pair 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.3 at even strength, 6.7 on the power play, 1.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: d2 tonight, usually d1 minutes: -58s EV, pp2 on the projected lines: power-play time kept at his usual 87s until lines are confirmed",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 1, 1, 1, 1, 3, 1, 2, 3, 1, 3)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 81.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.4% raw reads 80.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Tyler Seguin 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8022,
+       "price": -600.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.71 shots on goal in 14.3 minutes: 13.3 even strength, 1.0 power play, PP2, 0.0 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.4 at even strength, 12.2 on the power play, 4.2 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f3 tonight, usually f2 minutes: -37s EV, pp2 on the projected lines: power-play time kept at his usual 60s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 3, 0, 2, 1, 4, 1, 1, 1, 3)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 81.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.4% raw reads 80.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Arttu Hyry 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.7859,
+       "price": -400.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.59 shots on goal in 14.3 minutes: 12.2 even strength, 0.0 power play, 2.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.5 at even strength, 12.1 on the power play, 4.9 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 0, 1, 1, 0, 2, 2, 3, 0, 1, 2)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 79.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 79.8% raw reads 78.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Jason Robertson 2+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.7852,
+       "price": -750.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 3.34 shots on goal in 19.8 minutes: 16.6 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 9.1 at even strength, 13.0 on the power play, 3.4 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: pp1: 62% of 257s team PP, plus part of his surplus",
+        "Reached 2+ in 8 of his last 10 games (most recent first: 3, 5, 4, 5, 6, 1, 1, 4, 3, 3)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 79.7% of 20,000 simulated games",
+        "Calibrated from graded legs: 79.7% raw reads 78.5% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-09-TOR-DAL-deep8",
+     "kind": "deep8",
+     "title": "8-leg slip \u00b7 deeper SGP (on request)",
+     "chance": 0.1515,
+     "miss": 0.8486,
+     "book_price": 430,
+     "lift": 1.274,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": null,
+     "kelly_stake": null,
+     "relaxed": true,
+     "filled": true,
+     "note": "Built on the owner's request (9 December 2026) for this game: a deeper same-game slip, the most likely set of the game's listed legs. Relaxed: it carries 6 shots legs on DAL's shot script (the standing rule allows 3); Jason Robertson 1+ points (68%) is under the 70% leg floor; Mikko Rantanen 1+ points (66%) is under the 70% leg floor.",
+     "legs": [
+      {
+       "label": "Roope Hintz 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8636,
+       "price": -900.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.05 shots on goal in 15.8 minutes: 13.0 even strength, 2.8 power play, PP1, 0.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.3 at even strength, 12.3 on the power play, 3.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 257s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 3, 1, 2, 2, 1, 3, 2, 0, 0)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 87.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.2% raw reads 86.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Miro Heiskanen 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8112,
+       "price": -750.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.84 shots on goal in 25.0 minutes: 18.5 even strength, 2.9 power play, PP1, 3.5 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.4 at even strength, 5.0 on the power play, 2.7 shorthanded (24 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed, pp1: 62% of 257s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 2, 0, 3, 3, 2, 2, 2, 1, 1, 0)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 82.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 82.2% raw reads 81.1% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Thomas Harley 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8025,
+       "price": -600.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.78 shots on goal in 24.0 minutes: 21.2 even strength, 1.5 power play, PP2, 1.3 penalty kill (pair 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.3 at even strength, 6.7 on the power play, 1.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: d2 tonight, usually d1 minutes: -58s EV, pp2 on the projected lines: power-play time kept at his usual 87s until lines are confirmed",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 1, 1, 1, 1, 3, 1, 2, 3, 1, 3)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 81.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.4% raw reads 80.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Tyler Seguin 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.8022,
+       "price": -600.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.71 shots on goal in 14.3 minutes: 13.3 even strength, 1.0 power play, PP2, 0.0 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.4 at even strength, 12.2 on the power play, 4.2 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f3 tonight, usually f2 minutes: -37s EV, pp2 on the projected lines: power-play time kept at his usual 60s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 3, 0, 2, 1, 4, 1, 1, 1, 3)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 81.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.4% raw reads 80.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Arttu Hyry 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.7859,
+       "price": -400.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.59 shots on goal in 14.3 minutes: 12.2 even strength, 0.0 power play, 2.1 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.5 at even strength, 12.1 on the power play, 4.9 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 0, 1, 1, 0, 2, 2, 3, 0, 1, 2)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 79.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 79.8% raw reads 78.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Justin Hryckowian 1+ shots on goal",
+       "market": "sog",
+       "team": "DAL",
+       "prob": 0.7442,
+       "price": -310.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.41 shots on goal in 15.2 minutes: 12.2 even strength, 1.3 power play, PP2, 1.7 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.9 at even strength, 11.5 on the power play, 2.2 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: TOR shots allowed index x1.05; DAL rink SOG bias x0.99; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 78s until lines are confirmed",
+        "Reached 1+ in 5 of his last 10 games (most recent first: 2, 0, 4, 0, 5, 0, 1, 0, 1, 0)",
+        "Script: DAL project for 26.8 shots on goal against TOR; when it trails after two periods it shoots +2% against its average",
+        "Hit in 75.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 75.8% raw reads 74.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -310 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Jason Robertson 1+ points",
+       "market": "pts",
+       "team": "DAL",
+       "prob": 0.6793,
+       "price": -270.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.05 points in 19.8 minutes: 16.6 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.21 from his own baseline)",
+        "DAL expected goals 2.92 before empty net and overtime (0.71 of it on the power play), against Sergei Bobrovsky (GSAx -0.13 per 60)",
+        "His share: 1.03 expected goals and 1.45 assists per 60 at even strength, 2.24 and 4.48 on the power play; on the ice for 3.2 team expected goals per 60",
+        "Tonight's deployment: pp1: 62% of 257s team PP, plus part of his surplus",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 2, 2, 0, 4, 3, 0, 0, 2, 2, 2)",
+        "Hit in 65.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 65.5% raw reads 67.9% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+       ],
+       "game": "TOR @ DAL"
+      },
+      {
+       "label": "Mikko Rantanen 1+ points",
+       "market": "pts",
+       "team": "DAL",
+       "prob": 0.6634,
+       "price": -275.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.00 points in 18.7 minutes: 15.5 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.21 from his own baseline)",
+        "DAL expected goals 2.92 before empty net and overtime (0.71 of it on the power play), against Sergei Bobrovsky (GSAx -0.13 per 60)",
+        "His share: 0.82 expected goals and 1.62 assists per 60 at even strength, 1.71 and 4.85 on the power play; on the ice for 3.2 team expected goals per 60",
+        "Tonight's deployment: f2 tonight, usually f1 minutes: -83s EV, pp1: 62% of 257s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 3, 1, 2, 2, 1, 0, 1, 1, 4, 0)",
+        "Hit in 63.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 63.9% raw reads 66.3% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -275 for this rung; the price is not an input to the pick"
        ],
        "game": "TOR @ DAL"
       }
@@ -2704,14 +3191,25 @@
    },
    "game_lines": [
     {
+     "book": "draftkings",
+     "market": "total",
+     "side": "under",
+     "line": 6.5,
+     "price": -108.0,
+     "model_prob": 0.5397,
+     "implied_prob": 0.4957,
+     "edge": 0.0441,
+     "tier": "play"
+    },
+    {
      "book": "fanduel",
-     "market": "ml",
-     "side": "SJS",
-     "line": 0.0,
-     "price": 188.0,
-     "model_prob": 0.3626,
-     "implied_prob": 0.3325,
-     "edge": 0.0301,
+     "market": "total",
+     "side": "under",
+     "line": 6.5,
+     "price": -110.0,
+     "model_prob": 0.5397,
+     "implied_prob": 0.5,
+     "edge": 0.0397,
      "tier": "lean"
     },
     {
@@ -2726,6 +3224,28 @@
      "tier": "lean"
     },
     {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "SJS",
+     "line": 0.0,
+     "price": 180.0,
+     "model_prob": 0.3626,
+     "implied_prob": 0.3419,
+     "edge": 0.0207,
+     "tier": "lean"
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "draw",
+     "line": 0.0,
+     "price": 370.0,
+     "model_prob": 0.2185,
+     "implied_prob": 0.1979,
+     "edge": 0.0205,
+     "tier": "lean"
+    },
+    {
      "book": "draftkings",
      "market": "ml",
      "side": "SJS",
@@ -2735,39 +3255,6 @@
      "implied_prob": 0.3425,
      "edge": 0.0201,
      "tier": "lean"
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "under",
-     "line": 6.5,
-     "price": -120.0,
-     "model_prob": 0.5397,
-     "implied_prob": 0.5217,
-     "edge": 0.018,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "total",
-     "side": "under",
-     "line": 6.5,
-     "price": -122.0,
-     "model_prob": 0.5397,
-     "implied_prob": 0.5236,
-     "edge": 0.0161,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "draw",
-     "line": 0.0,
-     "price": 360.0,
-     "model_prob": 0.2185,
-     "implied_prob": 0.2027,
-     "edge": 0.0157,
-     "tier": null
     },
     {
      "book": "draftkings",
@@ -2785,10 +3272,10 @@
      "market": "ml3",
      "side": "SJS",
      "line": 0.0,
-     "price": 280.0,
+     "price": 270.0,
      "model_prob": 0.2582,
-     "implied_prob": 0.2454,
-     "edge": 0.0128,
+     "implied_prob": 0.2514,
+     "edge": 0.0068,
      "tier": null
     },
     {
@@ -2800,28 +3287,6 @@
      "model_prob": 0.4336,
      "implied_prob": 0.4486,
      "edge": -0.015,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "total",
-     "side": "over",
-     "line": 6.5,
-     "price": 100.0,
-     "model_prob": 0.4602,
-     "implied_prob": 0.4764,
-     "edge": -0.0161,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "over",
-     "line": 6.5,
-     "price": 100.0,
-     "model_prob": 0.4602,
-     "implied_prob": 0.4783,
-     "edge": -0.018,
      "tier": null
     },
     {
@@ -2837,6 +3302,28 @@
     },
     {
      "book": "fanduel",
+     "market": "ml",
+     "side": "LAK",
+     "line": 0.0,
+     "price": -220.0,
+     "model_prob": 0.6374,
+     "implied_prob": 0.6581,
+     "edge": -0.0207,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "LAK",
+     "line": 0.0,
+     "price": -145.0,
+     "model_prob": 0.5233,
+     "implied_prob": 0.5506,
+     "edge": -0.0273,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
      "market": "spread",
      "side": "LAK",
      "line": -1.5,
@@ -2848,24 +3335,24 @@
     },
     {
      "book": "fanduel",
-     "market": "ml3",
-     "side": "LAK",
-     "line": 0.0,
-     "price": -145.0,
-     "model_prob": 0.5233,
-     "implied_prob": 0.5519,
-     "edge": -0.0285,
+     "market": "total",
+     "side": "over",
+     "line": 6.5,
+     "price": -110.0,
+     "model_prob": 0.4602,
+     "implied_prob": 0.5,
+     "edge": -0.0398,
      "tier": null
     },
     {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "LAK",
-     "line": 0.0,
-     "price": -230.0,
-     "model_prob": 0.6374,
-     "implied_prob": 0.6675,
-     "edge": -0.0301,
+     "book": "draftkings",
+     "market": "total",
+     "side": "over",
+     "line": 6.5,
+     "price": -112.0,
+     "model_prob": 0.4602,
+     "implied_prob": 0.5043,
+     "edge": -0.0441,
      "tier": null
     }
    ],
@@ -2885,7 +3372,7 @@
     "side": "LAK",
     "p": 0.674,
     "p_raw": 0.6374,
-    "price": -230.0,
+    "price": -220.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -2897,7 +3384,7 @@
     "line": 0.0,
     "prob": 0.674,
     "prob_raw": 0.6374,
-    "price": -230.0,
+    "price": -220.0,
     "book": "fanduel",
     "bar": 0.7,
     "clears": false,
@@ -3167,7 +3654,7 @@
      "title": "8-leg slip",
      "chance": 0.1331,
      "miss": 0.8669,
-     "book_price": 656,
+     "book_price": 633,
      "lift": 1.156,
      "priced": true,
      "rungs_verified": true,
@@ -3315,7 +3802,7 @@
        "market": "pts",
        "team": "LAK",
        "prob": 0.7,
-       "price": -360.0,
+       "price": -380.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -3327,7 +3814,7 @@
         "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 1, 4, 1, 1, 1, 0, 1, 4)",
         "Hit in 67.7% of 20,000 simulated games",
         "Calibrated from graded legs: 67.7% raw reads 70.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ LAK"
       },
@@ -3336,7 +3823,7 @@
        "market": "goals",
        "team": "LAK",
        "prob": 0.3951,
-       "price": 155.0,
+       "price": 150.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -3349,7 +3836,7 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 1, 0, 1, 0, 0)",
         "Hit in 35.2% of 20,000 simulated games",
         "Calibrated from graded legs: 35.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ LAK"
       }
@@ -3361,7 +3848,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.1556,
      "miss": 0.8444,
-     "book_price": 525,
+     "book_price": 500,
      "lift": 1.018,
      "priced": true,
      "rungs_verified": true,
@@ -3374,7 +3861,7 @@
        "market": "goals",
        "team": "LAK",
        "prob": 0.3951,
-       "price": 155.0,
+       "price": 150.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -3387,7 +3874,7 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 1, 0, 1, 0, 0)",
         "Hit in 35.2% of 20,000 simulated games",
         "Calibrated from graded legs: 35.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ LAK"
       },
@@ -3396,7 +3883,7 @@
        "market": "goals",
        "team": "LAK",
        "prob": 0.3867,
-       "price": 145.0,
+       "price": 140.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -3409,7 +3896,7 @@
         "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 0, 0, 1, 0, 0, 0, 0, 0)",
         "Hit in 34.4% of 20,000 simulated games",
         "Calibrated from graded legs: 34.4% raw reads 38.7% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ LAK"
       }
@@ -3966,9 +4453,9 @@
    "id": "2026-12-09-sc1-8481559",
    "kind": "sc1-8481559",
    "title": "Anytime scorer single",
-   "chance": 0.411,
-   "miss": 0.589,
-   "book_price": 125,
+   "chance": 0.41045,
+   "miss": 0.58955,
+   "book_price": 130,
    "games": [
     "DET @ NJD"
    ],
@@ -3987,22 +4474,22 @@
      "label": "Jack Hughes anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.411,
-     "price": 125.0,
+     "prob": 0.4104,
+     "price": 130.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 36.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     }
@@ -4060,7 +4547,7 @@
    "title": "Anytime scorer single",
    "chance": 0.3951,
    "miss": 0.6049,
-   "book_price": 155,
+   "book_price": 150,
    "games": [
     "SJS @ LAK"
    ],
@@ -4080,7 +4567,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3951,
-     "price": 155.0,
+     "price": 150.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4093,7 +4580,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 1, 0, 1, 0, 0)",
       "Hit in 35.2% of 20,000 simulated games",
       "Calibrated from graded legs: 35.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -4105,7 +4592,7 @@
    "title": "Anytime scorer single",
    "chance": 0.38675,
    "miss": 0.61325,
-   "book_price": 145,
+   "book_price": 140,
    "games": [
     "SJS @ LAK"
    ],
@@ -4125,7 +4612,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3867,
-     "price": 145.0,
+     "price": 140.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4138,7 +4625,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 0, 0, 1, 0, 0, 0, 0, 0)",
       "Hit in 34.4% of 20,000 simulated games",
       "Calibrated from graded legs: 34.4% raw reads 38.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -4194,8 +4681,8 @@
    "id": "2026-12-09-sc1-8478414",
    "kind": "sc1-8478414",
    "title": "Anytime scorer single",
-   "chance": 0.3693,
-   "miss": 0.6307,
+   "chance": 0.3702,
+   "miss": 0.6298,
    "book_price": 185,
    "games": [
     "DET @ NJD"
@@ -4215,21 +4702,21 @@
      "label": "Timo Meier anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.3693,
+     "prob": 0.3702,
      "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.39 goals in 17.8 minutes: 15.3 even strength, 2.2 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 0.98 assists per 60 at even strength, 2.77 and 1.63 on the power play; on the ice for 3.5 team expected goals per 60",
       "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 134s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 1, 0, 1, 1, 1)",
-      "Hit in 32.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.7% raw reads 36.9% (this market's graded legs hit over the model's call)",
+      "Hit in 32.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.8% raw reads 37.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
@@ -4242,7 +4729,7 @@
    "title": "Anytime scorer single",
    "chance": 0.35855,
    "miss": 0.64145,
-   "book_price": 140,
+   "book_price": 135,
    "games": [
     "SJS @ LAK"
    ],
@@ -4262,7 +4749,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3585,
-     "price": 140.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4275,7 +4762,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 1, 0, 2, 0, 0, 0, 0, 0, 0)",
       "Hit in 31.7% of 20,000 simulated games",
       "Calibrated from graded legs: 31.7% raw reads 35.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -4332,7 +4819,7 @@
    "title": "Anytime scorer single",
    "chance": 0.3288,
    "miss": 0.6712,
-   "book_price": 235,
+   "book_price": 230,
    "games": [
     "DET @ NJD"
    ],
@@ -4352,13 +4839,13 @@
      "market": "goals",
      "team": "NJD",
      "prob": 0.3288,
-     "price": 235.0,
+     "price": 230.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.34 goals in 17.4 minutes: 12.5 even strength, 2.7 power play, PP1, 2.2 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.02 expected goals and 1.10 assists per 60 at even strength, 2.36 and 2.40 on the power play; on the ice for 3.1 team expected goals per 60",
       "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
@@ -4366,7 +4853,7 @@
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 2, 1, 1, 0, 1, 0, 1, 1, 0)",
       "Hit in 28.9% of 20,000 simulated games",
       "Calibrated from graded legs: 28.9% raw reads 32.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +230 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     }
@@ -4422,9 +4909,9 @@
    "id": "2026-12-09-sc2-8480027-8481559",
    "kind": "sc2-8480027-8481559",
    "title": "Anytime scorer double",
-   "chance": 0.16557,
-   "miss": 0.83443,
-   "book_price": 406,
+   "chance": 0.16535,
+   "miss": 0.83465,
+   "book_price": 418,
    "games": [
     "DET @ NJD",
     "TOR @ DAL"
@@ -4445,22 +4932,22 @@
      "label": "Jack Hughes anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.411,
-     "price": 125.0,
+     "prob": 0.4104,
+     "price": 130.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 36.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -4495,7 +4982,7 @@
    "title": "Anytime scorer double",
    "chance": 0.1556,
    "miss": 0.8444,
-   "book_price": 525,
+   "book_price": 500,
    "games": [
     "SJS @ LAK"
    ],
@@ -4515,7 +5002,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3951,
-     "price": 155.0,
+     "price": 150.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4528,7 +5015,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 1, 0, 1, 0, 0)",
       "Hit in 35.2% of 20,000 simulated games",
       "Calibrated from graded legs: 35.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     },
@@ -4537,7 +5024,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3867,
-     "price": 145.0,
+     "price": 140.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4550,7 +5037,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 0, 0, 1, 0, 0, 0, 0, 0)",
       "Hit in 34.4% of 20,000 simulated games",
       "Calibrated from graded legs: 34.4% raw reads 38.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -4560,8 +5047,8 @@
    "id": "2026-12-09-sc2-8478414-8482740",
    "kind": "sc2-8478414-8482740",
    "title": "Anytime scorer double",
-   "chance": 0.13921,
-   "miss": 0.86079,
+   "chance": 0.13955,
+   "miss": 0.86045,
    "book_price": 598,
    "games": [
     "TOR @ DAL",
@@ -4606,21 +5093,21 @@
      "label": "Timo Meier anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.3693,
+     "prob": 0.3702,
      "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.39 goals in 17.8 minutes: 15.3 even strength, 2.2 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 0.98 assists per 60 at even strength, 2.77 and 1.63 on the power play; on the ice for 3.5 team expected goals per 60",
       "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 134s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 1, 0, 1, 1, 1)",
-      "Hit in 32.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.7% raw reads 36.9% (this market's graded legs hit over the model's call)",
+      "Hit in 32.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.8% raw reads 37.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
@@ -4633,7 +5120,7 @@
    "title": "Anytime scorer double",
    "chance": 0.12325,
    "miss": 0.87675,
-   "book_price": 620,
+   "book_price": 605,
    "games": [
     "SJS @ LAK"
    ],
@@ -4653,7 +5140,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3585,
-     "price": 140.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4666,7 +5153,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 1, 0, 2, 0, 0, 0, 0, 0, 0)",
       "Hit in 31.7% of 20,000 simulated games",
       "Calibrated from graded legs: 31.7% raw reads 35.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     },
@@ -4698,9 +5185,9 @@
    "id": "2026-12-09-sc3-8480027-8481559-8482155",
    "kind": "sc3-8480027-8481559-8482155",
    "title": "Anytime scorer triple",
-   "chance": 0.06542,
-   "miss": 0.93458,
-   "book_price": 1191,
+   "chance": 0.06533,
+   "miss": 0.93467,
+   "book_price": 1194,
    "games": [
     "DET @ NJD",
     "TOR @ DAL",
@@ -4723,22 +5210,22 @@
      "label": "Jack Hughes anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.411,
-     "price": 125.0,
+     "prob": 0.4104,
+     "price": 130.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 36.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -4770,7 +5257,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3951,
-     "price": 155.0,
+     "price": 150.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4783,7 +5270,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 1, 0, 1, 0, 0)",
       "Hit in 35.2% of 20,000 simulated games",
       "Calibrated from graded legs: 35.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -4793,9 +5280,9 @@
    "id": "2026-12-09-sc3-8477960-8478414-8482740",
    "kind": "sc3-8477960-8478414-8482740",
    "title": "Anytime scorer triple",
-   "chance": 0.05384,
-   "miss": 0.94616,
-   "book_price": 1611,
+   "chance": 0.05397,
+   "miss": 0.94603,
+   "book_price": 1576,
    "games": [
     "SJS @ LAK",
     "TOR @ DAL",
@@ -4819,7 +5306,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3867,
-     "price": 145.0,
+     "price": 140.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4832,7 +5319,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 0, 0, 1, 0, 0, 0, 0, 0)",
       "Hit in 34.4% of 20,000 simulated games",
       "Calibrated from graded legs: 34.4% raw reads 38.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     },
@@ -4863,21 +5350,21 @@
      "label": "Timo Meier anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.3693,
+     "prob": 0.3702,
      "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.39 goals in 17.8 minutes: 15.3 even strength, 2.2 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 0.98 assists per 60 at even strength, 2.77 and 1.63 on the power play; on the ice for 3.5 team expected goals per 60",
       "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 134s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 1, 0, 1, 1, 1)",
-      "Hit in 32.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.7% raw reads 36.9% (this market's graded legs hit over the model's call)",
+      "Hit in 32.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.8% raw reads 37.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
@@ -4890,7 +5377,7 @@
    "title": "Anytime scorer triple \u00b7 longshot",
    "chance": 0.04052,
    "miss": 0.95948,
-   "book_price": 2312,
+   "book_price": 2226,
    "games": [
     "SJS @ LAK",
     "DET @ NJD"
@@ -4912,7 +5399,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3585,
-     "price": 140.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4925,7 +5412,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 1, 0, 2, 0, 0, 0, 0, 0, 0)",
       "Hit in 31.7% of 20,000 simulated games",
       "Calibrated from graded legs: 31.7% raw reads 35.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     },
@@ -4956,13 +5443,13 @@
      "market": "goals",
      "team": "NJD",
      "prob": 0.3288,
-     "price": 235.0,
+     "price": 230.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.34 goals in 17.4 minutes: 12.5 even strength, 2.7 power play, PP1, 2.2 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.02 expected goals and 1.10 assists per 60 at even strength, 2.36 and 2.40 on the power play; on the ice for 3.1 team expected goals per 60",
       "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
@@ -4970,7 +5457,7 @@
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 2, 1, 1, 0, 1, 0, 1, 1, 0)",
       "Hit in 28.9% of 20,000 simulated games",
       "Calibrated from graded legs: 28.9% raw reads 32.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +230 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     }
@@ -4980,9 +5467,9 @@
    "id": "2026-12-09-sc4-8477960-8480027-8481559-8482155",
    "kind": "sc4-8477960-8480027-8481559-8482155",
    "title": "Anytime scorer quadruple \u00b7 longshot",
-   "chance": 0.02576,
-   "miss": 0.97424,
-   "book_price": 3063,
+   "chance": 0.02573,
+   "miss": 0.97427,
+   "book_price": 3005,
    "games": [
     "DET @ NJD",
     "TOR @ DAL",
@@ -5005,22 +5492,22 @@
      "label": "Jack Hughes anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.411,
-     "price": 125.0,
+     "prob": 0.4104,
+     "price": 130.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 36.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -5052,7 +5539,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3951,
-     "price": 155.0,
+     "price": 150.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -5065,7 +5552,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 1, 0, 1, 0, 0)",
       "Hit in 35.2% of 20,000 simulated games",
       "Calibrated from graded legs: 35.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     },
@@ -5074,7 +5561,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3867,
-     "price": 145.0,
+     "price": 140.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -5087,7 +5574,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 1, 0, 0, 0, 1, 0, 0, 0, 0, 0)",
       "Hit in 34.4% of 20,000 simulated games",
       "Calibrated from graded legs: 34.4% raw reads 38.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -5097,9 +5584,9 @@
    "id": "2026-12-09-sc4-8478414-8478550-8482124-8482740",
    "kind": "sc4-8478414-8478550-8482124-8482740",
    "title": "Anytime scorer quadruple \u00b7 longshot",
-   "chance": 0.01716,
-   "miss": 0.98284,
-   "book_price": 4927,
+   "chance": 0.0172,
+   "miss": 0.9828,
+   "book_price": 4823,
    "games": [
     "TOR @ DAL",
     "DET @ NJD",
@@ -5145,21 +5632,21 @@
      "label": "Timo Meier anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.3693,
+     "prob": 0.3702,
      "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.39 goals in 17.8 minutes: 15.3 even strength, 2.2 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 0.98 assists per 60 at even strength, 2.77 and 1.63 on the power play; on the ice for 3.5 team expected goals per 60",
       "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 134s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 1, 0, 1, 1, 1)",
-      "Hit in 32.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.7% raw reads 36.9% (this market's graded legs hit over the model's call)",
+      "Hit in 32.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.8% raw reads 37.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
@@ -5169,7 +5656,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3585,
-     "price": 140.0,
+     "price": 135.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -5182,7 +5669,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 1, 0, 2, 0, 0, 0, 0, 0, 0)",
       "Hit in 31.7% of 20,000 simulated games",
       "Calibrated from graded legs: 31.7% raw reads 35.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +140 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +135 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     },
@@ -5214,9 +5701,9 @@
    "id": "2026-12-09-scall",
    "kind": "scall",
    "title": "Anytime scorer \u00b7 every game",
-   "chance": 0.06542,
-   "miss": 0.93458,
-   "book_price": 1191,
+   "chance": 0.06533,
+   "miss": 0.93467,
+   "book_price": 1194,
    "games": [
     "DET @ NJD",
     "TOR @ DAL",
@@ -5239,22 +5726,22 @@
      "label": "Jack Hughes anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.411,
-     "price": 125.0,
+     "prob": 0.4104,
+     "price": 130.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 36.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -5286,7 +5773,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3951,
-     "price": 155.0,
+     "price": 150.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -5299,7 +5786,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 1, 0, 1, 0, 0)",
       "Hit in 35.2% of 20,000 simulated games",
       "Calibrated from graded legs: 35.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -5309,9 +5796,9 @@
    "id": "2026-12-09-ptsx1",
    "kind": "ptsx1",
    "title": "Points & assists single",
-   "chance": 0.74265,
-   "miss": 0.25735,
-   "book_price": -390,
+   "chance": 0.7499,
+   "miss": 0.2501,
+   "book_price": -370,
    "games": [
     "DET @ NJD"
    ],
@@ -5330,21 +5817,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     }
@@ -5354,8 +5841,8 @@
    "id": "2026-12-09-ptsx2",
    "kind": "ptsx2",
    "title": "Points & assists double",
-   "chance": 0.51989,
-   "miss": 0.48011,
+   "chance": 0.52497,
+   "miss": 0.47503,
    "book_price": -165,
    "games": [
     "DET @ NJD",
@@ -5377,21 +5864,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -5400,7 +5887,7 @@
      "market": "pts",
      "team": "LAK",
      "prob": 0.7,
-     "price": -360.0,
+     "price": -380.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -5412,7 +5899,7 @@
       "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 1, 4, 1, 1, 1, 0, 1, 4)",
       "Hit in 67.7% of 20,000 simulated games",
       "Calibrated from graded legs: 67.7% raw reads 70.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -5422,8 +5909,8 @@
    "id": "2026-12-09-ptsx3",
    "kind": "ptsx3",
    "title": "Points & assists triple",
-   "chance": 0.35314,
-   "miss": 0.64686,
+   "chance": 0.35658,
+   "miss": 0.64342,
    "book_price": 120,
    "games": [
     "DET @ NJD",
@@ -5447,21 +5934,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -5470,7 +5957,7 @@
      "market": "pts",
      "team": "LAK",
      "prob": 0.7,
-     "price": -360.0,
+     "price": -380.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -5482,7 +5969,7 @@
       "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 1, 4, 1, 1, 1, 0, 1, 4)",
       "Hit in 67.7% of 20,000 simulated games",
       "Calibrated from graded legs: 67.7% raw reads 70.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     },
@@ -5514,9 +6001,9 @@
    "id": "2026-12-09-anyx2",
    "kind": "anyx2",
    "title": "Anytime props 2-leg",
-   "chance": 0.37181,
-   "miss": 0.62819,
-   "book_price": 148,
+   "chance": 0.37131,
+   "miss": 0.62869,
+   "book_price": 153,
    "games": [
     "DET @ NJD",
     "SJS @ LAK"
@@ -5537,22 +6024,22 @@
      "label": "Jack Hughes anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.411,
-     "price": 125.0,
+     "prob": 0.4104,
+     "price": 130.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 36.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -5584,9 +6071,9 @@
    "id": "2026-12-09-anyx3",
    "kind": "anyx3",
    "title": "Anytime props 3-leg",
-   "chance": 0.32604,
-   "miss": 0.67396,
-   "book_price": 172,
+   "chance": 0.32323,
+   "miss": 0.67677,
+   "book_price": 185,
    "games": [
     "DET @ NJD",
     "SJS @ LAK"
@@ -5607,45 +6094,22 @@
      "label": "Jack Hughes anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.411,
-     "price": 125.0,
+     "prob": 0.4104,
+     "price": 130.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 36.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
-     ],
-     "game": "DET @ NJD"
-    },
-    {
-     "label": "Lucas Raymond 1+ shots on goal",
-     "market": "sog",
-     "team": "DET",
-     "prob": 0.871,
-     "price": -1000.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.20 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
-      "His rates per 60 minutes: 6.4 at even strength, 11.0 on the power play, 3.3 shorthanded (29 games this season, shrunk toward his position's rate)",
-      "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 124s until lines are confirmed",
-      "Reached 1+ in 8 of his last 10 games (most recent first: 2, 2, 1, 3, 0, 3, 0, 1, 2, 3)",
-      "Script: DET project for 26.4 shots on goal against NJD",
-      "Hit in 87.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 87.9% raw reads 87.1% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+      "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -5670,6 +6134,29 @@
       "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
+    },
+    {
+     "label": "Will Smith 1+ shots on goal",
+     "market": "sog",
+     "team": "SJS",
+     "prob": 0.8712,
+     "price": -800.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 2.19 shots on goal in 16.6 minutes: 14.0 even strength, 2.6 power play, PP2, 0.0 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.8 at even strength, 10.7 on the power play, 4.1 shorthanded (34 games this season, shrunk toward his position's rate)",
+      "Adjustments: LAK shots allowed index x1.01; LAK rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+      "Tonight's deployment: pp2: 38% of 347s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 6, 2, 1, 3, 2, 3, 1, 0, 1, 1)",
+      "Script: SJS project for 28.1 shots on goal against LAK",
+      "Hit in 87.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.9% raw reads 87.1% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+     ],
+     "game": "SJS @ LAK"
     }
    ]
   },
@@ -5677,9 +6164,9 @@
    "id": "2026-12-09-anyx4",
    "kind": "anyx4",
    "title": "Anytime props 4-leg",
-   "chance": 0.28381,
-   "miss": 0.71619,
-   "book_price": 206,
+   "chance": 0.27952,
+   "miss": 0.72048,
+   "book_price": 213,
    "games": [
     "DET @ NJD",
     "SJS @ LAK"
@@ -5700,22 +6187,22 @@
      "label": "Jack Hughes anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.411,
-     "price": 125.0,
+     "prob": 0.4104,
+     "price": 130.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 36.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -5723,21 +6210,21 @@
      "label": "Lucas Raymond 1+ shots on goal",
      "market": "sog",
      "team": "DET",
-     "prob": 0.871,
+     "prob": 0.8647,
      "price": -1000.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 2.20 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+      "Projected 2.14 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
       "His rates per 60 minutes: 6.4 at even strength, 11.0 on the power play, 3.3 shorthanded (29 games this season, shrunk toward his position's rate)",
-      "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
+      "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.00",
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 124s until lines are confirmed",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 2, 1, 3, 0, 3, 0, 1, 2, 3)",
       "Script: DET project for 26.4 shots on goal against NJD",
-      "Hit in 87.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 87.9% raw reads 87.1% (this market's graded legs hit under the model's call)",
+      "Hit in 87.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.3% raw reads 86.5% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
@@ -5793,9 +6280,9 @@
    "id": "2026-12-09-anyx5",
    "kind": "anyx5",
    "title": "Anytime props 5-leg",
-   "chance": 0.24509,
-   "miss": 0.75491,
-   "book_price": 240,
+   "chance": 0.24138,
+   "miss": 0.75862,
+   "book_price": 248,
    "games": [
     "DET @ NJD",
     "TOR @ DAL",
@@ -5818,22 +6305,22 @@
      "label": "Jack Hughes anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.411,
-     "price": 125.0,
+     "prob": 0.4104,
+     "price": 130.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 36.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -5841,21 +6328,21 @@
      "label": "Lucas Raymond 1+ shots on goal",
      "market": "sog",
      "team": "DET",
-     "prob": 0.871,
+     "prob": 0.8647,
      "price": -1000.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 2.20 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+      "Projected 2.14 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
       "His rates per 60 minutes: 6.4 at even strength, 11.0 on the power play, 3.3 shorthanded (29 games this season, shrunk toward his position's rate)",
-      "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
+      "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.00",
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 124s until lines are confirmed",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 2, 1, 3, 0, 3, 0, 1, 2, 3)",
       "Script: DET project for 26.4 shots on goal against NJD",
-      "Hit in 87.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 87.9% raw reads 87.1% (this market's graded legs hit under the model's call)",
+      "Hit in 87.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.3% raw reads 86.5% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
@@ -5934,9 +6421,9 @@
    "id": "2026-12-09-anyx6",
    "kind": "anyx6",
    "title": "Anytime props 6-leg",
-   "chance": 0.21146,
-   "miss": 0.78854,
-   "book_price": 274,
+   "chance": 0.20814,
+   "miss": 0.79186,
+   "book_price": 283,
    "games": [
     "DET @ NJD",
     "TOR @ DAL",
@@ -5959,22 +6446,22 @@
      "label": "Jack Hughes anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.411,
-     "price": 125.0,
+     "prob": 0.4104,
+     "price": 130.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.46 goals in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Finishing 1.01 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 36.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 36.7% raw reads 41.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Calibrated from graded legs: 36.7% raw reads 41.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +130 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -5982,44 +6469,21 @@
      "label": "Lucas Raymond 1+ shots on goal",
      "market": "sog",
      "team": "DET",
-     "prob": 0.871,
+     "prob": 0.8647,
      "price": -1000.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
      "why": [
-      "Projected 2.20 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+      "Projected 2.14 shots on goal in 18.9 minutes: 16.8 even strength, 2.1 power play, PP1, 0.1 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
       "His rates per 60 minutes: 6.4 at even strength, 11.0 on the power play, 3.3 shorthanded (29 games this season, shrunk toward his position's rate)",
-      "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.03",
+      "Adjustments: NJD shots allowed index x0.95; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.00",
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 124s until lines are confirmed",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 2, 1, 3, 0, 3, 0, 1, 2, 3)",
       "Script: DET project for 26.4 shots on goal against NJD",
-      "Hit in 87.9% of 20,000 simulated games",
-      "Calibrated from graded legs: 87.9% raw reads 87.1% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
-     ],
-     "game": "DET @ NJD"
-    },
-    {
-     "label": "Luke Hughes 1+ shots on goal",
-     "market": "sog",
-     "team": "NJD",
-     "prob": 0.8597,
-     "price": -1000.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_verified": true,
-     "why": [
-      "Projected 2.14 shots on goal in 24.9 minutes: 19.8 even strength, 3.2 power play, PP1, 1.9 penalty kill (pair 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
-      "His rates per 60 minutes: 5.0 at even strength, 9.1 on the power play, 1.6 shorthanded (31 games this season, shrunk toward his position's rate)",
-      "Adjustments: DET shots allowed index x0.91; NJD rink SOG bias x0.97; scaled toward the team's simulated shots x1.08",
-      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 194s until lines are confirmed",
-      "Reached 1+ in 10 of his last 10 games (most recent first: 3, 3, 2, 2, 1, 2, 1, 1, 5, 1)",
-      "Script: NJD project for 29.3 shots on goal against DET; when it trails after two periods it shoots +1% against its average",
-      "Hit in 86.8% of 20,000 simulated games",
-      "Calibrated from graded legs: 86.8% raw reads 86.0% (this market's graded legs hit under the model's call)",
+      "Hit in 87.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 87.3% raw reads 86.5% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
@@ -6091,6 +6555,28 @@
       "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
+    },
+    {
+     "label": "Kevin Fiala 1+ shots on goal",
+     "market": "sog",
+     "team": "LAK",
+     "prob": 0.859,
+     "price": -1000.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_verified": true,
+     "why": [
+      "Projected 2.06 shots on goal in 16.2 minutes: 14.4 even strength, 1.9 power play, 0.0 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.2 at even strength, 13.8 on the power play, 3.5 shorthanded (11 games this season, shrunk toward his position's rate)",
+      "Adjustments: SJS shots allowed index x1.08; LAK rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 4, 2, 1, 4, 0, 1, 2, 1, 1, 2)",
+      "Script: LAK project for 29.7 shots on goal against SJS; when it trails after two periods it shoots +1% against its average",
+      "Hit in 86.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 86.8% raw reads 85.9% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+     ],
+     "game": "SJS @ LAK"
     }
    ]
   },
@@ -6098,8 +6584,8 @@
    "id": "2026-12-09-pax2",
    "kind": "pax2",
    "title": "Points & assists 2-leg",
-   "chance": 0.51989,
-   "miss": 0.48011,
+   "chance": 0.52497,
+   "miss": 0.47503,
    "book_price": -165,
    "games": [
     "DET @ NJD",
@@ -6121,21 +6607,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -6144,7 +6630,7 @@
      "market": "pts",
      "team": "LAK",
      "prob": 0.7,
-     "price": -360.0,
+     "price": -380.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -6156,7 +6642,7 @@
       "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 1, 4, 1, 1, 1, 0, 1, 4)",
       "Hit in 67.7% of 20,000 simulated games",
       "Calibrated from graded legs: 67.7% raw reads 70.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -6166,9 +6652,9 @@
    "id": "2026-12-09-pax3",
    "kind": "pax3",
    "title": "Points & assists 3-leg",
-   "chance": 0.36163,
-   "miss": 0.63837,
-   "book_price": 135,
+   "chance": 0.36516,
+   "miss": 0.63484,
+   "book_price": 137,
    "games": [
     "DET @ NJD",
     "TOR @ DAL"
@@ -6189,21 +6675,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -6257,9 +6743,9 @@
    "id": "2026-12-09-pax4",
    "kind": "pax4",
    "title": "Points & assists 4-leg",
-   "chance": 0.26405,
-   "miss": 0.73595,
-   "book_price": 249,
+   "chance": 0.26663,
+   "miss": 0.73337,
+   "book_price": 253,
    "games": [
     "DET @ NJD",
     "TOR @ DAL"
@@ -6280,21 +6766,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -6370,8 +6856,8 @@
    "id": "2026-12-09-pax5",
    "kind": "pax5",
    "title": "Points & assists 5-leg",
-   "chance": 0.18485,
-   "miss": 0.81515,
+   "chance": 0.18665,
+   "miss": 0.81335,
    "book_price": 346,
    "games": [
     "DET @ NJD",
@@ -6395,21 +6881,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -6484,7 +6970,7 @@
      "market": "pts",
      "team": "LAK",
      "prob": 0.7,
-     "price": -360.0,
+     "price": -380.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -6496,7 +6982,7 @@
       "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 1, 4, 1, 1, 1, 0, 1, 4)",
       "Hit in 67.7% of 20,000 simulated games",
       "Calibrated from graded legs: 67.7% raw reads 70.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -6506,9 +6992,9 @@
    "id": "2026-12-09-pax6",
    "kind": "pax6",
    "title": "Points & assists 6-leg",
-   "chance": 0.12425,
-   "miss": 0.87575,
-   "book_price": 559,
+   "chance": 0.12546,
+   "miss": 0.87454,
+   "book_price": 549,
    "games": [
     "DET @ NJD",
     "TOR @ DAL",
@@ -6531,21 +7017,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -6620,7 +7106,7 @@
      "market": "pts",
      "team": "LAK",
      "prob": 0.7,
-     "price": -360.0,
+     "price": -380.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -6632,7 +7118,7 @@
       "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 1, 4, 1, 1, 1, 0, 1, 4)",
       "Hit in 67.7% of 20,000 simulated games",
       "Calibrated from graded legs: 67.7% raw reads 70.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     },
@@ -6641,7 +7127,7 @@
      "market": "pts",
      "team": "LAK",
      "prob": 0.6241,
-     "price": -210.0,
+     "price": -220.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -6653,7 +7139,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 2, 4, 0, 1, 0, 1, 0, 2)",
       "Hit in 59.8% of 20,000 simulated games",
       "Calibrated from graded legs: 59.8% raw reads 62.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -210 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -220 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -6663,9 +7149,9 @@
    "id": "2026-12-09-pgax2",
    "kind": "pgax2",
    "title": "Points, goals & assists 2-leg",
-   "chance": 0.3102,
-   "miss": 0.6898,
-   "book_price": 258,
+   "chance": 0.30805,
+   "miss": 0.69195,
+   "book_price": 262,
    "games": [
     "DET @ NJD"
    ],
@@ -6684,21 +7170,21 @@
      "label": "Timo Meier anytime goal scorer",
      "market": "goals",
      "team": "NJD",
-     "prob": 0.3693,
+     "prob": 0.3702,
      "price": 185.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 0.39 goals in 17.8 minutes: 15.3 even strength, 2.2 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 0.98 assists per 60 at even strength, 2.77 and 1.63 on the power play; on the ice for 3.5 team expected goals per 60",
       "Finishing 0.93 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 134s until lines are confirmed",
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 1, 0, 1, 1, 1)",
-      "Hit in 32.7% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.7% raw reads 36.9% (this market's graded legs hit over the model's call)",
+      "Hit in 32.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.8% raw reads 37.0% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +185 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
@@ -6707,21 +7193,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     }
@@ -6731,9 +7217,9 @@
    "id": "2026-12-09-pgax3",
    "kind": "pgax3",
    "title": "Points, goals & assists 3-leg",
-   "chance": 0.22469,
-   "miss": 0.77531,
-   "book_price": 309,
+   "chance": 0.22688,
+   "miss": 0.77312,
+   "book_price": 301,
    "games": [
     "DET @ NJD",
     "SJS @ LAK"
@@ -6754,21 +7240,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -6777,7 +7263,7 @@
      "market": "goals",
      "team": "LAK",
      "prob": 0.3951,
-     "price": 155.0,
+     "price": 150.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -6790,7 +7276,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 1, 0, 1, 0, 0)",
       "Hit in 35.2% of 20,000 simulated games",
       "Calibrated from graded legs: 35.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +155 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     },
@@ -6799,7 +7285,7 @@
      "market": "pts",
      "team": "LAK",
      "prob": 0.7,
-     "price": -360.0,
+     "price": -380.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -6811,7 +7297,7 @@
       "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 1, 4, 1, 1, 1, 0, 1, 4)",
       "Hit in 67.7% of 20,000 simulated games",
       "Calibrated from graded legs: 67.7% raw reads 70.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -6821,9 +7307,9 @@
    "id": "2026-12-09-pgax4",
    "kind": "pgax4",
    "title": "Points, goals & assists 4-leg",
-   "chance": 0.16524,
-   "miss": 0.83476,
-   "book_price": 475,
+   "chance": 0.16685,
+   "miss": 0.83315,
+   "book_price": 482,
    "games": [
     "DET @ NJD",
     "TOR @ DAL"
@@ -6844,21 +7330,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -6935,8 +7421,8 @@
    "id": "2026-12-09-pgax5",
    "kind": "pgax5",
    "title": "Points, goals & assists 5-leg",
-   "chance": 0.11568,
-   "miss": 0.88432,
+   "chance": 0.11681,
+   "miss": 0.88319,
    "book_price": 635,
    "games": [
     "DET @ NJD",
@@ -6960,21 +7446,21 @@
      "label": "Jack Hughes 1+ points",
      "market": "pts",
      "team": "NJD",
-     "prob": 0.7427,
-     "price": -390.0,
+     "prob": 0.7499,
+     "price": -370.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
       "Projected 1.28 points in 20.7 minutes: 17.0 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
       "NJD expected goals 3.09 before empty net and overtime (0.42 of it on the power play), against Daniil Tarasov (GSAx +0.16 per 60)",
       "His share: 1.14 expected goals and 1.87 assists per 60 at even strength, 1.67 and 5.10 on the power play; on the ice for 3.8 team expected goals per 60",
       "Tonight's deployment: pp1: 62% of 316s team PP, plus part of his surplus",
       "Reached 1+ in 8 of his last 10 games (most recent first: 2, 4, 2, 1, 1, 4, 0, 1, 2, 0)",
-      "Hit in 72.1% of 20,000 simulated games",
-      "Calibrated from graded legs: 72.1% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -390 for this rung; the price is not an input to the pick"
+      "Hit in 72.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 72.9% raw reads 75.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": "DET @ NJD"
     },
@@ -7050,7 +7536,7 @@
      "market": "pts",
      "team": "LAK",
      "prob": 0.7,
-     "price": -360.0,
+     "price": -380.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7062,7 +7548,7 @@
       "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 1, 4, 1, 1, 1, 0, 1, 4)",
       "Hit in 67.7% of 20,000 simulated games",
       "Calibrated from graded legs: 67.7% raw reads 70.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -360 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ LAK"
     }
@@ -7078,13 +7564,13 @@
    "id": "2026-12-09-mlp3",
    "kind": "mlp3",
    "title": "3-game moneyline parlay",
-   "chance": 0.32196,
-   "miss": 0.67804,
-   "book_price": 225,
+   "chance": 0.32656,
+   "miss": 0.67344,
+   "book_price": 241,
    "games": [
     "TOR @ DAL",
-    "SJS @ LAK",
-    "DET @ NJD"
+    "DET @ NJD",
+    "SJS @ LAK"
    ],
    "how_chosen": "one side a game, the side the simulation gives the higher win chance; the 3 most likely sides, sides at the bar first; odds never choose a side",
    "rungs_verified": true,
@@ -7097,7 +7583,7 @@
    ],
    "longshot": false,
    "relaxed": true,
-   "note": "Built on the owner's request (5 December 2026): only 1 sides clear the 70% a moneyline pick needs, so it carries LAK 67%, NJD 67%, under that bar; starting goalies not both confirmed in SJS @ LAK, DET @ NJD: rebuilt before puck drop",
+   "note": "Built on the owner's request (5 December 2026): only 1 sides clear the 70% a moneyline pick needs, so it carries NJD 68%, LAK 67%, under that bar; starting goalies not both confirmed in DET @ NJD, SJS @ LAK: rebuilt before puck drop",
    "legs": [
     {
      "label": "DAL moneyline",
@@ -7119,28 +7605,28 @@
      "game": "TOR @ DAL"
     },
     {
-     "label": "LAK moneyline",
-     "market": "ml",
-     "team": "LAK",
-     "prob": 0.674,
-     "price": -230.0,
-     "book": "fanduel",
-     "matchup": null,
-     "rung_verified": true,
-     "why": [],
-     "game": "SJS @ LAK"
-    },
-    {
      "label": "NJD moneyline",
      "market": "ml",
      "team": "NJD",
-     "prob": 0.6719,
-     "price": -205.0,
+     "prob": 0.6815,
+     "price": -184.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
      "why": [],
      "game": "DET @ NJD"
+    },
+    {
+     "label": "LAK moneyline",
+     "market": "ml",
+     "team": "LAK",
+     "prob": 0.674,
+     "price": -220.0,
+     "book": "fanduel",
+     "matchup": null,
+     "rung_verified": true,
+     "why": [],
+     "game": "SJS @ LAK"
     }
    ]
   }
@@ -7150,13 +7636,13 @@
    "id": "2026-12-09-gl3",
    "kind": "gl3",
    "title": "Game lines \u00b7 3 games",
-   "chance": 0.32196,
-   "miss": 0.67804,
-   "book_price": 225,
+   "chance": 0.32656,
+   "miss": 0.67344,
+   "book_price": 241,
    "games": [
     "TOR @ DAL",
-    "SJS @ LAK",
-    "DET @ NJD"
+    "DET @ NJD",
+    "SJS @ LAK"
    ],
    "how_chosen": "each game's most likely listed moneyline, puck line or total that clears its bar (moneyline 70%, -1.5 puck line 70%, +1.5 puck line 80%, total 70%), one a game, the likeliest games first",
    "rungs_verified": true,
@@ -7169,7 +7655,7 @@
    ],
    "longshot": false,
    "relaxed": true,
-   "note": "Built on the owner's request (5 December 2026): only 1 games have a listed line that clears its bar, so it carries LAK moneyline 67% (needs 70%), NJD moneyline 67% (needs 70%); starting goalies not both confirmed in SJS @ LAK, DET @ NJD: rebuilt before puck drop",
+   "note": "Built on the owner's request (5 December 2026): only 1 games have a listed line that clears its bar, so it carries NJD moneyline 68% (needs 70%), LAK moneyline 67% (needs 70%); starting goalies not both confirmed in DET @ NJD, SJS @ LAK: rebuilt before puck drop",
    "legs": [
     {
      "label": "DAL moneyline",
@@ -7191,28 +7677,28 @@
      "game": "TOR @ DAL"
     },
     {
-     "label": "LAK moneyline",
-     "market": "ml",
-     "team": "LAK",
-     "prob": 0.674,
-     "price": -230.0,
-     "book": "fanduel",
-     "matchup": null,
-     "rung_verified": true,
-     "why": [],
-     "game": "SJS @ LAK"
-    },
-    {
      "label": "NJD moneyline",
      "market": "ml",
      "team": "NJD",
-     "prob": 0.6719,
-     "price": -205.0,
+     "prob": 0.6815,
+     "price": -184.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
      "why": [],
      "game": "DET @ NJD"
+    },
+    {
+     "label": "LAK moneyline",
+     "market": "ml",
+     "team": "LAK",
+     "prob": 0.674,
+     "price": -220.0,
+     "book": "fanduel",
+     "matchup": null,
+     "rung_verified": true,
+     "why": [],
+     "game": "SJS @ LAK"
     }
    ]
   }
@@ -7232,9 +7718,9 @@
    "team": "NJD",
    "game": "DET @ NJD",
    "game_id": 2026020496,
-   "prob": 0.411,
-   "prob_raw": 0.3671,
-   "price": 125.0,
+   "prob": 0.4104,
+   "prob_raw": 0.3665,
+   "price": 130.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -7258,7 +7744,7 @@
    "game_id": 2026020498,
    "prob": 0.3951,
    "prob_raw": 0.3518,
-   "price": 155.0,
+   "price": 150.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -7270,7 +7756,7 @@
    "game_id": 2026020498,
    "prob": 0.3867,
    "prob_raw": 0.3439,
-   "price": 145.0,
+   "price": 140.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -7292,8 +7778,8 @@
    "team": "NJD",
    "game": "DET @ NJD",
    "game_id": 2026020496,
-   "prob": 0.3693,
-   "prob_raw": 0.3273,
+   "prob": 0.3702,
+   "prob_raw": 0.3282,
    "price": 185.0,
    "book": "draftkings",
    "matchup": "strong",
@@ -7306,7 +7792,7 @@
    "game_id": 2026020498,
    "prob": 0.3585,
    "prob_raw": 0.3172,
-   "price": 140.0,
+   "price": 135.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -7330,7 +7816,7 @@
    "game_id": 2026020496,
    "prob": 0.3288,
    "prob_raw": 0.2893,
-   "price": 235.0,
+   "price": 230.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -7352,8 +7838,8 @@
    "team": "NJD",
    "game": "DET @ NJD",
    "game_id": 2026020496,
-   "prob": 0.3106,
-   "prob_raw": 0.2725,
+   "prob": 0.3109,
+   "prob_raw": 0.2727,
    "price": 175.0,
    "book": "draftkings",
    "matchup": "strong",
