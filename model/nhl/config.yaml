@@ -204,6 +204,15 @@ tickets:
     hits_candidates: 3
     blk_candidates: 3
     max_sub65_legs: 1
+  request_deep:                   # owner, 9 December 2026, this game only: "we need to build a deeper SGP for Dallas and Toronto game"
+    games: {"2026-12-09": ["TOR@DAL"]}
+    sizes: [4, 6, 8]               # each the most likely set of the game's listed SGP legs; the least relaxed step that builds it
+    base_pool: 10                  # floor rungs searched, by chance
+    goal_candidates: 3
+    under_floor_markets: [pts, ast, sog]   # a player with no floor rung may give his most likely listed rung, named on the slip
+    under_floor_pool: 5
+    min_leg_prob: 0.50
+    max_sub65_legs: 3              # last step only: more than one leg under 65%
   min_chance: 0.05                # owner, 1 December 2026: no slip under 5% is issued, except the day's one labelled lotto ticket
   combo_component_ev_gain: 0.0
   saves_cap_blowout: true         # no saves leg on the goalie facing the favourite when the blowout flag is up

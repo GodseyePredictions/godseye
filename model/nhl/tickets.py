@@ -1119,6 +1119,78 @@ def request_mix(legs: list, cfg, explain=None) -> tuple[list, list]:
     return out, notes
 
 
+DEEP_NOTE = "Built on the owner's request (9 December 2026) for this game: a deeper same-game slip, the most likely set of the game's listed legs."
+
+
+def request_deep(legs: list, cfg, explain=None) -> tuple[list, list]:
+    """On-request deeper same-game slips for one game (owner, 9 December 2026: "we need to build a deeper SGP for Dallas
+    and Toronto game"). Each size is the most likely set of the game's listed legs from the SGP markets, counted together
+    from the game's simulations. The builder relaxes the least that builds the size, in this order: the size's joint floor
+    (the 5% bar stays), the cap on legs from one team's shot script, legs under the leg floor, then more than one leg
+    under 65%. Weak matchups stay off, every leg is a rung a book lists, and game lines stay off. The note names what was
+    relaxed. The slips carry `relaxed` and `filled`, so no cross-game or cross-sport builder joins them.
+    Returns (slips, notes)."""
+    c, rd = cfg["tickets"], cfg["tickets"]["request_deep"]
+    markets = set(c.get("sgp_markets") or [])
+    ok = lambda l: (l.get("kind") == "prop" and l["market"] in markets and l.get("price") is not None   # noqa: E731
+                    and l.get("rung_verified") and l.get("matchup") != "weak")
+    floor = sorted([l for l in floor_rungs(legs, cfg) if ok(l) and l["market"] != "goals"], key=lambda l: -l["p"])[:rd.get("base_pool", 10)]
+    scorers = sorted([{**l, "label": f"{l['player']} anytime goal scorer"} for l in legs if ok(l) and l["market"] == "goals"
+                      and l["rung"] == 1 and l["p"] >= c["atg_min_prob"]], key=lambda l: -l["p"])[:rd.get("goal_candidates", 3)]
+    have, under = {(l["market"], l["player_id"]) for l in floor_rungs(legs, cfg)}, {}
+    for l in legs:                                                      # a player with no floor rung: his most likely listed rung
+        k = (l.get("market"), l.get("player_id"))
+        if ok(l) and l["market"] in rd.get("under_floor_markets", []) and k not in have \
+                and rd.get("min_leg_prob", 0.5) <= l["p"] < leg_floor(l, cfg) and (k not in under or l["p"] > under[k]["p"]):
+            under[k] = l
+    under = sorted(under.values(), key=lambda l: -l["p"])[:rd.get("under_floor_pool", 5)]
+    cap = c.get("max_legs_per_market", {})
+    steps = [(floor + scorers, c["max_legs_same_script"], c["max_sub65_legs"]),
+             (floor + scorers, None, c["max_sub65_legs"]),
+             (floor + scorers + under, None, c["max_sub65_legs"]),
+             (floor + scorers + under, None, rd.get("max_sub65_legs", 3))]
+    out, notes = [], []
+    for size in rd.get("sizes", [4, 6, 8]):
+        best, top = None, 0.0
+        for pool, script_cap, sub65 in steps:
+            rule = {**c, "max_legs_per_market": {**cap, "goals": c.get("sgp_max_scorers", 1), **c.get("max_legs_per_market_by_size", {}).get(size, {})},
+                    "max_legs_per_market_by_size": {}, "max_legs_same_script": size if script_cap is None else script_cap}
+            relax = {**cfg, "tickets": {**c, "max_sub65_legs": sub65}}
+            for sel in combinations(pool, size):
+                if not allowed(sel, rule, False, size) or not nhl_allowed(sel, relax):
+                    continue
+                j = float(np.array([l["hits"] for l in sel]).all(0).mean())
+                top = max(top, j)
+                if j >= c.get("min_chance", 0.0) and (best is None or j > best[0]):
+                    best = (j, list(sel))
+            if best:
+                break                                                   # the least relaxed step that builds the size
+        if best is None:
+            notes.append(f"no on-request deeper {size}-leg slip: " + (f"the most likely one is {top:.1%}, under the {c.get('min_chance', 0):.0%} a slip needs"
+                         if top else f"no set of {size} listed legs fits, even with the rules relaxed"))
+            continue
+        j, sel = best
+        said, scripts = [], {}
+        if j < c["ticket_min_joint"].get(size, 0.0):
+            said.append(f"its chance is under the {c['ticket_min_joint'][size]:.0%} a standing {size}-leg slip needs")
+        for l in sel:
+            if l.get("script"):
+                scripts[l["script"]] = scripts.get(l["script"], 0) + 1
+        for k, n in scripts.items():
+            if n > c["max_legs_same_script"]:
+                said.append(f"it carries {n} shots legs on {k.split(':')[-1]}'s shot script (the standing rule allows {c['max_legs_same_script']})")
+        said += [f"{l['label']} ({l['p']:.0%}) is under the {leg_floor(l, cfg):.0%} leg floor" for l in sel
+                 if l["market"] != "goals" and l["p"] < leg_floor(l, cfg)]
+        sub = sum(l["p"] < c["sub65_prob"] for l in sel)
+        if sub > c["max_sub65_legs"]:
+            said.append(f"it carries {sub} legs under {c['sub65_prob']:.0%} (the standing rule allows {c['max_sub65_legs']})")
+        note = DEEP_NOTE + (" Relaxed: " + "; ".join(said) + "." if said else " Every leg clears the standing rules.")
+        sel = [{**l, "why": explain(l) if explain else l.get("why", [])} for l in sorted(sel, key=lambda l: -l["p"])]
+        out.append(_ticket(f"deep{size}", f"{size}-leg slip · deeper SGP (on request)", sel, cfg,
+                           {"relaxed": True, "filled": True, "note": note}))
+    return out, notes
+
+
 def unlisted_reads(PS, S, cfg, markets=("hits", "blk")) -> list:
     """The engine's own reads for markets no feed book lists (hits, blocked shots): each player's highest paper rung at the
     leg floor, with his matchup mark. A read, never a leg: a slip takes a rung only when a book lists it."""
