@@ -1,10 +1,10 @@
 {
- "matches": 342,
+ "matches": 345,
  "by_season": {
   "2023": 86,
   "2024": 100,
   "2025": 113,
-  "2026": 43
+  "2026": 46
  },
  "tests": [
   {
@@ -27,24 +27,24 @@
   },
   {
    "season": 2026,
-   "matches": 43,
+   "matches": 46,
    "log_loss": {
-    "model": 0.9399,
-    "no_gap": 0.9336,
-    "base": 1.0244
+    "model": 0.9564,
+    "no_gap": 0.9474,
+    "base": 1.0363
    }
   }
  ],
  "log_loss": {
-  "model": 0.9595,
-  "no_gap": 0.9701,
-  "base": 1.0274
+  "model": 0.9622,
+  "no_gap": 0.9721,
+  "base": 1.0295
  },
  "passes": true,
  "theta": {
-  "a_home": 0.2091878276018184,
-  "a_away": -0.13976499176751583,
-  "beta": 0.9104016922630939
+  "a_home": 0.20628348430556667,
+  "a_away": -0.14302754564635636,
+  "beta": 0.90335238938956
  },
  "note": "1X2 log loss on seasons the model was not fitted on. 'base' is base rates alone; 'no_gap' uses each club's league rating with no league gap. The slate uses the model only when it beats base rates."
 }
