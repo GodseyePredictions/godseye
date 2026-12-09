@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { parseLeg } from "./advisor/parse.ts";
 import { matchPlayers, nbaCatalog, nflCatalog, normName, parseConsoleData, type Catalog } from "./advisor/legs.ts";
 import { auditLeg, auditSlip } from "./advisor/audit.ts";
+import { nbaPicks } from "./advisor/picks.ts";
+import { nbaIntel } from "./advisor/intel.ts";
 import { openAccount } from "./staking.ts";
 
 // ---------- a small made-up slate ----------
@@ -102,6 +104,33 @@ test("a name that fits two players is ambiguous, not a pick of one", () => {
 test("games that have kicked off and preview games are left out", () => {
   assert.equal(NFL.legs.some((l) => l.player === "Dak Prescott"), false);
   assert.equal(NBA.legs.some((l) => l.player === "Luka Doncic"), false);
+});
+
+test("an NBA game the engine kept after its tip has no rated legs and no picks", () => {
+  const kept = {
+    home: "ATL", away: "BOS", tip_utc: "2026-12-11T00:00:00+00:00", started: true, locked: true, kept: true, card: { date: "2026-12-10" },
+    players: [{ name: "Jayson Tatum" }, { name: "Trae Young" }],
+    tickets: [{ type: "props_4", joint: 0.5, legs: [{ name: "Jayson Tatum", label: "Jayson Tatum 4+ Assists", market: "ast", line: 3.5, side: "over", p: 0.86, price: -700 }] }],
+  };
+  const open = {
+    home: "MEM", away: "SA", tip_utc: "2026-12-11T02:30:00+00:00", card: { date: "2026-12-10" },
+    tickets: [{ type: "props_4", joint: 0.47, legs: [{ name: "Victor Wembanyama", label: "Victor Wembanyama 20+ Points", market: "pts", line: 19.5, side: "over", p: 0.85, price: -1280 }] }],
+  };
+  const site = { run_at: "test run", games: [kept, open] };
+  const cat = nbaCatalog(site);
+  assert.deepEqual(cat.legs.map((l) => l.player), ["Victor Wembanyama"]);
+  assert.deepEqual([...(cat.startedPlayers ?? [])].sort(), ["Jayson Tatum", "Trae Young"]);
+  const idx = nbaPicks(site);
+  assert.deepEqual(idx.picks.map((x) => x.game), ["SA @ MEM"]);
+  assert.deepEqual(idx.games.map((g) => [g.game, g.started]), [["BOS @ ATL", true], ["SA @ MEM", false]]);
+  assert.deepEqual(idx.dates, ["2026-12-10"]);
+  // with every game started nothing is upcoming, so there is no pick of the day
+  const done = nbaPicks({ run_at: "test run", games: [kept] });
+  assert.deepEqual([done.picks.length, done.dates.length], [0, 0]);
+  assert.equal(nbaIntel(site).games.find((g) => g.game === "BOS @ ATL")!.already_started, true);
+  assert.equal(nbaIntel(site).games.find((g) => g.game === "SA @ MEM")!.already_started, false);
+  // a game with no flag is read as before
+  assert.equal(NBA.startedPlayers, undefined);
 });
 
 test("an NBA over line becomes its milestone", () => {
