@@ -66,11 +66,11 @@ const bySize = (list: S[]) => [...new Set(list.map((s) => s.title))].map((t) => 
 const CORE = "4-leg SGP";
 const corePick = (g: Game) => g.sgps.find((s) => s.title === CORE && s.pick) ?? null;
 
-/** One slip per game: its 4-leg SGP pick. With one game on the day, that slip already leads the game's pack. */
+/** One slip per game: its 4-leg SGP pick. Shown with one game on the day too: the view opens here, and the core slip comes first. */
 function CoreCard() {
   const cores = T.games.map((g) => ({ g, s: corePick(g) }));
   const none = cores.filter((c) => !c.s).map((c) => c.g.game);
-  if (T.games.length < 2 || !cores.some((c) => c.s)) return null;
+  if (!cores.some((c) => c.s)) return null;
   return (
     <section className="panel">
       <div className="section-head">
