@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-10T00:07:43+00:00",
+ "made_at": "2026-12-10T01:57:26+00:00",
  "slips": [
   {
    "id": "2026-12-09-nhl-band-180-250",
@@ -1032,7 +1032,8 @@
      ]
     }
    ],
-   "made_at": "2026-12-10T00:07:43+00:00"
+   "made_at": "2026-12-10T00:07:43+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-09-nhl-band-1200+",
@@ -1132,7 +1133,8 @@
      ]
     }
    ],
-   "made_at": "2026-12-10T00:07:43+00:00"
+   "made_at": "2026-12-10T00:07:43+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-09-nhl-tier-all-150",
@@ -1217,7 +1219,8 @@
    "scope": "all",
    "tier": 150,
    "sport": "NHL",
-   "made_at": "2026-12-10T00:07:43+00:00"
+   "made_at": "2026-12-10T00:07:43+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-09-nhl-tier-all-250",
@@ -1314,7 +1317,8 @@
    "scope": "all",
    "tier": 250,
    "sport": "NHL",
-   "made_at": "2026-12-10T00:07:43+00:00"
+   "made_at": "2026-12-10T00:07:43+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-09-nhl-tier-all-1000",
@@ -1423,19 +1427,23 @@
    "scope": "all",
    "tier": 1000,
    "sport": "NHL",
-   "made_at": "2026-12-10T00:07:43+00:00"
+   "made_at": "2026-12-10T00:07:43+00:00",
+   "locked": true
   }
  ],
  "notes": [
   "No cross-sport multi-SGP: it needs a core slip in at least 2 sports that have not started, and NHL has one.",
-  "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and only NHL has one that has not started.",
+  "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and no sport has one that has not started.",
   "No NBA parlay at +100 to +160: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +180 to +250: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +300 to +500: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +600 to +1000: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +1200 and longer: no set of tonight's NBA slips and lines from different games lands there.",
+  "No NHL parlay at +100 to +160: no set of tonight's NHL slips and lines from different games lands there.",
   "No NHL parlay at +180 to +250: no set of tonight's NHL slips and lines from different games lands there.",
-  "No NHL parlay at +300 to +500: no set of tonight's NHL slips and lines from different games lands there."
+  "No NHL parlay at +300 to +500: no set of tonight's NHL slips and lines from different games lands there.",
+  "No NHL parlay at +600 to +1000: no set of tonight's NHL slips and lines from different games lands there.",
+  "No NHL parlay at +1200 and longer: no set of tonight's NHL slips and lines from different games lands there."
  ],
  "algo": {
   "NBA": {
@@ -1524,22 +1532,18 @@
      "key": "all",
      "title": "All games",
      "games": [
-      "SJS @ LAK",
-      "TOR @ DAL"
+      "SJS @ LAK"
      ],
      "notes": [
-      "No +350 to +449 pick: no set of tonight's NHL slips and lines from different games lands there.",
-      "No +450 to +599 pick: no set of tonight's NHL slips and lines from different games lands there."
+      "No new all games picks: a cross-game pick needs two games that have not started, and all games has 1."
      ]
     },
     {
      "key": "early",
      "title": "Early games",
-     "games": [
-      "TOR @ DAL"
-     ],
+     "games": [],
      "notes": [
-      "No new early games picks: a cross-game pick needs two games that have not started, and early games has 1."
+      "No new early games picks: the early games are under way."
      ]
     },
     {
@@ -1554,16 +1558,16 @@
     }
    ],
    "lines_notes": [
-    "No NHL moneyline & spread parlay: it needs a line that clears the NHL bar (70%, a plus puck line 80%, both goalies confirmed) in two games, and only DAL moneyline (71%) does."
+    "No NHL moneyline & spread parlay: it needs a line that clears the NHL bar (70%, a plus puck line 80%, both goalies confirmed) in two games, and none does."
    ]
   }
  },
  "cross_lines_notes": [
-  "No NBA + NHL moneyline & spread parlay: it needs a line that clears the bar in each sport, and no NBA line does tonight."
+  "No NBA + NHL moneyline & spread parlay: it needs a line that clears the bar in each sport, and no NBA or NHL line does tonight."
  ],
  "ladder": {
   "date": "2026-12-09",
-  "made_at": "2026-12-10T00:07:43+00:00",
+  "made_at": "2026-12-10T01:57:26+00:00",
   "plan": {
    "start": 100,
    "goal": 50000,
@@ -1591,86 +1595,9 @@
    {
     "sport": "NHL",
     "games": [
-     "TOR @ DAL",
      "SJS @ LAK"
     ],
     "options": [
-     {
-      "id": "2026-12-09-ladder-nhl-1",
-      "sport": "NHL",
-      "date": "2026-12-09",
-      "slot": 1,
-      "pick": true,
-      "kind": "parlay",
-      "title": "3-leg parlay across 3 games",
-      "chance": 0.46844,
-      "miss": 0.53156,
-      "price": 100,
-      "priced": true,
-      "exact": true,
-      "book": "DraftKings",
-      "start_utc": "2026-12-10T00:00:00+00:00",
-      "games": [
-       "DET @ NJD",
-       "TOR @ DAL",
-       "SJS @ LAK"
-      ],
-      "early": true,
-      "note": "Legs from 3 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
-      "parts": [],
-      "made_at": "2026-12-09T23:28:10+00:00",
-      "legs": [
-       {
-        "label": "Nico Hischier 1+ shots on goal",
-        "p": 0.876,
-        "price": -1000.0,
-        "book": "DraftKings",
-        "game": "DET @ NJD",
-        "start_utc": "2026-12-10T00:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.16 shots on goal in 18.0 minutes: 13.2 even strength, 3.2 power play, PP1, 1.6 penalty kill (line 2)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
-         "His rates per 60 minutes: 6.2 at even strength, 13.4 on the power play, 4.1 shorthanded (31 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       },
-       {
-        "label": "Wyatt Johnston 1+ points",
-        "p": 0.6218,
-        "price": -205.0,
-        "book": "DraftKings",
-        "game": "TOR @ DAL",
-        "start_utc": "2026-12-10T00:30:00+00:00",
-        "mark": "strong",
-        "from": "Points & assists 4-leg",
-        "why": [
-         "Projected 0.91 points in 17.8 minutes: 14.6 even strength, 3.1 power play, PP1, 0.2 penalty kill (line 2)",
-         "Matchup: strong (tonight's opponent, rink and script move his projection x1.21 from his own baseline)",
-         "DAL expected goals 2.92 before empty net and overtime (0.71 of it on the power play), against Sergei Bobrovsky (GSAx -0.13 per 60)"
-        ],
-        "early": true
-       },
-       {
-        "label": "Kiefer Sherwood 1+ shots on goal",
-        "p": 0.86,
-        "price": -450.0,
-        "book": "DraftKings",
-        "game": "SJS @ LAK",
-        "start_utc": "2026-12-10T02:30:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.12 shots on goal in 16.0 minutes: 13.2 even strength, 1.5 power play, PP2, 1.2 penalty kill (line 3)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-         "His rates per 60 minutes: 7.4 at even strength, 9.8 on the power play, 5.4 shorthanded (26 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       }
-      ],
-      "locked": true
-     },
      {
       "id": "2026-12-09-ladder-nhl-2",
       "sport": "NHL",
@@ -1803,19 +1730,20 @@
         ],
         "early": true
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "id": "2026-12-09-ladder-nhl-4",
       "sport": "NHL",
       "date": "2026-12-09",
       "slot": 4,
-      "pick": false,
+      "pick": true,
       "kind": "single",
       "title": "Adrian Kempe anytime goal scorer",
       "chance": 0.3936,
       "miss": 0.6064,
-      "price": 130,
+      "price": 140,
       "priced": true,
       "exact": true,
       "book": "DraftKings",
@@ -1826,12 +1754,12 @@
       "early": true,
       "note": "A straight single at DraftKings: the listed price is exact.",
       "parts": [],
-      "made_at": "2026-12-10T00:07:43+00:00",
+      "made_at": "2026-12-10T01:57:26+00:00",
       "legs": [
        {
         "label": "Adrian Kempe anytime goal scorer",
         "p": 0.3936,
-        "price": 130.0,
+        "price": 140.0,
         "book": "DraftKings",
         "game": "SJS @ LAK",
         "start_utc": "2026-12-10T02:30:00+00:00",
@@ -1845,24 +1773,54 @@
         "early": true
        }
       ]
+     },
+     {
+      "id": "2026-12-09-ladder-nhl-5",
+      "sport": "NHL",
+      "date": "2026-12-09",
+      "slot": 5,
+      "pick": false,
+      "kind": "single",
+      "title": "Artemi Panarin anytime goal scorer",
+      "chance": 0.3681,
+      "miss": 0.6319,
+      "price": 165,
+      "priced": true,
+      "exact": true,
+      "book": "DraftKings",
+      "start_utc": "2026-12-10T02:30:00+00:00",
+      "games": [
+       "SJS @ LAK"
+      ],
+      "early": true,
+      "note": "A straight single at DraftKings: the listed price is exact.",
+      "parts": [],
+      "made_at": "2026-12-10T01:57:26+00:00",
+      "legs": [
+       {
+        "label": "Artemi Panarin anytime goal scorer",
+        "p": 0.3681,
+        "price": 165.0,
+        "book": "DraftKings",
+        "game": "SJS @ LAK",
+        "start_utc": "2026-12-10T02:30:00+00:00",
+        "mark": "strong",
+        "from": "Anytime scorer single",
+        "why": [
+         "Projected 0.39 goals in 19.9 minutes: 16.5 even strength, 3.3 power play, 0.1 penalty kill (lines not posted)",
+         "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+         "LAK expected goals 3.39 before empty net and overtime (1.17 of it on the power play), against Yaroslav Askarov (GSAx -0.14 per 60)"
+        ],
+        "early": true
+       }
+      ]
      }
     ],
     "next": [
      {
-      "title": "Artemi Panarin anytime goal scorer",
-      "chance": 0.3681,
-      "price": 155,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Artemi Panarin anytime goal scorer"
-      ],
-      "book": "DraftKings"
-     },
-     {
       "title": "Quinton Byfield anytime goal scorer",
       "chance": 0.3476,
-      "price": 195,
+      "price": 200,
       "priced": true,
       "exact": true,
       "legs": [
@@ -1873,6 +1831,7 @@
     ],
     "notes": [
      "Tonight's earlier NHL options locked when their first game started. These are the next from the games still to start, sharing no player with a locked option.",
+     "Both options are in SJS @ LAK: a split rung needs its second slip from another game.",
      "NHL slips are test slips: the NHL engine has not yet been checked against closing prices. Weigh that before putting a rung on one.",
      "Built on the NHL early card: goalies and lines were not all confirmed. These options are rebuilt after they are, until the first game starts."
     ]
