@@ -173,6 +173,16 @@ export default function ConsoleApp({ eyeSrc, homeHref }: { eyeSrc?: string; home
             <Icon d="M12 3v3M12 18v3M3 12h3M18 12h3" circle={5} />
             Game Slips
           </a>
+          {/* The builder and the audit sit right after Game Slips (owner, 10 December 2026: on a phone the menu is one
+              sideways strip, and the builder was out of sight at its far end). */}
+          <a href="#mysgp" data-tab="mysgp">
+            <Icon d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" />
+            Build Your SGP
+          </a>
+          <a href="#audit" data-tab="audit">
+            <Icon d="M4 12l5 5L20 6" />
+            Audit slip
+          </a>
           <a href="#xgame" data-tab="xgame">
             <Icon d="M4 7h16M4 12h16M4 17h16" />
             Cross Game Parlays
@@ -206,17 +216,9 @@ export default function ConsoleApp({ eyeSrc, homeHref }: { eyeSrc?: string; home
             Cashed slips
           </a>
           <span className="navgrp">Build</span>
-          <a href="#mysgp" data-tab="mysgp">
-            <Icon d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" />
-            Build Your Slip
-          </a>
           <a href="#build" data-tab="build">
             <Icon d="M12 5v14M5 12h14" />
             Quick add
-          </a>
-          <a href="#audit" data-tab="audit">
-            <Icon d="M4 12l5 5L20 6" />
-            Audit slip
           </a>
           <span className="navgrp">Advisor</span>
           <a href="#advisor" data-tab="advisor">

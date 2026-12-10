@@ -83,7 +83,7 @@ function CoreCard() {
       {none.length > 0 && <p className="sub">No 4-leg SGP cleared the rules in: {none.join(", ")}.</p>}
       <div className="gstep">
         <a className="btn sm primary" href="#mysgp">
-          Build Your Slip: props &amp; milestones for every game
+          Build Your SGP: props &amp; milestones for every game
         </a>
         <a className="btn sm" href="#audit">
           Audit a slip
@@ -113,7 +113,7 @@ function GamePack({ g }: { g: Game }) {
             </p>
             <div className="gstep">
               <a className="btn sm primary" href={`#mysgp.${g.game_id}`}>
-                Build Your Slip: props &amp; milestones
+                Build Your SGP: props &amp; milestones
               </a>
               <a className="btn sm" href="#audit">
                 Audit a slip
