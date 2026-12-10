@@ -284,6 +284,17 @@ Owner, 10 December, after MIN @ NE was built at the standing sizes only: "Nfl is
 - **The builder is "Build Your SGP"** in the NFL menu, with "Audit slip" beside it, right after Game Slips (`src/components/ConsoleApp.tsx`). On a phone the menu is one sideways strip, and the builder sat out of sight at its far end. The builder (`#mysgp`) and the audit (`#audit`) are checked in the built page before every publish that changes the NFL side: add legs, see them scored, open the audit and see its swap options.
 - **The core card shows on a one-game day too** (`CoreCard` in `src/components/NflTonight.tsx`; master session, 10 December). It used to show nothing with one game, which left the opening view empty and without its link to the builder.
 
+### The betting line in the NFL models (owner, 10 December 2026)
+
+Found on 10 December, when the owner asked what the algorithm reads: the touchdown model takes the book's line as inputs (`implied_filled`, `spread`, `total_line`, `abs_spread`, `dog_by_7` in `model/nfl/attd/model.py`, set in `features.py`), the props model and other NFL files read it too, and the "Favourites" touchdown style picks from teams the line implies will score 25.5 or more (`model/nfl/attd/atd_versions.py`). That is against "Odds never make a pick" as written. The inputs were in the model before that rule and were not taken out after it.
+
+Owner, 10 December, to the master session's plan (leave tonight and the weekend alone; re-base the Favourites style at Tuesday's build; build a line-free version beside the current one and backtest it; the owner decides from the comparison): "yes go ahead with steps 2 and 3".
+
+- **The production model does not change until the owner chooses.** Builds keep the model as graded. No session takes the line out, or changes another input, on its own.
+- **Favourites style:** from the next Tuesday build it picks from the teams the engine's own numbers rate to score most, on a basis that holds no book line, directly or through the team layer. The style is kept, not removed. Before it is merged the NFL session tells the master session the basis and which teams qualify under the old and the new one, and the owner is told.
+- **Line-free models:** a version of the touchdown and props models with no book line is built beside the current one; its team-scoring anchor is the engine's own estimate. One walk-forward backtest. The side-by-side (how accurate each version was, and how each one's slip legs would have graded) goes to the owner, in chat or a private file. It replaces nothing.
+- **The owner decides from the comparison:** switch to the line-free models, or keep the line and amend the rule for the NFL (the line may set the game script but never choose a leg).
+
 ### bet365 milestone format
 
 - Player props are one-sided milestone ladders (e.g. 150+/175+/200+ pass yds), not over/unders.
