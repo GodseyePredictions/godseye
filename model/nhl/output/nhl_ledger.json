@@ -127895,7 +127895,7 @@
    "id": "2026-12-10-WSH-SEA-atg",
    "game": "WSH @ SEA",
    "game_id": 2026020509,
-   "made_at": "2026-12-11T01:26:28+00:00",
+   "made_at": "2026-12-11T02:06:42+00:00",
    "start_utc": "2026-12-11T02:30:00Z",
    "paper": false,
    "made_after_start": false,
@@ -127962,7 +127962,7 @@
     "WSH @ SEA"
    ],
    "id": "2026-12-10-sc1-8477949",
-   "made_at": "2026-12-11T01:26:28+00:00",
+   "made_at": "2026-12-11T02:06:42+00:00",
    "start_utc": "2026-12-11T02:30:00Z",
    "paper": false,
    "made_after_start": false,
@@ -128029,7 +128029,107 @@
     "WSH @ SEA"
    ],
    "id": "2026-12-10-sc1-8484186",
-   "made_at": "2026-12-11T01:26:28+00:00",
+   "made_at": "2026-12-11T02:06:42+00:00",
+   "start_utc": "2026-12-11T02:30:00Z",
+   "paper": false,
+   "made_after_start": false,
+   "graded": false,
+   "early": false
+  },
+  {
+   "kind": "sc2-8477949-8484186",
+   "title": "Anytime scorer double",
+   "legs": [
+    {
+     "label": "Alex Tuch anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "WSH",
+     "player": "Alex Tuch",
+     "player_id": 8477949,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3861,
+     "prob_raw": 0.34,
+     "cal_shift": 0.1997,
+     "price": 125.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 159,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.42 goals in 19.4 minutes: 14.6 even strength, 2.3 power play, 2.5 penalty kill (lines not posted)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.28 from his own baseline)",
+      "WSH expected goals 3.72 before empty net and overtime (0.78 of it on the power play), against Joey Daccord (GSAx -0.12 per 60)",
+      "His share: 0.96 expected goals and 1.24 assists per 60 at even strength, 1.70 and 2.65 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Finishing 1.11 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 1, 1, 1, 1)",
+      "Hit in 34.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 34.0% raw reads 38.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+     ],
+     "game": "WSH @ SEA",
+     "game_id": 2026020509
+    },
+    {
+     "label": "Ryan Leonard anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "WSH",
+     "player": "Ryan Leonard",
+     "player_id": 8484186,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3031,
+     "prob_raw": 0.2627,
+     "cal_shift": 0.1997,
+     "price": 190.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 230,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.30 goals in 14.5 minutes: 12.2 even strength, 2.3 power play, 0.0 penalty kill (lines not posted)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.28 from his own baseline)",
+      "WSH expected goals 3.72 before empty net and overtime (0.78 of it on the power play), against Joey Daccord (GSAx -0.12 per 60)",
+      "His share: 0.80 expected goals and 1.22 assists per 60 at even strength, 2.14 and 4.70 on the power play; on the ice for 2.9 team expected goals per 60",
+      "Finishing 1.08 goals per expected goal (shrunk hard toward 1.00)",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 0, 0, 0, 0, 1, 0, 1, 1)",
+      "Hit in 26.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 26.3% raw reads 30.3% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
+     ],
+     "game": "WSH @ SEA",
+     "game_id": 2026020509
+    }
+   ],
+   "chance": 0.1147,
+   "miss": 0.8853,
+   "fair_price": 772,
+   "book_price": 552,
+   "games": [
+    "WSH @ SEA"
+   ],
+   "game_ids": [
+    2026020509
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 2,
+   "includes_early": [
+    "WSH @ SEA"
+   ],
+   "id": "2026-12-10-sc2-8477949-8484186",
+   "made_at": "2026-12-11T02:06:42+00:00",
    "start_utc": "2026-12-11T02:30:00Z",
    "paper": false,
    "made_after_start": false,
