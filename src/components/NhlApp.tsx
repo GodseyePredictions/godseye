@@ -664,7 +664,7 @@ function AnytimeTab() {
               <h2>Points only · 6 and 8 legs</h2>
               <p className="sub">
                 Made on the owner&apos;s request (11 December): 1+ point legs only, on different players, across more than one game. Every leg clears the standing
-                points bar; nothing was relaxed.
+                points bar; nothing was relaxed. An 8-leg under 5% is shown labelled a longshot; a 6-leg under 5% is not issued.
               </p>
             </div>
           </div>
