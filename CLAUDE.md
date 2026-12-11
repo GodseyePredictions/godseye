@@ -497,3 +497,10 @@ Project full probability distributions for NBA player props and build bet365 sam
 ### Amendments (9 December 2026)
 
 - **A started game stays on the page as issued (master session's reading, 9 December, until the owner says otherwise).** A re-run rates only games still to start, so a started game's slips used to leave `nba_site.json` (8 December: BOS @ ATL left the page when SA @ MEM was re-run). Now a re-run copies each started game of the same slate date from the previous file, unchanged, and marks it `started`, `locked` and `kept`, with `kept_from` the run it was issued in (`kept_games` in `model/nba/run_slate.py`, setting `site_keep_started`, tests in `model/nba/tests/test_tickets.py`). Nothing is re-rated and no pick changes. A kept game is never a part of another slip: the engine builds its multi-game slips and locks only from the games it has just run, and `cross.build` uses only games still to start. A game of an earlier slate date is not kept.
+
+### Amendments (11 December 2026)
+
+- **The private ledger was rebuilt from the committed slates (master session's reading, 11 December, until the owner says otherwise).** The private database (`model/nba/data/nba.sqlite`) is not in the repository and did not survive a container change. Game data and the injury history were pulled again from the same feeds. The issued slips were reloaded from every committed `nba_slate.json` (and one night's from the committed site file) and graded again from box scores.
+  - The rebuilt record gives the same Cashed slips file: the same slips, chances, prices and legs.
+  - The calibration is refitted on the rebuilt ledger. A few re-runs that were never committed cannot be recovered, so it matches the fit logged before to within 0.008 in log-odds, not exactly. The refit is logged in `nba_learning` with the earlier values beside it, and every game's notes say so (`calibration_note` in `model/nba/config.py`; `None` removes the line).
+  - Where the private data lives from now on is the owner's decision. Until then it is in the session's container only.
