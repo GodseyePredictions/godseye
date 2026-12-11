@@ -1045,6 +1045,28 @@ def test_points_goals_assists_combos(world):
     assert none == [] and len(why) == 4
 
 
+def test_points_only_parlays_across_games(world):
+    """Owner, 11 December 2026: a 6-leg and an 8-leg of 1+ point legs only, different players, more than one game, the
+    points bar unrelaxed, kept out of the cross-game list; a size under the chance bar is not issued and says its chance."""
+    cfg = {**world["cfg"], "tickets": {**world["cfg"]["tickets"], "min_chance": 0.0,
+                                         "multi": {**world["cfg"]["tickets"]["multi"], "points_min_prob": 0.05}}}
+    _, games = _five_games(world, cfg)
+    slips, notes = tickets.points_parlays(games, cfg)
+    assert [t["kind"] for t in slips] == ["ptsm6", "ptsm8"] and notes == []
+    per_game = cfg["tickets"]["points_parlays"]["max_legs_per_game"]
+    for t in slips:
+        assert {l["market"] for l in t["legs"]} == {"pts"} and all(l["rung"] == 1 and l["matchup"] != "weak" for l in t["legs"])
+        assert len({(l["game_id"], l["player_id"]) for l in t["legs"]}) == len(t["legs"]) and len(set(t["game_ids"])) >= 2
+        assert max(sum(1 for l in t["legs"] if l["game_id"] == g) for g in t["game_ids"]) <= per_game
+        assert t["section"] == "points" and "owner's request" in t["note"] and not t.get("relaxed")
+    high = {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999}}
+    none, why = tickets.points_parlays(games, high)
+    assert none == [] and len(why) == 2 and all("under the" in n for n in why)
+    one, why = tickets.points_parlays(games[:1], cfg)                         # one game cannot make a slip across games
+    assert one == [] and all("No bar was relaxed" in n for n in why)
+    assert tickets.points_parlays(games, {**cfg, "tickets": {**cfg["tickets"], "points_parlays": {}}}) == ([], [])
+
+
 def test_moneyline_parlays_on_request(world):
     """Owner, 5 December 2026: 3- to 6-game moneyline parlays: the most likely side a game, sides under the bar named and
     the slip relaxed; an unconfirmed goalie named; kept out of the cross-game list."""

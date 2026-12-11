@@ -928,6 +928,72 @@ def combo_props(games: list, cfg) -> tuple[list, list]:
     return out, notes
 
 
+POINTS_NOTE = ("Built on the owner's request (11 December 2026): 1+ point legs only, on different players, across more than one "
+               "game. Every leg clears the standing points bar; nothing was relaxed.")
+
+
+def points_parlays(games: list, cfg) -> tuple[list, list]:
+    """Owner, 11 December 2026: "Do 1 Nhl Anytime Points only across multi games 6 - 8 leg parlay for this."
+
+    A 6-leg and an 8-leg of 1+ point legs only (no assists, scorers or shots), on different players, from at least
+    `min_games` games. The bars are the points & assists ladder's and none is relaxed: `multi.points_min_prob`, no weak
+    matchup, a listed price no shorter than the leg price floor. Legs that share a game are counted together from that
+    game's simulations and the games multiplied. Each size is the highest-chance set, by the model's chance alone.
+    Nothing under `min_chance`: a size under it is not issued and its note gives the chance. The slips carry `section`
+    "points", so they are exported apart from `multi` and no cross-game or cross-sport builder, ladder or tier reads
+    them. Returns (slips, notes)."""
+    c, m, a = cfg["tickets"], cfg["tickets"]["multi"], cfg["tickets"].get("points_parlays") or {}
+    sizes, per_game, width, min_games = a.get("sizes", []), a.get("max_legs_per_game", 3), a.get("pool_per_game", 10), a.get("min_games", 2)
+    if not sizes:
+        return [], []
+    tables = []
+    for g in games:
+        if not g.get("gates_ok"):
+            continue
+        ok = [l for l in g["legs"] if l["market"] == "pts" and l.get("rung") == 1 and l.get("matchup") != "weak" and l["p"] >= m["points_min_prob"]
+              and (l.get("price") is not None or not cfg["gates"].get("require_book_rung"))
+              and (l.get("price") is None or l["price"] >= c.get("leg_price_floor", -1e9))]
+        one = {}
+        for l in sorted(ok, key=lambda l: -l["p"]):
+            one.setdefault(l["player_id"], l)                    # one leg a player
+        cands = list(one.values())[:width]
+        best = {}
+        for k in range(1, min(per_game, len(cands)) + 1):
+            for combo in combinations(cands, k):
+                j = joint(list(combo))
+                if j > best.get(k, (0.0, None))[0]:
+                    best[k] = (j, combo)
+        if best:
+            tables.append((g, best))
+    states = {(0, 0): (1.0, [])}                                 # (legs, games) -> (chance, [(game, legs)])
+    for g, best in tables:
+        nxt = dict(states)
+        for (n, ng), (ch, parts) in states.items():
+            for k, (j, combo) in best.items():
+                key = (n + k, ng + 1)
+                if key[0] <= max(sizes) and ch * j > nxt.get(key, (0.0, None))[0]:
+                    nxt[key] = (ch * j, parts + [(g, list(combo))])
+        states = nxt
+    out, notes, bar = [], [], c.get("min_chance", 0.0)
+    for n in sizes:
+        found = max((v for (k, ng), v in states.items() if k == n and ng >= min_games), key=lambda v: v[0], default=None)
+        if not found:
+            have = sum(max(best) for _, best in tables)
+            notes.append(f"No points-only {n}-leg: {have} different players in {len(tables)} {'game' if len(tables) == 1 else 'games'} clear the bar "
+                         f"(a 1+ point leg needs {m['points_min_prob']:.0%}, no weak matchup, a listed price; at most {per_game} a game, "
+                         f"from {min_games} games or more). No bar was relaxed.")
+            continue
+        t = _multi_ticket(f"ptsm{n}", f"Points only {n}-leg", found[1],
+                          {"how_chosen": f"the highest-chance {n} different players' 1+ point legs from {min_games} games or more, by the model's chance "
+                                         "alone; same-game legs counted together from the simulations",
+                           "note": POINTS_NOTE, "section": "points", "size": n})
+        if issuable(t, cfg):
+            out.append(t)
+        else:
+            notes.append(f"No points-only {n}-leg: the most likely one is {t['chance']:.1%}, under the {bar:.0%} a slip needs.")
+    return out, notes
+
+
 ON_REQUEST = "Built on the owner's request (5 December 2026)"
 
 
