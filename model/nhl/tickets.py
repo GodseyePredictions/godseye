@@ -939,7 +939,9 @@ def points_parlays(games: list, cfg) -> tuple[list, list]:
     `min_games` games. The bars are the points & assists ladder's and none is relaxed: `multi.points_min_prob`, no weak
     matchup, a listed price no shorter than the leg price floor. Legs that share a game are counted together from that
     game's simulations and the games multiplied. Each size is the highest-chance set, by the model's chance alone.
-    Nothing under `min_chance`: a size under it is not issued and its note gives the chance. The slips carry `section`
+    Nothing under `min_chance`: a size under it is not issued and its note gives the chance, except a size in
+    `shown_under_bar` (owner, 11 December: "yes show the 8 leg as a longshot"), which is shown labelled a longshot and
+    does not use the day's one labelled-longshot place. The slips carry `section`
     "points", so they are exported apart from `multi` and no cross-game or cross-sport builder, ladder or tier reads
     them. Returns (slips, notes)."""
     c, m, a = cfg["tickets"], cfg["tickets"]["multi"], cfg["tickets"].get("points_parlays") or {}
@@ -989,6 +991,10 @@ def points_parlays(games: list, cfg) -> tuple[list, list]:
                            "note": POINTS_NOTE, "section": "points", "size": n})
         if issuable(t, cfg):
             out.append(t)
+        elif n in (a.get("shown_under_bar") or []):               # owner, 11 December: "yes show the 8 leg as a longshot"
+            out.append({**t, "title": f"{t['title']} · longshot", "longshot": True})
+            notes.append(f"The points-only {n}-leg is {t['chance']:.1%}, under the {bar:.0%} a slip needs: it is shown labelled as a longshot, "
+                         "on the owner's request. No other bar was relaxed.")
         else:
             notes.append(f"No points-only {n}-leg: the most likely one is {t['chance']:.1%}, under the {bar:.0%} a slip needs.")
     return out, notes

@@ -1060,8 +1060,14 @@ def test_points_only_parlays_across_games(world):
         assert max(sum(1 for l in t["legs"] if l["game_id"] == g) for g in t["game_ids"]) <= per_game
         assert t["section"] == "points" and "owner's request" in t["note"] and not t.get("relaxed")
     high = {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999}}
-    none, why = tickets.points_parlays(games, high)
+    off = {**high, "tickets": {**high["tickets"], "points_parlays": {**high["tickets"]["points_parlays"], "shown_under_bar": []}}}
+    none, why = tickets.points_parlays(games, off)
     assert none == [] and len(why) == 2 and all("under the" in n for n in why)
+    assert cfg["tickets"]["points_parlays"]["shown_under_bar"] == [8]         # owner, 11 December: the 8-leg only
+    show, why = tickets.points_parlays(games, high)                           # the config as shipped: 8-leg shown under the bar
+    assert [t["kind"] for t in show] == ["ptsm8"] and show[0]["longshot"] and show[0]["title"].endswith("· longshot")
+    assert len(why) == 2 and "No points-only 6-leg" in why[0] and "shown labelled as a longshot" in why[1]
+    assert not show[0].get("relaxed") and all(l["prob"] >= cfg["tickets"]["multi"]["points_min_prob"] for l in show[0]["legs"])
     one, why = tickets.points_parlays(games[:1], cfg)                         # one game cannot make a slip across games
     assert one == [] and all("No bar was relaxed" in n for n in why)
     assert tickets.points_parlays(games, {**cfg, "tickets": {**cfg["tickets"], "points_parlays": {}}}) == ([], [])

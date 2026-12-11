@@ -266,6 +266,7 @@ tickets:
     min_games: 2                  # "across multi games"
     max_legs_per_game: 3          # a game's legs are counted together from its simulations
     pool_per_game: 10
+    shown_under_bar: [8]          # owner, 11 December 2026: "yes show the 8 leg as a longshot"; the 6-leg keeps the 5% bar
   moneyline_parlays:              # owner, 5 December 2026: "For Money Line tab add slips - 3 game ML 4 game ML - 5 game Ml - 6 leg ML"
     sizes: [3, 4, 5, 6]           # one side a game, the most likely sides; a side under moneyline_min_prob is named and the slip is relaxed (on request)
   game_line_picks:                # owner, 5 December 2026: "slips for Spreads ML or Total Goals for NHL under Algo Picks for Core Card - make this an Algo Pick"
