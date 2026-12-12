@@ -139,7 +139,17 @@ export function NflAtd() {
   const sizes = [...new Set(A.slips.map((s) => s.size))];
   return (
     <>
-      <section className="panel">
+      {A.games.length === 0 && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Anytime TD</h2>
+              <p className="sub">No game on the board right now. The last slate is finished, and the next slate&apos;s slips appear here when the algorithm builds it.</p>
+            </div>
+          </div>
+        </section>
+      )}
+      <section className="panel" hidden={A.games.length === 0}>
         <div className="section-head">
           <div>
             <h2>Anytime TD: {A.games.length > 3 ? "the full slate" : "today's games"}</h2>
@@ -327,7 +337,7 @@ export function NflAtd() {
       {(W.reads ?? []).map((r) => (
         <ReadPanel r={r} key={`week-${r.game_id}`} />
       ))}
-      <section className="panel">
+      <section className="panel" hidden={A.left.length === 0}>
         <div className="section-head">
           <div>
             <h2>Left off touchdown slips</h2>
