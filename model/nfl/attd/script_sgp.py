@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .correlation import ticket_prob
+from .features import line_free, words
 from .intel import MK_LABEL, TEAM
 from .tickets import pick_rungs
 
@@ -66,7 +67,7 @@ def game_script(F: pd.DataFrame, game_id: str) -> dict:
     windy = any(t["wind"] >= 15 for t in teams.values()) and not any(t["indoor"] for t in teams.values())
     wet = any(t["wx"] in ("rain", "snow") for t in teams.values())
     tier = "shootout" if tot >= 48 else "low" if tot <= 41 else "mid"
-    notes.append(f"Total {tot:.1f} ({tier}){' · wind' if windy else ''}{' · ' + 'rain/snow' if wet else ''}.")
+    notes.append(f"{words('Total', 'Rated total')} {tot:.1f} ({tier}){' · wind' if windy else ''}{' · ' + 'rain/snow' if wet else ''}.")
     for t, p in teams.items():
         tn = TEAM.get(t, t)
         if p["big_fav"]:
@@ -79,6 +80,9 @@ def game_script(F: pd.DataFrame, game_id: str) -> dict:
             side = f"{tn} are {-p['spread']:.0f}-point underdogs"
         else:
             side = f"{tn} in a pick'em"
+        if line_free():      # the engine's own estimate: no book has made anyone a favourite
+            side = (f"{tn} rated {p['spread']:.0f} points better" if p["fav"] else
+                    f"{tn} rated {-p['spread']:.0f} points worse" if p["dog"] else f"{tn} rated level")
         tend = ("pass-leaning" if p["proe"] > 2 else "run-leaning" if p["proe"] < -2 else "balanced")
         extra = []
         if p["fav"] and not np.isnan(p["lead_run"]) and p["lead_run"] >= 0.55:
@@ -111,7 +115,7 @@ def game_script(F: pd.DataFrame, game_id: str) -> dict:
             extra.append(f"extends drives (only {p['stall3']:.0%} of failed 3rd downs end the drive; 3rd-down {p['third_conv']:.0%})")
         if not np.isnan(p["fg_after3"]) and p["fg_after3"] >= 0.22:
             extra.append("settles for field goals (hurts TD legs)")
-        notes.append(f"{side}, {tend} offence ({p['proe']:+.1f}% PROE), implied {p['implied']:.1f}" + (f"; {', '.join(extra)}" if extra else "") + ".")
+        notes.append(f"{side}, {tend} offence ({p['proe']:+.1f}% PROE), {words('implied', 'rated for')} {p['implied']:.1f}" + (f"; {', '.join(extra)}" if extra else "") + ".")
     tp = [(TEAM.get(t, t), p) for t, p in teams.items() if not np.isnan(p.get("exp_plays", np.nan))]
     if tp:
         parts = [f"{tn} {p['exp_plays']:.0f} plays / {_mmss(p['exp_top'])} possession" for tn, p in tp]
@@ -134,7 +138,7 @@ def leg_fit(leg, prof: dict) -> tuple[float, list[str]]:
     # 2021-26 the same legs hit 68-71% against 73-76% elsewhere. A ranking nudge, not a cap: a hard underdog cap
     # failed the backtest (receiving legs on 10+ point underdogs hit 73.7% vs 73.9% for everyone else, n=691).
     if p.get("implied", 99) < 17.5:
-        fit -= 0.15; why.append("low implied team total")
+        fit -= 0.15; why.append(words("low implied team total", "low rated team total"))
     passing = mk in ("pass_att", "pass_yds", "pass_td")
     # game state
     if p["fav"]:

@@ -14,6 +14,7 @@ from scipy.stats import norm
 from .atd_slip import CUSHION, _pick_style, joint
 from .correlation import build_sigma
 from .defense_report import team_defense
+from .features import words
 from .early import apply_overrides, atd_parlay_pool, backup_qb_teams
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,7 +75,8 @@ def build(season, week, games):
             ("air", "Air · receivers and tight ends", air, "chalk", "Pass-catchers only, one per team, ranked on the play-at probability."),
             ("mixed", "Mixed · half backs, half pass-catchers", allp, "balanced", "No position more than half the legs."),
             ("matchup", "Matchup-weighted · any position", mxp, "chalk", "Ranked on the model plus the matchup index: line play and run defence for backs; dropbacks, pass protection, yards per target allowed and end-zone share for pass-catchers."),
-            ("fav", "Favourites · teams implied 25.5+", fav, "chalk", "Only offences the market expects to score most.")):
+            ("fav", words("Favourites · teams implied 25.5+", "Favourites · teams rated 25.5+"), fav, "chalk",
+             words("Only offences the market expects to score most.", "Only offences the engine's own numbers rate to score most."))):
         V[key] = {"name": name, "note": note, "tickets": [t for t in (ticket(pool, 4, style), ticket(pool, 6, style)) if t]}
     # ---- combo: the most likely mix of ground and air at each size (3+1, 4+2, 5+3), one player per team
     gb = ok[ok.pos_group.isin(["RB", "QB"])].sort_values("p_attd", ascending=False).drop_duplicates("team").set_index("team")

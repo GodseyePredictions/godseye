@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from .atd_slip import CUSHION, joint
+from .features import line_free, words
 from .intel import intel, load_defenders, risk_line
 from .pick_slip import SIZES, _kick, select_picks
 
@@ -58,6 +59,7 @@ def build_data(season: int, week: int) -> dict:
             "kick": _kick(r.gametime), "venue": r.stadium, "spread_home": _f(r.spread_line, 1),
             "total": _f(r.total_line, 1),
             "implied": {k: _f(v, 1) for k, v in imp.items()},
+            **({"anchor": "own"} if line_free() else {}),
             "roof": None if h is None else str(h.roof_type), "turf": None if h is None else int(h.is_turf),
             "wx": None if h is None else str(h.wx_cat), "temp": None if h is None else _f(h.temp, 0),
             "wind": None if h is None else _f(h.wind, 0), "slot": None if h is None else str(h.slot),
@@ -247,7 +249,8 @@ def build_data(season: int, week: int) -> dict:
             ["Who they're against", "the named defenders projected to play, with recent production"],
             ["Injuries, both sides", "opponent defenders out (snap-weighted), own O-line out, official report + personnel overrides"],
             ["Player route profile", "deep / short target share, air yards, YAC"],
-            ["Market anchor", "Vegas implied team total and spread"]],
+            words(["Market anchor", "Vegas implied team total and spread"],
+                  ["Team scoring", "the engine's own rating of each offence against the defence it faces"])],
         "standing": [
             "Rosters and injuries refreshed before every build; official inactives applied ~90 min before kickoff, then re-run.",
             "bet365 milestones only: yards from 20+ in 10s, carries 10/15/20/25, pass yards by 25 from 150, attempts by 5, receptions from 1+, passing TDs 1+/2+/3+.",

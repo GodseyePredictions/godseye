@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .correlation import ticket_prob
+from .features import words
 from .props import MARKETS, YARDAGE
 
 BANDS = {"floor": (0.70, 0.88, 0.78), "aggressive": (0.55, 0.68, 0.62), "mid": (0.62, 0.74, 0.68)}
@@ -160,7 +161,7 @@ def card_markdown(card, header: dict, ctx: pd.DataFrame) -> str:
             else:
                 wx = f"{h.wx_cat}, {h.temp:.0f}°F, wind {h.wind:.0f} mph"
             roof = h.roof_type if h.roof_type not in ("nan", "None") else "roof n/a"
-            L.append(f"*{h.slot} · {roof} · {'turf' if h.is_turf else 'grass'} · {wx} · implied "
+            L.append(f"*{h.slot} · {roof} · {'turf' if h.is_turf else 'grass'} · {wx} · {words('implied', 'rated')} "
                      f"{a.team} {a.implied_filled:.1f} / {h.team} {h.implied_filled:.1f} · {a.team} travel "
                      f"{a.travel_miles:.0f} mi, {a.tz_shift:+.0f}h, rest {a.rest_days:.0f}d · opp DEF out "
                      f"(snap-wt): {a.team} faces {a.def_out_total:.1f}, {h.team} faces {h.def_out_total:.1f}*")

@@ -37,3 +37,10 @@ def test_a_team_with_no_history_takes_the_league_default():
     d = _tgf(); d.loc[1, ["pts_ewm", "pts_allowed_ewm"]] = None
     t = own_estimate(d).set_index("team")
     assert t.loc["B", "implied_filled"] == 22.0 and t.loc["A", "implied_filled"] == 21.0
+
+
+def test_wording_follows_the_setting(monkeypatch):
+    monkeypatch.delenv("NFL_LINE", raising=False)
+    assert F.words("implied", "rated") == "implied"
+    monkeypatch.setenv("NFL_LINE", "free")
+    assert F.words("implied", "rated") == "rated"

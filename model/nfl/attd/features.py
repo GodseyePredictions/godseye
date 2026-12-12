@@ -130,6 +130,11 @@ def line_free() -> bool:
     return os.environ.get("NFL_LINE", "").strip().lower() == "free"
 
 
+def words(book: str, own: str) -> str:
+    """The wording for a number that is the book's line as graded and the engine's own estimate when line-free."""
+    return own if line_free() else book
+
+
 def own_estimate(tgf: pd.DataFrame) -> pd.DataFrame:
     """Replace every book-line column with the engine's own team-scoring estimate: half the team's rolling points,
     half the opponent's rolling points allowed (the fallback above). Spread and total follow from the two teams'
