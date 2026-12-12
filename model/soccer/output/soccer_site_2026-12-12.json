@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "made_at": "2026-12-12T14:34:34+00:00",
+ "made_at": "2026-12-12T15:26:20+00:00",
  "status": "test slips",
  "early": true,
  "sims": 20000,
@@ -1493,8 +1493,8 @@
     }
    ],
    "tickets": [],
-   "started": false,
-   "locked": false
+   "started": true,
+   "locked": true
   },
   {
    "id": "espn:401878744",
@@ -1627,8 +1627,8 @@
      ]
     }
    ],
-   "started": false,
-   "locked": false
+   "started": true,
+   "locked": true
   },
   {
    "id": "espn:401878743",
@@ -1821,8 +1821,8 @@
      ]
     }
    ],
-   "started": false,
-   "locked": false
+   "started": true,
+   "locked": true
   },
   {
    "id": "espn:401882767",
@@ -1978,8 +1978,8 @@
      ]
     }
    ],
-   "started": false,
-   "locked": false
+   "started": true,
+   "locked": true
   },
   {
    "id": "espn:401876370",
@@ -1990,24 +1990,23 @@
    "start_utc": "2026-12-12T16:15Z",
    "early": true,
    "lineups_ok": {
-    "home": false,
+    "home": true,
     "away": false
    },
    "notes": [
-    "no 4-leg slip: not enough legs clear the rules at one book",
-    "no 6-leg slip: not enough legs clear the rules at one book",
-    "Scorer leg: scorer leg at 21% is under the 70% floor: on its own slip."
+    "no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 45.2% at -212.",
+    "Scorer leg: scorer leg at 40% is under the 70% floor: on its own slip."
    ],
    "sim": {
-    "home_goals": 2.25,
+    "home_goals": 2.23,
     "away_goals": 1.01,
-    "home_win": 0.647,
+    "home_win": 0.6417,
     "draw": 0.2102,
-    "away_win": 0.1429
+    "away_win": 0.1482
    },
    "moneyline": {
     "side": "Paris Saint-Germain to win",
-    "p": 0.647,
+    "p": 0.6417,
     "price": -200.0,
     "book": "bet365",
     "pick": false,
@@ -2015,7 +2014,7 @@
    },
    "double_chance": {
     "side": "Paris Saint-Germain or draw",
-    "p": 0.8571,
+    "p": 0.8518,
     "price": -700.0,
     "book": "bet365",
     "pick": false,
@@ -2023,21 +2022,41 @@
    },
    "scorer_reads": [
     {
-     "player": "Warren Za\u00efre-Emery",
+     "player": "Ferran Torres",
      "team": "Paris Saint-Germain",
-     "start": 0.8127,
-     "score": 0.0948,
-     "score_or_assist": 0.192,
-     "listed": false,
-     "price": null,
-     "book": null
+     "start": 1.0,
+     "score": 0.3961,
+     "score_or_assist": 0.452,
+     "listed": true,
+     "price": 115.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Mika Godts",
+     "team": "Paris Saint-Germain",
+     "start": 1.0,
+     "score": 0.2706,
+     "score_or_assist": 0.3922,
+     "listed": true,
+     "price": 160.0,
+     "book": "DraftKings"
+    },
+    {
+     "player": "Quentin Ndjantou",
+     "team": "Paris Saint-Germain",
+     "start": 1.0,
+     "score": 0.2251,
+     "score_or_assist": 0.3448,
+     "listed": true,
+     "price": 195.0,
+     "book": "DraftKings"
     },
     {
      "player": "Lassine Sinayoko",
      "team": "Paris FC",
      "start": 0.8318,
-     "score": 0.2139,
-     "score_or_assist": 0.2689,
+     "score": 0.2195,
+     "score_or_assist": 0.2717,
      "listed": true,
      "price": 200.0,
      "book": "DraftKings"
@@ -2046,8 +2065,8 @@
      "player": "Pablo Pagis",
      "team": "Paris FC",
      "start": 0.8781,
-     "score": 0.1401,
-     "score_or_assist": 0.2245,
+     "score": 0.1335,
+     "score_or_assist": 0.2165,
      "listed": true,
      "price": 370.0,
      "book": "DraftKings"
@@ -2056,8 +2075,8 @@
      "player": "Maxime L\u00f3pez",
      "team": "Paris FC",
      "start": 0.9124,
-     "score": 0.0543,
-     "score_or_assist": 0.1122,
+     "score": 0.0585,
+     "score_or_assist": 0.1128,
      "listed": false,
      "price": null,
      "book": null
@@ -2065,28 +2084,136 @@
    ],
    "tickets": [
     {
+     "id": "espn:401876370:sgp6",
+     "kind": "sgp6",
+     "title": "6-leg same-game slip",
+     "chance": 0.2362,
+     "miss": 0.7638,
+     "book_price": 2.158,
+     "book": "DraftKings",
+     "lift": null,
+     "games": null,
+     "how_chosen": "An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
+     "legs": [
+      {
+       "label": "Mika Godts 1+ shots",
+       "market": "shots",
+       "team": "Paris Saint-Germain",
+       "prob": 0.8578,
+       "price": -2500.0,
+       "book": "DraftKings",
+       "matchup": "neutral",
+       "why": [
+        "Matchup neutral: Paris Saint-Germain are expected 17.4 shots at home against Paris FC, 1% above their usual 17.3.",
+        "His share while on the pitch: 16% of the team's shots, so 2.72 shots over a full match.",
+        "Expected on the pitch for 74 minutes (confirmed starter).",
+        "Simulated chance of 1+: 85.8%. Rung: floor rung.",
+        "Listed by DraftKings at -2500."
+       ]
+      },
+      {
+       "label": "Paris Saint-Germain or draw",
+       "market": "dc",
+       "team": null,
+       "prob": 0.8518,
+       "price": -650.0,
+       "book": "DraftKings",
+       "matchup": null,
+       "why": [
+        "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
+        "Simulated chance: 85.2%.",
+        "Listed by DraftKings at -650."
+       ]
+      },
+      {
+       "label": "Quentin Ndjantou 1+ shots",
+       "market": "shots",
+       "team": "Paris Saint-Germain",
+       "prob": 0.7917,
+       "price": -1100.0,
+       "book": "DraftKings",
+       "matchup": "neutral",
+       "why": [
+        "Matchup neutral: Paris Saint-Germain are expected 17.4 shots at home against Paris FC, 1% above their usual 17.3.",
+        "His share while on the pitch: 12% of the team's shots, so 2.04 shots over a full match.",
+        "Expected on the pitch for 77 minutes (confirmed starter).",
+        "Simulated chance of 1+: 79.2%. Rung: floor rung.",
+        "Listed by DraftKings at -1100."
+       ]
+      },
+      {
+       "label": "Achraf Hakimi 1+ shots",
+       "market": "shots",
+       "team": "Paris Saint-Germain",
+       "prob": 0.7785,
+       "price": -800.0,
+       "book": "DraftKings",
+       "matchup": "neutral",
+       "why": [
+        "Matchup neutral: Paris Saint-Germain are expected 17.4 shots at home against Paris FC, 1% above their usual 17.3.",
+        "His share while on the pitch: 10% of the team's shots, so 1.68 shots over a full match.",
+        "Expected on the pitch for 86 minutes (confirmed starter).",
+        "Simulated chance of 1+: 77.8%. Rung: floor rung.",
+        "Listed by DraftKings at -800."
+       ]
+      },
+      {
+       "label": "Ferran Torres 1+ shots on target",
+       "market": "sot",
+       "team": "Paris Saint-Germain",
+       "prob": 0.7178,
+       "price": -475.0,
+       "book": "DraftKings",
+       "matchup": "neutral",
+       "why": [
+        "Matchup neutral: Paris Saint-Germain are expected 17.4 shots at home against Paris FC, 1% above their usual 17.3.",
+        "His share while on the pitch: 18% of the team's shots, so 1.61 shots on target over a full match.",
+        "Expected on the pitch for 74 minutes (confirmed starter).",
+        "Simulated chance of 1+: 71.8%. Rung: floor rung.",
+        "Listed by DraftKings at -475."
+       ]
+      },
+      {
+       "label": "Vitinha 1+ shots",
+       "market": "shots",
+       "team": "Paris Saint-Germain",
+       "prob": 0.702,
+       "price": -475.0,
+       "book": "DraftKings",
+       "matchup": "neutral",
+       "why": [
+        "Matchup neutral: Paris Saint-Germain are expected 17.4 shots at home against Paris FC, 1% above their usual 17.3.",
+        "His share while on the pitch: 9% of the team's shots, so 1.54 shots over a full match.",
+        "Expected on the pitch for 78 minutes (confirmed starter).",
+        "Simulated chance of 1+: 70.2%. Rung: floor rung.",
+        "Listed by DraftKings at -475."
+       ]
+      }
+     ]
+    },
+    {
      "id": "espn:401876370:scorer",
      "kind": "atg",
      "title": "Anytime scorer",
-     "chance": 0.2139,
-     "miss": 0.7861,
-     "book_price": 3.0,
+     "chance": 0.3961,
+     "miss": 0.6039,
+     "book_price": 2.15,
      "book": "DraftKings",
      "lift": null,
      "games": null,
      "legs": [
       {
-       "label": "Lassine Sinayoko to score",
+       "label": "Ferran Torres to score",
        "market": "atg",
-       "team": "Paris FC",
-       "prob": 0.2139,
-       "price": 200.0,
+       "team": "Paris Saint-Germain",
+       "prob": 0.3961,
+       "price": 115.0,
        "book": "DraftKings",
-       "matchup": "weak",
+       "matchup": "neutral",
        "why": [
-        "His share of Paris FC's chances gives 0.30 expected goals over a full match (Paris FC expected 0.98).",
-        "Simulated chance to score: 21.4%.",
-        "Listed by DraftKings at +200."
+        "His share of Paris Saint-Germain's chances gives 0.54 expected goals over a full match (Paris Saint-Germain expected 2.25).",
+        "Simulated chance to score: 39.6%.",
+        "Listed by DraftKings at +115."
        ]
       }
      ]
@@ -2094,29 +2221,46 @@
     {
      "id": "espn:401876370:req_sgp",
      "kind": "req_sgp",
-     "title": "3-leg same-game slip (asked for)",
-     "chance": 0.4557,
-     "miss": 0.5443,
-     "book_price": 2.039,
+     "title": "4-leg same-game slip (asked for)",
+     "chance": 0.4668,
+     "miss": 0.5332,
+     "book_price": 2.118,
      "book": "DraftKings",
      "lift": null,
      "games": null,
-     "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
+     "how_chosen": "Made on the owner's request: the highest-chance set of 4 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
      "relaxed": false,
      "legs": [
       {
-       "label": "Paris Saint-Germain or Paris FC",
+       "label": "Paris Saint-Germain or draw",
        "market": "dc",
        "team": null,
        "game": "Paris Saint-Germain v Paris FC",
-       "prob": 0.7899,
-       "price": -525.0,
+       "prob": 0.8518,
+       "price": -650.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
-        "Simulated chance: 79.0%.",
-        "Listed by DraftKings at -525."
+        "Simulated chance: 85.2%.",
+        "Listed by DraftKings at -650."
+       ]
+      },
+      {
+       "label": "Ferran Torres 1+ shots on target",
+       "market": "sot",
+       "team": "Paris Saint-Germain",
+       "game": "Paris Saint-Germain v Paris FC",
+       "prob": 0.7178,
+       "price": -475.0,
+       "book": "DraftKings",
+       "matchup": "neutral",
+       "why": [
+        "Matchup neutral: Paris Saint-Germain are expected 17.4 shots at home against Paris FC, 1% above their usual 17.3.",
+        "His share while on the pitch: 18% of the team's shots, so 1.61 shots on target over a full match.",
+        "Expected on the pitch for 74 minutes (confirmed starter).",
+        "Simulated chance of 1+: 71.8%. Rung: floor rung.",
+        "Listed by DraftKings at -475."
        ]
       },
       {
@@ -2124,29 +2268,29 @@
        "market": "team_goals",
        "team": null,
        "game": "Paris Saint-Germain v Paris FC",
-       "prob": 0.7315,
+       "prob": 0.7298,
        "price": -236.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
-        "Simulated chance: 73.1%.",
+        "Simulated chance: 73.0%.",
         "Listed by DraftKings at -236."
        ]
       },
       {
-       "label": "Paris Saint-Germain under 3.5 goals",
+       "label": "Paris Saint-Germain over 0.5 goals",
        "market": "team_goals",
        "team": null,
        "game": "Paris Saint-Germain v Paris FC",
-       "prob": 0.8071,
-       "price": -493.0,
+       "prob": 0.8891,
+       "price": -1540.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Paris Saint-Germain expected 2.25 goals against Paris FC, from the engine's own ratings.",
-        "Simulated chance: 80.7%.",
-        "Listed by DraftKings at -493."
+        "Simulated chance: 88.9%.",
+        "Listed by DraftKings at -1540."
        ]
       }
      ]
@@ -2234,7 +2378,7 @@
      "title": "3-leg same-game slip (asked for)",
      "chance": 0.322,
      "miss": 0.6781,
-     "book_price": 2.092,
+     "book_price": 2.136,
      "book": "DraftKings",
      "lift": null,
      "games": null,
@@ -2247,13 +2391,13 @@
        "team": null,
        "game": "Lecce v Sassuolo",
        "prob": 0.7069,
-       "price": -300.0,
+       "price": -290.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
         "Simulated chance: 70.7%.",
-        "Listed by DraftKings at -300."
+        "Listed by DraftKings at -290."
        ]
       },
       {
@@ -2277,13 +2421,13 @@
        "team": null,
        "game": "Lecce v Sassuolo",
        "prob": 0.7058,
-       "price": -375.0,
+       "price": -354.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Lecce expected 1.25 goals against Sassuolo, from the engine's own ratings.",
         "Simulated chance: 70.6%.",
-        "Listed by DraftKings at -375."
+        "Listed by DraftKings at -354."
        ]
       }
      ]
@@ -3391,7 +3535,7 @@
    "moneyline": {
     "side": "Lens to win",
     "p": 0.3906,
-    "price": 190.0,
+    "price": 188.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -4750,6 +4894,344 @@
     }
    ],
    "locked": true
+  },
+  {
+   "id": "multi:dc9",
+   "kind": "dc9",
+   "title": "Double chance: all 9",
+   "chance": 0.0844,
+   "miss": 0.9156,
+   "book_price": 6.671,
+   "book": "bet365",
+   "lift": null,
+   "games": [
+    "Angers v Strasbourg",
+    "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
+    "Brest v Troyes",
+    "Como v Bologna",
+    "Le Havre AC v Le Mans",
+    "Lecce v Sassuolo",
+    "Manchester City v Chelsea",
+    "Nice v Lens",
+    "Paris Saint-Germain v Paris FC"
+   ],
+   "how_chosen": "Every match whose likeliest double chance clears the floor. One leg a match, so the slip's chance is the legs' chances multiplied. Every leg clears the floor with a listed price.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Paris Saint-Germain or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Paris Saint-Germain v Paris FC",
+     "prob": 0.8518,
+     "price": -700.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
+      "Simulated chance: 85.2%.",
+      "Listed by bet365 at -700."
+     ]
+    },
+    {
+     "label": "Manchester City or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Manchester City v Chelsea",
+     "prob": 0.8015,
+     "price": -550.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Manchester City 2.01, Chelsea 1.15, from the engine's own ratings.",
+      "Simulated chance: 80.2%.",
+      "Listed by bet365 at -550."
+     ]
+    },
+    {
+     "label": "Brest or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Brest v Troyes",
+     "prob": 0.7869,
+     "price": -450.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Brest 1.75, Troyes 1.05, from the engine's own ratings.",
+      "Simulated chance: 78.7%.",
+      "Listed by bet365 at -450."
+     ]
+    },
+    {
+     "label": "Borussia M\u00f6nchengladbach or Eintracht Frankfurt",
+     "market": "dc",
+     "team": null,
+     "game": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
+     "prob": 0.7613,
+     "price": -450.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Borussia M\u00f6nchengladbach 1.68, Eintracht Frankfurt 1.64, from the engine's own ratings.",
+      "Simulated chance: 76.1%.",
+      "Listed by bet365 at -450."
+     ]
+    },
+    {
+     "label": "Como or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Como v Bologna",
+     "prob": 0.7552,
+     "price": -800.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Como 1.41, Bologna 0.96, from the engine's own ratings.",
+      "Simulated chance: 75.5%.",
+      "Listed by bet365 at -800."
+     ]
+    },
+    {
+     "label": "Le Havre AC or Le Mans",
+     "market": "dc",
+     "team": null,
+     "game": "Le Havre AC v Le Mans",
+     "prob": 0.7349,
+     "price": -300.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Le Havre AC 1.53, Le Mans 1.62, from the engine's own ratings.",
+      "Simulated chance: 73.5%.",
+      "Listed by bet365 at -300."
+     ]
+    },
+    {
+     "label": "Nice or Lens",
+     "market": "dc",
+     "team": null,
+     "game": "Nice v Lens",
+     "prob": 0.7268,
+     "price": -350.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Nice 1.43, Lens 1.56, from the engine's own ratings.",
+      "Simulated chance: 72.7%.",
+      "Listed by bet365 at -350."
+     ]
+    },
+    {
+     "label": "Angers or Strasbourg",
+     "market": "dc",
+     "team": null,
+     "game": "Angers v Strasbourg",
+     "prob": 0.7235,
+     "price": -350.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Angers 1.12, Strasbourg 1.54, from the engine's own ratings.",
+      "Simulated chance: 72.3%.",
+      "Listed by bet365 at -350."
+     ]
+    },
+    {
+     "label": "Lecce or Sassuolo",
+     "market": "dc",
+     "team": null,
+     "game": "Lecce v Sassuolo",
+     "prob": 0.7069,
+     "price": -300.0,
+     "book": "bet365",
+     "matchup": null,
+     "why": [
+      "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
+      "Simulated chance: 70.7%.",
+      "Listed by bet365 at -300."
+     ]
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "multi:dc10",
+   "kind": "dc10",
+   "title": "Double chance: all 10",
+   "chance": 0.0833,
+   "miss": 0.9167,
+   "book_price": 7.164,
+   "book": "DraftKings",
+   "lift": null,
+   "games": [
+    "Angers v Strasbourg",
+    "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
+    "Brest v Troyes",
+    "Como v Bologna",
+    "Le Havre AC v Le Mans",
+    "Lecce v Sassuolo",
+    "M\u00e1laga v Barcelona",
+    "Nice v Lens",
+    "Paris Saint-Germain v Paris FC",
+    "Real Betis v Racing Santander"
+   ],
+   "how_chosen": "Every match whose likeliest double chance clears the floor. One leg a match, so the slip's chance is the legs' chances multiplied. Every leg clears the floor with a listed price.",
+   "early": true,
+   "legs": [
+    {
+     "label": "Draw or Barcelona",
+     "market": "dc",
+     "team": null,
+     "game": "M\u00e1laga v Barcelona",
+     "prob": 0.9235,
+     "price": -3500.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
+      "Simulated chance: 92.4%.",
+      "Listed by DraftKings at -3500."
+     ]
+    },
+    {
+     "label": "Real Betis or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Real Betis v Racing Santander",
+     "prob": 0.8572,
+     "price": -650.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
+      "Simulated chance: 85.7%.",
+      "Listed by DraftKings at -650."
+     ]
+    },
+    {
+     "label": "Paris Saint-Germain or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Paris Saint-Germain v Paris FC",
+     "prob": 0.8518,
+     "price": -650.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
+      "Simulated chance: 85.2%.",
+      "Listed by DraftKings at -650."
+     ]
+    },
+    {
+     "label": "Brest or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Brest v Troyes",
+     "prob": 0.7869,
+     "price": -450.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Brest 1.75, Troyes 1.05, from the engine's own ratings.",
+      "Simulated chance: 78.7%.",
+      "Listed by DraftKings at -450."
+     ]
+    },
+    {
+     "label": "Borussia M\u00f6nchengladbach or Eintracht Frankfurt",
+     "market": "dc",
+     "team": null,
+     "game": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
+     "prob": 0.7613,
+     "price": -400.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Borussia M\u00f6nchengladbach 1.68, Eintracht Frankfurt 1.64, from the engine's own ratings.",
+      "Simulated chance: 76.1%.",
+      "Listed by DraftKings at -400."
+     ]
+    },
+    {
+     "label": "Como or draw",
+     "market": "dc",
+     "team": null,
+     "game": "Como v Bologna",
+     "prob": 0.7552,
+     "price": -700.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Como 1.41, Bologna 0.96, from the engine's own ratings.",
+      "Simulated chance: 75.5%.",
+      "Listed by DraftKings at -700."
+     ]
+    },
+    {
+     "label": "Le Havre AC or Le Mans",
+     "market": "dc",
+     "team": null,
+     "game": "Le Havre AC v Le Mans",
+     "prob": 0.7349,
+     "price": -295.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Le Havre AC 1.53, Le Mans 1.62, from the engine's own ratings.",
+      "Simulated chance: 73.5%.",
+      "Listed by DraftKings at -295."
+     ]
+    },
+    {
+     "label": "Nice or Lens",
+     "market": "dc",
+     "team": null,
+     "game": "Nice v Lens",
+     "prob": 0.7268,
+     "price": -340.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Nice 1.43, Lens 1.56, from the engine's own ratings.",
+      "Simulated chance: 72.7%.",
+      "Listed by DraftKings at -340."
+     ]
+    },
+    {
+     "label": "Angers or Strasbourg",
+     "market": "dc",
+     "team": null,
+     "game": "Angers v Strasbourg",
+     "prob": 0.7235,
+     "price": -350.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Angers 1.12, Strasbourg 1.54, from the engine's own ratings.",
+      "Simulated chance: 72.3%.",
+      "Listed by DraftKings at -350."
+     ]
+    },
+    {
+     "label": "Lecce or Sassuolo",
+     "market": "dc",
+     "team": null,
+     "game": "Lecce v Sassuolo",
+     "prob": 0.7069,
+     "price": -290.0,
+     "book": "DraftKings",
+     "matchup": null,
+     "why": [
+      "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
+      "Simulated chance: 70.7%.",
+      "Listed by DraftKings at -290."
+     ]
+    }
+   ],
+   "locked": false
   }
  ],
  "parlays": [
@@ -4975,7 +5457,8 @@
    ],
    "slot": 2,
    "shape": "Match result + total goals",
-   "relaxed": true
+   "relaxed": true,
+   "locked": true
   },
   {
    "id": "parlay:req3",
@@ -5118,7 +5601,8 @@
    ],
    "slot": 3,
    "shape": "Double chance + total goals",
-   "relaxed": true
+   "relaxed": true,
+   "locked": true
   },
   {
    "id": "parlay:req4",
@@ -5444,8 +5928,6 @@
    "Made on the owner's request for 12 December: a same-game slip for every match, the best of them joined across matches, and moneyline and double chance parlays across the five leagues. Nothing is relaxed against the standing rules: every leg clears its bar, and a slip that cannot be built that way is named, not built.",
    "Team shots are rated by the engine's simulation, but no book in the feed lists them, so they are on no slip.",
    "Team corners: DraftKings lists one line a club and the feed does not say which of its two prices is the over, so a team-corners leg reads \"price in app\" and its slip shows no price.",
-   "Fulham v Brentford: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 52.1% at -140.",
-   "Ipswich Town v Newcastle United: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 71.6% at -168.",
    "Manchester City v Chelsea: no same-game slip asked for: fewer than 3 places have a listed leg that clears the 70% floor at one book (markets that clear: bet365: double chance; DraftKings: team goals).",
    "M\u00e1laga v Barcelona: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 85.8% at -1815.",
    "Angers v Strasbourg: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 64.1% at -216.",
@@ -5924,7 +6406,8 @@
         ]
        }
       ],
-      "relaxed": false
+      "relaxed": false,
+      "locked": true
      }
     ]
    },
@@ -6127,8 +6610,8 @@
       "id": "asked:req_ml2",
       "kind": "req_ml2",
       "title": "Moneyline parlay: 2 matches",
-      "chance": 0.4421,
-      "miss": 0.5579,
+      "chance": 0.4385,
+      "miss": 0.5615,
       "book_price": 2.253,
       "book": "DraftKings",
       "lift": null,
@@ -6160,13 +6643,13 @@
         "market": "ml",
         "team": null,
         "game": "Paris Saint-Germain v Paris FC",
-        "prob": 0.647,
+        "prob": 0.6417,
         "price": -190.0,
         "book": "DraftKings",
         "matchup": null,
         "why": [
          "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
-         "Simulated chance: 64.7%.",
+         "Simulated chance: 64.2%.",
          "Listed by DraftKings at -190.",
          "Clears the 60% result bar."
         ]
@@ -6178,8 +6661,8 @@
       "id": "asked:req_ml3",
       "kind": "req_ml3",
       "title": "Moneyline parlay: 3 matches",
-      "chance": 0.3425,
-      "miss": 0.6575,
+      "chance": 0.3397,
+      "miss": 0.6603,
       "book_price": 2.6,
       "book": "DraftKings",
       "lift": null,
@@ -6228,13 +6711,13 @@
         "market": "ml",
         "team": null,
         "game": "Paris Saint-Germain v Paris FC",
-        "prob": 0.647,
+        "prob": 0.6417,
         "price": -190.0,
         "book": "DraftKings",
         "matchup": null,
         "why": [
          "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
-         "Simulated chance: 64.7%.",
+         "Simulated chance: 64.2%.",
          "Listed by DraftKings at -190.",
          "Clears the 60% result bar."
         ]
@@ -6507,7 +6990,8 @@
         ]
        }
       ],
-      "relaxed": false
+      "relaxed": false,
+      "locked": true
      }
     ]
    }
@@ -6518,10 +7002,9 @@
   "min_price": -300,
   "notes": [
    "A lock is a listed leg the simulation gives 70% or better, at a price of -300 or longer, among player shots on target, team goals, team corners, double chance, moneyline, both teams to score, total match goals. The price only keeps very short legs off: it takes no part in the chance and chooses no leg.",
-   "100 more legs clear 70% but are priced shorter than -300, so they are left off.",
+   "77 more legs clear 70% but are priced shorter than -300, so they are left off.",
    "1 more leg clears 70% but the feed ties no price to its side, so it is left off.",
-   "Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
-   "No lock in: Fulham v Brentford, Ipswich Town v Newcastle United, Manchester City v Chelsea, M\u00e1laga v Barcelona, Angers v Strasbourg, Nice v Lens, Real Betis v Racing Santander."
+   "No lock in: Manchester City v Chelsea, M\u00e1laga v Barcelona, Angers v Strasbourg, Nice v Lens, Real Betis v Racing Santander."
   ],
   "legs": [
    {
@@ -6644,13 +7127,13 @@
     "market": "team_goals",
     "team": null,
     "game": "Paris Saint-Germain v Paris FC",
-    "prob": 0.7315,
+    "prob": 0.7298,
     "price": -236.0,
     "book": "DraftKings",
     "matchup": null,
     "why": [
      "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
-     "Simulated chance: 73.1%.",
+     "Simulated chance: 73.0%.",
      "Listed by DraftKings at -236."
     ],
     "listed": [
@@ -6722,7 +7205,8 @@
       "book": "DraftKings",
       "price": -234.0
      }
-    ]
+    ],
+    "locked": true
    },
    {
     "label": "FC Augsburg under 1.5 goals",
@@ -6789,7 +7273,7 @@
      },
      {
       "book": "DraftKings",
-      "price": -300.0
+      "price": -290.0
      }
     ]
    },
@@ -6834,7 +7318,8 @@
       "book": "DraftKings",
       "price": -239.0
      }
-    ]
+    ],
+    "locked": true
    },
    {
     "label": "Leeds United under 1.5 goals",
@@ -6855,24 +7340,14 @@
       "book": "DraftKings",
       "price": -217.0
      }
-    ]
+    ],
+    "locked": true
    }
   ]
  },
  "cashed": [],
  "skipped": [
-  "Fulham v Brentford: no 4-leg slip: not enough legs clear the rules at one book",
-  "Fulham v Brentford: no 6-leg slip: not enough legs clear the rules at one book",
-  "Fulham v Brentford: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
-  "Ipswich Town v Newcastle United: no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 37.9% at -155.",
-  "Ipswich Town v Newcastle United: no 6-leg slip: not enough legs clear the rules at one book",
-  "Liverpool v Leeds United: no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 40.3% at -149.",
-  "Liverpool v Leeds United: no 6-leg slip: not enough legs clear the rules at one book",
-  "Villarreal v Rayo Vallecano: no 4-leg slip: not enough legs clear the rules at one book",
-  "Villarreal v Rayo Vallecano: no 6-leg slip: not enough legs clear the rules at one book",
-  "Villarreal v Rayo Vallecano: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
-  "Paris Saint-Germain v Paris FC: no 4-leg slip: not enough legs clear the rules at one book",
-  "Paris Saint-Germain v Paris FC: no 6-leg slip: not enough legs clear the rules at one book",
+  "Paris Saint-Germain v Paris FC: no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 45.2% at -212.",
   "Lecce v Sassuolo: no 4-leg slip: not enough legs clear the rules at one book",
   "Lecce v Sassuolo: no 6-leg slip: not enough legs clear the rules at one book",
   "Lecce v Sassuolo: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
