@@ -190,6 +190,21 @@ def _note_set(note: str):
     return None
 
 
+def join_locked(new: list, locked: list, date_et) -> list:
+    """The slips across games on the board: this run's, then every one already locked, as issued. A slip that locked at
+    its first puck drop no longer holds its kind's place for the day (owner, 12 December 2026: "update the 1:30 NHL
+    Parlay sections"): the games still open get their own slip of that kind, built by the same rules from their legs
+    alone. It keeps the kind and takes its own id, named by the start window it is the day's slip for (-w2, -w3)."""
+    held = {}
+    for t in locked:
+        held[t["kind"]] = held.get(t["kind"], 0) + 1
+    for t in new:
+        if held.get(t["kind"]):
+            t["window"] = held[t["kind"]] + 1
+            t["id"] = f"{date_et}-{t['kind']}-w{t['window']}"
+    return new + locked
+
+
 def merge_notes(new: list, old: list, locked) -> list:
     """What the slate says about its multi-game slips once some are locked. A slip that locked at its first puck drop
     stays on the board, while the latest run sees only the games still open. So a note from the latest run that says
@@ -319,7 +334,8 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
             lot["includes_early"] = sorted({l["game"] for l in lot["legs"]} & {g["label"] for g in live if g.get("early")})
     multis += [lot] if lot else []
     kept_multi = prev.get("multi", []) if prev.get("date") == date_et else []
-    locked = {t["kind"]: t for t in kept_multi if t["start_utc"].replace("Z", "+00:00") <= as_of}   # its first game is under way
+    locked_all = [t for t in kept_multi if t["start_utc"].replace("Z", "+00:00") <= as_of]          # its first game is under way
+    locked = {t["kind"]: t for t in locked_all}
     early_games = {g["label"] for g in live if g.get("early")}
     # the day's one labelled longshot (owner, 1 December): the lotto ticket, else the first anytime props size under the
     # bar. One that is already locked keeps the place. The scorer triples and quadruples are their own exception (owner,
@@ -332,8 +348,9 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     multis += sp
     # one scorer from every game on one slip (owner, 2 December). Once its first game is under way it is locked, and
     # what was said about it when it was made stays with it
-    every, every_notes = ((None, list(locked["scall"].get("notes") or [])) if "scall" in locked
-                          else tickets.scorer_every_game(usable, cfg))
+    every, every_notes = tickets.scorer_every_game(usable, cfg)
+    if every is None and "scall" in locked:
+        every_notes = list(locked["scall"].get("notes") or [])
     multis += [every] if every else []
     sp_notes += every_notes
     # the points & assists single, double, triple and quadruple (owner, 1 December); confirmed games first, early games
@@ -394,7 +411,7 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     for t in multis:
         t["id"] = f"{date_et}-{t['kind']}"
         t["made_at"], t["start_utc"] = as_of, min(starts[i] for i in t["game_ids"])
-    multis = [locked.get(t["kind"], t) for t in multis] + [t for k, t in locked.items() if k not in {m["kind"] for m in multis}]
+    multis = join_locked(multis, locked_all, date_et)
     for g in games:
         g.pop("_legs", None); g.pop("_multi_part", None); g.pop("_line_pick", None)
     mixed = any(g.get("early") for g in games) and not early

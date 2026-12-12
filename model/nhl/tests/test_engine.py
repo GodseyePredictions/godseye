@@ -370,6 +370,20 @@ def test_started_games_keep_their_locked_slips(tmp_path, monkeypatch, db, cfg):
     assert json.loads((tmp_path / "site.json").read_text())["games"][0]["label"] == "kept"
 
 
+def test_a_locked_slip_no_longer_holds_its_kind_for_the_day():
+    """Owner, 12 December 2026: "update the 1:30 NHL Parlay sections". The open games get their own slip of a kind whose
+    earlier slip has locked; the locked ones stay as issued, and every id is its own."""
+    from nhl import slate
+    locked = [{"kind": "anyx2", "id": "2026-12-12-anyx2", "chance": 0.3}, {"kind": "scall", "id": "2026-12-12-scall", "chance": 0.1}]
+    new = [{"kind": "anyx2", "id": "2026-12-12-anyx2", "chance": 0.2}, {"kind": "pax2", "id": "2026-12-12-pax2", "chance": 0.4}]
+    out = slate.join_locked(new, locked, "2026-12-12")
+    assert [t["id"] for t in out] == ["2026-12-12-anyx2-w2", "2026-12-12-pax2", "2026-12-12-anyx2", "2026-12-12-scall"]
+    assert out[0]["kind"] == "anyx2" and out[0]["window"] == 2 and "window" not in out[1]          # the kind is kept: the page and the grading read it
+    assert out[2] == locked[0]                                                                     # a locked slip is untouched
+    third = slate.join_locked([{"kind": "anyx2", "id": "x"}], out[:1] + locked, "2026-12-12")      # a later window, with two already locked
+    assert third[0]["id"] == "2026-12-12-anyx2-w3" and len({t["id"] for t in third}) == len(third)
+
+
 def test_slip_rules_for_game_lines_and_saves(cfg):
     leg = lambda m, team, **k: {"market": m, "team": team, "player_id": k.get("pid"), "p": 0.8, "line_slot": None}
     assert tickets.nhl_allowed([leg("ml", "NYR"), leg("total", None)], cfg)
