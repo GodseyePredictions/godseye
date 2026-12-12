@@ -97,6 +97,8 @@ type Multi = {
   ev: number | null;
   parts: { matchup: string; joint: number; legs: Leg[] }[];
 };
+/** Shown where a view has no game: a finished slate is left off the live views (src/lib/finished.ts). */
+const NO_SLATE = "No game on the board right now. The last slate is finished, and the next slate's slips appear here when the algorithm builds it.";
 const slate = raw as unknown as {
   run_at: string; n_sims: number; games: Game[]; book: string | null; multi: Multi[];
   value_locks?: { matchup: string; legs: Leg[] }[];
@@ -315,7 +317,9 @@ function HomeTab({ prefix }: { prefix: string }) {
           <div>
             <h2>Tonight&apos;s NBA slate</h2>
             <p className="sub">
-              {slate.games.length} games · built {builtAt(slate.run_at)} · {slate.n_sims.toLocaleString()} simulated games each
+              {slate.games.length
+                ? `${slate.games.length} games · built ${builtAt(slate.run_at)} · ${slate.n_sims.toLocaleString()} simulated games each`
+                : NO_SLATE}
             </p>
           </div>
         </div>
@@ -447,7 +451,7 @@ function CoreCard() {
       {cores.some((c) => c.t) ? (
         <div className="gs-slips ge-set">{cores.map(({ g, t }) => t && <TicketCard t={t} game={g} lock when key={t.id} />)}</div>
       ) : (
-        <p className="empty">No core slip today: no game has a 4-leg that clears the rules.</p>
+        <p className="empty">{slate.games.length ? "No core slip today: no game has a 4-leg that clears the rules." : NO_SLATE}</p>
       )}
       {none.length > 0 && cores.some((c) => c.t) && <p className="sub">No 4-leg cleared the rules in: {none.join(", ")}.</p>}
     </section>
@@ -969,7 +973,7 @@ function BoardTab() {
   const [gid, setGid] = useState(slate.games[0]?.id ?? "");
   const [open, setOpen] = useState<string | null>(null);
   const g = slate.games.find((x) => x.id === gid) ?? slate.games[0];
-  if (!g) return <section className="panel"><p className="empty">No games on the slate.</p></section>;
+  if (!g) return <section className="panel"><p className="empty">{NO_SLATE}</p></section>;
   return (
     <section className="panel">
       <div className="section-head">
@@ -1272,7 +1276,7 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
         <div className="brand">
           <Logo />
           <p id="meta">
-            NBA · {slate.games.length} games · built {builtAt(slate.run_at)}
+            {slate.games.length ? `NBA · ${slate.games.length} games · built ${builtAt(slate.run_at)}` : `NBA · no game on the board · last slate built ${builtAt(slate.run_at)}`}
           </p>
         </div>
         <div className="topright">

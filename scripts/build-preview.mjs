@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, mkdtempSync, existsSync, readdirSync } fro
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { leaks, publicConsoleApp, publicConsoleData, publicJson } from "../src/lib/public-build.ts";
+import { fileFinished, liveJson } from "../src/lib/finished.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const argv = process.argv.slice(2);
@@ -107,15 +108,23 @@ ReactDOM.flushSync(() => rootEl.render(<Shell />));
 );
 
 // The public build bundles each data file as the public may see it: winners only, no records, no ledger references.
-const publicData = {
-  name: "public-data",
+// Both builds leave a finished slate off the live views (owner, 12 December 2026: src/lib/finished.ts): a sport's last
+// slate is not shown once every game in it started 12 hours or more before this build. No file in the repository changes.
+const NOW = Date.now();
+const nflToday = JSON.parse(readFileSync(path.join(root, "model/output/nfl_today.json"), "utf8"));
+const siteData = {
+  name: "site-data",
   setup(b) {
-    b.onLoad({ filter: /\.json$/ }, (args) => ({
-      contents: JSON.stringify(publicJson(path.basename(args.path), JSON.parse(readFileSync(args.path, "utf8")))),
-      loader: "json",
-    }));
+    b.onLoad({ filter: /\.json$/ }, (args) => {
+      const name = path.basename(args.path);
+      const data = JSON.parse(readFileSync(args.path, "utf8"));
+      return { contents: JSON.stringify(liveJson(name, INTERNAL ? data : publicJson(name, data), NOW, nflToday)), loader: "json" };
+    });
   },
 };
+for (const [name, at] of [["nba_site.json", "model/nba/output/nba_site.json"], ["nhl_site.json", "model/nhl/output/nhl_site.json"], ["nfl_today.json", "model/output/nfl_today.json"]]) {
+  if (fileFinished(name, JSON.parse(readFileSync(path.join(root, at), "utf8")), NOW)) console.log(`${name}: its slate is finished (every game started 12 hours or more ago), so it is left off the live views`);
+}
 const js = await build({
   entryPoints: [path.join(tmp, "entry.jsx")],
   bundle: true,
@@ -125,7 +134,7 @@ const js = await build({
   jsx: "transform",
   tsconfigRaw: { compilerOptions: { jsx: "react" } },
   loader: { ".json": "json" },
-  plugins: INTERNAL ? [] : [publicData],
+  plugins: [siteData],
   alias: {
     react: path.join(tmp, "react.js"),
     "react-dom": path.join(tmp, "react-dom.js"),

@@ -887,7 +887,13 @@ function SlateHome({ prefix }: { prefix: string }) {
           </a>
         ))}
       </div>
-      {slate.games.length === 0 && <p className="sub">No games on the board. {slate.skipped.join(" · ")}</p>}
+      {slate.games.length === 0 && (
+        <p className="sub">
+          {(slate as { finished?: boolean }).finished
+            ? "No game on the board right now. The last slate is finished, and the next slate's slips appear here when the algorithm builds it."
+            : `No games on the board. ${slate.skipped.join(" · ")}`}
+        </p>
+      )}
     </section>
   );
 }
@@ -995,7 +1001,7 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
         <div className="brand">
           <Logo />
           <p id="meta">
-            NHL · {slate.games.length} games · built {builtAt(slate.made_at)}
+            {slate.games.length ? `NHL · ${slate.games.length} games · built ${builtAt(slate.made_at)}` : `NHL · no game on the board · last slate built ${builtAt(slate.made_at)}`}
           </p>
         </div>
         <div className="topright">

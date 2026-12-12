@@ -225,6 +225,26 @@ export function NflTonight({ game = null }: { game?: string | null }) {
   const open = T.games.find((g) => g.game_id === game) ?? null;
   const bad = T.games.filter((g) => g.weather?.bad);
   const made = new Date(T.made_at).toLocaleString("en-CA", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" });
+  // a finished slate is left off the live views (src/lib/finished.ts): say so, and keep the builder and the audit one click away
+  if (!T.games.length)
+    return (
+      <section className="panel">
+        <div className="section-head">
+          <div>
+            <h2>Game Slips</h2>
+            <p className="sub">No game on the board right now. The last slate is finished, and the next slate&apos;s slips appear here when the algorithm builds it.</p>
+          </div>
+        </div>
+        <div className="gstep">
+          <a className="btn sm primary" href="#mysgp">
+            Build Your SGP: props &amp; milestones for every game
+          </a>
+          <a className="btn sm" href="#audit">
+            Audit a slip
+          </a>
+        </div>
+      </section>
+    );
   return (
     <>
       <section className="panel">
