@@ -18,7 +18,7 @@ import numpy as np
 
 from common.odds_math import to_decimal
 from common.tickets import joint
-from soccer import tickets
+from soccer import min_price, tickets
 
 SHAPES = {1: "Scorer + double chance or match result + total goals", 2: "Match result + total goals",
           3: "Double chance + total goals", 4: "Hybrid: a match market with a player leg"}
@@ -108,11 +108,26 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
     books, names = cfg["slips"]["book_priority"], cfg["slips"]["book_names"]
     live = [g for g in games if g.get("match_legs")]
     out, notes = [], []
+    mp, sg = min_price.setting(cfg), min_price.setting(cfg, same_game=True)
     for slot in rp["slots"]:
         per_book = {b: sorted(filter(None, (match_best(g, slot, b) for g in live)), key=lambda m: -m["chance"]) for b in books}
-        pick, shown, two = None, None, None
+        pick, shown, two, fell = None, None, None, None
         for n in range(min(rp["max_matches"], max((len(v) for v in per_book.values()), default=0)), rp["min_matches"] - 1, -1):
-            cands = [{"book": b, "parts": v[:n], "chance": float(np.prod([m["chance"] for m in v[:n]]))} for b, v in per_book.items() if len(v) >= n]
+            mm = sg if n == 1 else mp
+            cands = []
+            for b, v in per_book.items():
+                if len(v) < n:
+                    continue
+                parts, by_min = v[:n], False
+                if mm is not None and not min_price.reaches([l for x in parts for l in x["legs"]], mm):     # a minimum price is on
+                    ch0 = float(np.prod([x["chance"] for x in parts]))
+                    if fell is None or ch0 > fell[0]:
+                        fell = (ch0, min_price.price([l for x in parts for l in x["legs"]]), mm)
+                    parts = min_price.pick([[x] for x in v], n, mm)
+                    if not parts:
+                        continue
+                    parts, by_min = sorted(parts, key=lambda x: -x["chance"]), True
+                cands.append({"book": b, "parts": parts, "chance": float(np.prod([m["chance"] for m in parts]))} | ({"by_min": mm} if by_min else {}))
             if not cands:
                 continue
             top = max(cands, key=lambda c: c["chance"])
@@ -127,12 +142,14 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
             for n in (3, 2):
                 cands = [c | {"book": b} for b in books if (c := spread_best(live, b, n))]
                 top = max(cands, key=lambda c: c["chance"], default=None)
-                if top and top["chance"] >= rp["min_chance"]:
+                if top and top["chance"] >= rp["min_chance"] and min_price.reaches([l for x in top["parts"] for l in x["legs"]], mp):
                     pick, spread = top, True
                     every = f"{shown['chance']:.1%}" if shown else None
                     break
         if pick is None:
-            if shown is None:
+            if shown is None and fell is not None:                     # a minimum price is on and no set of this shape reaches it
+                notes.append(min_price.short(f"Slip {slot} ({SHAPES[slot]})", fell[2], fell[0], fell[1]))
+            elif shown is None:
                 why = "; ".join(f"{names.get(b, b)}: {len(v)} match{'es' if len(v) != 1 else ''} with a listed set of this shape" for b, v in per_book.items())
                 only365 = not any(l["market"] == "double_chance" and l["book"] != "bet365" for g in live for l in g["match_legs"])
                 notes.append(f"Slip {slot} ({SHAPES[slot]}): not issued. It needs {rp['min_matches']} match{'es' if rp['min_matches'] != 1 else ''} at one book ({why})."
@@ -146,7 +163,7 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
         used = {m["match"] for m in pick["parts"]}
         left = [] if spread else [f"{g['label']} ({missing(g, slot, [pick['book']], names)})" for g in live
                 if g["label"] not in used and match_best(g, slot, pick["book"]) is None]
-        out.append({"slot": slot, "kind": f"req{slot}", "shape": SHAPES[slot], "title": f"Slip {slot}: {SHAPES[slot]}", "book": pick["book"],
+        out.append(({"by_min": pick["by_min"]} if pick.get("by_min") else {}) | {"slot": slot, "kind": f"req{slot}", "shape": SHAPES[slot], "title": f"Slip {slot}: {SHAPES[slot]}", "book": pick["book"],
                     "chance": pick["chance"], "price_decimal": tickets.product_decimal(legs), "legs": legs, "matches": sorted(used),
                     "per_match": [{"match": m["match"], "chance": round(m["chance"], 4)} for m in pick["parts"]], "relaxed": True,
                     "how_chosen": (f"Made on the owner's request. A scorer, a result or double chance and a total-goals line in every match "
@@ -170,6 +187,8 @@ def build(games: list[dict], cfg) -> tuple[list[dict], list[str]]:
                                      f" {len(left)} matches are left out: {names.get(pick['book'], pick['book'])} lists no "
                                      f"{' or no '.join(_gap_names(slot))} for them.")})
     for p in out:
+        if p.get("by_min"):
+            p["how_chosen"] += f" Among the sets that pay {min_price.american(p.pop('by_min'))} or longer at their listed prices multiplied, the likeliest."
         weak = [l["label"] for l in p["legs"] if l.get("mark") == "weak"]
         if weak:
             p["how_chosen"] += f" Relaxed on request: {', '.join(weak)} {'is' if len(weak) == 1 else 'are'} marked a weak matchup, which the slate's own slips leave off."

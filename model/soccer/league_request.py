@@ -26,6 +26,7 @@ from itertools import combinations, product
 import numpy as np
 
 from common.odds_math import to_decimal
+from soccer import min_price
 from soccer.correlation import slip_chance
 
 MARKET_NAMES = {"sot": "player shots on target", "team_goals": "team goals", "team_shots": "team shots", "team_corners": "team corners",
@@ -69,11 +70,13 @@ def redundant(a: dict, b: dict) -> bool:
     return bool(not (hb & ~ha).any() or not (ha & ~hb).any())
 
 
-def best_set(cands: dict[str, list[dict]], size: int, per_market: int = 4) -> dict | None:
+def best_set(cands: dict[str, list[dict]], size: int, per_market: int = 4, minp: float | None = None, fell: list | None = None) -> dict | None:
     """The `size` legs from different markets with the highest chance counted together, no two redundant and no two on
-    one player."""
+    one player. With a minimum price `minp` (`min_price.py`), among the sets that reach it; the likeliest set that falls
+    short goes in `fell`."""
     top = {m: sorted(v, key=lambda l: -l["p"])[:per_market] for m, v in cands.items() if v}
     best, best_p = None, -1.0
+    short, short_p = None, -1.0
     for mks in combinations(sorted(top), size):
         for legs in product(*(top[m] for m in mks)):
             players = [l["player_id"] for l in legs if l.get("player_id")]
@@ -82,8 +85,14 @@ def best_set(cands: dict[str, list[dict]], size: int, per_market: int = 4) -> di
             if any(redundant(a, b) for a, b in combinations(legs, 2)):
                 continue
             p = slip_chance(list(legs))
+            if minp is not None and not min_price.reaches(list(legs), minp):
+                if p > short_p:
+                    short, short_p = list(legs), p
+                continue
             if p > best_p:
                 best, best_p = list(legs), p
+    if minp is not None and fell is not None and short is not None and best is None:
+        fell.append({"chance": short_p, "price_decimal": min_price.price(short)})
     return None if best is None else {"legs": best, "chance": best_p}
 
 
@@ -120,10 +129,11 @@ def match_slip(game: dict, cfg, checks: dict) -> tuple[dict | None, str | None]:
     spec = cfg["slips"]["league_request"]
     floor = cfg["props"]["floor"]["default"]
     books = cfg["slips"]["book_priority"]
+    sg, fell = min_price.setting(cfg, same_game=True), []
     for size in (spec["legs"], spec["fallback_legs"]):
         found = []
         for book in books:
-            got = best_set(candidates(game, book, floor, spec["markets"], spec.get("club_places", False)), size)
+            got = best_set(candidates(game, book, floor, spec["markets"], spec.get("club_places", False)), size, minp=sg, fell=fell)
             if got:
                 found.append((got["chance"], -books.index(book), book, got))
         if found:
@@ -139,6 +149,9 @@ def match_slip(game: dict, cfg, checks: dict) -> tuple[dict | None, str | None]:
             how += untested_notes(legs, checks, game.get("league"))
             return {"kind": "req_sgp", "title": f"{size}-leg same-game slip (asked for)", "legs": legs, "chance": got["chance"], "size": size, "book": book,
                     "price_decimal": price_of(legs), "how_chosen": " ".join(how), "relaxed": False, "early": not game.get("lineups_confirmed")}, None
+    if fell:                                                           # a minimum price is on and no set reaches it
+        top = max(fell, key=lambda f: f["chance"])
+        return None, f"{game['label']}: " + min_price.short("same-game slip asked for", sg, top["chance"], top["price_decimal"])
     have = {b: sorted({m.split(":")[0] for m in candidates(game, b, floor, spec["markets"])}) for b in books}
     said = "; ".join(f"{cfg['slips']['book_names'].get(b, b)}: {', '.join(MARKET_NAMES[m] for m in v) or 'none'}" for b, v in have.items())
     unit = "places" if spec.get("club_places") else "markets"
@@ -150,15 +163,28 @@ def across(slips: list[tuple[dict, dict]], cfg, checks: dict) -> tuple[list[dict
     spec = cfg["slips"]["league_request"]
     bar = spec["min_chance"]
     out, notes = [], []
+    mp = min_price.setting(cfg)
     for n in spec["across_sizes"]:
-        best = None
+        best, fell = None, None
         for book in cfg["slips"]["book_priority"]:
-            mine = sorted([(t, g) for t, g in slips if t["book"] == book], key=lambda x: -x[0]["chance"])[:n]
+            at = [(t, g) for t, g in slips if t["book"] == book]
+            mine = sorted(at, key=lambda x: -x[0]["chance"])[:n]
             if len(mine) < n:
                 continue
+            if mp is not None and not min_price.reaches([l for t, _ in mine for l in t["legs"]], mp):     # a minimum price is on
+                ch0 = float(np.prod([t["chance"] for t, _ in mine]))
+                if fell is None or ch0 > fell[0]:
+                    fell = (ch0, min_price.price([l for t, _ in mine for l in t["legs"]]))
+                got = min_price.pick([[{"chance": t["chance"], "legs": t["legs"], "i": i}] for i, (t, _) in enumerate(at)], n, mp)
+                if not got:
+                    continue
+                mine = sorted([at[x["i"]] for x in got], key=lambda x: -x[0]["chance"])
             ch = float(np.prod([t["chance"] for t, _ in mine]))
             if best is None or ch > best[0]:
                 best = (ch, book, mine)
+        if best is None and fell is not None:
+            notes.append(min_price.short(f"Same-game slips across {n} matches", mp, *fell))
+            continue
         if best is None:
             notes.append(f"Same-game slips across {n} matches: not issued, fewer than {n} matches have a same-game slip at one book.")
             continue
@@ -171,6 +197,8 @@ def across(slips: list[tuple[dict, dict]], cfg, checks: dict) -> tuple[list[dict
                "Each match's legs are counted together from its simulations; the matches' chances multiply."]
         if any(l.get("price") is None for l in legs):
             how.append("A leg reads \"price in app\", so no price is shown for the slip.")
+        if mp is not None:
+            how.append(f"Among the sets that pay {min_price.american(mp)} or longer at their listed prices multiplied, the likeliest.")
         how += sorted({x for t, g in mine for x in untested_notes(t["legs"], checks, g.get("league"))})
         out.append({"kind": f"req_x{n}", "title": f"Same-game slips across {n} matches", "legs": legs, "chance": ch, "size": len(legs), "book": book,
                     "price_decimal": price_of(legs), "games": [g["label"] for _, g in mine], "how_chosen": " ".join(how), "relaxed": False})
@@ -202,15 +230,27 @@ def side_parlays(games: list[dict], cfg, market: str, checks: dict) -> tuple[lis
             if l["p"] >= bar and l.get("price") is not None and l["book"] in by_book:
                 by_book[l["book"]].append(_tag([l], g)[0])
     out, notes = [], []
+    mp = min_price.setting(cfg)
     for n in spec["side_sizes"]:
-        best = None
+        best, fell = None, None
         for b in books:
             mine = sorted(by_book[b], key=lambda l: -l["p"])[:n]
             if len(mine) < n:
                 continue
+            if mp is not None and not min_price.reaches(mine, mp):     # a minimum price is on: the likeliest set that reaches it
+                ch0 = float(np.prod([l["p"] for l in mine]))
+                if fell is None or ch0 > fell[0]:
+                    fell = (ch0, min_price.price(mine))
+                got = min_price.pick([[l] for l in by_book[b]], n, mp)
+                if not got:
+                    continue
+                mine = sorted(got, key=lambda l: -l["p"])
             ch = float(np.prod([l["p"] for l in mine]))
             if best is None or ch > best[0]:
                 best = (ch, b, mine)
+        if best is None and fell is not None:
+            notes.append(min_price.short(f"{name} parlay of {n}", mp, *fell))
+            continue
         if best is None:
             most = max((len(v) for v in by_book.values()), default=0)
             notes.append(f"{name} parlay of {n}: not issued, only {most} matches have their likeliest {name.lower()} side at {bar:.0%} or better listed at one book; the bar is not lowered to reach a size.")
@@ -224,6 +264,8 @@ def side_parlays(games: list[dict], cfg, market: str, checks: dict) -> tuple[lis
             l["breakdown"] = list(l.get("breakdown", [])) + [f"Clears {l['bar_cleared']}."]
         how = [f"Made on the owner's request: in each match the {name.lower()} side the simulation rates likeliest, at {bar:.0%} or better, the {n} most likely across the day's leagues, "
                f"one a match, at {cfg['slips']['book_names'].get(b, b)}. Each leg says which bar it clears. One leg a match, so the chances multiply."]
+        if mp is not None:
+            how.append(f"Among the sets that pay {min_price.american(mp)} or longer at their listed prices multiplied, the likeliest.")
         how += sorted({x for l in legs for x in untested_notes([l], checks, l.get("league"))})
         out.append({"kind": f"req_{short}{n}", "title": f"{name} parlay: {n} matches", "legs": legs, "chance": ch, "size": n, "book": b,
                     "price_decimal": price_of(legs), "games": [l["match"] for l in legs], "how_chosen": " ".join(how), "relaxed": False})

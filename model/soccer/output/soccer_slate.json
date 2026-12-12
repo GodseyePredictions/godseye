@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "made_at": "2026-12-12T04:15:38+00:00",
+ "made_at": "2026-12-12T12:13:38+00:00",
  "status": "test slips",
  "games": [
   {
@@ -11,8 +11,8 @@
    "away": "Alav\u00e9s",
    "start_utc": "2026-12-12T13:00Z",
    "venue": "Estadi Ciutat de Val\u00e8ncia",
-   "status": "provisional",
-   "lineups_confirmed": false,
+   "status": "final",
+   "lineups_confirmed": true,
    "expected_goals": {
     "home": 1.42,
     "away": 1.27
@@ -23,49 +23,89 @@
     "No scorer slip: no likely starter with a listed price has a 20% chance to score."
    ],
    "sim": {
-    "home_goals": 1.41,
-    "away_goals": 1.26,
-    "home_win": 0.3921,
-    "draw": 0.2853,
-    "away_win": 0.3225
+    "home_goals": 1.46,
+    "away_goals": 1.31,
+    "home_win": 0.3995,
+    "draw": 0.2752,
+    "away_win": 0.3254
    },
    "moneyline": {
     "side": "Levante to win",
-    "p": 0.3921,
-    "price": 175.0,
+    "p": 0.3995,
+    "price": 160.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
    },
    "double_chance": {
     "side": "Levante or Alav\u00e9s",
-    "p": 0.7147,
-    "price": -300.0,
+    "p": 0.7248,
+    "price": -320.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
    },
    "lineups_ok": {
-    "home": false,
-    "away": false
+    "home": true,
+    "away": true
    },
    "scorer_reads": [
     {
-     "player": "Jon Ander Olasagasti",
+     "player": "Roger Brugu\u00e9",
      "team": "Levante",
-     "start": 0.839,
-     "score": 0.0792,
-     "score_or_assist": 0.2157,
+     "start": 1.0,
+     "score": 0.2284,
+     "score_or_assist": 0.283,
      "listed": false,
      "price": null,
      "book": null
     },
     {
-     "player": "Ville Koski",
+     "player": "Iv\u00e1n Romero",
+     "team": "Levante",
+     "start": 1.0,
+     "score": 0.2185,
+     "score_or_assist": 0.2921,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Petar Ratkov",
+     "team": "Levante",
+     "start": 1.0,
+     "score": 0.1834,
+     "score_or_assist": 0.2402,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Toni Mart\u00ednez",
      "team": "Alav\u00e9s",
-     "start": 0.8345,
-     "score": 0.0436,
-     "score_or_assist": 0.0557,
+     "start": 1.0,
+     "score": 0.2738,
+     "score_or_assist": 0.3134,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "Mariano D\u00edaz",
+     "team": "Alav\u00e9s",
+     "start": 1.0,
+     "score": 0.2114,
+     "score_or_assist": 0.2795,
+     "listed": false,
+     "price": null,
+     "book": null
+    },
+    {
+     "player": "\u00c1ngel P\u00e9rez",
+     "team": "Alav\u00e9s",
+     "start": 1.0,
+     "score": 0.1358,
+     "score_or_assist": 0.2397,
      "listed": false,
      "price": null,
      "book": null
@@ -76,10 +116,10 @@
      "kind": "req_sgp",
      "title": "3-leg same-game slip (asked for)",
      "size": 3,
-     "chance": 0.5248,
-     "miss": 0.4752,
+     "chance": 0.6243,
+     "miss": 0.3757,
      "book": "draftkings",
-     "price_decimal": 1.498,
+     "price_decimal": 1.339,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -88,59 +128,59 @@
        "market": "double_chance",
        "side": "12",
        "line": 0.0,
-       "p": 0.7147,
-       "price": -300.0,
+       "p": 0.7248,
+       "price": -320.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Levante 1.42, Alav\u00e9s 1.27, from the engine's own ratings.",
-        "Simulated chance: 71.5%.",
-        "Listed by DraftKings at -300."
+        "Simulated chance: 72.5%.",
+        "Listed by DraftKings at -320."
        ],
        "kind": "match",
        "match": "Levante v Alav\u00e9s",
-       "lineup_confirmed": false
+       "lineup_confirmed": true
       },
       {
        "label": "Alav\u00e9s under 3.5 goals",
        "market": "team_goals",
        "side": "away_under",
        "line": 3.5,
-       "p": 0.9548,
+       "p": 0.9568,
        "price": -10000.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Alav\u00e9s expected 1.27 goals against Levante, from the engine's own ratings.",
-        "Simulated chance: 95.5%.",
+        "Simulated chance: 95.7%.",
         "Listed by DraftKings at -10000."
        ],
        "team_name": null,
        "kind": "match",
        "match": "Levante v Alav\u00e9s",
-       "lineup_confirmed": false
+       "lineup_confirmed": true
       },
       {
-       "label": "Levante under 2.5 goals",
+       "label": "Levante under 3.5 goals",
        "market": "team_goals",
        "side": "home_under",
-       "line": 2.5,
-       "p": 0.8294,
-       "price": -890.0,
+       "line": 3.5,
+       "p": 0.9379,
+       "price": -9800.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Levante expected 1.42 goals against Alav\u00e9s, from the engine's own ratings.",
-        "Simulated chance: 82.9%.",
-        "Listed by DraftKings at -890."
+        "Simulated chance: 93.8%.",
+        "Listed by DraftKings at -9800."
        ],
        "team_name": null,
        "kind": "match",
        "match": "Levante v Alav\u00e9s",
-       "lineup_confirmed": false
+       "lineup_confirmed": true
       }
      ],
      "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
@@ -179,7 +219,7 @@
    "moneyline": {
     "side": "Cagliari to win",
     "p": 0.4351,
-    "price": 180.0,
+    "price": 190.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -187,7 +227,7 @@
    "double_chance": {
     "side": "Cagliari or draw",
     "p": 0.7247,
-    "price": -200.0,
+    "price": -190.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -234,7 +274,7 @@
      "score": 0.2157,
      "score_or_assist": 0.2556,
      "listed": true,
-     "price": 215.0,
+     "price": 210.0,
      "book": "DraftKings"
     },
     {
@@ -266,7 +306,7 @@
      "chance": 0.2157,
      "miss": 0.7843,
      "book": "draftkings",
-     "price_decimal": 3.15,
+     "price_decimal": 3.1,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -275,7 +315,7 @@
        "market": "goals",
        "rung": 1,
        "p": 0.2157,
-       "price": 215.0,
+       "price": 210.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "neutral",
@@ -283,7 +323,7 @@
        "breakdown": [
         "His share of Venezia's chances gives 0.30 expected goals over a full match (Venezia expected 1.08).",
         "Simulated chance to score: 21.6%.",
-        "Listed by DraftKings at +215."
+        "Listed by DraftKings at +210."
        ],
        "player": "Akor Adams",
        "team_name": "Venezia",
@@ -300,7 +340,7 @@
      "chance": 0.6079,
      "miss": 0.3921,
      "book": "draftkings",
-     "price_decimal": 2.203,
+     "price_decimal": 2.254,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -310,14 +350,14 @@
        "side": "1X",
        "line": 0.0,
        "p": 0.7247,
-       "price": -200.0,
+       "price": -190.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Cagliari 1.44, Venezia 1.08, from the engine's own ratings.",
         "Simulated chance: 72.5%.",
-        "Listed by DraftKings at -200."
+        "Listed by DraftKings at -190."
        ],
        "kind": "match",
        "match": "Cagliari v Venezia",
@@ -329,14 +369,14 @@
        "side": "away_under",
        "line": 2.5,
        "p": 0.9016,
-       "price": -1040.0,
+       "price": -890.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Venezia expected 1.08 goals against Cagliari, from the engine's own ratings.",
         "Simulated chance: 90.2%.",
-        "Listed by DraftKings at -1040."
+        "Listed by DraftKings at -890."
        ],
        "team_name": null,
        "kind": "match",
@@ -349,14 +389,14 @@
        "side": "home_over",
        "line": 0.5,
        "p": 0.7496,
-       "price": -294.0,
+       "price": -305.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Cagliari expected 1.44 goals against Venezia, from the engine's own ratings.",
         "Simulated chance: 75.0%.",
-        "Listed by DraftKings at -294."
+        "Listed by DraftKings at -305."
        ],
        "team_name": null,
        "kind": "match",
@@ -415,7 +455,7 @@
    "moneyline": {
     "side": "Borussia Dortmund to win",
     "p": 0.6397,
-    "price": -188.0,
+    "price": -154.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -423,7 +463,7 @@
    "double_chance": {
     "side": "Borussia Dortmund or draw",
     "p": 0.8505,
-    "price": -600.0,
+    "price": -550.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -440,7 +480,7 @@
      "score": 0.1751,
      "score_or_assist": 0.2561,
      "listed": true,
-     "price": 230.0,
+     "price": 240.0,
      "book": "DraftKings"
     },
     {
@@ -450,7 +490,7 @@
      "score": 0.1341,
      "score_or_assist": 0.1761,
      "listed": true,
-     "price": 1100.0,
+     "price": 1200.0,
      "book": "DraftKings"
     },
     {
@@ -460,7 +500,7 @@
      "score": 0.0937,
      "score_or_assist": 0.2036,
      "listed": true,
-     "price": 850.0,
+     "price": 900.0,
      "book": "DraftKings"
     },
     {
@@ -470,7 +510,7 @@
      "score": 0.1513,
      "score_or_assist": 0.1991,
      "listed": true,
-     "price": 350.0,
+     "price": 340.0,
      "book": "DraftKings"
     },
     {
@@ -490,7 +530,7 @@
      "score": 0.0508,
      "score_or_assist": 0.0933,
      "listed": true,
-     "price": 500.0,
+     "price": 475.0,
      "book": "DraftKings"
     }
    ],
@@ -499,10 +539,10 @@
      "kind": "req_sgp",
      "title": "3-leg same-game slip (asked for)",
      "size": 3,
-     "chance": 0.7661,
-     "miss": 0.2339,
+     "chance": 0.7969,
+     "miss": 0.2031,
      "book": "draftkings",
-     "price_decimal": 1.335,
+     "price_decimal": 1.29,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -512,33 +552,33 @@
        "side": "1X",
        "line": 0.0,
        "p": 0.8505,
-       "price": -600.0,
+       "price": -475.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
         "Simulated chance: 85.0%.",
-        "Listed by DraftKings at -600."
+        "Listed by DraftKings at -475."
        ],
        "kind": "match",
        "match": "Borussia Dortmund v FC Augsburg",
        "lineup_confirmed": false
       },
       {
-       "label": "FC Augsburg under 2.5 goals",
+       "label": "FC Augsburg under 3.5 goals",
        "market": "team_goals",
        "side": "away_under",
-       "line": 2.5,
-       "p": 0.9103,
-       "price": -1000.0,
+       "line": 3.5,
+       "p": 0.9768,
+       "price": -10000.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "FC Augsburg expected 1.07 goals against Borussia Dortmund, from the engine's own ratings.",
-        "Simulated chance: 91.0%.",
-        "Listed by DraftKings at -1000."
+        "Simulated chance: 97.7%.",
+        "Listed by DraftKings at -10000."
        ],
        "team_name": null,
        "kind": "match",
@@ -551,14 +591,14 @@
        "side": "home_over",
        "line": 0.5,
        "p": 0.8889,
-       "price": -2500.0,
+       "price": -1820.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Borussia Dortmund expected 2.27 goals against FC Augsburg, from the engine's own ratings.",
         "Simulated chance: 88.9%.",
-        "Listed by DraftKings at -2500."
+        "Listed by DraftKings at -1820."
        ],
        "team_name": null,
        "kind": "match",
@@ -682,7 +722,7 @@
      "score": 0.1691,
      "score_or_assist": 0.2021,
      "listed": true,
-     "price": 650.0,
+     "price": 600.0,
      "book": "DraftKings"
     },
     {
@@ -704,7 +744,7 @@
      "chance": 0.3646,
      "miss": 0.6354,
      "book": "draftkings",
-     "price_decimal": 1.725,
+     "price_decimal": 1.71,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -713,7 +753,7 @@
        "market": "shots",
        "rung": 1,
        "p": 0.8321,
-       "price": -1000.0,
+       "price": -1100.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "neutral",
@@ -723,7 +763,7 @@
         "His share while on the pitch: 16% of the team's shots, so 2.31 shots over a full match.",
         "Expected on the pitch for 78 minutes (chance to start 82%; void if he does not).",
         "Simulated chance of 1+: 83.2%. Rung: floor rung.",
-        "Listed by DraftKings at -1000."
+        "Listed by DraftKings at -1100."
        ],
        "player": "Mikey Moore",
        "team_name": "FC Cologne",
@@ -837,7 +877,7 @@
      "chance": 0.6504,
      "miss": 0.3496,
      "book": "draftkings",
-     "price_decimal": 1.279,
+     "price_decimal": 1.293,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -866,14 +906,14 @@
        "side": "away_under",
        "line": 4.5,
        "p": 0.9551,
-       "price": -5800.0,
+       "price": -4000.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "RB Leipzig expected 1.86 goals against FC Cologne, from the engine's own ratings.",
         "Simulated chance: 95.5%.",
-        "Listed by DraftKings at -5800."
+        "Listed by DraftKings at -4000."
        ],
        "team_name": null,
        "kind": "match",
@@ -886,14 +926,14 @@
        "side": "home_under",
        "line": 3.5,
        "p": 0.9319,
-       "price": -5500.0,
+       "price": -4800.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "FC Cologne expected 1.51 goals against RB Leipzig, from the engine's own ratings.",
         "Simulated chance: 93.2%.",
-        "Listed by DraftKings at -5500."
+        "Listed by DraftKings at -4800."
        ],
        "team_name": null,
        "kind": "match",
@@ -963,7 +1003,7 @@
    "double_chance": {
     "side": "SC Paderborn 07 or SV Elversberg",
     "p": 0.7742,
-    "price": -350.0,
+    "price": -400.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -990,7 +1030,7 @@
      "score": 0.149,
      "score_or_assist": 0.2154,
      "listed": true,
-     "price": 1200.0,
+     "price": 1100.0,
      "book": "DraftKings"
     },
     {
@@ -1000,7 +1040,7 @@
      "score": 0.1054,
      "score_or_assist": 0.2378,
      "listed": true,
-     "price": 500.0,
+     "price": 475.0,
      "book": "DraftKings"
     },
     {
@@ -1042,7 +1082,7 @@
      "chance": 0.384,
      "miss": 0.616,
      "book": "draftkings",
-     "price_decimal": 2.245,
+     "price_decimal": 2.244,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -1052,14 +1092,14 @@
        "side": "yes",
        "line": 0.0,
        "p": 0.7038,
-       "price": -240.0,
+       "price": -260.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed market",
        "breakdown": [
         "Expected goals: SC Paderborn 07 2.19, SV Elversberg 1.50, from the engine's own ratings.",
         "Simulated chance: 70.4%.",
-        "Listed by DraftKings at -240."
+        "Listed by DraftKings at -260."
        ],
        "kind": "match",
        "match": "SC Paderborn 07 v SV Elversberg",
@@ -1090,14 +1130,14 @@
        "side": "away_under",
        "line": 3.5,
        "p": 0.9264,
-       "price": -2800.0,
+       "price": -2200.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "SV Elversberg expected 1.50 goals against SC Paderborn 07, from the engine's own ratings.",
         "Simulated chance: 92.6%.",
-        "Listed by DraftKings at -2800."
+        "Listed by DraftKings at -2200."
        ],
        "team_name": null,
        "kind": "match",
@@ -1110,14 +1150,14 @@
        "side": "home_under",
        "line": 3.5,
        "p": 0.8164,
-       "price": -1920.0,
+       "price": -1520.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "SC Paderborn 07 expected 2.19 goals against SV Elversberg, from the engine's own ratings.",
         "Simulated chance: 81.6%.",
-        "Listed by DraftKings at -1920."
+        "Listed by DraftKings at -1520."
        ],
        "team_name": null,
        "kind": "match",
@@ -1170,7 +1210,7 @@
    "moneyline": {
     "side": "VfB Stuttgart to win",
     "p": 0.6284,
-    "price": -225.0,
+    "price": -222.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -1178,7 +1218,7 @@
    "double_chance": {
     "side": "VfB Stuttgart or draw",
     "p": 0.8388,
-    "price": -900.0,
+    "price": -800.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -1225,7 +1265,7 @@
      "score": 0.081,
      "score_or_assist": 0.1189,
      "listed": true,
-     "price": 950.0,
+     "price": 850.0,
      "book": "DraftKings"
     },
     {
@@ -1288,10 +1328,10 @@
      "kind": "req_sgp",
      "title": "3-leg same-game slip (asked for)",
      "size": 3,
-     "chance": 0.754,
-     "miss": 0.246,
+     "chance": 0.7728,
+     "miss": 0.2272,
      "book": "draftkings",
-     "price_decimal": 1.222,
+     "price_decimal": 1.231,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -1301,14 +1341,14 @@
        "side": "1X",
        "line": 0.0,
        "p": 0.8388,
-       "price": -900.0,
+       "price": -750.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: VfB Stuttgart 2.22, 1. FC Union Berlin 1.09, from the engine's own ratings.",
         "Simulated chance: 83.9%.",
-        "Listed by DraftKings at -900."
+        "Listed by DraftKings at -750."
        ],
        "kind": "match",
        "match": "VfB Stuttgart v 1. FC Union Berlin",
@@ -1320,14 +1360,14 @@
        "side": "away_under",
        "line": 2.5,
        "p": 0.9033,
-       "price": -1560.0,
+       "price": -1320.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "1. FC Union Berlin expected 1.09 goals against VfB Stuttgart, from the engine's own ratings.",
         "Simulated chance: 90.3%.",
-        "Listed by DraftKings at -1560."
+        "Listed by DraftKings at -1320."
        ],
        "team_name": null,
        "kind": "match",
@@ -1335,19 +1375,19 @@
        "lineup_confirmed": false
       },
       {
-       "label": "VfB Stuttgart over 0.5 goals",
+       "label": "VfB Stuttgart under 5.5 goals",
        "market": "team_goals",
-       "side": "home_over",
-       "line": 0.5,
-       "p": 0.8882,
-       "price": -3000.0,
+       "side": "home_under",
+       "line": 5.5,
+       "p": 0.9696,
+       "price": -10000.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "VfB Stuttgart expected 2.22 goals against 1. FC Union Berlin, from the engine's own ratings.",
-        "Simulated chance: 88.8%.",
-        "Listed by DraftKings at -3000."
+        "Simulated chance: 97.0%.",
+        "Listed by DraftKings at -10000."
        ],
        "team_name": null,
        "kind": "match",
@@ -1401,7 +1441,7 @@
    "moneyline": {
     "side": "Fulham to win",
     "p": 0.3897,
-    "price": 225.0,
+    "price": 220.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -1456,7 +1496,7 @@
      "score": 0.1825,
      "score_or_assist": 0.2329,
      "listed": true,
-     "price": 260.0,
+     "price": 250.0,
      "book": "DraftKings"
     },
     {
@@ -1466,7 +1506,7 @@
      "score": 0.1745,
      "score_or_assist": 0.25,
      "listed": true,
-     "price": 425.0,
+     "price": 400.0,
      "book": "DraftKings"
     },
     {
@@ -1476,7 +1516,7 @@
      "score": 0.1244,
      "score_or_assist": 0.1849,
      "listed": true,
-     "price": 400.0,
+     "price": 380.0,
      "book": "DraftKings"
     }
    ],
@@ -1488,7 +1528,7 @@
      "chance": 0.5212,
      "miss": 0.4788,
      "book": "draftkings",
-     "price_decimal": 1.748,
+     "price_decimal": 1.763,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -1517,14 +1557,14 @@
        "side": "away_under",
        "line": 3.5,
        "p": 0.953,
-       "price": -4200.0,
+       "price": -3800.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Brentford expected 1.32 goals against Fulham, from the engine's own ratings.",
         "Simulated chance: 95.3%.",
-        "Listed by DraftKings at -4200."
+        "Listed by DraftKings at -3800."
        ],
        "team_name": null,
        "kind": "match",
@@ -1537,14 +1577,14 @@
        "side": "home_over",
        "line": 0.5,
        "p": 0.7641,
-       "price": -332.0,
+       "price": -324.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Fulham expected 1.44 goals against Brentford, from the engine's own ratings.",
         "Simulated chance: 76.4%.",
-        "Listed by DraftKings at -332."
+        "Listed by DraftKings at -324."
        ],
        "team_name": null,
        "kind": "match",
@@ -1635,7 +1675,7 @@
      "score": 0.2102,
      "score_or_assist": 0.2794,
      "listed": true,
-     "price": 300.0,
+     "price": 290.0,
      "book": "DraftKings"
     },
     {
@@ -1665,7 +1705,7 @@
      "score": 0.3044,
      "score_or_assist": 0.3799,
      "listed": true,
-     "price": 160.0,
+     "price": 155.0,
      "book": "DraftKings"
     },
     {
@@ -1675,7 +1715,7 @@
      "score": 0.2451,
      "score_or_assist": 0.3437,
      "listed": true,
-     "price": 250.0,
+     "price": 245.0,
      "book": "DraftKings"
     },
     {
@@ -1685,7 +1725,7 @@
      "score": 0.1964,
      "score_or_assist": 0.2988,
      "listed": true,
-     "price": 290.0,
+     "price": 280.0,
      "book": "DraftKings"
     }
    ],
@@ -1796,7 +1836,7 @@
      "chance": 0.3044,
      "miss": 0.6956,
      "book": "draftkings",
-     "price_decimal": 2.6,
+     "price_decimal": 2.55,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -1805,7 +1845,7 @@
        "market": "goals",
        "rung": 1,
        "p": 0.3044,
-       "price": 160.0,
+       "price": 155.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "neutral",
@@ -1813,7 +1853,7 @@
        "breakdown": [
         "His share of Newcastle United's chances gives 0.43 expected goals over a full match (Newcastle United expected 1.97).",
         "Simulated chance to score: 30.4%.",
-        "Listed by DraftKings at +160."
+        "Listed by DraftKings at +155."
        ],
        "player": "Harvey Barnes",
        "team_name": "Newcastle United",
@@ -1830,7 +1870,7 @@
      "chance": 0.7156,
      "miss": 0.2844,
      "book": "draftkings",
-     "price_decimal": 1.622,
+     "price_decimal": 1.629,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -1859,14 +1899,14 @@
        "side": "away_over",
        "line": 0.5,
        "p": 0.8567,
-       "price": -650.0,
+       "price": -740.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Newcastle United expected 1.97 goals against Ipswich Town, from the engine's own ratings.",
         "Simulated chance: 85.7%.",
-        "Listed by DraftKings at -650."
+        "Listed by DraftKings at -740."
        ],
        "team_name": null,
        "kind": "match",
@@ -1879,14 +1919,14 @@
        "side": "home_under",
        "line": 2.5,
        "p": 0.8984,
-       "price": -1160.0,
+       "price": -920.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Ipswich Town expected 1.15 goals against Newcastle United, from the engine's own ratings.",
         "Simulated chance: 89.8%.",
-        "Listed by DraftKings at -1160."
+        "Listed by DraftKings at -920."
        ],
        "team_name": null,
        "kind": "match",
@@ -1974,7 +2014,7 @@
      "score": 0.3326,
      "score_or_assist": 0.3736,
      "listed": true,
-     "price": 120.0,
+     "price": 115.0,
      "book": "DraftKings"
     },
     {
@@ -1984,7 +2024,7 @@
      "score": 0.2003,
      "score_or_assist": 0.3463,
      "listed": true,
-     "price": 350.0,
+     "price": 330.0,
      "book": "DraftKings"
     },
     {
@@ -1994,7 +2034,7 @@
      "score": 0.1511,
      "score_or_assist": 0.2942,
      "listed": true,
-     "price": 380.0,
+     "price": 360.0,
      "book": "DraftKings"
     },
     {
@@ -2004,7 +2044,7 @@
      "score": 0.2382,
      "score_or_assist": 0.2774,
      "listed": true,
-     "price": 165.0,
+     "price": 150.0,
      "book": "DraftKings"
     },
     {
@@ -2014,7 +2054,7 @@
      "score": 0.0643,
      "score_or_assist": 0.1138,
      "listed": true,
-     "price": 1900.0,
+     "price": 1700.0,
      "book": "DraftKings"
     },
     {
@@ -2024,7 +2064,7 @@
      "score": 0.0566,
      "score_or_assist": 0.1007,
      "listed": true,
-     "price": 2200.0,
+     "price": 2000.0,
      "book": "DraftKings"
     }
    ],
@@ -2036,7 +2076,7 @@
      "chance": 0.403,
      "miss": 0.597,
      "book": "draftkings",
-     "price_decimal": 1.659,
+     "price_decimal": 1.67,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -2092,14 +2132,14 @@
        "side": "1X",
        "line": 0.0,
        "p": 0.7939,
-       "price": -350.0,
+       "price": -340.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "floor: the model's chance clears it",
        "breakdown": [
         "Expected goals: Liverpool 1.90, Leeds United 1.10, from the engine's own ratings.",
         "Simulated chance: 79.4%.",
-        "Listed by DraftKings at -350."
+        "Listed by DraftKings at -340."
        ],
        "kind": "match"
       },
@@ -2135,7 +2175,7 @@
      "chance": 0.3326,
      "miss": 0.6674,
      "book": "draftkings",
-     "price_decimal": 2.2,
+     "price_decimal": 2.15,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -2144,7 +2184,7 @@
        "market": "goals",
        "rung": 1,
        "p": 0.3326,
-       "price": 120.0,
+       "price": 115.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "neutral",
@@ -2152,7 +2192,7 @@
        "breakdown": [
         "His share of Liverpool's chances gives 0.53 expected goals over a full match (Liverpool expected 1.90).",
         "Simulated chance to score: 33.3%.",
-        "Listed by DraftKings at +120."
+        "Listed by DraftKings at +115."
        ],
        "player": "Alexander Isak",
        "team_name": "Liverpool",
@@ -2169,7 +2209,7 @@
      "chance": 0.7006,
      "miss": 0.2994,
      "book": "draftkings",
-     "price_decimal": 1.61,
+     "price_decimal": 1.62,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -2179,14 +2219,14 @@
        "side": "1X",
        "line": 0.0,
        "p": 0.7939,
-       "price": -350.0,
+       "price": -340.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Liverpool 1.90, Leeds United 1.10, from the engine's own ratings.",
         "Simulated chance: 79.4%.",
-        "Listed by DraftKings at -350."
+        "Listed by DraftKings at -340."
        ],
        "kind": "match",
        "match": "Liverpool v Leeds United",
@@ -2198,14 +2238,14 @@
        "side": "away_under",
        "line": 2.5,
        "p": 0.9002,
-       "price": -1320.0,
+       "price": -1120.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Leeds United expected 1.10 goals against Liverpool, from the engine's own ratings.",
         "Simulated chance: 90.0%.",
-        "Listed by DraftKings at -1320."
+        "Listed by DraftKings at -1120."
        ],
        "team_name": null,
        "kind": "match",
@@ -2218,14 +2258,14 @@
        "side": "home_over",
        "line": 0.5,
        "p": 0.8424,
-       "price": -610.0,
+       "price": -670.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Liverpool expected 1.90 goals against Leeds United, from the engine's own ratings.",
         "Simulated chance: 84.2%.",
-        "Listed by DraftKings at -610."
+        "Listed by DraftKings at -670."
        ],
        "team_name": null,
        "kind": "match",
@@ -2287,7 +2327,7 @@
    "moneyline": {
     "side": "Villarreal to win",
     "p": 0.543,
-    "price": -160.0,
+    "price": -150.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -2295,7 +2335,7 @@
    "double_chance": {
     "side": "Villarreal or draw",
     "p": 0.7874,
-    "price": -550.0,
+    "price": -475.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -2364,7 +2404,7 @@
      "chance": 0.7183,
      "miss": 0.2817,
      "book": "draftkings",
-     "price_decimal": 1.283,
+     "price_decimal": 1.364,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -2374,14 +2414,14 @@
        "side": "1X",
        "line": 0.0,
        "p": 0.7874,
-       "price": -550.0,
+       "price": -475.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Villarreal 1.86, Rayo Vallecano 1.06, from the engine's own ratings.",
         "Simulated chance: 78.7%.",
-        "Listed by DraftKings at -550."
+        "Listed by DraftKings at -475."
        ],
        "kind": "match",
        "match": "Villarreal v Rayo Vallecano",
@@ -2393,14 +2433,14 @@
        "side": "away_under",
        "line": 2.5,
        "p": 0.8981,
-       "price": -1540.0,
+       "price": -960.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Rayo Vallecano expected 1.06 goals against Villarreal, from the engine's own ratings.",
         "Simulated chance: 89.8%.",
-        "Listed by DraftKings at -1540."
+        "Listed by DraftKings at -960."
        ],
        "team_name": null,
        "kind": "match",
@@ -2413,14 +2453,14 @@
        "side": "home_under",
        "line": 4.5,
        "p": 0.9556,
-       "price": -5100.0,
+       "price": -4800.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Villarreal expected 1.86 goals against Rayo Vallecano, from the engine's own ratings.",
         "Simulated chance: 95.6%.",
-        "Listed by DraftKings at -5100."
+        "Listed by DraftKings at -4800."
        ],
        "team_name": null,
        "kind": "match",
@@ -2464,7 +2504,7 @@
    "moneyline": {
     "side": "Paris Saint-Germain to win",
     "p": 0.647,
-    "price": -225.0,
+    "price": -200.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -2472,7 +2512,7 @@
    "double_chance": {
     "side": "Paris Saint-Germain or draw",
     "p": 0.8571,
-    "price": -900.0,
+    "price": -700.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -2499,7 +2539,7 @@
      "score": 0.2139,
      "score_or_assist": 0.2689,
      "listed": true,
-     "price": 225.0,
+     "price": 200.0,
      "book": "DraftKings"
     },
     {
@@ -2509,7 +2549,7 @@
      "score": 0.1401,
      "score_or_assist": 0.2245,
      "listed": true,
-     "price": 400.0,
+     "price": 370.0,
      "book": "DraftKings"
     },
     {
@@ -2531,7 +2571,7 @@
      "chance": 0.2139,
      "miss": 0.7861,
      "book": "draftkings",
-     "price_decimal": 3.25,
+     "price_decimal": 3.0,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -2540,7 +2580,7 @@
        "market": "goals",
        "rung": 1,
        "p": 0.2139,
-       "price": 225.0,
+       "price": 200.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "weak",
@@ -2548,7 +2588,7 @@
        "breakdown": [
         "His share of Paris FC's chances gives 0.30 expected goals over a full match (Paris FC expected 0.98).",
         "Simulated chance to score: 21.4%.",
-        "Listed by DraftKings at +225."
+        "Listed by DraftKings at +200."
        ],
        "player": "Lassine Sinayoko",
        "team_name": "Paris FC",
@@ -2562,10 +2602,10 @@
      "kind": "req_sgp",
      "title": "3-leg same-game slip (asked for)",
      "size": 3,
-     "chance": 0.7968,
-     "miss": 0.2032,
+     "chance": 0.774,
+     "miss": 0.226,
      "book": "draftkings",
-     "price_decimal": 1.211,
+     "price_decimal": 1.301,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -2575,14 +2615,14 @@
        "side": "1X",
        "line": 0.0,
        "p": 0.8571,
-       "price": -750.0,
+       "price": -700.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
         "Simulated chance: 85.7%.",
-        "Listed by DraftKings at -750."
+        "Listed by DraftKings at -700."
        ],
        "kind": "match",
        "match": "Paris Saint-Germain v Paris FC",
@@ -2594,14 +2634,14 @@
        "side": "away_under",
        "line": 2.5,
        "p": 0.916,
-       "price": -1720.0,
+       "price": -1400.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
         "Simulated chance: 91.6%.",
-        "Listed by DraftKings at -1720."
+        "Listed by DraftKings at -1400."
        ],
        "team_name": null,
        "kind": "match",
@@ -2609,19 +2649,19 @@
        "lineup_confirmed": false
       },
       {
-       "label": "Paris Saint-Germain under 5.5 goals",
+       "label": "Paris Saint-Germain over 0.5 goals",
        "market": "team_goals",
-       "side": "home_under",
-       "line": 5.5,
-       "p": 0.9697,
-       "price": -10000.0,
+       "side": "home_over",
+       "line": 0.5,
+       "p": 0.8887,
+       "price": -1600.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Paris Saint-Germain expected 2.25 goals against Paris FC, from the engine's own ratings.",
-        "Simulated chance: 97.0%.",
-        "Listed by DraftKings at -10000."
+        "Simulated chance: 88.9%.",
+        "Listed by DraftKings at -1600."
        ],
        "team_name": null,
        "kind": "match",
@@ -2674,7 +2714,7 @@
    "moneyline": {
     "side": "Sassuolo to win",
     "p": 0.3608,
-    "price": 162.0,
+    "price": 145.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -2682,7 +2722,7 @@
    "double_chance": {
     "side": "Lecce or Sassuolo",
     "p": 0.7069,
-    "price": -333.0,
+    "price": -300.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -2699,7 +2739,7 @@
      "score": 0.0594,
      "score_or_assist": 0.0834,
      "listed": true,
-     "price": 1800.0,
+     "price": 2000.0,
      "book": "DraftKings"
     },
     {
@@ -2709,7 +2749,7 @@
      "score": 0.0351,
      "score_or_assist": 0.0757,
      "listed": true,
-     "price": 800.0,
+     "price": 900.0,
      "book": "DraftKings"
     },
     {
@@ -2719,7 +2759,7 @@
      "score": 0.0157,
      "score_or_assist": 0.079,
      "listed": true,
-     "price": 1400.0,
+     "price": 1500.0,
      "book": "DraftKings"
     }
    ],
@@ -2731,7 +2771,7 @@
      "chance": 0.6313,
      "miss": 0.3687,
      "book": "draftkings",
-     "price_decimal": 1.339,
+     "price_decimal": 1.36,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -2741,14 +2781,14 @@
        "side": "12",
        "line": 0.0,
        "p": 0.7069,
-       "price": -320.0,
+       "price": -300.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
         "Simulated chance: 70.7%.",
-        "Listed by DraftKings at -320."
+        "Listed by DraftKings at -300."
        ],
        "kind": "match",
        "match": "Lecce v Sassuolo",
@@ -2840,7 +2880,7 @@
    "moneyline": {
     "side": "Manchester City to win",
     "p": 0.5639,
-    "price": -167.0,
+    "price": -150.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -2848,7 +2888,7 @@
    "double_chance": {
     "side": "Manchester City or draw",
     "p": 0.8015,
-    "price": -550.0,
+    "price": -600.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -2905,7 +2945,7 @@
      "score": 0.1382,
      "score_or_assist": 0.2112,
      "listed": true,
-     "price": 300.0,
+     "price": 310.0,
      "book": "DraftKings"
     },
     {
@@ -2966,7 +3006,7 @@
    "moneyline": {
     "side": "Barcelona to win",
     "p": 0.7747,
-    "price": -900.0,
+    "price": -650.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -2974,7 +3014,7 @@
    "double_chance": {
     "side": "Draw or Barcelona",
     "p": 0.9235,
-    "price": -5000.0,
+    "price": -3000.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -2991,7 +3031,7 @@
      "score": 0.4526,
      "score_or_assist": 0.5598,
      "listed": true,
-     "price": -260.0,
+     "price": -235.0,
      "book": "DraftKings"
     },
     {
@@ -3013,7 +3053,7 @@
      "chance": 0.4526,
      "miss": 0.5474,
      "book": "draftkings",
-     "price_decimal": 1.385,
+     "price_decimal": 1.426,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -3022,7 +3062,7 @@
        "market": "goals",
        "rung": 1,
        "p": 0.4526,
-       "price": -260.0,
+       "price": -235.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "neutral",
@@ -3030,7 +3070,7 @@
        "breakdown": [
         "His share of Barcelona's chances gives 0.69 expected goals over a full match (Barcelona expected 2.82).",
         "Simulated chance to score: 45.3%.",
-        "Listed by DraftKings at -260."
+        "Listed by DraftKings at -235."
        ],
        "player": "Raphinha",
        "team_name": "Barcelona",
@@ -3047,7 +3087,7 @@
      "chance": 0.6269,
      "miss": 0.3731,
      "book": "draftkings",
-     "price_decimal": 1.168,
+     "price_decimal": 1.184,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -3057,14 +3097,14 @@
        "side": "X2",
        "line": 0.0,
        "p": 0.9235,
-       "price": -5000.0,
+       "price": -3000.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
         "Simulated chance: 92.4%.",
-        "Listed by DraftKings at -5000."
+        "Listed by DraftKings at -3000."
        ],
        "kind": "match",
        "match": "M\u00e1laga v Barcelona",
@@ -3101,14 +3141,14 @@
        "side": "away_under",
        "line": 6.5,
        "p": 0.9658,
-       "price": -5000.0,
+       "price": -10000.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Barcelona expected 2.82 goals against M\u00e1laga, from the engine's own ratings.",
         "Simulated chance: 96.6%.",
-        "Listed by DraftKings at -5000."
+        "Listed by DraftKings at -10000."
        ],
        "team_name": null,
        "kind": "match",
@@ -3121,14 +3161,14 @@
        "side": "home_under",
        "line": 2.5,
        "p": 0.9404,
-       "price": -10000.0,
+       "price": -4700.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "M\u00e1laga expected 0.88 goals against Barcelona, from the engine's own ratings.",
         "Simulated chance: 94.0%.",
-        "Listed by DraftKings at -10000."
+        "Listed by DraftKings at -4700."
        ],
        "team_name": null,
        "kind": "match",
@@ -3140,10 +3180,8 @@
      "relaxed": false
     }
    ],
-   "legs_in_pool": 4,
-   "skipped": [
-    "Raphinha shots (DraftKings): no listed rung at or above the 70% floor"
-   ]
+   "legs_in_pool": 5,
+   "skipped": []
   },
   {
    "match_id": "espn:401884705",
@@ -3174,7 +3212,7 @@
    "moneyline": {
     "side": "Borussia M\u00f6nchengladbach to win",
     "p": 0.3921,
-    "price": 200.0,
+    "price": 188.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -3199,7 +3237,7 @@
      "score": 0.2296,
      "score_or_assist": 0.3039,
      "listed": true,
-     "price": 190.0,
+     "price": 180.0,
      "book": "DraftKings"
     },
     {
@@ -3209,7 +3247,7 @@
      "score": 0.1884,
      "score_or_assist": 0.2652,
      "listed": true,
-     "price": 290.0,
+     "price": 275.0,
      "book": "DraftKings"
     },
     {
@@ -3239,7 +3277,7 @@
      "score": 0.3187,
      "score_or_assist": 0.35,
      "listed": true,
-     "price": 150.0,
+     "price": 140.0,
      "book": "DraftKings"
     },
     {
@@ -3261,7 +3299,7 @@
      "chance": 0.3187,
      "miss": 0.6813,
      "book": "draftkings",
-     "price_decimal": 2.5,
+     "price_decimal": 2.4,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -3270,7 +3308,7 @@
        "market": "goals",
        "rung": 1,
        "p": 0.3187,
-       "price": 150.0,
+       "price": 140.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "neutral",
@@ -3278,7 +3316,7 @@
        "breakdown": [
         "His share of Eintracht Frankfurt's chances gives 0.52 expected goals over a full match (Eintracht Frankfurt expected 1.64).",
         "Simulated chance to score: 31.9%.",
-        "Listed by DraftKings at +150."
+        "Listed by DraftKings at +140."
        ],
        "player": "Younes Ebnoutalib",
        "team_name": "Eintracht Frankfurt",
@@ -3295,7 +3333,7 @@
      "chance": 0.6485,
      "miss": 0.3515,
      "book": "draftkings",
-     "price_decimal": 1.331,
+     "price_decimal": 1.34,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -3305,14 +3343,14 @@
        "side": "12",
        "line": 0.0,
        "p": 0.7613,
-       "price": -380.0,
+       "price": -400.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Borussia M\u00f6nchengladbach 1.68, Eintracht Frankfurt 1.64, from the engine's own ratings.",
         "Simulated chance: 76.1%.",
-        "Listed by DraftKings at -380."
+        "Listed by DraftKings at -400."
        ],
        "kind": "match",
        "match": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
@@ -3344,14 +3382,14 @@
        "side": "home_under",
        "line": 3.5,
        "p": 0.9062,
-       "price": -2300.0,
+       "price": -1620.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Borussia M\u00f6nchengladbach expected 1.68 goals against Eintracht Frankfurt, from the engine's own ratings.",
         "Simulated chance: 90.6%.",
-        "Listed by DraftKings at -2300."
+        "Listed by DraftKings at -1620."
        ],
        "team_name": null,
        "kind": "match",
@@ -3408,7 +3446,7 @@
    "moneyline": {
     "side": "Como to win",
     "p": 0.4704,
-    "price": -162.0,
+    "price": -175.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -3433,7 +3471,7 @@
      "score": 0.2847,
      "score_or_assist": 0.3156,
      "listed": true,
-     "price": 130.0,
+     "price": 125.0,
      "book": "DraftKings"
     },
     {
@@ -3485,7 +3523,7 @@
      "chance": 0.2847,
      "miss": 0.7153,
      "book": "draftkings",
-     "price_decimal": 2.3,
+     "price_decimal": 2.25,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -3494,7 +3532,7 @@
        "market": "goals",
        "rung": 1,
        "p": 0.2847,
-       "price": 130.0,
+       "price": 125.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "weak",
@@ -3502,7 +3540,7 @@
        "breakdown": [
         "His share of Como's chances gives 0.41 expected goals over a full match (Como expected 1.41).",
         "Simulated chance to score: 28.5%.",
-        "Listed by DraftKings at +130."
+        "Listed by DraftKings at +125."
        ],
        "player": "Tasos Douvikas",
        "team_name": "Como",
@@ -3516,10 +3554,10 @@
      "kind": "req_sgp",
      "title": "3-leg same-game slip (asked for)",
      "size": 3,
-     "chance": 0.6931,
-     "miss": 0.3069,
+     "chance": 0.7284,
+     "miss": 0.2716,
      "book": "draftkings",
-     "price_decimal": 1.264,
+     "price_decimal": 1.179,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -3548,14 +3586,14 @@
        "side": "away_under",
        "line": 2.5,
        "p": 0.9288,
-       "price": -4500.0,
+       "price": -4700.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Bologna expected 0.96 goals against Como, from the engine's own ratings.",
         "Simulated chance: 92.9%.",
-        "Listed by DraftKings at -4500."
+        "Listed by DraftKings at -4700."
        ],
        "team_name": null,
        "kind": "match",
@@ -3563,19 +3601,19 @@
        "lineup_confirmed": false
       },
       {
-       "label": "Como under 3.5 goals",
+       "label": "Como under 4.5 goals",
        "market": "team_goals",
        "side": "home_under",
-       "line": 3.5,
-       "p": 0.9447,
-       "price": -1220.0,
+       "line": 4.5,
+       "p": 0.9837,
+       "price": -10000.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Como expected 1.41 goals against Bologna, from the engine's own ratings.",
-        "Simulated chance: 94.5%.",
-        "Listed by DraftKings at -1220."
+        "Simulated chance: 98.4%.",
+        "Listed by DraftKings at -10000."
        ],
        "team_name": null,
        "kind": "match",
@@ -3630,7 +3668,7 @@
    "moneyline": {
     "side": "Strasbourg to win",
     "p": 0.4468,
-    "price": -110.0,
+    "price": -105.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -3675,7 +3713,7 @@
      "score": 0.0442,
      "score_or_assist": 0.0676,
      "listed": true,
-     "price": 2800.0,
+     "price": 2500.0,
      "book": "DraftKings"
     },
     {
@@ -3685,7 +3723,7 @@
      "score": 0.1642,
      "score_or_assist": 0.2565,
      "listed": true,
-     "price": 290.0,
+     "price": 285.0,
      "book": "DraftKings"
     },
     {
@@ -3695,7 +3733,7 @@
      "score": 0.0544,
      "score_or_assist": 0.1111,
      "listed": true,
-     "price": 370.0,
+     "price": 360.0,
      "book": "DraftKings"
     },
     {
@@ -3705,7 +3743,7 @@
      "score": 0.0443,
      "score_or_assist": 0.0706,
      "listed": true,
-     "price": 1100.0,
+     "price": 1000.0,
      "book": "DraftKings"
     }
    ],
@@ -3833,7 +3871,7 @@
    "moneyline": {
     "side": "Brest to win",
     "p": 0.5321,
-    "price": -138.0,
+    "price": -143.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -3858,7 +3896,7 @@
      "score": 0.2671,
      "score_or_assist": 0.3423,
      "listed": true,
-     "price": 160.0,
+     "price": 155.0,
      "book": "DraftKings"
     },
     {
@@ -3888,7 +3926,7 @@
      "score": 0.0911,
      "score_or_assist": 0.127,
      "listed": true,
-     "price": 750.0,
+     "price": 700.0,
      "book": "DraftKings"
     },
     {
@@ -3920,7 +3958,7 @@
      "chance": 0.2671,
      "miss": 0.7329,
      "book": "draftkings",
-     "price_decimal": 2.6,
+     "price_decimal": 2.55,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -3929,7 +3967,7 @@
        "market": "goals",
        "rung": 1,
        "p": 0.2671,
-       "price": 160.0,
+       "price": 155.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "neutral",
@@ -3937,7 +3975,7 @@
        "breakdown": [
         "His share of Brest's chances gives 0.36 expected goals over a full match (Brest expected 1.75).",
         "Simulated chance to score: 26.7%.",
-        "Listed by DraftKings at +160."
+        "Listed by DraftKings at +155."
        ],
        "player": "Ludovic Ajorque",
        "team_name": "Brest",
@@ -4004,14 +4042,14 @@
        "side": "away_under",
        "line": 2.5,
        "p": 0.9114,
-       "price": -1880.0,
+       "price": -1560.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Troyes expected 1.05 goals against Brest, from the engine's own ratings.",
         "Simulated chance: 91.1%.",
-        "Listed by DraftKings at -1880."
+        "Listed by DraftKings at -1560."
        ],
        "team_name": null,
        "kind": "match",
@@ -4092,7 +4130,7 @@
    "moneyline": {
     "side": "Le Mans to win",
     "p": 0.3819,
-    "price": 155.0,
+    "price": 162.0,
     "book": "bet365",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -4117,7 +4155,7 @@
      "score": 0.3529,
      "score_or_assist": 0.3825,
      "listed": true,
-     "price": 225.0,
+     "price": 220.0,
      "book": "DraftKings"
     },
     {
@@ -4167,7 +4205,7 @@
      "score": 0.0888,
      "score_or_assist": 0.2801,
      "listed": true,
-     "price": 700.0,
+     "price": 750.0,
      "book": "DraftKings"
     }
    ],
@@ -4179,7 +4217,7 @@
      "chance": 0.3529,
      "miss": 0.6471,
      "book": "draftkings",
-     "price_decimal": 3.25,
+     "price_decimal": 3.2,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -4188,7 +4226,7 @@
        "market": "goals",
        "rung": 1,
        "p": 0.3529,
-       "price": 225.0,
+       "price": 220.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "mark": "strong",
@@ -4196,7 +4234,7 @@
        "breakdown": [
         "His share of Le Havre AC's chances gives 0.55 expected goals over a full match (Le Havre AC expected 1.53).",
         "Simulated chance to score: 35.3%.",
-        "Listed by DraftKings at +225."
+        "Listed by DraftKings at +220."
        ],
        "player": "Josh Maja",
        "team_name": "Le Havre AC",
@@ -4213,7 +4251,7 @@
      "chance": 0.5946,
      "miss": 0.4054,
      "book": "draftkings",
-     "price_decimal": 1.368,
+     "price_decimal": 1.367,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -4223,14 +4261,14 @@
        "side": "12",
        "line": 0.0,
        "p": 0.7349,
-       "price": -300.0,
+       "price": -295.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Le Havre AC 1.53, Le Mans 1.62, from the engine's own ratings.",
         "Simulated chance: 73.5%.",
-        "Listed by DraftKings at -300."
+        "Listed by DraftKings at -295."
        ],
        "kind": "match",
        "match": "Le Havre AC v Le Mans",
@@ -4242,14 +4280,14 @@
        "side": "away_under",
        "line": 3.5,
        "p": 0.9159,
-       "price": -6200.0,
+       "price": -9400.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Le Mans expected 1.62 goals against Le Havre AC, from the engine's own ratings.",
         "Simulated chance: 91.6%.",
-        "Listed by DraftKings at -6200."
+        "Listed by DraftKings at -9400."
        ],
        "team_name": null,
        "kind": "match",
@@ -4446,7 +4484,7 @@
      "chance": 0.6117,
      "miss": 0.3883,
      "book": "draftkings",
-     "price_decimal": 1.391,
+     "price_decimal": 1.385,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -4495,14 +4533,14 @@
        "side": "home_under",
        "line": 3.5,
        "p": 0.9446,
-       "price": -2000.0,
+       "price": -2200.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Nice expected 1.43 goals against Lens, from the engine's own ratings.",
         "Simulated chance: 94.5%.",
-        "Listed by DraftKings at -2000."
+        "Listed by DraftKings at -2200."
        ],
        "team_name": null,
        "kind": "match",
@@ -4562,7 +4600,7 @@
    "moneyline": {
     "side": "Real Betis to win",
     "p": 0.6834,
-    "price": -205.0,
+    "price": -215.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -4570,7 +4608,7 @@
    "double_chance": {
     "side": "Real Betis or draw",
     "p": 0.8572,
-    "price": -650.0,
+    "price": -700.0,
     "book": "DraftKings",
     "pick": false,
     "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -4626,10 +4664,10 @@
      "kind": "req_sgp",
      "title": "3-leg same-game slip (asked for)",
      "size": 3,
-     "chance": 0.8154,
-     "miss": 0.1846,
+     "chance": 0.7598,
+     "miss": 0.2402,
      "book": "draftkings",
-     "price_decimal": 1.195,
+     "price_decimal": 1.296,
      "price_note": "leg prices multiplied; the book's own same-game price will differ",
      "games": null,
      "legs": [
@@ -4639,33 +4677,33 @@
        "side": "1X",
        "line": 0.0,
        "p": 0.8572,
-       "price": -650.0,
+       "price": -700.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
         "Simulated chance: 85.7%.",
-        "Listed by DraftKings at -650."
+        "Listed by DraftKings at -700."
        ],
        "kind": "match",
        "match": "Real Betis v Racing Santander",
        "lineup_confirmed": false
       },
       {
-       "label": "Racing Santander under 3.5 goals",
+       "label": "Racing Santander under 2.5 goals",
        "market": "team_goals",
        "side": "away_under",
-       "line": 3.5,
-       "p": 0.956,
-       "price": -10000.0,
+       "line": 2.5,
+       "p": 0.8602,
+       "price": -920.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Racing Santander expected 1.28 goals against Real Betis, from the engine's own ratings.",
-        "Simulated chance: 95.6%.",
-        "Listed by DraftKings at -10000."
+        "Simulated chance: 86.0%.",
+        "Listed by DraftKings at -920."
        ],
        "team_name": null,
        "kind": "match",
@@ -4678,14 +4716,14 @@
        "side": "home_over",
        "line": 0.5,
        "p": 0.9271,
-       "price": -4000.0,
+       "price": -4400.0,
        "book": "draftkings",
        "book_name": "DraftKings",
        "why": "the simulation's chance for this listed line",
        "breakdown": [
         "Real Betis expected 2.71 goals against Racing Santander, from the engine's own ratings.",
         "Simulated chance: 92.7%.",
-        "Listed by DraftKings at -4000."
+        "Listed by DraftKings at -4400."
        ],
        "team_name": null,
        "kind": "match",
@@ -4706,16 +4744,60 @@
    "kind": "multi2",
    "title": "2-match slip",
    "size": 4,
-   "chance": 0.488,
-   "miss": 0.512,
+   "chance": 0.5105,
+   "miss": 0.4895,
    "book": "draftkings",
-   "price_decimal": 1.29,
+   "price_decimal": 1.223,
    "price_note": "leg prices multiplied; the book's own same-game price will differ",
    "games": [
-    "Liverpool v Leeds United",
-    "M\u00e1laga v Barcelona"
+    "M\u00e1laga v Barcelona",
+    "Liverpool v Leeds United"
    ],
    "legs": [
+    {
+     "label": "Draw or Barcelona",
+     "market": "double_chance",
+     "side": "X2",
+     "line": 0.0,
+     "p": 0.9235,
+     "price": -3000.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "why": "floor: the model's chance clears it",
+     "breakdown": [
+      "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
+      "Simulated chance: 92.4%.",
+      "Listed by DraftKings at -3000."
+     ],
+     "kind": "match",
+     "match": "M\u00e1laga v Barcelona",
+     "lineup_confirmed": false
+    },
+    {
+     "label": "Raphinha 2+ shots",
+     "market": "shots",
+     "rung": 2,
+     "p": 0.7684,
+     "price": -2500.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Barcelona are expected 18.3 shots away against M\u00e1laga, 1% above their usual 18.0.",
+      "His share while on the pitch: 20% of the team's shots, so 3.59 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 83%; void if he does not).",
+      "Simulated chance of 2+: 76.8%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
+     ],
+     "player": "Raphinha",
+     "team_name": "Barcelona",
+     "confirmed": false,
+     "p_start": 0.8314,
+     "kind": "prop",
+     "match": "M\u00e1laga v Barcelona",
+     "lineup_confirmed": false
+    },
     {
      "label": "Florian Wirtz 1+ shots",
      "market": "shots",
@@ -4764,50 +4846,6 @@
      "p_start": 0.8036,
      "kind": "prop",
      "match": "Liverpool v Leeds United",
-     "lineup_confirmed": false
-    },
-    {
-     "label": "Draw or Barcelona",
-     "market": "double_chance",
-     "side": "X2",
-     "line": 0.0,
-     "p": 0.9235,
-     "price": -5000.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "why": "floor: the model's chance clears it",
-     "breakdown": [
-      "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
-      "Simulated chance: 92.4%.",
-      "Listed by DraftKings at -5000."
-     ],
-     "kind": "match",
-     "match": "M\u00e1laga v Barcelona",
-     "lineup_confirmed": false
-    },
-    {
-     "label": "Raphinha 1+ shots on target",
-     "market": "sot",
-     "rung": 1,
-     "p": 0.7283,
-     "price": -900.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "neutral",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup neutral: Barcelona are expected 18.3 shots away against M\u00e1laga, 1% above their usual 18.0.",
-      "His share while on the pitch: 20% of the team's shots, so 1.59 shots on target over a full match.",
-      "Expected on the pitch for 77 minutes (chance to start 83%; void if he does not).",
-      "Simulated chance of 1+: 72.8%. Rung: floor rung.",
-      "Listed by DraftKings at -900."
-     ],
-     "player": "Raphinha",
-     "team_name": "Barcelona",
-     "confirmed": false,
-     "p_start": 0.8314,
-     "kind": "prop",
-     "match": "M\u00e1laga v Barcelona",
      "lineup_confirmed": false
     }
    ]
@@ -4816,17 +4854,61 @@
    "kind": "multi3",
    "title": "3-match slip",
    "size": 6,
-   "chance": 0.3314,
-   "miss": 0.6686,
+   "chance": 0.3467,
+   "miss": 0.6533,
    "book": "draftkings",
-   "price_decimal": 1.599,
+   "price_decimal": 1.574,
    "price_note": "leg prices multiplied; the book's own same-game price will differ",
    "games": [
-    "Liverpool v Leeds United",
     "M\u00e1laga v Barcelona",
+    "Liverpool v Leeds United",
     "Borussia Dortmund v FC Augsburg"
    ],
    "legs": [
+    {
+     "label": "Draw or Barcelona",
+     "market": "double_chance",
+     "side": "X2",
+     "line": 0.0,
+     "p": 0.9235,
+     "price": -3000.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "why": "floor: the model's chance clears it",
+     "breakdown": [
+      "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
+      "Simulated chance: 92.4%.",
+      "Listed by DraftKings at -3000."
+     ],
+     "kind": "match",
+     "match": "M\u00e1laga v Barcelona",
+     "lineup_confirmed": false
+    },
+    {
+     "label": "Raphinha 2+ shots",
+     "market": "shots",
+     "rung": 2,
+     "p": 0.7684,
+     "price": -2500.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Barcelona are expected 18.3 shots away against M\u00e1laga, 1% above their usual 18.0.",
+      "His share while on the pitch: 20% of the team's shots, so 3.59 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 83%; void if he does not).",
+      "Simulated chance of 2+: 76.8%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
+     ],
+     "player": "Raphinha",
+     "team_name": "Barcelona",
+     "confirmed": false,
+     "p_start": 0.8314,
+     "kind": "prop",
+     "match": "M\u00e1laga v Barcelona",
+     "lineup_confirmed": false
+    },
     {
      "label": "Florian Wirtz 1+ shots",
      "market": "shots",
@@ -4878,63 +4960,19 @@
      "lineup_confirmed": false
     },
     {
-     "label": "Draw or Barcelona",
-     "market": "double_chance",
-     "side": "X2",
-     "line": 0.0,
-     "p": 0.9235,
-     "price": -5000.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "why": "floor: the model's chance clears it",
-     "breakdown": [
-      "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
-      "Simulated chance: 92.4%.",
-      "Listed by DraftKings at -5000."
-     ],
-     "kind": "match",
-     "match": "M\u00e1laga v Barcelona",
-     "lineup_confirmed": false
-    },
-    {
-     "label": "Raphinha 1+ shots on target",
-     "market": "sot",
-     "rung": 1,
-     "p": 0.7283,
-     "price": -900.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "neutral",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup neutral: Barcelona are expected 18.3 shots away against M\u00e1laga, 1% above their usual 18.0.",
-      "His share while on the pitch: 20% of the team's shots, so 1.59 shots on target over a full match.",
-      "Expected on the pitch for 77 minutes (chance to start 83%; void if he does not).",
-      "Simulated chance of 1+: 72.8%. Rung: floor rung.",
-      "Listed by DraftKings at -900."
-     ],
-     "player": "Raphinha",
-     "team_name": "Barcelona",
-     "confirmed": false,
-     "p_start": 0.8314,
-     "kind": "prop",
-     "match": "M\u00e1laga v Barcelona",
-     "lineup_confirmed": false
-    },
-    {
      "label": "Borussia Dortmund or draw",
      "market": "double_chance",
      "side": "1X",
      "line": 0.0,
      "p": 0.8505,
-     "price": -600.0,
+     "price": -475.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
       "Simulated chance: 85.0%.",
-      "Listed by DraftKings at -600."
+      "Listed by DraftKings at -475."
      ],
      "kind": "match",
      "match": "Borussia Dortmund v FC Augsburg",
@@ -4995,7 +5033,7 @@
    "book": "bet365",
    "matches": 16,
    "chance": 0.01616070996966303,
-   "price_decimal": 26.447,
+   "price_decimal": 27.457,
    "legs": [
     {
      "label": "Paris Saint-Germain or draw",
@@ -5003,14 +5041,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8571,
-     "price": -900.0,
+     "price": -700.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
       "Simulated chance: 85.7%.",
-      "Listed by bet365 at -900."
+      "Listed by bet365 at -700."
      ],
      "kind": "match",
      "match": "Paris Saint-Germain v Paris FC",
@@ -5022,14 +5060,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8505,
-     "price": -600.0,
+     "price": -550.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
       "Simulated chance: 85.0%.",
-      "Listed by bet365 at -600."
+      "Listed by bet365 at -550."
      ],
      "kind": "match",
      "match": "Borussia Dortmund v FC Augsburg",
@@ -5041,14 +5079,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8388,
-     "price": -900.0,
+     "price": -800.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: VfB Stuttgart 2.22, 1. FC Union Berlin 1.09, from the engine's own ratings.",
       "Simulated chance: 83.9%.",
-      "Listed by bet365 at -900."
+      "Listed by bet365 at -800."
      ],
      "kind": "match",
      "match": "VfB Stuttgart v 1. FC Union Berlin",
@@ -5079,14 +5117,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8015,
-     "price": -550.0,
+     "price": -600.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Manchester City 2.01, Chelsea 1.15, from the engine's own ratings.",
       "Simulated chance: 80.2%.",
-      "Listed by bet365 at -550."
+      "Listed by bet365 at -600."
      ],
      "kind": "match",
      "match": "Manchester City v Chelsea",
@@ -5136,14 +5174,14 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7742,
-     "price": -350.0,
+     "price": -400.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: SC Paderborn 07 2.19, SV Elversberg 1.50, from the engine's own ratings.",
       "Simulated chance: 77.4%.",
-      "Listed by bet365 at -350."
+      "Listed by bet365 at -400."
      ],
      "kind": "match",
      "match": "SC Paderborn 07 v SV Elversberg",
@@ -5288,14 +5326,14 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7069,
-     "price": -333.0,
+     "price": -300.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
       "Simulated chance: 70.7%.",
-      "Listed by bet365 at -333."
+      "Listed by bet365 at -300."
      ],
      "kind": "match",
      "match": "Lecce v Sassuolo",
@@ -5314,7 +5352,7 @@
    },
    "best_four": {
     "chance": 0.49118190191310246,
-    "price_decimal": 1.852,
+    "price_decimal": 1.954,
     "legs": [
      "Paris Saint-Germain or draw",
      "Borussia Dortmund or draw",
@@ -5328,8 +5366,8 @@
    "title": "Match markets across the day",
    "book": "draftkings",
    "matches": 20,
-   "chance": 0.006508628713782628,
-   "price_decimal": 70.822,
+   "chance": 0.006601524554936456,
+   "price_decimal": 79.069,
    "legs": [
     {
      "label": "Draw or Barcelona",
@@ -5337,14 +5375,14 @@
      "side": "X2",
      "line": 0.0,
      "p": 0.9235,
-     "price": -5000.0,
+     "price": -3000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
       "Simulated chance: 92.4%.",
-      "Listed by DraftKings at -5000."
+      "Listed by DraftKings at -3000."
      ],
      "kind": "match",
      "match": "M\u00e1laga v Barcelona",
@@ -5356,14 +5394,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8572,
-     "price": -650.0,
+     "price": -700.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
       "Simulated chance: 85.7%.",
-      "Listed by DraftKings at -650."
+      "Listed by DraftKings at -700."
      ],
      "kind": "match",
      "match": "Real Betis v Racing Santander",
@@ -5375,14 +5413,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8571,
-     "price": -750.0,
+     "price": -700.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
       "Simulated chance: 85.7%.",
-      "Listed by DraftKings at -750."
+      "Listed by DraftKings at -700."
      ],
      "kind": "match",
      "match": "Paris Saint-Germain v Paris FC",
@@ -5394,14 +5432,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8505,
-     "price": -600.0,
+     "price": -475.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
       "Simulated chance: 85.0%.",
-      "Listed by DraftKings at -600."
+      "Listed by DraftKings at -475."
      ],
      "kind": "match",
      "match": "Borussia Dortmund v FC Augsburg",
@@ -5413,14 +5451,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8388,
-     "price": -900.0,
+     "price": -750.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: VfB Stuttgart 2.22, 1. FC Union Berlin 1.09, from the engine's own ratings.",
       "Simulated chance: 83.9%.",
-      "Listed by DraftKings at -900."
+      "Listed by DraftKings at -750."
      ],
      "kind": "match",
      "match": "VfB Stuttgart v 1. FC Union Berlin",
@@ -5451,14 +5489,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.7939,
-     "price": -350.0,
+     "price": -340.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Liverpool 1.90, Leeds United 1.10, from the engine's own ratings.",
       "Simulated chance: 79.4%.",
-      "Listed by DraftKings at -350."
+      "Listed by DraftKings at -340."
      ],
      "kind": "match",
      "match": "Liverpool v Leeds United",
@@ -5470,14 +5508,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.7874,
-     "price": -550.0,
+     "price": -475.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Villarreal 1.86, Rayo Vallecano 1.06, from the engine's own ratings.",
       "Simulated chance: 78.7%.",
-      "Listed by DraftKings at -550."
+      "Listed by DraftKings at -475."
      ],
      "kind": "match",
      "match": "Villarreal v Rayo Vallecano",
@@ -5527,14 +5565,14 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7613,
-     "price": -380.0,
+     "price": -400.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Borussia M\u00f6nchengladbach 1.68, Eintracht Frankfurt 1.64, from the engine's own ratings.",
       "Simulated chance: 76.1%.",
-      "Listed by DraftKings at -380."
+      "Listed by DraftKings at -400."
      ],
      "kind": "match",
      "match": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
@@ -5584,14 +5622,14 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7349,
-     "price": -300.0,
+     "price": -295.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Le Havre AC 1.53, Le Mans 1.62, from the engine's own ratings.",
       "Simulated chance: 73.5%.",
-      "Listed by DraftKings at -300."
+      "Listed by DraftKings at -295."
      ],
      "kind": "match",
      "match": "Le Havre AC v Le Mans",
@@ -5617,19 +5655,38 @@
      "lineup_confirmed": false
     },
     {
+     "label": "Levante or Alav\u00e9s",
+     "market": "double_chance",
+     "side": "12",
+     "line": 0.0,
+     "p": 0.7248,
+     "price": -320.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "why": "floor: the model's chance clears it",
+     "breakdown": [
+      "Expected goals: Levante 1.42, Alav\u00e9s 1.27, from the engine's own ratings.",
+      "Simulated chance: 72.5%.",
+      "Listed by DraftKings at -320."
+     ],
+     "kind": "match",
+     "match": "Levante v Alav\u00e9s",
+     "lineup_confirmed": true
+    },
+    {
      "label": "Cagliari or draw",
      "market": "double_chance",
      "side": "1X",
      "line": 0.0,
      "p": 0.7247,
-     "price": -200.0,
+     "price": -190.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Cagliari 1.44, Venezia 1.08, from the engine's own ratings.",
       "Simulated chance: 72.5%.",
-      "Listed by DraftKings at -200."
+      "Listed by DraftKings at -190."
      ],
      "kind": "match",
      "match": "Cagliari v Venezia",
@@ -5674,38 +5731,19 @@
      "lineup_confirmed": false
     },
     {
-     "label": "Levante or Alav\u00e9s",
-     "market": "double_chance",
-     "side": "12",
-     "line": 0.0,
-     "p": 0.7147,
-     "price": -300.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "why": "floor: the model's chance clears it",
-     "breakdown": [
-      "Expected goals: Levante 1.42, Alav\u00e9s 1.27, from the engine's own ratings.",
-      "Simulated chance: 71.5%.",
-      "Listed by DraftKings at -300."
-     ],
-     "kind": "match",
-     "match": "Levante v Alav\u00e9s",
-     "lineup_confirmed": false
-    },
-    {
      "label": "Lecce or Sassuolo",
      "market": "double_chance",
      "side": "12",
      "line": 0.0,
      "p": 0.7069,
-     "price": -320.0,
+     "price": -300.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
       "Simulated chance: 70.7%.",
-      "Listed by DraftKings at -320."
+      "Listed by DraftKings at -300."
      ],
      "kind": "match",
      "match": "Lecce v Sassuolo",
@@ -5724,7 +5762,7 @@
    },
    "best_four": {
     "chance": 0.5770625035838066,
-    "price_decimal": 1.556,
+    "price_decimal": 1.634,
     "legs": [
      "Draw or Barcelona",
      "Real Betis or draw",
@@ -5739,7 +5777,7 @@
    "book": "bet365",
    "matches": 16,
    "chance": 0.01616070996966303,
-   "price_decimal": 26.447,
+   "price_decimal": 27.457,
    "legs": [
     {
      "label": "Paris Saint-Germain or draw",
@@ -5747,14 +5785,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8571,
-     "price": -900.0,
+     "price": -700.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
       "Simulated chance: 85.7%.",
-      "Listed by bet365 at -900."
+      "Listed by bet365 at -700."
      ],
      "kind": "match",
      "match": "Paris Saint-Germain v Paris FC",
@@ -5766,14 +5804,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8505,
-     "price": -600.0,
+     "price": -550.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
       "Simulated chance: 85.0%.",
-      "Listed by bet365 at -600."
+      "Listed by bet365 at -550."
      ],
      "kind": "match",
      "match": "Borussia Dortmund v FC Augsburg",
@@ -5785,14 +5823,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8388,
-     "price": -900.0,
+     "price": -800.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: VfB Stuttgart 2.22, 1. FC Union Berlin 1.09, from the engine's own ratings.",
       "Simulated chance: 83.9%.",
-      "Listed by bet365 at -900."
+      "Listed by bet365 at -800."
      ],
      "kind": "match",
      "match": "VfB Stuttgart v 1. FC Union Berlin",
@@ -5823,14 +5861,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8015,
-     "price": -550.0,
+     "price": -600.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Manchester City 2.01, Chelsea 1.15, from the engine's own ratings.",
       "Simulated chance: 80.2%.",
-      "Listed by bet365 at -550."
+      "Listed by bet365 at -600."
      ],
      "kind": "match",
      "match": "Manchester City v Chelsea",
@@ -5880,14 +5918,14 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7742,
-     "price": -350.0,
+     "price": -400.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: SC Paderborn 07 2.19, SV Elversberg 1.50, from the engine's own ratings.",
       "Simulated chance: 77.4%.",
-      "Listed by bet365 at -350."
+      "Listed by bet365 at -400."
      ],
      "kind": "match",
      "match": "SC Paderborn 07 v SV Elversberg",
@@ -6032,14 +6070,14 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7069,
-     "price": -333.0,
+     "price": -300.0,
      "book": "bet365",
      "book_name": "bet365",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
       "Simulated chance: 70.7%.",
-      "Listed by bet365 at -333."
+      "Listed by bet365 at -300."
      ],
      "kind": "match",
      "match": "Lecce v Sassuolo",
@@ -6059,7 +6097,7 @@
    },
    "best_four": {
     "chance": 0.49118190191310246,
-    "price_decimal": 1.852,
+    "price_decimal": 1.954,
     "legs": [
      "Paris Saint-Germain or draw",
      "Borussia Dortmund or draw",
@@ -6073,8 +6111,8 @@
    "title": "Scorers, shots on target and results across the day",
    "book": "draftkings",
    "matches": 20,
-   "chance": 0.006508628713782628,
-   "price_decimal": 70.822,
+   "chance": 0.006601524554936456,
+   "price_decimal": 79.069,
    "legs": [
     {
      "label": "Draw or Barcelona",
@@ -6082,14 +6120,14 @@
      "side": "X2",
      "line": 0.0,
      "p": 0.9235,
-     "price": -5000.0,
+     "price": -3000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
       "Simulated chance: 92.4%.",
-      "Listed by DraftKings at -5000."
+      "Listed by DraftKings at -3000."
      ],
      "kind": "match",
      "match": "M\u00e1laga v Barcelona",
@@ -6101,14 +6139,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8572,
-     "price": -650.0,
+     "price": -700.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
       "Simulated chance: 85.7%.",
-      "Listed by DraftKings at -650."
+      "Listed by DraftKings at -700."
      ],
      "kind": "match",
      "match": "Real Betis v Racing Santander",
@@ -6120,14 +6158,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8571,
-     "price": -750.0,
+     "price": -700.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
       "Simulated chance: 85.7%.",
-      "Listed by DraftKings at -750."
+      "Listed by DraftKings at -700."
      ],
      "kind": "match",
      "match": "Paris Saint-Germain v Paris FC",
@@ -6139,14 +6177,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8505,
-     "price": -600.0,
+     "price": -475.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
       "Simulated chance: 85.0%.",
-      "Listed by DraftKings at -600."
+      "Listed by DraftKings at -475."
      ],
      "kind": "match",
      "match": "Borussia Dortmund v FC Augsburg",
@@ -6158,14 +6196,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8388,
-     "price": -900.0,
+     "price": -750.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: VfB Stuttgart 2.22, 1. FC Union Berlin 1.09, from the engine's own ratings.",
       "Simulated chance: 83.9%.",
-      "Listed by DraftKings at -900."
+      "Listed by DraftKings at -750."
      ],
      "kind": "match",
      "match": "VfB Stuttgart v 1. FC Union Berlin",
@@ -6196,14 +6234,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.7939,
-     "price": -350.0,
+     "price": -340.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Liverpool 1.90, Leeds United 1.10, from the engine's own ratings.",
       "Simulated chance: 79.4%.",
-      "Listed by DraftKings at -350."
+      "Listed by DraftKings at -340."
      ],
      "kind": "match",
      "match": "Liverpool v Leeds United",
@@ -6215,14 +6253,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.7874,
-     "price": -550.0,
+     "price": -475.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Villarreal 1.86, Rayo Vallecano 1.06, from the engine's own ratings.",
       "Simulated chance: 78.7%.",
-      "Listed by DraftKings at -550."
+      "Listed by DraftKings at -475."
      ],
      "kind": "match",
      "match": "Villarreal v Rayo Vallecano",
@@ -6272,14 +6310,14 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7613,
-     "price": -380.0,
+     "price": -400.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Borussia M\u00f6nchengladbach 1.68, Eintracht Frankfurt 1.64, from the engine's own ratings.",
       "Simulated chance: 76.1%.",
-      "Listed by DraftKings at -380."
+      "Listed by DraftKings at -400."
      ],
      "kind": "match",
      "match": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
@@ -6329,14 +6367,14 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7349,
-     "price": -300.0,
+     "price": -295.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Le Havre AC 1.53, Le Mans 1.62, from the engine's own ratings.",
       "Simulated chance: 73.5%.",
-      "Listed by DraftKings at -300."
+      "Listed by DraftKings at -295."
      ],
      "kind": "match",
      "match": "Le Havre AC v Le Mans",
@@ -6362,19 +6400,38 @@
      "lineup_confirmed": false
     },
     {
+     "label": "Levante or Alav\u00e9s",
+     "market": "double_chance",
+     "side": "12",
+     "line": 0.0,
+     "p": 0.7248,
+     "price": -320.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "why": "floor: the model's chance clears it",
+     "breakdown": [
+      "Expected goals: Levante 1.42, Alav\u00e9s 1.27, from the engine's own ratings.",
+      "Simulated chance: 72.5%.",
+      "Listed by DraftKings at -320."
+     ],
+     "kind": "match",
+     "match": "Levante v Alav\u00e9s",
+     "lineup_confirmed": true
+    },
+    {
      "label": "Cagliari or draw",
      "market": "double_chance",
      "side": "1X",
      "line": 0.0,
      "p": 0.7247,
-     "price": -200.0,
+     "price": -190.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Cagliari 1.44, Venezia 1.08, from the engine's own ratings.",
       "Simulated chance: 72.5%.",
-      "Listed by DraftKings at -200."
+      "Listed by DraftKings at -190."
      ],
      "kind": "match",
      "match": "Cagliari v Venezia",
@@ -6419,38 +6476,19 @@
      "lineup_confirmed": false
     },
     {
-     "label": "Levante or Alav\u00e9s",
-     "market": "double_chance",
-     "side": "12",
-     "line": 0.0,
-     "p": 0.7147,
-     "price": -300.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "why": "floor: the model's chance clears it",
-     "breakdown": [
-      "Expected goals: Levante 1.42, Alav\u00e9s 1.27, from the engine's own ratings.",
-      "Simulated chance: 71.5%.",
-      "Listed by DraftKings at -300."
-     ],
-     "kind": "match",
-     "match": "Levante v Alav\u00e9s",
-     "lineup_confirmed": false
-    },
-    {
      "label": "Lecce or Sassuolo",
      "market": "double_chance",
      "side": "12",
      "line": 0.0,
      "p": 0.7069,
-     "price": -320.0,
+     "price": -300.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "floor: the model's chance clears it",
      "breakdown": [
       "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
       "Simulated chance: 70.7%.",
-      "Listed by DraftKings at -320."
+      "Listed by DraftKings at -300."
      ],
      "kind": "match",
      "match": "Lecce v Sassuolo",
@@ -6470,7 +6508,7 @@
    },
    "best_four": {
     "chance": 0.5770625035838066,
-    "price_decimal": 1.556,
+    "price_decimal": 1.634,
     "legs": [
      "Draw or Barcelona",
      "Real Betis or draw",
@@ -6484,7 +6522,7 @@
      "market": "goals",
      "rung": 1,
      "p": 0.4526,
-     "price": -260.0,
+     "price": -235.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "mark": "neutral",
@@ -6492,7 +6530,7 @@
      "breakdown": [
       "His share of Barcelona's chances gives 0.69 expected goals over a full match (Barcelona expected 2.82).",
       "Simulated chance to score: 45.3%.",
-      "Listed by DraftKings at -260."
+      "Listed by DraftKings at -235."
      ],
      "player": "Raphinha",
      "team_name": "Barcelona",
@@ -6501,8 +6539,8 @@
      "kind": "prop",
      "match": "M\u00e1laga v Barcelona"
     },
-    "chance": 0.003102688137879678,
-    "price_decimal": 98.061,
+    "chance": 0.003146971939749646,
+    "price_decimal": 112.715,
     "note": "the scorer leg is under the 70% floor; shown so the owner can choose"
    }
   },
@@ -6511,36 +6549,11 @@
    "title": "6-leg parlay across leagues",
    "book": "draftkings",
    "size": 6,
-   "matches": 5,
-   "chance": 0.31835982528436485,
-   "price_decimal": 1.56,
-   "locks_at": "2026-12-12T14:30Z",
+   "matches": 4,
+   "chance": 0.34391802245202435,
+   "price_decimal": 1.475,
+   "locks_at": "2026-12-12T15:00Z",
    "legs": [
-    {
-     "label": "Mikey Moore 1+ shots",
-     "market": "shots",
-     "rung": 1,
-     "p": 0.8321,
-     "price": -1000.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "neutral",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup neutral: FC Cologne are expected 14.5 shots at home against RB Leipzig, 3% above their usual 14.0.",
-      "His share while on the pitch: 16% of the team's shots, so 2.31 shots over a full match.",
-      "Expected on the pitch for 78 minutes (chance to start 82%; void if he does not).",
-      "Simulated chance of 1+: 83.2%. Rung: floor rung.",
-      "Listed by DraftKings at -1000."
-     ],
-     "player": "Mikey Moore",
-     "team_name": "FC Cologne",
-     "confirmed": false,
-     "p_start": 0.817,
-     "kind": "prop",
-     "match": "FC Cologne v RB Leipzig",
-     "lineup_confirmed": false
-    },
     {
      "label": "Florian Wirtz 1+ shots",
      "market": "shots",
@@ -6589,6 +6602,31 @@
      "p_start": 0.8036,
      "kind": "prop",
      "match": "Liverpool v Leeds United",
+     "lineup_confirmed": false
+    },
+    {
+     "label": "Raphinha 2+ shots",
+     "market": "shots",
+     "rung": 2,
+     "p": 0.7684,
+     "price": -2500.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Barcelona are expected 18.3 shots away against M\u00e1laga, 1% above their usual 18.0.",
+      "His share while on the pitch: 20% of the team's shots, so 3.59 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 83%; void if he does not).",
+      "Simulated chance of 2+: 76.8%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
+     ],
+     "player": "Raphinha",
+     "team_name": "Barcelona",
+     "confirmed": false,
+     "p_start": 0.8314,
+     "kind": "prop",
+     "match": "M\u00e1laga v Barcelona",
      "lineup_confirmed": false
     },
     {
@@ -6673,9 +6711,9 @@
    "title": "8-leg parlay across leagues",
    "book": "draftkings",
    "size": 8,
-   "matches": 7,
-   "chance": 0.21253949787863685,
-   "price_decimal": 1.724,
+   "matches": 6,
+   "chance": 0.2361863868909024,
+   "price_decimal": 1.674,
    "locks_at": "2026-12-12T14:30Z",
    "legs": [
     {
@@ -6683,7 +6721,7 @@
      "market": "shots",
      "rung": 1,
      "p": 0.8321,
-     "price": -1000.0,
+     "price": -1100.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "mark": "neutral",
@@ -6693,7 +6731,7 @@
       "His share while on the pitch: 16% of the team's shots, so 2.31 shots over a full match.",
       "Expected on the pitch for 78 minutes (chance to start 82%; void if he does not).",
       "Simulated chance of 1+: 83.2%. Rung: floor rung.",
-      "Listed by DraftKings at -1000."
+      "Listed by DraftKings at -1100."
      ],
      "player": "Mikey Moore",
      "team_name": "FC Cologne",
@@ -6701,31 +6739,6 @@
      "p_start": 0.817,
      "kind": "prop",
      "match": "FC Cologne v RB Leipzig",
-     "lineup_confirmed": false
-    },
-    {
-     "label": "William Osula 1+ shots",
-     "market": "shots",
-     "rung": 1,
-     "p": 0.8089,
-     "price": -1600.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "neutral",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup neutral: Newcastle United are expected 14.2 shots away against Ipswich Town, 5% above their usual 13.5.",
-      "His share while on the pitch: 15% of the team's shots, so 2.19 shots over a full match.",
-      "Expected on the pitch for 75 minutes (chance to start 84%; void if he does not).",
-      "Simulated chance of 1+: 80.9%. Rung: floor rung.",
-      "Listed by DraftKings at -1600."
-     ],
-     "player": "William Osula",
-     "team_name": "Newcastle United",
-     "confirmed": false,
-     "p_start": 0.8426,
-     "kind": "prop",
-     "match": "Ipswich Town v Newcastle United",
      "lineup_confirmed": false
     },
     {
@@ -6776,6 +6789,31 @@
      "p_start": 0.8036,
      "kind": "prop",
      "match": "Liverpool v Leeds United",
+     "lineup_confirmed": false
+    },
+    {
+     "label": "Raphinha 2+ shots",
+     "market": "shots",
+     "rung": 2,
+     "p": 0.7684,
+     "price": -2500.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Barcelona are expected 18.3 shots away against M\u00e1laga, 1% above their usual 18.0.",
+      "His share while on the pitch: 20% of the team's shots, so 3.59 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 83%; void if he does not).",
+      "Simulated chance of 2+: 76.8%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
+     ],
+     "player": "Raphinha",
+     "team_name": "Barcelona",
+     "confirmed": false,
+     "p_start": 0.8314,
+     "kind": "prop",
+     "match": "M\u00e1laga v Barcelona",
      "lineup_confirmed": false
     },
     {
@@ -6885,42 +6923,17 @@
    "title": "10-leg parlay across leagues",
    "book": "draftkings",
    "size": 10,
-   "matches": 8,
-   "chance": 0.13733719593319751,
-   "price_decimal": 2.015,
+   "matches": 7,
+   "chance": 0.15438526354114407,
+   "price_decimal": 1.956,
    "locks_at": "2026-12-12T14:30Z",
    "legs": [
-    {
-     "label": "Felix Nmecha 1+ shots",
-     "market": "shots",
-     "rung": 1,
-     "p": 0.7997,
-     "price": -1600.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "mark": "strong",
-     "why": "floor rung",
-     "breakdown": [
-      "Matchup strong: Borussia Dortmund are expected 16.3 shots at home against FC Augsburg, 15% above their usual 14.1.",
-      "His share while on the pitch: 13% of the team's shots, so 2.09 shots over a full match.",
-      "Expected on the pitch for 78 minutes (chance to start 84%; void if he does not).",
-      "Simulated chance of 1+: 80.0%. Rung: floor rung.",
-      "Listed by DraftKings at -1600."
-     ],
-     "player": "Felix Nmecha",
-     "team_name": "Borussia Dortmund",
-     "confirmed": false,
-     "p_start": 0.8401,
-     "kind": "prop",
-     "match": "Borussia Dortmund v FC Augsburg",
-     "lineup_confirmed": false
-    },
     {
      "label": "Mikey Moore 1+ shots",
      "market": "shots",
      "rung": 1,
      "p": 0.8321,
-     "price": -1000.0,
+     "price": -1100.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "mark": "neutral",
@@ -6930,7 +6943,7 @@
       "His share while on the pitch: 16% of the team's shots, so 2.31 shots over a full match.",
       "Expected on the pitch for 78 minutes (chance to start 82%; void if he does not).",
       "Simulated chance of 1+: 83.2%. Rung: floor rung.",
-      "Listed by DraftKings at -1000."
+      "Listed by DraftKings at -1100."
      ],
      "player": "Mikey Moore",
      "team_name": "FC Cologne",
@@ -7038,6 +7051,31 @@
      "p_start": 0.8036,
      "kind": "prop",
      "match": "Liverpool v Leeds United",
+     "lineup_confirmed": false
+    },
+    {
+     "label": "Raphinha 2+ shots",
+     "market": "shots",
+     "rung": 2,
+     "p": 0.7684,
+     "price": -2500.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "mark": "neutral",
+     "why": "floor rung",
+     "breakdown": [
+      "Matchup neutral: Barcelona are expected 18.3 shots away against M\u00e1laga, 1% above their usual 18.0.",
+      "His share while on the pitch: 20% of the team's shots, so 3.59 shots over a full match.",
+      "Expected on the pitch for 77 minutes (chance to start 83%; void if he does not).",
+      "Simulated chance of 2+: 76.8%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
+     ],
+     "player": "Raphinha",
+     "team_name": "Barcelona",
+     "confirmed": false,
+     "p_start": 0.8314,
+     "kind": "prop",
+     "match": "M\u00e1laga v Barcelona",
      "lineup_confirmed": false
     },
     {
@@ -7153,7 +7191,7 @@
     "Ipswich Town v Newcastle United": 3,
     "Liverpool v Leeds United": 3,
     "Manchester City v Chelsea": 1,
-    "M\u00e1laga v Barcelona": 1,
+    "M\u00e1laga v Barcelona": 2,
     "Borussia M\u00f6nchengladbach v Eintracht Frankfurt": 2,
     "Angers v Strasbourg": 1,
     "Le Havre AC v Le Mans": 1,
@@ -7172,8 +7210,8 @@
    "book": "draftkings",
    "size": 5,
    "matches": 5,
-   "chance": 0.0908054750921707,
-   "price_decimal": 10.241,
+   "chance": 0.08598700807613933,
+   "price_decimal": 10.902,
    "locks_at": "2026-12-12T13:00Z",
    "locked": false,
    "issued_at": "2026-12-12T04:09:34+00:00",
@@ -7183,19 +7221,19 @@
      "market": "total_goals",
      "side": "under",
      "line": 2.5,
-     "p": 0.5117,
-     "price": -110.0,
+     "p": 0.4845,
+     "price": -105.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the side the simulation rates likeliest",
      "breakdown": [
       "Expected goals: Levante 1.42, Alav\u00e9s 1.27.",
-      "Simulated chance: 51.2%.",
-      "Listed by DraftKings at -110."
+      "Simulated chance: 48.4%.",
+      "Listed by DraftKings at -105."
      ],
      "kind": "match",
      "match": "Levante v Alav\u00e9s",
-     "lineup_confirmed": false
+     "lineup_confirmed": true
     },
     {
      "label": "VfB Stuttgart or draw",
@@ -7203,14 +7241,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8388,
-     "price": -900.0,
+     "price": -750.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the side the simulation rates likeliest",
      "breakdown": [
       "Expected goals: VfB Stuttgart 2.22, 1. FC Union Berlin 1.09.",
       "Simulated chance: 83.9%.",
-      "Listed by DraftKings at -900."
+      "Listed by DraftKings at -750."
      ],
      "kind": "match",
      "match": "VfB Stuttgart v 1. FC Union Berlin",
@@ -7222,14 +7260,14 @@
      "side": "under",
      "line": 3.5,
      "p": 0.5692,
-     "price": -120.0,
+     "price": -110.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the side the simulation rates likeliest",
      "breakdown": [
       "Expected goals: FC Cologne 1.51, RB Leipzig 1.86.",
       "Simulated chance: 56.9%.",
-      "Listed by DraftKings at -120."
+      "Listed by DraftKings at -110."
      ],
      "kind": "match",
      "match": "FC Cologne v RB Leipzig",
@@ -7241,14 +7279,14 @@
      "side": "home",
      "line": 0.0,
      "p": 0.6397,
-     "price": -195.0,
+     "price": -170.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the side the simulation rates likeliest",
      "breakdown": [
       "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07.",
       "Simulated chance: 64.0%.",
-      "Listed by DraftKings at -195."
+      "Listed by DraftKings at -170."
      ],
      "kind": "match",
      "match": "Borussia Dortmund v FC Augsburg",
@@ -7260,14 +7298,14 @@
      "side": "over",
      "line": 2.5,
      "p": 0.581,
-     "price": -135.0,
+     "price": -160.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the side the simulation rates likeliest",
      "breakdown": [
       "Expected goals: Ipswich Town 1.15, Newcastle United 1.97.",
       "Simulated chance: 58.1%.",
-      "Listed by DraftKings at -135."
+      "Listed by DraftKings at -160."
      ],
      "kind": "match",
      "match": "Ipswich Town v Newcastle United",
@@ -7285,14 +7323,14 @@
    "title": "Slip 1: Scorer + double chance or match result + total goals",
    "book": "draftkings",
    "chance": 0.055088858191371735,
-   "price_decimal": 19.221,
+   "price_decimal": 20.024,
    "legs": [
     {
      "label": "Raphinha to score",
      "market": "goals",
      "rung": 1,
      "p": 0.4526,
-     "price": -260.0,
+     "price": -235.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "mark": "neutral",
@@ -7300,7 +7338,7 @@
      "breakdown": [
       "His share of Barcelona's chances gives 0.69 expected goals over a full match (Barcelona expected 2.82).",
       "Simulated chance to score: 45.3%.",
-      "Listed by DraftKings at -260."
+      "Listed by DraftKings at -235."
      ],
      "player": "Raphinha",
      "team_name": "Barcelona",
@@ -7316,14 +7354,14 @@
      "side": "X2",
      "line": 0.0,
      "p": 0.9235,
-     "price": -5000.0,
+     "price": -3000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
       "Simulated chance: 92.4%.",
-      "Listed by DraftKings at -5000."
+      "Listed by DraftKings at -3000."
      ],
      "kind": "match",
      "match": "M\u00e1laga v Barcelona",
@@ -7335,14 +7373,14 @@
      "side": "under",
      "line": 4.5,
      "p": 0.6834,
-     "price": -155.0,
+     "price": -160.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
       "Simulated chance: 68.3%.",
-      "Listed by DraftKings at -155."
+      "Listed by DraftKings at -160."
      ],
      "kind": "match",
      "match": "M\u00e1laga v Barcelona",
@@ -7353,7 +7391,7 @@
      "market": "goals",
      "rung": 1,
      "p": 0.3529,
-     "price": 225.0,
+     "price": 220.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "mark": "strong",
@@ -7361,7 +7399,7 @@
      "breakdown": [
       "His share of Le Havre AC's chances gives 0.55 expected goals over a full match (Le Havre AC expected 1.53).",
       "Simulated chance to score: 35.3%.",
-      "Listed by DraftKings at +225."
+      "Listed by DraftKings at +220."
      ],
      "player": "Josh Maja",
      "team_name": "Le Havre AC",
@@ -7377,14 +7415,14 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7349,
-     "price": -300.0,
+     "price": -295.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Le Havre AC 1.53, Le Mans 1.62, from the engine's own ratings.",
       "Simulated chance: 73.5%.",
-      "Listed by DraftKings at -300."
+      "Listed by DraftKings at -295."
      ],
      "kind": "match",
      "match": "Le Havre AC v Le Mans",
@@ -7396,14 +7434,14 @@
      "side": "over",
      "line": 2.5,
      "p": 0.5889,
-     "price": -110.0,
+     "price": -105.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Le Havre AC 1.53, Le Mans 1.62, from the engine's own ratings.",
       "Simulated chance: 58.9%.",
-      "Listed by DraftKings at -110."
+      "Listed by DraftKings at -105."
      ],
      "kind": "match",
      "match": "Le Havre AC v Le Mans",
@@ -7434,7 +7472,7 @@
    "title": "Slip 2: Match result + total goals",
    "book": "draftkings",
    "chance": 0.0780113953125,
-   "price_decimal": 16.637,
+   "price_decimal": 15.305,
    "legs": [
     {
      "label": "Barcelona to win",
@@ -7442,14 +7480,14 @@
      "side": "away",
      "line": 0.0,
      "p": 0.7747,
-     "price": -900.0,
+     "price": -650.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
       "Simulated chance: 77.5%.",
-      "Listed by DraftKings at -900."
+      "Listed by DraftKings at -650."
      ],
      "kind": "match",
      "match": "M\u00e1laga v Barcelona",
@@ -7461,14 +7499,14 @@
      "side": "under",
      "line": 4.5,
      "p": 0.6834,
-     "price": -155.0,
+     "price": -160.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
       "Simulated chance: 68.3%.",
-      "Listed by DraftKings at -155."
+      "Listed by DraftKings at -160."
      ],
      "kind": "match",
      "match": "M\u00e1laga v Barcelona",
@@ -7480,14 +7518,14 @@
      "side": "home",
      "line": 0.0,
      "p": 0.6834,
-     "price": -205.0,
+     "price": -215.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
       "Simulated chance: 68.3%.",
-      "Listed by DraftKings at -205."
+      "Listed by DraftKings at -215."
      ],
      "kind": "match",
      "match": "Real Betis v Racing Santander",
@@ -7518,14 +7556,14 @@
      "side": "away",
      "line": 0.0,
      "p": 0.5684,
-     "price": 105.0,
+     "price": 100.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Ipswich Town 1.15, Newcastle United 1.97, from the engine's own ratings.",
       "Simulated chance: 56.8%.",
-      "Listed by DraftKings at +105."
+      "Listed by DraftKings at +100."
      ],
      "kind": "match",
      "match": "Ipswich Town v Newcastle United",
@@ -7537,14 +7575,14 @@
      "side": "over",
      "line": 2.5,
      "p": 0.581,
-     "price": -135.0,
+     "price": -160.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Ipswich Town 1.15, Newcastle United 1.97, from the engine's own ratings.",
       "Simulated chance: 58.1%.",
-      "Listed by DraftKings at -135."
+      "Listed by DraftKings at -160."
      ],
      "kind": "match",
      "match": "Ipswich Town v Newcastle United",
@@ -7580,7 +7618,7 @@
    "title": "Slip 3: Double chance + total goals",
    "book": "draftkings",
    "chance": 0.07923655024881751,
-   "price_decimal": 14.29,
+   "price_decimal": 14.578,
    "legs": [
     {
      "label": "Draw or Barcelona",
@@ -7588,14 +7626,14 @@
      "side": "X2",
      "line": 0.0,
      "p": 0.9235,
-     "price": -5000.0,
+     "price": -3000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
       "Simulated chance: 92.4%.",
-      "Listed by DraftKings at -5000."
+      "Listed by DraftKings at -3000."
      ],
      "kind": "match",
      "match": "M\u00e1laga v Barcelona",
@@ -7607,14 +7645,14 @@
      "side": "under",
      "line": 4.5,
      "p": 0.6834,
-     "price": -155.0,
+     "price": -160.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
       "Simulated chance: 68.3%.",
-      "Listed by DraftKings at -155."
+      "Listed by DraftKings at -160."
      ],
      "kind": "match",
      "match": "M\u00e1laga v Barcelona",
@@ -7626,14 +7664,14 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7651,
-     "price": -330.0,
+     "price": -340.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Ipswich Town 1.15, Newcastle United 1.97, from the engine's own ratings.",
       "Simulated chance: 76.5%.",
-      "Listed by DraftKings at -330."
+      "Listed by DraftKings at -340."
      ],
      "kind": "match",
      "match": "Ipswich Town v Newcastle United",
@@ -7645,14 +7683,14 @@
      "side": "over",
      "line": 2.5,
      "p": 0.581,
-     "price": -135.0,
+     "price": -160.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Ipswich Town 1.15, Newcastle United 1.97, from the engine's own ratings.",
       "Simulated chance: 58.1%.",
-      "Listed by DraftKings at -135."
+      "Listed by DraftKings at -160."
      ],
      "kind": "match",
      "match": "Ipswich Town v Newcastle United",
@@ -7664,14 +7702,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.7874,
-     "price": -550.0,
+     "price": -475.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Villarreal 1.86, Rayo Vallecano 1.06, from the engine's own ratings.",
       "Simulated chance: 78.7%.",
-      "Listed by DraftKings at -550."
+      "Listed by DraftKings at -475."
      ],
      "kind": "match",
      "match": "Villarreal v Rayo Vallecano",
@@ -7683,14 +7721,14 @@
      "side": "under",
      "line": 3.5,
      "p": 0.6574,
-     "price": -165.0,
+     "price": -135.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Villarreal 1.86, Rayo Vallecano 1.06, from the engine's own ratings.",
       "Simulated chance: 65.7%.",
-      "Listed by DraftKings at -165."
+      "Listed by DraftKings at -135."
      ],
      "kind": "match",
      "match": "Villarreal v Rayo Vallecano",
@@ -7702,14 +7740,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8572,
-     "price": -650.0,
+     "price": -700.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
       "Simulated chance: 85.7%.",
-      "Listed by DraftKings at -650."
+      "Listed by DraftKings at -700."
      ],
      "kind": "match",
      "match": "Real Betis v Racing Santander",
@@ -7768,8 +7806,8 @@
    "shape": "Hybrid: a match market with a player leg",
    "title": "Slip 4: Hybrid: a match market with a player leg",
    "book": "draftkings",
-   "chance": 0.20377457829704598,
-   "price_decimal": 2.639,
+   "chance": 0.2131399361659259,
+   "price_decimal": 2.613,
    "legs": [
     {
      "label": "Draw or Barcelona",
@@ -7777,35 +7815,35 @@
      "side": "X2",
      "line": 0.0,
      "p": 0.9235,
-     "price": -5000.0,
+     "price": -3000.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
       "Simulated chance: 92.4%.",
-      "Listed by DraftKings at -5000."
+      "Listed by DraftKings at -3000."
      ],
      "kind": "match",
      "match": "M\u00e1laga v Barcelona",
      "lineup_confirmed": false
     },
     {
-     "label": "Raphinha 1+ shots on target",
-     "market": "sot",
-     "rung": 1,
-     "p": 0.7283,
-     "price": -900.0,
+     "label": "Raphinha 2+ shots",
+     "market": "shots",
+     "rung": 2,
+     "p": 0.7684,
+     "price": -2500.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "mark": "neutral",
      "why": "floor rung",
      "breakdown": [
       "Matchup neutral: Barcelona are expected 18.3 shots away against M\u00e1laga, 1% above their usual 18.0.",
-      "His share while on the pitch: 20% of the team's shots, so 1.59 shots on target over a full match.",
+      "His share while on the pitch: 20% of the team's shots, so 3.59 shots over a full match.",
       "Expected on the pitch for 77 minutes (chance to start 83%; void if he does not).",
-      "Simulated chance of 1+: 72.8%. Rung: floor rung.",
-      "Listed by DraftKings at -900."
+      "Simulated chance of 2+: 76.8%. Rung: floor rung.",
+      "Listed by DraftKings at -2500."
      ],
      "player": "Raphinha",
      "team_name": "Barcelona",
@@ -7821,14 +7859,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.8505,
-     "price": -600.0,
+     "price": -475.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
       "Simulated chance: 85.0%.",
-      "Listed by DraftKings at -600."
+      "Listed by DraftKings at -475."
      ],
      "kind": "match",
      "match": "Borussia Dortmund v FC Augsburg",
@@ -7865,14 +7903,14 @@
      "side": "1X",
      "line": 0.0,
      "p": 0.7939,
-     "price": -350.0,
+     "price": -340.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Liverpool 1.90, Leeds United 1.10, from the engine's own ratings.",
       "Simulated chance: 79.4%.",
-      "Listed by DraftKings at -350."
+      "Listed by DraftKings at -340."
      ],
      "kind": "match",
      "match": "Liverpool v Leeds United",
@@ -7957,7 +7995,7 @@
    "per_match": [
     {
      "match": "M\u00e1laga v Barcelona",
-     "chance": 0.6838
+     "chance": 0.7153
     },
     {
      "match": "Borussia Dortmund v FC Augsburg",
@@ -7981,47 +8019,47 @@
    "shape": "Each match's surest lock",
    "title": "Algo Locks parlay",
    "book": "draftkings",
-   "chance": 0.058216095714712264,
-   "price_decimal": 19.247,
+   "chance": 0.06895616980002238,
+   "price_decimal": 23.433,
    "legs": [
+    {
+     "label": "Como under 2.5 goals",
+     "market": "team_goals",
+     "side": "home_under",
+     "line": 2.5,
+     "p": 0.8353,
+     "price": -269.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "why": "the simulation's chance for this listed line",
+     "breakdown": [
+      "Como expected 1.41 goals against Bologna, from the engine's own ratings.",
+      "Simulated chance: 83.5%.",
+      "Listed by DraftKings at -269."
+     ],
+     "team_name": null,
+     "kind": "match",
+     "match": "Como v Bologna",
+     "lineup_confirmed": false
+    },
     {
      "label": "Eintracht Frankfurt under 2.5 goals",
      "market": "team_goals",
      "side": "away_under",
      "line": 2.5,
      "p": 0.7719,
-     "price": -293.0,
+     "price": -259.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Eintracht Frankfurt expected 1.64 goals against Borussia M\u00f6nchengladbach, from the engine's own ratings.",
       "Simulated chance: 77.2%.",
-      "Listed by DraftKings at -293."
+      "Listed by DraftKings at -259."
      ],
      "team_name": null,
      "kind": "match",
      "match": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
-     "lineup_confirmed": false
-    },
-    {
-     "label": "Cagliari over 0.5 goals",
-     "market": "team_goals",
-     "side": "home_over",
-     "line": 0.5,
-     "p": 0.7496,
-     "price": -294.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "why": "the simulation's chance for this listed line",
-     "breakdown": [
-      "Cagliari expected 1.44 goals against Venezia, from the engine's own ratings.",
-      "Simulated chance: 75.0%.",
-      "Listed by DraftKings at -294."
-     ],
-     "team_name": null,
-     "kind": "match",
-     "match": "Cagliari v Venezia",
      "lineup_confirmed": false
     },
     {
@@ -8049,17 +8087,76 @@
      "side": "12",
      "line": 0.0,
      "p": 0.7349,
-     "price": -300.0,
+     "price": -295.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "Expected goals: Le Havre AC 1.53, Le Mans 1.62, from the engine's own ratings.",
       "Simulated chance: 73.5%.",
-      "Listed by DraftKings at -300."
+      "Listed by DraftKings at -295."
      ],
      "kind": "match",
      "match": "Le Havre AC v Le Mans",
+     "lineup_confirmed": false
+    },
+    {
+     "label": "Paris FC under 1.5 goals",
+     "market": "team_goals",
+     "side": "away_under",
+     "line": 1.5,
+     "p": 0.7315,
+     "price": -271.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "why": "the simulation's chance for this listed line",
+     "breakdown": [
+      "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
+      "Simulated chance: 73.1%.",
+      "Listed by DraftKings at -271."
+     ],
+     "team_name": null,
+     "kind": "match",
+     "match": "Paris Saint-Germain v Paris FC",
+     "lineup_confirmed": false
+    },
+    {
+     "label": "Cagliari or draw",
+     "market": "double_chance",
+     "side": "1X",
+     "line": 0.0,
+     "p": 0.7247,
+     "price": -190.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "why": "the simulation's chance for this listed line",
+     "breakdown": [
+      "Expected goals: Cagliari 1.44, Venezia 1.08, from the engine's own ratings.",
+      "Simulated chance: 72.5%.",
+      "Listed by DraftKings at -190."
+     ],
+     "kind": "match",
+     "match": "Cagliari v Venezia",
+     "lineup_confirmed": false
+    },
+    {
+     "label": "Troyes under 1.5 goals",
+     "market": "team_goals",
+     "side": "away_under",
+     "line": 1.5,
+     "p": 0.7184,
+     "price": -284.0,
+     "book": "draftkings",
+     "book_name": "DraftKings",
+     "why": "the simulation's chance for this listed line",
+     "breakdown": [
+      "Troyes expected 1.05 goals against Brest, from the engine's own ratings.",
+      "Simulated chance: 71.8%.",
+      "Listed by DraftKings at -284."
+     ],
+     "team_name": null,
+     "kind": "match",
+     "match": "Brest v Troyes",
      "lineup_confirmed": false
     },
     {
@@ -8068,37 +8165,18 @@
      "side": "away_under",
      "line": 1.5,
      "p": 0.7172,
-     "price": -215.0,
+     "price": -196.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "FC Augsburg expected 1.07 goals against Borussia Dortmund, from the engine's own ratings.",
       "Simulated chance: 71.7%.",
-      "Listed by DraftKings at -215."
+      "Listed by DraftKings at -196."
      ],
      "team_name": null,
      "kind": "match",
      "match": "Borussia Dortmund v FC Augsburg",
-     "lineup_confirmed": false
-    },
-    {
-     "label": "Levante or Alav\u00e9s",
-     "market": "double_chance",
-     "side": "12",
-     "line": 0.0,
-     "p": 0.7147,
-     "price": -300.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "why": "the simulation's chance for this listed line",
-     "breakdown": [
-      "Expected goals: Levante 1.42, Alav\u00e9s 1.27, from the engine's own ratings.",
-      "Simulated chance: 71.5%.",
-      "Listed by DraftKings at -300."
-     ],
-     "kind": "match",
-     "match": "Levante v Alav\u00e9s",
      "lineup_confirmed": false
     },
     {
@@ -8107,74 +8185,34 @@
      "side": "away_under",
      "line": 2.5,
      "p": 0.7143,
-     "price": -225.0,
+     "price": -207.0,
      "book": "draftkings",
      "book_name": "DraftKings",
      "why": "the simulation's chance for this listed line",
      "breakdown": [
       "RB Leipzig expected 1.86 goals against FC Cologne, from the engine's own ratings.",
       "Simulated chance: 71.4%.",
-      "Listed by DraftKings at -225."
+      "Listed by DraftKings at -207."
      ],
      "team_name": null,
      "kind": "match",
      "match": "FC Cologne v RB Leipzig",
      "lineup_confirmed": false
-    },
-    {
-     "label": "Villarreal under 2.5 goals",
-     "market": "team_goals",
-     "side": "home_under",
-     "line": 2.5,
-     "p": 0.7135,
-     "price": -225.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "why": "the simulation's chance for this listed line",
-     "breakdown": [
-      "Villarreal expected 1.86 goals against Rayo Vallecano, from the engine's own ratings.",
-      "Simulated chance: 71.3%.",
-      "Listed by DraftKings at -225."
-     ],
-     "team_name": null,
-     "kind": "match",
-     "match": "Villarreal v Rayo Vallecano",
-     "lineup_confirmed": false
-    },
-    {
-     "label": "1. FC Union Berlin under 1.5 goals",
-     "market": "team_goals",
-     "side": "away_under",
-     "line": 1.5,
-     "p": 0.7026,
-     "price": -282.0,
-     "book": "draftkings",
-     "book_name": "DraftKings",
-     "why": "the simulation's chance for this listed line",
-     "breakdown": [
-      "1. FC Union Berlin expected 1.09 goals against VfB Stuttgart, from the engine's own ratings.",
-      "Simulated chance: 70.3%.",
-      "Listed by DraftKings at -282."
-     ],
-     "team_name": null,
-     "kind": "match",
-     "match": "VfB Stuttgart v 1. FC Union Berlin",
-     "lineup_confirmed": false
     }
    ],
    "matches": [
+    "Como v Bologna",
     "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
-    "Cagliari v Venezia",
     "SC Paderborn 07 v SV Elversberg",
     "Le Havre AC v Le Mans",
+    "Paris Saint-Germain v Paris FC",
+    "Cagliari v Venezia",
+    "Brest v Troyes",
     "Borussia Dortmund v FC Augsburg",
-    "Levante v Alav\u00e9s",
-    "FC Cologne v RB Leipzig",
-    "Villarreal v Rayo Vallecano",
-    "VfB Stuttgart v 1. FC Union Berlin"
+    "FC Cologne v RB Leipzig"
    ],
    "relaxed": false,
-   "how_chosen": "Made on the owner's request: the day's Algo Locks joined, one a match. Each match gives its surest lock at DraftKings. One leg a match, so the chance is the legs' chances multiplied and the listed prices multiplied are the parlay's price. The price only keeps very short legs off: it chooses no leg. Left off to clear the 5% bar, least likely first: Liverpool v Leeds United. Team goals is untested in La Liga: its calls there did not pass the engine's backtest check."
+   "how_chosen": "Made on the owner's request: the day's Algo Locks joined, one a match. Each match gives its surest lock at DraftKings. One leg a match, so the chance is the legs' chances multiplied and the listed prices multiplied are the parlay's price. The price only keeps very short legs off: it chooses no leg. Left off to clear the 5% bar, least likely first: Villarreal v Rayo Vallecano, Lecce v Sassuolo, VfB Stuttgart v 1. FC Union Berlin, Liverpool v Leeds United."
   }
  ],
  "request_notes": [],
@@ -8197,62 +8235,62 @@
       "title": "Same-game slips across 2 matches",
       "legs": [
        {
-        "label": "Real Betis or draw",
+        "label": "Borussia Dortmund or draw",
         "market": "double_chance",
         "side": "1X",
         "line": 0.0,
-        "p": 0.8572,
-        "price": -650.0,
+        "p": 0.8505,
+        "price": -475.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
-         "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
-         "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -650."
+         "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
+         "Simulated chance: 85.0%.",
+         "Listed by DraftKings at -475."
         ],
         "kind": "match",
-        "match": "Real Betis v Racing Santander",
+        "match": "Borussia Dortmund v FC Augsburg",
         "lineup_confirmed": false
        },
        {
-        "label": "Racing Santander under 3.5 goals",
+        "label": "FC Augsburg under 3.5 goals",
         "market": "team_goals",
         "side": "away_under",
         "line": 3.5,
-        "p": 0.956,
+        "p": 0.9768,
         "price": -10000.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
-         "Racing Santander expected 1.28 goals against Real Betis, from the engine's own ratings.",
-         "Simulated chance: 95.6%.",
+         "FC Augsburg expected 1.07 goals against Borussia Dortmund, from the engine's own ratings.",
+         "Simulated chance: 97.7%.",
          "Listed by DraftKings at -10000."
         ],
         "team_name": null,
         "kind": "match",
-        "match": "Real Betis v Racing Santander",
+        "match": "Borussia Dortmund v FC Augsburg",
         "lineup_confirmed": false
        },
        {
-        "label": "Real Betis over 0.5 goals",
+        "label": "Borussia Dortmund over 0.5 goals",
         "market": "team_goals",
         "side": "home_over",
         "line": 0.5,
-        "p": 0.9271,
-        "price": -4000.0,
+        "p": 0.8889,
+        "price": -1820.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
-         "Real Betis expected 2.71 goals against Racing Santander, from the engine's own ratings.",
-         "Simulated chance: 92.7%.",
-         "Listed by DraftKings at -4000."
+         "Borussia Dortmund expected 2.27 goals against FC Augsburg, from the engine's own ratings.",
+         "Simulated chance: 88.9%.",
+         "Listed by DraftKings at -1820."
         ],
         "team_name": null,
         "kind": "match",
-        "match": "Real Betis v Racing Santander",
+        "match": "Borussia Dortmund v FC Augsburg",
         "lineup_confirmed": false
        },
        {
@@ -8261,14 +8299,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8571,
-        "price": -750.0,
+        "price": -700.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
          "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -750."
+         "Listed by DraftKings at -700."
         ],
         "kind": "match",
         "match": "Paris Saint-Germain v Paris FC",
@@ -8280,14 +8318,14 @@
         "side": "away_under",
         "line": 2.5,
         "p": 0.916,
-        "price": -1720.0,
+        "price": -1400.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
          "Simulated chance: 91.6%.",
-         "Listed by DraftKings at -1720."
+         "Listed by DraftKings at -1400."
         ],
         "team_name": null,
         "kind": "match",
@@ -8295,19 +8333,19 @@
         "lineup_confirmed": false
        },
        {
-        "label": "Paris Saint-Germain under 5.5 goals",
+        "label": "Paris Saint-Germain over 0.5 goals",
         "market": "team_goals",
-        "side": "home_under",
-        "line": 5.5,
-        "p": 0.9697,
-        "price": -10000.0,
+        "side": "home_over",
+        "line": 0.5,
+        "p": 0.8887,
+        "price": -1600.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Paris Saint-Germain expected 2.25 goals against Paris FC, from the engine's own ratings.",
-         "Simulated chance: 97.0%.",
-         "Listed by DraftKings at -10000."
+         "Simulated chance: 88.9%.",
+         "Listed by DraftKings at -1600."
         ],
         "team_name": null,
         "kind": "match",
@@ -8315,15 +8353,15 @@
         "lineup_confirmed": false
        }
       ],
-      "chance": 0.6497116475,
+      "chance": 0.616760755,
       "size": 6,
       "book": "draftkings",
-      "price_decimal": 1.447,
+      "price_decimal": 1.678,
       "games": [
-       "Real Betis v Racing Santander",
+       "Borussia Dortmund v FC Augsburg",
        "Paris Saint-Germain v Paris FC"
       ],
-      "how_chosen": "Made on the owner's request: the 2 matches whose same-game slips (asked for) rate highest at DraftKings, joined. Each match's legs are counted together from its simulations; the matches' chances multiply. Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
+      "how_chosen": "Made on the owner's request: the 2 matches whose same-game slips (asked for) rate highest at DraftKings, joined. Each match's legs are counted together from its simulations; the matches' chances multiply.",
       "relaxed": false
      },
      {
@@ -8331,156 +8369,38 @@
       "title": "Same-game slips across 3 matches",
       "legs": [
        {
-        "label": "Real Betis or draw",
-        "market": "double_chance",
-        "side": "1X",
-        "line": 0.0,
-        "p": 0.8572,
-        "price": -650.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
-         "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -650."
-        ],
-        "kind": "match",
-        "match": "Real Betis v Racing Santander",
-        "lineup_confirmed": false
-       },
-       {
-        "label": "Racing Santander under 3.5 goals",
-        "market": "team_goals",
-        "side": "away_under",
-        "line": 3.5,
-        "p": 0.956,
-        "price": -10000.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Racing Santander expected 1.28 goals against Real Betis, from the engine's own ratings.",
-         "Simulated chance: 95.6%.",
-         "Listed by DraftKings at -10000."
-        ],
-        "team_name": null,
-        "kind": "match",
-        "match": "Real Betis v Racing Santander",
-        "lineup_confirmed": false
-       },
-       {
-        "label": "Real Betis over 0.5 goals",
-        "market": "team_goals",
-        "side": "home_over",
-        "line": 0.5,
-        "p": 0.9271,
-        "price": -4000.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Real Betis expected 2.71 goals against Racing Santander, from the engine's own ratings.",
-         "Simulated chance: 92.7%.",
-         "Listed by DraftKings at -4000."
-        ],
-        "team_name": null,
-        "kind": "match",
-        "match": "Real Betis v Racing Santander",
-        "lineup_confirmed": false
-       },
-       {
-        "label": "Paris Saint-Germain or draw",
-        "market": "double_chance",
-        "side": "1X",
-        "line": 0.0,
-        "p": 0.8571,
-        "price": -750.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
-         "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -750."
-        ],
-        "kind": "match",
-        "match": "Paris Saint-Germain v Paris FC",
-        "lineup_confirmed": false
-       },
-       {
-        "label": "Paris FC under 2.5 goals",
-        "market": "team_goals",
-        "side": "away_under",
-        "line": 2.5,
-        "p": 0.916,
-        "price": -1720.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
-         "Simulated chance: 91.6%.",
-         "Listed by DraftKings at -1720."
-        ],
-        "team_name": null,
-        "kind": "match",
-        "match": "Paris Saint-Germain v Paris FC",
-        "lineup_confirmed": false
-       },
-       {
-        "label": "Paris Saint-Germain under 5.5 goals",
-        "market": "team_goals",
-        "side": "home_under",
-        "line": 5.5,
-        "p": 0.9697,
-        "price": -10000.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Paris Saint-Germain expected 2.25 goals against Paris FC, from the engine's own ratings.",
-         "Simulated chance: 97.0%.",
-         "Listed by DraftKings at -10000."
-        ],
-        "team_name": null,
-        "kind": "match",
-        "match": "Paris Saint-Germain v Paris FC",
-        "lineup_confirmed": false
-       },
-       {
         "label": "Borussia Dortmund or draw",
         "market": "double_chance",
         "side": "1X",
         "line": 0.0,
         "p": 0.8505,
-        "price": -600.0,
+        "price": -475.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
          "Simulated chance: 85.0%.",
-         "Listed by DraftKings at -600."
+         "Listed by DraftKings at -475."
         ],
         "kind": "match",
         "match": "Borussia Dortmund v FC Augsburg",
         "lineup_confirmed": false
        },
        {
-        "label": "FC Augsburg under 2.5 goals",
+        "label": "FC Augsburg under 3.5 goals",
         "market": "team_goals",
         "side": "away_under",
-        "line": 2.5,
-        "p": 0.9103,
-        "price": -1000.0,
+        "line": 3.5,
+        "p": 0.9768,
+        "price": -10000.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "FC Augsburg expected 1.07 goals against Borussia Dortmund, from the engine's own ratings.",
-         "Simulated chance: 91.0%.",
-         "Listed by DraftKings at -1000."
+         "Simulated chance: 97.7%.",
+         "Listed by DraftKings at -10000."
         ],
         "team_name": null,
         "kind": "match",
@@ -8493,94 +8413,18 @@
         "side": "home_over",
         "line": 0.5,
         "p": 0.8889,
-        "price": -2500.0,
+        "price": -1820.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Borussia Dortmund expected 2.27 goals against FC Augsburg, from the engine's own ratings.",
          "Simulated chance: 88.9%.",
-         "Listed by DraftKings at -2500."
+         "Listed by DraftKings at -1820."
         ],
         "team_name": null,
         "kind": "match",
         "match": "Borussia Dortmund v FC Augsburg",
-        "lineup_confirmed": false
-       }
-      ],
-      "chance": 0.49774409314975,
-      "size": 9,
-      "book": "draftkings",
-      "price_decimal": 1.931,
-      "games": [
-       "Real Betis v Racing Santander",
-       "Paris Saint-Germain v Paris FC",
-       "Borussia Dortmund v FC Augsburg"
-      ],
-      "how_chosen": "Made on the owner's request: the 3 matches whose same-game slips (asked for) rate highest at DraftKings, joined. Each match's legs are counted together from its simulations; the matches' chances multiply. Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
-      "relaxed": false
-     },
-     {
-      "kind": "req_x4",
-      "title": "Same-game slips across 4 matches",
-      "legs": [
-       {
-        "label": "Real Betis or draw",
-        "market": "double_chance",
-        "side": "1X",
-        "line": 0.0,
-        "p": 0.8572,
-        "price": -650.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
-         "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -650."
-        ],
-        "kind": "match",
-        "match": "Real Betis v Racing Santander",
-        "lineup_confirmed": false
-       },
-       {
-        "label": "Racing Santander under 3.5 goals",
-        "market": "team_goals",
-        "side": "away_under",
-        "line": 3.5,
-        "p": 0.956,
-        "price": -10000.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Racing Santander expected 1.28 goals against Real Betis, from the engine's own ratings.",
-         "Simulated chance: 95.6%.",
-         "Listed by DraftKings at -10000."
-        ],
-        "team_name": null,
-        "kind": "match",
-        "match": "Real Betis v Racing Santander",
-        "lineup_confirmed": false
-       },
-       {
-        "label": "Real Betis over 0.5 goals",
-        "market": "team_goals",
-        "side": "home_over",
-        "line": 0.5,
-        "p": 0.9271,
-        "price": -4000.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Real Betis expected 2.71 goals against Racing Santander, from the engine's own ratings.",
-         "Simulated chance: 92.7%.",
-         "Listed by DraftKings at -4000."
-        ],
-        "team_name": null,
-        "kind": "match",
-        "match": "Real Betis v Racing Santander",
         "lineup_confirmed": false
        },
        {
@@ -8589,14 +8433,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8571,
-        "price": -750.0,
+        "price": -700.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
          "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -750."
+         "Listed by DraftKings at -700."
         ],
         "kind": "match",
         "match": "Paris Saint-Germain v Paris FC",
@@ -8608,14 +8452,14 @@
         "side": "away_under",
         "line": 2.5,
         "p": 0.916,
-        "price": -1720.0,
+        "price": -1400.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
          "Simulated chance: 91.6%.",
-         "Listed by DraftKings at -1720."
+         "Listed by DraftKings at -1400."
         ],
         "team_name": null,
         "kind": "match",
@@ -8623,82 +8467,23 @@
         "lineup_confirmed": false
        },
        {
-        "label": "Paris Saint-Germain under 5.5 goals",
+        "label": "Paris Saint-Germain over 0.5 goals",
         "market": "team_goals",
-        "side": "home_under",
-        "line": 5.5,
-        "p": 0.9697,
-        "price": -10000.0,
+        "side": "home_over",
+        "line": 0.5,
+        "p": 0.8887,
+        "price": -1600.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Paris Saint-Germain expected 2.25 goals against Paris FC, from the engine's own ratings.",
-         "Simulated chance: 97.0%.",
-         "Listed by DraftKings at -10000."
+         "Simulated chance: 88.9%.",
+         "Listed by DraftKings at -1600."
         ],
         "team_name": null,
         "kind": "match",
         "match": "Paris Saint-Germain v Paris FC",
-        "lineup_confirmed": false
-       },
-       {
-        "label": "Borussia Dortmund or draw",
-        "market": "double_chance",
-        "side": "1X",
-        "line": 0.0,
-        "p": 0.8505,
-        "price": -600.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
-         "Simulated chance: 85.0%.",
-         "Listed by DraftKings at -600."
-        ],
-        "kind": "match",
-        "match": "Borussia Dortmund v FC Augsburg",
-        "lineup_confirmed": false
-       },
-       {
-        "label": "FC Augsburg under 2.5 goals",
-        "market": "team_goals",
-        "side": "away_under",
-        "line": 2.5,
-        "p": 0.9103,
-        "price": -1000.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "FC Augsburg expected 1.07 goals against Borussia Dortmund, from the engine's own ratings.",
-         "Simulated chance: 91.0%.",
-         "Listed by DraftKings at -1000."
-        ],
-        "team_name": null,
-        "kind": "match",
-        "match": "Borussia Dortmund v FC Augsburg",
-        "lineup_confirmed": false
-       },
-       {
-        "label": "Borussia Dortmund over 0.5 goals",
-        "market": "team_goals",
-        "side": "home_over",
-        "line": 0.5,
-        "p": 0.8889,
-        "price": -2500.0,
-        "book": "draftkings",
-        "book_name": "DraftKings",
-        "why": "the simulation's chance for this listed line",
-        "breakdown": [
-         "Borussia Dortmund expected 2.27 goals against FC Augsburg, from the engine's own ratings.",
-         "Simulated chance: 88.9%.",
-         "Listed by DraftKings at -2500."
-        ],
-        "team_name": null,
-        "kind": "match",
-        "match": "Borussia Dortmund v FC Augsburg",
         "lineup_confirmed": false
        },
        {
@@ -8707,14 +8492,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8388,
-        "price": -900.0,
+        "price": -750.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: VfB Stuttgart 2.22, 1. FC Union Berlin 1.09, from the engine's own ratings.",
          "Simulated chance: 83.9%.",
-         "Listed by DraftKings at -900."
+         "Listed by DraftKings at -750."
         ],
         "kind": "match",
         "match": "VfB Stuttgart v 1. FC Union Berlin",
@@ -8726,14 +8511,14 @@
         "side": "away_under",
         "line": 2.5,
         "p": 0.9033,
-        "price": -1560.0,
+        "price": -1320.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "1. FC Union Berlin expected 1.09 goals against VfB Stuttgart, from the engine's own ratings.",
          "Simulated chance: 90.3%.",
-         "Listed by DraftKings at -1560."
+         "Listed by DraftKings at -1320."
         ],
         "team_name": null,
         "kind": "match",
@@ -8741,19 +8526,19 @@
         "lineup_confirmed": false
        },
        {
-        "label": "VfB Stuttgart over 0.5 goals",
+        "label": "VfB Stuttgart under 5.5 goals",
         "market": "team_goals",
-        "side": "home_over",
-        "line": 0.5,
-        "p": 0.8882,
-        "price": -3000.0,
+        "side": "home_under",
+        "line": 5.5,
+        "p": 0.9696,
+        "price": -10000.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "VfB Stuttgart expected 2.22 goals against 1. FC Union Berlin, from the engine's own ratings.",
-         "Simulated chance: 88.8%.",
-         "Listed by DraftKings at -3000."
+         "Simulated chance: 97.0%.",
+         "Listed by DraftKings at -10000."
         ],
         "team_name": null,
         "kind": "match",
@@ -8761,15 +8546,268 @@
         "lineup_confirmed": false
        }
       ],
-      "chance": 0.3752990462349115,
+      "chance": 0.47660187342625004,
+      "size": 9,
+      "book": "draftkings",
+      "price_decimal": 2.066,
+      "games": [
+       "Borussia Dortmund v FC Augsburg",
+       "Paris Saint-Germain v Paris FC",
+       "VfB Stuttgart v 1. FC Union Berlin"
+      ],
+      "how_chosen": "Made on the owner's request: the 3 matches whose same-game slips (asked for) rate highest at DraftKings, joined. Each match's legs are counted together from its simulations; the matches' chances multiply.",
+      "relaxed": false
+     },
+     {
+      "kind": "req_x4",
+      "title": "Same-game slips across 4 matches",
+      "legs": [
+       {
+        "label": "Borussia Dortmund or draw",
+        "market": "double_chance",
+        "side": "1X",
+        "line": 0.0,
+        "p": 0.8505,
+        "price": -475.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
+         "Simulated chance: 85.0%.",
+         "Listed by DraftKings at -475."
+        ],
+        "kind": "match",
+        "match": "Borussia Dortmund v FC Augsburg",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "FC Augsburg under 3.5 goals",
+        "market": "team_goals",
+        "side": "away_under",
+        "line": 3.5,
+        "p": 0.9768,
+        "price": -10000.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "FC Augsburg expected 1.07 goals against Borussia Dortmund, from the engine's own ratings.",
+         "Simulated chance: 97.7%.",
+         "Listed by DraftKings at -10000."
+        ],
+        "team_name": null,
+        "kind": "match",
+        "match": "Borussia Dortmund v FC Augsburg",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "Borussia Dortmund over 0.5 goals",
+        "market": "team_goals",
+        "side": "home_over",
+        "line": 0.5,
+        "p": 0.8889,
+        "price": -1820.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "Borussia Dortmund expected 2.27 goals against FC Augsburg, from the engine's own ratings.",
+         "Simulated chance: 88.9%.",
+         "Listed by DraftKings at -1820."
+        ],
+        "team_name": null,
+        "kind": "match",
+        "match": "Borussia Dortmund v FC Augsburg",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "Paris Saint-Germain or draw",
+        "market": "double_chance",
+        "side": "1X",
+        "line": 0.0,
+        "p": 0.8571,
+        "price": -700.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
+         "Simulated chance: 85.7%.",
+         "Listed by DraftKings at -700."
+        ],
+        "kind": "match",
+        "match": "Paris Saint-Germain v Paris FC",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "Paris FC under 2.5 goals",
+        "market": "team_goals",
+        "side": "away_under",
+        "line": 2.5,
+        "p": 0.916,
+        "price": -1400.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
+         "Simulated chance: 91.6%.",
+         "Listed by DraftKings at -1400."
+        ],
+        "team_name": null,
+        "kind": "match",
+        "match": "Paris Saint-Germain v Paris FC",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "Paris Saint-Germain over 0.5 goals",
+        "market": "team_goals",
+        "side": "home_over",
+        "line": 0.5,
+        "p": 0.8887,
+        "price": -1600.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "Paris Saint-Germain expected 2.25 goals against Paris FC, from the engine's own ratings.",
+         "Simulated chance: 88.9%.",
+         "Listed by DraftKings at -1600."
+        ],
+        "team_name": null,
+        "kind": "match",
+        "match": "Paris Saint-Germain v Paris FC",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "VfB Stuttgart or draw",
+        "market": "double_chance",
+        "side": "1X",
+        "line": 0.0,
+        "p": 0.8388,
+        "price": -750.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "Expected goals: VfB Stuttgart 2.22, 1. FC Union Berlin 1.09, from the engine's own ratings.",
+         "Simulated chance: 83.9%.",
+         "Listed by DraftKings at -750."
+        ],
+        "kind": "match",
+        "match": "VfB Stuttgart v 1. FC Union Berlin",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "1. FC Union Berlin under 2.5 goals",
+        "market": "team_goals",
+        "side": "away_under",
+        "line": 2.5,
+        "p": 0.9033,
+        "price": -1320.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "1. FC Union Berlin expected 1.09 goals against VfB Stuttgart, from the engine's own ratings.",
+         "Simulated chance: 90.3%.",
+         "Listed by DraftKings at -1320."
+        ],
+        "team_name": null,
+        "kind": "match",
+        "match": "VfB Stuttgart v 1. FC Union Berlin",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "VfB Stuttgart under 5.5 goals",
+        "market": "team_goals",
+        "side": "home_under",
+        "line": 5.5,
+        "p": 0.9696,
+        "price": -10000.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "VfB Stuttgart expected 2.22 goals against 1. FC Union Berlin, from the engine's own ratings.",
+         "Simulated chance: 97.0%.",
+         "Listed by DraftKings at -10000."
+        ],
+        "team_name": null,
+        "kind": "match",
+        "match": "VfB Stuttgart v 1. FC Union Berlin",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "Real Betis or draw",
+        "market": "double_chance",
+        "side": "1X",
+        "line": 0.0,
+        "p": 0.8572,
+        "price": -700.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
+         "Simulated chance: 85.7%.",
+         "Listed by DraftKings at -700."
+        ],
+        "kind": "match",
+        "match": "Real Betis v Racing Santander",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "Racing Santander under 2.5 goals",
+        "market": "team_goals",
+        "side": "away_under",
+        "line": 2.5,
+        "p": 0.8602,
+        "price": -920.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "Racing Santander expected 1.28 goals against Real Betis, from the engine's own ratings.",
+         "Simulated chance: 86.0%.",
+         "Listed by DraftKings at -920."
+        ],
+        "team_name": null,
+        "kind": "match",
+        "match": "Real Betis v Racing Santander",
+        "lineup_confirmed": false
+       },
+       {
+        "label": "Real Betis over 0.5 goals",
+        "market": "team_goals",
+        "side": "home_over",
+        "line": 0.5,
+        "p": 0.9271,
+        "price": -4400.0,
+        "book": "draftkings",
+        "book_name": "DraftKings",
+        "why": "the simulation's chance for this listed line",
+        "breakdown": [
+         "Real Betis expected 2.71 goals against Racing Santander, from the engine's own ratings.",
+         "Simulated chance: 92.7%.",
+         "Listed by DraftKings at -4400."
+        ],
+        "team_name": null,
+        "kind": "match",
+        "match": "Real Betis v Racing Santander",
+        "lineup_confirmed": false
+       }
+      ],
+      "chance": 0.36209827333559347,
       "size": 12,
       "book": "draftkings",
-      "price_decimal": 2.359,
+      "price_decimal": 2.678,
       "games": [
-       "Real Betis v Racing Santander",
-       "Paris Saint-Germain v Paris FC",
        "Borussia Dortmund v FC Augsburg",
-       "VfB Stuttgart v 1. FC Union Berlin"
+       "Paris Saint-Germain v Paris FC",
+       "VfB Stuttgart v 1. FC Union Berlin",
+       "Real Betis v Racing Santander"
       ],
       "how_chosen": "Made on the owner's request: the 4 matches whose same-game slips (asked for) rate highest at DraftKings, joined. Each match's legs are counted together from its simulations; the matches' chances multiply. Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
       "relaxed": false
@@ -8792,14 +8830,14 @@
         "side": "away",
         "line": 0.0,
         "p": 0.7747,
-        "price": -900.0,
+        "price": -650.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
          "Simulated chance: 77.5%.",
-         "Listed by DraftKings at -900.",
+         "Listed by DraftKings at -650.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -8812,14 +8850,14 @@
         "side": "home",
         "line": 0.0,
         "p": 0.6834,
-        "price": -205.0,
+        "price": -215.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
          "Simulated chance: 68.3%.",
-         "Listed by DraftKings at -205.",
+         "Listed by DraftKings at -215.",
          "Clears the 60% result bar."
         ],
         "kind": "match",
@@ -8830,7 +8868,7 @@
       "chance": 0.529391245,
       "size": 2,
       "book": "draftkings",
-      "price_decimal": 1.653,
+      "price_decimal": 1.691,
       "games": [
        "M\u00e1laga v Barcelona",
        "Real Betis v Racing Santander"
@@ -8848,14 +8886,14 @@
         "side": "away",
         "line": 0.0,
         "p": 0.7747,
-        "price": -900.0,
+        "price": -650.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
          "Simulated chance: 77.5%.",
-         "Listed by DraftKings at -900.",
+         "Listed by DraftKings at -650.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -8868,14 +8906,14 @@
         "side": "home",
         "line": 0.0,
         "p": 0.6834,
-        "price": -205.0,
+        "price": -215.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
          "Simulated chance: 68.3%.",
-         "Listed by DraftKings at -205.",
+         "Listed by DraftKings at -215.",
          "Clears the 60% result bar."
         ],
         "kind": "match",
@@ -8888,14 +8926,14 @@
         "side": "home",
         "line": 0.0,
         "p": 0.647,
-        "price": -220.0,
+        "price": -200.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
          "Simulated chance: 64.7%.",
-         "Listed by DraftKings at -220.",
+         "Listed by DraftKings at -200.",
          "Clears the 60% result bar."
         ],
         "kind": "match",
@@ -8906,7 +8944,7 @@
       "chance": 0.34248966595275004,
       "size": 3,
       "book": "draftkings",
-      "price_decimal": 2.405,
+      "price_decimal": 2.536,
       "games": [
        "M\u00e1laga v Barcelona",
        "Real Betis v Racing Santander",
@@ -8925,14 +8963,14 @@
         "side": "away",
         "line": 0.0,
         "p": 0.7747,
-        "price": -900.0,
+        "price": -650.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
          "Simulated chance: 77.5%.",
-         "Listed by DraftKings at -900.",
+         "Listed by DraftKings at -650.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -8945,14 +8983,14 @@
         "side": "home",
         "line": 0.0,
         "p": 0.6834,
-        "price": -205.0,
+        "price": -215.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
          "Simulated chance: 68.3%.",
-         "Listed by DraftKings at -205.",
+         "Listed by DraftKings at -215.",
          "Clears the 60% result bar."
         ],
         "kind": "match",
@@ -8965,14 +9003,14 @@
         "side": "home",
         "line": 0.0,
         "p": 0.647,
-        "price": -220.0,
+        "price": -200.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
          "Simulated chance: 64.7%.",
-         "Listed by DraftKings at -220.",
+         "Listed by DraftKings at -200.",
          "Clears the 60% result bar."
         ],
         "kind": "match",
@@ -8985,14 +9023,14 @@
         "side": "home",
         "line": 0.0,
         "p": 0.6397,
-        "price": -195.0,
+        "price": -170.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
          "Simulated chance: 64.0%.",
-         "Listed by DraftKings at -195.",
+         "Listed by DraftKings at -170.",
          "Clears the 60% result bar."
         ],
         "kind": "match",
@@ -9003,7 +9041,7 @@
       "chance": 0.21909063930997422,
       "size": 4,
       "book": "draftkings",
-      "price_decimal": 3.638,
+      "price_decimal": 4.027,
       "games": [
        "M\u00e1laga v Barcelona",
        "Real Betis v Racing Santander",
@@ -9023,14 +9061,14 @@
         "side": "away",
         "line": 0.0,
         "p": 0.7747,
-        "price": -900.0,
+        "price": -650.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
          "Simulated chance: 77.5%.",
-         "Listed by DraftKings at -900.",
+         "Listed by DraftKings at -650.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9043,14 +9081,14 @@
         "side": "home",
         "line": 0.0,
         "p": 0.6834,
-        "price": -205.0,
+        "price": -215.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
          "Simulated chance: 68.3%.",
-         "Listed by DraftKings at -205.",
+         "Listed by DraftKings at -215.",
          "Clears the 60% result bar."
         ],
         "kind": "match",
@@ -9063,14 +9101,14 @@
         "side": "home",
         "line": 0.0,
         "p": 0.647,
-        "price": -220.0,
+        "price": -200.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
          "Simulated chance: 64.7%.",
-         "Listed by DraftKings at -220.",
+         "Listed by DraftKings at -200.",
          "Clears the 60% result bar."
         ],
         "kind": "match",
@@ -9083,14 +9121,14 @@
         "side": "home",
         "line": 0.0,
         "p": 0.6397,
-        "price": -195.0,
+        "price": -170.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
          "Simulated chance: 64.0%.",
-         "Listed by DraftKings at -195.",
+         "Listed by DraftKings at -170.",
          "Clears the 60% result bar."
         ],
         "kind": "match",
@@ -9103,14 +9141,14 @@
         "side": "home",
         "line": 0.0,
         "p": 0.6284,
-        "price": -255.0,
+        "price": -240.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: VfB Stuttgart 2.22, 1. FC Union Berlin 1.09, from the engine's own ratings.",
          "Simulated chance: 62.8%.",
-         "Listed by DraftKings at -255.",
+         "Listed by DraftKings at -240.",
          "Clears the 60% result bar."
         ],
         "kind": "match",
@@ -9121,7 +9159,7 @@
       "chance": 0.13768751227435327,
       "size": 5,
       "book": "draftkings",
-      "price_decimal": 5.064,
+      "price_decimal": 5.706,
       "games": [
        "M\u00e1laga v Barcelona",
        "Real Betis v Racing Santander",
@@ -9150,14 +9188,14 @@
         "side": "X2",
         "line": 0.0,
         "p": 0.9235,
-        "price": -5000.0,
+        "price": -3000.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
          "Simulated chance: 92.4%.",
-         "Listed by DraftKings at -5000.",
+         "Listed by DraftKings at -3000.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9170,14 +9208,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8572,
-        "price": -650.0,
+        "price": -700.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
          "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -650.",
+         "Listed by DraftKings at -700.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9188,7 +9226,7 @@
       "chance": 0.79166706,
       "size": 2,
       "book": "draftkings",
-      "price_decimal": 1.177,
+      "price_decimal": 1.181,
       "games": [
        "M\u00e1laga v Barcelona",
        "Real Betis v Racing Santander"
@@ -9206,14 +9244,14 @@
         "side": "X2",
         "line": 0.0,
         "p": 0.9235,
-        "price": -5000.0,
+        "price": -3000.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
          "Simulated chance: 92.4%.",
-         "Listed by DraftKings at -5000.",
+         "Listed by DraftKings at -3000.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9226,14 +9264,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8572,
-        "price": -650.0,
+        "price": -700.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
          "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -650.",
+         "Listed by DraftKings at -700.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9246,14 +9284,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8571,
-        "price": -750.0,
+        "price": -700.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
          "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -750.",
+         "Listed by DraftKings at -700.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9264,7 +9302,7 @@
       "chance": 0.6785378371259999,
       "size": 3,
       "book": "draftkings",
-      "price_decimal": 1.334,
+      "price_decimal": 1.35,
       "games": [
        "M\u00e1laga v Barcelona",
        "Real Betis v Racing Santander",
@@ -9283,14 +9321,14 @@
         "side": "X2",
         "line": 0.0,
         "p": 0.9235,
-        "price": -5000.0,
+        "price": -3000.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
          "Simulated chance: 92.4%.",
-         "Listed by DraftKings at -5000.",
+         "Listed by DraftKings at -3000.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9303,14 +9341,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8572,
-        "price": -650.0,
+        "price": -700.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
          "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -650.",
+         "Listed by DraftKings at -700.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9323,14 +9361,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8571,
-        "price": -750.0,
+        "price": -700.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
          "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -750.",
+         "Listed by DraftKings at -700.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9343,14 +9381,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8505,
-        "price": -600.0,
+        "price": -475.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
          "Simulated chance: 85.0%.",
-         "Listed by DraftKings at -600.",
+         "Listed by DraftKings at -475.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9361,7 +9399,7 @@
       "chance": 0.5770625035838066,
       "size": 4,
       "book": "draftkings",
-      "price_decimal": 1.556,
+      "price_decimal": 1.634,
       "games": [
        "M\u00e1laga v Barcelona",
        "Real Betis v Racing Santander",
@@ -9381,14 +9419,14 @@
         "side": "X2",
         "line": 0.0,
         "p": 0.9235,
-        "price": -5000.0,
+        "price": -3000.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
          "Simulated chance: 92.4%.",
-         "Listed by DraftKings at -5000.",
+         "Listed by DraftKings at -3000.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9401,14 +9439,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8572,
-        "price": -650.0,
+        "price": -700.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
          "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -650.",
+         "Listed by DraftKings at -700.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9421,14 +9459,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8571,
-        "price": -750.0,
+        "price": -700.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
          "Simulated chance: 85.7%.",
-         "Listed by DraftKings at -750.",
+         "Listed by DraftKings at -700.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9441,14 +9479,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8505,
-        "price": -600.0,
+        "price": -475.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: Borussia Dortmund 2.27, FC Augsburg 1.07, from the engine's own ratings.",
          "Simulated chance: 85.0%.",
-         "Listed by DraftKings at -600.",
+         "Listed by DraftKings at -475.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9461,14 +9499,14 @@
         "side": "1X",
         "line": 0.0,
         "p": 0.8388,
-        "price": -900.0,
+        "price": -750.0,
         "book": "draftkings",
         "book_name": "DraftKings",
         "why": "the simulation's chance for this listed line",
         "breakdown": [
          "Expected goals: VfB Stuttgart 2.22, 1. FC Union Berlin 1.09, from the engine's own ratings.",
          "Simulated chance: 83.9%.",
-         "Listed by DraftKings at -900.",
+         "Listed by DraftKings at -750.",
          "Clears the 70% leg floor."
         ],
         "kind": "match",
@@ -9479,7 +9517,7 @@
       "chance": 0.48406888113127616,
       "size": 5,
       "book": "draftkings",
-      "price_decimal": 1.729,
+      "price_decimal": 1.852,
       "games": [
        "M\u00e1laga v Barcelona",
        "Real Betis v Racing Santander",
@@ -9500,19 +9538,45 @@
   "min_price": -300,
   "legs": [
    {
+    "label": "Como under 2.5 goals",
+    "market": "team_goals",
+    "side": "home_under",
+    "line": 2.5,
+    "p": 0.8353,
+    "price": -269.0,
+    "book": "draftkings",
+    "book_name": "DraftKings",
+    "why": "the simulation's chance for this listed line",
+    "breakdown": [
+     "Como expected 1.41 goals against Bologna, from the engine's own ratings.",
+     "Simulated chance: 83.5%.",
+     "Listed by DraftKings at -269."
+    ],
+    "team_name": null,
+    "kind": "match",
+    "match": "Como v Bologna",
+    "lineup_confirmed": false,
+    "listed": [
+     {
+      "book": "DraftKings",
+      "price": -269.0
+     }
+    ]
+   },
+   {
     "label": "Eintracht Frankfurt under 2.5 goals",
     "market": "team_goals",
     "side": "away_under",
     "line": 2.5,
     "p": 0.7719,
-    "price": -293.0,
+    "price": -259.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "Eintracht Frankfurt expected 1.64 goals against Borussia M\u00f6nchengladbach, from the engine's own ratings.",
      "Simulated chance: 77.2%.",
-     "Listed by DraftKings at -293."
+     "Listed by DraftKings at -259."
     ],
     "team_name": null,
     "kind": "match",
@@ -9521,33 +9585,7 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -293.0
-     }
-    ]
-   },
-   {
-    "label": "Cagliari over 0.5 goals",
-    "market": "team_goals",
-    "side": "home_over",
-    "line": 0.5,
-    "p": 0.7496,
-    "price": -294.0,
-    "book": "draftkings",
-    "book_name": "DraftKings",
-    "why": "the simulation's chance for this listed line",
-    "breakdown": [
-     "Cagliari expected 1.44 goals against Venezia, from the engine's own ratings.",
-     "Simulated chance: 75.0%.",
-     "Listed by DraftKings at -294."
-    ],
-    "team_name": null,
-    "kind": "match",
-    "match": "Cagliari v Venezia",
-    "lineup_confirmed": false,
-    "listed": [
-     {
-      "book": "DraftKings",
-      "price": -294.0
+      "price": -259.0
      }
     ]
    },
@@ -9605,7 +9643,33 @@
      },
      {
       "book": "DraftKings",
-      "price": -300.0
+      "price": -295.0
+     }
+    ]
+   },
+   {
+    "label": "Paris FC under 1.5 goals",
+    "market": "team_goals",
+    "side": "away_under",
+    "line": 1.5,
+    "p": 0.7315,
+    "price": -271.0,
+    "book": "draftkings",
+    "book_name": "DraftKings",
+    "why": "the simulation's chance for this listed line",
+    "breakdown": [
+     "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
+     "Simulated chance: 73.1%.",
+     "Listed by DraftKings at -271."
+    ],
+    "team_name": null,
+    "kind": "match",
+    "match": "Paris Saint-Germain v Paris FC",
+    "lineup_confirmed": false,
+    "listed": [
+     {
+      "book": "DraftKings",
+      "price": -271.0
      }
     ]
    },
@@ -9615,14 +9679,14 @@
     "side": "1X",
     "line": 0.0,
     "p": 0.7247,
-    "price": -200.0,
+    "price": -190.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "Expected goals: Cagliari 1.44, Venezia 1.08, from the engine's own ratings.",
      "Simulated chance: 72.5%.",
-     "Listed by DraftKings at -200."
+     "Listed by DraftKings at -190."
     ],
     "kind": "match",
     "match": "Cagliari v Venezia",
@@ -9630,7 +9694,33 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -200.0
+      "price": -190.0
+     }
+    ]
+   },
+   {
+    "label": "Troyes under 1.5 goals",
+    "market": "team_goals",
+    "side": "away_under",
+    "line": 1.5,
+    "p": 0.7184,
+    "price": -284.0,
+    "book": "draftkings",
+    "book_name": "DraftKings",
+    "why": "the simulation's chance for this listed line",
+    "breakdown": [
+     "Troyes expected 1.05 goals against Brest, from the engine's own ratings.",
+     "Simulated chance: 71.8%.",
+     "Listed by DraftKings at -284."
+    ],
+    "team_name": null,
+    "kind": "match",
+    "match": "Brest v Troyes",
+    "lineup_confirmed": false,
+    "listed": [
+     {
+      "book": "DraftKings",
+      "price": -284.0
      }
     ]
    },
@@ -9640,14 +9730,14 @@
     "side": "away_under",
     "line": 1.5,
     "p": 0.7172,
-    "price": -215.0,
+    "price": -196.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "FC Augsburg expected 1.07 goals against Borussia Dortmund, from the engine's own ratings.",
      "Simulated chance: 71.7%.",
-     "Listed by DraftKings at -215."
+     "Listed by DraftKings at -196."
     ],
     "team_name": null,
     "kind": "match",
@@ -9656,32 +9746,7 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -215.0
-     }
-    ]
-   },
-   {
-    "label": "Levante or Alav\u00e9s",
-    "market": "double_chance",
-    "side": "12",
-    "line": 0.0,
-    "p": 0.7147,
-    "price": -300.0,
-    "book": "draftkings",
-    "book_name": "DraftKings",
-    "why": "the simulation's chance for this listed line",
-    "breakdown": [
-     "Expected goals: Levante 1.42, Alav\u00e9s 1.27, from the engine's own ratings.",
-     "Simulated chance: 71.5%.",
-     "Listed by DraftKings at -300."
-    ],
-    "kind": "match",
-    "match": "Levante v Alav\u00e9s",
-    "lineup_confirmed": false,
-    "listed": [
-     {
-      "book": "DraftKings",
-      "price": -300.0
+      "price": -196.0
      }
     ]
    },
@@ -9691,14 +9756,14 @@
     "side": "away_under",
     "line": 2.5,
     "p": 0.7143,
-    "price": -225.0,
+    "price": -207.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "RB Leipzig expected 1.86 goals against FC Cologne, from the engine's own ratings.",
      "Simulated chance: 71.4%.",
-     "Listed by DraftKings at -225."
+     "Listed by DraftKings at -207."
     ],
     "team_name": null,
     "kind": "match",
@@ -9707,7 +9772,7 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -225.0
+      "price": -207.0
      }
     ]
    },
@@ -9717,14 +9782,14 @@
     "side": "home_under",
     "line": 2.5,
     "p": 0.7135,
-    "price": -225.0,
+    "price": -214.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "Villarreal expected 1.86 goals against Rayo Vallecano, from the engine's own ratings.",
      "Simulated chance: 71.3%.",
-     "Listed by DraftKings at -225."
+     "Listed by DraftKings at -214."
     ],
     "team_name": null,
     "kind": "match",
@@ -9733,7 +9798,7 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -225.0
+      "price": -214.0
      }
     ]
    },
@@ -9743,14 +9808,14 @@
     "side": "12",
     "line": 0.0,
     "p": 0.7105,
-    "price": -285.0,
+    "price": -280.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "Expected goals: Cagliari 1.44, Venezia 1.08, from the engine's own ratings.",
      "Simulated chance: 71.0%.",
-     "Listed by DraftKings at -285."
+     "Listed by DraftKings at -280."
     ],
     "kind": "match",
     "match": "Cagliari v Venezia",
@@ -9758,7 +9823,36 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -285.0
+      "price": -280.0
+     }
+    ]
+   },
+   {
+    "label": "Lecce or Sassuolo",
+    "market": "double_chance",
+    "side": "12",
+    "line": 0.0,
+    "p": 0.7069,
+    "price": -300.0,
+    "book": "bet365",
+    "book_name": "bet365",
+    "why": "the simulation's chance for this listed line",
+    "breakdown": [
+     "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
+     "Simulated chance: 70.7%.",
+     "Listed by bet365 at -300."
+    ],
+    "kind": "match",
+    "match": "Lecce v Sassuolo",
+    "lineup_confirmed": false,
+    "listed": [
+     {
+      "book": "bet365",
+      "price": -300.0
+     },
+     {
+      "book": "DraftKings",
+      "price": -300.0
      }
     ]
    },
@@ -9768,14 +9862,14 @@
     "side": "away_under",
     "line": 1.5,
     "p": 0.7066,
-    "price": -212.0,
+    "price": -193.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "Venezia expected 1.08 goals against Cagliari, from the engine's own ratings.",
      "Simulated chance: 70.7%.",
-     "Listed by DraftKings at -212."
+     "Listed by DraftKings at -193."
     ],
     "team_name": null,
     "kind": "match",
@@ -9784,7 +9878,7 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -212.0
+      "price": -193.0
      }
     ]
    },
@@ -9794,14 +9888,14 @@
     "side": "yes",
     "line": 0.0,
     "p": 0.7038,
-    "price": -240.0,
+    "price": -260.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed market",
     "breakdown": [
      "Expected goals: SC Paderborn 07 2.19, SV Elversberg 1.50, from the engine's own ratings.",
      "Simulated chance: 70.4%.",
-     "Listed by DraftKings at -240."
+     "Listed by DraftKings at -260."
     ],
     "kind": "match",
     "match": "SC Paderborn 07 v SV Elversberg",
@@ -9809,7 +9903,7 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -240.0
+      "price": -260.0
      }
     ]
    },
@@ -9819,14 +9913,14 @@
     "side": "away_under",
     "line": 1.5,
     "p": 0.7026,
-    "price": -282.0,
+    "price": -250.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "1. FC Union Berlin expected 1.09 goals against VfB Stuttgart, from the engine's own ratings.",
      "Simulated chance: 70.3%.",
-     "Listed by DraftKings at -282."
+     "Listed by DraftKings at -250."
     ],
     "team_name": null,
     "kind": "match",
@@ -9835,7 +9929,7 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -282.0
+      "price": -250.0
      }
     ]
    },
@@ -9845,14 +9939,14 @@
     "side": "away_under",
     "line": 1.5,
     "p": 0.702,
-    "price": -274.0,
+    "price": -209.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "Rayo Vallecano expected 1.06 goals against Villarreal, from the engine's own ratings.",
      "Simulated chance: 70.2%.",
-     "Listed by DraftKings at -274."
+     "Listed by DraftKings at -209."
     ],
     "team_name": null,
     "kind": "match",
@@ -9861,7 +9955,7 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -274.0
+      "price": -209.0
      }
     ]
    },
@@ -9871,14 +9965,14 @@
     "side": "away_under",
     "line": 1.5,
     "p": 0.7016,
-    "price": -247.0,
+    "price": -223.0,
     "book": "draftkings",
     "book_name": "DraftKings",
     "why": "the simulation's chance for this listed line",
     "breakdown": [
      "Leeds United expected 1.10 goals against Liverpool, from the engine's own ratings.",
      "Simulated chance: 70.2%.",
-     "Listed by DraftKings at -247."
+     "Listed by DraftKings at -223."
     ],
     "team_name": null,
     "kind": "match",
@@ -9887,7 +9981,7 @@
     "listed": [
      {
       "book": "DraftKings",
-      "price": -247.0
+      "price": -223.0
      }
     ]
    }
@@ -9898,14 +9992,14 @@
    "1 more leg clears 70% but the feed ties no price to its side, so it is left off.",
    "Both teams to score is untested: its calls did not pass the engine's backtest check.",
    "Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
-   "No lock in: Fulham v Brentford, Ipswich Town v Newcastle United, Paris Saint-Germain v Paris FC, Lecce v Sassuolo, Manchester City v Chelsea, M\u00e1laga v Barcelona, Como v Bologna, Angers v Strasbourg, Brest v Troyes, Nice v Lens, Real Betis v Racing Santander."
+   "No lock in: Levante v Alav\u00e9s, Fulham v Brentford, Ipswich Town v Newcastle United, Manchester City v Chelsea, M\u00e1laga v Barcelona, Angers v Strasbourg, Nice v Lens, Real Betis v Racing Santander."
   ]
  },
  "sim_check": {
   "shots": {
-   "legs": 354,
-   "simulated": 0.2947,
-   "phase_5_model": 0.3019,
+   "legs": 355,
+   "simulated": 0.296,
+   "phase_5_model": 0.3033,
    "gap_points": -0.73,
    "within_1_point": true
   },
