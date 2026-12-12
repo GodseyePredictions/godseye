@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "made_at": "2026-12-12T19:11:41+00:00",
+ "made_at": "2026-12-12T20:03:35+00:00",
  "status": "gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop",
  "preview": false,
  "early": false,
@@ -2538,20 +2538,20 @@
    "start_utc": "2026-12-12T20:30:00Z",
    "venue": "Benchmark International Arena",
    "paper": false,
-   "early": true,
+   "early": false,
    "made_after_start": false,
    "notes": [
-    "TBL starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip",
-    "no 6-leg slip: the 10 floor rungs (7 sog, 2 goals, 1 pts) make no 6 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
-    "no 8-leg slip: the 10 floor rungs (7 sog, 2 goals, 1 pts) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
+    "no 4-leg slip: the most likely 4 that fits the slip rules is 24.4%, under the 25% joint floor",
+    "no 6-leg slip: the 9 floor rungs (7 sog, 2 goals) make no 6 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
+    "no 8-leg slip: the 9 floor rungs (7 sog, 2 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
    ],
    "prop_prices": true,
    "goalies": {
     "TBL": {
      "name": "Andrei Vasilevskiy",
-     "status": "Unconfirmed",
-     "ok": false
+     "status": "Confirmed",
+     "ok": true
     },
     "PIT": {
      "name": "Sergei Murashov",
@@ -2716,10 +2716,10 @@
      "market": "total",
      "side": "under",
      "line": 6.5,
-     "price": -124.0,
+     "price": -128.0,
      "model_prob": 0.6037,
-     "implied_prob": 0.5279,
-     "edge": 0.0757,
+     "implied_prob": 0.5314,
+     "edge": 0.0722,
      "tier": "strong"
     },
     {
@@ -2738,10 +2738,10 @@
      "market": "ml",
      "side": "TBL",
      "line": 0.0,
-     "price": -142.0,
+     "price": -138.0,
      "model_prob": 0.5922,
-     "implied_prob": 0.5612,
-     "edge": 0.031,
+     "implied_prob": 0.5549,
+     "edge": 0.0373,
      "tier": "lean"
     },
     {
@@ -2749,10 +2749,10 @@
      "market": "spread",
      "side": "TBL",
      "line": -1.5,
-     "price": 172.0,
+     "price": 180.0,
      "model_prob": 0.374,
-     "implied_prob": 0.3501,
-     "edge": 0.0239,
+     "implied_prob": 0.3403,
+     "edge": 0.0336,
      "tier": "lean"
     },
     {
@@ -2826,10 +2826,10 @@
      "market": "spread",
      "side": "PIT",
      "line": 1.5,
-     "price": -215.0,
+     "price": -225.0,
      "model_prob": 0.626,
-     "implied_prob": 0.6499,
-     "edge": -0.0239,
+     "implied_prob": 0.6597,
+     "edge": -0.0336,
      "tier": null
     },
     {
@@ -2837,10 +2837,10 @@
      "market": "ml",
      "side": "PIT",
      "line": 0.0,
-     "price": 118.0,
+     "price": 115.0,
      "model_prob": 0.4078,
-     "implied_prob": 0.4388,
-     "edge": -0.031,
+     "implied_prob": 0.4451,
+     "edge": -0.0373,
      "tier": null
     },
     {
@@ -2872,28 +2872,28 @@
      "line": 6.5,
      "price": 102.0,
      "model_prob": 0.3963,
-     "implied_prob": 0.4721,
-     "edge": -0.0757,
+     "implied_prob": 0.4686,
+     "edge": -0.0722,
      "tier": null
     }
    ],
    "saves": {
     "TBL": {
      "name": "Andrei Vasilevskiy",
-     "expected": 21.8,
-     "pull_prob": 0.0252
+     "expected": 21.79,
+     "pull_prob": 0.0266
     },
     "PIT": {
      "name": "Sergei Murashov",
-     "expected": 24.14,
-     "pull_prob": 0.0512
+     "expected": 24.12,
+     "pull_prob": 0.0535
     }
    },
    "moneyline": {
     "side": "TBL",
     "p": 0.6234,
     "p_raw": 0.5922,
-    "price": -142.0,
+    "price": -138.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -2905,7 +2905,7 @@
     "line": 0.0,
     "prob": 0.6234,
     "prob_raw": 0.5922,
-    "price": -142.0,
+    "price": -138.0,
     "book": "fanduel",
     "bar": 0.7,
     "clears": false,
@@ -2913,119 +2913,12 @@
    },
    "tickets": [
     {
-     "id": "2026-12-12-PIT-TBL-sgp4",
-     "kind": "sgp4",
-     "title": "4-leg slip",
-     "chance": 0.4147,
-     "miss": 0.5853,
-     "book_price": 122,
-     "lift": 1.038,
-     "priced": true,
-     "rungs_verified": true,
-     "edge": null,
-     "book": null,
-     "kelly_stake": null,
-     "legs": [
-      {
-       "label": "John Carlson 1+ shots on goal",
-       "market": "sog",
-       "team": "TBL",
-       "prob": 0.8798,
-       "price": -800.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 2.28 shots on goal in 20.3 minutes: 16.5 even strength, 3.4 power play, PP1, 0.4 penalty kill (pair 1)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.0 at even strength, 8.4 on the power play, 1.7 shorthanded (30 games this season, shrunk toward his position's rate)",
-        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
-        "Tonight's deployment: d1 on the projected lines, usually d2: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 202s until lines are confirmed",
-        "Reached 1+ in 10 of his last 10 games (most recent first: 3, 4, 4, 1, 1, 1, 2, 6, 2, 1)",
-        "Script: TBL project for 27.5 shots on goal against PIT",
-        "Hit in 88.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 88.4% raw reads 88.0% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
-       ],
-       "game": "PIT @ TBL"
-      },
-      {
-       "label": "Ilya Mikheyev 1+ shots on goal",
-       "market": "sog",
-       "team": "TBL",
-       "prob": 0.8064,
-       "price": -550.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.66 shots on goal in 15.9 minutes: 13.8 even strength, 0.2 power play, PP2, 2.0 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.0 at even strength, 10.1 on the power play, 3.6 shorthanded (30 games this season, shrunk toward his position's rate)",
-        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
-        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 11s until lines are confirmed",
-        "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 2, 3, 0, 0, 3, 1, 3, 1)",
-        "Script: TBL project for 27.5 shots on goal against PIT",
-        "Hit in 81.2% of 20,000 simulated games",
-        "Calibrated from graded legs: 81.2% raw reads 80.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
-       ],
-       "game": "PIT @ TBL"
-      },
-      {
-       "label": "Zemgus Girgensons 1+ shots on goal",
-       "market": "sog",
-       "team": "TBL",
-       "prob": 0.791,
-       "price": -450.0,
-       "book": "draftkings",
-       "matchup": "neutral",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.60 shots on goal in 15.2 minutes: 13.4 even strength, 0.0 power play, 1.8 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.4 at even strength, 10.4 on the power play, 1.9 shorthanded (25 games this season, shrunk toward his position's rate)",
-        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.05",
-        "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 0, 3, 1, 2, 2, 2, 4, 0, 3, 1)",
-        "Script: TBL project for 27.5 shots on goal against PIT",
-        "Hit in 79.7% of 20,000 simulated games",
-        "Calibrated from graded legs: 79.7% raw reads 79.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -450 for this rung; the price is not an input to the pick"
-       ],
-       "game": "PIT @ TBL"
-      },
-      {
-       "label": "Jake Guentzel 1+ points",
-       "market": "pts",
-       "team": "TBL",
-       "prob": 0.7118,
-       "price": -275.0,
-       "book": "draftkings",
-       "matchup": "strong",
-       "rung_verified": true,
-       "why": [
-        "Projected 1.09 points in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
-        "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
-        "His share: 1.07 expected goals and 1.30 assists per 60 at even strength, 1.83 and 3.80 on the power play; on the ice for 3.5 team expected goals per 60",
-        "Tonight's deployment: f2 tonight, usually f1 minutes: -43s EV, pp1: 62% of 328s team PP, plus part of his surplus",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 0, 1, 1, 2, 1, 1, 1, 2)",
-        "Hit in 66.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 66.4% raw reads 71.2% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -275 for this rung; the price is not an input to the pick"
-       ],
-       "game": "PIT @ TBL"
-      }
-     ]
-    },
-    {
      "id": "2026-12-12-PIT-TBL-atg",
      "kind": "atg",
      "title": "Anytime goal scorer",
-     "chance": 0.1613,
-     "miss": 0.8387,
-     "book_price": 402,
+     "chance": 0.1254,
+     "miss": 0.8746,
+     "book_price": 415,
      "lift": 1.006,
      "priced": true,
      "rungs_verified": true,
@@ -3037,22 +2930,22 @@
        "label": "Jake Guentzel anytime goal scorer",
        "market": "goals",
        "team": "TBL",
-       "prob": 0.4394,
-       "price": 105.0,
+       "prob": 0.3946,
+       "price": 110.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 0.49 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
+        "Projected 0.42 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
         "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
         "His share: 1.07 expected goals and 1.30 assists per 60 at even strength, 1.83 and 3.80 on the power play; on the ice for 3.5 team expected goals per 60",
         "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: f2 tonight, usually f1 minutes: -43s EV, pp1: 62% of 328s team PP, plus part of his surplus",
         "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 2, 0, 0, 0, 2)",
-        "Hit in 38.5% of 20,000 simulated games",
-        "Calibrated from graded legs: 38.5% raw reads 43.9% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
+        "Hit in 34.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 34.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +110 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ TBL"
       },
@@ -3060,29 +2953,498 @@
        "label": "Brayden Point anytime goal scorer",
        "market": "goals",
        "team": "TBL",
-       "prob": 0.3649,
+       "prob": 0.3159,
        "price": 145.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
        "why": [
-        "Projected 0.38 goals in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
+        "Projected 0.32 goals in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
         "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
         "His share: 0.85 expected goals and 1.56 assists per 60 at even strength, 2.15 and 1.71 on the power play; on the ice for 3.2 team expected goals per 60",
         "Finishing 0.92 goals per expected goal (shrunk hard toward 1.00)",
         "Tonight's deployment: pp1: 62% of 328s team PP, plus part of his surplus",
         "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
-        "Hit in 31.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 31.4% raw reads 36.5% (this market's graded legs hit over the model's call)",
+        "Hit in 26.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 26.9% raw reads 31.6% (this market's graded legs hit over the model's call)",
         "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-12-PIT-TBL-deep4",
+     "kind": "deep4",
+     "title": "4-leg slip \u00b7 deeper SGP (on request)",
+     "chance": 0.2443,
+     "miss": 0.7557,
+     "book_price": 233,
+     "lift": 1.015,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": null,
+     "kelly_stake": null,
+     "relaxed": true,
+     "filled": true,
+     "note": "Built on the owner's request (9 December 2026) for this game: a deeper same-game slip, the most likely set of the game's listed legs. Relaxed: its chance is under the 25% a standing 4-leg slip needs.",
+     "legs": [
+      {
+       "label": "John Carlson 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.875,
+       "price": -800.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.23 shots on goal in 20.8 minutes: 17.0 even strength, 3.4 power play, PP1, 0.4 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.0 at even strength, 8.4 on the power play, 1.7 shorthanded (30 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: d1 tonight, usually d2 minutes: +28s EV, pp1: 62% of 328s team PP",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 3, 4, 4, 1, 1, 1, 2, 6, 2, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 87.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.9% raw reads 87.5% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Ilya Mikheyev 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.8434,
+       "price": -500.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.91 shots on goal in 17.8 minutes: 13.8 even strength, 2.1 power play, PP2, 2.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.0 at even strength, 10.1 on the power play, 3.6 shorthanded (30 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: pp2: 38% of 328s team PP",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 2, 3, 0, 0, 3, 1, 3, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 84.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 84.8% raw reads 84.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Gage Goncalves 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.8261,
+       "price": -575.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.78 shots on goal in 18.4 minutes: 14.7 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.2 at even strength, 7.5 on the power play, 3.2 shorthanded (27 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: f1 tonight, usually f3 minutes: +69s EV, pp1: 62% of 328s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 1, 3, 1, 3, 1, 1, 2, 0, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 83.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.1% raw reads 82.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Jake Guentzel anytime goal scorer",
+       "market": "goals",
+       "team": "TBL",
+       "prob": 0.3946,
+       "price": 110.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 0.42 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
+        "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
+        "His share: 1.07 expected goals and 1.30 assists per 60 at even strength, 1.83 and 3.80 on the power play; on the ice for 3.5 team expected goals per 60",
+        "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+        "Tonight's deployment: f2 tonight, usually f1 minutes: -43s EV, pp1: 62% of 328s team PP, plus part of his surplus",
+        "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 2, 0, 0, 0, 2)",
+        "Hit in 34.2% of 20,000 simulated games",
+        "Calibrated from graded legs: 34.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at +110 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-12-PIT-TBL-deep6",
+     "kind": "deep6",
+     "title": "6-leg slip \u00b7 deeper SGP (on request)",
+     "chance": 0.3282,
+     "miss": 0.6718,
+     "book_price": 220,
+     "lift": 1.091,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": null,
+     "kelly_stake": null,
+     "relaxed": true,
+     "filled": true,
+     "note": "Built on the owner's request (9 December 2026) for this game: a deeper same-game slip, the most likely set of the game's listed legs. Relaxed: it carries 6 shots legs on TBL's shot script (the standing rule allows 3).",
+     "legs": [
+      {
+       "label": "John Carlson 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.875,
+       "price": -800.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.23 shots on goal in 20.8 minutes: 17.0 even strength, 3.4 power play, PP1, 0.4 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.0 at even strength, 8.4 on the power play, 1.7 shorthanded (30 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: d1 tonight, usually d2 minutes: +28s EV, pp1: 62% of 328s team PP",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 3, 4, 4, 1, 1, 1, 2, 6, 2, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 87.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.9% raw reads 87.5% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Ilya Mikheyev 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.8434,
+       "price": -500.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.91 shots on goal in 17.8 minutes: 13.8 even strength, 2.1 power play, PP2, 2.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.0 at even strength, 10.1 on the power play, 3.6 shorthanded (30 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: pp2: 38% of 328s team PP",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 2, 3, 0, 0, 3, 1, 3, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 84.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 84.8% raw reads 84.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Gage Goncalves 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.8261,
+       "price": -575.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.78 shots on goal in 18.4 minutes: 14.7 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.2 at even strength, 7.5 on the power play, 3.2 shorthanded (27 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: f1 tonight, usually f3 minutes: +69s EV, pp1: 62% of 328s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 1, 3, 1, 3, 1, 1, 2, 0, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 83.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.1% raw reads 82.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Yanni Gourde 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.8132,
+       "price": -340.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.72 shots on goal in 16.7 minutes: 13.4 even strength, 2.1 power play, PP2, 1.2 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.4 at even strength, 11.4 on the power play, 3.5 shorthanded (13 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: pp2: 38% of 328s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 1, 1, 1, 2, 2, 1, 2, 0)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 81.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.9% raw reads 81.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -340 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Zemgus Girgensons 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.7864,
+       "price": -425.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.59 shots on goal in 15.6 minutes: 13.8 even strength, 0.0 power play, 1.8 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.4 at even strength, 10.4 on the power play, 1.9 shorthanded (25 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: f2 tonight, usually f3 minutes: +26s EV",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 0, 3, 1, 2, 2, 2, 4, 0, 3, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 79.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 79.3% raw reads 78.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -425 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Charle-Edouard D'Astous 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.7718,
+       "price": -380.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.57 shots on goal in 20.2 minutes: 16.8 even strength, 3.4 power play, PP1, 0.1 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.0 at even strength, 7.2 on the power play, 1.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: d1 tonight, usually d3 minutes: +41s EV, pp1: 62% of 328s team PP",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 2, 5, 0, 0, 1, 1, 1, 0, 1, 2)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 77.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 77.8% raw reads 77.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-12-PIT-TBL-deep8",
+     "kind": "deep8",
+     "title": "8-leg slip \u00b7 deeper SGP (on request)",
+     "chance": 0.1547,
+     "miss": 0.8454,
+     "book_price": 558,
+     "lift": 1.235,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": null,
+     "kelly_stake": null,
+     "relaxed": true,
+     "filled": true,
+     "note": "Built on the owner's request (9 December 2026) for this game: a deeper same-game slip, the most likely set of the game's listed legs. Relaxed: it carries 6 shots legs on TBL's shot script (the standing rule allows 3); Jake Guentzel 1+ points (66%) is under the 70% leg floor; Brayden Point 1+ points (63%) is under the 70% leg floor.",
+     "legs": [
+      {
+       "label": "John Carlson 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.875,
+       "price": -800.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.23 shots on goal in 20.8 minutes: 17.0 even strength, 3.4 power play, PP1, 0.4 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.0 at even strength, 8.4 on the power play, 1.7 shorthanded (30 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: d1 tonight, usually d2 minutes: +28s EV, pp1: 62% of 328s team PP",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 3, 4, 4, 1, 1, 1, 2, 6, 2, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 87.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 87.9% raw reads 87.5% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Ilya Mikheyev 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.8434,
+       "price": -500.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.91 shots on goal in 17.8 minutes: 13.8 even strength, 2.1 power play, PP2, 2.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.0 at even strength, 10.1 on the power play, 3.6 shorthanded (30 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: pp2: 38% of 328s team PP",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 0, 3, 2, 3, 0, 0, 3, 1, 3, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 84.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 84.8% raw reads 84.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Gage Goncalves 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.8261,
+       "price": -575.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.78 shots on goal in 18.4 minutes: 14.7 even strength, 3.4 power play, PP1, 0.3 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.2 at even strength, 7.5 on the power play, 3.2 shorthanded (27 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: f1 tonight, usually f3 minutes: +69s EV, pp1: 62% of 328s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 1, 3, 1, 3, 1, 1, 2, 0, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 83.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 83.1% raw reads 82.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Yanni Gourde 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.8132,
+       "price": -340.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.72 shots on goal in 16.7 minutes: 13.4 even strength, 2.1 power play, PP2, 1.2 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.4 at even strength, 11.4 on the power play, 3.5 shorthanded (13 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: pp2: 38% of 328s team PP",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 1, 1, 1, 2, 2, 1, 2, 0)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 81.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.9% raw reads 81.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -340 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Zemgus Girgensons 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.7864,
+       "price": -425.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.59 shots on goal in 15.6 minutes: 13.8 even strength, 0.0 power play, 1.8 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.4 at even strength, 10.4 on the power play, 1.9 shorthanded (25 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: f2 tonight, usually f3 minutes: +26s EV",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 0, 3, 1, 2, 2, 2, 4, 0, 3, 1)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 79.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 79.3% raw reads 78.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -425 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Charle-Edouard D'Astous 1+ shots on goal",
+       "market": "sog",
+       "team": "TBL",
+       "prob": 0.7718,
+       "price": -380.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.57 shots on goal in 20.2 minutes: 16.8 even strength, 3.4 power play, PP1, 0.1 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 4.0 at even strength, 7.2 on the power play, 1.0 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: PIT shots allowed index x0.98; TBL rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+        "Tonight's deployment: d1 tonight, usually d3 minutes: +41s EV, pp1: 62% of 328s team PP",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 2, 5, 0, 0, 1, 1, 1, 0, 1, 2)",
+        "Script: TBL project for 27.5 shots on goal against PIT",
+        "Hit in 77.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 77.8% raw reads 77.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -380 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Jake Guentzel 1+ points",
+       "market": "pts",
+       "team": "TBL",
+       "prob": 0.662,
+       "price": -270.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 0.94 points in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
+        "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
+        "His share: 1.07 expected goals and 1.30 assists per 60 at even strength, 1.83 and 3.80 on the power play; on the ice for 3.5 team expected goals per 60",
+        "Tonight's deployment: f2 tonight, usually f1 minutes: -43s EV, pp1: 62% of 328s team PP, plus part of his surplus",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 0, 1, 0, 1, 1, 2, 1, 1, 1, 2)",
+        "Hit in 61.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 61.0% raw reads 66.2% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+       ],
+       "game": "PIT @ TBL"
+      },
+      {
+       "label": "Brayden Point 1+ points",
+       "market": "pts",
+       "team": "TBL",
+       "prob": 0.6289,
+       "price": -200.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 0.86 points in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
+        "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
+        "His share: 0.85 expected goals and 1.56 assists per 60 at even strength, 2.15 and 1.71 on the power play; on the ice for 3.2 team expected goals per 60",
+        "Tonight's deployment: pp1: 62% of 328s team PP, plus part of his surplus",
+        "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 0, 0, 0, 1, 1)",
+        "Hit in 57.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 57.5% raw reads 62.9% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -200 for this rung; the price is not an input to the pick"
        ],
        "game": "PIT @ TBL"
       }
      ]
     }
    ],
-   "removed_count": 504,
+   "removed_count": 503,
    "projections": [
     {
      "player": "Erik Karlsson",
@@ -3091,13 +3453,28 @@
      "toi_min": 22.3,
      "line": "d1",
      "pp": "pp1",
-     "sog": 1.86,
-     "pts": 0.51,
+     "sog": 1.84,
+     "pts": 0.49,
      "goals": 0.1,
-     "ast": 0.41,
+     "ast": 0.39,
      "hits": 0.22,
-     "blk": 0.86,
-     "atg": 0.0949
+     "blk": 0.88,
+     "atg": 0.0977
+    },
+    {
+     "player": "John Carlson",
+     "team": "TBL",
+     "pos": "D",
+     "toi_min": 20.8,
+     "line": "d1",
+     "pp": "pp1",
+     "sog": 2.23,
+     "pts": 0.66,
+     "goals": 0.18,
+     "ast": 0.48,
+     "hits": 0.55,
+     "blk": 1.32,
+     "atg": 0.1625
     },
     {
      "player": "Samuel Girard",
@@ -3106,28 +3483,28 @@
      "toi_min": 20.4,
      "line": "d2",
      "pp": null,
-     "sog": 0.93,
-     "pts": 0.24,
+     "sog": 0.91,
+     "pts": 0.23,
      "goals": 0.07,
-     "ast": 0.17,
+     "ast": 0.16,
      "hits": 0.49,
      "blk": 1.59,
-     "atg": 0.0669
+     "atg": 0.0696
     },
     {
-     "player": "John Carlson",
+     "player": "Charle-Edouard D'Astous",
      "team": "TBL",
      "pos": "D",
-     "toi_min": 20.3,
+     "toi_min": 20.2,
      "line": "d1",
      "pp": "pp1",
-     "sog": 2.28,
-     "pts": 0.77,
-     "goals": 0.2,
-     "ast": 0.57,
-     "hits": 0.52,
-     "blk": 1.26,
-     "atg": 0.183
+     "sog": 1.57,
+     "pts": 0.48,
+     "goals": 0.1,
+     "ast": 0.37,
+     "hits": 1.37,
+     "blk": 1.29,
+     "atg": 0.0983
     },
     {
      "player": "Jake Guentzel",
@@ -3136,13 +3513,58 @@
      "toi_min": 20.1,
      "line": "f2",
      "pp": "pp1",
-     "sog": 2.77,
-     "pts": 1.09,
-     "goals": 0.49,
-     "ast": 0.6,
+     "sog": 2.66,
+     "pts": 0.94,
+     "goals": 0.42,
+     "ast": 0.52,
      "hits": 0.49,
-     "blk": 0.52,
-     "atg": 0.385
+     "blk": 0.51,
+     "atg": 0.3423
+    },
+    {
+     "player": "Kaedan Korczak",
+     "team": "PIT",
+     "pos": "D",
+     "toi_min": 19.6,
+     "line": "d2",
+     "pp": null,
+     "sog": 1.0,
+     "pts": 0.29,
+     "goals": 0.04,
+     "ast": 0.25,
+     "hits": 1.48,
+     "blk": 1.51,
+     "atg": 0.0401
+    },
+    {
+     "player": "Spencer Stastney",
+     "team": "PIT",
+     "pos": "D",
+     "toi_min": 19.5,
+     "line": "d1",
+     "pp": null,
+     "sog": 0.99,
+     "pts": 0.17,
+     "goals": 0.04,
+     "ast": 0.12,
+     "hits": 0.25,
+     "blk": 1.19,
+     "atg": 0.0418
+    },
+    {
+     "player": "Kris Letang",
+     "team": "PIT",
+     "pos": "D",
+     "toi_min": 19.5,
+     "line": "d3",
+     "pp": "pp2",
+     "sog": 1.48,
+     "pts": 0.3,
+     "goals": 0.07,
+     "ast": 0.24,
+     "hits": 1.15,
+     "blk": 1.17,
+     "atg": 0.0631
     },
     {
      "player": "Rickard Rakell",
@@ -3151,28 +3573,28 @@
      "toi_min": 19.2,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.3,
-     "pts": 0.55,
-     "goals": 0.29,
-     "ast": 0.26,
-     "hits": 1.12,
+     "sog": 2.27,
+     "pts": 0.53,
+     "goals": 0.28,
+     "ast": 0.25,
+     "hits": 1.14,
      "blk": 0.74,
-     "atg": 0.2495
+     "atg": 0.2417
     },
     {
-     "player": "Kris Letang",
+     "player": "Bryan Rust",
      "team": "PIT",
-     "pos": "D",
+     "pos": "F",
      "toi_min": 19.0,
-     "line": "d3",
-     "pp": "pp2",
-     "sog": 1.46,
-     "pts": 0.3,
-     "goals": 0.07,
-     "ast": 0.24,
-     "hits": 1.13,
-     "blk": 1.15,
-     "atg": 0.0645
+     "line": "f1",
+     "pp": "pp1",
+     "sog": 2.0,
+     "pts": 0.56,
+     "goals": 0.25,
+     "ast": 0.31,
+     "hits": 0.67,
+     "blk": 0.88,
+     "atg": 0.2181
     },
     {
      "player": "Brayden Point",
@@ -3181,13 +3603,13 @@
      "toi_min": 18.9,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.37,
-     "pts": 0.96,
-     "goals": 0.38,
-     "ast": 0.58,
-     "hits": 0.28,
+     "sog": 2.26,
+     "pts": 0.86,
+     "goals": 0.32,
+     "ast": 0.54,
+     "hits": 0.27,
      "blk": 0.41,
-     "atg": 0.3145
+     "atg": 0.2694
     },
     {
      "player": "Sidney Crosby",
@@ -3196,28 +3618,13 @@
      "toi_min": 18.9,
      "line": "f1",
      "pp": "pp1",
-     "sog": 1.96,
-     "pts": 0.65,
-     "goals": 0.25,
+     "sog": 1.94,
+     "pts": 0.63,
+     "goals": 0.23,
      "ast": 0.4,
-     "hits": 0.76,
-     "blk": 0.46,
-     "atg": 0.2161
-    },
-    {
-     "player": "Kaedan Korczak",
-     "team": "PIT",
-     "pos": "D",
-     "toi_min": 18.8,
-     "line": "d2",
-     "pp": null,
-     "sog": 0.99,
-     "pts": 0.28,
-     "goals": 0.04,
-     "ast": 0.24,
-     "hits": 1.42,
-     "blk": 1.47,
-     "atg": 0.0399
+     "hits": 0.75,
+     "blk": 0.47,
+     "atg": 0.2049
     },
     {
      "player": "Ryan McDonagh",
@@ -3226,13 +3633,13 @@
      "toi_min": 18.7,
      "line": null,
      "pp": null,
-     "sog": 0.97,
-     "pts": 0.29,
+     "sog": 0.93,
+     "pts": 0.28,
      "goals": 0.06,
-     "ast": 0.23,
-     "hits": 0.38,
-     "blk": 1.57,
-     "atg": 0.0593
+     "ast": 0.22,
+     "hits": 0.37,
+     "blk": 1.58,
+     "atg": 0.0592
     },
     {
      "player": "J.J. Moser",
@@ -3241,28 +3648,28 @@
      "toi_min": 18.6,
      "line": "d3",
      "pp": null,
-     "sog": 1.24,
-     "pts": 0.24,
-     "goals": 0.1,
-     "ast": 0.15,
-     "hits": 0.65,
+     "sog": 1.18,
+     "pts": 0.23,
+     "goals": 0.09,
+     "ast": 0.14,
+     "hits": 0.64,
      "blk": 1.18,
-     "atg": 0.0931
+     "atg": 0.0893
     },
     {
-     "player": "Charle-Edouard D'Astous",
+     "player": "Gage Goncalves",
      "team": "TBL",
-     "pos": "D",
+     "pos": "F",
      "toi_min": 18.4,
-     "line": "d1",
+     "line": "f1",
      "pp": "pp1",
-     "sog": 1.45,
-     "pts": 0.51,
-     "goals": 0.1,
-     "ast": 0.41,
-     "hits": 1.31,
-     "blk": 1.23,
-     "atg": 0.0998
+     "sog": 1.78,
+     "pts": 0.58,
+     "goals": 0.23,
+     "ast": 0.35,
+     "hits": 1.65,
+     "blk": 0.61,
+     "atg": 0.2088
     },
     {
      "player": "Max Crozier",
@@ -3271,73 +3678,88 @@
      "toi_min": 18.3,
      "line": "d3",
      "pp": null,
-     "sog": 1.51,
+     "sog": 1.44,
      "pts": 0.3,
-     "goals": 0.08,
-     "ast": 0.23,
-     "hits": 1.33,
-     "blk": 1.26,
-     "atg": 0.072
+     "goals": 0.07,
+     "ast": 0.22,
+     "hits": 1.31,
+     "blk": 1.27,
+     "atg": 0.0711
     },
     {
      "player": "Erik Cernak",
      "team": "TBL",
      "pos": "D",
-     "toi_min": 17.8,
+     "toi_min": 18.0,
      "line": "d2",
      "pp": null,
-     "sog": 1.06,
+     "sog": 1.02,
      "pts": 0.36,
      "goals": 0.06,
-     "ast": 0.3,
-     "hits": 1.56,
-     "blk": 1.56,
+     "ast": 0.29,
+     "hits": 1.59,
+     "blk": 1.58,
      "atg": 0.0602
+    },
+    {
+     "player": "Victor Hedman",
+     "team": "TBL",
+     "pos": "D",
+     "toi_min": 17.9,
+     "line": "d2",
+     "pp": "pp2",
+     "sog": 1.39,
+     "pts": 0.33,
+     "goals": 0.08,
+     "ast": 0.25,
+     "hits": 0.47,
+     "blk": 1.22,
+     "atg": 0.0799
     },
     {
      "player": "Ben Kindel",
      "team": "PIT",
      "pos": "F",
+     "toi_min": 17.9,
+     "line": "f2",
+     "pp": "pp2",
+     "sog": 2.01,
+     "pts": 0.53,
+     "goals": 0.22,
+     "ast": 0.31,
+     "hits": 0.53,
+     "blk": 0.86,
+     "atg": 0.1981
+    },
+    {
+     "player": "Ilya Mikheyev",
+     "team": "TBL",
+     "pos": "F",
      "toi_min": 17.8,
      "line": "f2",
      "pp": "pp2",
-     "sog": 2.04,
-     "pts": 0.55,
-     "goals": 0.22,
-     "ast": 0.32,
-     "hits": 0.54,
-     "blk": 0.87,
-     "atg": 0.1999
+     "sog": 1.91,
+     "pts": 0.59,
+     "goals": 0.27,
+     "ast": 0.33,
+     "hits": 0.67,
+     "blk": 0.3,
+     "atg": 0.2341
     },
     {
-     "player": "Spencer Stastney",
-     "team": "PIT",
-     "pos": "D",
-     "toi_min": 17.7,
-     "line": "d1",
-     "pp": null,
-     "sog": 0.9,
-     "pts": 0.15,
-     "goals": 0.04,
-     "ast": 0.11,
-     "hits": 0.22,
-     "blk": 1.05,
-     "atg": 0.0391
-    },
-    {
-     "player": "Bryan Rust",
+     "player": "Evgeni Malkin",
      "team": "PIT",
      "pos": "F",
-     "toi_min": 17.6,
-     "line": "f1",
+     "toi_min": 17.5,
+     "line": "f2",
      "pp": "pp1",
-     "sog": 1.84,
-     "pts": 0.53,
+     "sog": 2.08,
+     "pts": 0.68,
      "goals": 0.23,
-     "ast": 0.3,
-     "hits": 0.62,
-     "blk": 0.84,
-     "atg": 0.2046
+     "ast": 0.45,
+     "hits": 0.48,
+     "blk": 0.32,
+     "atg": 0.2057
     },
     {
      "player": "Declan Carlile",
@@ -3346,58 +3768,28 @@
      "toi_min": 17.3,
      "line": "d3",
      "pp": null,
-     "sog": 1.01,
+     "sog": 1.02,
      "pts": 0.19,
      "goals": 0.06,
-     "ast": 0.14,
-     "hits": 1.1,
+     "ast": 0.13,
+     "hits": 1.08,
      "blk": 1.43,
-     "atg": 0.0549
+     "atg": 0.0578
     },
     {
-     "player": "Evgeni Malkin",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 17.3,
-     "line": "f2",
-     "pp": "pp1",
-     "sog": 2.1,
-     "pts": 0.7,
-     "goals": 0.23,
-     "ast": 0.46,
-     "hits": 0.48,
-     "blk": 0.31,
-     "atg": 0.2095
-    },
-    {
-     "player": "Victor Hedman",
-     "team": "TBL",
-     "pos": "D",
-     "toi_min": 16.4,
-     "line": "d2",
-     "pp": "pp2",
-     "sog": 1.15,
-     "pts": 0.27,
-     "goals": 0.07,
-     "ast": 0.2,
-     "hits": 0.45,
-     "blk": 1.2,
-     "atg": 0.0687
-    },
-    {
-     "player": "Ilya Mikheyev",
+     "player": "Yanni Gourde",
      "team": "TBL",
      "pos": "F",
-     "toi_min": 15.9,
-     "line": "f2",
+     "toi_min": 16.7,
+     "line": "f3",
      "pp": "pp2",
-     "sog": 1.66,
-     "pts": 0.5,
-     "goals": 0.23,
+     "sog": 1.72,
+     "pts": 0.49,
+     "goals": 0.22,
      "ast": 0.27,
-     "hits": 0.66,
-     "blk": 0.3,
-     "atg": 0.2038
+     "hits": 1.49,
+     "blk": 0.37,
+     "atg": 0.1998
     },
     {
      "player": "Tommy Novak",
@@ -3406,58 +3798,73 @@
      "toi_min": 15.8,
      "line": "f2",
      "pp": "pp2",
-     "sog": 1.63,
-     "pts": 0.47,
-     "goals": 0.21,
+     "sog": 1.62,
+     "pts": 0.45,
+     "goals": 0.2,
      "ast": 0.25,
-     "hits": 0.24,
+     "hits": 0.23,
      "blk": 0.47,
-     "atg": 0.1921
-    },
-    {
-     "player": "Gage Goncalves",
-     "team": "TBL",
-     "pos": "F",
-     "toi_min": 15.7,
-     "line": "f1",
-     "pp": "pp1",
-     "sog": 1.56,
-     "pts": 0.57,
-     "goals": 0.22,
-     "ast": 0.35,
-     "hits": 1.5,
-     "blk": 0.56,
-     "atg": 0.1936
-    },
-    {
-     "player": "Yanni Gourde",
-     "team": "TBL",
-     "pos": "F",
-     "toi_min": 15.2,
-     "line": "f3",
-     "pp": "pp2",
-     "sog": 1.51,
-     "pts": 0.43,
-     "goals": 0.19,
-     "ast": 0.24,
-     "hits": 1.45,
-     "blk": 0.36,
-     "atg": 0.1779
+     "atg": 0.1793
     },
     {
      "player": "Zemgus Girgensons",
      "team": "TBL",
      "pos": "F",
-     "toi_min": 15.2,
+     "toi_min": 15.6,
      "line": "f2",
      "pp": null,
-     "sog": 1.6,
+     "sog": 1.59,
      "pts": 0.45,
      "goals": 0.19,
      "ast": 0.26,
-     "hits": 2.63,
-     "blk": 0.73,
-     "atg": 0.1704
+     "hits": 2.73,
+     "blk": 0.76,
+     "atg": 0.1716
+    },
+    {
+     "player": "Jakob Pelletier",
+     "team": "TBL",
+     "pos": "F",
+     "toi_min": 15.5,
+     "line": "f1",
+     "pp": "pp2",
+     "sog": 1.75,
+     "pts": 0.54,
+     "goals": 0.23,
+     "ast": 0.32,
+     "hits": 1.59,
+     "blk": 0.54,
+     "atg": 0.2031
+    },
+    {
+     "player": "Ville Koivunen",
+     "team": "PIT",
+     "pos": "F",
+     "toi_min": 14.6,
+     "line": "f3",
+     "pp": "pp2",
+     "sog": 1.22,
+     "pts": 0.37,
+     "goals": 0.14,
+     "ast": 0.23,
+     "hits": 0.28,
+     "blk": 0.38,
+     "atg": 0.1285
+    },
+    {
+     "player": "Hendrix Lapierre",
+     "team": "PIT",
+     "pos": "F",
+     "toi_min": 14.5,
+     "line": "f3",
+     "pp": "pp2",
+     "sog": 1.31,
+     "pts": 0.38,
+     "goals": 0.15,
+     "ast": 0.23,
+     "hits": 1.16,
+     "blk": 0.49,
+     "atg": 0.1409
     },
     {
      "player": "Blake Lizotte",
@@ -3466,28 +3873,13 @@
      "toi_min": 13.7,
      "line": "f4",
      "pp": null,
-     "sog": 1.06,
+     "sog": 1.05,
      "pts": 0.31,
      "goals": 0.11,
-     "ast": 0.2,
-     "hits": 1.03,
+     "ast": 0.19,
+     "hits": 1.02,
      "blk": 0.71,
-     "atg": 0.1065
-    },
-    {
-     "player": "Ville Koivunen",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 13.6,
-     "line": "f3",
-     "pp": "pp2",
-     "sog": 1.13,
-     "pts": 0.34,
-     "goals": 0.13,
-     "ast": 0.21,
-     "hits": 0.27,
-     "blk": 0.37,
-     "atg": 0.117
+     "atg": 0.1047
     },
     {
      "player": "Nick Robertson",
@@ -3497,27 +3889,12 @@
      "line": "f4",
      "pp": null,
      "sog": 1.4,
-     "pts": 0.28,
+     "pts": 0.29,
      "goals": 0.16,
-     "ast": 0.12,
+     "ast": 0.13,
      "hits": 0.7,
-     "blk": 0.73,
-     "atg": 0.1491
-    },
-    {
-     "player": "Hendrix Lapierre",
-     "team": "PIT",
-     "pos": "F",
-     "toi_min": 13.1,
-     "line": "f3",
-     "pp": "pp2",
-     "sog": 1.21,
-     "pts": 0.34,
-     "goals": 0.14,
-     "ast": 0.2,
-     "hits": 1.1,
-     "blk": 0.47,
-     "atg": 0.1329
+     "blk": 0.71,
+     "atg": 0.1495
     },
     {
      "player": "Connor Dewar",
@@ -3531,68 +3908,53 @@
      "goals": 0.12,
      "ast": 0.21,
      "hits": 1.49,
-     "blk": 0.51,
-     "atg": 0.1091
-    },
-    {
-     "player": "Jakob Pelletier",
-     "team": "TBL",
-     "pos": "F",
-     "toi_min": 12.5,
-     "line": "f1",
-     "pp": "pp2",
-     "sog": 1.4,
-     "pts": 0.44,
-     "goals": 0.19,
-     "ast": 0.25,
-     "hits": 1.38,
-     "blk": 0.47,
-     "atg": 0.1742
+     "blk": 0.52,
+     "atg": 0.1096
     },
     {
      "player": "Rutger McGroarty",
      "team": "PIT",
      "pos": "F",
-     "toi_min": 12.4,
+     "toi_min": 12.9,
      "line": "f3",
      "pp": null,
-     "sog": 1.29,
-     "pts": 0.34,
-     "goals": 0.15,
+     "sog": 1.31,
+     "pts": 0.35,
+     "goals": 0.16,
      "ast": 0.19,
-     "hits": 1.62,
-     "blk": 0.54,
-     "atg": 0.1435
+     "hits": 1.7,
+     "blk": 0.56,
+     "atg": 0.1454
     },
     {
      "player": "Jeffrey Viel",
      "team": "TBL",
      "pos": "F",
-     "toi_min": 11.0,
+     "toi_min": 12.8,
      "line": "f4",
      "pp": "pp2",
-     "sog": 1.28,
-     "pts": 0.34,
-     "goals": 0.15,
-     "ast": 0.19,
+     "sog": 1.56,
+     "pts": 0.42,
+     "goals": 0.18,
+     "ast": 0.24,
      "hits": 2.57,
-     "blk": 0.41,
-     "atg": 0.1383
+     "blk": 0.42,
+     "atg": 0.1689
     },
     {
      "player": "Jansen Harkins",
      "team": "TBL",
      "pos": "F",
-     "toi_min": 10.4,
+     "toi_min": 10.9,
      "line": "f3",
      "pp": null,
-     "sog": 1.11,
-     "pts": 0.32,
-     "goals": 0.16,
-     "ast": 0.16,
-     "hits": 2.09,
-     "blk": 0.47,
-     "atg": 0.145
+     "sog": 1.12,
+     "pts": 0.33,
+     "goals": 0.17,
+     "ast": 0.17,
+     "hits": 2.2,
+     "blk": 0.49,
+     "atg": 0.1519
     },
     {
      "player": "Scott Sabourin",
@@ -3601,13 +3963,13 @@
      "toi_min": 9.4,
      "line": "f4",
      "pp": null,
-     "sog": 0.9,
-     "pts": 0.35,
-     "goals": 0.15,
-     "ast": 0.2,
+     "sog": 0.88,
+     "pts": 0.34,
+     "goals": 0.14,
+     "ast": 0.19,
      "hits": 2.21,
      "blk": 0.39,
-     "atg": 0.1379
+     "atg": 0.1314
     },
     {
      "player": "Lucas Mercuri",
@@ -3616,13 +3978,13 @@
      "toi_min": 8.8,
      "line": "f4",
      "pp": null,
-     "sog": 1.16,
-     "pts": 0.31,
+     "sog": 1.09,
+     "pts": 0.3,
      "goals": 0.15,
-     "ast": 0.16,
-     "hits": 1.12,
+     "ast": 0.15,
+     "hits": 1.11,
      "blk": 0.25,
-     "atg": 0.1393
+     "atg": 0.1368
     }
    ]
   },
@@ -3831,10 +4193,10 @@
      "market": "total",
      "side": "under",
      "line": 6.5,
-     "price": -134.0,
+     "price": -138.0,
      "model_prob": 0.6505,
-     "implied_prob": 0.546,
-     "edge": 0.1045,
+     "implied_prob": 0.5514,
+     "edge": 0.0991,
      "tier": "strong"
     },
     {
@@ -3844,8 +4206,8 @@
      "line": 0.0,
      "price": 350.0,
      "model_prob": 0.2375,
-     "implied_prob": 0.2073,
-     "edge": 0.0302,
+     "implied_prob": 0.208,
+     "edge": 0.0295,
      "tier": "lean"
     },
     {
@@ -3853,21 +4215,21 @@
      "market": "spread",
      "side": "WPG",
      "line": 1.5,
-     "price": -152.0,
+     "price": -158.0,
      "model_prob": 0.6029,
-     "implied_prob": 0.5747,
-     "edge": 0.0283,
+     "implied_prob": 0.5827,
+     "edge": 0.0203,
      "tier": "lean"
     },
     {
      "book": "fanduel",
      "market": "ml",
-     "side": "WPG",
+     "side": "MIN",
      "line": 0.0,
-     "price": 160.0,
-     "model_prob": 0.3826,
-     "implied_prob": 0.3682,
-     "edge": 0.0143,
+     "price": -172.0,
+     "model_prob": 0.6175,
+     "implied_prob": 0.6048,
+     "edge": 0.0127,
      "tier": null
     },
     {
@@ -3879,6 +4241,17 @@
      "model_prob": 0.6029,
      "implied_prob": 0.5996,
      "edge": 0.0033,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "MIN",
+     "line": 0.0,
+     "price": -110.0,
+     "model_prob": 0.4913,
+     "implied_prob": 0.4902,
+     "edge": 0.0011,
      "tier": null
     },
     {
@@ -3904,17 +4277,6 @@
      "tier": null
     },
     {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "WPG",
-     "line": 0.0,
-     "price": 240.0,
-     "model_prob": 0.2712,
-     "implied_prob": 0.2744,
-     "edge": -0.0032,
-     "tier": null
-    },
-    {
      "book": "draftkings",
      "market": "spread",
      "side": "MIN",
@@ -3928,23 +4290,12 @@
     {
      "book": "fanduel",
      "market": "ml",
-     "side": "MIN",
+     "side": "WPG",
      "line": 0.0,
-     "price": -194.0,
-     "model_prob": 0.6175,
-     "implied_prob": 0.6318,
-     "edge": -0.0143,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "MIN",
-     "line": 0.0,
-     "price": -125.0,
-     "model_prob": 0.4913,
-     "implied_prob": 0.5183,
-     "edge": -0.027,
+     "price": 142.0,
+     "model_prob": 0.3826,
+     "implied_prob": 0.3952,
+     "edge": -0.0127,
      "tier": null
     },
     {
@@ -3952,10 +4303,21 @@
      "market": "spread",
      "side": "MIN",
      "line": -1.5,
-     "price": 124.0,
+     "price": 128.0,
      "model_prob": 0.3971,
-     "implied_prob": 0.4253,
-     "edge": -0.0283,
+     "implied_prob": 0.4173,
+     "edge": -0.0203,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "WPG",
+     "line": 0.0,
+     "price": 210.0,
+     "model_prob": 0.2712,
+     "implied_prob": 0.3019,
+     "edge": -0.0307,
      "tier": null
     },
     {
@@ -3963,10 +4325,10 @@
      "market": "total",
      "side": "over",
      "line": 6.5,
-     "price": 110.0,
+     "price": 112.0,
      "model_prob": 0.3495,
-     "implied_prob": 0.454,
-     "edge": -0.1045,
+     "implied_prob": 0.4486,
+     "edge": -0.0991,
      "tier": null
     },
     {
@@ -3985,7 +4347,7 @@
     "MIN": {
      "name": "Jesper Wallstedt",
      "expected": 20.87,
-     "pull_prob": 0.0211
+     "pull_prob": 0.0208
     },
     "WPG": {
      "name": "Nico Daws",
@@ -3997,7 +4359,7 @@
     "side": "MIN",
     "p": 0.6479,
     "p_raw": 0.6175,
-    "price": -194.0,
+    "price": -172.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -4009,7 +4371,7 @@
     "line": 6.5,
     "prob": 0.6505,
     "prob_raw": 0.6505,
-    "price": -134.0,
+    "price": -138.0,
     "book": "fanduel",
     "bar": 0.7,
     "clears": false,
@@ -4020,10 +4382,10 @@
      "id": "2026-12-12-WPG-MIN-sgp4",
      "kind": "sgp4",
      "title": "4-leg slip",
-     "chance": 0.2596,
-     "miss": 0.7404,
-     "book_price": 218,
-     "lift": 1.02,
+     "chance": 0.2571,
+     "miss": 0.7429,
+     "book_price": 240,
+     "lift": 1.012,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -4034,22 +4396,22 @@
        "label": "Blake Coleman 1+ shots on goal",
        "market": "sog",
        "team": "MIN",
-       "prob": 0.8921,
-       "price": -800.0,
+       "prob": 0.8918,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.33 shots on goal in 16.1 minutes: 13.1 even strength, 1.3 power play, PP2, 1.7 penalty kill (line 2)",
+        "Projected 2.29 shots on goal in 16.1 minutes: 13.1 even strength, 1.3 power play, PP2, 1.7 penalty kill (line 2)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
         "His rates per 60 minutes: 8.0 at even strength, 12.1 on the power play, 3.7 shorthanded (34 games this season, shrunk toward his position's rate)",
         "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
         "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 77s until lines are confirmed",
         "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 0, 1, 3, 3, 4, 4, 2, 3)",
         "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
-        "Hit in 89.6% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.6% raw reads 89.2% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Hit in 89.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.5% raw reads 89.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "WPG @ MIN"
       },
@@ -4057,45 +4419,44 @@
        "label": "Brock Faber 1+ shots on goal",
        "market": "sog",
        "team": "MIN",
-       "prob": 0.887,
-       "price": -1000.0,
+       "prob": 0.8858,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 2.46 shots on goal in 26.7 minutes: 22.9 even strength, 2.2 power play, PP2, 1.6 penalty kill (pair 1)",
+        "Projected 2.45 shots on goal in 26.7 minutes: 22.9 even strength, 2.2 power play, PP2, 1.6 penalty kill (pair 1)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
         "His rates per 60 minutes: 5.2 at even strength, 7.0 on the power play, 1.2 shorthanded (13 games this season, shrunk toward his position's rate)",
         "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
         "Tonight's deployment: pp2: 38% of 310s team PP, plus part of his surplus",
         "Reached 1+ in 9 of his last 10 games (most recent first: 5, 5, 2, 2, 0, 1, 2, 2, 2, 2)",
         "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
-        "Hit in 89.1% of 20,000 simulated games",
-        "Calibrated from graded legs: 89.1% raw reads 88.7% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+        "Hit in 88.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.9% raw reads 88.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "WPG @ MIN"
       },
       {
-       "label": "Maxim Shabanov 1+ shots on goal",
+       "label": "Michael McCarron 1+ shots on goal",
        "market": "sog",
        "team": "MIN",
-       "prob": 0.8135,
-       "price": -700.0,
+       "prob": 0.8141,
+       "price": -400.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
        "why": [
-        "Projected 1.71 shots on goal in 15.0 minutes: 11.9 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 2)",
+        "Projected 1.79 shots on goal in 14.1 minutes: 12.2 even strength, 0.0 power play, 1.8 penalty kill (line 3)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
-        "His rates per 60 minutes: 5.7 at even strength, 8.1 on the power play, 3.5 shorthanded (33 games this season, shrunk toward his position's rate)",
+        "His rates per 60 minutes: 7.6 at even strength, 9.9 on the power play, 2.5 shorthanded (33 games this season, shrunk toward his position's rate)",
         "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
-        "Tonight's deployment: f2 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 186s until lines are confirmed",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 2, 3, 1, 1, 2, 2, 1, 0, 1)",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 9, 0, 0, 5, 3, 2, 1, 0, 2, 1)",
         "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
-        "Hit in 81.9% of 20,000 simulated games",
-        "Calibrated from graded legs: 81.9% raw reads 81.4% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
+        "Hit in 82.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 82.0% raw reads 81.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
        ],
        "game": "WPG @ MIN"
       },
@@ -4103,8 +4464,8 @@
        "label": "Matt Boldy anytime goal scorer",
        "market": "goals",
        "team": "MIN",
-       "prob": 0.3953,
-       "price": 125.0,
+       "prob": 0.3948,
+       "price": 120.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -4118,7 +4479,7 @@
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 0, 0, 0, 0, 1)",
         "Hit in 34.3% of 20,000 simulated games",
         "Calibrated from graded legs: 34.3% raw reads 39.5% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
        ],
        "game": "WPG @ MIN"
       }
@@ -4128,10 +4489,10 @@
      "id": "2026-12-12-WPG-MIN-atg",
      "kind": "atg",
      "title": "Anytime goal scorer",
-     "chance": 0.1408,
-     "miss": 0.8592,
-     "book_price": 519,
-     "lift": 0.994,
+     "chance": 0.1386,
+     "miss": 0.8615,
+     "book_price": 505,
+     "lift": 0.98,
      "priced": true,
      "rungs_verified": true,
      "edge": null,
@@ -4142,8 +4503,8 @@
        "label": "Matt Boldy anytime goal scorer",
        "market": "goals",
        "team": "MIN",
-       "prob": 0.3953,
-       "price": 125.0,
+       "prob": 0.3948,
+       "price": 120.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -4157,7 +4518,7 @@
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 0, 0, 0, 0, 1)",
         "Hit in 34.3% of 20,000 simulated games",
         "Calibrated from graded legs: 34.3% raw reads 39.5% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
        ],
        "game": "WPG @ MIN"
       },
@@ -4165,7 +4526,7 @@
        "label": "Joel Eriksson Ek anytime goal scorer",
        "market": "goals",
        "team": "MIN",
-       "prob": 0.3584,
+       "prob": 0.358,
        "price": 175.0,
        "book": "draftkings",
        "matchup": "strong",
@@ -4185,6 +4546,362 @@
        "game": "WPG @ MIN"
       }
      ]
+    },
+    {
+     "id": "2026-12-12-WPG-MIN-deep6",
+     "kind": "deep6",
+     "title": "6-leg slip \u00b7 deeper SGP (on request)",
+     "chance": 0.3661,
+     "miss": 0.6339,
+     "book_price": 145,
+     "lift": 1.084,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": null,
+     "kelly_stake": null,
+     "relaxed": true,
+     "filled": true,
+     "note": "Built on the owner's request (9 December 2026) for this game: a deeper same-game slip, the most likely set of the game's listed legs. Relaxed: it carries 6 shots legs on MIN's shot script (the standing rule allows 3).",
+     "legs": [
+      {
+       "label": "Blake Coleman 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.8918,
+       "price": -900.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.29 shots on goal in 16.1 minutes: 13.1 even strength, 1.3 power play, PP2, 1.7 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 8.0 at even strength, 12.1 on the power play, 3.7 shorthanded (34 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 77s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 0, 1, 3, 3, 4, 4, 2, 3)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 89.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.5% raw reads 89.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Brock Faber 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.8858,
+       "price": -900.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.45 shots on goal in 26.7 minutes: 22.9 even strength, 2.2 power play, PP2, 1.6 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.2 at even strength, 7.0 on the power play, 1.2 shorthanded (13 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: pp2: 38% of 310s team PP, plus part of his surplus",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 5, 5, 2, 2, 0, 1, 2, 2, 2, 2)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 88.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.9% raw reads 88.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Michael McCarron 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.8141,
+       "price": -400.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.79 shots on goal in 14.1 minutes: 12.2 even strength, 0.0 power play, 1.8 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 7.6 at even strength, 9.9 on the power play, 2.5 shorthanded (33 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 9, 0, 0, 5, 3, 2, 1, 0, 2, 1)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 82.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 82.0% raw reads 81.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Maxim Shabanov 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.8104,
+       "price": -650.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.71 shots on goal in 15.0 minutes: 11.9 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.7 at even strength, 8.1 on the power play, 3.5 shorthanded (33 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f2 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 186s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 2, 3, 1, 1, 2, 2, 1, 0, 1)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 81.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.6% raw reads 81.0% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Ryan Hartman 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.807,
+       "price": -525.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.68 shots on goal in 14.1 minutes: 12.8 even strength, 1.3 power play, PP2, 0.0 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.1 at even strength, 11.0 on the power play, 3.4 shorthanded (34 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 76s until lines are confirmed",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 3, 1, 1, 0, 2, 1, 2, 0)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 81.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.3% raw reads 80.7% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Matt Boldy 2+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.8035,
+       "price": -650.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 3.42 shots on goal in 21.2 minutes: 17.1 even strength, 3.3 power play, PP1, 0.8 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 8.4 at even strength, 12.6 on the power play, 7.2 shorthanded (34 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: pp1: 62% of 310s team PP, plus part of his surplus",
+        "Reached 2+ in 6 of his last 10 games (most recent first: 6, 0, 1, 5, 1, 1, 2, 3, 5, 2)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 80.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 80.9% raw reads 80.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-12-WPG-MIN-deep8",
+     "kind": "deep8",
+     "title": "8-leg slip \u00b7 deeper SGP (on request)",
+     "chance": 0.182,
+     "miss": 0.818,
+     "book_price": 464,
+     "lift": 1.239,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": null,
+     "kelly_stake": null,
+     "relaxed": true,
+     "filled": true,
+     "note": "Built on the owner's request (9 December 2026) for this game: a deeper same-game slip, the most likely set of the game's listed legs. Relaxed: it carries 6 shots legs on MIN's shot script (the standing rule allows 3); Matt Boldy 1+ points (70%) is under the 70% leg floor; Joel Eriksson Ek 1+ points (63%) is under the 70% leg floor.",
+     "legs": [
+      {
+       "label": "Blake Coleman 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.8918,
+       "price": -900.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.29 shots on goal in 16.1 minutes: 13.1 even strength, 1.3 power play, PP2, 1.7 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 8.0 at even strength, 12.1 on the power play, 3.7 shorthanded (34 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 77s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 0, 1, 3, 3, 4, 4, 2, 3)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 89.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 89.5% raw reads 89.2% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Brock Faber 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.8858,
+       "price": -900.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.45 shots on goal in 26.7 minutes: 22.9 even strength, 2.2 power play, PP2, 1.6 penalty kill (pair 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.2 at even strength, 7.0 on the power play, 1.2 shorthanded (13 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: pp2: 38% of 310s team PP, plus part of his surplus",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 5, 5, 2, 2, 0, 1, 2, 2, 2, 2)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 88.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.9% raw reads 88.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Michael McCarron 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.8141,
+       "price": -400.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.79 shots on goal in 14.1 minutes: 12.2 even strength, 0.0 power play, 1.8 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 7.6 at even strength, 9.9 on the power play, 2.5 shorthanded (33 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 9, 0, 0, 5, 3, 2, 1, 0, 2, 1)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 82.0% of 20,000 simulated games",
+        "Calibrated from graded legs: 82.0% raw reads 81.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Maxim Shabanov 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.8104,
+       "price": -650.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.71 shots on goal in 15.0 minutes: 11.9 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 5.7 at even strength, 8.1 on the power play, 3.5 shorthanded (33 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f2 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 186s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 2, 3, 1, 1, 2, 2, 1, 0, 1)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 81.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.6% raw reads 81.0% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Ryan Hartman 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.807,
+       "price": -525.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.68 shots on goal in 14.1 minutes: 12.8 even strength, 1.3 power play, PP2, 0.0 penalty kill (line 3)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.1 at even strength, 11.0 on the power play, 3.4 shorthanded (34 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 76s until lines are confirmed",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 3, 1, 1, 0, 2, 1, 2, 0)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 81.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 81.3% raw reads 80.7% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Bobby Brink 1+ shots on goal",
+       "market": "sog",
+       "team": "MIN",
+       "prob": 0.7929,
+       "price": -425.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.59 shots on goal in 13.1 minutes: 11.9 even strength, 1.2 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.2 at even strength, 11.1 on the power play, 3.4 shorthanded (34 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.06; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1 on the projected lines: power-play time kept at his usual 71s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 2, 3, 1, 2, 4, 1, 1, 1, 0)",
+        "Script: MIN project for 29.3 shots on goal against WPG; when it trails after two periods it shoots +1% against its average",
+        "Hit in 79.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 79.9% raw reads 79.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -425 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Matt Boldy 1+ points",
+       "market": "pts",
+       "team": "MIN",
+       "prob": 0.6963,
+       "price": -270.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 1.03 points in 21.2 minutes: 17.1 even strength, 3.3 power play, PP1, 0.8 penalty kill (line 1)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+        "MIN expected goals 2.87 before empty net and overtime (0.50 of it on the power play), against Nico Daws (GSAx +0.11 per 60)",
+        "His share: 1.02 expected goals and 1.51 assists per 60 at even strength, 1.71 and 3.13 on the power play; on the ice for 3.6 team expected goals per 60",
+        "Tonight's deployment: pp1: 62% of 310s team PP, plus part of his surplus",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 1, 2, 0, 1, 0, 3, 2)",
+        "Hit in 64.7% of 20,000 simulated games",
+        "Calibrated from graded legs: 64.7% raw reads 69.6% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -270 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      },
+      {
+       "label": "Joel Eriksson Ek 1+ points",
+       "market": "pts",
+       "team": "MIN",
+       "prob": 0.6328,
+       "price": -175.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_verified": true,
+       "why": [
+        "Projected 0.86 points in 19.6 minutes: 15.7 even strength, 3.0 power play, PP1, 0.8 penalty kill (line 1)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+        "MIN expected goals 2.87 before empty net and overtime (0.50 of it on the power play), against Nico Daws (GSAx +0.11 per 60)",
+        "His share: 1.03 expected goals and 1.11 assists per 60 at even strength, 2.47 and 2.98 on the power play; on the ice for 3.5 team expected goals per 60",
+        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 182s until lines are confirmed",
+        "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 0, 0, 0, 0, 2, 0, 3, 0)",
+        "Hit in 57.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 57.9% raw reads 63.3% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -175 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN"
+      }
+     ]
     }
    ],
    "removed_count": 475,
@@ -4196,13 +4913,13 @@
      "toi_min": 27.5,
      "line": "d1",
      "pp": "pp1",
-     "sog": 2.57,
+     "sog": 2.54,
      "pts": 0.87,
      "goals": 0.15,
      "ast": 0.72,
-     "hits": 0.2,
-     "blk": 0.93,
-     "atg": 0.1393
+     "hits": 0.19,
+     "blk": 0.92,
+     "atg": 0.1391
     },
     {
      "player": "Brock Faber",
@@ -4211,13 +4928,13 @@
      "toi_min": 26.7,
      "line": "d1",
      "pp": "pp2",
-     "sog": 2.46,
-     "pts": 0.55,
+     "sog": 2.45,
+     "pts": 0.54,
      "goals": 0.13,
-     "ast": 0.42,
-     "hits": 0.36,
-     "blk": 1.51,
-     "atg": 0.1212
+     "ast": 0.41,
+     "hits": 0.35,
+     "blk": 1.5,
+     "atg": 0.1211
     },
     {
      "player": "Josh Morrissey",
@@ -4226,13 +4943,13 @@
      "toi_min": 23.2,
      "line": "d1",
      "pp": "pp1",
-     "sog": 1.73,
+     "sog": 1.71,
      "pts": 0.46,
-     "goals": 0.08,
+     "goals": 0.09,
      "ast": 0.37,
-     "hits": 0.47,
-     "blk": 1.34,
-     "atg": 0.0817
+     "hits": 0.46,
+     "blk": 1.33,
+     "atg": 0.0824
     },
     {
      "player": "Neal Pionk",
@@ -4241,13 +4958,13 @@
      "toi_min": 22.7,
      "line": "d2",
      "pp": "pp2",
-     "sog": 1.57,
+     "sog": 1.56,
      "pts": 0.28,
      "goals": 0.08,
      "ast": 0.2,
-     "hits": 2.1,
+     "hits": 2.11,
      "blk": 1.23,
-     "atg": 0.0736
+     "atg": 0.0742
     },
     {
      "player": "Kyle Connor",
@@ -4256,13 +4973,13 @@
      "toi_min": 22.1,
      "line": "f1",
      "pp": "pp1",
-     "sog": 3.27,
+     "sog": 3.24,
      "pts": 0.88,
      "goals": 0.39,
      "ast": 0.49,
      "hits": 0.39,
-     "blk": 0.38,
-     "atg": 0.3234
+     "blk": 0.37,
+     "atg": 0.3214
     },
     {
      "player": "Mark Scheifele",
@@ -4271,13 +4988,13 @@
      "toi_min": 21.4,
      "line": "f1",
      "pp": "pp1",
-     "sog": 2.03,
+     "sog": 2.05,
      "pts": 0.88,
      "goals": 0.28,
-     "ast": 0.59,
+     "ast": 0.6,
      "hits": 0.48,
      "blk": 0.64,
-     "atg": 0.2482
+     "atg": 0.2469
     },
     {
      "player": "Matt Boldy",
@@ -4286,13 +5003,13 @@
      "toi_min": 21.2,
      "line": "f1",
      "pp": "pp1",
-     "sog": 3.41,
+     "sog": 3.42,
      "pts": 1.03,
      "goals": 0.42,
      "ast": 0.61,
-     "hits": 0.72,
-     "blk": 0.66,
-     "atg": 0.343
+     "hits": 0.71,
+     "blk": 0.67,
+     "atg": 0.3426
     },
     {
      "player": "Dylan Samberg",
@@ -4301,13 +5018,13 @@
      "toi_min": 20.7,
      "line": "d2",
      "pp": null,
-     "sog": 1.07,
+     "sog": 1.06,
      "pts": 0.24,
      "goals": 0.05,
      "ast": 0.19,
-     "hits": 0.88,
-     "blk": 1.4,
-     "atg": 0.0449
+     "hits": 0.89,
+     "blk": 1.41,
+     "atg": 0.0444
     },
     {
      "player": "Joel Eriksson Ek",
@@ -4320,9 +5037,9 @@
      "pts": 0.86,
      "goals": 0.37,
      "ast": 0.49,
-     "hits": 1.4,
+     "hits": 1.39,
      "blk": 0.49,
-     "atg": 0.3085
+     "atg": 0.3082
     },
     {
      "player": "Jared Spurgeon",
@@ -4331,12 +5048,12 @@
      "toi_min": 18.8,
      "line": "d2",
      "pp": null,
-     "sog": 1.15,
+     "sog": 1.16,
      "pts": 0.31,
      "goals": 0.07,
      "ast": 0.24,
-     "hits": 0.94,
-     "blk": 1.55,
+     "hits": 0.93,
+     "blk": 1.56,
      "atg": 0.0683
     },
     {
@@ -4348,11 +5065,11 @@
      "pp": null,
      "sog": 1.05,
      "pts": 0.15,
-     "goals": 0.04,
-     "ast": 0.1,
-     "hits": 1.54,
-     "blk": 1.48,
-     "atg": 0.0432
+     "goals": 0.05,
+     "ast": 0.11,
+     "hits": 1.57,
+     "blk": 1.47,
+     "atg": 0.0445
     },
     {
      "player": "Elias Salomonsson",
@@ -4363,11 +5080,11 @@
      "pp": null,
      "sog": 1.2,
      "pts": 0.2,
-     "goals": 0.05,
+     "goals": 0.04,
      "ast": 0.15,
      "hits": 1.41,
-     "blk": 0.89,
-     "atg": 0.0442
+     "blk": 0.88,
+     "atg": 0.0432
     },
     {
      "player": "Cole Perfetti",
@@ -4376,13 +5093,13 @@
      "toi_min": 17.1,
      "line": "f2",
      "pp": "pp1",
-     "sog": 2.09,
+     "sog": 2.1,
      "pts": 0.59,
      "goals": 0.25,
      "ast": 0.34,
      "hits": 1.1,
      "blk": 0.41,
-     "atg": 0.2217
+     "atg": 0.2195
     },
     {
      "player": "Dawson Mercer",
@@ -4391,13 +5108,13 @@
      "toi_min": 16.7,
      "line": "f2",
      "pp": "pp2",
-     "sog": 1.54,
-     "pts": 0.44,
-     "goals": 0.18,
+     "sog": 1.56,
+     "pts": 0.43,
+     "goals": 0.17,
      "ast": 0.26,
      "hits": 0.48,
-     "blk": 0.5,
-     "atg": 0.1624
+     "blk": 0.51,
+     "atg": 0.1602
     },
     {
      "player": "Gabriel Vilardi",
@@ -4406,13 +5123,13 @@
      "toi_min": 16.4,
      "line": "f3",
      "pp": "pp1",
-     "sog": 1.59,
+     "sog": 1.61,
      "pts": 0.57,
      "goals": 0.23,
      "ast": 0.34,
      "hits": 0.24,
-     "blk": 0.38,
-     "atg": 0.2059
+     "blk": 0.39,
+     "atg": 0.2061
     },
     {
      "player": "Blake Coleman",
@@ -4421,13 +5138,13 @@
      "toi_min": 16.1,
      "line": "f2",
      "pp": "pp2",
-     "sog": 2.33,
+     "sog": 2.29,
      "pts": 0.56,
      "goals": 0.28,
      "ast": 0.28,
-     "hits": 1.68,
+     "hits": 1.67,
      "blk": 0.58,
-     "atg": 0.2459
+     "atg": 0.2457
     },
     {
      "player": "Danila Yurov",
@@ -4436,13 +5153,13 @@
      "toi_min": 16.0,
      "line": "f2",
      "pp": "pp2",
-     "sog": 1.71,
-     "pts": 0.5,
-     "goals": 0.25,
+     "sog": 1.74,
+     "pts": 0.49,
+     "goals": 0.24,
      "ast": 0.25,
      "hits": 0.73,
      "blk": 0.68,
-     "atg": 0.2169
+     "atg": 0.2167
     },
     {
      "player": "Matt Kiersted",
@@ -4456,8 +5173,8 @@
      "goals": 0.06,
      "ast": 0.16,
      "hits": 0.82,
-     "blk": 1.34,
-     "atg": 0.0563
+     "blk": 1.31,
+     "atg": 0.0565
     },
     {
      "player": "Morgan Barron",
@@ -4466,13 +5183,13 @@
      "toi_min": 15.9,
      "line": "f2",
      "pp": null,
-     "sog": 1.74,
+     "sog": 1.72,
      "pts": 0.39,
      "goals": 0.19,
      "ast": 0.2,
-     "hits": 2.21,
-     "blk": 0.75,
-     "atg": 0.1724
+     "hits": 2.19,
+     "blk": 0.74,
+     "atg": 0.1741
     },
     {
      "player": "Viggo Bj\u00f6rck",
@@ -4484,10 +5201,10 @@
      "sog": 1.25,
      "pts": 0.41,
      "goals": 0.14,
-     "ast": 0.27,
+     "ast": 0.26,
      "hits": 0.95,
      "blk": 0.34,
-     "atg": 0.1316
+     "atg": 0.1322
     },
     {
      "player": "Maxim Shabanov",
@@ -4502,7 +5219,7 @@
      "ast": 0.31,
      "hits": 0.6,
      "blk": 0.4,
-     "atg": 0.1994
+     "atg": 0.1991
     },
     {
      "player": "Adam Lowry",
@@ -4517,7 +5234,7 @@
      "ast": 0.18,
      "hits": 1.97,
      "blk": 0.54,
-     "atg": 0.1389
+     "atg": 0.1375
     },
     {
      "player": "Henry Thrun",
@@ -4530,9 +5247,9 @@
      "pts": 0.1,
      "goals": 0.02,
      "ast": 0.07,
-     "hits": 0.95,
-     "blk": 0.95,
-     "atg": 0.0242
+     "hits": 0.94,
+     "blk": 0.96,
+     "atg": 0.0239
     },
     {
      "player": "Zach Bogosian",
@@ -4546,7 +5263,7 @@
      "goals": 0.03,
      "ast": 0.13,
      "hits": 0.97,
-     "blk": 0.7,
+     "blk": 0.71,
      "atg": 0.0295
     },
     {
@@ -4554,15 +5271,15 @@
      "team": "MIN",
      "pos": "F",
      "toi_min": 14.1,
-     "line": "f1",
-     "pp": "pp1",
+     "line": "f3",
+     "pp": "pp2",
      "sog": 1.68,
-     "pts": 0.59,
+     "pts": 0.52,
      "goals": 0.2,
-     "ast": 0.39,
-     "hits": 0.7,
+     "ast": 0.32,
+     "hits": 0.71,
      "blk": 0.79,
-     "atg": 0.1817
+     "atg": 0.1816
     },
     {
      "player": "Michael McCarron",
@@ -4571,43 +5288,43 @@
      "toi_min": 14.1,
      "line": "f3",
      "pp": null,
-     "sog": 1.77,
+     "sog": 1.79,
      "pts": 0.38,
      "goals": 0.18,
      "ast": 0.2,
-     "hits": 2.11,
-     "blk": 0.82,
-     "atg": 0.1638
+     "hits": 2.14,
+     "blk": 0.83,
+     "atg": 0.1636
     },
     {
      "player": "Bobby Brink",
      "team": "MIN",
      "pos": "F",
      "toi_min": 13.1,
-     "line": "f3",
-     "pp": "pp2",
-     "sog": 1.6,
-     "pts": 0.48,
+     "line": "f1",
+     "pp": "pp1",
+     "sog": 1.59,
+     "pts": 0.54,
      "goals": 0.22,
-     "ast": 0.26,
+     "ast": 0.33,
      "hits": 0.81,
-     "blk": 0.42,
-     "atg": 0.194
+     "blk": 0.43,
+     "atg": 0.1941
     },
     {
      "player": "David Spacek",
      "team": "MIN",
      "pos": "D",
-     "toi_min": 11.9,
+     "toi_min": 12.2,
      "line": "d3",
-     "pp": null,
-     "sog": 0.82,
-     "pts": 0.18,
-     "goals": 0.03,
-     "ast": 0.14,
+     "pp": "pp2",
+     "sog": 0.84,
+     "pts": 0.2,
+     "goals": 0.04,
+     "ast": 0.16,
      "hits": 0.4,
-     "blk": 0.83,
-     "atg": 0.0338
+     "blk": 0.85,
+     "atg": 0.0367
     },
     {
      "player": "Vladislav Namestnikov",
@@ -4616,13 +5333,13 @@
      "toi_min": 11.9,
      "line": "f4",
      "pp": "pp2",
-     "sog": 1.12,
+     "sog": 1.13,
      "pts": 0.23,
      "goals": 0.11,
      "ast": 0.12,
      "hits": 1.03,
-     "blk": 0.48,
-     "atg": 0.1029
+     "blk": 0.47,
+     "atg": 0.1036
     },
     {
      "player": "Nico Sturm",
@@ -4635,24 +5352,9 @@
      "pts": 0.29,
      "goals": 0.11,
      "ast": 0.18,
-     "hits": 1.15,
+     "hits": 1.17,
      "blk": 0.32,
-     "atg": 0.1058
-    },
-    {
-     "player": "Marcus Foligno",
-     "team": "MIN",
-     "pos": "F",
-     "toi_min": 10.6,
-     "line": "f3",
-     "pp": "pp2",
-     "sog": 1.07,
-     "pts": 0.33,
-     "goals": 0.13,
-     "ast": 0.19,
-     "hits": 2.48,
-     "blk": 0.44,
-     "atg": 0.1225
+     "atg": 0.1057
     },
     {
      "player": "Dylan Gambrell",
@@ -4670,19 +5372,34 @@
      "atg": 0.1442
     },
     {
+     "player": "Marcus Foligno",
+     "team": "MIN",
+     "pos": "F",
+     "toi_min": 10.5,
+     "line": "f3",
+     "pp": null,
+     "sog": 1.06,
+     "pts": 0.32,
+     "goals": 0.13,
+     "ast": 0.19,
+     "hits": 2.5,
+     "blk": 0.43,
+     "atg": 0.1222
+    },
+    {
      "player": "Isak Rosen",
      "team": "WPG",
      "pos": "F",
      "toi_min": 10.0,
      "line": "f3",
      "pp": "pp2",
-     "sog": 0.89,
+     "sog": 0.9,
      "pts": 0.19,
      "goals": 0.09,
      "ast": 0.11,
-     "hits": 0.54,
+     "hits": 0.55,
      "blk": 0.39,
-     "atg": 0.0828
+     "atg": 0.0825
     },
     {
      "player": "Cole Koepke",
@@ -4691,13 +5408,13 @@
      "toi_min": 8.8,
      "line": "f4",
      "pp": null,
-     "sog": 1.01,
+     "sog": 1.0,
      "pts": 0.17,
      "goals": 0.09,
      "ast": 0.09,
      "hits": 2.32,
-     "blk": 0.3,
-     "atg": 0.0841
+     "blk": 0.31,
+     "atg": 0.0838
     },
     {
      "player": "Tyler Pitlick",
@@ -4706,13 +5423,13 @@
      "toi_min": 8.2,
      "line": "f4",
      "pp": null,
-     "sog": 0.95,
-     "pts": 0.2,
+     "sog": 0.96,
+     "pts": 0.19,
      "goals": 0.11,
      "ast": 0.09,
-     "hits": 1.79,
-     "blk": 0.52,
-     "atg": 0.1011
+     "hits": 1.8,
+     "blk": 0.51,
+     "atg": 0.1012
     }
    ]
   }
@@ -4722,9 +5439,9 @@
    "id": "2026-12-12-sc1-8477404",
    "kind": "sc1-8477404",
    "title": "Anytime scorer single",
-   "chance": 0.4394,
-   "miss": 0.5606,
-   "book_price": 105,
+   "chance": 0.3946,
+   "miss": 0.6054,
+   "book_price": 110,
    "games": [
     "PIT @ TBL"
    ],
@@ -4732,9 +5449,7 @@
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-12T20:30:00Z",
-   "includes_early": [
-    "PIT @ TBL"
-   ],
+   "includes_early": [],
    "longshot": false,
    "relaxed": false,
    "note": "",
@@ -4743,22 +5458,66 @@
      "label": "Jake Guentzel anytime goal scorer",
      "market": "goals",
      "team": "TBL",
-     "prob": 0.4394,
-     "price": 105.0,
+     "prob": 0.3946,
+     "price": 110.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
-      "Projected 0.49 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
+      "Projected 0.42 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
       "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
       "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
       "His share: 1.07 expected goals and 1.30 assists per 60 at even strength, 1.83 and 3.80 on the power play; on the ice for 3.5 team expected goals per 60",
       "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -43s EV, pp1: 62% of 328s team PP, plus part of his surplus",
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 2, 0, 0, 0, 2)",
-      "Hit in 38.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 38.5% raw reads 43.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
+      "Hit in 34.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 34.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +110 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ TBL"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-sc1-8478010",
+   "kind": "sc1-8478010",
+   "title": "Anytime scorer single",
+   "chance": 0.31585,
+   "miss": 0.68415,
+   "book_price": 145,
+   "games": [
+    "PIT @ TBL"
+   ],
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-12T20:30:00Z",
+   "includes_early": [],
+   "longshot": false,
+   "relaxed": false,
+   "note": "",
+   "legs": [
+    {
+     "label": "Brayden Point anytime goal scorer",
+     "market": "goals",
+     "team": "TBL",
+     "prob": 0.3159,
+     "price": 145.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.32 goals in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
+      "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
+      "His share: 0.85 expected goals and 1.56 assists per 60 at even strength, 2.15 and 1.71 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 0.92 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 328s team PP, plus part of his surplus",
+      "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 26.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 26.9% raw reads 31.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ TBL"
     }
@@ -4768,9 +5527,9 @@
    "id": "2026-12-12-sc1-8481557",
    "kind": "sc1-8481557",
    "title": "Anytime scorer single",
-   "chance": 0.3953,
-   "miss": 0.6047,
-   "book_price": 125,
+   "chance": 0.3948,
+   "miss": 0.6052,
+   "book_price": 120,
    "games": [
     "WPG @ MIN"
    ],
@@ -4789,8 +5548,8 @@
      "label": "Matt Boldy anytime goal scorer",
      "market": "goals",
      "team": "MIN",
-     "prob": 0.3953,
-     "price": 125.0,
+     "prob": 0.3948,
+     "price": 120.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4804,55 +5563,9 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 0, 0, 0, 0, 1)",
       "Hit in 34.3% of 20,000 simulated games",
       "Calibrated from graded legs: 34.3% raw reads 39.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ MIN"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-12-sc1-8478010",
-   "kind": "sc1-8478010",
-   "title": "Anytime scorer single",
-   "chance": 0.36485,
-   "miss": 0.63515,
-   "book_price": 145,
-   "games": [
-    "PIT @ TBL"
-   ],
-   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
-   "rungs_verified": true,
-   "priced": true,
-   "start_utc": "2026-12-12T20:30:00Z",
-   "includes_early": [
-    "PIT @ TBL"
-   ],
-   "longshot": false,
-   "relaxed": false,
-   "note": "",
-   "legs": [
-    {
-     "label": "Brayden Point anytime goal scorer",
-     "market": "goals",
-     "team": "TBL",
-     "prob": 0.3649,
-     "price": 145.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.38 goals in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
-      "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
-      "His share: 0.85 expected goals and 1.56 assists per 60 at even strength, 2.15 and 1.71 on the power play; on the ice for 3.2 team expected goals per 60",
-      "Finishing 0.92 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1: 62% of 328s team PP, plus part of his surplus",
-      "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
-      "Hit in 31.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.4% raw reads 36.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
-     ],
-     "game": "PIT @ TBL"
     }
    ]
   },
@@ -4860,8 +5573,8 @@
    "id": "2026-12-12-sc1-8478493",
    "kind": "sc1-8478493",
    "title": "Anytime scorer single",
-   "chance": 0.35835,
-   "miss": 0.64165,
+   "chance": 0.35805,
+   "miss": 0.64195,
    "book_price": 175,
    "games": [
     "WPG @ MIN"
@@ -4881,7 +5594,7 @@
      "label": "Joel Eriksson Ek anytime goal scorer",
      "market": "goals",
      "team": "MIN",
-     "prob": 0.3584,
+     "prob": 0.358,
      "price": 175.0,
      "book": "draftkings",
      "matchup": "strong",
@@ -4903,24 +5616,20 @@
    ]
   },
   {
-   "id": "2026-12-12-sc2-8477404-8481557",
-   "kind": "sc2-8477404-8481557",
+   "id": "2026-12-12-sc2-8477404-8478010",
+   "kind": "sc2-8477404-8478010",
    "title": "Anytime scorer double",
-   "chance": 0.17369,
-   "miss": 0.82631,
-   "book_price": 361,
+   "chance": 0.1254,
+   "miss": 0.8746,
+   "book_price": 415,
    "games": [
-    "PIT @ TBL",
-    "WPG @ MIN"
+    "PIT @ TBL"
    ],
    "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "rungs_verified": true,
    "priced": true,
    "start_utc": "2026-12-12T20:30:00Z",
-   "includes_early": [
-    "PIT @ TBL",
-    "WPG @ MIN"
-   ],
+   "includes_early": [],
    "longshot": false,
    "relaxed": false,
    "note": "",
@@ -4929,31 +5638,77 @@
      "label": "Jake Guentzel anytime goal scorer",
      "market": "goals",
      "team": "TBL",
-     "prob": 0.4394,
-     "price": 105.0,
+     "prob": 0.3946,
+     "price": 110.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
-      "Projected 0.49 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
+      "Projected 0.42 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
       "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
       "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
       "His share: 1.07 expected goals and 1.30 assists per 60 at even strength, 1.83 and 3.80 on the power play; on the ice for 3.5 team expected goals per 60",
       "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -43s EV, pp1: 62% of 328s team PP, plus part of his surplus",
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 2, 0, 0, 0, 2)",
-      "Hit in 38.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 38.5% raw reads 43.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
+      "Hit in 34.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 34.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +110 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ TBL"
     },
     {
+     "label": "Brayden Point anytime goal scorer",
+     "market": "goals",
+     "team": "TBL",
+     "prob": 0.3159,
+     "price": 145.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.32 goals in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
+      "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
+      "His share: 0.85 expected goals and 1.56 assists per 60 at even strength, 2.15 and 1.71 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Finishing 0.92 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 328s team PP, plus part of his surplus",
+      "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 26.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 26.9% raw reads 31.6% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
+     ],
+     "game": "PIT @ TBL"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-sc2-8478493-8481557",
+   "kind": "sc2-8478493-8481557",
+   "title": "Anytime scorer double",
+   "chance": 0.13855,
+   "miss": 0.86145,
+   "book_price": 505,
+   "games": [
+    "WPG @ MIN"
+   ],
+   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-12T20:30:00Z",
+   "includes_early": [
+    "WPG @ MIN"
+   ],
+   "longshot": false,
+   "relaxed": false,
+   "note": "",
+   "legs": [
+    {
      "label": "Matt Boldy anytime goal scorer",
      "market": "goals",
      "team": "MIN",
-     "prob": 0.3953,
-     "price": 125.0,
+     "prob": 0.3948,
+     "price": 120.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -4967,63 +5722,15 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 0, 0, 0, 0, 1)",
       "Hit in 34.3% of 20,000 simulated games",
       "Calibrated from graded legs: 34.3% raw reads 39.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ MIN"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-12-sc2-8478010-8478493",
-   "kind": "sc2-8478010-8478493",
-   "title": "Anytime scorer double",
-   "chance": 0.13074,
-   "miss": 0.86926,
-   "book_price": 574,
-   "games": [
-    "PIT @ TBL",
-    "WPG @ MIN"
-   ],
-   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
-   "rungs_verified": true,
-   "priced": true,
-   "start_utc": "2026-12-12T20:30:00Z",
-   "includes_early": [
-    "PIT @ TBL",
-    "WPG @ MIN"
-   ],
-   "longshot": false,
-   "relaxed": false,
-   "note": "",
-   "legs": [
-    {
-     "label": "Brayden Point anytime goal scorer",
-     "market": "goals",
-     "team": "TBL",
-     "prob": 0.3649,
-     "price": 145.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.38 goals in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
-      "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
-      "His share: 0.85 expected goals and 1.56 assists per 60 at even strength, 2.15 and 1.71 on the power play; on the ice for 3.2 team expected goals per 60",
-      "Finishing 0.92 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1: 62% of 328s team PP, plus part of his surplus",
-      "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
-      "Hit in 31.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.4% raw reads 36.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
-     ],
-     "game": "PIT @ TBL"
     },
     {
      "label": "Joel Eriksson Ek anytime goal scorer",
      "market": "goals",
      "team": "MIN",
-     "prob": 0.3584,
+     "prob": 0.358,
      "price": 175.0,
      "book": "draftkings",
      "matchup": "strong",
@@ -5045,12 +5752,12 @@
    ]
   },
   {
-   "id": "2026-12-12-sc3-8477404-8478010-8481557",
-   "kind": "sc3-8477404-8478010-8481557",
+   "id": "2026-12-12-sc3-8477404-8478493-8481557",
+   "kind": "sc3-8477404-8478493-8481557",
    "title": "Anytime scorer triple",
-   "chance": 0.06378,
-   "miss": 0.93622,
-   "book_price": 1030,
+   "chance": 0.05467,
+   "miss": 0.94533,
+   "book_price": 1171,
    "games": [
     "PIT @ TBL",
     "WPG @ MIN"
@@ -5060,7 +5767,6 @@
    "priced": true,
    "start_utc": "2026-12-12T20:30:00Z",
    "includes_early": [
-    "PIT @ TBL",
     "WPG @ MIN"
    ],
    "longshot": false,
@@ -5071,45 +5777,22 @@
      "label": "Jake Guentzel anytime goal scorer",
      "market": "goals",
      "team": "TBL",
-     "prob": 0.4394,
-     "price": 105.0,
+     "prob": 0.3946,
+     "price": 110.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
-      "Projected 0.49 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
+      "Projected 0.42 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
       "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
       "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
       "His share: 1.07 expected goals and 1.30 assists per 60 at even strength, 1.83 and 3.80 on the power play; on the ice for 3.5 team expected goals per 60",
       "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -43s EV, pp1: 62% of 328s team PP, plus part of his surplus",
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 2, 0, 0, 0, 2)",
-      "Hit in 38.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 38.5% raw reads 43.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
-     ],
-     "game": "PIT @ TBL"
-    },
-    {
-     "label": "Brayden Point anytime goal scorer",
-     "market": "goals",
-     "team": "TBL",
-     "prob": 0.3649,
-     "price": 145.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.38 goals in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
-      "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
-      "His share: 0.85 expected goals and 1.56 assists per 60 at even strength, 2.15 and 1.71 on the power play; on the ice for 3.2 team expected goals per 60",
-      "Finishing 0.92 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1: 62% of 328s team PP, plus part of his surplus",
-      "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
-      "Hit in 31.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.4% raw reads 36.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
+      "Hit in 34.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 34.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +110 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ TBL"
     },
@@ -5117,8 +5800,8 @@
      "label": "Matt Boldy anytime goal scorer",
      "market": "goals",
      "team": "MIN",
-     "prob": 0.3953,
-     "price": 125.0,
+     "prob": 0.3948,
+     "price": 120.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -5132,7 +5815,30 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 0, 0, 0, 0, 1)",
       "Hit in 34.3% of 20,000 simulated games",
       "Calibrated from graded legs: 34.3% raw reads 39.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
+     ],
+     "game": "WPG @ MIN"
+    },
+    {
+     "label": "Joel Eriksson Ek anytime goal scorer",
+     "market": "goals",
+     "team": "MIN",
+     "prob": 0.358,
+     "price": 175.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.37 goals in 19.6 minutes: 15.7 even strength, 3.0 power play, PP1, 0.8 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
+      "MIN expected goals 2.87 before empty net and overtime (0.50 of it on the power play), against Nico Daws (GSAx +0.11 per 60)",
+      "His share: 1.03 expected goals and 1.11 assists per 60 at even strength, 2.47 and 2.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Finishing 0.92 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 182s until lines are confirmed",
+      "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 2, 0, 2, 0)",
+      "Hit in 30.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 30.8% raw reads 35.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ MIN"
     }
@@ -5142,9 +5848,9 @@
    "id": "2026-12-12-sc4-8477404-8478010-8478493-8481557",
    "kind": "sc4-8477404-8478010-8478493-8481557",
    "title": "Anytime scorer quadruple \u00b7 longshot",
-   "chance": 0.02272,
-   "miss": 0.97728,
-   "book_price": 3008,
+   "chance": 0.01737,
+   "miss": 0.98263,
+   "book_price": 3013,
    "games": [
     "PIT @ TBL",
     "WPG @ MIN"
@@ -5154,7 +5860,6 @@
    "priced": true,
    "start_utc": "2026-12-12T20:30:00Z",
    "includes_early": [
-    "PIT @ TBL",
     "WPG @ MIN"
    ],
    "longshot": true,
@@ -5165,22 +5870,22 @@
      "label": "Jake Guentzel anytime goal scorer",
      "market": "goals",
      "team": "TBL",
-     "prob": 0.4394,
-     "price": 105.0,
+     "prob": 0.3946,
+     "price": 110.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
-      "Projected 0.49 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
+      "Projected 0.42 goals in 20.1 minutes: 15.2 even strength, 3.7 power play, PP1, 1.2 penalty kill (line 2)",
       "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
       "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
       "His share: 1.07 expected goals and 1.30 assists per 60 at even strength, 1.83 and 3.80 on the power play; on the ice for 3.5 team expected goals per 60",
       "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: f2 tonight, usually f1 minutes: -43s EV, pp1: 62% of 328s team PP, plus part of his surplus",
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 2, 0, 0, 0, 2)",
-      "Hit in 38.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 38.5% raw reads 43.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
+      "Hit in 34.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 34.2% raw reads 39.5% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +110 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ TBL"
     },
@@ -5188,21 +5893,21 @@
      "label": "Brayden Point anytime goal scorer",
      "market": "goals",
      "team": "TBL",
-     "prob": 0.3649,
+     "prob": 0.3159,
      "price": 145.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
      "why": [
-      "Projected 0.38 goals in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
+      "Projected 0.32 goals in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
       "Matchup: strong (tonight's opponent, rink and script move his projection x1.10 from his own baseline)",
       "TBL expected goals 2.93 before empty net and overtime (0.56 of it on the power play), against Sergei Murashov (GSAx -0.13 per 60)",
       "His share: 0.85 expected goals and 1.56 assists per 60 at even strength, 2.15 and 1.71 on the power play; on the ice for 3.2 team expected goals per 60",
       "Finishing 0.92 goals per expected goal (shrunk hard toward 1.00)",
       "Tonight's deployment: pp1: 62% of 328s team PP, plus part of his surplus",
       "Reached 1+ in 0 of his last 10 games (most recent first: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
-      "Hit in 31.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.4% raw reads 36.5% (this market's graded legs hit over the model's call)",
+      "Hit in 26.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 26.9% raw reads 31.6% (this market's graded legs hit over the model's call)",
       "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
      ],
      "game": "PIT @ TBL"
@@ -5211,8 +5916,8 @@
      "label": "Matt Boldy anytime goal scorer",
      "market": "goals",
      "team": "MIN",
-     "prob": 0.3953,
-     "price": 125.0,
+     "prob": 0.3948,
+     "price": 120.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -5226,7 +5931,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 1, 0, 0, 0, 0, 1)",
       "Hit in 34.3% of 20,000 simulated games",
       "Calibrated from graded legs: 34.3% raw reads 39.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ MIN"
     },
@@ -5234,7 +5939,7 @@
      "label": "Joel Eriksson Ek anytime goal scorer",
      "market": "goals",
      "team": "MIN",
-     "prob": 0.3584,
+     "prob": 0.358,
      "price": 175.0,
      "book": "draftkings",
      "matchup": "strong",
@@ -5518,6 +6223,71 @@
       "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": "MTL @ CBJ"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-pax2",
+   "kind": "pax2",
+   "title": "Points & assists 2-leg",
+   "chance": 0.49655,
+   "miss": 0.50345,
+   "book_price": 125,
+   "games": [
+    "NJD @ BOS"
+   ],
+   "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 2 different players, same-game legs counted together from the simulations",
+   "rungs_verified": true,
+   "priced": true,
+   "start_utc": "2026-12-12T18:00:00Z",
+   "includes_early": [],
+   "longshot": false,
+   "relaxed": false,
+   "note": "",
+   "legs": [
+    {
+     "label": "Jack Hughes 1+ points",
+     "market": "pts",
+     "team": "NJD",
+     "prob": 0.7284,
+     "price": -400.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 1.13 points in 20.4 minutes: 16.9 even strength, 3.2 power play, PP1, 0.3 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.15 from his own baseline)",
+      "NJD expected goals 2.97 before empty net and overtime (0.80 of it on the power play), against Jeremy Swayman (GSAx +0.22 per 60)",
+      "His share: 1.14 expected goals and 1.94 assists per 60 at even strength, 1.65 and 5.55 on the power play; on the ice for 3.8 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 309s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 2, 4, 2, 1, 1, 4, 0, 1, 2)",
+      "Hit in 68.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 68.2% raw reads 72.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
+     ],
+     "game": "NJD @ BOS"
+    },
+    {
+     "label": "Connor Brown 1+ points",
+     "market": "pts",
+     "team": "NJD",
+     "prob": 0.6183,
+     "price": -125.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_verified": true,
+     "why": [
+      "Projected 0.82 points in 19.5 minutes: 14.2 even strength, 3.2 power play, PP1, 2.1 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.15 from his own baseline)",
+      "NJD expected goals 2.97 before empty net and overtime (0.80 of it on the power play), against Jeremy Swayman (GSAx +0.22 per 60)",
+      "His share: 1.05 expected goals and 1.18 assists per 60 at even strength, 2.31 and 2.92 on the power play; on the ice for 3.2 team expected goals per 60",
+      "Tonight's deployment: f1 tonight, usually f3 minutes: +96s EV, pp1: 62% of 309s team PP",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 1, 1, 0, 2, 1)",
+      "Hit in 56.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 56.4% raw reads 61.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -125 for this rung; the price is not an input to the pick"
+     ],
+     "game": "NJD @ BOS"
     }
    ]
   },
@@ -5929,71 +6699,6 @@
       "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": "MTL @ CBJ"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-12-pax2",
-   "kind": "pax2",
-   "title": "Points & assists 2-leg",
-   "chance": 0.49655,
-   "miss": 0.50345,
-   "book_price": 125,
-   "games": [
-    "NJD @ BOS"
-   ],
-   "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 2 different players, same-game legs counted together from the simulations",
-   "rungs_verified": true,
-   "priced": true,
-   "start_utc": "2026-12-12T18:00:00Z",
-   "includes_early": [],
-   "longshot": false,
-   "relaxed": false,
-   "note": "",
-   "legs": [
-    {
-     "label": "Jack Hughes 1+ points",
-     "market": "pts",
-     "team": "NJD",
-     "prob": 0.7284,
-     "price": -400.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 1.13 points in 20.4 minutes: 16.9 even strength, 3.2 power play, PP1, 0.3 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.15 from his own baseline)",
-      "NJD expected goals 2.97 before empty net and overtime (0.80 of it on the power play), against Jeremy Swayman (GSAx +0.22 per 60)",
-      "His share: 1.14 expected goals and 1.94 assists per 60 at even strength, 1.65 and 5.55 on the power play; on the ice for 3.8 team expected goals per 60",
-      "Tonight's deployment: pp1: 62% of 309s team PP, plus part of his surplus",
-      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 2, 4, 2, 1, 1, 4, 0, 1, 2)",
-      "Hit in 68.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 68.2% raw reads 72.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -400 for this rung; the price is not an input to the pick"
-     ],
-     "game": "NJD @ BOS"
-    },
-    {
-     "label": "Connor Brown 1+ points",
-     "market": "pts",
-     "team": "NJD",
-     "prob": 0.6183,
-     "price": -125.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_verified": true,
-     "why": [
-      "Projected 0.82 points in 19.5 minutes: 14.2 even strength, 3.2 power play, PP1, 2.1 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.15 from his own baseline)",
-      "NJD expected goals 2.97 before empty net and overtime (0.80 of it on the power play), against Jeremy Swayman (GSAx +0.22 per 60)",
-      "His share: 1.05 expected goals and 1.18 assists per 60 at even strength, 2.31 and 2.92 on the power play; on the ice for 3.2 team expected goals per 60",
-      "Tonight's deployment: f1 tonight, usually f3 minutes: +96s EV, pp1: 62% of 309s team PP",
-      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 2, 1, 2, 1, 1, 0, 2, 1)",
-      "Hit in 56.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 56.4% raw reads 61.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -125 for this rung; the price is not an input to the pick"
-     ],
-     "game": "NJD @ BOS"
     }
    ]
   },
@@ -8078,7 +8783,7 @@
   }
  ],
  "multi_notes": [
-  "Every anytime scorer quadruple tonight is under the 5% a slip needs (the most likely of those is 2.3%): each is shown labelled as a longshot.",
+  "Every anytime scorer quadruple tonight is under the 5% a slip needs (the most likely of those is 1.7%): each is shown labelled as a longshot.",
   "No points & assists 6-leg: fewer than 6 different players clear the bars tonight (a scorer needs 30%, a point or assist leg 60%, each at a listed price).",
   "Some anytime scorer triple tonight is under the 5% a slip needs (the most likely of those is 4.4%): each is shown labelled as a longshot."
  ],
@@ -8102,25 +8807,37 @@
  ],
  "scorer_board": [
   {
-   "player": "Jake Guentzel",
-   "team": "TBL",
-   "game": "PIT @ TBL",
-   "game_id": 2026020516,
-   "prob": 0.4394,
-   "prob_raw": 0.385,
-   "price": 105.0,
+   "player": "Matt Boldy",
+   "team": "MIN",
+   "game": "WPG @ MIN",
+   "game_id": 2026020517,
+   "prob": 0.3948,
+   "prob_raw": 0.3426,
+   "price": 120.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
   },
   {
-   "player": "Matt Boldy",
+   "player": "Jake Guentzel",
+   "team": "TBL",
+   "game": "PIT @ TBL",
+   "game_id": 2026020516,
+   "prob": 0.3946,
+   "prob_raw": 0.3423,
+   "price": 110.0,
+   "book": "draftkings",
+   "matchup": "strong",
+   "early": false
+  },
+  {
+   "player": "Joel Eriksson Ek",
    "team": "MIN",
    "game": "WPG @ MIN",
    "game_id": 2026020517,
-   "prob": 0.3953,
-   "prob_raw": 0.343,
-   "price": 125.0,
+   "prob": 0.358,
+   "prob_raw": 0.3082,
+   "price": 175.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -8130,24 +8847,12 @@
    "team": "TBL",
    "game": "PIT @ TBL",
    "game_id": 2026020516,
-   "prob": 0.3649,
-   "prob_raw": 0.3145,
+   "prob": 0.3159,
+   "prob_raw": 0.2694,
    "price": 145.0,
    "book": "draftkings",
    "matchup": "strong",
-   "early": true
-  },
-  {
-   "player": "Joel Eriksson Ek",
-   "team": "MIN",
-   "game": "WPG @ MIN",
-   "game_id": 2026020517,
-   "prob": 0.3584,
-   "prob_raw": 0.3085,
-   "price": 175.0,
-   "book": "draftkings",
-   "matchup": "strong",
-   "early": true
+   "early": false
   }
  ],
  "cashed": [
