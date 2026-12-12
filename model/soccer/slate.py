@@ -549,6 +549,15 @@ def unrated_match(note: str) -> str:
     return note.split(": not rated")[0]
 
 
+def likeliest_clearing(legs: list[dict], bar: float) -> list[dict]:
+    """The likeliest legs of a one-leg-a-match parlay, dropping the least likely until the chance clears `bar`.
+    The chance is the legs' chances multiplied (one leg a match). Fewer than two legs left means no parlay."""
+    keep = sorted(legs, key=lambda l: -l["p"])
+    while len(keep) >= 2 and float(np.prod([l["p"] for l in keep])) < bar:
+        keep = keep[:-1]
+    return keep if len(keep) >= 2 else []
+
+
 def owner_parlays(games: list[dict], cfg) -> list[dict]:
     """Parlays across the day's matches from named sets of markets (`slips.parlays` in config): for each set and each
     book, the likeliest passing leg from every match that has one. One leg a match, so the matches being independent
@@ -956,7 +965,7 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
                 "book": out["book_names"].get(p["book"], p["book"]), "lift": None, "games": sorted({l["match"] for l in legs}), "how_chosen": how,
                 "early": not all(l.get("lineup_confirmed") for l in legs),
                 "legs": [site_leg(l) for l in legs]}
-    extra = []
+    extra, held = [], []
     bar = cfg_bar
     for p in out.get("parlays", []):
         if not p.get("legs"):
@@ -977,9 +986,18 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
                 extra.append(site_parlay(p, f"{k}{len(p['legs'])}", f"{t}: all {len(p['legs'])}", f"Every match whose {clears} the floor. " + one))
         elif p["name"] == "B" and p["book"] == "draftkings" and len(p["legs"]) >= 2:
             only = all(l["market"] == "sot" for l in p["legs"])
-            extra.append(site_parlay(p, f"sot{len(p['legs'])}", "Shots on target across matches" if only else "Shots on target and results across matches",
+            title = "Shots on target across matches" if only else "Shots on target and results across matches"
+            keep = likeliest_clearing(p["legs"], bar)              # nothing under the bar is issued (platform rule)
+            if not keep:
+                held.append(f"{title}: not issued. Even its two likeliest legs come to under {bar:.0%}.")
+                continue
+            cut = (f" It covers the likeliest {len(keep)} of the {len(p['legs'])} matches with a leg: the least likely were dropped until the slip "
+                   f"cleared {bar:.0%}." if len(keep) < len(p["legs"]) else "")
+            chance = float(np.prod([l["p"] for l in keep]))
+            extra.append(site_parlay(p, f"sot{len(keep)}", title,
                                      ("The likeliest shots-on-target leg from each match that has one. " if only else
-                                      "From each match that has one, the likeliest leg that clears the floor among shots on target, the match result and double chance. ") + one))
+                                      "From each match that has one, the likeliest leg that clears the floor among shots on target, the match result and double chance. ")
+                                     + one + cut, keep, chance, tickets.product_decimal(keep)))
         elif p["name"].startswith("long") and p["name"] != "long_pool" and not p.get("note"):
             extra.append(site_parlay(p, p["name"], p["title"], "The allocation of floor legs to matches with the highest chance, at most three a match and two a player, "
                                      "with a match from each league. Legs in one match are counted together from its simulation; across matches the chances multiply."))
@@ -987,7 +1005,7 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
             extra.append(site_parlay(p, "lotto", "Lotto parlay", p["how_chosen"]))
     early = any(g.get("status") != "final" for g in out["games"])
     site = {"date": out["date"], "made_at": out["made_at"], "status": out["status"], "early": early, "sims": out["sims"], "floor": out["floor"],
-            "notes": out["build_notes"],
+            "notes": out["build_notes"] + held,
             "games": [{"id": g["match_id"], "league": out["league_names"].get(g["league"], g["league"]), "label": g["label"], "home": g["home"], "away": g["away"],
                        "start_utc": g["start_utc"], "early": g.get("status") != "final", "lineups_ok": g.get("lineups_ok") or {"home": False, "away": False},
                        "notes": g["notes"], "sim": g.get("sim"), "moneyline": g.get("moneyline"), "double_chance": g.get("double_chance"),
@@ -1010,6 +1028,11 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
             "cashed": [],
             "skipped": [f"{g['label']}: {n}" for g in out["games"] for n in g["notes"] if n.startswith("no ") or n.startswith("No ")]}
     dated = OUT / f"soccer_site_{out['date']}.json"
+    seen = set()                                                       # two books can give a parlay of one kind: each slip keeps its own id
+    for m in site["multi"]:
+        if m["id"] in seen:
+            m["id"] = f"{m['id']}:{str(m.get('book') or '').lower().replace(' ', '')}"
+        seen.add(m["id"])
     site = keep_issued(site, dated)
     dated.write_text(json.dumps(site, indent=1, default=float))        # one file a day, so a round over several days can be shown day by day
     rp = OUT / "soccer_round.json"                                     # the round, one entry a date, for the site's day tabs
