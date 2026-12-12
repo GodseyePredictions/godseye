@@ -38,7 +38,11 @@ const SLATE_KEYS: Record<string, string[]> = {
     "points_parlays", "points_parlay_notes", "scorer_board", "skipped",
   ],
   "nfl_today.json": ["games", "combos", "cross", "cross_notes", "algo", "algo_notes", "weather", "weather_notes"],
+  // the soccer day the page falls back to when the round holds no day
+  "soccer_site.json": ["games", "multi", "parlays", "parlay_notes", "notes", "skipped", "unrated"],
 };
+/** What a finished soccer day's slate holds beside its lists: the Algo Locks board and the slips asked for by name. */
+const SOCCER_BLOCKS = ["locks", "asked"];
 
 /** The NFL day's touchdown slips are built in the same run as its Game Slips and carry no day of their own, so they
     leave the page with them. The week's read and the carry-over slips are for later games and are not touched. */
@@ -48,14 +52,24 @@ const WITH_NFL_TODAY: Record<string, string[]> = {
 };
 
 const starts = (name: string, games: Doc[]): (string | null)[] =>
-  games.map((g) => (name === "nba_site.json" ? g.tip_utc : name === "nhl_site.json" ? g.start_utc : nflDayEnd(g.day)) as string | null);
+  games.map((g) => (name === "nba_site.json" ? g.tip_utc : name === "nfl_today.json" ? nflDayEnd(g.day) : g.start_utc) as string | null);
 
 const isDoc = (x: Json | undefined): x is Doc => !!x && typeof x === "object" && !Array.isArray(x);
-const emptied = (d: Doc, keys: string[]): Doc => {
+const emptied = (d: Doc, keys: string[], blocks: string[] = []): Doc => {
   const out: Doc = { ...d, finished: true };
   for (const k of keys) if (Array.isArray(d[k])) out[k] = [];
+  for (const k of blocks) if (k in d) out[k] = null;
   return out;
 };
+
+/** The soccer round by day (owner, 12 December 2026, asked whether the old soccer days should come off the page as
+    well: "Whatever you recommend"). A day leaves the page once every match on it kicked off 12 hours or more ago;
+    the days still open, or inside the 12 hours, stay whole. The round file in the repository keeps every day. */
+function liveRound(d: Doc, now: number): Doc {
+  if (!Array.isArray(d.days)) return d;
+  const days = (d.days as Doc[]).filter((day) => !(isDoc(day) && slateFinished((Array.isArray(day.games) ? (day.games as Doc[]) : []).map((g) => g.start_utc as string | null), now)));
+  return days.length === d.days.length ? d : { ...d, days };
+}
 
 /** Whether a slate file's own slate is finished at `now`. */
 export function fileFinished(name: string, data: Json, now: number): boolean {
@@ -102,7 +116,8 @@ function liveCross(d: Doc, now: number): Doc {
 export function liveJson(name: string, data: Json, now: number, nflToday?: Json): Json {
   if (!isDoc(data)) return data;
   if (name === "cross_sport.json") return liveCross(data, now);
-  if (SLATE_KEYS[name]) return fileFinished(name, data, now) ? emptied(data, SLATE_KEYS[name]) : data;
+  if (name === "soccer_round.json") return liveRound(data, now);
+  if (SLATE_KEYS[name]) return fileFinished(name, data, now) ? emptied(data, SLATE_KEYS[name], name === "soccer_site.json" ? SOCCER_BLOCKS : []) : data;
   if (WITH_NFL_TODAY[name] && nflToday !== undefined && fileFinished("nfl_today.json", nflToday, now) && (data.games as Json[] | undefined)?.length)
     return emptied(data, WITH_NFL_TODAY[name]);
   return data;

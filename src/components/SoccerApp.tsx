@@ -763,7 +763,11 @@ export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
       <header className="mast">
         <div className="brand">
           <Logo />
-          <p id="meta">Soccer · {MANY ? `${dayLabel(slate.date)} · ` : ""}{matches(games.length)} · built {builtAt(slate.made_at)}</p>
+          <p id="meta">
+            {games.length
+              ? `Soccer · ${MANY ? `${dayLabel(slate.date)} · ` : ""}${matches(games.length)} · built ${builtAt(slate.made_at)}`
+              : `Soccer · no match on the board · last slate built ${builtAt(slate.made_at)}`}
+          </p>
         </div>
         <div className="topright">
           <nav className="sports" aria-label="Sport">
@@ -792,10 +796,22 @@ export default function SoccerApp({ prefix = "" }: { prefix?: string } = {}) {
         <DayInView.Provider value={slate}>
           <div style={{ minWidth: 0 }}>
             {MANY && tab !== "model" && <DayTabs base={`${prefix}${tab}`} current={slate.date} />}
-            {tab === "home" && <HomeTab prefix={prefix} />}
-            {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
-            {tab === "parlays" && <ParlaysTab />}
-            {tab === "ml" && <LinesTab />}
+            {/* a finished day is left off the live views (src/lib/finished.ts): with no match to show, say so */}
+            {games.length === 0 && tab !== "model" && (
+              <section className="panel">
+                <div className="section-head">
+                  <div>
+                    <h2>Soccer</h2>
+                    <p className="sub">No match on the board right now. The last slate is finished, and the next slate&apos;s slips appear here when the algorithm builds it.</p>
+                  </div>
+                </div>
+                <p className="sub">{TEST} Bet smarter, survive the variance.</p>
+              </section>
+            )}
+            {games.length > 0 && tab === "home" && <HomeTab prefix={prefix} />}
+            {games.length > 0 && tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
+            {games.length > 0 && tab === "parlays" && <ParlaysTab />}
+            {games.length > 0 && tab === "ml" && <LinesTab />}
             {tab === "model" && <ModelTab />}
           </div>
         </DayInView.Provider>
