@@ -1158,6 +1158,8 @@ def test_request_deep_relaxes_the_least_and_says_so():
     assert tickets.request_mix_on({"away": "TOR", "home": "DAL", "date_et": "2026-12-09"}, cfg, key="request_deep")
     assert not tickets.request_mix_on({"away": "DET", "home": "NJD", "date_et": "2026-12-09"}, cfg, key="request_deep")
     slips, notes = tickets.request_deep(legs, cfg)
+    only = tickets.request_deep(legs, cfg, sizes=[6, 8])                              # 12 December: a game with its standing 4-leg gets 6 and 8 only
+    assert not any(t["kind"] == "deep4" for t in only[0]) and not any("4-leg" in m for m in only[1])
     by = {s["kind"]: s for s in slips}
     assert set(by) | {f"deep{x}" for x in (4, 6, 8) if any(f"{x}-leg" in m for m in notes)} == {"deep4", "deep6", "deep8"}
     for s in slips:
