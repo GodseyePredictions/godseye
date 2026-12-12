@@ -90,6 +90,17 @@ chance for each shape, never value against a price; existing bars are reused, ne
     is an upper bound on what a forecast adds. A live input would need the forecast feed and a re-test on more seasons.
 - [ ] **Line-up refresh on 12 December:** one scheduled run per kick-off window, after the official XIs are normally
   out. Each run rebuilds the matches still to start; matches that have kicked off and locked slips stay as issued.
+- [x] **A minimum price, built and switched off** (master session, 12 December, while the owner is asked whether
+  Saturday's slips should pay +100 or longer). Settings: `slips.min_price` (slips across matches) and
+  `slips.min_price_same_game`, American odds, `null` (off). Code: `min_price.py`. Tests: `tests/test_min_price.py`.
+  - Off, every builder runs exactly as before. The re-exported day is byte-identical, and the old and new builders give
+    identical slips on random synthetic days.
+  - On, every slip pays the minimum or longer at its listed prices multiplied, at one book. Each slip is still the
+    highest-chance set its rules allow among those that reach it: an exact search over the matches, or a filter inside
+    the same-game search. A slip or size with none is not issued and says why, with the likeliest one's chance and price.
+  - A slip with a leg priced in the app has no joined price, so it is not issued while the minimum is on.
+  - Singles and the Algo Locks board are untouched; the Algo Locks parlay is held to the minimum.
+  - Not in CLAUDE.md until the owner says yes.
 - Settings: `slips.league_request` in `config.yaml` (built on the dates listed there). Tests:
   `tests/test_league_request.py`. On the page: each match's slip on its tab and the core card; the rest under "Asked for
   on 12 December" on the Parlays view (`AskedSlips` in `src/components/SoccerApp.tsx`). The day's four parlays (req1 to

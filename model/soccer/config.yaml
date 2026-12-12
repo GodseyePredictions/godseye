@@ -289,6 +289,9 @@ slips:
   # The four parlays the owner asked for by shape (4 December 2026); see soccer/request_parlays.py.
   request_parlays: {slots: [1, 2, 3, 4], min_matches: 1, max_matches: 4, min_chance: 0.05}
   min_chance: 0.05                # nothing under 5% is issued on a multi-match slip
+  min_price: null                 # minimum price on a slip across matches, American (e.g. 100 for +100); null is off. Built 12 December 2026 for
+                                  # the owner to turn on (min_price.py): each slip still the likeliest set that reaches it; the price picks no leg
+  min_price_same_game: null       # the same for a slip inside one match; null is off
   league_request:                 # owner, 11 December 2026 (relayed by the master session): the five leagues' matches of 12 December; see league_request.py
     dates: ["2026-12-12"]         # built only on these days
     title: "Asked for on 12 December"
