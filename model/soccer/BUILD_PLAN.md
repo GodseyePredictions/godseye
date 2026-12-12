@@ -35,6 +35,66 @@ Rules that hold in every phase:
 ---
 
 
+## Owner request (11 December 2026, relayed by the master session): the five leagues on 12 December
+
+"Let's run the algo for all EPL Bundesliga La Liga Ligue 1 Serie A games tomorrow / SGPs ( shots on goal - team goals -
+team shots - team corners - double chance - money line - BTTS - total match goals ) / SGPs across multi matches / Money
+line parlays across multi leagues or multi matches / Double chance / Whatever isn't built build it. Optimize soccer
+parlays tomorrow. Let's get cooking."
+
+The master session's readings where the owner gave no number (until the owner says otherwise): "optimize" is the highest
+chance for each shape, never value against a price; existing bars are reused, never lowered to reach a size.
+
+- [x] **Team goals and team corners as rated markets.** The simulation settles each side's goals and corners.
+  - DraftKings lists team goals as two unlabelled ladders per club. They are read only when one ladder lengthens as the
+    line rises, the other shortens, and over plus under at every line add up to a book's margin
+    (`team_ladder` in `ingest/espn_odds.py`).
+  - DraftKings lists one team-corners line a club, so its prices are never tied to a side: those legs read "price in
+    app" and their slip shows no price.
+  - Checks: `run_daily team-check` (`backtest.team_check`, `backtest_props.team_corner_check`, output
+    `output/team_markets_check.json`). Team goals is scored on the stored walk-forward predictions like the Phase 3
+    check. Team corners splits the props check's corner test into team lines alone. A market that fails in a league
+    says "untested" on every slip that carries it there.
+- [x] **Team shots: not built.** The simulation rates them, but no book in the feed lists them; the day says so.
+- [x] **Both teams to score on league days.** It goes on these request slips only, labelled untested as on 8 December.
+- [x] **One same-game slip per match** (`league_request.match_slip`, kind `req_sgp`). The highest-chance four legs from
+  different places in the owner's list, at one book; three where a book lists too few.
+  - Each market is one place, except that each club's team goals and team corners are places of their own
+    (`club_places`; the master session's reading, 12 December). With one place per market, only 3 of the 21 matches had
+    a slip at the 70% floor; with per-club places, 20 do.
+  - Every leg clears the 70% leg floor and no weak-marked player is a leg.
+  - A leg whose every simulated hit is also a hit of another leg on the slip adds nothing and is barred (`redundant`).
+- [x] **Same-game slips across matches** (`league_request.across`, `req_x2` to `req_x4`): the two, three and four best
+  match slips at one book, joined, each 5% or better.
+- [x] **Moneyline and double chance parlays** (`league_request.side_parlays`, `req_ml2` to `req_ml5`, `req_dc2` to
+  `req_dc5`). In each match the side the simulation rates likeliest, at 60% (the Champions League result bar) or 70%
+  (the leg floor). Most likely first, one a match, across leagues, at one book; each leg says which bar it clears.
+  A size no book reaches is named, not relaxed.
+- [x] **Algo Locks on 12 December** (`league_request.locks`): the 8 December rule over the owner's priced markets. The
+  board, and a parlay of each match's surest lock at one book (kind `ucl_locks`, shown by `AlgoLocks`).
+- [x] **The leg floor stays 70%.** Each build logs, and never issues, how many matches would have a four-leg at 65% and
+  at 60% (`probe_floors`): the owner's to decide.
+- [x] **Inputs** (owner's second message, 11 December):
+  - Line-ups, home v away and recent form (time-weighted ratings) are inputs.
+  - Fatigue from cup and European minutes acts on who starts and when he comes off, not on team strength.
+  - Weather is not an input. The owner allowed Open-Meteo on 12 December, and the master session asked for a candidate.
+  - Nothing goes into a probability unless it is fitted and passes the engine's check.
+- [x] **Candidates beside the Phase 3 model** (`candidates.py`, `python3 -m soccer.candidates`, results in
+  `output/candidates_check.json`, tests in `tests/test_candidates.py`; master session, 12 December). Each candidate is
+  fitted on 2025's walk-forward predictions and judged on 2026, which the fit never saw. Nothing is replaced; the owner
+  decides.
+  - Rest (short rest, a European previous match, 4+ matches in 14 days, for each club and its opponent): passes the
+    check, slightly worse on result log loss and goals loss. Not recommended.
+  - Weather at the ground at kick-off (rain, wind, cold, heat; Open-Meteo's archive): passes the check, result log loss
+    unchanged, goals loss a little better. Most of the gain comes from a few cold matches. It uses observed weather, so it
+    is an upper bound on what a forecast adds. A live input would need the forecast feed and a re-test on more seasons.
+- [ ] **Line-up refresh on 12 December:** one scheduled run per kick-off window, after the official XIs are normally
+  out. Each run rebuilds the matches still to start; matches that have kicked off and locked slips stay as issued.
+- Settings: `slips.league_request` in `config.yaml` (built on the dates listed there). Tests:
+  `tests/test_league_request.py`. On the page: each match's slip on its tab and the core card; the rest under "Asked for
+  on 12 December" on the Parlays view (`AskedSlips` in `src/components/SoccerApp.tsx`). The day's four parlays (req1 to
+  req4) and the slate's own slips are still built.
+
 ## Owner request (8 December 2026, relayed by the master session): Champions League
 
 "Run all Soccer games for Champions League. Do a an SGP Slip across ALL games. Metrics to consider Shots on Target - ML -

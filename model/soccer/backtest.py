@@ -290,6 +290,53 @@ def run(con, cfg, tune: bool = True) -> dict:
     return report
 
 
+
+# ------------------------------------------------------------------ team goals (owner, 11 December 2026)
+TEAM_LINES = (0.5, 1.5, 2.5)
+
+
+def team_selections(pred: pd.DataFrame, cfg) -> pd.DataFrame:
+    """Each side's goals over and under 0.5, 1.5 and 2.5, from the same score matrix as the match markets: one row
+    per selection per match, with the model's chance and whether it happened. `pred` carries each match's own rho."""
+    rows = []
+    for x in pred.itertuples():
+        m = score_matrix.matrix(x.lam_home, x.lam_away, x.rho, cfg["ratings"]["max_goals"])
+        for side, marg, got in (("home", m.sum(axis=1), x.goals_home), ("away", m.sum(axis=0), x.goals_away)):
+            k = np.arange(len(marg))
+            for line in TEAM_LINES:
+                over = float(marg[k > line].sum())
+                rows.append({"match_id": x.match_id, "league": x.league, "selection": f"{side}_over_{line}", "p": over, "hit": int(got > line)})
+                rows.append({"match_id": x.match_id, "league": x.league, "selection": f"{side}_under_{line}", "p": 1 - over, "hit": int(got < line)})
+    return pd.DataFrame(rows)
+
+
+def team_check(con, cfg) -> dict:
+    """The Phase 3 check run on team goals and, pooled over the five leagues, on each match market: the walk-forward
+    predictions stored by `run` (test seasons only), scored the same way (calls in `call_band` must hit within
+    `call_tolerance`). Nothing is refitted. Written to output/team_markets_check.json."""
+    pred = store.read(con, "SELECT * FROM backtest_predictions")
+    if pred.empty:
+        raise SystemExit("no stored backtest predictions: run the backtest first")
+    team = team_selections(pred, cfg)
+    floor = cfg["props"]["floor"]["default"]
+    at_floor = lambda g: {"selections": int((g.p >= floor).sum()), "model": round(float(g.p[g.p >= floor].mean()), 4) if (g.p >= floor).any() else None,
+                          "hit": round(float(g.hit[g.p >= floor].mean()), 4) if (g.p >= floor).any() else None}
+    report = {"source": "backtest_predictions (walk-forward, test seasons)", "matches": int(len(pred)), "lines": list(TEAM_LINES),
+              "team_goals": {"all_leagues": calibration(team, cfg)["calls_70"] | {"at_floor": at_floor(team)},
+                             "by_league": {lg: calibration(g, cfg)["calls_70"] for lg, g in team.groupby("league")}}}
+    sels = []
+    for lg, g in pred.groupby("league"):
+        sels.append(selections(g, float(g.rho.iloc[0]), cfg).assign(league=lg))
+    sel = pd.concat(sels)
+    report["match_markets_pooled"] = {mk: calibration(g, cfg)["calls_70"] | {"at_floor": at_floor(g)} for mk, g in sel.groupby("market")}
+    report["team_goals"]["pass"] = bool(report["team_goals"]["all_leagues"]["pass"] and all(v["pass"] for v in report["team_goals"]["by_league"].values()))
+    OUT.mkdir(exist_ok=True)
+    path = OUT / "team_markets_check.json"
+    keep = {k: v for k, v in (json.loads(path.read_text()) if path.exists() else {}).items() if k == "team_corners"}     # backtest_props.team_corner_check
+    path.write_text(json.dumps(report | keep, indent=1))
+    return report
+
+
 def summary(report: dict, club_names: dict) -> str:
     L = ["PHASE 3 BACKTEST", f"settings {report['settings']}  tuned on {report['tune_seasons']}, judged on {report['test_seasons']}", "",
          f"{'league':12s}{'matches':>8s}{'log loss':>10s}{'close*':>8s}{'70% calls':>10s}{'model':>8s}{'hit':>8s}{'gap':>8s}  pass"]

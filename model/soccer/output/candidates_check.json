@@ -1,0 +1,244 @@
+{
+ "rest": {
+  "built_at": "2026-12-12T04:23:13Z",
+  "candidate": "rest: short rest (3 days or fewer), a European previous match, 4+ matches in 14 days, for each club and its opponent",
+  "inputs": [
+   "own_short_rest",
+   "own_prev_europe",
+   "own_congested",
+   "opp_short_rest",
+   "opp_prev_europe",
+   "opp_congested"
+  ],
+  "fit_season": 2025,
+  "test_season": 2026,
+  "fit_sides": 3448,
+  "test_matches": 580,
+  "test_sides_with_an_input": 446,
+  "beta": {
+   "own_short_rest": 0.0041,
+   "own_prev_europe": -0.0419,
+   "own_congested": -0.0082,
+   "opp_short_rest": 0.0174,
+   "opp_prev_europe": -0.0568,
+   "opp_congested": 0.0203
+  },
+  "multiplier": {
+   "own_short_rest": 1.004,
+   "own_prev_europe": 0.959,
+   "own_congested": 0.992,
+   "opp_short_rest": 1.018,
+   "opp_prev_europe": 0.945,
+   "opp_congested": 1.021
+  },
+  "phase3": {
+   "result_log_loss": 0.96636,
+   "team_goals_poisson_loss": 0.80534,
+   "check": {
+    "selections": 1216,
+    "model": 0.7088,
+    "hit": 0.7179,
+    "gap": 0.0091,
+    "pass": true
+   },
+   "by_market": {
+    "btts": {
+     "selections": 39,
+     "model": 0.6738,
+     "hit": 0.5897,
+     "gap": -0.084,
+     "pass": false
+    },
+    "double_chance": {
+     "selections": 613,
+     "model": 0.7161,
+     "hit": 0.7374,
+     "gap": 0.0213,
+     "pass": true
+    },
+    "result": {
+     "selections": 38,
+     "model": 0.6858,
+     "hit": 0.8684,
+     "gap": 0.1826,
+     "pass": false
+    },
+    "total_goals": {
+     "selections": 526,
+     "model": 0.7046,
+     "hit": 0.6939,
+     "gap": -0.0107,
+     "pass": true
+    }
+   }
+  },
+  "candidate_model": {
+   "result_log_loss": 0.9674,
+   "team_goals_poisson_loss": 0.80664,
+   "check": {
+    "selections": 1246,
+    "model": 0.7095,
+    "hit": 0.7207,
+    "gap": 0.0112,
+    "pass": true
+   },
+   "by_market": {
+    "btts": {
+     "selections": 31,
+     "model": 0.6748,
+     "hit": 0.5806,
+     "gap": -0.0942,
+     "pass": false
+    },
+    "double_chance": {
+     "selections": 631,
+     "model": 0.7159,
+     "hit": 0.7417,
+     "gap": 0.0258,
+     "pass": true
+    },
+    "result": {
+     "selections": 34,
+     "model": 0.6864,
+     "hit": 0.8529,
+     "gap": 0.1665,
+     "pass": false
+    },
+    "total_goals": {
+     "selections": 550,
+     "model": 0.7056,
+     "hit": 0.6964,
+     "gap": -0.0092,
+     "pass": true
+    }
+   }
+  },
+  "better_log_loss": false,
+  "better_goals_loss": false,
+  "passes_check": true
+ },
+ "weather": {
+  "built_at": "2026-12-12T04:23:30+00:00",
+  "candidate": "weather at the ground at kick-off: rain 1 mm or more, wind 30 km/h or more, 3 C or colder, 28 C or hotter",
+  "inputs": [
+   "m_rain",
+   "m_windy",
+   "m_cold",
+   "m_hot"
+  ],
+  "fit_season": 2025,
+  "test_season": 2026,
+  "fit_sides": 3448,
+  "test_matches": 580,
+  "test_sides_with_an_input": 210,
+  "beta": {
+   "m_rain": 0.0236,
+   "m_windy": -0.0242,
+   "m_cold": 0.1037,
+   "m_hot": 0.0171
+  },
+  "multiplier": {
+   "m_rain": 1.024,
+   "m_windy": 0.976,
+   "m_cold": 1.109,
+   "m_hot": 1.017
+  },
+  "phase3": {
+   "result_log_loss": 0.96636,
+   "team_goals_poisson_loss": 0.80534,
+   "check": {
+    "selections": 1216,
+    "model": 0.7088,
+    "hit": 0.7179,
+    "gap": 0.0091,
+    "pass": true
+   },
+   "by_market": {
+    "btts": {
+     "selections": 39,
+     "model": 0.6738,
+     "hit": 0.5897,
+     "gap": -0.084,
+     "pass": false
+    },
+    "double_chance": {
+     "selections": 613,
+     "model": 0.7161,
+     "hit": 0.7374,
+     "gap": 0.0213,
+     "pass": true
+    },
+    "result": {
+     "selections": 38,
+     "model": 0.6858,
+     "hit": 0.8684,
+     "gap": 0.1826,
+     "pass": false
+    },
+    "total_goals": {
+     "selections": 526,
+     "model": 0.7046,
+     "hit": 0.6939,
+     "gap": -0.0107,
+     "pass": true
+    }
+   }
+  },
+  "candidate_model": {
+   "result_log_loss": 0.9663,
+   "team_goals_poisson_loss": 0.80362,
+   "check": {
+    "selections": 1201,
+    "model": 0.7085,
+    "hit": 0.7194,
+    "gap": 0.0109,
+    "pass": true
+   },
+   "by_market": {
+    "btts": {
+     "selections": 44,
+     "model": 0.677,
+     "hit": 0.6136,
+     "gap": -0.0634,
+     "pass": false
+    },
+    "double_chance": {
+     "selections": 601,
+     "model": 0.7159,
+     "hit": 0.7354,
+     "gap": 0.0196,
+     "pass": true
+    },
+    "result": {
+     "selections": 38,
+     "model": 0.6876,
+     "hit": 0.8684,
+     "gap": 0.1808,
+     "pass": false
+    },
+    "total_goals": {
+     "selections": 518,
+     "model": 0.7042,
+     "hit": 0.6988,
+     "gap": -0.0053,
+     "pass": true
+    }
+   }
+  },
+  "better_log_loss": true,
+  "better_goals_loss": true,
+  "passes_check": true,
+  "coverage": {
+   "matches_without_ground_coordinates": 0,
+   "requests_failed": 0,
+   "matches_with_weather": 2304
+  },
+  "share_of_test_matches": {
+   "rain": 0.048,
+   "windy": 0.019,
+   "cold": 0.026,
+   "hot": 0.097
+  },
+  "note": "Observed weather stands in for the forecast a live run would have, so this is an upper bound on what a forecast adds."
+ }
+}
