@@ -246,7 +246,10 @@ def site_export(slate: dict, cfg) -> dict:
             "multi_notes": slate.get("multi_notes", []),
             "moneyline_parlays": sections["moneyline"], "game_line_slips": sections["lines"],
             "moneyline_parlay_notes": slate.get("moneyline_parlay_notes", []), "game_line_notes": slate.get("game_line_notes", []),
-            "points_parlays": sections["points"], "points_parlay_notes": slate.get("points_parlay_notes", []),
+            "points_parlays": sections["points"],
+            # a size kept as issued after its first game started is still on the page: a later run's "No points-only N-leg" does not go beside it
+            "points_parlay_notes": [n for n in slate.get("points_parlay_notes", [])
+                                    if not any(n.startswith(f"No points-only {t['legs'].__len__()}-leg") for t in sections["points"])],
             "scorer_board": slate.get("scorer_board", []),
             "cashed": cashed["slips"], "skipped": slate["skipped"]}
 
