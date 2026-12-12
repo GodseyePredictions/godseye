@@ -14,7 +14,7 @@ from scipy.stats import norm
 from .atd_slip import CUSHION, _pick_style, joint
 from .correlation import build_sigma
 from .defense_report import team_defense
-from .features import words, model_file
+from .features import thresh, words, model_file
 from .early import apply_overrides, atd_parlay_pool, backup_qb_teams
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,13 +69,13 @@ def build(season, week, games):
     air = ok[ok.pos_group.isin(["WR", "TE"])].sort_values("play", ascending=False)
     allp = ok.sort_values("p_attd", ascending=False)
     mxp = ok.assign(_s=lg(ok) + 0.30 * ok.mx - np.where(ok.pos_group == "WR", 0.25, np.where(ok.pos_group == "TE", 0.17, 0.12))).sort_values("_s", ascending=False)
-    fav = ok[ok.implied_filled >= 25.5].sort_values("p_attd", ascending=False)
+    fav = ok[ok.implied_filled >= thresh("fav_style")].sort_values("p_attd", ascending=False)
     for key, name, pool, style, note in (
             ("ground", "Ground · backs and quarterbacks", ground, "chalk", "The standard ticket: one back or quarterback per team, run-defence matchup in the order."),
             ("air", "Air · receivers and tight ends", air, "chalk", "Pass-catchers only, one per team, ranked on the play-at probability."),
             ("mixed", "Mixed · half backs, half pass-catchers", allp, "balanced", "No position more than half the legs."),
             ("matchup", "Matchup-weighted · any position", mxp, "chalk", "Ranked on the model plus the matchup index: line play and run defence for backs; dropbacks, pass protection, yards per target allowed and end-zone share for pass-catchers."),
-            ("fav", words("Favourites · teams implied 25.5+", "Favourites · teams rated 25.5+"), fav, "chalk",
+            ("fav", words("Favourites · teams implied 25.5+", f"Favourites · teams rated {thresh('fav_style'):g}+"), fav, "chalk",
              words("Only offences the market expects to score most.", "Only offences the engine's own numbers rate to score most."))):
         V[key] = {"name": name, "note": note, "tickets": [t for t in (ticket(pool, 4, style), ticket(pool, 6, style)) if t]}
     # ---- combo: the most likely mix of ground and air at each size (3+1, 4+2, 5+3), one player per team

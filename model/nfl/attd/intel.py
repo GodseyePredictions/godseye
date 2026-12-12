@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .features import line_free, words
+from .features import line_free, thresh, words
 
 ROOT = Path(__file__).resolve().parent.parent
 TEAM = {"ARI": "Arizona", "ATL": "Atlanta", "BAL": "Baltimore", "BUF": "Buffalo", "CAR": "Carolina", "CHI": "Chicago",
@@ -185,9 +185,9 @@ def risk_line(r, market=None) -> str:
         risk.append(f"snap share only {r.offense_pct_e3:.0%}")
     if r.pos_group == "RB" and r.rush_share < 0.6 and market in (None, "atd", "carries", "rush_yds"):
         risk.append(f"committee backfield ({r.rush_share:.0%} of rushing TDs)")
-    if r.spread <= -3 and market in (None, "atd", "carries", "rush_yds"):
+    if r.spread <= -thresh("fav") and market in (None, "atd", "carries", "rush_yds"):
         risk.append("trailing game script cuts carries")
-    if r.spread >= 7 and market in ("pass_att", "pass_yds", "rec", "rec_yds"):
+    if r.spread >= thresh("big_fav") and market in ("pass_att", "pass_yds", "rec", "rec_yds"):
         risk.append(words("big favourite", "rated well ahead") + ": may run the clock late, which caps passing volume")
     if r.pos_group == "WR" and market in (None, "atd"):
         risk.append("WRs on tickets ran ~7 pts hot in the ledger, so take him only at the play-at price")
