@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-12T13:42:55+00:00",
+ "made_at": "2026-12-12T14:34:34+00:00",
  "days": [
   {
    "date": "2026-12-04",
@@ -10781,7 +10781,7 @@
   },
   {
    "date": "2026-12-12",
-   "made_at": "2026-12-12T13:42:55+00:00",
+   "made_at": "2026-12-12T14:34:34+00:00",
    "status": "test slips",
    "early": true,
    "sims": 20000,
@@ -10791,7 +10791,8 @@
     "Before the official XI is posted a slip is early: only likely starters are used, and a leg is void if the player does not start.",
     "Player legs are DraftKings rungs and say so; bet365 player prices are not in any feed in use.",
     "Not in the engine: the referee before kick-off (so no card legs), injury and team news, manager data, and a test against closing prices.",
-    "Expected goals are the engine's own, from shot positions."
+    "Expected goals are the engine's own, from shot positions.",
+    "Minimum price: every slip issued pays +100 or longer at its listed prices multiplied, one book. Each is still the highest-chance set its rules allow among those that reach it; the price picks no leg. An app prices legs from the same match together and shows a shorter price than the legs multiplied."
    ],
    "games": [
     {
@@ -11152,8 +11153,8 @@
        ]
       }
      ],
-     "started": false,
-     "locked": false
+     "started": true,
+     "locked": true
     },
     {
      "id": "espn:401884709",
@@ -11437,8 +11438,8 @@
        ]
       }
      ],
-     "started": false,
-     "locked": false
+     "started": true,
+     "locked": true
     },
     {
      "id": "espn:401884703",
@@ -11705,8 +11706,8 @@
        ]
       }
      ],
-     "started": false,
-     "locked": false
+     "started": true,
+     "locked": true
     },
     {
      "id": "espn:401884701",
@@ -11899,8 +11900,8 @@
        ]
       }
      ],
-     "started": false,
-     "locked": false
+     "started": true,
+     "locked": true
     },
     {
      "id": "espn:401884708",
@@ -12167,8 +12168,8 @@
        ]
       }
      ],
-     "started": false,
-     "locked": false
+     "started": true,
+     "locked": true
     },
     {
      "id": "espn:401879206",
@@ -12238,7 +12239,7 @@
        "score": 0.1029,
        "score_or_assist": 0.1769,
        "listed": true,
-       "price": 1000.0,
+       "price": 950.0,
        "book": "DraftKings"
       },
       {
@@ -12258,7 +12259,7 @@
        "score": 0.1745,
        "score_or_assist": 0.25,
        "listed": true,
-       "price": 425.0,
+       "price": 450.0,
        "book": "DraftKings"
       },
       {
@@ -12268,72 +12269,11 @@
        "score": 0.1244,
        "score_or_assist": 0.1849,
        "listed": true,
-       "price": 390.0,
+       "price": 425.0,
        "book": "DraftKings"
       }
      ],
-     "tickets": [
-      {
-       "id": "espn:401879206:req_sgp",
-       "kind": "req_sgp",
-       "title": "3-leg same-game slip (asked for)",
-       "chance": 0.5212,
-       "miss": 0.4788,
-       "book_price": 1.74,
-       "book": "DraftKings",
-       "lift": null,
-       "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3.",
-       "relaxed": false,
-       "legs": [
-        {
-         "label": "Fulham or Brentford",
-         "market": "dc",
-         "team": null,
-         "game": "Fulham v Brentford",
-         "prob": 0.7181,
-         "price": -320.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Expected goals: Fulham 1.44, Brentford 1.32, from the engine's own ratings.",
-          "Simulated chance: 71.8%.",
-          "Listed by DraftKings at -320."
-         ]
-        },
-        {
-         "label": "Brentford under 3.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "Fulham v Brentford",
-         "prob": 0.953,
-         "price": -4600.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Brentford expected 1.32 goals against Fulham, from the engine's own ratings.",
-          "Simulated chance: 95.3%.",
-          "Listed by DraftKings at -4600."
-         ]
-        },
-        {
-         "label": "Fulham over 0.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "Fulham v Brentford",
-         "prob": 0.7641,
-         "price": -336.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Fulham expected 1.44 goals against Brentford, from the engine's own ratings.",
-          "Simulated chance: 76.4%.",
-          "Listed by DraftKings at -336."
-         ]
-        }
-       ]
-      }
-     ],
+     "tickets": [],
      "started": false,
      "locked": false
     },
@@ -12350,6 +12290,7 @@
       "away": false
      },
      "notes": [
+      "no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 37.9% at -155.",
       "no 6-leg slip: not enough legs clear the rules at one book",
       "Scorer leg: scorer leg at 30% is under the 70% floor: on its own slip."
      ],
@@ -12371,7 +12312,7 @@
      "double_chance": {
       "side": "Draw or Newcastle United",
       "p": 0.8033,
-      "price": -350.0,
+      "price": -400.0,
       "book": "bet365",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -12384,7 +12325,7 @@
        "score": 0.2102,
        "score_or_assist": 0.2794,
        "listed": true,
-       "price": 290.0,
+       "price": 310.0,
        "book": "DraftKings"
       },
       {
@@ -12394,7 +12335,7 @@
        "score": 0.0642,
        "score_or_assist": 0.1512,
        "listed": true,
-       "price": 550.0,
+       "price": 600.0,
        "book": "DraftKings"
       },
       {
@@ -12404,7 +12345,7 @@
        "score": 0.0458,
        "score_or_assist": 0.0762,
        "listed": true,
-       "price": 750.0,
+       "price": 800.0,
        "book": "DraftKings"
       },
       {
@@ -12414,7 +12355,7 @@
        "score": 0.3044,
        "score_or_assist": 0.3799,
        "listed": true,
-       "price": 150.0,
+       "price": 160.0,
        "book": "DraftKings"
       },
       {
@@ -12440,87 +12381,12 @@
      ],
      "tickets": [
       {
-       "id": "espn:401878744:sgp4",
-       "kind": "sgp4",
-       "title": "4-leg same-game slip",
-       "chance": 0.3793,
-       "miss": 0.6207,
-       "book_price": 1.655,
-       "book": "DraftKings",
-       "lift": null,
-       "games": null,
-       "legs": [
-        {
-         "label": "William Osula 1+ shots",
-         "market": "shots",
-         "team": "Newcastle United",
-         "prob": 0.8089,
-         "price": -1600.0,
-         "book": "DraftKings",
-         "matchup": "neutral",
-         "why": [
-          "Matchup neutral: Newcastle United are expected 14.2 shots away against Ipswich Town, 5% above their usual 13.5.",
-          "His share while on the pitch: 15% of the team's shots, so 2.19 shots over a full match.",
-          "Expected on the pitch for 75 minutes (chance to start 84%; void if he does not).",
-          "Simulated chance of 1+: 80.9%. Rung: floor rung.",
-          "Listed by DraftKings at -1600."
-         ]
-        },
-        {
-         "label": "Draw or Newcastle United",
-         "market": "dc",
-         "team": null,
-         "prob": 0.8033,
-         "price": -340.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Expected goals: Ipswich Town 1.15, Newcastle United 1.97, from the engine's own ratings.",
-          "Simulated chance: 80.3%.",
-          "Listed by DraftKings at -340."
-         ]
-        },
-        {
-         "label": "Anthony Elanga 1+ shots",
-         "market": "shots",
-         "team": "Newcastle United",
-         "prob": 0.7609,
-         "price": -900.0,
-         "book": "DraftKings",
-         "matchup": "neutral",
-         "why": [
-          "Matchup neutral: Newcastle United are expected 14.2 shots away against Ipswich Town, 5% above their usual 13.5.",
-          "His share while on the pitch: 13% of the team's shots, so 1.82 shots over a full match.",
-          "Expected on the pitch for 78 minutes (chance to start 80%; void if he does not).",
-          "Simulated chance of 1+: 76.1%. Rung: floor rung.",
-          "Listed by DraftKings at -900."
-         ]
-        },
-        {
-         "label": "Julio Enciso 2+ shots",
-         "market": "shots",
-         "team": "Ipswich Town",
-         "prob": 0.753,
-         "price": -1200.0,
-         "book": "DraftKings",
-         "matchup": "strong",
-         "why": [
-          "Matchup strong: Ipswich Town are expected 12.8 shots at home against Newcastle United, 11% above their usual 11.5.",
-          "His share while on the pitch: 27% of the team's shots, so 3.43 shots over a full match.",
-          "Expected on the pitch for 77 minutes (chance to start 91%; void if he does not).",
-          "Simulated chance of 2+: 75.3%. Rung: floor rung.",
-          "Listed by DraftKings at -1200."
-         ]
-        }
-       ]
-      },
-      {
        "id": "espn:401878744:scorer",
        "kind": "atg",
        "title": "Anytime scorer",
        "chance": 0.3044,
        "miss": 0.6956,
-       "book_price": 2.5,
+       "book_price": 2.6,
        "book": "DraftKings",
        "lift": null,
        "games": null,
@@ -12530,73 +12396,13 @@
          "market": "atg",
          "team": "Newcastle United",
          "prob": 0.3044,
-         "price": 150.0,
+         "price": 160.0,
          "book": "DraftKings",
          "matchup": "neutral",
          "why": [
           "His share of Newcastle United's chances gives 0.43 expected goals over a full match (Newcastle United expected 1.97).",
           "Simulated chance to score: 30.4%.",
-          "Listed by DraftKings at +150."
-         ]
-        }
-       ]
-      },
-      {
-       "id": "espn:401878744:req_sgp",
-       "kind": "req_sgp",
-       "title": "3-leg same-game slip (asked for)",
-       "chance": 0.7156,
-       "miss": 0.2844,
-       "book_price": 1.614,
-       "book": "DraftKings",
-       "lift": null,
-       "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3.",
-       "relaxed": false,
-       "legs": [
-        {
-         "label": "Draw or Newcastle United",
-         "market": "dc",
-         "team": null,
-         "game": "Ipswich Town v Newcastle United",
-         "prob": 0.8033,
-         "price": -340.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Expected goals: Ipswich Town 1.15, Newcastle United 1.97, from the engine's own ratings.",
-          "Simulated chance: 80.3%.",
-          "Listed by DraftKings at -340."
-         ]
-        },
-        {
-         "label": "Newcastle United over 0.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "Ipswich Town v Newcastle United",
-         "prob": 0.8567,
-         "price": -770.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Newcastle United expected 1.97 goals against Ipswich Town, from the engine's own ratings.",
-          "Simulated chance: 85.7%.",
-          "Listed by DraftKings at -770."
-         ]
-        },
-        {
-         "label": "Ipswich Town under 2.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "Ipswich Town v Newcastle United",
-         "prob": 0.8984,
-         "price": -960.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Ipswich Town expected 1.15 goals against Newcastle United, from the engine's own ratings.",
-          "Simulated chance: 89.8%.",
-          "Listed by DraftKings at -960."
+          "Listed by DraftKings at +160."
          ]
         }
        ]
@@ -12618,6 +12424,7 @@
       "away": false
      },
      "notes": [
+      "no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 40.3% at -149.",
       "no 6-leg slip: not enough legs clear the rules at one book",
       "Scorer leg: scorer leg at 33% is under the 70% floor: on its own slip."
      ],
@@ -12662,7 +12469,7 @@
        "score": 0.2003,
        "score_or_assist": 0.3463,
        "listed": true,
-       "price": 340.0,
+       "price": 370.0,
        "book": "DraftKings"
       },
       {
@@ -12672,7 +12479,7 @@
        "score": 0.1511,
        "score_or_assist": 0.2942,
        "listed": true,
-       "price": 370.0,
+       "price": 400.0,
        "book": "DraftKings"
       },
       {
@@ -12682,7 +12489,7 @@
        "score": 0.2382,
        "score_or_assist": 0.2774,
        "listed": true,
-       "price": 145.0,
+       "price": 150.0,
        "book": "DraftKings"
       },
       {
@@ -12707,81 +12514,6 @@
       }
      ],
      "tickets": [
-      {
-       "id": "espn:401878743:sgp4",
-       "kind": "sgp4",
-       "title": "4-leg same-game slip",
-       "chance": 0.403,
-       "miss": 0.597,
-       "book_price": 1.67,
-       "book": "DraftKings",
-       "lift": null,
-       "games": null,
-       "legs": [
-        {
-         "label": "Florian Wirtz 1+ shots",
-         "market": "shots",
-         "team": "Liverpool",
-         "prob": 0.8505,
-         "price": -1600.0,
-         "book": "DraftKings",
-         "matchup": "neutral",
-         "why": [
-          "Matchup neutral: Liverpool are expected 17.4 shots at home against Leeds United, 3% above their usual 17.0.",
-          "His share while on the pitch: 15% of the team's shots, so 2.58 shots over a full match.",
-          "Expected on the pitch for 75 minutes (chance to start 84%; void if he does not).",
-          "Simulated chance of 1+: 85.0%. Rung: floor rung.",
-          "Listed by DraftKings at -1600."
-         ]
-        },
-        {
-         "label": "Dominik Szoboszlai 1+ shots",
-         "market": "shots",
-         "team": "Liverpool",
-         "prob": 0.8407,
-         "price": -1400.0,
-         "book": "DraftKings",
-         "matchup": "neutral",
-         "why": [
-          "Matchup neutral: Liverpool are expected 17.4 shots at home against Leeds United, 3% above their usual 17.0.",
-          "His share while on the pitch: 14% of the team's shots, so 2.39 shots over a full match.",
-          "Expected on the pitch for 78 minutes (chance to start 80%; void if he does not).",
-          "Simulated chance of 1+: 84.1%. Rung: floor rung.",
-          "Listed by DraftKings at -1400."
-         ]
-        },
-        {
-         "label": "Liverpool or draw",
-         "market": "dc",
-         "team": null,
-         "prob": 0.7939,
-         "price": -340.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Expected goals: Liverpool 1.90, Leeds United 1.10, from the engine's own ratings.",
-          "Simulated chance: 79.4%.",
-          "Listed by DraftKings at -340."
-         ]
-        },
-        {
-         "label": "Alexander Isak 2+ shots",
-         "market": "shots",
-         "team": "Liverpool",
-         "prob": 0.7045,
-         "price": -750.0,
-         "book": "DraftKings",
-         "matchup": "neutral",
-         "why": [
-          "Matchup neutral: Liverpool are expected 17.4 shots at home against Leeds United, 3% above their usual 17.0.",
-          "His share while on the pitch: 19% of the team's shots, so 3.23 shots over a full match.",
-          "Expected on the pitch for 75 minutes (chance to start 83%; void if he does not).",
-          "Simulated chance of 2+: 70.4%. Rung: floor rung.",
-          "Listed by DraftKings at -750."
-         ]
-        }
-       ]
-      },
       {
        "id": "espn:401878743:scorer",
        "kind": "atg",
@@ -12813,13 +12545,13 @@
        "id": "espn:401878743:req_sgp",
        "kind": "req_sgp",
        "title": "3-leg same-game slip (asked for)",
-       "chance": 0.7006,
-       "miss": 0.2994,
-       "book_price": 1.624,
+       "chance": 0.5833,
+       "miss": 0.4167,
+       "book_price": 2.157,
        "book": "DraftKings",
        "lift": null,
        "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3.",
+       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
        "relaxed": false,
        "legs": [
         {
@@ -12838,18 +12570,18 @@
          ]
         },
         {
-         "label": "Leeds United under 2.5 goals",
+         "label": "Leeds United under 1.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Liverpool v Leeds United",
-         "prob": 0.9002,
-         "price": -1000.0,
+         "prob": 0.7016,
+         "price": -217.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Leeds United expected 1.10 goals against Liverpool, from the engine's own ratings.",
-          "Simulated chance: 90.0%.",
-          "Listed by DraftKings at -1000."
+          "Simulated chance: 70.2%.",
+          "Listed by DraftKings at -217."
          ]
         },
         {
@@ -12908,7 +12640,7 @@
      "double_chance": {
       "side": "Villarreal or draw",
       "p": 0.7874,
-      "price": -475.0,
+      "price": -500.0,
       "book": "DraftKings",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -12970,13 +12702,13 @@
        "id": "espn:401882767:req_sgp",
        "kind": "req_sgp",
        "title": "3-leg same-game slip (asked for)",
-       "chance": 0.7183,
-       "miss": 0.2817,
-       "book_price": 1.37,
+       "chance": 0.4537,
+       "miss": 0.5463,
+       "book_price": 2.429,
        "book": "DraftKings",
        "lift": null,
        "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
+       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. Team goals is untested in La Liga: its calls there did not pass the engine's backtest check. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
        "relaxed": false,
        "legs": [
         {
@@ -12985,43 +12717,43 @@
          "team": null,
          "game": "Villarreal v Rayo Vallecano",
          "prob": 0.7874,
-         "price": -475.0,
+         "price": -500.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Expected goals: Villarreal 1.86, Rayo Vallecano 1.06, from the engine's own ratings.",
           "Simulated chance: 78.7%.",
-          "Listed by DraftKings at -475."
+          "Listed by DraftKings at -500."
          ]
         },
         {
-         "label": "Rayo Vallecano under 2.5 goals",
+         "label": "Rayo Vallecano under 1.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Villarreal v Rayo Vallecano",
-         "prob": 0.8981,
-         "price": -920.0,
+         "prob": 0.702,
+         "price": -239.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Rayo Vallecano expected 1.06 goals against Villarreal, from the engine's own ratings.",
-          "Simulated chance: 89.8%.",
-          "Listed by DraftKings at -920."
+          "Simulated chance: 70.2%.",
+          "Listed by DraftKings at -239."
          ]
         },
         {
-         "label": "Villarreal under 4.5 goals",
+         "label": "Villarreal under 2.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Villarreal v Rayo Vallecano",
-         "prob": 0.9556,
-         "price": -4800.0,
+         "prob": 0.7135,
+         "price": -234.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Villarreal expected 1.86 goals against Rayo Vallecano, from the engine's own ratings.",
-          "Simulated chance: 95.6%.",
-          "Listed by DraftKings at -4800."
+          "Simulated chance: 71.3%.",
+          "Listed by DraftKings at -234."
          ]
         }
        ]
@@ -13144,58 +12876,58 @@
        "id": "espn:401876370:req_sgp",
        "kind": "req_sgp",
        "title": "3-leg same-game slip (asked for)",
-       "chance": 0.774,
-       "miss": 0.226,
-       "book_price": 1.334,
+       "chance": 0.4557,
+       "miss": 0.5443,
+       "book_price": 2.039,
        "book": "DraftKings",
        "lift": null,
        "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3.",
+       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
        "relaxed": false,
        "legs": [
         {
-         "label": "Paris Saint-Germain or draw",
+         "label": "Paris Saint-Germain or Paris FC",
          "market": "dc",
          "team": null,
          "game": "Paris Saint-Germain v Paris FC",
-         "prob": 0.8571,
-         "price": -650.0,
+         "prob": 0.7899,
+         "price": -525.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
-          "Simulated chance: 85.7%.",
-          "Listed by DraftKings at -650."
+          "Simulated chance: 79.0%.",
+          "Listed by DraftKings at -525."
          ]
         },
         {
-         "label": "Paris FC under 2.5 goals",
+         "label": "Paris FC under 1.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Paris Saint-Germain v Paris FC",
-         "prob": 0.916,
-         "price": -1140.0,
+         "prob": 0.7315,
+         "price": -236.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
-          "Simulated chance: 91.6%.",
-          "Listed by DraftKings at -1140."
+          "Simulated chance: 73.1%.",
+          "Listed by DraftKings at -236."
          ]
         },
         {
-         "label": "Paris Saint-Germain over 0.5 goals",
+         "label": "Paris Saint-Germain under 3.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Paris Saint-Germain v Paris FC",
-         "prob": 0.8887,
-         "price": -1580.0,
+         "prob": 0.8071,
+         "price": -493.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Paris Saint-Germain expected 2.25 goals against Paris FC, from the engine's own ratings.",
-          "Simulated chance: 88.9%.",
-          "Listed by DraftKings at -1580."
+          "Simulated chance: 80.7%.",
+          "Listed by DraftKings at -493."
          ]
         }
        ]
@@ -13281,13 +13013,13 @@
        "id": "espn:401874982:req_sgp",
        "kind": "req_sgp",
        "title": "3-leg same-game slip (asked for)",
-       "chance": 0.6313,
-       "miss": 0.3687,
-       "book_price": 1.36,
+       "chance": 0.322,
+       "miss": 0.6781,
+       "book_price": 2.092,
        "book": "DraftKings",
        "lift": null,
        "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3.",
+       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
        "relaxed": false,
        "legs": [
         {
@@ -13306,33 +13038,33 @@
          ]
         },
         {
-         "label": "Sassuolo under 3.5 goals",
+         "label": "Sassuolo over 0.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Lecce v Sassuolo",
-         "prob": 0.9571,
-         "price": -10000.0,
+         "prob": 0.7129,
+         "price": -419.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Sassuolo expected 1.29 goals against Lecce, from the engine's own ratings.",
-          "Simulated chance: 95.7%.",
-          "Listed by DraftKings at -10000."
+          "Simulated chance: 71.3%.",
+          "Listed by DraftKings at -419."
          ]
         },
         {
-         "label": "Lecce under 3.5 goals",
+         "label": "Lecce over 0.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Lecce v Sassuolo",
-         "prob": 0.9623,
-         "price": -10000.0,
+         "prob": 0.7058,
+         "price": -375.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Lecce expected 1.25 goals against Sassuolo, from the engine's own ratings.",
-          "Simulated chance: 96.2%.",
-          "Listed by DraftKings at -10000."
+          "Simulated chance: 70.6%.",
+          "Listed by DraftKings at -375."
          ]
         }
        ]
@@ -13475,13 +13207,13 @@
        "id": "espn:401884705:req_sgp",
        "kind": "req_sgp",
        "title": "3-leg same-game slip (asked for)",
-       "chance": 0.6485,
-       "miss": 0.3515,
-       "book_price": 1.34,
+       "chance": 0.382,
+       "miss": 0.618,
+       "book_price": 2.244,
        "book": "DraftKings",
        "lift": null,
        "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3.",
+       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
        "relaxed": false,
        "legs": [
         {
@@ -13500,33 +13232,33 @@
          ]
         },
         {
-         "label": "Eintracht Frankfurt under 4.5 goals",
+         "label": "Eintracht Frankfurt under 2.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
-         "prob": 0.9708,
-         "price": -10000.0,
+         "prob": 0.7719,
+         "price": -248.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Eintracht Frankfurt expected 1.64 goals against Borussia M\u00f6nchengladbach, from the engine's own ratings.",
-          "Simulated chance: 97.1%.",
-          "Listed by DraftKings at -10000."
+          "Simulated chance: 77.2%.",
+          "Listed by DraftKings at -248."
          ]
         },
         {
-         "label": "Borussia M\u00f6nchengladbach under 3.5 goals",
+         "label": "Borussia M\u00f6nchengladbach under 2.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
-         "prob": 0.9062,
-         "price": -1620.0,
+         "prob": 0.7561,
+         "price": -358.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Borussia M\u00f6nchengladbach expected 1.68 goals against Eintracht Frankfurt, from the engine's own ratings.",
-          "Simulated chance: 90.6%.",
-          "Listed by DraftKings at -1620."
+          "Simulated chance: 75.6%.",
+          "Listed by DraftKings at -358."
          ]
         }
        ]
@@ -13676,7 +13408,7 @@
      "double_chance": {
       "side": "Draw or Barcelona",
       "p": 0.9235,
-      "price": -3000.0,
+      "price": -3500.0,
       "book": "DraftKings",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -13727,83 +13459,6 @@
           "His share of Barcelona's chances gives 0.69 expected goals over a full match (Barcelona expected 2.82).",
           "Simulated chance to score: 45.3%.",
           "Listed by DraftKings at -235."
-         ]
-        }
-       ]
-      },
-      {
-       "id": "espn:401882770:req_sgp",
-       "kind": "req_sgp",
-       "title": "4-leg same-game slip (asked for)",
-       "chance": 0.6269,
-       "miss": 0.3731,
-       "book_price": 1.181,
-       "book": "DraftKings",
-       "lift": null,
-       "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 4 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
-       "relaxed": false,
-       "legs": [
-        {
-         "label": "Draw or Barcelona",
-         "market": "dc",
-         "team": null,
-         "game": "M\u00e1laga v Barcelona",
-         "prob": 0.9235,
-         "price": -3000.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
-          "Simulated chance: 92.4%.",
-          "Listed by DraftKings at -3000."
-         ]
-        },
-        {
-         "label": "Raphinha 1+ shots on target",
-         "market": "sot",
-         "team": "Barcelona",
-         "game": "M\u00e1laga v Barcelona",
-         "prob": 0.7283,
-         "price": -900.0,
-         "book": "DraftKings",
-         "matchup": "neutral",
-         "why": [
-          "Matchup neutral: Barcelona are expected 18.3 shots away against M\u00e1laga, 1% above their usual 18.0.",
-          "His share while on the pitch: 20% of the team's shots, so 1.59 shots on target over a full match.",
-          "Expected on the pitch for 77 minutes (chance to start 83%; void if he does not).",
-          "Simulated chance of 1+: 72.8%. Rung: floor rung.",
-          "Listed by DraftKings at -900."
-         ]
-        },
-        {
-         "label": "Barcelona under 6.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "M\u00e1laga v Barcelona",
-         "prob": 0.9658,
-         "price": -10000.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Barcelona expected 2.82 goals against M\u00e1laga, from the engine's own ratings.",
-          "Simulated chance: 96.6%.",
-          "Listed by DraftKings at -10000."
-         ]
-        },
-        {
-         "label": "M\u00e1laga under 2.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "M\u00e1laga v Barcelona",
-         "prob": 0.9404,
-         "price": -5500.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "M\u00e1laga expected 0.88 goals against Barcelona, from the engine's own ratings.",
-          "Simulated chance: 94.0%.",
-          "Listed by DraftKings at -5500."
          ]
         }
        ]
@@ -13860,7 +13515,7 @@
        "score": 0.0714,
        "score_or_assist": 0.1868,
        "listed": true,
-       "price": 500.0,
+       "price": 550.0,
        "book": "DraftKings"
       },
       {
@@ -13880,7 +13535,7 @@
        "score": 0.0442,
        "score_or_assist": 0.0676,
        "listed": true,
-       "price": 2500.0,
+       "price": 2800.0,
        "book": "DraftKings"
       },
       {
@@ -13890,7 +13545,7 @@
        "score": 0.1642,
        "score_or_assist": 0.2565,
        "listed": true,
-       "price": 285.0,
+       "price": 295.0,
        "book": "DraftKings"
       },
       {
@@ -13900,7 +13555,7 @@
        "score": 0.0544,
        "score_or_assist": 0.1111,
        "listed": true,
-       "price": 360.0,
+       "price": 370.0,
        "book": "DraftKings"
       },
       {
@@ -13910,72 +13565,11 @@
        "score": 0.0443,
        "score_or_assist": 0.0706,
        "listed": true,
-       "price": 1000.0,
+       "price": 1100.0,
        "book": "DraftKings"
       }
      ],
-     "tickets": [
-      {
-       "id": "espn:401876376:req_sgp",
-       "kind": "req_sgp",
-       "title": "3-leg same-game slip (asked for)",
-       "chance": 0.6413,
-       "miss": 0.3587,
-       "book_price": 1.462,
-       "book": "DraftKings",
-       "lift": null,
-       "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3.",
-       "relaxed": false,
-       "legs": [
-        {
-         "label": "Draw or Strasbourg",
-         "market": "dc",
-         "team": null,
-         "game": "Angers v Strasbourg",
-         "prob": 0.7234,
-         "price": -370.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Expected goals: Angers 1.12, Strasbourg 1.54, from the engine's own ratings.",
-          "Simulated chance: 72.3%.",
-          "Listed by DraftKings at -370."
-         ]
-        },
-        {
-         "label": "Strasbourg under 3.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "Angers v Strasbourg",
-         "prob": 0.9296,
-         "price": -1680.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Strasbourg expected 1.54 goals against Angers, from the engine's own ratings.",
-          "Simulated chance: 93.0%.",
-          "Listed by DraftKings at -1680."
-         ]
-        },
-        {
-         "label": "Angers under 2.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "Angers v Strasbourg",
-         "prob": 0.8852,
-         "price": -1160.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Angers expected 1.12 goals against Strasbourg, from the engine's own ratings.",
-          "Simulated chance: 88.5%.",
-          "Listed by DraftKings at -1160."
-         ]
-        }
-       ]
-      }
-     ],
+     "tickets": [],
      "started": false,
      "locked": false
     },
@@ -14112,14 +13706,14 @@
       {
        "id": "espn:401876374:req_sgp",
        "kind": "req_sgp",
-       "title": "4-leg same-game slip (asked for)",
-       "chance": 0.5605,
-       "miss": 0.4395,
-       "book_price": null,
+       "title": "3-leg same-game slip (asked for)",
+       "chance": 0.483,
+       "miss": 0.517,
+       "book_price": 2.22,
        "book": "DraftKings",
        "lift": null,
        "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 4 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. A leg reads \"price in app\": the feed lists the line but does not say which of its two prices is which side, so no price is shown for the slip.",
+       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
        "relaxed": false,
        "legs": [
         {
@@ -14138,49 +13732,33 @@
          ]
         },
         {
-         "label": "Brest under 4.5 corners",
-         "market": "team_corners",
-         "team": null,
-         "game": "Brest v Troyes",
-         "prob": 0.7654,
-         "price": null,
-         "price_in_app": true,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Brest expected 3.29 corners against Troyes, from the engine's own ratings.",
-          "Simulated chance: 76.5%.",
-          "Listed by DraftKings; price in app: the feed gives this line's two prices without saying which side each is."
-         ]
-        },
-        {
-         "label": "Troyes under 2.5 goals",
+         "label": "Troyes under 1.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Brest v Troyes",
-         "prob": 0.9114,
-         "price": -1380.0,
+         "prob": 0.7184,
+         "price": -262.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Troyes expected 1.05 goals against Brest, from the engine's own ratings.",
-          "Simulated chance: 91.1%.",
-          "Listed by DraftKings at -1380."
+          "Simulated chance: 71.8%.",
+          "Listed by DraftKings at -262."
          ]
         },
         {
-         "label": "Brest under 4.5 goals",
+         "label": "Brest under 2.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Brest v Troyes",
-         "prob": 0.9635,
-         "price": -10000.0,
+         "prob": 0.7435,
+         "price": -318.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Brest expected 1.75 goals against Troyes, from the engine's own ratings.",
-          "Simulated chance: 96.4%.",
-          "Listed by DraftKings at -10000."
+          "Simulated chance: 74.4%.",
+          "Listed by DraftKings at -318."
          ]
         }
        ]
@@ -14313,58 +13891,58 @@
        "id": "espn:401874821:req_sgp",
        "kind": "req_sgp",
        "title": "3-leg same-game slip (asked for)",
-       "chance": 0.7284,
-       "miss": 0.2716,
-       "book_price": 1.179,
+       "chance": 0.4061,
+       "miss": 0.5939,
+       "book_price": 2.101,
        "book": "DraftKings",
        "lift": null,
        "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3.",
+       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
        "relaxed": false,
        "legs": [
         {
-         "label": "Como or draw",
+         "label": "Como or Bologna",
          "market": "dc",
          "team": null,
          "game": "Como v Bologna",
-         "prob": 0.7552,
-         "price": -700.0,
+         "prob": 0.7152,
+         "price": -425.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Expected goals: Como 1.41, Bologna 0.96, from the engine's own ratings.",
-          "Simulated chance: 75.5%.",
-          "Listed by DraftKings at -700."
+          "Simulated chance: 71.5%.",
+          "Listed by DraftKings at -425."
          ]
         },
         {
-         "label": "Bologna under 2.5 goals",
+         "label": "Bologna under 1.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Como v Bologna",
-         "prob": 0.9288,
-         "price": -4700.0,
+         "prob": 0.7578,
+         "price": -431.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Bologna expected 0.96 goals against Como, from the engine's own ratings.",
-          "Simulated chance: 92.9%.",
-          "Listed by DraftKings at -4700."
+          "Simulated chance: 75.8%.",
+          "Listed by DraftKings at -431."
          ]
         },
         {
-         "label": "Como under 4.5 goals",
+         "label": "Como under 2.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Como v Bologna",
-         "prob": 0.9837,
-         "price": -10000.0,
+         "prob": 0.8353,
+         "price": -263.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Como expected 1.41 goals against Bologna, from the engine's own ratings.",
-          "Simulated chance: 98.4%.",
-          "Listed by DraftKings at -10000."
+          "Simulated chance: 83.5%.",
+          "Listed by DraftKings at -263."
          ]
         }
        ]
@@ -14507,13 +14085,13 @@
        "id": "espn:401876373:req_sgp",
        "kind": "req_sgp",
        "title": "3-leg same-game slip (asked for)",
-       "chance": 0.5946,
-       "miss": 0.4054,
-       "book_price": 1.367,
+       "chance": 0.4197,
+       "miss": 0.5803,
+       "book_price": 2.27,
        "book": "DraftKings",
        "lift": null,
        "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3.",
+       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
        "relaxed": false,
        "legs": [
         {
@@ -14532,33 +14110,33 @@
          ]
         },
         {
-         "label": "Le Mans under 3.5 goals",
+         "label": "Le Mans over 0.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Le Havre AC v Le Mans",
-         "prob": 0.9159,
-         "price": -9400.0,
+         "prob": 0.7927,
+         "price": -333.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Le Mans expected 1.62 goals against Le Havre AC, from the engine's own ratings.",
-          "Simulated chance: 91.6%.",
-          "Listed by DraftKings at -9400."
+          "Simulated chance: 79.3%.",
+          "Listed by DraftKings at -333."
          ]
         },
         {
-         "label": "Le Havre AC under 3.5 goals",
+         "label": "Le Havre AC over 0.5 goals",
          "market": "team_goals",
          "team": null,
          "game": "Le Havre AC v Le Mans",
-         "prob": 0.93,
-         "price": -10000.0,
+         "prob": 0.7821,
+         "price": -329.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Le Havre AC expected 1.53 goals against Le Mans, from the engine's own ratings.",
-          "Simulated chance: 93.0%.",
-          "Listed by DraftKings at -10000."
+          "Simulated chance: 78.2%.",
+          "Listed by DraftKings at -329."
          ]
         }
        ]
@@ -14696,66 +14274,6 @@
          ]
         }
        ]
-      },
-      {
-       "id": "espn:401876371:req_sgp",
-       "kind": "req_sgp",
-       "title": "3-leg same-game slip (asked for)",
-       "chance": 0.6117,
-       "miss": 0.3883,
-       "book_price": 1.385,
-       "book": "DraftKings",
-       "lift": null,
-       "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3.",
-       "relaxed": false,
-       "legs": [
-        {
-         "label": "Nice or Lens",
-         "market": "dc",
-         "team": null,
-         "game": "Nice v Lens",
-         "prob": 0.7268,
-         "price": -340.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Expected goals: Nice 1.43, Lens 1.56, from the engine's own ratings.",
-          "Simulated chance: 72.7%.",
-          "Listed by DraftKings at -340."
-         ]
-        },
-        {
-         "label": "Lens under 3.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "Nice v Lens",
-         "prob": 0.9303,
-         "price": -4200.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Lens expected 1.56 goals against Nice, from the engine's own ratings.",
-          "Simulated chance: 93.0%.",
-          "Listed by DraftKings at -4200."
-         ]
-        },
-        {
-         "label": "Nice under 3.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "Nice v Lens",
-         "prob": 0.9446,
-         "price": -2200.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Nice expected 1.43 goals against Lens, from the engine's own ratings.",
-          "Simulated chance: 94.5%.",
-          "Listed by DraftKings at -2200."
-         ]
-        }
-       ]
       }
      ],
      "started": false,
@@ -14843,68 +14361,7 @@
        "book": null
       }
      ],
-     "tickets": [
-      {
-       "id": "espn:401882775:req_sgp",
-       "kind": "req_sgp",
-       "title": "3-leg same-game slip (asked for)",
-       "chance": 0.8154,
-       "miss": 0.1846,
-       "book_price": 1.192,
-       "book": "DraftKings",
-       "lift": null,
-       "games": null,
-       "how_chosen": "Made on the owner's request: the highest-chance set of 3 legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the 70% floor and no leg repeats what another already covers; the chance is counted from this match's simulations. Each club's team goals and team corners count as places of their own. No book lists 4 legs from different markets that clear the floor here, so this slip has 3. Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
-       "relaxed": false,
-       "legs": [
-        {
-         "label": "Real Betis or draw",
-         "market": "dc",
-         "team": null,
-         "game": "Real Betis v Racing Santander",
-         "prob": 0.8572,
-         "price": -650.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
-          "Simulated chance: 85.7%.",
-          "Listed by DraftKings at -650."
-         ]
-        },
-        {
-         "label": "Racing Santander under 3.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "Real Betis v Racing Santander",
-         "prob": 0.956,
-         "price": -10000.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Racing Santander expected 1.28 goals against Real Betis, from the engine's own ratings.",
-          "Simulated chance: 95.6%.",
-          "Listed by DraftKings at -10000."
-         ]
-        },
-        {
-         "label": "Real Betis over 0.5 goals",
-         "market": "team_goals",
-         "team": null,
-         "game": "Real Betis v Racing Santander",
-         "prob": 0.9271,
-         "price": -4400.0,
-         "book": "DraftKings",
-         "matchup": null,
-         "why": [
-          "Real Betis expected 2.71 goals against Racing Santander, from the engine's own ratings.",
-          "Simulated chance: 92.7%.",
-          "Listed by DraftKings at -4400."
-         ]
-        }
-       ]
-      }
-     ],
+     "tickets": [],
      "started": false,
      "locked": false
     }
@@ -15090,7 +14547,7 @@
       }
      ],
      "how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best.",
-     "locked": false
+     "locked": true
     },
     {
      "id": "multi:multi3",
@@ -15210,7 +14667,7 @@
       }
      ],
      "how_chosen": "The two likeliest allowed legs from each of the matches the engine reads best.",
-     "locked": false
+     "locked": true
     },
     {
      "id": "multi:dc4",
@@ -15291,7 +14748,7 @@
        ]
       }
      ],
-     "locked": false
+     "locked": true
     },
     {
      "id": "multi:dc4:draftkings",
@@ -15372,7 +14829,7 @@
        ]
       }
      ],
-     "locked": false
+     "locked": true
     },
     {
      "id": "multi:sot13",
@@ -15597,7 +15054,7 @@
        ]
       }
      ],
-     "locked": false
+     "locked": true
     },
     {
      "id": "multi:long6",
@@ -15721,7 +15178,7 @@
        ]
       }
      ],
-     "locked": false
+     "locked": true
     },
     {
      "id": "multi:long8",
@@ -15879,7 +15336,7 @@
        ]
       }
      ],
-     "locked": false
+     "locked": true
     },
     {
      "id": "multi:long10",
@@ -16073,7 +15530,7 @@
        ]
       }
      ],
-     "locked": false
+     "locked": true
     }
    ],
    "parlays": [
@@ -16186,7 +15643,8 @@
      ],
      "slot": 1,
      "shape": "Scorer + double chance or match result + total goals",
-     "relaxed": true
+     "relaxed": true,
+     "locked": true
     },
     {
      "id": "parlay:req2",
@@ -16194,7 +15652,7 @@
      "title": "Slip 2: Match result + total goals",
      "chance": 0.078,
      "miss": 0.922,
-     "book_price": 15.241,
+     "book_price": 16.594,
      "book": "DraftKings",
      "lift": null,
      "games": [
@@ -16202,7 +15660,7 @@
       "M\u00e1laga v Barcelona",
       "Real Betis v Racing Santander"
      ],
-     "how_chosen": "Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at DraftKings, its legs counted together from that match's simulations; then the 3 likeliest matches joined, their chances multiplied. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price.",
+     "how_chosen": "Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at DraftKings, its legs counted together from that match's simulations; then the 3 likeliest matches joined, their chances multiplied. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
      "early": true,
      "legs": [
       {
@@ -16286,13 +15744,13 @@
        "team": null,
        "game": "Ipswich Town v Newcastle United",
        "prob": 0.581,
-       "price": -160.0,
+       "price": -130.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Expected goals: Ipswich Town 1.15, Newcastle United 1.97, from the engine's own ratings.",
         "Simulated chance: 58.1%.",
-        "Listed by DraftKings at -160."
+        "Listed by DraftKings at -130."
        ]
       }
      ],
@@ -16306,7 +15764,7 @@
      "title": "Slip 3: Double chance + total goals",
      "chance": 0.0792,
      "miss": 0.9208,
-     "book_price": 14.547,
+     "book_price": 14.872,
      "book": "DraftKings",
      "lift": null,
      "games": [
@@ -16315,7 +15773,7 @@
       "Real Betis v Racing Santander",
       "Villarreal v Rayo Vallecano"
      ],
-     "how_chosen": "Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at DraftKings, its legs counted together from that match's simulations; then the 4 likeliest matches joined, their chances multiplied. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price. Left out, no listed set of this shape: Manchester City v Chelsea (DraftKings lists no double chance).",
+     "how_chosen": "Made on the owner's request. From each match, the set of this shape the simulation gives the highest chance at DraftKings, its legs counted together from that match's simulations; then the 4 likeliest matches joined, their chances multiplied. Legs are not held to the slate's 70% leg floor. The price is the legs' listed prices multiplied; a book prices legs from one match together and will show a different price. Left out, no listed set of this shape: Manchester City v Chelsea (DraftKings lists no double chance). An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
      "early": true,
      "legs": [
       {
@@ -16324,13 +15782,13 @@
        "team": null,
        "game": "M\u00e1laga v Barcelona",
        "prob": 0.9235,
-       "price": -3000.0,
+       "price": -3500.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
         "Simulated chance: 92.4%.",
-        "Listed by DraftKings at -3000."
+        "Listed by DraftKings at -3500."
        ]
       },
       {
@@ -16354,13 +15812,13 @@
        "team": null,
        "game": "Ipswich Town v Newcastle United",
        "prob": 0.7651,
-       "price": -340.0,
+       "price": -330.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Expected goals: Ipswich Town 1.15, Newcastle United 1.97, from the engine's own ratings.",
         "Simulated chance: 76.5%.",
-        "Listed by DraftKings at -340."
+        "Listed by DraftKings at -330."
        ]
       },
       {
@@ -16369,13 +15827,13 @@
        "team": null,
        "game": "Ipswich Town v Newcastle United",
        "prob": 0.581,
-       "price": -160.0,
+       "price": -130.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Expected goals: Ipswich Town 1.15, Newcastle United 1.97, from the engine's own ratings.",
         "Simulated chance: 58.1%.",
-        "Listed by DraftKings at -160."
+        "Listed by DraftKings at -130."
        ]
       },
       {
@@ -16384,13 +15842,13 @@
        "team": null,
        "game": "Villarreal v Rayo Vallecano",
        "prob": 0.7874,
-       "price": -475.0,
+       "price": -500.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Expected goals: Villarreal 1.86, Rayo Vallecano 1.06, from the engine's own ratings.",
         "Simulated chance: 78.7%.",
-        "Listed by DraftKings at -475."
+        "Listed by DraftKings at -500."
        ]
       },
       {
@@ -16399,13 +15857,13 @@
        "team": null,
        "game": "Villarreal v Rayo Vallecano",
        "prob": 0.6574,
-       "price": -135.0,
+       "price": -155.0,
        "book": "DraftKings",
        "matchup": null,
        "why": [
         "Expected goals: Villarreal 1.86, Rayo Vallecano 1.06, from the engine's own ratings.",
         "Simulated chance: 65.7%.",
-        "Listed by DraftKings at -135."
+        "Listed by DraftKings at -155."
        ]
       },
       {
@@ -16592,7 +16050,8 @@
      ],
      "slot": 4,
      "shape": "Hybrid: a match market with a player leg",
-     "relaxed": true
+     "relaxed": true,
+     "locked": true
     },
     {
      "id": "parlay:ucl_locks",
@@ -16755,7 +16214,8 @@
      ],
      "slot": 5,
      "shape": "Each match's surest lock",
-     "relaxed": false
+     "relaxed": false,
+     "locked": true
     }
    ],
    "parlay_notes": [],
@@ -16765,7 +16225,13 @@
      "Made on the owner's request for 12 December: a same-game slip for every match, the best of them joined across matches, and moneyline and double chance parlays across the five leagues. Nothing is relaxed against the standing rules: every leg clears its bar, and a slip that cannot be built that way is named, not built.",
      "Team shots are rated by the engine's simulation, but no book in the feed lists them, so they are on no slip.",
      "Team corners: DraftKings lists one line a club and the feed does not say which of its two prices is the over, so a team-corners leg reads \"price in app\" and its slip shows no price.",
-     "Manchester City v Chelsea: no same-game slip asked for: fewer than 3 places have a listed leg that clears the 70% floor at one book (markets that clear: bet365: double chance; DraftKings: team goals)."
+     "Fulham v Brentford: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 52.1% at -140.",
+     "Ipswich Town v Newcastle United: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 71.6% at -168.",
+     "Manchester City v Chelsea: no same-game slip asked for: fewer than 3 places have a listed leg that clears the 70% floor at one book (markets that clear: bet365: double chance; DraftKings: team goals).",
+     "M\u00e1laga v Barcelona: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 85.8% at -1815.",
+     "Angers v Strasbourg: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 64.1% at -216.",
+     "Nice v Lens: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 61.2% at -260.",
+     "Real Betis v Racing Santander: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 81.5% at -521."
     ],
     "sections": [
      {
@@ -16774,115 +16240,6 @@
       "sub": "The matches whose own slips rate highest, joined.",
       "notes": [],
       "slips": [
-       {
-        "id": "asked:req_x2",
-        "kind": "req_x2",
-        "title": "Same-game slips across 2 matches",
-        "chance": 0.631,
-        "miss": 0.369,
-        "book_price": 1.591,
-        "book": "DraftKings",
-        "lift": null,
-        "games": [
-         "Paris Saint-Germain v Paris FC",
-         "Real Betis v Racing Santander"
-        ],
-        "how_chosen": "Made on the owner's request: the 2 matches whose same-game slips (asked for) rate highest at DraftKings, joined. Each match's legs are counted together from its simulations; the matches' chances multiply. Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
-        "early": true,
-        "legs": [
-         {
-          "label": "Real Betis or draw",
-          "market": "dc",
-          "team": null,
-          "game": "Real Betis v Racing Santander",
-          "prob": 0.8572,
-          "price": -650.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
-           "Simulated chance: 85.7%.",
-           "Listed by DraftKings at -650."
-          ]
-         },
-         {
-          "label": "Racing Santander under 3.5 goals",
-          "market": "team_goals",
-          "team": null,
-          "game": "Real Betis v Racing Santander",
-          "prob": 0.956,
-          "price": -10000.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Racing Santander expected 1.28 goals against Real Betis, from the engine's own ratings.",
-           "Simulated chance: 95.6%.",
-           "Listed by DraftKings at -10000."
-          ]
-         },
-         {
-          "label": "Real Betis over 0.5 goals",
-          "market": "team_goals",
-          "team": null,
-          "game": "Real Betis v Racing Santander",
-          "prob": 0.9271,
-          "price": -4400.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Real Betis expected 2.71 goals against Racing Santander, from the engine's own ratings.",
-           "Simulated chance: 92.7%.",
-           "Listed by DraftKings at -4400."
-          ]
-         },
-         {
-          "label": "Paris Saint-Germain or draw",
-          "market": "dc",
-          "team": null,
-          "game": "Paris Saint-Germain v Paris FC",
-          "prob": 0.8571,
-          "price": -650.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
-           "Simulated chance: 85.7%.",
-           "Listed by DraftKings at -650."
-          ]
-         },
-         {
-          "label": "Paris FC under 2.5 goals",
-          "market": "team_goals",
-          "team": null,
-          "game": "Paris Saint-Germain v Paris FC",
-          "prob": 0.916,
-          "price": -1140.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Paris FC expected 0.98 goals against Paris Saint-Germain, from the engine's own ratings.",
-           "Simulated chance: 91.6%.",
-           "Listed by DraftKings at -1140."
-          ]
-         },
-         {
-          "label": "Paris Saint-Germain over 0.5 goals",
-          "market": "team_goals",
-          "team": null,
-          "game": "Paris Saint-Germain v Paris FC",
-          "prob": 0.8887,
-          "price": -1580.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Paris Saint-Germain expected 2.25 goals against Paris FC, from the engine's own ratings.",
-           "Simulated chance: 88.9%.",
-           "Listed by DraftKings at -1580."
-          ]
-         }
-        ],
-        "relaxed": false
-       },
        {
         "id": "asked:req_x3",
         "kind": "req_x3",
@@ -17036,7 +16393,8 @@
           ]
          }
         ],
-        "relaxed": false
+        "relaxed": false,
+        "locked": true
        },
        {
         "id": "asked:req_x4",
@@ -17237,6 +16595,116 @@
           ]
          }
         ],
+        "relaxed": false,
+        "locked": true
+       },
+       {
+        "id": "asked:req_x2",
+        "kind": "req_x2",
+        "title": "Same-game slips across 2 matches",
+        "chance": 0.2817,
+        "miss": 0.7183,
+        "book_price": 4.787,
+        "book": "DraftKings",
+        "lift": null,
+        "games": [
+         "Brest v Troyes",
+         "Liverpool v Leeds United"
+        ],
+        "how_chosen": "Made on the owner's request: the 2 matches whose same-game slips (asked for) rate highest at DraftKings, joined. Each match's legs are counted together from its simulations; the matches' chances multiply. Among the sets that pay +100 or longer at their listed prices multiplied, the likeliest. An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show this slip under +100.",
+        "early": true,
+        "legs": [
+         {
+          "label": "Liverpool or draw",
+          "market": "dc",
+          "team": null,
+          "game": "Liverpool v Leeds United",
+          "prob": 0.7939,
+          "price": -340.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Expected goals: Liverpool 1.90, Leeds United 1.10, from the engine's own ratings.",
+           "Simulated chance: 79.4%.",
+           "Listed by DraftKings at -340."
+          ]
+         },
+         {
+          "label": "Leeds United under 1.5 goals",
+          "market": "team_goals",
+          "team": null,
+          "game": "Liverpool v Leeds United",
+          "prob": 0.7016,
+          "price": -217.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Leeds United expected 1.10 goals against Liverpool, from the engine's own ratings.",
+           "Simulated chance: 70.2%.",
+           "Listed by DraftKings at -217."
+          ]
+         },
+         {
+          "label": "Liverpool over 0.5 goals",
+          "market": "team_goals",
+          "team": null,
+          "game": "Liverpool v Leeds United",
+          "prob": 0.8424,
+          "price": -710.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Liverpool expected 1.90 goals against Leeds United, from the engine's own ratings.",
+           "Simulated chance: 84.2%.",
+           "Listed by DraftKings at -710."
+          ]
+         },
+         {
+          "label": "Brest or draw",
+          "market": "dc",
+          "team": null,
+          "game": "Brest v Troyes",
+          "prob": 0.7869,
+          "price": -450.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Expected goals: Brest 1.75, Troyes 1.05, from the engine's own ratings.",
+           "Simulated chance: 78.7%.",
+           "Listed by DraftKings at -450."
+          ]
+         },
+         {
+          "label": "Troyes under 1.5 goals",
+          "market": "team_goals",
+          "team": null,
+          "game": "Brest v Troyes",
+          "prob": 0.7184,
+          "price": -262.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Troyes expected 1.05 goals against Brest, from the engine's own ratings.",
+           "Simulated chance: 71.8%.",
+           "Listed by DraftKings at -262."
+          ]
+         },
+         {
+          "label": "Brest under 2.5 goals",
+          "market": "team_goals",
+          "team": null,
+          "game": "Brest v Troyes",
+          "prob": 0.7435,
+          "price": -318.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Brest expected 1.75 goals against Troyes, from the engine's own ratings.",
+           "Simulated chance: 74.4%.",
+           "Listed by DraftKings at -318."
+          ]
+         }
+        ],
         "relaxed": false
        }
       ]
@@ -17247,125 +16715,6 @@
       "sub": "One side a match, at 60% or better, across the day's leagues.",
       "notes": [],
       "slips": [
-       {
-        "id": "asked:req_ml2",
-        "kind": "req_ml2",
-        "title": "Moneyline parlay: 2 matches",
-        "chance": 0.5294,
-        "miss": 0.4706,
-        "book_price": 1.703,
-        "book": "DraftKings",
-        "lift": null,
-        "games": [
-         "M\u00e1laga v Barcelona",
-         "Real Betis v Racing Santander"
-        ],
-        "how_chosen": "Made on the owner's request: in each match the moneyline side the simulation rates likeliest, at 60% or better, the 2 most likely across the day's leagues, one a match, at DraftKings. Each leg says which bar it clears. One leg a match, so the chances multiply. The moneyline is labelled untested: in the engine's backtest its calls hit more often than it called them, outside the check's tolerance.",
-        "early": true,
-        "legs": [
-         {
-          "label": "Barcelona to win",
-          "market": "ml",
-          "team": null,
-          "game": "M\u00e1laga v Barcelona",
-          "prob": 0.7747,
-          "price": -650.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
-           "Simulated chance: 77.5%.",
-           "Listed by DraftKings at -650.",
-           "Clears the 70% leg floor."
-          ]
-         },
-         {
-          "label": "Real Betis to win",
-          "market": "ml",
-          "team": null,
-          "game": "Real Betis v Racing Santander",
-          "prob": 0.6834,
-          "price": -210.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
-           "Simulated chance: 68.3%.",
-           "Listed by DraftKings at -210.",
-           "Clears the 60% result bar."
-          ]
-         }
-        ],
-        "relaxed": false
-       },
-       {
-        "id": "asked:req_ml3",
-        "kind": "req_ml3",
-        "title": "Moneyline parlay: 3 matches",
-        "chance": 0.3425,
-        "miss": 0.6575,
-        "book_price": 2.6,
-        "book": "DraftKings",
-        "lift": null,
-        "games": [
-         "M\u00e1laga v Barcelona",
-         "Paris Saint-Germain v Paris FC",
-         "Real Betis v Racing Santander"
-        ],
-        "how_chosen": "Made on the owner's request: in each match the moneyline side the simulation rates likeliest, at 60% or better, the 3 most likely across the day's leagues, one a match, at DraftKings. Each leg says which bar it clears. One leg a match, so the chances multiply. The moneyline is labelled untested: in the engine's backtest its calls hit more often than it called them, outside the check's tolerance.",
-        "early": true,
-        "legs": [
-         {
-          "label": "Barcelona to win",
-          "market": "ml",
-          "team": null,
-          "game": "M\u00e1laga v Barcelona",
-          "prob": 0.7747,
-          "price": -650.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
-           "Simulated chance: 77.5%.",
-           "Listed by DraftKings at -650.",
-           "Clears the 70% leg floor."
-          ]
-         },
-         {
-          "label": "Real Betis to win",
-          "market": "ml",
-          "team": null,
-          "game": "Real Betis v Racing Santander",
-          "prob": 0.6834,
-          "price": -210.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
-           "Simulated chance: 68.3%.",
-           "Listed by DraftKings at -210.",
-           "Clears the 60% result bar."
-          ]
-         },
-         {
-          "label": "Paris Saint-Germain to win",
-          "market": "ml",
-          "team": null,
-          "game": "Paris Saint-Germain v Paris FC",
-          "prob": 0.647,
-          "price": -190.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
-           "Simulated chance: 64.7%.",
-           "Listed by DraftKings at -190.",
-           "Clears the 60% result bar."
-          ]
-         }
-        ],
-        "relaxed": false
-       },
        {
         "id": "asked:req_ml4",
         "kind": "req_ml4",
@@ -17449,7 +16798,8 @@
           ]
          }
         ],
-        "relaxed": false
+        "relaxed": false,
+        "locked": true
        },
        {
         "id": "asked:req_ml5",
@@ -17551,6 +16901,126 @@
           ]
          }
         ],
+        "relaxed": false,
+        "locked": true
+       },
+       {
+        "id": "asked:req_ml2",
+        "kind": "req_ml2",
+        "title": "Moneyline parlay: 2 matches",
+        "chance": 0.4421,
+        "miss": 0.5579,
+        "book_price": 2.253,
+        "book": "DraftKings",
+        "lift": null,
+        "games": [
+         "Paris Saint-Germain v Paris FC",
+         "Real Betis v Racing Santander"
+        ],
+        "how_chosen": "Made on the owner's request: in each match the moneyline side the simulation rates likeliest, at 60% or better, the 2 most likely across the day's leagues, one a match, at DraftKings. Each leg says which bar it clears. One leg a match, so the chances multiply. Among the sets that pay +100 or longer at their listed prices multiplied, the likeliest. The moneyline is labelled untested: in the engine's backtest its calls hit more often than it called them, outside the check's tolerance.",
+        "early": true,
+        "legs": [
+         {
+          "label": "Real Betis to win",
+          "market": "ml",
+          "team": null,
+          "game": "Real Betis v Racing Santander",
+          "prob": 0.6834,
+          "price": -210.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
+           "Simulated chance: 68.3%.",
+           "Listed by DraftKings at -210.",
+           "Clears the 60% result bar."
+          ]
+         },
+         {
+          "label": "Paris Saint-Germain to win",
+          "market": "ml",
+          "team": null,
+          "game": "Paris Saint-Germain v Paris FC",
+          "prob": 0.647,
+          "price": -190.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
+           "Simulated chance: 64.7%.",
+           "Listed by DraftKings at -190.",
+           "Clears the 60% result bar."
+          ]
+         }
+        ],
+        "relaxed": false
+       },
+       {
+        "id": "asked:req_ml3",
+        "kind": "req_ml3",
+        "title": "Moneyline parlay: 3 matches",
+        "chance": 0.3425,
+        "miss": 0.6575,
+        "book_price": 2.6,
+        "book": "DraftKings",
+        "lift": null,
+        "games": [
+         "M\u00e1laga v Barcelona",
+         "Paris Saint-Germain v Paris FC",
+         "Real Betis v Racing Santander"
+        ],
+        "how_chosen": "Made on the owner's request: in each match the moneyline side the simulation rates likeliest, at 60% or better, the 3 most likely across the day's leagues, one a match, at DraftKings. Each leg says which bar it clears. One leg a match, so the chances multiply. Among the sets that pay +100 or longer at their listed prices multiplied, the likeliest. The moneyline is labelled untested: in the engine's backtest its calls hit more often than it called them, outside the check's tolerance.",
+        "early": true,
+        "legs": [
+         {
+          "label": "Barcelona to win",
+          "market": "ml",
+          "team": null,
+          "game": "M\u00e1laga v Barcelona",
+          "prob": 0.7747,
+          "price": -650.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
+           "Simulated chance: 77.5%.",
+           "Listed by DraftKings at -650.",
+           "Clears the 70% leg floor."
+          ]
+         },
+         {
+          "label": "Real Betis to win",
+          "market": "ml",
+          "team": null,
+          "game": "Real Betis v Racing Santander",
+          "prob": 0.6834,
+          "price": -210.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
+           "Simulated chance: 68.3%.",
+           "Listed by DraftKings at -210.",
+           "Clears the 60% result bar."
+          ]
+         },
+         {
+          "label": "Paris Saint-Germain to win",
+          "market": "ml",
+          "team": null,
+          "game": "Paris Saint-Germain v Paris FC",
+          "prob": 0.647,
+          "price": -190.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
+           "Simulated chance: 64.7%.",
+           "Listed by DraftKings at -190.",
+           "Clears the 60% result bar."
+          ]
+         }
+        ],
         "relaxed": false
        }
       ]
@@ -17559,127 +17029,10 @@
       "id": "dc",
       "title": "Double chance parlays",
       "sub": "One double chance a match, at 70% or better, across the day's leagues.",
-      "notes": [],
+      "notes": [
+       "Double chance parlay of 2: not issued while the +100 minimum price is on. The likeliest one comes to 79.2% at -535."
+      ],
       "slips": [
-       {
-        "id": "asked:req_dc2",
-        "kind": "req_dc2",
-        "title": "Double chance parlay: 2 matches",
-        "chance": 0.7917,
-        "miss": 0.2083,
-        "book_price": 1.192,
-        "book": "DraftKings",
-        "lift": null,
-        "games": [
-         "M\u00e1laga v Barcelona",
-         "Real Betis v Racing Santander"
-        ],
-        "how_chosen": "Made on the owner's request: in each match the double chance side the simulation rates likeliest, at 70% or better, the 2 most likely across the day's leagues, one a match, at DraftKings. Each leg says which bar it clears. One leg a match, so the chances multiply.",
-        "early": true,
-        "legs": [
-         {
-          "label": "Draw or Barcelona",
-          "market": "dc",
-          "team": null,
-          "game": "M\u00e1laga v Barcelona",
-          "prob": 0.9235,
-          "price": -3000.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
-           "Simulated chance: 92.4%.",
-           "Listed by DraftKings at -3000.",
-           "Clears the 70% leg floor."
-          ]
-         },
-         {
-          "label": "Real Betis or draw",
-          "market": "dc",
-          "team": null,
-          "game": "Real Betis v Racing Santander",
-          "prob": 0.8572,
-          "price": -650.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
-           "Simulated chance: 85.7%.",
-           "Listed by DraftKings at -650.",
-           "Clears the 70% leg floor."
-          ]
-         }
-        ],
-        "relaxed": false
-       },
-       {
-        "id": "asked:req_dc3",
-        "kind": "req_dc3",
-        "title": "Double chance parlay: 3 matches",
-        "chance": 0.6785,
-        "miss": 0.3215,
-        "book_price": 1.376,
-        "book": "DraftKings",
-        "lift": null,
-        "games": [
-         "M\u00e1laga v Barcelona",
-         "Paris Saint-Germain v Paris FC",
-         "Real Betis v Racing Santander"
-        ],
-        "how_chosen": "Made on the owner's request: in each match the double chance side the simulation rates likeliest, at 70% or better, the 3 most likely across the day's leagues, one a match, at DraftKings. Each leg says which bar it clears. One leg a match, so the chances multiply.",
-        "early": true,
-        "legs": [
-         {
-          "label": "Draw or Barcelona",
-          "market": "dc",
-          "team": null,
-          "game": "M\u00e1laga v Barcelona",
-          "prob": 0.9235,
-          "price": -3000.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: M\u00e1laga 0.88, Barcelona 2.82, from the engine's own ratings.",
-           "Simulated chance: 92.4%.",
-           "Listed by DraftKings at -3000.",
-           "Clears the 70% leg floor."
-          ]
-         },
-         {
-          "label": "Real Betis or draw",
-          "market": "dc",
-          "team": null,
-          "game": "Real Betis v Racing Santander",
-          "prob": 0.8572,
-          "price": -650.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: Real Betis 2.71, Racing Santander 1.28, from the engine's own ratings.",
-           "Simulated chance: 85.7%.",
-           "Listed by DraftKings at -650.",
-           "Clears the 70% leg floor."
-          ]
-         },
-         {
-          "label": "Paris Saint-Germain or draw",
-          "market": "dc",
-          "team": null,
-          "game": "Paris Saint-Germain v Paris FC",
-          "prob": 0.8571,
-          "price": -650.0,
-          "book": "DraftKings",
-          "matchup": null,
-          "why": [
-           "Expected goals: Paris Saint-Germain 2.25, Paris FC 0.98, from the engine's own ratings.",
-           "Simulated chance: 85.7%.",
-           "Listed by DraftKings at -650.",
-           "Clears the 70% leg floor."
-          ]
-         }
-        ],
-        "relaxed": false
-       },
        {
         "id": "asked:req_dc4",
         "kind": "req_dc4",
@@ -17763,7 +17116,8 @@
           ]
          }
         ],
-        "relaxed": false
+        "relaxed": false,
+        "locked": true
        },
        {
         "id": "asked:req_dc5",
@@ -17865,6 +17219,75 @@
           ]
          }
         ],
+        "relaxed": false,
+        "locked": true
+       },
+       {
+        "id": "asked:req_dc3",
+        "kind": "req_dc3",
+        "title": "Double chance parlay: 3 matches",
+        "chance": 0.5018,
+        "miss": 0.4982,
+        "book_price": 2.034,
+        "book": "DraftKings",
+        "lift": null,
+        "games": [
+         "Brest v Troyes",
+         "Ipswich Town v Newcastle United",
+         "Liverpool v Leeds United"
+        ],
+        "how_chosen": "Made on the owner's request: in each match the double chance side the simulation rates likeliest, at 70% or better, the 3 most likely across the day's leagues, one a match, at DraftKings. Each leg says which bar it clears. One leg a match, so the chances multiply. Among the sets that pay +100 or longer at their listed prices multiplied, the likeliest.",
+        "early": true,
+        "legs": [
+         {
+          "label": "Draw or Newcastle United",
+          "market": "dc",
+          "team": null,
+          "game": "Ipswich Town v Newcastle United",
+          "prob": 0.8033,
+          "price": -350.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Expected goals: Ipswich Town 1.15, Newcastle United 1.97, from the engine's own ratings.",
+           "Simulated chance: 80.3%.",
+           "Listed by DraftKings at -350.",
+           "Clears the 70% leg floor."
+          ]
+         },
+         {
+          "label": "Liverpool or draw",
+          "market": "dc",
+          "team": null,
+          "game": "Liverpool v Leeds United",
+          "prob": 0.7939,
+          "price": -340.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Expected goals: Liverpool 1.90, Leeds United 1.10, from the engine's own ratings.",
+           "Simulated chance: 79.4%.",
+           "Listed by DraftKings at -340.",
+           "Clears the 70% leg floor."
+          ]
+         },
+         {
+          "label": "Brest or draw",
+          "market": "dc",
+          "team": null,
+          "game": "Brest v Troyes",
+          "prob": 0.7869,
+          "price": -450.0,
+          "book": "DraftKings",
+          "matchup": null,
+          "why": [
+           "Expected goals: Brest 1.75, Troyes 1.05, from the engine's own ratings.",
+           "Simulated chance: 78.7%.",
+           "Listed by DraftKings at -450.",
+           "Clears the 70% leg floor."
+          ]
+         }
+        ],
         "relaxed": false
        }
       ]
@@ -17876,10 +17299,10 @@
     "min_price": -300,
     "notes": [
      "A lock is a listed leg the simulation gives 70% or better, at a price of -300 or longer, among player shots on target, team goals, team corners, double chance, moneyline, both teams to score, total match goals. The price only keeps very short legs off: it takes no part in the chance and chooses no leg.",
-     "129 more legs clear 70% but are priced shorter than -300, so they are left off.",
+     "100 more legs clear 70% but are priced shorter than -300, so they are left off.",
      "1 more leg clears 70% but the feed ties no price to its side, so it is left off.",
      "Team goals is untested in La Liga: its calls there did not pass the engine's backtest check.",
-     "No lock in: VfB Stuttgart v 1. FC Union Berlin, Fulham v Brentford, Ipswich Town v Newcastle United, Manchester City v Chelsea, M\u00e1laga v Barcelona, Angers v Strasbourg, Nice v Lens, Real Betis v Racing Santander."
+     "No lock in: Fulham v Brentford, Ipswich Town v Newcastle United, Manchester City v Chelsea, M\u00e1laga v Barcelona, Angers v Strasbourg, Nice v Lens, Real Betis v Racing Santander."
     ],
     "legs": [
      {
@@ -17888,18 +17311,18 @@
       "team": null,
       "game": "Como v Bologna",
       "prob": 0.8353,
-      "price": -269.0,
+      "price": -263.0,
       "book": "DraftKings",
       "matchup": null,
       "why": [
        "Como expected 1.41 goals against Bologna, from the engine's own ratings.",
        "Simulated chance: 83.5%.",
-       "Listed by DraftKings at -269."
+       "Listed by DraftKings at -263."
       ],
       "listed": [
        {
         "book": "DraftKings",
-        "price": -269.0
+        "price": -263.0
        }
       ]
      },
@@ -17909,18 +17332,18 @@
       "team": null,
       "game": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
       "prob": 0.7719,
-      "price": -259.0,
+      "price": -248.0,
       "book": "DraftKings",
       "matchup": null,
       "why": [
        "Eintracht Frankfurt expected 1.64 goals against Borussia M\u00f6nchengladbach, from the engine's own ratings.",
        "Simulated chance: 77.2%.",
-       "Listed by DraftKings at -259."
+       "Listed by DraftKings at -248."
       ],
       "listed": [
        {
         "book": "DraftKings",
-        "price": -259.0
+        "price": -248.0
        }
       ]
      },
@@ -17947,7 +17370,8 @@
         "book": "DraftKings",
         "price": -215.0
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "label": "Le Havre AC or Le Mans",
@@ -17993,7 +17417,8 @@
         "book": "DraftKings",
         "price": -210.0
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "label": "Paris FC under 1.5 goals",
@@ -18056,7 +17481,8 @@
         "book": "DraftKings",
         "price": -196.0
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "label": "Villarreal under 2.5 goals",
@@ -18064,18 +17490,18 @@
       "team": null,
       "game": "Villarreal v Rayo Vallecano",
       "prob": 0.7135,
-      "price": -214.0,
+      "price": -234.0,
       "book": "DraftKings",
       "matchup": null,
       "why": [
        "Villarreal expected 1.86 goals against Rayo Vallecano, from the engine's own ratings.",
        "Simulated chance: 71.3%.",
-       "Listed by DraftKings at -214."
+       "Listed by DraftKings at -234."
       ],
       "listed": [
        {
         "book": "DraftKings",
-        "price": -214.0
+        "price": -234.0
        }
       ]
      },
@@ -18098,7 +17524,8 @@
         "book": "DraftKings",
         "price": -208.0
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "label": "Cagliari or Venezia",
@@ -18119,7 +17546,8 @@
         "book": "DraftKings",
         "price": -270.0
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "label": "Lecce or Sassuolo",
@@ -18165,7 +17593,8 @@
         "book": "DraftKings",
         "price": -199.0
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "label": "Rayo Vallecano under 1.5 goals",
@@ -18173,18 +17602,18 @@
       "team": null,
       "game": "Villarreal v Rayo Vallecano",
       "prob": 0.702,
-      "price": -203.0,
+      "price": -239.0,
       "book": "DraftKings",
       "matchup": null,
       "why": [
        "Rayo Vallecano expected 1.06 goals against Villarreal, from the engine's own ratings.",
        "Simulated chance: 70.2%.",
-       "Listed by DraftKings at -203."
+       "Listed by DraftKings at -239."
       ],
       "listed": [
        {
         "book": "DraftKings",
-        "price": -203.0
+        "price": -239.0
        }
       ]
      },
@@ -18194,18 +17623,18 @@
       "team": null,
       "game": "Liverpool v Leeds United",
       "prob": 0.7016,
-      "price": -209.0,
+      "price": -217.0,
       "book": "DraftKings",
       "matchup": null,
       "why": [
        "Leeds United expected 1.10 goals against Liverpool, from the engine's own ratings.",
        "Simulated chance: 70.2%.",
-       "Listed by DraftKings at -209."
+       "Listed by DraftKings at -217."
       ],
       "listed": [
        {
         "book": "DraftKings",
-        "price": -209.0
+        "price": -217.0
        }
       ]
      }
@@ -18213,17 +17642,12 @@
    },
    "cashed": [],
    "skipped": [
-    "Cagliari v Venezia: no 4-leg slip: not enough legs clear the rules at one book",
-    "Cagliari v Venezia: no 6-leg slip: not enough legs clear the rules at one book",
-    "Borussia Dortmund v FC Augsburg: no 6-leg slip: not enough legs clear the rules at one book",
-    "FC Cologne v RB Leipzig: no 6-leg slip: not enough legs clear the rules at one book",
-    "SC Paderborn 07 v SV Elversberg: no 4-leg slip: not enough legs clear the rules at one book",
-    "SC Paderborn 07 v SV Elversberg: no 6-leg slip: not enough legs clear the rules at one book",
-    "VfB Stuttgart v 1. FC Union Berlin: no 6-leg slip: not enough legs clear the rules at one book",
     "Fulham v Brentford: no 4-leg slip: not enough legs clear the rules at one book",
     "Fulham v Brentford: no 6-leg slip: not enough legs clear the rules at one book",
     "Fulham v Brentford: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
+    "Ipswich Town v Newcastle United: no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 37.9% at -155.",
     "Ipswich Town v Newcastle United: no 6-leg slip: not enough legs clear the rules at one book",
+    "Liverpool v Leeds United: no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 40.3% at -149.",
     "Liverpool v Leeds United: no 6-leg slip: not enough legs clear the rules at one book",
     "Villarreal v Rayo Vallecano: no 4-leg slip: not enough legs clear the rules at one book",
     "Villarreal v Rayo Vallecano: no 6-leg slip: not enough legs clear the rules at one book",

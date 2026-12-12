@@ -100,7 +100,8 @@ chance for each shape, never value against a price; existing bars are reused, ne
     the same-game search. A slip or size with none is not issued and says why, with the likeliest one's chance and price.
   - A slip with a leg priced in the app has no joined price, so it is not issued while the minimum is on.
   - Singles and the Algo Locks board are untouched; the Algo Locks parlay is held to the minimum.
-  - Not in CLAUDE.md until the owner says yes.
+  - **On for 12 December** (owner, 12 December: "yes set the +100 minimum"): both settings 100 from line-up run 3, in
+    CLAUDE.md under the 12 December bullet. Back to `null` before the next day's slate unless the owner says to keep it.
 - Settings: `slips.league_request` in `config.yaml` (built on the dates listed there). Tests:
   `tests/test_league_request.py`. On the page: each match's slip on its tab and the core card; the rest under "Asked for
   on 12 December" on the Parlays view (`AskedSlips` in `src/components/SoccerApp.tsx`). The day's four parlays (req1 to

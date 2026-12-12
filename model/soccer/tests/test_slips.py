@@ -352,6 +352,28 @@ def test_what_was_issued_stays_after_kick_off(tmp_path):
     assert other_day["games"] == [] and other_day["multi"] == []                                                   # a new day starts clean
 
 
+def test_a_held_slip_is_not_rebuilt_under_a_new_count_nor_said_to_be_missing(tmp_path):
+    import json
+    from soccer import slate
+    sec = lambda slips, notes: {"title": "t", "notes": [], "sections": [{"id": "ml", "title": "ml", "slips": slips, "notes": notes}]}
+    prev = {"date": "2026-12-12", "made_at": "2026-12-12T14:00:00+00:00",
+            "games": [{"id": "a", "label": "A v B", "start_utc": "2026-12-12T14:30Z", "tickets": []}],
+            "multi": [{"kind": "sot13", "title": "Shots on target and results across matches", "games": ["A v B", "C v D"], "chance": 0.06},
+                      {"kind": "multi2", "title": "2-match slip", "games": ["A v B", "C v D"], "chance": 0.5}],
+            "asked": sec([{"kind": "req_ml4", "title": "Moneyline parlay: 4 matches", "games": ["A v B", "C v D"], "chance": 0.2}], [])}
+    path = tmp_path / "site.json"
+    path.write_text(json.dumps(prev))
+    new = {"date": "2026-12-12", "made_at": "2026-12-12T14:31:00+00:00",
+           "games": [{"id": "c", "label": "C v D", "start_utc": "2026-12-12T15:00Z", "tickets": []}],
+           "multi": [{"kind": "sot12", "title": "Shots on target and results across matches", "games": ["C v D"], "chance": 0.07}],
+           "notes": ["2-match slip: not issued while the +100 minimum price is on.", "kept"],
+           "asked": sec([], ["Moneyline parlay of 4: not issued, only 3 matches clear.", "Moneyline parlay of 5: not issued."])}
+    out = slate.keep_issued(new, path)
+    assert [m["kind"] for m in out["multi"]] == ["sot13", "multi2"] and all(m["locked"] for m in out["multi"])   # parlay B stays as issued, not rebuilt as sot12
+    assert out["notes"] == ["kept"]                                                                                 # the held 2-match slip is not said to be missing
+    assert out["asked"]["sections"][0]["notes"] == ["Moneyline parlay of 5: not issued."]
+
+
 def test_a_squad_reaches_the_simulator_in_one_order_whatever_order_its_pool_came_in():
     """The pool is built from a set of player ids, so its row order changes from run to run. The simulator deals its
     draws player by player: the same seed must meet the same players in the same places."""
