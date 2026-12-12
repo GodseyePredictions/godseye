@@ -289,6 +289,21 @@ slips:
   # The four parlays the owner asked for by shape (4 December 2026); see soccer/request_parlays.py.
   request_parlays: {slots: [1, 2, 3, 4], min_matches: 1, max_matches: 4, min_chance: 0.05}
   min_chance: 0.05                # nothing under 5% is issued on a multi-match slip
+  league_request:                 # owner, 11 December 2026 (relayed by the master session): the five leagues' matches of 12 December; see league_request.py
+    dates: ["2026-12-12"]         # built only on these days
+    title: "Asked for on 12 December"
+    markets: [sot, team_goals, team_corners, double_chance, ml, btts, total_goals]   # the owner's list; team shots is not here: no book in the feed lists them
+    legs: 4                       # each match's slip: the highest-chance set of four legs from different markets
+    fallback_legs: 3              # three where a book lists too few
+    across_sizes: [2, 3, 4]       # same-game slips across the matches whose slips rate highest
+    side_sizes: [2, 3, 4, 5]      # moneyline and double chance parlays, one leg a match
+    bars: {ml: 0.60, double_chance: 0.70}   # the engine's existing bars: the Champions League result bar, the leg floor; never lowered to reach a size
+    min_chance: 0.05              # nothing under 5%
+    how: "Made on the owner's request: the highest-chance set of {size} legs from different markets among player shots on target, team goals, team corners, double chance, moneyline, both teams to score and total match goals, at one book. Every leg clears the {floor:.0%} floor and no leg repeats what another already covers; the chance is counted from this match's simulations."
+    notes:
+      - "Made on the owner's request for 12 December: a same-game slip for every match, the best of them joined across matches, and moneyline and double chance parlays across the five leagues. Nothing is relaxed against the standing rules: every leg clears its bar, and a slip that cannot be built that way is named, not built."
+      - "Team shots are rated by the engine's simulation, but no book in the feed lists them, so they are on no slip."
+      - "Team corners: DraftKings lists one line a club and the feed does not say which of its two prices is the over, so a team-corners leg reads \"price in app\" and its slip shows no price."
   europe_request:                 # owner, 8 December 2026 (relayed by the master session): Champions League slips, see BUILD_PLAN.md
     comp: uefa.champions
     key: ucl

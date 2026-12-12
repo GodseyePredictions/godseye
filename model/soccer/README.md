@@ -355,5 +355,10 @@ differs in at most 2 of 40 team counts per stat (shots 1, shots on target 0, cor
 - **Places that reach Europe** (`cl_places`, `europe_places`, `relegation_places` in config) were set from memory and
   do not move when a cup winner or a coefficient place changes them. Check each season.
 - **No soccer prop odds feed:** bet365 prices come only from hand-entered sheets.
+- **Team shots: no listed line** (owner's request of 11 December 2026). The simulation rates each side's shots, but
+  neither DraftKings' board nor bet365's match markets in the ESPN feed list team shots, so no slip carries them.
+- **Team corners: no price tied to a side.** DraftKings lists one team-corners line a club as two rows that both say
+  "over". With one line there is no ladder to tell them apart, so a team-corners leg reads "price in app" and its slip
+  shows no price. Team goals come as a ladder and are read (`team_ladder` in `ingest/espn_odds.py`).
 - Understat and football-data rows are kept under their own ids and joined to ESPN's matches by date and club name
   (`names.py`); six names needed an alias (`club_aliases` in config) and none is unmatched now.

@@ -48,12 +48,19 @@ type LockLeg = Leg & { listed?: { book: string; price: number }[]; locked?: bool
 
    Algo Locks (owner, 8 December 2026): `locks` is the day's board of the algorithm's surest listed legs (its chance at
    `min_prob` or better, a listed price of `min_price` or longer). `parlays` then also holds the parlay built from them
-   (kind `ucl_locks`) and the both-teams-to-score parlay across the rated matches (kind `ucl_btts`). */
+   (kind `ucl_locks`) and the both-teams-to-score parlay across the rated matches (kind `ucl_btts`).
+
+   The owner's league-day request (11 December 2026, for 12 December): each match carries one more same-game slip made
+   on request (kind `req_sgp`, from shots on target, team goals, team corners, double chance, moneyline, both teams to
+   score and total goals), and `asked` holds the slips across matches, the moneyline parlays and the double chance
+   parlays, each section with its notes on what was not issued. */
+type Asked = { title: string; notes?: string[]; sections: { id: string; title: string; sub?: string; slips: Multi[]; notes?: string[] }[] };
 type Slate = {
   date: string; made_at: string; status: string; early?: boolean; sims?: number; notes?: string[]; games: Game[];
   multi?: Multi[]; parlays?: Multi[]; parlay_notes?: string[]; skipped?: string[];
   competition?: string | null; unrated?: string[];
   locks?: { min_prob: number; min_price: number; notes?: string[]; legs: LockLeg[] } | null;
+  asked?: Asked | null;
 };
 
 const days = roundDays(round as unknown as { days?: Slate[] }, site as unknown as Slate).map((s) => ({
@@ -95,7 +102,7 @@ const BOOKS: Record<string, string> = { draftkings: "DraftKings", bet365: "bet36
 const bookName = (b: string | null | undefined) => (b ? BOOKS[b.toLowerCase()] ?? b : "book");
 const slips = (n: number) => `${n} ${n === 1 ? "slip" : "slips"}`;
 const matches = (n: number) => `${n} ${n === 1 ? "match" : "matches"}`;
-const tiersOf = (g: G) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4", "ucl_sgp"], ["sgp6"], ["ml", "dc", "atg"]);
+const tiersOf = (g: G) => tierSlips(g.tickets, (t) => t.kind, (t) => t.chance, ["sgp4", "ucl_sgp", "req_sgp"], ["sgp6"], ["ml", "dc", "atg"]);
 /** A book prices legs from one match together: said on every slip made on request with more than one leg in a match. */
 const SAME_MATCH = "A book prices legs from the same match together, so its price for this slip will differ from the listed prices multiplied.";
 /** The engine writes a slip's price as the legs' decimal prices multiplied; slips show American prices. */
@@ -462,6 +469,39 @@ function MultiSlips() {
   );
 }
 
+/** The slips the owner asked for on a league day (11 December 2026): across matches, moneyline and double chance. */
+function AskedSlips() {
+  const asked = useDay().asked;
+  if (!asked) return null;
+  return (
+    <section className="panel">
+      <div className="section-head">
+        <div>
+          <h2>{asked.title}</h2>
+          <p className="sub">
+            Every leg and every chance is the algorithm&apos;s own; a price only says what a book lists. Each match&apos;s own slip made on request is on its tab.
+          </p>
+        </div>
+      </div>
+      <NoteList notes={asked.notes ?? []} />
+      {asked.sections.map((sec) => (
+        <div key={sec.id}>
+          <h3 className="ge-set-title">{sec.title}</h3>
+          {sec.sub && <p className="sub" style={{ margin: 0 }}>{sec.sub}</p>}
+          {sec.slips.length > 0 ? (
+            <div className="nba-tickets" style={{ marginTop: 8 }}>
+              {sec.slips.map((t) => <CrossSlip t={t} key={t.id} />)}
+            </div>
+          ) : (
+            <p className="sub">None issued.</p>
+          )}
+          <NoteList notes={sec.notes ?? []} />
+        </div>
+      ))}
+    </section>
+  );
+}
+
 /** The day's parlays across its matches: the four shapes the owner set (4 December 2026), then the multi-match slips. */
 function ParlaysTab() {
   const day = useDay();
@@ -472,7 +512,12 @@ function ParlaysTab() {
   // A day the engine built no parlays for (a slate from before 4 December) shows its multi-match slips alone.
   const built = day.parlays !== undefined || notes.length > 0;
   if (!built) {
-    return (day.multi ?? []).length ? (
+    return (day.multi ?? []).length || day.asked ? (
+      <>
+      <AskedSlips />
+      {(day.multi ?? []).length > 0 && <MultiSlips />}
+      </>
+    ) : (day.multi ?? []).length ? (
       <MultiSlips />
     ) : (
       <section className="panel">
@@ -485,6 +530,7 @@ function ParlaysTab() {
   return (
     <>
       <AlgoLocks />
+      <AskedSlips />
       <section className="panel">
         <div className="section-head">
           <div>
