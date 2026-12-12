@@ -78,16 +78,19 @@ def test_best_set_takes_different_markets_and_the_highest_joint_chance():
     assert not any(l.get("player_id") == "p3" and any(x["market"] == "total_goals" for x in lr.best_set(c, 3)["legs"]) for l in lr.best_set(c, 3)["legs"])
 
 
+STRICT = CONFIG | {"slips": CONFIG["slips"] | {"league_request": CONFIG["slips"]["league_request"] | {"club_places": False}}}
+
+
 def test_match_slip_keeps_the_floor_and_drops_weak_players():
     rng = np.random.default_rng(4)
     g = {"label": "A v B", "league": "epl", "lineups_confirmed": False,
          "pool": [_leg("sot", 0, hits=rng.random(R) < 0.9, player="p", mark="weak")],
          "match_legs": [_leg("double_chance", 0, hits=rng.random(R) < 0.9, side="1X"), _leg("total_goals", 0, hits=rng.random(R) < 0.6)],
          "btts_legs": [], "team_legs": [_leg("team_goals", 0, hits=rng.random(R) < 0.8, side="away_under")]}
-    t, why = lr.match_slip(g, CONFIG, {})
+    t, why = lr.match_slip(g, STRICT, {})
     assert t is None and "fewer than 3 markets" in why                     # the weak player and the 60% total are off
     g["team_legs"].append(_leg("team_corners", 0, hits=rng.random(R) < 0.8, side="home_over", price=None))
-    t, why = lr.match_slip(g, CONFIG, {})
+    t, why = lr.match_slip(g, STRICT, {})
     assert t["size"] == 3 and t["price_decimal"] is None and "price in app" in t["how_chosen"] and t["relaxed"] is False
 
 
@@ -118,3 +121,16 @@ def test_across_joins_the_best_slips_at_one_book_and_keeps_the_bar():
     assert any(n.startswith("Same-game slips across 4 matches: not issued") for n in notes)
     out, notes = lr.across([mk(0.2), mk(0.2)], CONFIG, {})
     assert out == [] and any("under 5%" in n for n in notes)
+
+
+def test_club_places_let_each_clubs_team_goals_take_its_own_place():
+    rng = np.random.default_rng(5)
+    g = {"label": "A v B", "league": "epl", "lineups_confirmed": False, "pool": [], "btts_legs": [],
+         "match_legs": [_leg("double_chance", 0, hits=rng.random(R) < 0.85, side="1X")],
+         "team_legs": [_leg("team_goals", 0, hits=rng.random(R) < 0.8, side="home_over"), _leg("team_goals", 0, hits=rng.random(R) < 0.9, side="away_under")]}
+    strict = CONFIG | {"slips": CONFIG["slips"] | {"league_request": CONFIG["slips"]["league_request"] | {"club_places": False}}}
+    t, why = lr.match_slip(g, strict, {})
+    assert t is None                                                         # two markets only
+    clubs = CONFIG | {"slips": CONFIG["slips"] | {"league_request": CONFIG["slips"]["league_request"] | {"club_places": True}}}
+    t, why = lr.match_slip(g, clubs, {})
+    assert t["size"] == 3 and {l["side"] for l in t["legs"]} == {"1X", "home_over", "away_under"} and "places of their own" in t["how_chosen"]

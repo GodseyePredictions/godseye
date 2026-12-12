@@ -36,15 +36,22 @@ def _ok(l: dict, floor: float) -> bool:
     return l["p"] >= floor and l.get("mark") != "weak"
 
 
-def candidates(game: dict, book: str, floor: float, markets: list[str]) -> dict[str, list[dict]]:
-    """{market: legs} for one match at one book: every listed leg the simulation gives `floor` or better."""
+def place(l: dict, club_places: bool) -> str:
+    """The slip place a leg takes: its market, or with `club_places` each club's team goals and team corners apart."""
+    if club_places and l["market"] in ("team_goals", "team_corners"):
+        return f"{l['market']}:{l['side'].split('_')[0]}"
+    return l["market"]
+
+
+def candidates(game: dict, book: str, floor: float, markets: list[str], club_places: bool = False) -> dict[str, list[dict]]:
+    """{place: legs} for one match at one book: every listed leg the simulation gives `floor` or better."""
     pool = [l for l in game.get("pool", []) if l["market"] == "sot"]
     pool += [l for l in game.get("match_legs", []) if l["market"] in ("ml", "double_chance", "total_goals")]
     pool += game.get("btts_legs", []) + game.get("team_legs", [])
     out = {}
     for l in pool:
         if l["book"] == book and l["market"] in markets and _ok(l, floor):
-            out.setdefault(l["market"], []).append(l)
+            out.setdefault(place(l, club_places), []).append(l)
     return out
 
 
@@ -116,13 +123,15 @@ def match_slip(game: dict, cfg, checks: dict) -> tuple[dict | None, str | None]:
     for size in (spec["legs"], spec["fallback_legs"]):
         found = []
         for book in books:
-            got = best_set(candidates(game, book, floor, spec["markets"]), size)
+            got = best_set(candidates(game, book, floor, spec["markets"], spec.get("club_places", False)), size)
             if got:
                 found.append((got["chance"], -books.index(book), book, got))
         if found:
             _, _, book, got = max(found, key=lambda x: (x[0], x[1]))
             legs = _tag(got["legs"], game)
             how = [spec["how"].format(size=size, floor=floor)]
+            if spec.get("club_places"):
+                how.append("Each club's team goals and team corners count as places of their own.")
             if size < spec["legs"]:
                 how.append(f"No book lists {spec['legs']} legs from different markets that clear the floor here, so this slip has {size}.")
             if any(l.get("price") is None for l in legs):
@@ -130,9 +139,10 @@ def match_slip(game: dict, cfg, checks: dict) -> tuple[dict | None, str | None]:
             how += untested_notes(legs, checks, game.get("league"))
             return {"kind": "req_sgp", "title": f"{size}-leg same-game slip (asked for)", "legs": legs, "chance": got["chance"], "size": size, "book": book,
                     "price_decimal": price_of(legs), "how_chosen": " ".join(how), "relaxed": False, "early": not game.get("lineups_confirmed")}, None
-    have = {b: sorted(candidates(game, b, floor, spec["markets"])) for b in books}
+    have = {b: sorted({m.split(":")[0] for m in candidates(game, b, floor, spec["markets"])}) for b in books}
     said = "; ".join(f"{cfg['slips']['book_names'].get(b, b)}: {', '.join(MARKET_NAMES[m] for m in v) or 'none'}" for b, v in have.items())
-    return None, f"{game['label']}: no same-game slip asked for: fewer than {spec['fallback_legs']} markets have a listed leg that clears the {floor:.0%} floor at one book ({said})."
+    unit = "places" if spec.get("club_places") else "markets"
+    return None, f"{game['label']}: no same-game slip asked for: fewer than {spec['fallback_legs']} {unit} have a listed leg that clears the {floor:.0%} floor at one book (markets that clear: {said})."
 
 
 def across(slips: list[tuple[dict, dict]], cfg, checks: dict) -> tuple[list[dict], list[str]]:
