@@ -53,3 +53,10 @@ def test_each_version_keeps_its_own_stored_fits(monkeypatch):
     monkeypatch.setenv("NFL_LINE", "free")
     assert F.model_file("correlations.json").name == "correlations.free.json"
     assert F.model_file("leg_correlations.json").exists()
+
+
+def test_thresholds_are_the_graded_ones_by_default(monkeypatch):
+    monkeypatch.delenv("NFL_LINE", raising=False)
+    assert [F.thresh(k) for k in ("fav", "big_fav", "low_team", "fav_style")] == [3.0, 7.0, 17.5, 25.5]
+    monkeypatch.setenv("NFL_LINE", "free")
+    assert [F.thresh(k) for k in ("fav", "big_fav", "low_team", "fav_style")] == [1.2, 4.6, 19.8, 24.9]

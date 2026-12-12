@@ -15,7 +15,7 @@ from reportlab.platypus import (KeepTogether, PageBreak, Paragraph, SimpleDocTem
                                 TableStyle)
 
 from .atd_slip import CUSHION, am, joint
-from .features import line_free, words, model_file
+from .features import line_free, thresh, words, model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 INK, MUTED, GREEN, LINE, BAND, AMBER = (colors.HexColor(c) for c in
@@ -81,7 +81,7 @@ def reasons(r, F: pd.DataFrame, sched_row) -> tuple[list[str], str]:
               (f"an underdog by {-sp:.1f}, so script risk if they trail" if sp <= -3 else f"a near pick'em ({sp:+.1f})"))
     if line_free():
         script = (f"rated {sp:.1f} better than the opponent, a positive script that means late carries and goal-line snaps"
-                  if sp >= 3 else (f"rated {-sp:.1f} worse than the opponent, so script risk if they trail" if sp <= -3 else
+                  if sp >= thresh("fav") else (f"rated {-sp:.1f} worse than the opponent, so script risk if they trail" if sp <= -thresh("fav") else
                                    f"rated about level with the opponent ({sp:+.1f})"))
     env = []
     if r.wx_cat == "indoor":

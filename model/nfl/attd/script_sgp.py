@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .correlation import ticket_prob
-from .features import line_free, words
+from .features import line_free, thresh, words
 from .intel import MK_LABEL, TEAM
 from .tickets import pick_rungs
 
@@ -31,7 +31,7 @@ def _team_profile(r) -> dict:
     sp = float(r.spread)
     return {
         "team": r.team, "opp": r.opp, "spread": sp, "implied": float(r.implied_filled), "total": float(r.total_line),
-        "fav": sp >= 3, "dog": sp <= -3, "big_fav": sp >= 7, "big_dog": sp <= -7,
+        "fav": sp >= thresh("fav"), "dog": sp <= -thresh("fav"), "big_fav": sp >= thresh("big_fav"), "big_dog": sp <= -thresh("big_fav"),
         "proe": float(r.get("proe_oc", 0) or 0), "trail_pass": float(r.get("trail_pass_oc", np.nan)),
         "lead_run": float(r.get("lead_run_oc", np.nan)), "rz_pass3": float(r.get("rz_pass_oc3", np.nan)),
         "rz_pass": float(r.get("rz_pass_oc", np.nan)), "plays": float(r.get("plays_ewm", np.nan)),
@@ -66,7 +66,7 @@ def game_script(F: pd.DataFrame, game_id: str) -> dict:
     tot = next(iter(teams.values()))["total"]
     windy = any(t["wind"] >= 15 for t in teams.values()) and not any(t["indoor"] for t in teams.values())
     wet = any(t["wx"] in ("rain", "snow") for t in teams.values())
-    tier = "shootout" if tot >= 48 else "low" if tot <= 41 else "mid"
+    tier = "shootout" if tot >= thresh("shootout") else "low" if tot <= thresh("low_game") else "mid"
     notes.append(f"{words('Total', 'Rated total')} {tot:.1f} ({tier}){' · wind' if windy else ''}{' · ' + 'rain/snow' if wet else ''}.")
     for t, p in teams.items():
         tn = TEAM.get(t, t)
@@ -137,7 +137,7 @@ def leg_fit(leg, prof: dict) -> tuple[float, list[str]]:
     # their price while every other bucket ran 2-5 points over (2026 walk-forward, n=205 vs 2,578); model-free
     # 2021-26 the same legs hit 68-71% against 73-76% elsewhere. A ranking nudge, not a cap: a hard underdog cap
     # failed the backtest (receiving legs on 10+ point underdogs hit 73.7% vs 73.9% for everyone else, n=691).
-    if p.get("implied", 99) < 17.5:
+    if p.get("implied", 99) < thresh("low_team"):
         fit -= 0.15; why.append(words("low implied team total", "low rated team total"))
     passing = mk in ("pass_att", "pass_yds", "pass_td")
     # game state

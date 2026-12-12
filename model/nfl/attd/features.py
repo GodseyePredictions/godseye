@@ -140,6 +140,17 @@ def model_file(name: str):
     return Path(__file__).resolve().parent.parent / "models" / name
 
 
+# The ticket layer's thresholds on the line-derived columns. The book's are the ones graded. The line-free version's
+# flag the same share of team-games on the engine's own estimate (2021-26), which swings less than a book line
+# (master session, 12 December 2026, for NFL_LINE=free only).
+THRESH_BOOK = {"fav": 3.0, "big_fav": 7.0, "low_team": 17.5, "fav_style": 25.5, "shootout": 48.0, "low_game": 41.0}
+THRESH_OWN = {"fav": 1.2, "big_fav": 4.6, "low_team": 19.8, "fav_style": 24.9, "shootout": 47.7, "low_game": 42.5}
+
+
+def thresh(key: str) -> float:
+    return (THRESH_OWN if line_free() else THRESH_BOOK)[key]
+
+
 def words(book: str, own: str) -> str:
     """The wording for a number that is the book's line as graded and the engine's own estimate when line-free."""
     return own if line_free() else book
