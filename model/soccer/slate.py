@@ -523,8 +523,8 @@ def keep_issued(site: dict, path) -> dict:
             site["games"].append(g | {"started": True, "locked": True})
     site["games"].sort(key=lambda g: (g["start_utc"], g["label"]))
     held = [m | {"locked": True} for m in prev.get("multi", []) if m.get("locked") or any(x in started for x in (m.get("games") or []))]
-    kinds = {family(m["kind"]) for m in held}
-    site["multi"] = held + [m for m in site["multi"] if family(m["kind"]) not in kinds]
+    kinds = {family(m) for m in held}
+    site["multi"] = held + [m for m in site["multi"] if family(m) not in kinds]
     site["notes"] = [n for n in site.get("notes", []) if not said_missing(n, held)]                # a slip held as issued is not also said to be missing
     heldp = [m | {"locked": True} for m in prev.get("parlays", []) if m.get("locked") or any(x in started for x in (m.get("games") or []))]
     kp = {m["kind"] for m in heldp}
@@ -550,10 +550,16 @@ def keep_issued(site: dict, path) -> dict:
     return site
 
 
-def family(kind: str) -> str:
-    """The slip a kind names across runs: parlay B's kind carries its count of matches (sot13), which drops when the
-    matches that have kicked off leave it, so every sot kind is the one parlay."""
-    return "sot" if kind.startswith("sot") else kind
+def family(slip: dict) -> str:
+    """The slip a kind names across runs. Parlay B (sot13) and the double chance slip across every match ("Double
+    chance: all 10", dc10) carry their count of matches, which drops when the matches that have kicked off leave them,
+    so each is one slip whatever its count."""
+    kind = slip["kind"]
+    if kind.startswith("sot"):
+        return "sot"
+    if (slip.get("title") or "").startswith("Double chance: all"):
+        return "dc_all"
+    return kind
 
 
 def said_missing(note: str, held: list[dict]) -> bool:
