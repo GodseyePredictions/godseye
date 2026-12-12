@@ -264,6 +264,9 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     lines = store.read(con, "SELECT l.* FROM lines l JOIN (SELECT team, MAX(known_at) k FROM lines WHERE known_at <= ? GROUP BY team) m "
                             "ON l.team = m.team AND l.known_at = m.k", [as_of])
     season = int(sched[0]["season"]) if sched else cfg["seasons"]["current"]
+    asked = (cfg["gates"].get("only_games") or {}).get(str(date_et))  # the owner asked for part of the day: the other games wait for their own run
+    not_asked = [f"{g['away']} @ {g['home']}" for g in sched if asked and f"{g['away']}@{g['home']}" not in asked]
+    sched = [g for g in sched if not asked or f"{g['away']}@{g['home']}" in asked]
     preview = bool(cfg["gates"].get("preview"))
     early = preview and bool(cfg["gates"].get("issue_early"))
     fallback = bool(cfg["gates"].get("early_fallback")) and not preview
@@ -279,7 +282,7 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
         return early_ctx["c"]
 
     recent = explain.recent_form(tables, as_of)
-    games, skipped = [], []
+    games, skipped = [], [f"{x}: not run yet" for x in not_asked]
     prev = json.loads(SLATE.read_text()) if SLATE.exists() else {}
     kept = {g["game_id"]: g for g in prev.get("games", [])} if prev.get("date") == date_et else {}
     for g in sched:
