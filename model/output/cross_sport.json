@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-12T00:22:37+00:00",
+ "made_at": "2026-12-12T02:27:53+00:00",
  "slips": [
   {
    "id": "2026-12-11-cross-sgp-nhl-nba",
@@ -1792,6 +1792,7 @@
   }
  ],
  "notes": [
+  "No cross-sport multi-SGP: it needs a core slip in at least 2 sports that have not started, and NHL has one.",
   "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and no sport has one that has not started.",
   "No NBA parlay at +100 to +160: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +180 to +250: no set of tonight's NBA slips and lines from different games lands there.",
@@ -1845,21 +1846,17 @@
     {
      "key": "all",
      "title": "All games",
-     "games": [
-      "SA @ BOS"
-     ],
+     "games": [],
      "notes": [
-      "No new all games picks: a cross-game pick needs two games that have not started, and all games has 1."
+      "No new all games picks: a cross-game pick needs two games that have not started, and all games has 0."
      ]
     },
     {
      "key": "early",
      "title": "Early games",
-     "games": [
-      "SA @ BOS"
-     ],
+     "games": [],
      "notes": [
-      "No new early games picks: a cross-game pick needs two games that have not started, and early games has 1."
+      "No new early games picks: the early games are under way."
      ]
     },
     {
@@ -1976,7 +1973,7 @@
  ],
  "ladder": {
   "date": "2026-12-11",
-  "made_at": "2026-12-12T00:22:37+00:00",
+  "made_at": "2026-12-12T02:27:53+00:00",
   "plan": {
    "start": 100,
    "goal": 50000,
@@ -2197,7 +2194,7 @@
       "early": true,
       "note": "A straight single at DraftKings: the listed price is exact.",
       "parts": [],
-      "made_at": "2026-12-12T00:22:37+00:00",
+      "made_at": "2026-12-12T02:27:53+00:00",
       "legs": [
        {
         "label": "Macklin Celebrini anytime goal scorer",
@@ -2227,7 +2224,7 @@
       "title": "Alex Laferriere anytime goal scorer",
       "chance": 0.3838,
       "miss": 0.6162,
-      "price": 195,
+      "price": 185,
       "priced": true,
       "exact": true,
       "book": "DraftKings",
@@ -2238,12 +2235,12 @@
       "early": true,
       "note": "A straight single at DraftKings: the listed price is exact.",
       "parts": [],
-      "made_at": "2026-12-12T00:22:37+00:00",
+      "made_at": "2026-12-12T02:27:53+00:00",
       "legs": [
        {
         "label": "Alex Laferriere anytime goal scorer",
         "p": 0.3838,
-        "price": 195.0,
+        "price": 185.0,
         "book": "DraftKings",
         "game": "LAK @ SJS",
         "start_utc": "2026-12-12T03:00:00+00:00",
@@ -2263,11 +2260,22 @@
      {
       "title": "Adrian Kempe anytime goal scorer",
       "chance": 0.379,
-      "price": 160,
+      "price": 165,
       "priced": true,
       "exact": true,
       "legs": [
        "Adrian Kempe anytime goal scorer"
+      ],
+      "book": "DraftKings"
+     },
+     {
+      "title": "Artemi Panarin anytime goal scorer",
+      "chance": 0.3539,
+      "price": 165,
+      "priced": true,
+      "exact": true,
+      "legs": [
+       "Artemi Panarin anytime goal scorer"
       ],
       "book": "DraftKings"
      }
@@ -2281,13 +2289,11 @@
    },
    {
     "sport": "NBA",
-    "games": [
-     "SA @ BOS"
-    ],
+    "games": [],
     "options": [],
     "next": [],
     "notes": [
-     "No NBA option tonight: no single, parlay across different games or join of its slips lands in the +100 to +200 range."
+     "No NBA game tonight that has not started."
     ]
    }
   ]
