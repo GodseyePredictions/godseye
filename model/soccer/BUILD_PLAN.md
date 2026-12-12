@@ -77,8 +77,17 @@ chance for each shape, never value against a price; existing bars are reused, ne
 - [x] **Inputs** (owner's second message, 11 December):
   - Line-ups, home v away and recent form (time-weighted ratings) are inputs.
   - Fatigue from cup and European minutes acts on who starts and when he comes off, not on team strength.
-  - Weather is not an input: no source is reachable (api.open-meteo.com is refused), and it would need a backtest.
+  - Weather is not an input. The owner allowed Open-Meteo on 12 December, and the master session asked for a candidate.
   - Nothing goes into a probability unless it is fitted and passes the engine's check.
+- [x] **Candidates beside the Phase 3 model** (`candidates.py`, `python3 -m soccer.candidates`, results in
+  `output/candidates_check.json`, tests in `tests/test_candidates.py`; master session, 12 December). Each candidate is
+  fitted on 2025's walk-forward predictions and judged on 2026, which the fit never saw. Nothing is replaced; the owner
+  decides.
+  - Rest (short rest, a European previous match, 4+ matches in 14 days, for each club and its opponent): passes the
+    check, slightly worse on result log loss and goals loss. Not recommended.
+  - Weather at the ground at kick-off (rain, wind, cold, heat; Open-Meteo's archive): passes the check, result log loss
+    unchanged, goals loss a little better. Most of the gain comes from a few cold matches. It uses observed weather, so it
+    is an upper bound on what a forecast adds. A live input would need the forecast feed and a re-test on more seasons.
 - [ ] **Line-up refresh on 12 December:** one scheduled run per kick-off window, after the official XIs are normally
   out. Each run rebuilds the matches still to start; matches that have kicked off and locked slips stay as issued.
 - Settings: `slips.league_request` in `config.yaml` (built on the dates listed there). Tests:
