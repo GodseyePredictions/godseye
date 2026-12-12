@@ -523,8 +523,9 @@ def keep_issued(site: dict, path) -> dict:
             site["games"].append(g | {"started": True, "locked": True})
     site["games"].sort(key=lambda g: (g["start_utc"], g["label"]))
     held = [m | {"locked": True} for m in prev.get("multi", []) if m.get("locked") or any(x in started for x in (m.get("games") or []))]
-    kinds = {m["kind"] for m in held}
-    site["multi"] = held + [m for m in site["multi"] if m["kind"] not in kinds]
+    kinds = {family(m["kind"]) for m in held}
+    site["multi"] = held + [m for m in site["multi"] if family(m["kind"]) not in kinds]
+    site["notes"] = [n for n in site.get("notes", []) if not said_missing(n, held)]                # a slip held as issued is not also said to be missing
     heldp = [m | {"locked": True} for m in prev.get("parlays", []) if m.get("locked") or any(x in started for x in (m.get("games") or []))]
     kp = {m["kind"] for m in heldp}
     site["parlays"] = sorted(heldp + [m for m in site.get("parlays", []) if m["kind"] not in kp], key=lambda m: m["slot"])
@@ -541,10 +542,32 @@ def keep_issued(site: dict, path) -> dict:
             held = [m | {"locked": True} for m in before["slips"] if m.get("locked") or any(x in started for x in (m.get("games") or []))]
             kh = {m["kind"] for m in held}
             sec["slips"] = held + [m for m in sec["slips"] if m["kind"] not in kh]
+            sec["notes"] = [n for n in sec.get("notes") or [] if not said_missing(n, held)]
+            site["asked"]["notes"] = [n for n in site["asked"].get("notes") or [] if not said_missing(n, held)]
     if "unrated" in site:                                              # an unrated match that has kicked off is still named, with its reason
         named = {unrated_match(u) for u in site["unrated"]} | {g["label"] for g in site["games"]}
         site["unrated"] = [u for u in prev.get("unrated", []) if unrated_match(u) not in named] + site["unrated"]
     return site
+
+
+def family(kind: str) -> str:
+    """The slip a kind names across runs: parlay B's kind carries its count of matches (sot13), which drops when the
+    matches that have kicked off leave it, so every sot kind is the one parlay."""
+    return "sot" if kind.startswith("sot") else kind
+
+
+def said_missing(note: str, held: list[dict]) -> bool:
+    """Whether a note says that one of the slips held as issued was not issued. Notes start with the slip's title
+    ("2-match slip: ...") or, for the owner's parlays by size, "Moneyline parlay of 4: ..." for "Moneyline parlay: 4 matches"."""
+    for m in held:
+        title = m.get("title") or ""
+        heads = [f"{title}:"]
+        size = re.search(r"(\d+)$", m.get("kind") or "")
+        if ":" in title and size:
+            heads.append(f"{title.split(':')[0]} of {size.group(1)}:")
+        if any(note.startswith(h) for h in heads):
+            return True
+    return False
 
 
 def unrated_match(note: str) -> str:
@@ -970,22 +993,31 @@ def held_to_min(out: dict, games: list[dict], cfg) -> dict:
     def why(t: dict) -> str:
         one = len({l.get("match") for l in t["legs"]}) <= 1
         return min_price.short(t.get("title") or t.get("kind"), sg if one else mp, t.get("chance"), min_price.price(t["legs"]))
+    app = (f"An app prices legs from the same match together and shows a shorter price than the listed prices multiplied, so it may show "
+           f"this slip under {min_price.american(mp or sg)}.")
+    def said(t: dict) -> dict:
+        """A slip with two legs or more in one match says how an app prices those legs."""
+        ms = [l.get("match") for l in t["legs"]]
+        if len(ms) > 1 and len(set(ms)) < len(ms) and app not in (t.get("how_chosen") or ""):
+            t["how_chosen"] = " ".join(x for x in (t.get("how_chosen"), app) if x)
+        return t
     for g in games:
         for key in ("tickets", "europe_tickets", "request_tickets"):
             if g.get(key):
                 g["notes"] += [why(t) for t in g[key] if not ok(t)]
-                g[key] = [t for t in g[key] if ok(t)]
+                g[key] = [said(t) for t in g[key] if ok(t)]
     out["build_notes"] = list(out.get("build_notes") or []) + [n for n in (
         [why(t) for t in out.get("multi", []) if not ok(t)])] + [
         f"Minimum price: every slip issued pays {min_price.american(mp or sg)} or longer at its listed prices multiplied, one book. Each is still the "
-        "highest-chance set its rules allow among those that reach it; the price picks no leg."]
-    out["multi"] = [t for t in out.get("multi", []) if ok(t)]
+        "highest-chance set its rules allow among those that reach it; the price picks no leg. An app prices legs from the same match together "
+        "and shows a shorter price than the legs multiplied."]
+    out["multi"] = [said(t) for t in out.get("multi", []) if ok(t)]
     if out.get("request_parlays"):
         out["request_notes"] = list(out.get("request_notes") or []) + [why(t) for t in out["request_parlays"] if not ok(t)]
-        out["request_parlays"] = [t for t in out["request_parlays"] if ok(t)]
+        out["request_parlays"] = [said(t) for t in out["request_parlays"] if ok(t)]
     for sec in (out.get("asked") or {}).get("sections", []):
         out["asked"]["notes"] = list(out["asked"].get("notes") or []) + [why(t) for t in sec["slips"] if not ok(t)]
-        sec["slips"] = [t for t in sec["slips"] if ok(t)]
+        sec["slips"] = [said(t) for t in sec["slips"] if ok(t)]
     return out
 
 

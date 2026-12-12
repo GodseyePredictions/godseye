@@ -438,6 +438,15 @@ The soccer engine covers the Premier League, La Liga, Bundesliga, Serie A and Li
       - A match with its official XI in drops the early label; one without stays early. There is one run per window, with no chasing.
       - Each run is pushed to `soccer-phase1` and reported to the master session.
     - **"Make the correct picks"** changes no rule. A lock is the algorithm's most likely call, not a promise.
+  - **Minimum price on 12 December (owner, 12 December 2026, relayed by the master session).** Asked "Want me to set a +100 minimum price on every Saturday soccer slip?", the owner answered: "yes set the +100 minimum". Settings: `slips.min_price` and `slips.min_price_same_game` in `model/soccer/config.yaml`, both 100. Code: `model/soccer/min_price.py`; tests in `model/soccer/tests/test_min_price.py`.
+    - Every slip issued pays +100 or longer at its listed prices multiplied, at one book.
+    - Each slip is still the highest-chance set its rules allow among those that reach the minimum. The price picks no leg, and no floor, bar or rule moves.
+    - A slip or size with none is not issued and says why, with the chance and price of the likeliest one that fell short.
+    - A slip with a leg priced in the app has no joined price, so it is not issued while the minimum is on.
+    - Singles and the Algo Locks board are not slips and are not touched. The Algo Locks parlay is a slip and is held to the minimum.
+    - A same-game slip says that an app prices its legs together and shows a shorter price than the legs multiplied.
+    - Started matches and locked slips stay as issued, even under +100.
+    - It is for the 12 December slate. The settings go back to `null` before the next day's slate is built, unless the owner says to keep them.
 - **DraftKings double chance and listed prices (master session, 8 December 2026).** For every soccer slate from now on:
   - The feed's DraftKings double chance rows are read by their club tag (home club: home or draw; away club: draw or away; no club: home or away), and kept only when they agree with DraftKings' own three-way prices for the match. A league day's slips may now carry a DraftKings double chance leg, and slip 3 of the day's four parlays can be built at DraftKings.
   - A DraftKings price is its American price as the feed gives it. The feed's decimal is cut to two places (−235 reads 1.42, which converts back to −238), and the reader used to convert that.

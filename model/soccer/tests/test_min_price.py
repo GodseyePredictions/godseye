@@ -13,6 +13,7 @@ from soccer.slate import held_to_min
 from soccer.tests.test_request_parlays import CFG, game
 
 ON = lambda cfg, am=100, sg=100: cfg | {"slips": cfg["slips"] | {"min_price": am, "min_price_same_game": sg}}
+OFF = lambda cfg: ON(cfg, None, None)                                  # the tests set the setting themselves, whatever the day's config holds
 
 
 def test_pick_is_exact_against_every_choice():
@@ -39,14 +40,14 @@ def test_pick_is_exact_against_every_choice():
             assert abs(float(np.prod([p["chance"] for p in got])) - best[0]) < 1e-9
 
 
-def test_off_is_the_default_and_changes_nothing():
-    assert CONFIG["slips"]["min_price"] is None and CONFIG["slips"]["min_price_same_game"] is None
+def test_off_changes_nothing():
+    assert "min_price" in CONFIG["slips"] and "min_price_same_game" in CONFIG["slips"] and min_price.setting(OFF(CONFIG)) is None
     games = [game(f"T{i} v U{i}") for i in range(4)]
     off = rp.build(games, CFG)
     explicit = rp.build(games, CFG | {"slips": CFG["slips"] | {"min_price": None, "min_price_same_game": None}})
     assert repr(off) == repr(explicit)
     out = {"multi": [], "build_notes": ["n"], "request_parlays": list(off[0])}
-    assert held_to_min(out, games, CONFIG) is out and "min_price" not in out and out["build_notes"] == ["n"]
+    assert held_to_min(out, games, OFF(CONFIG)) is out and "min_price" not in out and out["build_notes"] == ["n"]
 
 
 def _side_game(label, p, price):
@@ -58,8 +59,8 @@ def _side_game(label, p, price):
     return {"label": label, "league": "epl", "match_legs": [leg], "lineups_confirmed": False}
 
 
-SIDE = CONFIG | {"slips": CONFIG["slips"] | {"book_priority": ["draftkings"],
-                                             "league_request": CONFIG["slips"]["league_request"] | {"side_sizes": [2], "bars": {"ml": 0.6, "double_chance": 0.7}}}}
+SIDE = OFF(CONFIG | {"slips": CONFIG["slips"] | {"book_priority": ["draftkings"],
+                                                 "league_request": CONFIG["slips"]["league_request"] | {"side_sizes": [2], "bars": {"ml": 0.6, "double_chance": 0.7}}}})
 
 
 def test_on_the_parlay_is_the_likeliest_set_that_reaches_the_minimum():
@@ -90,6 +91,16 @@ def test_on_a_slip_with_a_leg_priced_in_the_app_is_not_issued_and_says_so():
     assert out["min_price"] == {"min_price": 100, "min_price_same_game": 100}
 
 
+def test_on_a_slip_with_two_legs_in_one_match_says_how_an_app_prices_them():
+    same = {"title": "s", "chance": 0.5, "how_chosen": "Chosen.", "legs": [{"match": "A", "price": 110.0}, {"match": "A", "price": 100.0}]}
+    apart = {"title": "a", "chance": 0.5, "how_chosen": "Chosen.", "legs": [{"match": "A", "price": 110.0}, {"match": "B", "price": 100.0}]}
+    out = {"multi": [], "build_notes": [], "request_parlays": [same, apart]}
+    held_to_min(out, [], ON(CONFIG))
+    assert "prices legs from the same match together and shows a shorter price" in same["how_chosen"] and same["how_chosen"].startswith("Chosen.")
+    assert apart["how_chosen"] == "Chosen."
+    assert any("shorter price than the legs multiplied" in n for n in out["build_notes"])
+
+
 def test_on_the_four_parlays_reach_the_minimum_or_say_why():
     games = [game(f"T{i} v U{i}") for i in range(4)]
     slips, notes = rp.build(games, ON(CFG))
@@ -105,6 +116,7 @@ def test_on_a_same_game_slip_is_the_likeliest_combination_that_reaches_it(cfg):
     rng = np.random.default_rng(5)
     pool = [leg(rng.random(4000) < p, player_id=f"p{i}") | {"price": price} for i, (p, price) in
             enumerate([(0.9, -800.0), (0.88, -700.0), (0.86, -600.0), (0.84, -500.0), (0.75, -200.0), (0.72, -150.0), (0.7, -120.0)])]
+    cfg = OFF(cfg)
     off = tickets.best_slip(pool, 4, cfg)
     assert off["price_decimal"] < 2.0                                              # off: the four likeliest, well short of evens
     on = ON(cfg)
