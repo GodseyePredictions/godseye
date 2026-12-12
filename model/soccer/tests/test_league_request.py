@@ -78,7 +78,8 @@ def test_best_set_takes_different_markets_and_the_highest_joint_chance():
     assert not any(l.get("player_id") == "p3" and any(x["market"] == "total_goals" for x in lr.best_set(c, 3)["legs"]) for l in lr.best_set(c, 3)["legs"])
 
 
-STRICT = CONFIG | {"slips": CONFIG["slips"] | {"league_request": CONFIG["slips"]["league_request"] | {"club_places": False}}}
+STRICT = CONFIG | {"slips": CONFIG["slips"] | {"league_request": CONFIG["slips"]["league_request"] | {"club_places": False},
+                                               "min_price": None, "min_price_same_game": None}}   # the rules alone, whatever the day's minimum price
 
 
 def test_match_slip_keeps_the_floor_and_drops_weak_players():
