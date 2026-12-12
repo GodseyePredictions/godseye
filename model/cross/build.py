@@ -311,14 +311,35 @@ def build(parts: list[dict], now: datetime, settings: dict = SETTINGS) -> dict:
     return {"slips": slips, "notes": notes}
 
 
+REFILL_KINDS = ("nba-band-", "nhl-band-", "nba-tier-", "nhl-tier-", "nba-lines-", "nhl-lines-")
+
+
 def merge_locked(new: dict, ledger: dict, now: datetime, settings: dict = SETTINGS) -> dict:
     """A slip locks at its first start. A locked slip is kept as issued and a new slip with its id is not built over it; it
     stays on the page for `show_locked_hours`. A slip of the same kind and day that was issued earlier and has not locked is
-    replaced by the new one (or withdrawn when the new run no longer issues it)."""
+    replaced by the new one (or withdrawn when the new run no longer issues it).
+
+    Refills (owner, 12 December 2026: "update the 1:30 NHL Parlay sections"). Once a slip of a kind has locked, the build
+    still issues that kind from the games still to start: it goes beside the locked one, with its own id (`-r2`, `-r3`, ...)
+    and `refill_of`, and is replaced run by run until it locks in turn. Only a sport's own parlays are refilled (its price
+    ranges, Algo Pick tiers and moneyline & spread parlays), and never one labelled lotto: a sport's one slip under 5% a day
+    is not issued twice. The cross-sport slips and the lotto keep one a kind a day."""
     locked = [s for s in ledger.get("slips", []) if _utc(s["start_utc"]) <= now]
     shown = [s for s in locked if now - _utc(s["start_utc"]) <= timedelta(hours=settings["show_locked_hours"])]
-    taken = {(s["kind"], s["date"], len(s["sports"])) for s in shown}
-    fresh = [s for s in new["slips"] if (s["kind"], s["date"], len(s["sports"])) not in taken]
+    held: dict = {}
+    for s in shown:
+        key = (s["kind"], s["date"], len(s["sports"]))
+        held[key] = held.get(key, 0) + 1
+    fresh = []
+    for s in new["slips"]:
+        n = held.get((s["kind"], s["date"], len(s["sports"])), 0)
+        if not n:
+            fresh.append(s)
+        elif s["kind"].startswith(REFILL_KINDS) and not s.get("lotto"):
+            fresh.append({**s, "id": f"{s['id']}-r{n + 1}", "refill_of": s["id"], "title": f"{s['title']} · games still to start"})
+        elif s["kind"].startswith(REFILL_KINDS):
+            name = s["title"].replace(" · lotto", "")
+            new["notes"] = new["notes"] + [f"No new {name}: from the games still to start the most likely is {s['chance'] * 100:.1f}%, under the 5% a slip needs."]
     made = _iso(now)
     ledger["slips"] = locked + [{**s, "made_at": made} for s in fresh]
     ledger["note"] = "private: every cross-sport slip issued, with the time it was made; never shown on the site"
@@ -340,6 +361,7 @@ def say_new(out: dict) -> dict:
 
     for sport, meta in (out.get("algo") or {}).items():
         meta["lines_notes"] = reword(meta.get("lines_notes", []), f"{sport} moneyline & spread parlay", f"{sport.lower()}-lines-")
+        out["notes"] = reword(out.get("notes", []), f"{sport} parlay at", f"{sport.lower()}-band-")
     out["cross_lines_notes"] = reword(out.get("cross_lines_notes", []), "NBA + NHL moneyline & spread parlay", "cross-lines-")
     return out
 

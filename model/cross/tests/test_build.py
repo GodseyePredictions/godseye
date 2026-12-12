@@ -301,3 +301,40 @@ def test_the_lotto_is_built_on_request_and_then_kept_until_it_locks(tmp_path, mo
     src["NHL"].write_text(json.dumps({**NHL, "multi": [scorer("sc2-1-4", 0.18, 320)]}))
     later = lottos(build.run(datetime(2026, 12, 3, 22, 0, tzinfo=timezone.utc), src, site, ledger))
     assert len(later) == 1 and later[0]["parts"][1]["id"] == "sc2-1-4" and not later[0].get("locked")
+
+
+def test_a_sports_parlay_that_locked_is_refilled_from_the_games_still_to_start():
+    """Owner, 12 December 2026: "update the 1:30 NHL Parlay sections". The morning games' NHL parlays locked, and the
+    afternoon games got none of those kinds. A sport's own parlays are now issued again from the open games, beside the
+    locked ones; the cross-sport slips and the lotto keep one a kind a day."""
+    now = datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)
+    mk = lambda kind, start, sports=("NHL",), title="t": {"id": f"2026-12-12-{kind}", "kind": kind, "title": title, "date": "2026-12-12",  # noqa: E731
+                                                          "sports": list(sports), "chance": 0.1, "start_utc": start}
+    morning, later = "2026-12-12T18:00:00+00:00", "2026-12-12T20:30:00+00:00"
+    ledger = {"slips": [mk("nhl-band-600-1000", morning), mk("nhl-tier-all-600", morning), mk("sgp", morning, ("NBA", "NHL")),
+                        mk("lotto", morning, ("NFL", "NHL"))]}
+    new = {"slips": [mk("nhl-band-600-1000", later, title="NHL parlay · +600 to +1000"), mk("nhl-tier-all-600", later),
+                     mk("nhl-tier-late-600", later), mk("sgp", later, ("NBA", "NHL")), mk("lotto", later, ("NFL", "NHL"))], "notes": []}
+    out = build.merge_locked(new, ledger, now)
+    ids = sorted(s["id"] for s in out["slips"])
+    assert ids == sorted(["2026-12-12-nhl-band-600-1000", "2026-12-12-nhl-band-600-1000-r2", "2026-12-12-nhl-tier-all-600",
+                          "2026-12-12-nhl-tier-all-600-r2", "2026-12-12-nhl-tier-late-600", "2026-12-12-sgp", "2026-12-12-lotto"])
+    refill = next(s for s in out["slips"] if s["id"].endswith("band-600-1000-r2"))
+    assert refill["kind"] == "nhl-band-600-1000" and refill["refill_of"] == "2026-12-12-nhl-band-600-1000" and not refill.get("locked")
+    assert refill["title"] == "NHL parlay · +600 to +1000 · games still to start"
+    assert all(s.get("locked") for s in out["slips"] if s["start_utc"] == morning)                       # the locked ones stay as issued
+    # the refill is replaced run by run, and a third is numbered after the second locks
+    again = build.merge_locked(new, ledger, now)
+    assert sum(s["id"].endswith("-r2") for s in again["slips"]) == 2 and sum(s["id"].endswith("-r2") for s in ledger["slips"]) == 2
+    lotto = {"slips": [{**mk("nhl-band-1200+", later), "lotto": True, "chance": 0.03}], "notes": []}
+    assert not [s for s in build.merge_locked(lotto, {"slips": [mk("nhl-band-1200+", morning)]}, now)["slips"] if not s.get("locked")]  # no second lotto
+    night = {"slips": [mk("nhl-band-600-1000", "2026-12-13T02:00:00+00:00")], "notes": []}
+    out = build.merge_locked(night, ledger, datetime(2026, 12, 12, 21, 0, tzinfo=timezone.utc))
+    assert "2026-12-12-nhl-band-600-1000-r3" in {s["id"] for s in out["slips"]}
+
+
+def test_a_band_note_beside_a_locked_band_parlay_says_no_new_one():
+    note = "No NHL parlay at +300 to +500: no set of tonight's NHL slips and lines from different games lands there."
+    doc = {"slips": [{"kind": "nhl-band-300-500", "locked": True}], "notes": [note], "algo": {"NBA": {"lines_notes": []}, "NHL": {"lines_notes": []}},
+           "cross_lines_notes": []}
+    assert build.say_new(doc)["notes"] == ["No new " + note[3:]]
