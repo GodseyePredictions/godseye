@@ -65,7 +65,7 @@ type Game = {
 };
 type Slate = {
   date: string; made_at: string; status: string; preview: boolean; early: boolean; mixed?: boolean; prop_prices_unavailable?: boolean; sims: number; floor: number; games: Game[]; multi: Multi[]; multi_notes?: string[];
-  moneyline_parlays?: Multi[]; moneyline_parlay_notes?: string[]; game_line_slips?: Multi[]; game_line_notes?: string[]; scorer_board?: ScorerRow[];
+  moneyline_parlays?: Multi[]; moneyline_parlay_notes?: string[]; game_line_slips?: Multi[]; game_line_notes?: string[]; points_parlays?: Multi[]; points_parlay_notes?: string[]; scorer_board?: ScorerRow[];
   cashed: Cashed[]; skipped: string[];
 };
 
@@ -657,6 +657,33 @@ function AnytimeTab() {
         )}
       </section>
       <ScorerProps />
+      {((slate.points_parlays ?? []).length > 0 || (slate.points_parlay_notes ?? []).length > 0) && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Points only · 6 and 8 legs</h2>
+              <p className="sub">
+                Made on the owner&apos;s request (11 December): 1+ point legs only, on different players, across more than one game. Every leg clears the standing
+                points bar; nothing was relaxed. An 8-leg under 5% is shown labelled a longshot; a 6-leg under 5% is not issued.
+              </p>
+            </div>
+          </div>
+          {(slate.points_parlays ?? []).length > 0 && (
+            <div className="nba-tickets">
+              {[...(slate.points_parlays ?? [])].sort((a, b) => a.legs.length - b.legs.length).map((t) => (
+                <MultiSlip t={t} key={t.id} />
+              ))}
+            </div>
+          )}
+          {(slate.points_parlay_notes ?? []).length > 0 && (
+            <ul className="why" style={{ marginTop: 12 }}>
+              {(slate.points_parlay_notes ?? []).map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
       {ANYTIME_SETS.map(([match, title, sub, words]) => {
         const set = slate.multi.filter((t) => match.test(t.kind)).sort((a, b) => a.legs.length - b.legs.length);
         const why = all.filter((n) => words && setNote(n) === words);

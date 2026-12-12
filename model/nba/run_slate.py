@@ -267,6 +267,8 @@ def run(con, only: str | None = None, do_refresh: bool = True, cfg=CONFIG, n_sim
             value_by_game[g.game_id] = (card["matchup"], bands.value_locks(legs, cfg))
             if cal:
                 built["notes"].append(calibrate.describe(cal))
+                if cfg.get("calibration_note"):
+                    built["notes"].append(cfg["calibration_note"])
             if pl.script_bias:
                 built["notes"].append(calibrate.describe_script(pl.script_bias))
         if not preview and not offers.empty:

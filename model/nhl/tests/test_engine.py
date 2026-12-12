@@ -1045,6 +1045,34 @@ def test_points_goals_assists_combos(world):
     assert none == [] and len(why) == 4
 
 
+def test_points_only_parlays_across_games(world):
+    """Owner, 11 December 2026: a 6-leg and an 8-leg of 1+ point legs only, different players, more than one game, the
+    points bar unrelaxed, kept out of the cross-game list; a size under the chance bar is not issued and says its chance."""
+    cfg = {**world["cfg"], "tickets": {**world["cfg"]["tickets"], "min_chance": 0.0,
+                                         "multi": {**world["cfg"]["tickets"]["multi"], "points_min_prob": 0.05}}}
+    _, games = _five_games(world, cfg)
+    slips, notes = tickets.points_parlays(games, cfg)
+    assert [t["kind"] for t in slips] == ["ptsm6", "ptsm8"] and notes == []
+    per_game = cfg["tickets"]["points_parlays"]["max_legs_per_game"]
+    for t in slips:
+        assert {l["market"] for l in t["legs"]} == {"pts"} and all(l["rung"] == 1 and l["matchup"] != "weak" for l in t["legs"])
+        assert len({(l["game_id"], l["player_id"]) for l in t["legs"]}) == len(t["legs"]) and len(set(t["game_ids"])) >= 2
+        assert max(sum(1 for l in t["legs"] if l["game_id"] == g) for g in t["game_ids"]) <= per_game
+        assert t["section"] == "points" and "owner's request" in t["note"] and not t.get("relaxed")
+    high = {**cfg, "tickets": {**cfg["tickets"], "min_chance": 0.999}}
+    off = {**high, "tickets": {**high["tickets"], "points_parlays": {**high["tickets"]["points_parlays"], "shown_under_bar": []}}}
+    none, why = tickets.points_parlays(games, off)
+    assert none == [] and len(why) == 2 and all("under the" in n for n in why)
+    assert cfg["tickets"]["points_parlays"]["shown_under_bar"] == [8]         # owner, 11 December: the 8-leg only
+    show, why = tickets.points_parlays(games, high)                           # the config as shipped: 8-leg shown under the bar
+    assert [t["kind"] for t in show] == ["ptsm8"] and show[0]["longshot"] and show[0]["title"].endswith("· longshot")
+    assert len(why) == 2 and "No points-only 6-leg" in why[0] and "shown labelled as a longshot" in why[1]
+    assert not show[0].get("relaxed") and all(l["prob"] >= cfg["tickets"]["multi"]["points_min_prob"] for l in show[0]["legs"])
+    one, why = tickets.points_parlays(games[:1], cfg)                         # one game cannot make a slip across games
+    assert one == [] and all("No bar was relaxed" in n for n in why)
+    assert tickets.points_parlays(games, {**cfg, "tickets": {**cfg["tickets"], "points_parlays": {}}}) == ([], [])
+
+
 def test_moneyline_parlays_on_request(world):
     """Owner, 5 December 2026: 3- to 6-game moneyline parlays: the most likely side a game, sides under the bar named and
     the slip relaxed; an unconfirmed goalie named; kept out of the cross-game list."""
@@ -1107,6 +1135,43 @@ def test_request_mix_carries_points_and_goal():
         assert "P21" not in names and "P31" not in names            # P31 is under atg_min_prob
         assert s["relaxed"] and s["filled"] and "owner's request" in s["note"]
         assert "P20 1+ pts (62%)" in s["note"] and "anytime goal scorer (36%)" in s["note"]
+
+
+def test_request_deep_relaxes_the_least_and_says_so():
+    """Owner, 9 December 2026: deeper same-game slips for one game. Each size takes the least relaxed step that builds it,
+    names what was relaxed, keeps weak legs off and nothing under 5%, and no cross builder joins it."""
+    from nhl.config import CONFIG
+    rng = np.random.default_rng(9)
+    n = 4000
+    base = rng.random(n)
+
+    def leg(market, pid, p, rung=1, price=-200, matchup="neutral", team="DAL"):
+        hits = (0.6 * base + 0.4 * rng.random(n)) < p if market == "sog" else rng.random(n) < p
+        return {"kind": "prop", "market": market, "team": team, "player_id": pid, "player": f"P{pid}", "rung": rung, "price": price,
+                "book": "draftkings", "p": float(hits.mean()), "hits": hits, "rung_verified": True, "label": f"P{pid} {rung}+ {market}",
+                "matchup": matchup, "script": f"shots:{team}" if market == "sog" else None, "line_slot": None, "top_line": False}
+    legs = [leg("sog", i, 0.90 - i * 0.01, price=-600) for i in range(1, 7)]          # six floor rungs, one team's shot script
+    legs += [leg("sog", 50, 0.88, price=-500, matchup="weak", team="TOR")]             # weak: stays off
+    legs += [leg("pts", 20, 0.66, price=-250, matchup="strong"), leg("pts", 21, 0.60, price=-180, matchup="strong")]
+    legs += [leg("goals", 30, 0.40, price=130, matchup="strong")]
+    cfg = {**CONFIG, "tickets": {**CONFIG["tickets"], "request_deep": {**CONFIG["tickets"]["request_deep"], "games": {"2026-12-09": ["TOR@DAL"]}}}}
+    assert tickets.request_mix_on({"away": "TOR", "home": "DAL", "date_et": "2026-12-09"}, cfg, key="request_deep")
+    assert not tickets.request_mix_on({"away": "DET", "home": "NJD", "date_et": "2026-12-09"}, cfg, key="request_deep")
+    slips, notes = tickets.request_deep(legs, cfg)
+    by = {s["kind"]: s for s in slips}
+    assert set(by) | {f"deep{x}" for x in (4, 6, 8) if any(f"{x}-leg" in m for m in notes)} == {"deep4", "deep6", "deep8"}
+    for s in slips:
+        assert s["relaxed"] and s["filled"] and "owner's request" in s["note"]
+        assert "P50" not in {l["player"] for l in s["legs"]}                           # the weak leg never fills
+        assert s["chance"] >= cfg["tickets"]["min_chance"]
+        assert len({l["player"] for l in s["legs"]}) == len(s["legs"])                 # one leg a player
+    four = by["deep4"]                                                                 # builds inside the caps: no shot-script relaxation
+    assert sum(l["market"] == "sog" for l in four["legs"]) <= cfg["tickets"]["max_legs_same_script"]
+    assert "shot script" not in four["note"] and "leg floor" not in four["note"]
+    six = by["deep6"]                                                                  # needs more than three shots legs on one script
+    assert "shot script" in six["note"] and sum(l["market"] == "sog" for l in six["legs"]) > cfg["tickets"]["max_legs_same_script"]
+    if "deep8" in by:                                                                  # needs legs under the leg floor, each named
+        assert "is under the 70% leg floor" in by["deep8"]["note"]
 
 
 def test_request_hb_carries_each_market_and_steps_shots():

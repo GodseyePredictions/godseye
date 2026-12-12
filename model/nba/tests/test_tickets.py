@@ -532,3 +532,11 @@ def test_started_game_is_kept_as_issued_on_a_rerun():
     assert run_slate.kept_games(prev, [], "2026-12-09T01:03:53+00:00", CONFIG) == []           # no open game: the file is not rewritten
     assert run_slate.kept_games(None, new, "2026-12-09T01:03:53+00:00", CONFIG) == []
     assert run_slate.kept_games(prev, new, "2026-12-09T01:03:53+00:00", {**CONFIG, "site_keep_started": False}) == []
+
+
+def test_calibration_note_is_a_config_setting_and_says_where_the_fit_came_from():
+    """The line added to the slate notes after the ledger was rebuilt lives in config, not in code."""
+    import inspect
+    from nba import run_slate
+    assert "rebuilt from the committed slates" in CONFIG["calibration_note"]
+    assert 'cfg.get("calibration_note")' in inspect.getsource(run_slate.run)

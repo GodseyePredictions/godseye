@@ -106,6 +106,10 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
         T["sog_board"] = sorted([{"player": l["player"], "team": l["team"], "rung": l["rung"], "prob": round(l["p"], 4), "price": l["price"],
                                   "matchup": l.get("matchup")} for l in T["legs"] if l["market"] == "sog" and l.get("price") is not None],
                                 key=lambda x: (x["player"], x["rung"]))
+    if tickets.request_mix_on({"away": away, "home": home, "date_et": game["date_et"]}, cfg, key="request_deep"):  # owner, 9 December 2026
+        deep, dnotes = tickets.request_deep(T["legs"], cfg, explain=ex)
+        T["tickets"] += deep
+        T.setdefault("notes", []).extend(dnotes)
     gates_ok = G["goalies_ok"] and all(v["ok"] for v in G["lines"].values())
     probs = game_sim.market_probs(S)
     fair = lambda k: {"prob": round(probs[k], 4), "fair_price": tickets.fair_american(probs[k])}
@@ -233,7 +237,7 @@ def site_export(slate: dict, cfg) -> dict:
     # the moneyline parlays and the game-lines Algo Pick (owner, 5 December 2026) have their own lists: several are built
     # on the owner's request under the bar, so the cross-game builders, which read `multi`, never join them
     multi = [out(t) for t in slate.get("multi", []) if not t.get("section")]
-    sections = {k: [out(t) for t in slate.get("multi", []) if t.get("section") == k] for k in ("moneyline", "lines")}
+    sections = {k: [out(t) for t in slate.get("multi", []) if t.get("section") == k] for k in ("moneyline", "lines", "points")}
     cashed = json.loads(CASHED.read_text()) if CASHED.exists() else {"slips": []}
     return {"date": slate["date"], "made_at": slate["made_at"], "status": slate["status"], "preview": slate.get("preview", False),
             "early": slate.get("early", False), "mixed": slate.get("mixed", False),
@@ -242,6 +246,10 @@ def site_export(slate: dict, cfg) -> dict:
             "multi_notes": slate.get("multi_notes", []),
             "moneyline_parlays": sections["moneyline"], "game_line_slips": sections["lines"],
             "moneyline_parlay_notes": slate.get("moneyline_parlay_notes", []), "game_line_notes": slate.get("game_line_notes", []),
+            "points_parlays": sections["points"],
+            # a size kept as issued after its first game started is still on the page: a later run's "No points-only N-leg" does not go beside it
+            "points_parlay_notes": [n for n in slate.get("points_parlay_notes", [])
+                                    if not any(n.startswith(f"No points-only {t['legs'].__len__()}-leg") for t in sections["points"])],
             "scorer_board": slate.get("scorer_board", []),
             "cashed": cashed["slips"], "skipped": slate["skipped"]}
 
@@ -360,6 +368,16 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     mlp, mlp_notes = tickets.moneyline_parlays(ready, cfg)
     gls, gl_notes = tickets.game_line_slips(ready, cfg)
     multis += mlp + gls
+    # owner, 11 December 2026: a points-only 6-leg and 8-leg across games; confirmed games first, early games may join, labelled
+    ptp, ptp_notes = tickets.points_parlays(ready, cfg)
+    if fallback:
+        have = {t["kind"] for t in ptp}
+        more, ptp_notes = tickets.points_parlays(every_ready, cfg)
+        for t in more:
+            if t["kind"] not in have:
+                t["includes_early"] = sorted({l["game"] for l in t["legs"]} & early_games)
+                ptp.append(t)
+    multis += ptp
     board = tickets.scorer_board(usable, cfg)
     # the day's minimum price (owner, 4 December): a slip under it is not issued, and the notes give its chance and price
     price_notes = []
@@ -377,7 +395,7 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     mixed = any(g.get("early") for g in games) and not early
     multi_notes = merge_notes(sp_notes + ap_notes + price_notes, prev.get("multi_notes", []) if prev.get("date") == date_et else [], locked)
     slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "multi_notes": multi_notes,
-             "moneyline_parlay_notes": mlp_notes, "game_line_notes": gl_notes, "scorer_board": board, "skipped": skipped, "preview": preview and not early,
+             "moneyline_parlay_notes": mlp_notes, "game_line_notes": gl_notes, "points_parlay_notes": ptp_notes, "scorer_board": board, "skipped": skipped, "preview": preview and not early,
              "early": early, "mixed": mixed, "calibration": calibrate.describe(cal),
              "status": ("gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop"
                         if mixed else"early card: issued before goalies and lines were confirmed; each game is re-issued once they are" if early else
