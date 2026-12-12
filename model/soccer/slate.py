@@ -836,9 +836,17 @@ def run(con, cfg, day: str | None = None, europe: bool = False) -> dict:
         p["legs"] = [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in p["legs"]]
     if day in {str(d) for d in (cfg["slips"].get("league_request") or {}).get("dates", [])}:      # owner, 11 December 2026
         out["asked"] = league_request.build(games, cfg, request_checks())
+        tidy = lambda l: clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]}
         for sec in out["asked"]["sections"]:
             for t in sec["slips"]:
-                t["legs"] = [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in t["legs"]]
+                t["legs"] = [tidy(l) for l in t["legs"]]
+        log("request probe (not issued): " + json.dumps(out["asked"].pop("probe")))
+        board = out["asked"].pop("locks")                               # Algo Locks on the league day (owner, 11 December 2026)
+        out["locks"] = board | {"legs": [tidy(l) | {"listed": l["listed"]} for l in board["legs"]]}
+        for t in out["asked"].pop("lock_slips"):
+            t["legs"] = [tidy(l) for l in t["legs"]]
+            out["request_parlays"].append(t)
+        out["request_notes"] = list(out.get("request_notes") or []) + out["asked"].pop("lock_notes")
         for g in games:
             g["tickets"] += g.pop("request_tickets", [])
     return write(out, games, cfg["slips"]["min_chance"])

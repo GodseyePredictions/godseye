@@ -381,7 +381,7 @@ function AlgoLocks() {
         <div>
           <h2>Algo Locks</h2>
           <p className="sub">
-            The algorithm&apos;s surest listed legs across the day&apos;s rated matches: every leg its simulated matches give {pct(board.min_prob)} or
+            The algorithm&apos;s surest listed legs across the day&apos;s {day.competition ? "rated " : ""}matches: every leg its simulated matches give {pct(board.min_prob)} or
             better, at a listed price of {american(board.min_price)} or longer. A lock is its most likely call, not a promise. {TEST}
           </p>
         </div>

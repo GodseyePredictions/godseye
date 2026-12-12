@@ -58,7 +58,10 @@ chance for each shape, never value against a price; existing bars are reused, ne
 - [x] **Team shots: not built.** The simulation rates them, but no book in the feed lists them; the day says so.
 - [x] **Both teams to score on league days.** It goes on these request slips only, labelled untested as on 8 December.
 - [x] **One same-game slip per match** (`league_request.match_slip`, kind `req_sgp`). The highest-chance four legs from
-  different markets in the owner's list, at one book; three where a book lists too few.
+  different places in the owner's list, at one book; three where a book lists too few.
+  - Each market is one place, except that each club's team goals and team corners are places of their own
+    (`club_places`; the master session's reading, 12 December). With one place per market, only 3 of the 21 matches had
+    a slip at the 70% floor; with per-club places, 20 do.
   - Every leg clears the 70% leg floor and no weak-marked player is a leg.
   - A leg whose every simulated hit is also a hit of another leg on the slip adds nothing and is barred (`redundant`).
 - [x] **Same-game slips across matches** (`league_request.across`, `req_x2` to `req_x4`): the two, three and four best
@@ -67,6 +70,17 @@ chance for each shape, never value against a price; existing bars are reused, ne
   `req_dc5`). In each match the side the simulation rates likeliest, at 60% (the Champions League result bar) or 70%
   (the leg floor). Most likely first, one a match, across leagues, at one book; each leg says which bar it clears.
   A size no book reaches is named, not relaxed.
+- [x] **Algo Locks on 12 December** (`league_request.locks`): the 8 December rule over the owner's priced markets. The
+  board, and a parlay of each match's surest lock at one book (kind `ucl_locks`, shown by `AlgoLocks`).
+- [x] **The leg floor stays 70%.** Each build logs, and never issues, how many matches would have a four-leg at 65% and
+  at 60% (`probe_floors`): the owner's to decide.
+- [x] **Inputs** (owner's second message, 11 December):
+  - Line-ups, home v away and recent form (time-weighted ratings) are inputs.
+  - Fatigue from cup and European minutes acts on who starts and when he comes off, not on team strength.
+  - Weather is not an input: no source is reachable (api.open-meteo.com is refused), and it would need a backtest.
+  - Nothing goes into a probability unless it is fitted and passes the engine's check.
+- [ ] **Line-up refresh on 12 December:** one scheduled run per kick-off window, after the official XIs are normally
+  out. Each run rebuilds the matches still to start; matches that have kicked off and locked slips stay as issued.
 - Settings: `slips.league_request` in `config.yaml` (built on the dates listed there). Tests:
   `tests/test_league_request.py`. On the page: each match's slip on its tab and the core card; the rest under "Asked for
   on 12 December" on the Parlays view (`AskedSlips` in `src/components/SoccerApp.tsx`). The day's four parlays (req1 to

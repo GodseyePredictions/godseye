@@ -134,3 +134,18 @@ def test_club_places_let_each_clubs_team_goals_take_its_own_place():
     clubs = CONFIG | {"slips": CONFIG["slips"] | {"league_request": CONFIG["slips"]["league_request"] | {"club_places": True}}}
     t, why = lr.match_slip(g, clubs, {})
     assert t["size"] == 3 and {l["side"] for l in t["legs"]} == {"1X", "home_over", "away_under"} and "places of their own" in t["how_chosen"]
+
+
+def test_league_day_locks_keep_both_bars_and_leave_unpriced_legs_off():
+    rng = np.random.default_rng(6)
+    g1 = {"label": "A v B", "league": "epl", "lineups_confirmed": False, "pool": [], "btts_legs": [],
+          "match_legs": [_leg("double_chance", 0, hits=rng.random(R) < 0.9, side="1X", price=-250.0),
+                         _leg("ml", 0, hits=rng.random(R) < 0.8, side="home", price=-400.0)],              # too short for a lock
+          "team_legs": [_leg("team_corners", 0, hits=rng.random(R) < 0.85, side="home_over", price=None)]}  # no price: never a lock
+    g2 = {"label": "C v D", "league": "seriea", "lineups_confirmed": False, "pool": [], "btts_legs": [], "team_legs": [],
+          "match_legs": [_leg("double_chance", 0, hits=rng.random(R) < 0.75, side="X2", price=-200.0)]}
+    board, slips, notes = lr.locks([g1, g2], CONFIG, {})
+    assert [(l["match"], l["market"]) for l in board["legs"]] == [("A v B", "double_chance"), ("C v D", "double_chance")]
+    assert any("priced shorter than -300" in n for n in board["notes"]) and any("ties no price" in n for n in board["notes"])
+    assert len(slips) == 1 and slips[0]["kind"] == "ucl_locks" and abs(slips[0]["chance"] - board["legs"][0]["p"] * board["legs"][1]["p"]) < 1e-12
+    assert notes == []

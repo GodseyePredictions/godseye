@@ -295,6 +295,9 @@ slips:
     markets: [sot, team_goals, team_corners, double_chance, ml, btts, total_goals]   # the owner's list; team shots is not here: no book in the feed lists them
     legs: 4                       # each match's slip: the highest-chance set of four legs from different markets
     fallback_legs: 3              # three where a book lists too few
+    club_places: true             # each club's team goals and team corners are places of their own (master session's reading, 12 December, until the owner says otherwise)
+    probe_floors: [0.65, 0.60]    # logged, never issued: matches that would have a four-leg at a lower floor, for the owner to decide (the floor stays 70%)
+    locks: true                   # Algo Locks on these days, by the 8 December rule (europe_request.locks)
     across_sizes: [2, 3, 4]       # same-game slips across the matches whose slips rate highest
     side_sizes: [2, 3, 4, 5]      # moneyline and double chance parlays, one leg a match
     bars: {ml: 0.60, double_chance: 0.70}   # the engine's existing bars: the Champions League result bar, the leg floor; never lowered to reach a size
