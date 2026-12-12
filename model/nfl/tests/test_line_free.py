@@ -45,3 +45,11 @@ def test_wording_follows_the_setting(monkeypatch):
     assert F.words("implied", "rated") == "implied"
     monkeypatch.setenv("NFL_LINE", "free")
     assert F.words("implied", "rated") == "rated"
+
+
+def test_each_version_keeps_its_own_stored_fits(monkeypatch):
+    monkeypatch.delenv("NFL_LINE", raising=False)
+    assert F.model_file("correlations.json").name == "correlations.json"
+    monkeypatch.setenv("NFL_LINE", "free")
+    assert F.model_file("correlations.json").name == "correlations.free.json"
+    assert F.model_file("leg_correlations.json").exists()

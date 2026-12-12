@@ -10,6 +10,7 @@ import pandas as pd
 
 from .atd_slip import _pick_style, joint
 from .script_sgp import build_script_sgps
+from .features import model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs"
@@ -214,8 +215,8 @@ def build_window(season: int, week: int, games: list[str], F=None, L=None, A=Non
     L = pd.read_csv(OUT / f"prop_ladders_{season}_wk{week}.csv") if L is None else L
     A = pd.read_csv(OUT / f"atd_{season}_wk{week}.csv") if A is None else A
     PF = pd.read_parquet(OUT / f"props_features_{season}_wk{week}.parquet") if PF is None else PF
-    corr_atd = json.loads((ROOT / "models" / "correlations.json").read_text())
-    corr_legs = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
+    corr_atd = json.loads(model_file("correlations.json").read_text())
+    corr_legs = json.loads(model_file("leg_correlations.json").read_text())
     bq = backup_qb_teams(season, week)
     # ---- ATD tickets: this window only, RB/QB (WR/TE are singles), no flagged players, no backup-QB offences
     W = F[F.game_id.isin(games)].copy()

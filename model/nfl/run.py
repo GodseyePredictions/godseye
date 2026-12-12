@@ -10,6 +10,7 @@ import warnings
 from pathlib import Path
 
 import pandas as pd
+from attd.features import model_file
 
 warnings.filterwarnings("ignore")
 pd.set_option("display.width", 220)
@@ -18,7 +19,7 @@ pd.set_option("display.max_rows", 200)
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
-CORR = ROOT / "models" / "correlations.json"
+CORR = model_file("correlations.json")
 
 
 def cmd_refresh(a):

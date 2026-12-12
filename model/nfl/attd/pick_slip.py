@@ -15,7 +15,7 @@ from reportlab.platypus import (KeepTogether, PageBreak, Paragraph, SimpleDocTem
                                 TableStyle)
 
 from .atd_slip import CUSHION, am, joint
-from .features import line_free, words
+from .features import line_free, words, model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 INK, MUTED, GREEN, LINE, BAND, AMBER = (colors.HexColor(c) for c in
@@ -124,7 +124,7 @@ def render(season, week, day, out_path, games=None, subtitle=""):
     if games is not None:
         S = S[S.index.isin(games)]
     F = F[F.game_id.isin(S.index)].copy()
-    corr = json.loads((ROOT / "models" / "correlations.json").read_text())
+    corr = json.loads(model_file("correlations.json").read_text())
     from .atd_slip import STYLES, _pick_style
     F["play_at"] = (F.p_attd - F.pos_group.map(CUSHION).fillna(0.04)).map(am)
     F["matchup"] = [f"{r.team} vs {r.opp}" if r.is_home else f"{r.team} @ {r.opp}" for r in F.itertuples()]

@@ -17,6 +17,7 @@ import pandas as pd
 
 from .correlation import leg_sigma, ticket_prob
 from .tickets import pick_rungs
+from .features import model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 LADDER = (4, 6, 8, 10, 12)
@@ -55,7 +56,7 @@ def build_ladders(season, week, games: list[str], atd: pd.DataFrame | None = Non
         atd = None
     L = pd.read_csv(ROOT / "outputs" / f"prop_ladders_{season}_wk{week}.csv")
     L = L[L.game_id.isin(games)]
-    corr = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
+    corr = json.loads(model_file("leg_correlations.json").read_text())
     stacks = []
     for g in games:
         for size in (2, 3):

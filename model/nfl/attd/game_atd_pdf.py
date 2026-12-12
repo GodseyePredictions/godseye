@@ -17,6 +17,7 @@ from reportlab.platypus import KeepTogether, PageBreak, Paragraph, SimpleDocTemp
 from .atd_slip import CUSHION, am, joint
 from .intel import intel, load_defenders, risk_line
 from .pick_slip import _kick
+from .features import model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 INK, MUTED, RED, LINE, BAND, AMBER = (colors.HexColor(c) for c in
@@ -27,7 +28,7 @@ def render(season, week, game_id, out_path, subtitle=""):
     F = pd.read_parquet(ROOT / "outputs" / f"projection_features_{season}_wk{week}.parquet")
     sched = pd.read_csv(ROOT / "data" / "schedules.csv").set_index("game_id")
     sg = sched.loc[game_id]
-    corr = json.loads((ROOT / "models" / "correlations.json").read_text())
+    corr = json.loads(model_file("correlations.json").read_text())
     DF = load_defenders()
     G = F[F.game_id == game_id].sort_values("p_attd", ascending=False).copy()
     G = G[G.p_attd >= 0.10]

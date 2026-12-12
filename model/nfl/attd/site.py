@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from .atd_slip import CUSHION, joint
-from .features import line_free, words
+from .features import line_free, words, model_file
 from .intel import intel, load_defenders, risk_line
 from .pick_slip import SIZES, _kick, select_picks
 
@@ -44,8 +44,8 @@ def build_data(season: int, week: int) -> dict:
     F = F[F.game_id.isin(S.index)].copy()
     F_all = F.copy()
     F = F[~F.game_id.isin(S[S.started].index)].copy()   # ticket pools: upcoming games only
-    corr_atd = json.loads((ROOT / "models" / "correlations.json").read_text())
-    corr_legs = {k: v for k, v in json.loads((ROOT / "models" / "leg_correlations.json").read_text()).items()
+    corr_atd = json.loads(model_file("correlations.json").read_text())
+    corr_legs = {k: v for k, v in json.loads(model_file("leg_correlations.json").read_text()).items()
                  if not k.startswith("_n")}
 
     games = []
@@ -198,7 +198,7 @@ def build_data(season: int, week: int) -> dict:
     if lad.exists() and pf.exists():
         from .intel import MK_LABEL
         from .tickets import algo_sgp
-        corr_all = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
+        corr_all = json.loads(model_file("leg_correlations.json").read_text())
         L = drop_displaced(pd.read_csv(lad), held_all)
         L = L[L.game_id.isin(S.index) & L.player_id.isin(F.player_id)]
         PF = pd.read_parquet(pf)
@@ -277,7 +277,7 @@ def build_data(season: int, week: int) -> dict:
     script_out = []
     if lad.exists() and pf.exists():
         from .script_sgp import build_lotto, build_script_sgps
-        corr_all = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
+        corr_all = json.loads(model_file("leg_correlations.json").read_text())
         from .early import apply_overrides
         L2 = drop_displaced(apply_overrides(pd.read_csv(lad)), held_all); PF2 = pd.read_parquet(pf)
         A2 = apply_overrides(pd.read_csv(OUT / f"atd_{season}_wk{week}.csv")) if (OUT / f"atd_{season}_wk{week}.csv").exists() else pd.DataFrame()

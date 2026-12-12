@@ -16,6 +16,7 @@ from .crossgame_pdf import am
 from .intel import intel, load_defenders, risk_line
 from .pick_slip import _kick
 from .script_sgp import build_script_sgps, leg_text
+from .features import model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 INK, MUTED, RED, LINE, BAND, AMBER = (colors.HexColor(c) for c in
@@ -26,7 +27,7 @@ def render(season, week, games, out_path, title):
     sched = pd.read_csv(ROOT / "data" / "schedules.csv").set_index("game_id")
     L = pd.read_csv(ROOT / "outputs" / f"prop_ladders_{season}_wk{week}.csv")
     A = pd.read_csv(ROOT / "outputs" / f"atd_{season}_wk{week}.csv")
-    corr = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
+    corr = json.loads(model_file("leg_correlations.json").read_text())
     F = pd.read_parquet(ROOT / "outputs" / f"props_features_{season}_wk{week}.parquet")
     DF = load_defenders()
     from .early import backup_qb_teams

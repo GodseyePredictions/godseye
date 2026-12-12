@@ -14,7 +14,7 @@ from scipy.stats import norm
 from .atd_slip import CUSHION, _pick_style, joint
 from .correlation import build_sigma
 from .defense_report import team_defense
-from .features import words
+from .features import words, model_file
 from .early import apply_overrides, atd_parlay_pool, backup_qb_teams
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,7 +35,7 @@ def _sim(legs, corr, n=200000, seed=7):
 
 def build(season, week, games):
     F = apply_overrides(pd.read_parquet(OUT / f"projection_features_{season}_wk{week}.parquet"))
-    corr = json.loads((ROOT / "models" / "correlations.json").read_text())
+    corr = json.loads(model_file("correlations.json").read_text())
     bq = backup_qb_teams(season, week); D = team_defense(season, week); nD = len(D)
     W = F[F.game_id.isin(games)].copy()
     # ---- matchup index (order only). Backs: own line vs their front, opponent run defence, goal-line share.
