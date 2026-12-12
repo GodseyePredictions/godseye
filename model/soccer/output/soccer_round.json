@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-12T15:26:20+00:00",
+ "made_at": "2026-12-12T16:44:21+00:00",
  "days": [
   {
    "date": "2026-12-04",
@@ -10781,7 +10781,7 @@
   },
   {
    "date": "2026-12-12",
-   "made_at": "2026-12-12T15:26:20+00:00",
+   "made_at": "2026-12-12T16:44:21+00:00",
    "status": "test slips",
    "early": true,
    "sims": 20000,
@@ -13077,8 +13077,8 @@
        ]
       }
      ],
-     "started": false,
-     "locked": false
+     "started": true,
+     "locked": true
     },
     {
      "id": "espn:401874982",
@@ -13087,34 +13087,34 @@
      "home": "Lecce",
      "away": "Sassuolo",
      "start_utc": "2026-12-12T17:00Z",
-     "early": true,
+     "early": false,
      "lineups_ok": {
-      "home": false,
-      "away": false
+      "home": true,
+      "away": true
      },
      "notes": [
       "no 4-leg slip: not enough legs clear the rules at one book",
       "no 6-leg slip: not enough legs clear the rules at one book",
-      "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+      "Scorer leg: scorer leg at 26% is under the 70% floor: on its own slip."
      ],
      "sim": {
-      "home_goals": 1.23,
-      "away_goals": 1.27,
-      "home_win": 0.3462,
-      "draw": 0.293,
-      "away_win": 0.3608
+      "home_goals": 1.26,
+      "away_goals": 1.29,
+      "home_win": 0.3464,
+      "draw": 0.294,
+      "away_win": 0.3595
      },
      "moneyline": {
       "side": "Sassuolo to win",
-      "p": 0.3608,
-      "price": 150.0,
+      "p": 0.3595,
+      "price": 162.0,
       "book": "bet365",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
      },
      "double_chance": {
       "side": "Lecce or Sassuolo",
-      "p": 0.7069,
+      "p": 0.7059,
       "price": -300.0,
       "book": "bet365",
       "pick": false,
@@ -13122,44 +13122,101 @@
      },
      "scorer_reads": [
       {
-       "player": "Jamil Siebert",
+       "player": "Willem Geubbels",
        "team": "Lecce",
-       "start": 0.8632,
-       "score": 0.0594,
-       "score_or_assist": 0.0834,
+       "start": 1.0,
+       "score": 0.2599,
+       "score_or_assist": 0.2887,
        "listed": true,
-       "price": 2000.0,
+       "price": 270.0,
        "book": "DraftKings"
       },
       {
-       "player": "Oumar Ngom",
+       "player": "Konan N\u2019Dri",
        "team": "Lecce",
-       "start": 0.8632,
-       "score": 0.0351,
-       "score_or_assist": 0.0757,
+       "start": 1.0,
+       "score": 0.1645,
+       "score_or_assist": 0.222,
+       "listed": false,
+       "price": null,
+       "book": null
+      },
+      {
+       "player": "Joel Monteiro",
+       "team": "Lecce",
+       "start": 1.0,
+       "score": 0.153,
+       "score_or_assist": 0.2378,
        "listed": true,
-       "price": 900.0,
+       "price": 310.0,
        "book": "DraftKings"
       },
       {
-       "player": "Danilo Veiga",
-       "team": "Lecce",
-       "start": 0.9236,
-       "score": 0.0157,
-       "score_or_assist": 0.079,
+       "player": "Domenico Berardi",
+       "team": "Sassuolo",
+       "start": 1.0,
+       "score": 0.2094,
+       "score_or_assist": 0.2854,
        "listed": true,
-       "price": 1500.0,
+       "price": 265.0,
+       "book": "DraftKings"
+      },
+      {
+       "player": "Armand Laurient\u00e9",
+       "team": "Sassuolo",
+       "start": 1.0,
+       "score": 0.1883,
+       "score_or_assist": 0.2841,
+       "listed": false,
+       "price": null,
+       "book": null
+      },
+      {
+       "player": "Kristian Thorstvedt",
+       "team": "Sassuolo",
+       "start": 1.0,
+       "score": 0.1769,
+       "score_or_assist": 0.2339,
+       "listed": true,
+       "price": 500.0,
        "book": "DraftKings"
       }
      ],
      "tickets": [
       {
+       "id": "espn:401874982:scorer",
+       "kind": "atg",
+       "title": "Anytime scorer",
+       "chance": 0.2599,
+       "miss": 0.7401,
+       "book_price": 3.7,
+       "book": "DraftKings",
+       "lift": null,
+       "games": null,
+       "legs": [
+        {
+         "label": "Willem Geubbels to score",
+         "market": "atg",
+         "team": "Lecce",
+         "prob": 0.2599,
+         "price": 270.0,
+         "book": "DraftKings",
+         "matchup": "strong",
+         "why": [
+          "His share of Lecce's chances gives 0.39 expected goals over a full match (Lecce expected 1.25).",
+          "Simulated chance to score: 26.0%.",
+          "Listed by DraftKings at +270."
+         ]
+        }
+       ]
+      },
+      {
        "id": "espn:401874982:req_sgp",
        "kind": "req_sgp",
        "title": "3-leg same-game slip (asked for)",
-       "chance": 0.322,
-       "miss": 0.6781,
-       "book_price": 2.136,
+       "chance": 0.3251,
+       "miss": 0.6749,
+       "book_price": 2.165,
        "book": "DraftKings",
        "lift": null,
        "games": null,
@@ -13171,14 +13228,14 @@
          "market": "dc",
          "team": null,
          "game": "Lecce v Sassuolo",
-         "prob": 0.7069,
-         "price": -290.0,
+         "prob": 0.7059,
+         "price": -285.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
-          "Simulated chance: 70.7%.",
-          "Listed by DraftKings at -290."
+          "Simulated chance: 70.6%.",
+          "Listed by DraftKings at -285."
          ]
         },
         {
@@ -13186,14 +13243,14 @@
          "market": "team_goals",
          "team": null,
          "game": "Lecce v Sassuolo",
-         "prob": 0.7129,
-         "price": -419.0,
+         "prob": 0.7238,
+         "price": -392.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Sassuolo expected 1.29 goals against Lecce, from the engine's own ratings.",
-          "Simulated chance: 71.3%.",
-          "Listed by DraftKings at -419."
+          "Simulated chance: 72.4%.",
+          "Listed by DraftKings at -392."
          ]
         },
         {
@@ -13201,14 +13258,14 @@
          "market": "team_goals",
          "team": null,
          "game": "Lecce v Sassuolo",
-         "prob": 0.7058,
-         "price": -354.0,
+         "prob": 0.7163,
+         "price": -361.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Lecce expected 1.25 goals against Sassuolo, from the engine's own ratings.",
-          "Simulated chance: 70.6%.",
-          "Listed by DraftKings at -354."
+          "Simulated chance: 71.6%.",
+          "Listed by DraftKings at -361."
          ]
         }
        ]
@@ -13224,34 +13281,34 @@
      "home": "Borussia M\u00f6nchengladbach",
      "away": "Eintracht Frankfurt",
      "start_utc": "2026-12-12T17:30Z",
-     "early": true,
+     "early": false,
      "lineups_ok": {
-      "home": false,
-      "away": false
+      "home": true,
+      "away": true
      },
      "notes": [
-      "no 4-leg slip: not enough legs clear the rules at one book",
+      "no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 38.6% at -157.",
       "no 6-leg slip: not enough legs clear the rules at one book",
-      "Scorer leg: scorer leg at 32% is under the 70% floor: on its own slip."
+      "Scorer leg: scorer leg at 31% is under the 70% floor: on its own slip."
      ],
      "sim": {
-      "home_goals": 1.69,
-      "away_goals": 1.64,
-      "home_win": 0.3921,
-      "draw": 0.2387,
-      "away_win": 0.3692
+      "home_goals": 1.67,
+      "away_goals": 1.65,
+      "home_win": 0.3795,
+      "draw": 0.2483,
+      "away_win": 0.3721
      },
      "moneyline": {
       "side": "Borussia M\u00f6nchengladbach to win",
-      "p": 0.3921,
-      "price": 188.0,
+      "p": 0.3795,
+      "price": 190.0,
       "book": "bet365",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
      },
      "double_chance": {
       "side": "Borussia M\u00f6nchengladbach or Eintracht Frankfurt",
-      "p": 0.7613,
+      "p": 0.7517,
       "price": -450.0,
       "book": "bet365",
       "pick": false,
@@ -13261,39 +13318,39 @@
       {
        "player": "Shuto Machino",
        "team": "Borussia M\u00f6nchengladbach",
-       "start": 0.8739,
-       "score": 0.2296,
-       "score_or_assist": 0.3039,
+       "start": 1.0,
+       "score": 0.2319,
+       "score_or_assist": 0.304,
        "listed": true,
-       "price": 180.0,
+       "price": 175.0,
        "book": "DraftKings"
       },
       {
        "player": "Wael Mohya",
        "team": "Borussia M\u00f6nchengladbach",
-       "start": 0.9122,
-       "score": 0.1884,
-       "score_or_assist": 0.2652,
+       "start": 1.0,
+       "score": 0.193,
+       "score_or_assist": 0.2639,
        "listed": true,
-       "price": 275.0,
+       "price": 265.0,
        "book": "DraftKings"
       },
       {
-       "player": "Zento Uno",
+       "player": "Kevin Diks",
        "team": "Borussia M\u00f6nchengladbach",
-       "start": 0.8498,
-       "score": 0.1087,
-       "score_or_assist": 0.1868,
-       "listed": false,
-       "price": null,
-       "book": null
+       "start": 1.0,
+       "score": 0.155,
+       "score_or_assist": 0.1706,
+       "listed": true,
+       "price": 500.0,
+       "book": "DraftKings"
       },
       {
        "player": "Jonathan Burkardt",
        "team": "Eintracht Frankfurt",
-       "start": 0.8484,
-       "score": 0.3377,
-       "score_or_assist": 0.3859,
+       "start": 1.0,
+       "score": 0.3255,
+       "score_or_assist": 0.3738,
        "listed": false,
        "price": null,
        "book": null
@@ -13301,22 +13358,22 @@
       {
        "player": "Younes Ebnoutalib",
        "team": "Eintracht Frankfurt",
-       "start": 0.8187,
-       "score": 0.3187,
-       "score_or_assist": 0.35,
+       "start": 1.0,
+       "score": 0.3129,
+       "score_or_assist": 0.3427,
        "listed": true,
-       "price": 140.0,
+       "price": 135.0,
        "book": "DraftKings"
       },
       {
-       "player": "Far\u00e8s Cha\u00efbi",
+       "player": "Can Uzun",
        "team": "Eintracht Frankfurt",
-       "start": 0.9159,
-       "score": 0.1484,
-       "score_or_assist": 0.2912,
-       "listed": false,
-       "price": null,
-       "book": null
+       "start": 1.0,
+       "score": 0.1867,
+       "score_or_assist": 0.2924,
+       "listed": true,
+       "price": 255.0,
+       "book": "DraftKings"
       }
      ],
      "tickets": [
@@ -13324,9 +13381,9 @@
        "id": "espn:401884705:scorer",
        "kind": "atg",
        "title": "Anytime scorer",
-       "chance": 0.3187,
-       "miss": 0.6813,
-       "book_price": 2.4,
+       "chance": 0.3129,
+       "miss": 0.6871,
+       "book_price": 2.35,
        "book": "DraftKings",
        "lift": null,
        "games": null,
@@ -13335,14 +13392,14 @@
          "label": "Younes Ebnoutalib to score",
          "market": "atg",
          "team": "Eintracht Frankfurt",
-         "prob": 0.3187,
-         "price": 140.0,
+         "prob": 0.3129,
+         "price": 135.0,
          "book": "DraftKings",
          "matchup": "neutral",
          "why": [
           "His share of Eintracht Frankfurt's chances gives 0.52 expected goals over a full match (Eintracht Frankfurt expected 1.64).",
-          "Simulated chance to score: 31.9%.",
-          "Listed by DraftKings at +140."
+          "Simulated chance to score: 31.3%.",
+          "Listed by DraftKings at +135."
          ]
         }
        ]
@@ -13351,8 +13408,8 @@
        "id": "espn:401884705:req_sgp",
        "kind": "req_sgp",
        "title": "3-leg same-game slip (asked for)",
-       "chance": 0.382,
-       "miss": 0.618,
+       "chance": 0.3769,
+       "miss": 0.6231,
        "book_price": 2.244,
        "book": "DraftKings",
        "lift": null,
@@ -13365,13 +13422,13 @@
          "market": "dc",
          "team": null,
          "game": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
-         "prob": 0.7613,
+         "prob": 0.7517,
          "price": -400.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Expected goals: Borussia M\u00f6nchengladbach 1.68, Eintracht Frankfurt 1.64, from the engine's own ratings.",
-          "Simulated chance: 76.1%.",
+          "Simulated chance: 75.2%.",
           "Listed by DraftKings at -400."
          ]
         },
@@ -13380,13 +13437,13 @@
          "market": "team_goals",
          "team": null,
          "game": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
-         "prob": 0.7719,
+         "prob": 0.7679,
          "price": -248.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Eintracht Frankfurt expected 1.64 goals against Borussia M\u00f6nchengladbach, from the engine's own ratings.",
-          "Simulated chance: 77.2%.",
+          "Simulated chance: 76.8%.",
           "Listed by DraftKings at -248."
          ]
         },
@@ -13395,13 +13452,13 @@
          "market": "team_goals",
          "team": null,
          "game": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
-         "prob": 0.7561,
+         "prob": 0.7652,
          "price": -358.0,
          "book": "DraftKings",
          "matchup": null,
          "why": [
           "Borussia M\u00f6nchengladbach expected 1.68 goals against Eintracht Frankfurt, from the engine's own ratings.",
-          "Simulated chance: 75.6%.",
+          "Simulated chance: 76.5%.",
           "Listed by DraftKings at -358."
          ]
         }
@@ -13418,34 +13475,34 @@
      "home": "Manchester City",
      "away": "Chelsea",
      "start_utc": "2026-12-12T17:30Z",
-     "early": true,
+     "early": false,
      "lineups_ok": {
-      "home": false,
-      "away": false
+      "home": true,
+      "away": true
      },
      "notes": [
       "no 4-leg slip: not enough legs clear the rules at one book",
       "no 6-leg slip: not enough legs clear the rules at one book",
-      "No scorer slip: no likely starter with a listed price has a 20% chance to score."
+      "Scorer leg: scorer leg at 22% is under the 70% floor: on its own slip."
      ],
      "sim": {
       "home_goals": 2.0,
-      "away_goals": 1.14,
-      "home_win": 0.5639,
-      "draw": 0.2377,
-      "away_win": 0.1984
+      "away_goals": 1.13,
+      "home_win": 0.5684,
+      "draw": 0.2351,
+      "away_win": 0.1965
      },
      "moneyline": {
       "side": "Manchester City to win",
-      "p": 0.5639,
-      "price": -150.0,
+      "p": 0.5684,
+      "price": -154.0,
       "book": "bet365",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
      },
      "double_chance": {
       "side": "Manchester City or draw",
-      "p": 0.8015,
+      "p": 0.8035,
       "price": -550.0,
       "book": "bet365",
       "pick": false,
@@ -13455,65 +13512,93 @@
       {
        "player": "Erling Haaland",
        "team": "Manchester City",
-       "start": 0.8429,
-       "score": 0.4154,
-       "score_or_assist": 0.4524,
+       "start": 1.0,
+       "score": 0.4189,
+       "score_or_assist": 0.4587,
        "listed": false,
        "price": null,
        "book": null
       },
       {
-       "player": "J\u00e9r\u00e9my Doku",
+       "player": "Enzo Fern\u00e1ndez",
        "team": "Manchester City",
-       "start": 0.8087,
-       "score": 0.1544,
-       "score_or_assist": 0.3179,
+       "start": 1.0,
+       "score": 0.2331,
+       "score_or_assist": 0.3584,
        "listed": false,
        "price": null,
        "book": null
       },
       {
-       "player": "Elliot Anderson",
+       "player": "Antoine Semenyo",
        "team": "Manchester City",
-       "start": 0.8178,
-       "score": 0.1393,
-       "score_or_assist": 0.2533,
+       "start": 1.0,
+       "score": 0.2223,
+       "score_or_assist": 0.302,
        "listed": true,
-       "price": 650.0,
+       "price": 270.0,
        "book": "DraftKings"
+      },
+      {
+       "player": "Emmanuel Emegha",
+       "team": "Chelsea",
+       "start": 1.0,
+       "score": 0.2383,
+       "score_or_assist": 0.2668,
+       "listed": false,
+       "price": null,
+       "book": null
       },
       {
        "player": "Cole Palmer",
        "team": "Chelsea",
-       "start": 0.9082,
-       "score": 0.188,
-       "score_or_assist": 0.2602,
+       "start": 1.0,
+       "score": 0.1776,
+       "score_or_assist": 0.2556,
        "listed": true,
-       "price": 380.0,
+       "price": 390.0,
        "book": "DraftKings"
       },
       {
        "player": "Morgan Rogers",
        "team": "Chelsea",
-       "start": 0.901,
-       "score": 0.1382,
-       "score_or_assist": 0.2112,
+       "start": 1.0,
+       "score": 0.1347,
+       "score_or_assist": 0.2125,
        "listed": true,
-       "price": 310.0,
-       "book": "DraftKings"
-      },
-      {
-       "player": "Pedro Neto",
-       "team": "Chelsea",
-       "start": 0.8121,
-       "score": 0.0979,
-       "score_or_assist": 0.1875,
-       "listed": true,
-       "price": 450.0,
+       "price": 320.0,
        "book": "DraftKings"
       }
      ],
-     "tickets": [],
+     "tickets": [
+      {
+       "id": "espn:401878742:scorer",
+       "kind": "atg",
+       "title": "Anytime scorer",
+       "chance": 0.2223,
+       "miss": 0.7776,
+       "book_price": 3.7,
+       "book": "DraftKings",
+       "lift": null,
+       "games": null,
+       "legs": [
+        {
+         "label": "Antoine Semenyo to score",
+         "market": "atg",
+         "team": "Manchester City",
+         "prob": 0.2223,
+         "price": 270.0,
+         "book": "DraftKings",
+         "matchup": "neutral",
+         "why": [
+          "His share of Manchester City's chances gives 0.30 expected goals over a full match (Manchester City expected 2.01).",
+          "Simulated chance to score: 22.2%.",
+          "Listed by DraftKings at +270."
+         ]
+        }
+       ]
+      }
+     ],
      "started": false,
      "locked": false
     },
@@ -13524,59 +13609,99 @@
      "home": "M\u00e1laga",
      "away": "Barcelona",
      "start_utc": "2026-12-12T17:30Z",
-     "early": true,
+     "early": false,
      "lineups_ok": {
-      "home": false,
-      "away": false
+      "home": true,
+      "away": true
      },
      "notes": [
-      "no 4-leg slip: not enough legs clear the rules at one book",
+      "no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 44.5% at -396.",
       "no 6-leg slip: not enough legs clear the rules at one book",
-      "Scorer leg: scorer leg at 45% is under the 70% floor: on its own slip."
+      "Scorer leg: scorer leg at 43% is under the 70% floor: on its own slip."
      ],
      "sim": {
-      "home_goals": 0.86,
-      "away_goals": 2.84,
-      "home_win": 0.0765,
-      "draw": 0.1489,
-      "away_win": 0.7747
+      "home_goals": 0.88,
+      "away_goals": 2.79,
+      "home_win": 0.0831,
+      "draw": 0.1465,
+      "away_win": 0.7704
      },
      "moneyline": {
       "side": "Barcelona to win",
-      "p": 0.7747,
-      "price": -650.0,
+      "p": 0.7704,
+      "price": -750.0,
       "book": "DraftKings",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
      },
      "double_chance": {
       "side": "Draw or Barcelona",
-      "p": 0.9235,
-      "price": -3500.0,
+      "p": 0.9169,
+      "price": -5000.0,
       "book": "DraftKings",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
      },
      "scorer_reads": [
       {
+       "player": "Adri\u00e1n Ni\u00f1o",
+       "team": "M\u00e1laga",
+       "start": 1.0,
+       "score": 0.1987,
+       "score_or_assist": 0.2321,
+       "listed": false,
+       "price": null,
+       "book": null
+      },
+      {
+       "player": "Chupete",
+       "team": "M\u00e1laga",
+       "start": 1.0,
+       "score": 0.1904,
+       "score_or_assist": 0.2263,
+       "listed": false,
+       "price": null,
+       "book": null
+      },
+      {
+       "player": "Juan Cruz",
+       "team": "M\u00e1laga",
+       "start": 1.0,
+       "score": 0.0736,
+       "score_or_assist": 0.1273,
+       "listed": true,
+       "price": 900.0,
+       "book": "DraftKings"
+      },
+      {
        "player": "Raphinha",
        "team": "Barcelona",
-       "start": 0.8314,
-       "score": 0.4526,
-       "score_or_assist": 0.5598,
+       "start": 1.0,
+       "score": 0.4296,
+       "score_or_assist": 0.5474,
        "listed": true,
        "price": -235.0,
        "book": "DraftKings"
       },
       {
-       "player": "Gerard Mart\u00edn",
+       "player": "Anthony Gordon",
        "team": "Barcelona",
-       "start": 0.8474,
-       "score": 0.0468,
-       "score_or_assist": 0.0916,
-       "listed": false,
-       "price": null,
-       "book": null
+       "start": 1.0,
+       "score": 0.3533,
+       "score_or_assist": 0.4461,
+       "listed": true,
+       "price": 160.0,
+       "book": "DraftKings"
+      },
+      {
+       "player": "Karim Adeyemi",
+       "team": "Barcelona",
+       "start": 1.0,
+       "score": 0.3251,
+       "score_or_assist": 0.4217,
+       "listed": true,
+       "price": 155.0,
+       "book": "DraftKings"
       }
      ],
      "tickets": [
@@ -13584,8 +13709,8 @@
        "id": "espn:401882770:scorer",
        "kind": "atg",
        "title": "Anytime scorer",
-       "chance": 0.4526,
-       "miss": 0.5474,
+       "chance": 0.4296,
+       "miss": 0.5704,
        "book_price": 1.426,
        "book": "DraftKings",
        "lift": null,
@@ -13595,13 +13720,13 @@
          "label": "Raphinha to score",
          "market": "atg",
          "team": "Barcelona",
-         "prob": 0.4526,
+         "prob": 0.4296,
          "price": -235.0,
          "book": "DraftKings",
          "matchup": "neutral",
          "why": [
           "His share of Barcelona's chances gives 0.69 expected goals over a full match (Barcelona expected 2.82).",
-          "Simulated chance to score: 45.3%.",
+          "Simulated chance to score: 43.0%.",
           "Listed by DraftKings at -235."
          ]
         }
@@ -13669,7 +13794,7 @@
        "score": 0.0617,
        "score_or_assist": 0.0994,
        "listed": true,
-       "price": 550.0,
+       "price": 600.0,
        "book": "DraftKings"
       },
       {
@@ -13689,7 +13814,7 @@
        "score": 0.1642,
        "score_or_assist": 0.2565,
        "listed": true,
-       "price": 295.0,
+       "price": 300.0,
        "book": "DraftKings"
       },
       {
@@ -13699,7 +13824,7 @@
        "score": 0.0544,
        "score_or_assist": 0.1111,
        "listed": true,
-       "price": 370.0,
+       "price": 380.0,
        "book": "DraftKings"
       },
       {
@@ -13744,7 +13869,7 @@
      "moneyline": {
       "side": "Brest to win",
       "p": 0.5321,
-      "price": -125.0,
+      "price": -133.0,
       "book": "bet365",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -13752,7 +13877,7 @@
      "double_chance": {
       "side": "Brest or draw",
       "p": 0.7869,
-      "price": -450.0,
+      "price": -500.0,
       "book": "bet365",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -14316,7 +14441,7 @@
      "moneyline": {
       "side": "Lens to win",
       "p": 0.3906,
-      "price": 188.0,
+      "price": 190.0,
       "book": "bet365",
       "pick": false,
       "status": "the simulation's read; singles on the match result or double chance are not issued by this engine"
@@ -15835,7 +15960,7 @@
        ]
       }
      ],
-     "locked": false
+     "locked": true
     },
     {
      "id": "multi:dc10",
@@ -16012,7 +16137,7 @@
        ]
       }
      ],
-     "locked": false
+     "locked": true
     }
    ],
    "parlays": [
@@ -16710,8 +16835,8 @@
      "Team shots are rated by the engine's simulation, but no book in the feed lists them, so they are on no slip.",
      "Team corners: DraftKings lists one line a club and the feed does not say which of its two prices is the over, so a team-corners leg reads \"price in app\" and its slip shows no price.",
      "Manchester City v Chelsea: no same-game slip asked for: fewer than 3 places have a listed leg that clears the 70% floor at one book (markets that clear: bet365: double chance; DraftKings: team goals).",
-     "M\u00e1laga v Barcelona: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 85.8% at -1815.",
-     "Angers v Strasbourg: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 64.1% at -216.",
+     "M\u00e1laga v Barcelona: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 85.7% at -1883.",
+     "Angers v Strasbourg: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 64.1% at -223.",
      "Nice v Lens: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 61.2% at -260.",
      "Real Betis v Racing Santander: same-game slip asked for: not issued while the +100 minimum price is on. The likeliest one comes to 81.5% at -521."
     ],
@@ -17436,7 +17561,8 @@
           ]
          }
         ],
-        "relaxed": false
+        "relaxed": false,
+        "locked": true
        },
        {
         "id": "asked:req_ml3",
@@ -17504,7 +17630,8 @@
           ]
          }
         ],
-        "relaxed": false
+        "relaxed": false,
+        "locked": true
        }
       ]
      },
@@ -17513,7 +17640,7 @@
       "title": "Double chance parlays",
       "sub": "One double chance a match, at 70% or better, across the day's leagues.",
       "notes": [
-       "Double chance parlay of 2: not issued while the +100 minimum price is on. The likeliest one comes to 79.2% at -535."
+       "Double chance parlay of 2: not issued while the +100 minimum price is on. The likeliest one comes to 78.6% at -565."
       ],
       "slips": [
        {
@@ -17783,7 +17910,7 @@
     "min_price": -300,
     "notes": [
      "A lock is a listed leg the simulation gives 70% or better, at a price of -300 or longer, among player shots on target, team goals, team corners, double chance, moneyline, both teams to score, total match goals. The price only keeps very short legs off: it takes no part in the chance and chooses no leg.",
-     "77 more legs clear 70% but are priced shorter than -300, so they are left off.",
+     "70 more legs clear 70% but are priced shorter than -300, so they are left off.",
      "1 more leg clears 70% but the feed ties no price to its side, so it is left off.",
      "No lock in: Manchester City v Chelsea, M\u00e1laga v Barcelona, Angers v Strasbourg, Nice v Lens, Real Betis v Racing Santander."
     ],
@@ -17814,13 +17941,13 @@
       "market": "team_goals",
       "team": null,
       "game": "Borussia M\u00f6nchengladbach v Eintracht Frankfurt",
-      "prob": 0.7719,
+      "prob": 0.7679,
       "price": -248.0,
       "book": "DraftKings",
       "matchup": null,
       "why": [
        "Eintracht Frankfurt expected 1.64 goals against Borussia M\u00f6nchengladbach, from the engine's own ratings.",
-       "Simulated chance: 77.2%.",
+       "Simulated chance: 76.8%.",
        "Listed by DraftKings at -248."
       ],
       "listed": [
@@ -17922,7 +18049,8 @@
         "book": "DraftKings",
         "price": -236.0
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "label": "Troyes under 1.5 goals",
@@ -18038,13 +18166,13 @@
       "market": "dc",
       "team": null,
       "game": "Lecce v Sassuolo",
-      "prob": 0.7069,
+      "prob": 0.7059,
       "price": -300.0,
       "book": "bet365",
       "matchup": null,
       "why": [
        "Expected goals: Lecce 1.25, Sassuolo 1.29, from the engine's own ratings.",
-       "Simulated chance: 70.7%.",
+       "Simulated chance: 70.6%.",
        "Listed by bet365 at -300."
       ],
       "listed": [
@@ -18054,7 +18182,7 @@
        },
        {
         "book": "DraftKings",
-        "price": -290.0
+        "price": -285.0
        }
       ]
      },
@@ -18128,16 +18256,13 @@
    },
    "cashed": [],
    "skipped": [
-    "Paris Saint-Germain v Paris FC: no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 45.2% at -212.",
     "Lecce v Sassuolo: no 4-leg slip: not enough legs clear the rules at one book",
     "Lecce v Sassuolo: no 6-leg slip: not enough legs clear the rules at one book",
-    "Lecce v Sassuolo: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
     "Manchester City v Chelsea: no 4-leg slip: not enough legs clear the rules at one book",
     "Manchester City v Chelsea: no 6-leg slip: not enough legs clear the rules at one book",
-    "Manchester City v Chelsea: No scorer slip: no likely starter with a listed price has a 20% chance to score.",
-    "M\u00e1laga v Barcelona: no 4-leg slip: not enough legs clear the rules at one book",
+    "M\u00e1laga v Barcelona: no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 44.5% at -396.",
     "M\u00e1laga v Barcelona: no 6-leg slip: not enough legs clear the rules at one book",
-    "Borussia M\u00f6nchengladbach v Eintracht Frankfurt: no 4-leg slip: not enough legs clear the rules at one book",
+    "Borussia M\u00f6nchengladbach v Eintracht Frankfurt: no 4-leg slip: not issued while the +100 minimum price is on. The likeliest one comes to 38.6% at -157.",
     "Borussia M\u00f6nchengladbach v Eintracht Frankfurt: no 6-leg slip: not enough legs clear the rules at one book",
     "Como v Bologna: no 4-leg slip: not enough legs clear the rules at one book",
     "Como v Bologna: no 6-leg slip: not enough legs clear the rules at one book",
