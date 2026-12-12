@@ -78,6 +78,37 @@ def calib(p: np.ndarray, y: np.ndarray, floor: float, cfg) -> dict:
                       "gap": round(gap, 4) if n else None}}
 
 
+
+def team_corner_check(con, cfg) -> dict:
+    """The corner check above pooled team and match lines. This splits out team lines alone, at the lines checked
+    there and at the kind of lines DraftKings lists for a club (owner, 11 December 2026: team corners on the request
+    slips), on the same test seasons and fitted size. Written into output/team_markets_check.json."""
+    rep = json.loads((OUT / "props_report.json").read_text())
+    size, test = rep["markets"]["corners"]["size"], rep["test_seasons"]
+    v = team_volumes(con, cfg, "corners")
+    te = v[v.season.isin(test)]
+    lo, hi = cfg["backtest"]["call_band"]
+    out = {"size": size, "test_seasons": test, "matches": int(len(te))}
+    for name, lines in (("checked_team_lines", cfg["props"]["corner_lines"]["team"]), ("listed_style_team_lines", [2.5, 3.5, 4.5, 5.5, 6.5, 7.5])):
+        P, Y = [], []
+        for line in lines:
+            for exp, act in ((te.exp_home, te.act_home), (te.exp_away, te.act_away)):
+                p = corners.team_over(line, exp.to_numpy(float), size)
+                y = (act.to_numpy() > line).astype(int)
+                P += [p, 1 - p]
+                Y += [y, 1 - y]
+        P, Y = np.concatenate(P), np.concatenate(Y)
+        band = (P >= lo) & (P < hi)
+        gap = float(Y[band].mean() - P[band].mean())
+        out[name] = {"lines": lines, "at_floor": calib(P, Y, cfg["props"]["floor"]["default"], cfg)["floor"],
+                     "calls_70": {"selections": int(band.sum()), "model": round(float(P[band].mean()), 4), "hit": round(float(Y[band].mean()), 4),
+                                  "gap": round(gap, 4), "pass": bool(abs(gap) <= cfg["backtest"]["call_tolerance"])}}
+    path = OUT / "team_markets_check.json"
+    whole = json.loads(path.read_text()) if path.exists() else {}
+    path.write_text(json.dumps(whole | {"team_corners": out}, indent=1))
+    return out
+
+
 def status(floor: dict, cfg) -> dict:
     c = cfg["props"]
     if floor["legs"] < c["min_floor_legs"]:

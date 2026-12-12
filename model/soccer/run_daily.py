@@ -10,6 +10,7 @@ Run from model/:
     python3 -m soccer.run_daily prices             # listed prices for the coming matches (bet365 match markets, DraftKings ladders, via ESPN)
     python3 -m soccer.run_daily slate [DATE]       # the day's slips: provisional until the official XI is posted, then final
     python3 -m soccer.run_daily check              # the phase 1 report: bake-off, fixture coverage, row counts, empty columns
+    python3 -m soccer.run_daily team-check         # team goals and team corners scored like the Phase 3 check (output/team_markets_check.json)
     python3 -m soccer.run_daily stadiums           # coordinates for venues that have none (writes data/stadiums.csv)
     python3 -m soccer.run_daily context            # phase 2: rest and travel, player load, match importance, manager profiles
     python3 -m soccer.run_daily status
@@ -372,6 +373,10 @@ def main(argv):
             log(f"no sheets for {day} in {store.MANUAL / 'bet365'}")
     elif cmd == "check":
         log(checks.summary(checks.run(con, CONFIG)))
+    elif cmd == "team-check":                  # owner, 11 December 2026: team goals and team corners checked before they go on a slip
+        from soccer import backtest, backtest_props
+        log(json.dumps({"team_goals": backtest.team_check(con, CONFIG)["team_goals"]["all_leagues"],
+                        "team_corners": backtest_props.team_corner_check(con, CONFIG)["listed_style_team_lines"]}))
     elif cmd == "effects":
         from soccer import slate
         log(json.dumps(slate.fit_effects(con, CONFIG)["state"]))

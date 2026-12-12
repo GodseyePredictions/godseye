@@ -22,8 +22,15 @@ Two markets come as rows that carry no label, and each is read only where the fe
   half's "yes", because both teams scoring in one half means both score in the match. When a check fails the market
   is still stored as listed (sides `first` and `second`) and no price is tied to a side.
 
-Not read: corners and team goals. ESPN lists the over and the under as two rows that both say "over", and nothing
-in the feed says which is which, so a price cannot be tied to its side.
+- Team goals and team corners (owner, 11 December 2026): each club's over and under come as two rows a line that both
+  say "over". Each row also carries its series' opening price, so the rows split into two series. A series is read as
+  the overs only when, across two or more lines, its price lengthens as the line rises while the other series' price
+  shortens (a side can only be likelier to clear a lower line), and the two prices at every line imply between 100% and
+  125% together. Otherwise the line is stored as listed with no side tied to a price (sides `<club>_row1`, `<club>_row2`
+  in the feed's order), and a leg on it reads "price in app". DraftKings lists one team-corners line a club, so those
+  sides are never read.
+
+Not read: match corners by club, team shots (no book in the feed lists them).
 """
 import json
 from datetime import datetime, timezone
@@ -216,7 +223,75 @@ def parse_match_props(items: list[dict], fx: dict, known_at: str, main: list[dic
                          + ("" if not btts_by_order else ": the match's first-half and second-half rows do not confirm which is yes"))
     elif bt:
         notes.append(f"{name} both teams to score not read: {len(bt)} row{'s' if len(bt) != 1 else ''} where two are expected")
+    for kind, market in TEAM_TOTALS.items():
+        items_k = by.get(kind, [])
+        if not items_k:
+            continue
+        home, away = str(fx.get("home_id", "")).split(":")[-1], str(fx.get("away_id", "")).split(":")[-1]
+        for club, side in ((home, "home"), (away, "away")):
+            mine = [it for it in items_k if team_id(it) == club]
+            if not mine:
+                continue
+            got, why = team_ladder(mine)
+            if got:
+                for (s_, line), p in sorted(got.items()):
+                    rows.append({"known_at": known_at, "source": SOURCE, "book": book, "match_id": fx["match_id"], "home": fx["home"], "away": fx["away"],
+                                 "market": market, "side": f"{side}_{s_}", "line": line, "price": p, "is_close": 0})
+            else:
+                seen = {}
+                for it in mine:
+                    line, p = target(it), price(it)
+                    if line is None or p is None:
+                        continue
+                    seen[line] = seen.get(line, 0) + 1
+                    if seen[line] <= 2:
+                        rows.append({"known_at": known_at, "source": SOURCE, "book": book, "match_id": fx["match_id"], "home": fx["home"], "away": fx["away"],
+                                     "market": market, "side": f"{side}_row{seen[line]}", "line": line, "price": p, "is_close": 0})
+                notes.append(f"{name} {kind.lower()} for {fx[side]}: listed, but no price is tied to a side ({why})")
     return rows, notes
+
+
+TEAM_TOTALS = {"Team Total Goals": "team_goals", "Team Total Corners": "team_corners"}
+
+
+def target(it: dict) -> float | None:
+    try:
+        return float(((it.get("current") or {}).get("target") or {}).get("value"))
+    except (TypeError, ValueError):
+        return None
+
+
+def team_ladder(items: list[dict]) -> tuple[dict, str]:
+    """{("over"|"under", line): price} for one club's team-total rows, or ({}, why not). See the module notes: the rows
+    split into two series by their opening price; the overs are the series whose price lengthens as the line rises."""
+    series = {}
+    for it in items:
+        op = (it.get("open") or {})
+        key = (str((op.get("over") or {}).get("american") or (op.get("over") or {}).get("value")), str((op.get("target") or {}).get("value")))
+        line, p = target(it), listed((it.get("current") or {}).get("over"))
+        if line is None or p is None or key == ("None", "None"):
+            return {}, "a row without a line, a price or an opening price"
+        series.setdefault(key, {})
+        if line in series[key]:
+            return {}, "two rows of one series at one line"
+        series[key][line] = p
+    if len(series) != 2:
+        return {}, f"{len(series)} series where two are expected"
+    a, b = series.values()
+    lines = sorted(a)
+    if sorted(b) != lines or len(lines) < 2:
+        return {}, "one line only" if len(lines) < 2 else "the two series list different lines"
+    falls = lambda s: all(implied(s[x]) > implied(s[y]) for x, y in zip(lines, lines[1:]))      # likelier at the lower line: the overs
+    rises = lambda s: all(implied(s[x]) < implied(s[y]) for x, y in zip(lines, lines[1:]))
+    if falls(a) and rises(b):
+        over, under = a, b
+    elif falls(b) and rises(a):
+        over, under = b, a
+    else:
+        return {}, "neither series moves with the line the way an over does"
+    if not all(1.0 <= implied(over[x]) + implied(under[x]) <= 1.25 for x in lines):
+        return {}, "the over and under at a line do not add up to a book's margin"
+    return {**{("over", x): over[x] for x in lines}, **{("under", x): under[x] for x in lines}}, ""
 
 
 def squad_names(doc: dict) -> dict:

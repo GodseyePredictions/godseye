@@ -1,0 +1,164 @@
+{
+ "source": "backtest_predictions (walk-forward, test seasons)",
+ "matches": 2304,
+ "lines": [
+  0.5,
+  1.5,
+  2.5
+ ],
+ "team_goals": {
+  "all_leagues": {
+   "selections": 3542,
+   "model": 0.7021,
+   "hit": 0.7047,
+   "gap": 0.0026,
+   "pass": true,
+   "at_floor": {
+    "selections": 8285,
+    "model": 0.8161,
+    "hit": 0.8189
+   }
+  },
+  "by_league": {
+   "bundesliga": {
+    "selections": 575,
+    "model": 0.7016,
+    "hit": 0.6957,
+    "gap": -0.006,
+    "pass": true
+   },
+   "epl": {
+    "selections": 748,
+    "model": 0.7031,
+    "hit": 0.7059,
+    "gap": 0.0028,
+    "pass": true
+   },
+   "laliga": {
+    "selections": 843,
+    "model": 0.7011,
+    "hit": 0.7319,
+    "gap": 0.0309,
+    "pass": false
+   },
+   "ligue1": {
+    "selections": 619,
+    "model": 0.7021,
+    "hit": 0.6866,
+    "gap": -0.0155,
+    "pass": true
+   },
+   "seriea": {
+    "selections": 757,
+    "model": 0.7026,
+    "hit": 0.6948,
+    "gap": -0.0078,
+    "pass": true
+   }
+  },
+  "pass": false
+ },
+ "match_markets_pooled": {
+  "btts": {
+   "selections": 110,
+   "model": 0.6695,
+   "hit": 0.5636,
+   "gap": -0.1059,
+   "pass": false,
+   "at_floor": {
+    "selections": 8,
+    "model": 0.715,
+    "hit": 0.375
+   }
+  },
+  "double_chance": {
+   "selections": 2440,
+   "model": 0.7142,
+   "hit": 0.725,
+   "gap": 0.0108,
+   "pass": true,
+   "at_floor": {
+    "selections": 3796,
+    "model": 0.7648,
+    "hit": 0.7766
+   }
+  },
+  "result": {
+   "selections": 158,
+   "model": 0.6906,
+   "hit": 0.7848,
+   "gap": 0.0942,
+   "pass": false,
+   "at_floor": {
+    "selections": 102,
+    "model": 0.7461,
+    "hit": 0.8137
+   }
+  },
+  "total_goals": {
+   "selections": 2074,
+   "model": 0.7026,
+   "hit": 0.7136,
+   "gap": 0.011,
+   "pass": true,
+   "at_floor": {
+    "selections": 7638,
+    "model": 0.8434,
+    "hit": 0.8464
+   }
+  }
+ },
+ "team_corners": {
+  "size": 8.0,
+  "test_seasons": [
+   2025,
+   2026
+  ],
+  "matches": 2359,
+  "checked_team_lines": {
+   "lines": [
+    3.5,
+    4.5,
+    5.5
+   ],
+   "at_floor": {
+    "floor": 0.7,
+    "legs": 4223,
+    "model": 0.7729,
+    "hit": 0.772,
+    "gap": -0.001
+   },
+   "calls_70": {
+    "selections": 3848,
+    "model": 0.6966,
+    "hit": 0.6952,
+    "gap": -0.0014,
+    "pass": true
+   }
+  },
+  "listed_style_team_lines": {
+   "lines": [
+    2.5,
+    3.5,
+    4.5,
+    5.5,
+    6.5,
+    7.5
+   ],
+   "at_floor": {
+    "floor": 0.7,
+    "legs": 15249,
+    "model": 0.8165,
+    "hit": 0.818,
+    "gap": 0.0015
+   },
+   "calls_70": {
+    "selections": 6826,
+    "model": 0.7004,
+    "hit": 0.7008,
+    "gap": 0.0004,
+    "pass": true
+   }
+  }
+ }
+}
