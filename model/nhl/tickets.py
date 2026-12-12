@@ -1194,13 +1194,14 @@ def request_mix(legs: list, cfg, explain=None) -> tuple[list, list]:
 DEEP_NOTE = "Built on the owner's request (9 December 2026) for this game: a deeper same-game slip, the most likely set of the game's listed legs."
 
 
-def request_deep(legs: list, cfg, explain=None) -> tuple[list, list]:
+def request_deep(legs: list, cfg, explain=None, sizes=None) -> tuple[list, list]:
     """On-request deeper same-game slips for one game (owner, 9 December 2026: "we need to build a deeper SGP for Dallas
     and Toronto game"). Each size is the most likely set of the game's listed legs from the SGP markets, counted together
     from the game's simulations. The builder relaxes the least that builds the size, in this order: the size's joint floor
     (the 5% bar stays), the cap on legs from one team's shot script, legs under the leg floor, then more than one leg
     under 65%. Weak matchups stay off, every leg is a rung a book lists, and game lines stay off. The note names what was
     relaxed. The slips carry `relaxed` and `filled`, so no cross-game or cross-sport builder joins them.
+    `sizes` limits the sizes built (`request_deep.sizes_by_date`: a game that has its standing 4-leg is asked for 6 and 8).
     Returns (slips, notes)."""
     c, rd = cfg["tickets"], cfg["tickets"]["request_deep"]
     markets = set(c.get("sgp_markets") or [])
@@ -1222,7 +1223,7 @@ def request_deep(legs: list, cfg, explain=None) -> tuple[list, list]:
              (floor + scorers + under, None, c["max_sub65_legs"]),
              (floor + scorers + under, None, rd.get("max_sub65_legs", 3))]
     out, notes = [], []
-    for size in rd.get("sizes", [4, 6, 8]):
+    for size in sizes or rd.get("sizes", [4, 6, 8]):
         best, top = None, 0.0
         for pool, script_cap, sub65 in steps:
             rule = {**c, "max_legs_per_market": {**cap, "goals": c.get("sgp_max_scorers", 1), **c.get("max_legs_per_market_by_size", {}).get(size, {})},

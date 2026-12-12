@@ -107,7 +107,8 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
                                   "matchup": l.get("matchup")} for l in T["legs"] if l["market"] == "sog" and l.get("price") is not None],
                                 key=lambda x: (x["player"], x["rung"]))
     if tickets.request_mix_on({"away": away, "home": home, "date_et": game["date_et"]}, cfg, key="request_deep"):  # owner, 9 December 2026
-        deep, dnotes = tickets.request_deep(T["legs"], cfg, explain=ex)
+        deep, dnotes = tickets.request_deep(T["legs"], cfg, explain=ex,
+                                             sizes=(cfg["tickets"]["request_deep"].get("sizes_by_date") or {}).get(str(game["date_et"])))
         T["tickets"] += deep
         T.setdefault("notes", []).extend(dnotes)
     gates_ok = G["goalies_ok"] and all(v["ok"] for v in G["lines"].values())
