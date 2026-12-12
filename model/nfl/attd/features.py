@@ -6,6 +6,8 @@ pseudo-rows with empty outcomes so the exact same code path produces features fo
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -120,7 +122,31 @@ def team_features(tg: pd.DataFrame) -> pd.DataFrame:
     tgf["implied_filled"] = tgf.implied.fillna(fallback)
     tgf["spread"] = tgf.spread.fillna(0)
     tgf["total_line"] = tgf.total_line.fillna(tgf.implied_filled * 2)
-    return tgf
+    return own_estimate(tgf) if line_free() else tgf
+
+
+def line_free() -> bool:
+    """NFL_LINE=free builds with no book line (owner, 12 December 2026). Anything else is the model as graded."""
+    return os.environ.get("NFL_LINE", "").strip().lower() == "free"
+
+
+def own_estimate(tgf: pd.DataFrame) -> pd.DataFrame:
+    """Replace every book-line column with the engine's own team-scoring estimate: half the team's rolling points,
+    half the opponent's rolling points allowed (the fallback above). Spread and total follow from the two teams'
+    estimates, so implied = (total + spread) / 2 still holds. The book's own numbers are kept as book_* for display
+    only; nothing rates a leg from them."""
+    t = tgf.copy()
+    t["book_implied"], t["book_spread"], t["book_total"] = t.implied, t.spread, t.total_line
+    own = 0.5 * t.pts_ewm.fillna(22) + 0.5 * t.pts_allowed_ewm.fillna(22)
+    t["implied_filled"] = own.values
+    opp = t[["game_id", "team", "implied_filled"]].drop_duplicates(["game_id", "team"]) \
+        .rename(columns={"team": "opp", "implied_filled": "_opp"})
+    t = t.merge(opp, on=["game_id", "opp"], how="left")
+    t["_opp"] = t._opp.fillna(22)
+    t["spread"] = t.implied_filled - t._opp
+    t["total_line"] = t.implied_filled + t._opp
+    t["implied"] = t.implied_filled
+    return t.drop(columns="_opp")
 
 
 # --------------------------------------------------------------------------------------------
