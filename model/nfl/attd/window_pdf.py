@@ -14,6 +14,7 @@ from reportlab.platypus import KeepTogether, PageBreak, Paragraph, SimpleDocTemp
 from .atd_slip import CUSHION, am
 from .intel import intel, load_defenders, risk_line
 from .script_sgp import leg_text
+from .features import model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 INK, MUTED, RED, LINE, BAND, AMBER = (colors.HexColor(c) for c in
@@ -259,7 +260,7 @@ def render_game_hybrids(season, week, game_id, out_path, title, status=""):
     O = ROOT / "outputs"
     F = pd.read_parquet(O / f"projection_features_{season}_wk{week}.parquet"); L = pd.read_csv(O / f"prop_ladders_{season}_wk{week}.csv")
     A = pd.read_csv(O / f"atd_{season}_wk{week}.csv"); PF = pd.read_parquet(O / f"props_features_{season}_wk{week}.parquet")
-    corr = json.loads((ROOT / "models" / "leg_correlations.json").read_text()); bq = backup_qb_teams(season, week)
+    corr = json.loads(model_file("leg_correlations.json").read_text()); bq = backup_qb_teams(season, week)
     sched = pd.read_csv(ROOT / "data" / "schedules.csv").set_index("game_id"); DF = load_defenders()
     o = build_script_sgps(L, A[~A.singles_only.fillna(False).astype(bool)], PF, game_id, corr, hold_pass=tuple(bq))
     story = [Paragraph(title, T),
@@ -311,7 +312,7 @@ def build_game_pack(season, week, game_id, use_reads=False):
     O = ROOT / "outputs"
     F = pd.read_parquet(O / f"projection_features_{season}_wk{week}.parquet"); L = pd.read_csv(O / f"prop_ladders_{season}_wk{week}.csv")
     A = pd.read_csv(O / f"atd_{season}_wk{week}.csv"); PF = pd.read_parquet(O / f"props_features_{season}_wk{week}.parquet")
-    corr = json.loads((ROOT / "models" / "leg_correlations.json").read_text()); corr_atd = json.loads((ROOT / "models" / "correlations.json").read_text())
+    corr = json.loads(model_file("leg_correlations.json").read_text()); corr_atd = json.loads(model_file("correlations.json").read_text())
     from .early import apply_overrides
     F, L, A = apply_overrides(F), apply_overrides(L), apply_overrides(A)
     bq = backup_qb_teams(season, week)
@@ -389,7 +390,7 @@ def render_game_pack(season, week, game_id, out_path, title, status="", use_read
         import json as _json
         from .script_sgp import build_aggressive
         L_ = pd.read_csv(ROOT / "outputs" / f"prop_ladders_{season}_wk{week}.csv")
-        corr_ = _json.loads((ROOT / "models" / "leg_correlations.json").read_text())
+        corr_ = _json.loads(model_file("leg_correlations.json").read_text())
         from .early import apply_overrides as _ao
         ag = build_aggressive(_ao(L_), PF, game_id, corr_, hold_pass=tuple(K["bq"]), reads=K.get("reads"))
         K["aggressive"] = ag
@@ -420,7 +421,7 @@ def render_aggressive(season, week, game_id, out_path, title, status="", use_rea
     from .script_sgp import build_aggressive
     O = ROOT / "outputs"
     L = pd.read_csv(O / f"prop_ladders_{season}_wk{week}.csv"); PF = pd.read_parquet(O / f"props_features_{season}_wk{week}.parquet")
-    corr = json.loads((ROOT / "models" / "leg_correlations.json").read_text()); bq = backup_qb_teams(season, week)
+    corr = json.loads(model_file("leg_correlations.json").read_text()); bq = backup_qb_teams(season, week)
     R = None
     if use_reads:
         from .matchup import reads as _reads

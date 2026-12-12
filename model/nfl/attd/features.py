@@ -130,6 +130,16 @@ def line_free() -> bool:
     return os.environ.get("NFL_LINE", "").strip().lower() == "free"
 
 
+def model_file(name: str):
+    """A stored fit under models/. The line-free version keeps its own copy (name.free.json), so neither build can
+    overwrite the other's."""
+    from pathlib import Path
+    if line_free():
+        stem, _, ext = name.rpartition(".")
+        name = f"{stem}.free.{ext}"
+    return Path(__file__).resolve().parent.parent / "models" / name
+
+
 def words(book: str, own: str) -> str:
     """The wording for a number that is the book's line as graded and the engine's own estimate when line-free."""
     return own if line_free() else book

@@ -17,6 +17,7 @@ from .tickets import build_card, card_legs_json, card_markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 from .model import FEATURE_GROUPS
+from .features import model_file
 PROP_GROUPS = list(FEATURE_GROUPS)   # standing rule (FACTORS.md): every factor group, every build
 
 
@@ -87,7 +88,7 @@ def build_week(season, week, extra_out=(), factors="default", log=print):
     A = F.assign(p=F.p_attd, market="atd", k=np.nan)[
         ["game_id", "team", "opp", "player_id", "name", "pos_group", "market", "k", "p", "singles_only", "role_ok",
          "injury_status", "lam_team_rush", "lam_team_pass", "rush_share", "rec_share", "fresh_role", "atd_ticket_ok"]]
-    corr = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
+    corr = json.loads(model_file("leg_correlations.json").read_text())
     log("  building tickets")
     card = build_card(L, A, corr)
     ctx = F.drop_duplicates(["game_id", "team"])[["game_id", "team", "is_home", "slot", "roof_type", "is_turf",
