@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from .correlation import build_sigma, joint_prob
+from .features import words
 
 ROOT = Path(__file__).resolve().parent.parent
 # Price cushion before a leg is worth playing.  WRs that make tickets ran ~7 pts hot in the 2026 ledger
@@ -91,7 +92,7 @@ def build_slip(proj: pd.DataFrame, games: list[str], title: str) -> str:
         for t, qq in q.groupby("team"):
             parts.append(f"**{t}** " + ", ".join(f"{r.name} {r.p_attd:.0%}" for r in qq.head(3).itertuples()))
         imp = q.groupby("team").implied_filled.first()
-        L.append(f"- {q.matchup.iloc[0]} (implied {' / '.join(f'{t} {v:.1f}' for t, v in imp.items())}): "
+        L.append(f"- {q.matchup.iloc[0]} ({words('implied', 'rated')} {' / '.join(f'{t} {v:.1f}' for t, v in imp.items())}): "
                  + " · ".join(parts))
     return "\n".join(L)
 
