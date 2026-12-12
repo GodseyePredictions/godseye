@@ -362,3 +362,16 @@ def test_a_squad_reaches_the_simulator_in_one_order_whatever_order_its_pool_came
     assert all(o.player_id.tolist() == out[0].player_id.tolist() for o in out)
     assert all(o.p_start.tolist() == out[0].p_start.tolist() and o.group.tolist() == out[0].group.tolist() for o in out)
     assert sorted(out[0].player_id) == out[0].player_id.tolist() and len(out[0]) == 4      # nobody added, nobody dropped
+
+
+def test_parlay_across_matches_drops_its_least_likely_legs_to_clear_the_bar():
+    """Parlay B (one leg a match) is held to the 5% bar: the least likely legs come off until it clears (master, 12 December)."""
+    from soccer.slate import likeliest_clearing
+    legs = [{"label": f"leg{i}", "p": p} for i, p in enumerate([0.9, 0.7, 0.85, 0.8, 0.75, 0.72, 0.71, 0.7, 0.78, 0.74, 0.73, 0.76, 0.77])]
+    keep = likeliest_clearing(legs, 0.05)
+    chance = float(np.prod([l["p"] for l in keep]))
+    assert chance >= 0.05
+    assert [l["p"] for l in keep] == sorted([l["p"] for l in legs], reverse=True)[:len(keep)]     # the likeliest, in order
+    assert float(np.prod([l["p"] for l in sorted(legs, key=lambda l: -l["p"])[:len(keep) + 1]])) < 0.05   # one more leg would fall under
+    assert likeliest_clearing([{"p": 0.2}, {"p": 0.2}], 0.05) == []                                 # two legs under the bar: no parlay
+    assert len(likeliest_clearing([{"p": 0.9}, {"p": 0.8}], 0.05)) == 2                            # a short parlay that clears is untouched
