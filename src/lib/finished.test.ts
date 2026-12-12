@@ -60,8 +60,8 @@ test("liveJson: Thursday night's NFL slips leave at noon Eastern on Friday", () 
 test("liveJson: a slate still to start, another file, or a file with no games passes through", () => {
   const open = { games: [{ start_utc: "2026-12-12T18:00:00Z" }], multi: [{}] };
   assert.equal(liveJson("nhl_site.json", open, at("2026-12-12T17:00:00Z")), open);
-  const soccer = { days: [{ date: "2026-12-04" }] };
-  assert.equal(liveJson("soccer_round.json", soccer, at("2026-12-12T17:00:00Z")), soccer);
+  const other = { days: [{ date: "2026-12-04" }] };
+  assert.equal(liveJson("soccer_other.json", other, at("2026-12-12T17:00:00Z")), other);
   const none = { games: [], multi: [] };
   assert.equal(liveJson("nba_site.json", none, at("2026-12-12T17:00:00Z")), none);
 });
@@ -111,4 +111,37 @@ test("liveJson: the cross-sport file drops last night's slips, Algo Picks and la
   assert.equal(off.ladder.sports[1], cross.ladder.sports[1]);
   assert.equal(off.ladder.sports[2], cross.ladder.sports[2]); // no option: nothing to decide
   assert.equal(cross.slips.length, 4); // the builder's own file is not changed
+});
+
+test("liveJson: a soccer day leaves the round once every match on it kicked off 12 hours or more ago", () => {
+  const round = {
+    made_at: "2026-12-12T19:12:59+00:00",
+    days: [
+      { date: "2026-12-09", competition: "Champions League", games: [{ id: 1, start_utc: "2026-12-09T17:45Z" }, { id: 2, start_utc: "2026-12-09T20:00Z" }], parlays: [{}] },
+      { date: "2026-12-12", competition: null, games: [{ id: 3, start_utc: "2026-12-12T13:00Z" }, { id: 4, start_utc: "2026-12-12T20:00Z" }], parlays: [{}] },
+    ],
+  };
+  const sat = liveJson("soccer_round.json", round, at("2026-12-12T19:30:00Z")) as typeof round;
+  assert.deepEqual(sat.days.map((d) => d.date), ["2026-12-12"]); // the day in play stays whole, started matches and all
+  assert.equal(sat.days[0], round.days[1]);
+  assert.deepEqual((liveJson("soccer_round.json", round, at("2026-12-13T07:59:00Z")) as typeof round).days.map((d) => d.date), ["2026-12-12"]);
+  assert.deepEqual((liveJson("soccer_round.json", round, at("2026-12-13T08:00:00Z")) as typeof round).days, []);
+  const open = { days: [{ date: "2026-12-12", games: [{ id: 4, start_utc: "2026-12-12T20:00Z" }] }] };
+  assert.equal(liveJson("soccer_round.json", open, at("2026-12-12T19:30:00Z")), open); // nothing to take off: untouched
+  assert.equal(round.days.length, 2); // the engine's own file keeps every day
+});
+
+test("liveJson: the soccer day the page falls back to empties once it is finished", () => {
+  const site = {
+    date: "2026-12-12", made_at: "2026-12-12T19:12:59+00:00", status: "final", sims: 20000,
+    games: [{ id: 3, start_utc: "2026-12-12T13:00Z" }, { id: 4, start_utc: "2026-12-12T20:00Z" }],
+    multi: [{}], parlays: [{}], parlay_notes: ["n"], notes: ["n"], skipped: ["s"], locks: { legs: [{}] }, asked: { sections: [{}] }, cashed: [],
+  };
+  assert.equal(liveJson("soccer_site.json", site, at("2026-12-13T07:00:00Z")), site);
+  const off = liveJson("soccer_site.json", site, at("2026-12-13T08:00:00Z")) as Record<string, unknown>;
+  for (const k of ["games", "multi", "parlays", "parlay_notes", "notes", "skipped"]) assert.deepEqual(off[k], [], k);
+  assert.equal(off.locks, null);
+  assert.equal(off.asked, null);
+  assert.equal(off.finished, true);
+  assert.equal(off.date, "2026-12-12");
 });
