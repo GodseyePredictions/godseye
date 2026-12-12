@@ -326,6 +326,8 @@ def test_a_sports_parlay_that_locked_is_refilled_from_the_games_still_to_start()
     # the refill is replaced run by run, and a third is numbered after the second locks
     again = build.merge_locked(new, ledger, now)
     assert sum(s["id"].endswith("-r2") for s in again["slips"]) == 2 and sum(s["id"].endswith("-r2") for s in ledger["slips"]) == 2
+    lotto = {"slips": [{**mk("nhl-band-1200+", later), "lotto": True, "chance": 0.03}], "notes": []}
+    assert not [s for s in build.merge_locked(lotto, {"slips": [mk("nhl-band-1200+", morning)]}, now)["slips"] if not s.get("locked")]  # no second lotto
     night = {"slips": [mk("nhl-band-600-1000", "2026-12-13T02:00:00+00:00")], "notes": []}
     out = build.merge_locked(night, ledger, datetime(2026, 12, 12, 21, 0, tzinfo=timezone.utc))
     assert "2026-12-12-nhl-band-600-1000-r3" in {s["id"] for s in out["slips"]}

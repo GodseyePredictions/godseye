@@ -322,7 +322,8 @@ def merge_locked(new: dict, ledger: dict, now: datetime, settings: dict = SETTIN
     Refills (owner, 12 December 2026: "update the 1:30 NHL Parlay sections"). Once a slip of a kind has locked, the build
     still issues that kind from the games still to start: it goes beside the locked one, with its own id (`-r2`, `-r3`, ...)
     and `refill_of`, and is replaced run by run until it locks in turn. Only a sport's own parlays are refilled (its price
-    ranges, Algo Pick tiers and moneyline & spread parlays); the cross-sport slips and the lotto keep one a kind a day."""
+    ranges, Algo Pick tiers and moneyline & spread parlays), and never one labelled lotto: a sport's one slip under 5% a day
+    is not issued twice. The cross-sport slips and the lotto keep one a kind a day."""
     locked = [s for s in ledger.get("slips", []) if _utc(s["start_utc"]) <= now]
     shown = [s for s in locked if now - _utc(s["start_utc"]) <= timedelta(hours=settings["show_locked_hours"])]
     held: dict = {}
@@ -334,8 +335,11 @@ def merge_locked(new: dict, ledger: dict, now: datetime, settings: dict = SETTIN
         n = held.get((s["kind"], s["date"], len(s["sports"])), 0)
         if not n:
             fresh.append(s)
-        elif s["kind"].startswith(REFILL_KINDS):
+        elif s["kind"].startswith(REFILL_KINDS) and not s.get("lotto"):
             fresh.append({**s, "id": f"{s['id']}-r{n + 1}", "refill_of": s["id"], "title": f"{s['title']} · games still to start"})
+        elif s["kind"].startswith(REFILL_KINDS):
+            name = s["title"].replace(" · lotto", "")
+            new["notes"] = new["notes"] + [f"No new {name}: from the games still to start the most likely is {s['chance'] * 100:.1f}%, under the 5% a slip needs."]
     made = _iso(now)
     ledger["slips"] = locked + [{**s, "made_at": made} for s in fresh]
     ledger["note"] = "private: every cross-sport slip issued, with the time it was made; never shown on the site"
