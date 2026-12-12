@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 from common.http import FetchError
-from soccer import cross_league, league_request, request_parlays
+from soccer import cross_league, league_request, min_price, request_parlays
 from soccer import backtest, backtest_lineups as bl, backtest_props as bp, correlation, explain, lineups, minutes, store, tickets
 from soccer.ingest import espn
 from soccer.props import base, cards, goals, offsides, shots, sot
@@ -462,13 +462,16 @@ def build_match(con, cfg, prep: dict, models: dict, fx: dict) -> dict:
     game["double_chance"] = read("double_chance", {"1X": f"{fx['home']} or draw", "X2": f"Draw or {fx['away']}", "12": f"{fx['home']} or {fx['away']}"})
     game["lineups_ok"] = {"home": bool(conf["home"]), "away": bool(conf["away"])}
     for size in sc["sizes"] + sc["optional_sizes"]:
-        slip = None
+        slip, fell = None, []
         for book in sc["book_priority"]:
-            slip = tickets.best_slip([l for l in game["pool"] if l["book"] == book], size, cfg)
+            slip = tickets.best_slip([l for l in game["pool"] if l["book"] == book], size, cfg, fell=fell)
             if slip:
                 break
         if slip:
             game["tickets"].append({"kind": f"sgp{size}", "title": f"{size}-leg same-game slip", **slip})
+        elif size in sc["sizes"] and fell:                             # a minimum price is on and no slip of this size reaches it
+            top = max(fell, key=lambda f: f["chance"])
+            game["notes"].append("no " + min_price.short(f"{size}-leg slip", min_price.setting(cfg, same_game=True), top["chance"], top["price_decimal"]))
         elif size in sc["sizes"]:
             game["notes"].append(f"no {size}-leg slip: not enough legs clear the rules at one book")
     for x in scorers:
@@ -597,6 +600,14 @@ def owner_parlays(games: list[dict], cfg) -> list[dict]:
                     "not_passed": why, "passed_by_market": passed}
             top4 = legs[:4]
             slip["best_four"] = {"chance": float(np.prod([l["p"] for l in top4])), "price_decimal": tickets.product_decimal(top4), "legs": [l["label"] for l in top4]}
+            mp = min_price.setting(cfg)
+            if mp is not None and len(legs) > 4 and not min_price.reaches(top4, mp):    # the minimum is on: the likeliest four that reach it
+                groups = [[l | {"match": g["label"], "lineup_confirmed": bool(g.get("lineups_confirmed"))}
+                           for l in g["pool"] if l["market"] in spec["markets"] and l["book"] == book] for g in games]
+                four = min_price.pick(groups, 4, mp)
+                slip["best_four"] = ({"chance": float(np.prod([l["p"] for l in four])), "price_decimal": tickets.product_decimal(four), "legs": [l["label"] for l in four],
+                                      "set": [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in sorted(four, key=lambda l: -l["p"])]}
+                                     if four else {"short": min_price.short(f"{spec['title']}: best four", mp, slip["best_four"]["chance"], slip["best_four"]["price_decimal"])})
             if "goals" in spec["markets"]:
                 used = {l["match"] for l in legs}
                 sc = [x | {"match": g["label"]} for g in games for x in g.get("scorers", []) if x["book"] == book]
@@ -622,7 +633,7 @@ def long_parlays(games: list[dict], cfg) -> list[dict]:
     if not spec:
         return []
     book, cap = spec["book"], spec["max_legs_per_match"]
-    quiet = cfg | {"slips": cfg["slips"] | {"min_slip_chance": {}}}
+    quiet = cfg | {"slips": cfg["slips"] | {"min_slip_chance": {}, "min_price_same_game": None}}
     per = []                                             # per match: {k legs: best sub-slip}
     for g in games:
         pool = [l for l in g["pool"] if l["book"] == book and l["market"] in spec["markets"]]
@@ -659,6 +670,17 @@ def long_parlays(games: list[dict], cfg) -> list[dict]:
             continue
         (chance, picks), _ = max(hits, key=lambda h: h[0][0])
         legs = [l | {"match": m["label"], "lineup_confirmed": m["confirmed"]} for m, sub in picks for l in sub["legs"]]
+        mp = min_price.setting(cfg)
+        if mp is not None and not min_price.reaches(legs, mp):          # the minimum is on: the likeliest allocation that reaches it
+            groups = [[sub | {"_m": m, "_k": k} for k, sub in m["best"].items()] for m in per]
+            got = min_price.pick(groups, size, mp, weight=lambda x: x["_k"], cover=lambda x: x["_m"]["league"], need=need)
+            if not got:
+                out.append({"name": f"long{size}", "book": book, "size": size, "legs": [],
+                            "note": min_price.short(f"{size}-leg parlay across leagues", mp, chance, min_price.price(legs))})
+                continue
+            picks = [(x["_m"], x) for x in got]
+            chance = float(np.prod([x["chance"] for x in got]))
+            legs = [l | {"match": m["label"], "lineup_confirmed": m["confirmed"]} for m, sub in picks for l in sub["legs"]]
         row = {"name": f"long{size}", "title": f"{size}-leg parlay across leagues", "book": book, "size": size, "matches": len(picks), "chance": float(chance),
                "price_decimal": tickets.product_decimal(legs), "locks_at": min(m["start_utc"] for m, _ in picks),
                "legs": [clean_leg(l) | {"match": l["match"], "lineup_confirmed": l["lineup_confirmed"]} for l in legs]}
@@ -832,10 +854,15 @@ def run(con, cfg, day: str | None = None, europe: bool = False) -> dict:
         log(f"  {g['label']}: {g.get('status', 'no slips')}, {len(g['pool'])} legs in the pool, {len(g['tickets'])} slips")
     for spec in cfg["slips"]["multi_game"]:
         m = tickets.multi_game([g for g in games if g["pool"]], spec["games"], spec["legs_each"], cfg)
-        if m:
+        if m and m.get("short"):                                       # a minimum price is on and no set reaches it
+            out["build_notes"] = list(out["build_notes"]) + [m["short"]]
+        elif m:
             out["multi"].append(clean_ticket(m | {"kind": f"multi{spec['games']}", "title": f"{spec['games']}-match slip"}))
     out["parlays"] = owner_parlays(games, cfg) + long_parlays(games, cfg)
     lot = lotto(games, cfg, day)
+    mp = min_price.setting(cfg)
+    if lot and lot.get("legs") and mp is not None and not min_price.reaches(lot["legs"], mp):
+        lot = {"name": "lotto", "legs": [], "note": min_price.short("Lotto parlay", mp, lot["chance"], min_price.price(lot["legs"]))}
     if lot:
         out["parlays"].append(lot)
     out["request_parlays"], out["request_notes"] = request_parlays.build(games, cfg)
@@ -858,7 +885,7 @@ def run(con, cfg, day: str | None = None, europe: bool = False) -> dict:
         out["request_notes"] = list(out.get("request_notes") or []) + out["asked"].pop("lock_notes")
         for g in games:
             g["tickets"] += g.pop("request_tickets", [])
-    return write(out, games, cfg["slips"]["min_chance"])
+    return write(held_to_min(out, games, cfg), games, cfg["slips"]["min_chance"])
 
 
 def request_checks() -> dict:
@@ -925,7 +952,41 @@ def run_europe(con, cfg, day: str, now: str, models: dict) -> dict:
     for g in games:
         g["tickets"] = [t for t in g.pop("europe_tickets", [])]
         log(f"  {g['label']}: {g.get('status', 'no slips')}, {len(g['tickets'])} slips")
-    return write(out, games, cfg["slips"]["min_chance"])
+    return write(held_to_min(out, games, cfg), games, cfg["slips"]["min_chance"])
+
+
+def held_to_min(out: dict, games: list[dict], cfg) -> dict:
+    """With a minimum price on (`min_price.py`), the last check before anything is written: a slip that does not reach
+    it at its listed prices multiplied is not issued, and its note says so. The builders already search among the sets
+    that reach it where their shape allows another set; this catches the rest (a slip whose set is fixed by its rule,
+    and a slip with a leg priced in the app). Off, it changes nothing."""
+    mp, sg = min_price.setting(cfg), min_price.setting(cfg, same_game=True)
+    if mp is None and sg is None:
+        return out
+    out["min_price"] = {k: cfg["slips"].get(k) for k in ("min_price", "min_price_same_game")}      # read again when the site file is written
+    def ok(t: dict) -> bool:
+        one = len({l.get("match") for l in t["legs"]}) <= 1
+        return len(t["legs"]) < 2 or min_price.reaches(t["legs"], sg if one else mp)
+    def why(t: dict) -> str:
+        one = len({l.get("match") for l in t["legs"]}) <= 1
+        return min_price.short(t.get("title") or t.get("kind"), sg if one else mp, t.get("chance"), min_price.price(t["legs"]))
+    for g in games:
+        for key in ("tickets", "europe_tickets", "request_tickets"):
+            if g.get(key):
+                g["notes"] += [why(t) for t in g[key] if not ok(t)]
+                g[key] = [t for t in g[key] if ok(t)]
+    out["build_notes"] = list(out.get("build_notes") or []) + [n for n in (
+        [why(t) for t in out.get("multi", []) if not ok(t)])] + [
+        f"Minimum price: every slip issued pays {min_price.american(mp or sg)} or longer at its listed prices multiplied, one book. Each is still the "
+        "highest-chance set its rules allow among those that reach it; the price picks no leg."]
+    out["multi"] = [t for t in out.get("multi", []) if ok(t)]
+    if out.get("request_parlays"):
+        out["request_notes"] = list(out.get("request_notes") or []) + [why(t) for t in out["request_parlays"] if not ok(t)]
+        out["request_parlays"] = [t for t in out["request_parlays"] if ok(t)]
+    for sec in (out.get("asked") or {}).get("sections", []):
+        out["asked"]["notes"] = list(out["asked"].get("notes") or []) + [why(t) for t in sec["slips"] if not ok(t)]
+        sec["slips"] = [t for t in sec["slips"] if ok(t)]
+    return out
 
 
 def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
@@ -967,6 +1028,7 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
                 "legs": [site_leg(l) for l in legs]}
     extra, held = [], []
     bar = cfg_bar
+    mp = min_price.setting({"slips": out.get("min_price") or {}})             # the minimum price the slate was built under, if any
     for p in out.get("parlays", []):
         if not p.get("legs"):
             continue
@@ -977,11 +1039,17 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
                 if all(l["market"] == "double_chance" for l in legs):
                     return "dc", "Double chance", "double-chance legs", "likeliest double chance clears"
                 return "mm", "Match markets across the day", "match-market legs (result, double chance or total goals)", "likeliest result, double chance or total-goals line clears"
-            if len(p["legs"]) > 4:
+            if len(p["legs"]) > 4 and p["best_four"].get("short"):              # a minimum price is on and no four reach it
+                held.append(p["best_four"]["short"])
+            elif len(p["legs"]) > 4:
+                four = p["best_four"].get("set", four)
                 k, t, what, _ = named(four)
-                extra.append(site_parlay(p, f"{k}4", f"{t}: best four", f"The four likeliest {what} of the day, one a match. " + one, four,
+                extra.append(site_parlay(p, f"{k}4", f"{t}: best four", f"The four likeliest {what} of the day, one a match"
+                                         + (f", among the sets that pay {min_price.american(mp)} or longer" if "set" in p["best_four"] else "") + ". " + one, four,
                                          p["best_four"]["chance"], p["best_four"]["price_decimal"]))
-            if p["chance"] >= bar:                                 # nothing under the bar is issued (platform rule)
+            if mp is not None and p["chance"] >= bar and not min_price.reaches(p["legs"], mp):
+                held.append(min_price.short(f"{named(p['legs'])[1]}: all {len(p['legs'])}", mp, p["chance"], min_price.price(p["legs"])))
+            elif p["chance"] >= bar:                               # nothing under the bar is issued (platform rule)
                 k, t, _, clears = named(p["legs"])
                 extra.append(site_parlay(p, f"{k}{len(p['legs'])}", f"{t}: all {len(p['legs'])}", f"Every match whose {clears} the floor. " + one))
         elif p["name"] == "B" and p["book"] == "draftkings" and len(p["legs"]) >= 2:
@@ -990,6 +1058,9 @@ def write(out: dict, games: list[dict], cfg_bar: float = 0.05) -> dict:
             keep = likeliest_clearing(p["legs"], bar)              # nothing under the bar is issued (platform rule)
             if not keep:
                 held.append(f"{title}: not issued. Even its two likeliest legs come to under {bar:.0%}.")
+                continue
+            if mp is not None and not min_price.reaches(keep, mp):
+                held.append(min_price.short(title, mp, float(np.prod([l["p"] for l in keep])), min_price.price(keep)))
                 continue
             cut = (f" It covers the likeliest {len(keep)} of the {len(p['legs'])} matches with a leg: the least likely were dropped until the slip "
                    f"cleared {bar:.0%}." if len(keep) < len(p["legs"]) else "")

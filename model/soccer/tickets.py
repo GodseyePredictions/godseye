@@ -18,6 +18,7 @@ import numpy as np
 
 from common.odds_math import to_decimal
 from common.tickets import joint
+from soccer import min_price
 
 RESULT_FAMILY = {"ml", "double_chance"}
 
@@ -73,12 +74,15 @@ def allowed(combo, size: int, cfg) -> bool:
     return True
 
 
-def best_slip(pool: list[dict], size: int, cfg, must: list[dict] | None = None) -> dict | None:
-    """The `size`-leg slip with the highest simulated chance among combinations the rules allow."""
+def best_slip(pool: list[dict], size: int, cfg, must: list[dict] | None = None, fell: list | None = None) -> dict | None:
+    """The `size`-leg slip with the highest simulated chance among combinations the rules allow. With a same-game
+    minimum price on (`min_price.py`), among those that reach it; the likeliest one that falls short is put in `fell`."""
     s = cfg["slips"]
+    m = min_price.setting(cfg, same_game=True)
     pool = sorted(pool, key=lambda l: -l["p"])[:s["candidate_pool"]]
     need = size - len(must or [])
     best, best_p = None, -1.0
+    short, short_p = None, -1.0
     if need < 0 or len(pool) < need:
         return None
     for combo in combinations(pool, need):
@@ -86,8 +90,15 @@ def best_slip(pool: list[dict], size: int, cfg, must: list[dict] | None = None) 
         if not allowed(legs, size, cfg):
             continue
         p = joint(legs)
+        if m is not None and not min_price.reaches(legs, m):
+            if p > short_p:
+                short, short_p = legs, p
+            continue
         if p > best_p:
             best, best_p = legs, p
+    if m is not None and fell is not None and short is not None and (best is None or best_p < s["min_slip_chance"].get(size, 0.0)) \
+            and short_p >= s["min_slip_chance"].get(size, 0.0):
+        fell.append({"chance": short_p, "price_decimal": min_price.price(short)})
     if best is None or best_p < s["min_slip_chance"].get(size, 0.0):
         return None
     return {"legs": best, "chance": best_p, "size": size, "book": best[0]["book"], "price_decimal": product_decimal(best)}
@@ -114,6 +125,9 @@ def with_scorer(slip: dict | None, scorer: dict | None, floor: float, cfg) -> tu
         return None, "no slip to join"
     weakest = min(slip["legs"], key=lambda l: l["p"])
     swapped = [l for l in slip["legs"] if l is not weakest] + [scorer]
+    m = min_price.setting(cfg, same_game=True)
+    if m is not None and not min_price.reaches(swapped, m):
+        return None, f"with the scorer leg the slip would be under the {min_price.american(m)} minimum price: on its own slip"
     if allowed(swapped, slip["size"], cfg) and joint(swapped) > slip["chance"]:
         return {**slip, "legs": swapped, "chance": joint(swapped), "price_decimal": product_decimal(swapped)}, "scorer leg lifts the slip: joined"
     return None, "scorer leg does not lift the slip: on its own slip"
@@ -126,7 +140,7 @@ def multi_game(per_match: list[dict], games: int, legs_each: int, cfg) -> dict |
     parts = []
     for m in per_match:
         for book in sorted({l["book"] for l in m["pool"]}):
-            sub = best_slip([l for l in m["pool"] if l["book"] == book], legs_each, cfg | {"slips": cfg["slips"] | {"min_slip_chance": {}}})
+            sub = best_slip([l for l in m["pool"] if l["book"] == book], legs_each, cfg | {"slips": cfg["slips"] | {"min_slip_chance": {}, "min_price_same_game": None}})
             if sub:
                 parts.append({"match": m["label"], "match_id": m["match_id"], "confirmed": bool(m.get("lineups_confirmed")), "book": book, **sub})
     best = None
@@ -145,4 +159,20 @@ def multi_game(per_match: list[dict], games: int, legs_each: int, cfg) -> dict |
             legs = [l | {"match": p["match"], "lineup_confirmed": p["confirmed"]} for p in chosen for l in p["legs"]]
             best = {"legs": legs, "chance": chance, "size": len(legs), "book": book, "games": [p["match"] for p in chosen],
                     "price_decimal": product_decimal(legs)}
-    return best
+    mp = min_price.setting(cfg)
+    if mp is None or best is None or min_price.reaches(best["legs"], mp):
+        return best
+    fell, best = best, None                              # the minimum is on and the likeliest set falls short of it
+    for book in sorted({p["book"] for p in parts}):
+        seen = {}
+        for p in parts:
+            if p["book"] == book:
+                seen.setdefault(p["match_id"], []).append(p)
+        chosen = min_price.pick(list(seen.values()), games, mp)
+        if chosen:
+            chance = float(np.prod([p["chance"] for p in chosen]))
+            if best is None or chance > best["chance"]:
+                legs = [l | {"match": p["match"], "lineup_confirmed": p["confirmed"]} for p in chosen for l in p["legs"]]
+                best = {"legs": legs, "chance": chance, "size": len(legs), "book": book, "games": [p["match"] for p in chosen],
+                        "price_decimal": product_decimal(legs)}
+    return best or {"legs": [], "short": min_price.short(f"{games}-match slip", mp, fell["chance"], min_price.price(fell["legs"]))}
