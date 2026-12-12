@@ -380,6 +380,10 @@ def test_a_locked_slip_no_longer_holds_its_kind_for_the_day():
     assert [t["id"] for t in out] == ["2026-12-12-anyx2-w2", "2026-12-12-pax2", "2026-12-12-anyx2", "2026-12-12-scall"]
     assert out[0]["kind"] == "anyx2" and out[0]["window"] == 2 and "window" not in out[1]          # the kind is kept: the page and the grading read it
     assert out[2] == locked[0]                                                                     # a locked slip is untouched
+    assert out[0]["refill_of"] == "2026-12-12-anyx2" and "refill_of" not in out[1]
+    titled = slate.join_locked([{"kind": "anyx2", "id": "x", "title": "Anytime props 2-leg"}], locked, "2026-12-12")[0]
+    assert titled["title"] == "Anytime props 2-leg · games still to start"
+    assert slate.join_locked([dict(titled)], locked, "2026-12-12")[0]["title"] == titled["title"]  # said once
     third = slate.join_locked([{"kind": "anyx2", "id": "x"}], out[:1] + locked, "2026-12-12")      # a later window, with two already locked
     assert third[0]["id"] == "2026-12-12-anyx2-w3" and len({t["id"] for t in third}) == len(third)
 
@@ -439,6 +443,18 @@ def test_multi_game_grading_and_cashed_slips(db, league, tmp_path, monkeypatch):
     c = grade.cashed({"tickets": [t, lost, late, {"id": "x", "graded": False}]})
     assert [s["id"] for s in c["slips"]] == ["2026-10-23-multi2"]                                  # winners only, and never one made after puck drop
     assert "losing slips are not shown" in c["note"] and c["slips"][0]["game"] == "a + b"
+    # owner, 12 December 2026: a later window's slip of the same kind is its own entry in the ledger, graded and shown apart
+    from nhl import slate
+    monkeypatch.setattr(grade, "LEDGER", tmp_path / "l.json"); monkeypatch.setattr(grade, "REPORT", tmp_path / "r.json", raising=False)
+    first = {"id": "2026-10-23-multi2", "kind": "multi2", "title": "2-game slip", "chance": 0.4, "fair_price": 150, "games": ["a", "b"],
+             "game_ids": list(acts), "made_at": "t", "start_utc": "s", "legs": [dict(l) for l in legs]}
+    miss = [{**legs[0], "rung": 99}, dict(legs[1])]
+    both = slate.join_locked([{**first, "legs": miss}], [first], "2026-10-23")
+    assert [x["id"] for x in both] == ["2026-10-23-multi2-w2", "2026-10-23-multi2"]
+    by = {x["id"]: grade.grade_ticket(x, acts) for x in both}
+    assert by["2026-10-23-multi2"]["result"] == "won" and by["2026-10-23-multi2-w2"]["result"] == "lost"
+    c = grade.cashed({"tickets": list(by.values())})
+    assert [s["id"] for s in c["slips"]] == ["2026-10-23-multi2"]
     short = {**t, "id": "2026-10-23-short", "legs": [t["legs"][0], {**t["legs"][1], "result": "void", "actual": None}]}
     c = grade.cashed({"tickets": [t, short]})
     assert [s["id"] for s in c["slips"]] == ["2026-10-23-multi2"]                                  # a slip settled short of a void leg is left off

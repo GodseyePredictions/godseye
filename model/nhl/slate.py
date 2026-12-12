@@ -190,18 +190,26 @@ def _note_set(note: str):
     return None
 
 
+REFILL_TITLE = " · games still to start"
+
+
 def join_locked(new: list, locked: list, date_et) -> list:
     """The slips across games on the board: this run's, then every one already locked, as issued. A slip that locked at
     its first puck drop no longer holds its kind's place for the day (owner, 12 December 2026: "update the 1:30 NHL
     Parlay sections"): the games still open get their own slip of that kind, built by the same rules from their legs
-    alone. It keeps the kind and takes its own id, named by the start window it is the day's slip for (-w2, -w3)."""
-    held = {}
+    alone. It keeps the kind and takes its own id, named by the start window it is the day's slip for (-w2, -w3). It
+    carries `refill_of`, the locked slip it stands beside, and its title says it is for the games still to start."""
+    held, last = {}, {}
     for t in locked:
         held[t["kind"]] = held.get(t["kind"], 0) + 1
+        last[t["kind"]] = t["id"]
     for t in new:
         if held.get(t["kind"]):
             t["window"] = held[t["kind"]] + 1
             t["id"] = f"{date_et}-{t['kind']}-w{t['window']}"
+            t["refill_of"] = last[t["kind"]]                            # named as the cross-sport refills are (master session, 12 December)
+            if t.get("title") and not t["title"].endswith(REFILL_TITLE):
+                t["title"] += REFILL_TITLE
     return new + locked
 
 
