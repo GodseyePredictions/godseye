@@ -173,11 +173,15 @@ def keep_one_lotto(games):
     lottos = [g for g in games if g.get("lotto")]
     if len(lottos) < 2:
         return
-    best = max(lottos, key=lambda g: g["lotto"]["p"])
+    # a lotto in a game that has kicked off (kept as issued on a later run) is the day's one: it is never issued twice
+    locked = [g for g in lottos if g.get("started")]
+    best = locked[0] if locked else max(lottos, key=lambda g: g["lotto"]["p"])
     for g in lottos:
         if g is not best:
             g["lotto"] = None
-    best["lotto"]["note"] = "The day's one lotto: the highest-chance lotto slip across today's games. " + (best["lotto"].get("note") or "")
+    lead = "The day's one lotto: the highest-chance lotto slip across today's games. "
+    if not (best["lotto"].get("note") or "").startswith(lead):
+        best["lotto"]["note"] = lead + (best["lotto"].get("note") or "")
 
 
 def main(gids):

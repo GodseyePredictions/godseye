@@ -71,3 +71,16 @@ def test_an_algo_parlay_is_two_props_legs_a_game_plus_one_touchdown_and_takes_th
 def test_an_algo_parlay_that_cannot_be_built_or_is_under_the_bar_says_so():
     out, notes = C.algo_parlays([algo_game("A", 0.2, 0.1), algo_game("B", 0.2), algo_game("C", 0.2)], "early", sizes=(6, 8))
     assert out == [] and "under the 5% bar" in notes[0] and "not built" in notes[1]
+
+
+def test_the_days_lotto_stays_in_a_game_that_has_kicked_off_and_is_not_issued_twice():
+    # a later run the same day keeps started games as issued: their lotto is the day's one, whatever a later game's chance
+    started = {"game": "A @ B", "started": True, "lotto": {"p": 0.02, "note": "The day's one lotto: the highest-chance lotto slip across today's games. "}}
+    later = {"game": "C @ D", "lotto": {"p": 0.04, "note": ""}}
+    C.keep_one_lotto([started, later])
+    assert started["lotto"]["p"] == 0.02 and later["lotto"] is None
+    assert started["lotto"]["note"].count("The day's one lotto") == 1
+    # with no started game the highest chance stays, as before
+    a, b = {"game": "A @ B", "lotto": {"p": 0.02}}, {"game": "C @ D", "lotto": {"p": 0.04}}
+    C.keep_one_lotto([a, b])
+    assert a["lotto"] is None and b["lotto"]["p"] == 0.04
