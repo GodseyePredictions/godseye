@@ -115,13 +115,16 @@ const held = new Map(atd.held.map((h) => [h[0], h[2]]));
 const heldTeams = new Set(atd.held.filter((h) => /backup-QB/.test(h[2])).map((h) => h[1]));
 type P = { name: string; team: string; pos: string; game: string; p: number; raw: number; leg: RatedLeg; tag: string; /** on the owner's read: the bar the algorithm has on him */ asked: string };
 const tdLeg = (name: string) => cat.legs.find((l) => l.player === name && l.market === "atd") as RatedLeg | undefined;
+// the owner's own read (model/nfl/data/ticket_overrides.txt) lifts the single-only hold here as it does in the weekly build's own
+// boards: the console data's player list is written without it (13 December 2026, Brock Bowers)
+const LIFTED = new Set(existsSync(root + "model/nfl/data/ticket_overrides.txt") ? readFileSync(root + "model/nfl/data/ticket_overrides.txt", "utf8").split("\n").map((s) => s.trim().toLowerCase()).filter((s) => s && !s.startsWith("#")) : []);
 const considered = (D.players as { name: string; team: string; pos: string; game: string; p: number; singles: boolean }[]).filter((x) => atd.games.includes(x.game))
   .map((x) => ({ ...x, raw: x.p, p: tdLeg(x.name)?.prob ?? x.p })).filter((x) => x.p >= NFL_ATD.minChance);
 const left: { name: string; team: string; why: string }[] = [];
 const pool: P[] = [];
 for (const x of considered) {
   const leg = tdLeg(x.name), tag = tdTagOf(x.name), m = match.get(x.name);
-  const why = x.singles ? "singles only this week" : held.has(x.name) ? `held out of parlays: ${held.get(x.name)}` : heldTeams.has(x.team) ? "team held out of touchdown parlays (backup-QB offence)"
+  const why = x.singles && !LIFTED.has(x.name.toLowerCase()) ? "singles only this week" : held.has(x.name) ? `held out of parlays: ${held.get(x.name)}` : heldTeams.has(x.team) ? "team held out of touchdown parlays (backup-QB offence)"
     : !prices.has(x.name.toLowerCase()) ? "no book lists his anytime TD" : !leg ? "not in the algorithm's catalogue"
     : blocked(x.name, x.pos);
   // the owner's own read lifts the algorithm's bar on a named scorer, never a missing listing
