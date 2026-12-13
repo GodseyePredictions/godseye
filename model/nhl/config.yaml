@@ -103,7 +103,7 @@ gates:
   issue_early: false              # with preview (or `slate --early`): the early card is logged and graded, and re-issued game by game as gates pass
   early_fallback: true            # a gated run re-issues a game that has not passed its goalie and lines gates as an early slip on the latest personnel
   require_book_rung: true         # owner, 25 November: every leg carries a price a book lists for that exact rung; no listed rung, no leg
-  only_games: {}                  # owner, 12 December 2026: "run NhL first 2 games of the morning"; a date listed here ({"2026-12-12": ["NJD@BOS"]}) runs only these games, the rest wait for their own run. 12 December was taken off that evening: "LEts run remaining NHL games"
+  only_games: {"2026-12-13": ["BOS@CAR"]}                  # owner, 12 December 2026: "run NhL first 2 games of the morning"; a date listed here ({"2026-12-12": ["NJD@BOS"]}) runs only these games, the rest wait for their own run. 12 December was taken off that evening: "LEts run remaining NHL games"
 
 sim:
   n_sims: 20000
