@@ -309,6 +309,16 @@ Owner, 13 December, with the 1:00 pm ET games in progress: "Run the afternoon ga
 - **Cross-game parlays and touchdown slips are built from the games still to start**, with the day's flags. The window asked for takes the early window's place (`NFL_EARLY`, `NFL_EARLY_LABEL`). The parlays that locked at the first kick-off leave the page; they stay in the private ledger and are graded as issued.
 - **The day's one lotto stays where it locked** (`keep_one_lotto` in `scripts/nfl-combos.py`, test in `model/nfl/tests/test_weather_combos.py`): once it is in a started game, a later game gets none.
 
+### The owner's read that a player is back (owner, 13 December 2026)
+
+Owner, 13 December, before LAC @ LV: "re run ATDS for remaining games", "also Brock Bowers is back". The weekly build played him as a single only: Questionable, and back from an absence with no game behind him.
+
+- **The owner's read lifts the single-only hold, through `model/nfl/data/ticket_overrides.txt`** (`apply_overrides` in `model/nfl/attd/early.py`): his name goes in the file, the weekly build's card and site steps are run again on the model as graded, and the day's slate is rebuilt for the games still to start.
+- **This is not the include read.** Nothing puts him on a slip by name. His chance stays the algorithm's, he still needs a listed rung and a touchdown mark that clears, and a slip that carries him is a standing-rule slip.
+- **Say why the hold was there** when reporting it: his chance is rated on his usual role, which a first game back may not carry.
+- **The cross-game touchdown builder reads the file too** (`scripts/nfl-atd-slips.ts`). The console data's player list is written without the override, so he was cleared on his game's tab and held on the cross-game slips. The weekly build is to apply the override to that list as well (NFL session, at its next build).
+- **It is for that week.** The file is cleared at the next Tuesday build unless the owner says otherwise (master session's reading).
+
 ### The betting line in the NFL models (owner, 10 December 2026)
 
 Found on 10 December, when the owner asked what the algorithm reads: the touchdown model takes the book's line as inputs (`implied_filled`, `spread`, `total_line`, `abs_spread`, `dog_by_7` in `model/nfl/attd/model.py`, set in `features.py`), the props model and other NFL files read it too, and the "Favourites" touchdown style picks from teams the line implies will score 25.5 or more (`model/nfl/attd/atd_versions.py`). That is against "Odds never make a pick" as written. The inputs were in the model before that rule and were not taken out after it.
