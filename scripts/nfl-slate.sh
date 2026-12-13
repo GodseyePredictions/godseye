@@ -60,7 +60,8 @@ EMPTY='{"made_at":"","label":"","games":[],"listings":{"source":"","pulled_at":"
 [ -n "${NFL_EARLY:-}" ] || echo "$EMPTY" > model/output/nfl_atd_slips_early.json
 if [ -n "${NFL_EARLY:-}" ]; then
   python3 scripts/nfl-atd-versions.py --holds-only $NFL_EARLY > /dev/null
-  NFL_ATD_OUT=model/output/nfl_atd_slips_early.json NFL_ATD_LABEL="${NFL_EARLY_LABEL:-Early window}" node scripts/nfl-atd-slips.ts
+  # the early window's touchdown slips may be asked for at their own sizes (NFL_EARLY_ATD_SIZES; owner, 13 December 2026)
+  NFL_ATD_SIZES="${NFL_EARLY_ATD_SIZES:-${NFL_ATD_SIZES:-}}" NFL_ATD_OUT=model/output/nfl_atd_slips_early.json NFL_ATD_LABEL="${NFL_EARLY_LABEL:-Early window}" node scripts/nfl-atd-slips.ts
   python3 scripts/nfl-atd-versions.py --holds-only "$@" > /dev/null
 fi
 # the rest of the week: touchdown read and doubles, and carry-over slips that start with today's games
