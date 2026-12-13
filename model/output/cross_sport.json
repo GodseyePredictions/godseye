@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-13T20:10:49+00:00",
+ "made_at": "2026-12-13T20:47:17+00:00",
  "slips": [
   {
    "id": "2026-12-13-cross-sgp-nfl-nhl",
@@ -101,6 +101,148 @@
    ],
    "made_at": "2026-12-13T17:33:05+00:00",
    "locked": true
+  },
+  {
+   "id": "2026-12-13-cross-sgp-nhl-nba-nfl",
+   "kind": "sgp",
+   "title": "Cross-sport multi-SGP \u00b7 NHL + NBA + NFL",
+   "date": "2026-12-13",
+   "sports": [
+    "NHL",
+    "NBA",
+    "NFL"
+   ],
+   "chance": 0.22413,
+   "miss": 0.77587,
+   "book_price": null,
+   "start_utc": "2026-12-13T21:25:00+00:00",
+   "how_chosen": "each sport's highest-chance core slip (its best 4-leg), joined; chosen by the algorithms' chance alone",
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "CBJ @ NYR",
+     "game_id": "2026020528",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "core",
+     "id": "2026-12-13-CBJ-NYR-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.6674,
+     "price": -191,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Adam Fantilli 1+ shots on goal",
+       "p": 0.9148,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mika Zibanejad 1+ shots on goal",
+       "p": 0.9008,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Alexis Lafreni\u00e8re 1+ shots on goal",
+       "p": 0.8994,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Charlie Coyle 1+ shots on goal",
+       "p": 0.8923,
+       "price": -750.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "DET @ IND",
+     "game_id": "401910100",
+     "start_utc": "2026-12-13T22:00:00+00:00",
+     "kind": "core",
+     "id": "9a8da59f4132",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.59494,
+     "price": -224,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Ausar Thompson 3+ Assists",
+       "p": 0.9037,
+       "price": -1860.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8896,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kevin Huerter 6+ Points",
+       "p": 0.8625,
+       "price": -547.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivica Zubac 6+ Points",
+       "p": 0.8568,
+       "price": -1320.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NFL",
+     "game": "LA @ SF",
+     "game_id": "2026_14_LA_SF",
+     "start_utc": "2026-12-13T21:25:00+00:00",
+     "kind": "core",
+     "id": "2026_14_LA_SF-sgp4",
+     "title": "4-leg SGP",
+     "chance": 0.56448,
+     "price": null,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "George Kittle 2+ receptions",
+       "p": 0.8925,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Christian McCaffrey 30+ rush yds",
+       "p": 0.8446,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "George Kittle 20+ rec yds",
+       "p": 0.8409,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Christian McCaffrey 3+ receptions",
+       "p": 0.836,
+       "price": null,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-band-100-160",
@@ -1150,6 +1292,386 @@
    "locked": true
   },
   {
+   "id": "2026-12-13-nba-band-100-160",
+   "kind": "nba-band-100-160",
+   "title": "NBA parlay \u00b7 +100 to +160",
+   "date": "2026-12-13",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.41474,
+   "miss": 0.58526,
+   "book_price": 143,
+   "start_utc": "2026-12-13T22:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +100 to +160",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "DET @ IND",
+     "game_id": "401910100",
+     "start_utc": "2026-12-13T22:00:00+00:00",
+     "kind": "slip",
+     "id": "9a8da59f4132",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.59494,
+     "price": -224,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Ausar Thompson 3+ Assists",
+       "p": 0.9037,
+       "price": -1860.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8896,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kevin Huerter 6+ Points",
+       "p": 0.8625,
+       "price": -547.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivica Zubac 6+ Points",
+       "p": 0.8568,
+       "price": -1320.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "HOU @ CHI",
+     "game_id": "401910101",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "slip",
+     "id": "4ed690a035a0",
+     "title": "Moneyline",
+     "chance": 0.8616,
+     "price": -421,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "HOU moneyline",
+       "p": 0.8616,
+       "price": -421.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "LAC @ SA",
+     "game_id": "401910102",
+     "start_utc": "2026-12-14T00:00:00+00:00",
+     "kind": "slip",
+     "id": "f3617e21e03c",
+     "title": "Moneyline",
+     "chance": 0.8091,
+     "price": -279,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "SA moneyline",
+       "p": 0.8091,
+       "price": -279.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-13T20:47:17+00:00"
+  },
+  {
+   "id": "2026-12-13-nba-band-180-250",
+   "kind": "nba-band-180-250",
+   "title": "NBA parlay \u00b7 +180 to +250",
+   "date": "2026-12-13",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.3202,
+   "miss": 0.6798,
+   "book_price": 190,
+   "start_utc": "2026-12-13T22:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +180 to +250",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "DET @ IND",
+     "game_id": "401910100",
+     "start_utc": "2026-12-13T22:00:00+00:00",
+     "kind": "slip",
+     "id": "e3a8a96277b9",
+     "title": "6-leg props SGP",
+     "chance": 0.45932,
+     "price": -138,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Ausar Thompson 3+ Assists",
+       "p": 0.9037,
+       "price": -1860.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Collins 3+ Rebounds",
+       "p": 0.8952,
+       "price": -1900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8896,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ausar Thompson 8+ Points",
+       "p": 0.8826,
+       "price": -416.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivica Zubac 6+ Points",
+       "p": 0.8568,
+       "price": -1320.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kelly Oubre Jr. 6+ Points",
+       "p": 0.8297,
+       "price": -1260.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "HOU @ CHI",
+     "game_id": "401910101",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "slip",
+     "id": "4ed690a035a0",
+     "title": "Moneyline",
+     "chance": 0.8616,
+     "price": -421,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "HOU moneyline",
+       "p": 0.8616,
+       "price": -421.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "LAC @ SA",
+     "game_id": "401910102",
+     "start_utc": "2026-12-14T00:00:00+00:00",
+     "kind": "slip",
+     "id": "f3617e21e03c",
+     "title": "Moneyline",
+     "chance": 0.8091,
+     "price": -279,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "SA moneyline",
+       "p": 0.8091,
+       "price": -279.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-13T20:47:17+00:00"
+  },
+  {
+   "id": "2026-12-13-nba-band-300-500",
+   "kind": "nba-band-300-500",
+   "title": "NBA parlay \u00b7 +300 to +500",
+   "date": "2026-12-13",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.15017,
+   "miss": 0.84983,
+   "book_price": 341,
+   "start_utc": "2026-12-13T22:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +300 to +500",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "DET @ IND",
+     "game_id": "401910100",
+     "start_utc": "2026-12-13T22:00:00+00:00",
+     "kind": "slip",
+     "id": "39bf267ffffc",
+     "title": "Star 6-leg SGP",
+     "chance": 0.4013,
+     "price": -105,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Pascal Siakam 15+ Points",
+       "p": 0.8112,
+       "price": -588.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Isaiah Joe 10+ Points",
+       "p": 0.8043,
+       "price": -990.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ausar Thompson 3+ Assists",
+       "p": 0.9037,
+       "price": -1860.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8896,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ausar Thompson 8+ Points",
+       "p": 0.8826,
+       "price": -416.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivica Zubac 6+ Points",
+       "p": 0.8568,
+       "price": -1320.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "HOU @ CHI",
+     "game_id": "401910101",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "slip",
+     "id": "4ed690a035a0",
+     "title": "Moneyline",
+     "chance": 0.8616,
+     "price": -421,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "HOU moneyline",
+       "p": 0.8616,
+       "price": -421.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "LAC @ SA",
+     "game_id": "401910102",
+     "start_utc": "2026-12-14T00:00:00+00:00",
+     "kind": "slip",
+     "id": "f3617e21e03c",
+     "title": "Moneyline",
+     "chance": 0.8091,
+     "price": -279,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "SA moneyline",
+       "p": 0.8091,
+       "price": -279.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "NO @ SAC",
+     "game_id": "401910103",
+     "start_utc": "2026-12-14T02:00:00+00:00",
+     "kind": "slip",
+     "id": "a5ed73098102",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.5368,
+     "price": -291,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Darius Acuff Jr. 1+ Threes Made",
+       "p": 0.9026,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jeremiah Fears 8+ Points",
+       "p": 0.8651,
+       "price": -1200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Domantas Sabonis 8+ Points",
+       "p": 0.8444,
+       "price": -1060.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 15+ Points",
+       "p": 0.815,
+       "price": -1140.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-13T20:47:17+00:00"
+  },
+  {
    "id": "2026-12-13-nhl-band-300-500-r2",
    "kind": "nhl-band-300-500",
    "title": "NHL parlay \u00b7 +300 to +500 \u00b7 games still to start",
@@ -1260,7 +1782,7 @@
     }
    ],
    "refill_of": "2026-12-13-nhl-band-300-500",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-band-600-1000-r2",
@@ -1349,7 +1871,7 @@
     }
    ],
    "refill_of": "2026-12-13-nhl-band-600-1000",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-band-1200+-r2",
@@ -1438,7 +1960,853 @@
     }
    ],
    "refill_of": "2026-12-13-nhl-band-1200+",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
+  },
+  {
+   "id": "2026-12-13-nba-tier-all-150",
+   "kind": "nba-tier-all-150",
+   "title": "NBA Algo Pick \u00b7 All games \u00b7 +150",
+   "date": "2026-12-13",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.33758,
+   "miss": 0.66242,
+   "book_price": 159,
+   "start_utc": "2026-12-13T22:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +150 to +249",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "DET @ IND",
+     "game_id": "401910100",
+     "start_utc": "2026-12-13T22:00:00+00:00",
+     "kind": "slip",
+     "id": "1a27f2485f09",
+     "title": "Second 4-leg props SGP",
+     "chance": 0.48425,
+     "price": -184,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Duncan Robinson 8+ Points",
+       "p": 0.8491,
+       "price": -830.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Daniss Jenkins 3+ Assists",
+       "p": 0.838,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kelly Oubre Jr. 6+ Points",
+       "p": 0.8297,
+       "price": -1260.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Andrew Nembhard 8+ Points",
+       "p": 0.8223,
+       "price": -710.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "HOU @ CHI",
+     "game_id": "401910101",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "line",
+     "title": "HOU moneyline",
+     "chance": 0.8616,
+     "price": -421.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "HOU moneyline",
+       "p": 0.8616,
+       "price": -421.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "LAC @ SA",
+     "game_id": "401910102",
+     "start_utc": "2026-12-14T00:00:00+00:00",
+     "kind": "line",
+     "title": "SA moneyline",
+     "chance": 0.8091,
+     "price": -279.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "SA moneyline",
+       "p": 0.8091,
+       "price": -279.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 150,
+   "sport": "NBA",
+   "made_at": "2026-12-13T20:47:17+00:00"
+  },
+  {
+   "id": "2026-12-13-nba-tier-all-250",
+   "kind": "nba-tier-all-250",
+   "title": "NBA Algo Pick \u00b7 All games \u00b7 +250",
+   "date": "2026-12-13",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.22004,
+   "miss": 0.77996,
+   "book_price": 290,
+   "start_utc": "2026-12-13T22:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +250 to +349",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "DET @ IND",
+     "game_id": "401910100",
+     "start_utc": "2026-12-13T22:00:00+00:00",
+     "kind": "slip",
+     "id": "16a942c8cac0",
+     "title": "8-leg props SGP",
+     "chance": 0.31564,
+     "price": 132,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Ausar Thompson 3+ Assists",
+       "p": 0.9037,
+       "price": -1860.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Collins 3+ Rebounds",
+       "p": 0.8952,
+       "price": -1900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8896,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ausar Thompson 8+ Points",
+       "p": 0.8826,
+       "price": -416.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kevin Huerter 6+ Points",
+       "p": 0.8625,
+       "price": -547.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivica Zubac 6+ Points",
+       "p": 0.8568,
+       "price": -1320.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kelly Oubre Jr. 6+ Points",
+       "p": 0.8297,
+       "price": -1260.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Andrew Nembhard 8+ Points",
+       "p": 0.8223,
+       "price": -710.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "HOU @ CHI",
+     "game_id": "401910101",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "line",
+     "title": "HOU moneyline",
+     "chance": 0.8616,
+     "price": -421.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "HOU moneyline",
+       "p": 0.8616,
+       "price": -421.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "LAC @ SA",
+     "game_id": "401910102",
+     "start_utc": "2026-12-14T00:00:00+00:00",
+     "kind": "line",
+     "title": "SA moneyline",
+     "chance": 0.8091,
+     "price": -279.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "SA moneyline",
+       "p": 0.8091,
+       "price": -279.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 250,
+   "sport": "NBA",
+   "made_at": "2026-12-13T20:47:17+00:00"
+  },
+  {
+   "id": "2026-12-13-nba-tier-all-350",
+   "kind": "nba-tier-all-350",
+   "title": "NBA Algo Pick \u00b7 All games \u00b7 +350",
+   "date": "2026-12-13",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.14783,
+   "miss": 0.85217,
+   "book_price": 359,
+   "start_utc": "2026-12-13T22:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +350 to +449",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "DET @ IND",
+     "game_id": "401910100",
+     "start_utc": "2026-12-13T22:00:00+00:00",
+     "kind": "slip",
+     "id": "16a942c8cac0",
+     "title": "8-leg props SGP",
+     "chance": 0.31564,
+     "price": 132,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Ausar Thompson 3+ Assists",
+       "p": 0.9037,
+       "price": -1860.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Collins 3+ Rebounds",
+       "p": 0.8952,
+       "price": -1900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8896,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ausar Thompson 8+ Points",
+       "p": 0.8826,
+       "price": -416.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kevin Huerter 6+ Points",
+       "p": 0.8625,
+       "price": -547.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivica Zubac 6+ Points",
+       "p": 0.8568,
+       "price": -1320.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kelly Oubre Jr. 6+ Points",
+       "p": 0.8297,
+       "price": -1260.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Andrew Nembhard 8+ Points",
+       "p": 0.8223,
+       "price": -710.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "HOU @ CHI",
+     "game_id": "401910101",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "slip",
+     "id": "abe2ad63313d",
+     "title": "Lock \u00b7 4-leg props SGP",
+     "chance": 0.57887,
+     "price": -219,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Fred VanVleet 3+ Assists",
+       "p": 0.8946,
+       "price": -990.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kevin Durant 12+ Points",
+       "p": 0.8845,
+       "price": -1340.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jabari Smith Jr. 8+ Points",
+       "p": 0.8659,
+       "price": -840.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Alperen Sengun 4+ Assists",
+       "p": 0.857,
+       "price": -1000.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "LAC @ SA",
+     "game_id": "401910102",
+     "start_utc": "2026-12-14T00:00:00+00:00",
+     "kind": "line",
+     "title": "SA moneyline",
+     "chance": 0.8091,
+     "price": -279.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "SA moneyline",
+       "p": 0.8091,
+       "price": -279.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 350,
+   "sport": "NBA",
+   "made_at": "2026-12-13T20:47:17+00:00"
+  },
+  {
+   "id": "2026-12-13-nba-tier-all-450",
+   "kind": "nba-tier-all-450",
+   "title": "NBA Algo Pick \u00b7 All games \u00b7 +450",
+   "date": "2026-12-13",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.10035,
+   "miss": 0.89965,
+   "book_price": 494,
+   "start_utc": "2026-12-13T22:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +450 to +599",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "DET @ IND",
+     "game_id": "401910100",
+     "start_utc": "2026-12-13T22:00:00+00:00",
+     "kind": "slip",
+     "id": "16a942c8cac0",
+     "title": "8-leg props SGP",
+     "chance": 0.31564,
+     "price": 132,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Ausar Thompson 3+ Assists",
+       "p": 0.9037,
+       "price": -1860.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Collins 3+ Rebounds",
+       "p": 0.8952,
+       "price": -1900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8896,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ausar Thompson 8+ Points",
+       "p": 0.8826,
+       "price": -416.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kevin Huerter 6+ Points",
+       "p": 0.8625,
+       "price": -547.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivica Zubac 6+ Points",
+       "p": 0.8568,
+       "price": -1320.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kelly Oubre Jr. 6+ Points",
+       "p": 0.8297,
+       "price": -1260.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Andrew Nembhard 8+ Points",
+       "p": 0.8223,
+       "price": -710.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "HOU @ CHI",
+     "game_id": "401910101",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "line",
+     "title": "HOU moneyline",
+     "chance": 0.8616,
+     "price": -421.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "HOU moneyline",
+       "p": 0.8616,
+       "price": -421.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "LAC @ SA",
+     "game_id": "401910102",
+     "start_utc": "2026-12-14T00:00:00+00:00",
+     "kind": "line",
+     "title": "SA moneyline",
+     "chance": 0.8091,
+     "price": -279.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "SA moneyline",
+       "p": 0.8091,
+       "price": -279.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "NO @ SAC",
+     "game_id": "401910103",
+     "start_utc": "2026-12-14T02:00:00+00:00",
+     "kind": "slip",
+     "id": "d6ab5d977255",
+     "title": "6-leg props SGP",
+     "chance": 0.45607,
+     "price": -191,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Darius Acuff Jr. 1+ Threes Made",
+       "p": 0.9026,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 3+ Rebounds",
+       "p": 0.8914,
+       "price": -1760.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "De'Andre Hunter 8+ Points",
+       "p": 0.8835,
+       "price": -1180.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jeremiah Fears 8+ Points",
+       "p": 0.8651,
+       "price": -1200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Darius Acuff Jr. 15+ Points",
+       "p": 0.8618,
+       "price": -1200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 15+ Points",
+       "p": 0.815,
+       "price": -1140.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 450,
+   "sport": "NBA",
+   "made_at": "2026-12-13T20:47:17+00:00"
+  },
+  {
+   "id": "2026-12-13-nba-tier-early-150",
+   "kind": "nba-tier-early-150",
+   "title": "NBA Algo Pick \u00b7 Early games \u00b7 +150",
+   "date": "2026-12-13",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.27196,
+   "miss": 0.72804,
+   "book_price": 187,
+   "start_utc": "2026-12-13T22:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +150 to +249; it carries a game from the first hour",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "DET @ IND",
+     "game_id": "401910100",
+     "start_utc": "2026-12-13T22:00:00+00:00",
+     "kind": "slip",
+     "id": "16a942c8cac0",
+     "title": "8-leg props SGP",
+     "chance": 0.31564,
+     "price": 132,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Ausar Thompson 3+ Assists",
+       "p": 0.9037,
+       "price": -1860.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Collins 3+ Rebounds",
+       "p": 0.8952,
+       "price": -1900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Aaron Nesmith 6+ Points",
+       "p": 0.8896,
+       "price": -1280.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ausar Thompson 8+ Points",
+       "p": 0.8826,
+       "price": -416.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kevin Huerter 6+ Points",
+       "p": 0.8625,
+       "price": -547.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivica Zubac 6+ Points",
+       "p": 0.8568,
+       "price": -1320.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kelly Oubre Jr. 6+ Points",
+       "p": 0.8297,
+       "price": -1260.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Andrew Nembhard 8+ Points",
+       "p": 0.8223,
+       "price": -710.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "HOU @ CHI",
+     "game_id": "401910101",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "line",
+     "title": "HOU moneyline",
+     "chance": 0.8616,
+     "price": -421.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "HOU moneyline",
+       "p": 0.8616,
+       "price": -421.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "early",
+   "tier": 150,
+   "sport": "NBA",
+   "made_at": "2026-12-13T20:47:17+00:00"
+  },
+  {
+   "id": "2026-12-13-nba-tier-late-150",
+   "kind": "nba-tier-late-150",
+   "title": "NBA Algo Pick \u00b7 Later games \u00b7 +150",
+   "date": "2026-12-13",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.31794,
+   "miss": 0.68206,
+   "book_price": 156,
+   "start_utc": "2026-12-13T23:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NBA algorithm slips and game lines, one per game, priced +150 to +249",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "HOU @ CHI",
+     "game_id": "401910101",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "line",
+     "title": "HOU moneyline",
+     "chance": 0.8616,
+     "price": -421.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "HOU moneyline",
+       "p": 0.8616,
+       "price": -421.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "LAC @ SA",
+     "game_id": "401910102",
+     "start_utc": "2026-12-14T00:00:00+00:00",
+     "kind": "line",
+     "title": "SA moneyline",
+     "chance": 0.8091,
+     "price": -279.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "SA moneyline",
+       "p": 0.8091,
+       "price": -279.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "NO @ SAC",
+     "game_id": "401910103",
+     "start_utc": "2026-12-14T02:00:00+00:00",
+     "kind": "slip",
+     "id": "d6ab5d977255",
+     "title": "6-leg props SGP",
+     "chance": 0.45607,
+     "price": -191,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Darius Acuff Jr. 1+ Threes Made",
+       "p": 0.9026,
+       "price": -2400.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 3+ Rebounds",
+       "p": 0.8914,
+       "price": -1760.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "De'Andre Hunter 8+ Points",
+       "p": 0.8835,
+       "price": -1180.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jeremiah Fears 8+ Points",
+       "p": 0.8651,
+       "price": -1200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Darius Acuff Jr. 15+ Points",
+       "p": 0.8618,
+       "price": -1200.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Zion Williamson 15+ Points",
+       "p": 0.815,
+       "price": -1140.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "late",
+   "tier": 150,
+   "sport": "NBA",
+   "made_at": "2026-12-13T20:47:17+00:00"
+  },
+  {
+   "id": "2026-12-13-nba-lines-2",
+   "kind": "nba-lines-2",
+   "title": "NBA moneyline & spread parlay \u00b7 2-leg",
+   "date": "2026-12-13",
+   "sports": [
+    "NBA"
+   ],
+   "chance": 0.69712,
+   "miss": 0.30288,
+   "book_price": -147,
+   "start_utc": "2026-12-13T23:00:00+00:00",
+   "how_chosen": "the 2 most likely NBA moneylines and spreads that clear the NBA bar, one per game; chosen by the algorithm's chance alone",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NBA",
+     "game": "HOU @ CHI",
+     "game_id": "401910101",
+     "start_utc": "2026-12-13T23:00:00+00:00",
+     "kind": "line",
+     "title": "HOU moneyline",
+     "chance": 0.8616,
+     "price": -421.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "HOU moneyline",
+       "p": 0.8616,
+       "price": -421.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NBA",
+     "game": "LAC @ SA",
+     "game_id": "401910102",
+     "start_utc": "2026-12-14T00:00:00+00:00",
+     "kind": "line",
+     "title": "SA moneyline",
+     "chance": 0.8091,
+     "price": -279.0,
+     "books": [
+      "DraftKings"
+     ],
+     "legs": [
+      {
+       "label": "SA moneyline",
+       "p": 0.8091,
+       "price": -279.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "sport": "NBA",
+   "legs_n": 2,
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-tier-all-250",
@@ -1541,7 +2909,7 @@
    "scope": "all",
    "tier": 250,
    "sport": "NHL",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-tier-all-450-r2",
@@ -1633,7 +3001,7 @@
    "tier": 450,
    "sport": "NHL",
    "refill_of": "2026-12-13-nhl-tier-all-450",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-tier-all-600-r2",
@@ -1725,7 +3093,7 @@
    "tier": 600,
    "sport": "NHL",
    "refill_of": "2026-12-13-nhl-tier-all-600",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-tier-all-1000-r2",
@@ -1817,7 +3185,7 @@
    "tier": 1000,
    "sport": "NHL",
    "refill_of": "2026-12-13-nhl-tier-all-1000",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-tier-late-250",
@@ -1920,7 +3288,7 @@
    "scope": "late",
    "tier": 250,
    "sport": "NHL",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-tier-late-450",
@@ -2011,7 +3379,7 @@
    "scope": "late",
    "tier": 450,
    "sport": "NHL",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-tier-late-600",
@@ -2102,7 +3470,7 @@
    "scope": "late",
    "tier": 600,
    "sport": "NHL",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
   },
   {
    "id": "2026-12-13-nhl-tier-late-1000",
@@ -2193,14 +3561,11 @@
    "scope": "late",
    "tier": 1000,
    "sport": "NHL",
-   "made_at": "2026-12-13T20:10:49+00:00"
+   "made_at": "2026-12-13T20:47:17+00:00"
   }
  ],
  "notes": [
-  "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and no sport has one that has not started.",
-  "No NBA parlay at +100 to +160: no set of tonight's NBA slips and lines from different games lands there.",
-  "No NBA parlay at +180 to +250: no set of tonight's NBA slips and lines from different games lands there.",
-  "No NBA parlay at +300 to +500: no set of tonight's NBA slips and lines from different games lands there.",
+  "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and only NBA has one that has not started.",
   "No NBA parlay at +600 to +1000: no set of tonight's NBA slips and lines from different games lands there.",
   "No NBA parlay at +1200 and longer: no set of tonight's NBA slips and lines from different games lands there.",
   "No new NHL parlay at +100 to +160: no set of tonight's NHL slips and lines from different games lands there.",
@@ -2224,13 +3589,106 @@
     "+600 to +999",
     "+1000 and longer"
    ],
-   "first": null,
-   "early_until": null,
-   "windows": [],
-   "games": [],
-   "scopes": [],
+   "first": "2026-12-13T22:00:00+00:00",
+   "early_until": "2026-12-13T23:00:00+00:00",
+   "windows": [
+    {
+     "key": "w1",
+     "from_utc": "2026-12-13T22:00:00+00:00",
+     "to_utc": "2026-12-13T23:00:00+00:00",
+     "game_ids": [
+      "401910100"
+     ]
+    },
+    {
+     "key": "w2",
+     "from_utc": "2026-12-13T23:00:00+00:00",
+     "to_utc": "2026-12-14T00:30:00+00:00",
+     "game_ids": [
+      "401910101",
+      "401910102"
+     ]
+    },
+    {
+     "key": "w3",
+     "from_utc": "2026-12-14T00:30:00+00:00",
+     "to_utc": null,
+     "game_ids": [
+      "401910103"
+     ]
+    }
+   ],
+   "games": [
+    {
+     "id": "401910100",
+     "label": "DET @ IND",
+     "start_utc": "2026-12-13T22:00:00+00:00"
+    },
+    {
+     "id": "401910101",
+     "label": "HOU @ CHI",
+     "start_utc": "2026-12-13T23:00:00+00:00"
+    },
+    {
+     "id": "401910102",
+     "label": "LAC @ SA",
+     "start_utc": "2026-12-14T00:00:00+00:00"
+    },
+    {
+     "id": "401910103",
+     "label": "NO @ SAC",
+     "start_utc": "2026-12-14T02:00:00+00:00"
+    }
+   ],
+   "scopes": [
+    {
+     "key": "all",
+     "title": "All games",
+     "games": [
+      "DET @ IND",
+      "HOU @ CHI",
+      "LAC @ SA",
+      "NO @ SAC"
+     ],
+     "notes": [
+      "No +600 to +999 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +1000 and longer pick: no set of tonight's NBA slips and lines from different games lands there."
+     ]
+    },
+    {
+     "key": "early",
+     "title": "Early games",
+     "games": [
+      "DET @ IND",
+      "HOU @ CHI"
+     ],
+     "notes": [
+      "No +250 to +349 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +350 to +449 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +450 to +599 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +600 to +999 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +1000 and longer pick: no set of tonight's NBA slips and lines from different games lands there."
+     ]
+    },
+    {
+     "key": "late",
+     "title": "Later games",
+     "games": [
+      "HOU @ CHI",
+      "LAC @ SA",
+      "NO @ SAC"
+     ],
+     "notes": [
+      "No +250 to +349 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +350 to +449 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +450 to +599 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +600 to +999 pick: no set of tonight's NBA slips and lines from different games lands there.",
+      "No +1000 and longer pick: no set of tonight's NBA slips and lines from different games lands there."
+     ]
+    }
+   ],
    "lines_notes": [
-    "No NBA moneyline & spread parlay: it needs a line that clears the NBA bar (75%) in two games, and none does."
+    "2 NBA lines clear the bar tonight, so 1 moneyline & spread parlay is issued, not 3."
    ]
   },
   "NHL": {
@@ -2336,11 +3794,11 @@
   }
  },
  "cross_lines_notes": [
-  "No NBA + NHL moneyline & spread parlay: it needs a line that clears the bar in each sport, and no NBA or NHL line does tonight."
+  "No NBA + NHL moneyline & spread parlay: it needs a line that clears the bar in each sport, and no NHL line does tonight."
  ],
  "ladder": {
   "date": "2026-12-13",
-  "made_at": "2026-12-13T20:10:49+00:00",
+  "made_at": "2026-12-13T20:47:17+00:00",
   "plan": {
    "start": 100,
    "goal": 50000,
@@ -2574,7 +4032,7 @@
       "early": false,
       "note": "Legs from 3 different games. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200.",
       "parts": [],
-      "made_at": "2026-12-13T20:10:49+00:00",
+      "made_at": "2026-12-13T20:47:17+00:00",
       "legs": [
        {
         "label": "Ladd McConkey 30+ rec yds",
@@ -2649,7 +4107,7 @@
       "early": false,
       "note": "Legs from 3 different games. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200.",
       "parts": [],
-      "made_at": "2026-12-13T20:10:49+00:00",
+      "made_at": "2026-12-13T20:47:17+00:00",
       "legs": [
        {
         "label": "Fernando Mendoza 20+ pass attempts",
@@ -2778,7 +4236,7 @@
       "early": true,
       "note": "Legs from 2 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
       "parts": [],
-      "made_at": "2026-12-13T20:10:49+00:00",
+      "made_at": "2026-12-13T20:47:17+00:00",
       "legs": [
        {
         "label": "Adam Fantilli 1+ shots on goal",
@@ -2908,7 +4366,7 @@
       "early": true,
       "note": "Legs from 2 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
       "parts": [],
-      "made_at": "2026-12-13T20:10:49+00:00",
+      "made_at": "2026-12-13T20:47:17+00:00",
       "legs": [
        {
         "label": "J.T. Miller 1+ points",
@@ -2988,11 +4446,279 @@
    },
    {
     "sport": "NBA",
-    "games": [],
-    "options": [],
+    "games": [
+     "DET @ IND",
+     "HOU @ CHI",
+     "LAC @ SA",
+     "NO @ SAC"
+    ],
+    "options": [
+     {
+      "id": "2026-12-13-ladder-nba-1",
+      "sport": "NBA",
+      "date": "2026-12-13",
+      "slot": 1,
+      "pick": true,
+      "kind": "parlay",
+      "title": "3-leg parlay across 3 games",
+      "chance": 0.61529,
+      "miss": 0.38471,
+      "price": 109,
+      "priced": true,
+      "exact": true,
+      "book": "DraftKings",
+      "start_utc": "2026-12-13T22:00:00+00:00",
+      "games": [
+       "DET @ IND",
+       "HOU @ CHI",
+       "LAC @ SA"
+      ],
+      "early": false,
+      "note": "Legs from 3 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
+      "parts": [],
+      "made_at": "2026-12-13T20:47:17+00:00",
+      "legs": [
+       {
+        "label": "Ausar Thompson 8+ Points",
+        "p": 0.88261,
+        "price": -416.0,
+        "book": "DraftKings",
+        "game": "DET @ IND",
+        "start_utc": "2026-12-13T22:00:00+00:00",
+        "mark": "neutral",
+        "from": "6-leg props SGP",
+        "why": [
+         "matchup neutral: opponent and pace move this stat -3% (pace -3% vs his team's usual); role: Paul Reed out; three-point attempts -26% from last-5 form"
+        ],
+        "early": false
+       },
+       {
+        "label": "HOU moneyline",
+        "p": 0.8616,
+        "price": -421.0,
+        "book": "DraftKings",
+        "game": "HOU @ CHI",
+        "start_utc": "2026-12-13T23:00:00+00:00",
+        "mark": null,
+        "from": "Moneyline",
+        "why": [
+         "HOU win 86% of the engine's simulated games, by 14.2 points on its own projection"
+        ],
+        "early": false
+       },
+       {
+        "label": "SA moneyline",
+        "p": 0.8091,
+        "price": -279.0,
+        "book": "DraftKings",
+        "game": "LAC @ SA",
+        "start_utc": "2026-12-14T00:00:00+00:00",
+        "mark": null,
+        "from": "Moneyline",
+        "why": [
+         "SA win 81% of the engine's simulated games, by 11.3 points on its own projection"
+        ],
+        "early": false
+       }
+      ]
+     },
+     {
+      "id": "2026-12-13-ladder-nba-2",
+      "sport": "NBA",
+      "date": "2026-12-13",
+      "slot": 2,
+      "pick": false,
+      "kind": "same_game",
+      "title": "DET @ IND Second 4-leg props SGP + HOU @ CHI Lock \u00b7 4-leg props SGP + NO @ SAC Lock \u00b7 4-leg props SGP",
+      "chance": 0.15047,
+      "miss": 0.84953,
+      "price": 202,
+      "priced": true,
+      "exact": false,
+      "book": "DraftKings",
+      "start_utc": "2026-12-13T22:00:00+00:00",
+      "games": [
+       "DET @ IND",
+       "HOU @ CHI",
+       "NO @ SAC"
+      ],
+      "early": false,
+      "note": "A join of same-game slips: +202 is the listed prices multiplied, and an app prices a same-game slip shorter. It is a rung only if your app shows +100 to +200.",
+      "parts": [
+       {
+        "title": "DET @ IND Second 4-leg props SGP",
+        "game": "DET @ IND",
+        "chance": 0.48425,
+        "price": -184,
+        "legs": 4
+       },
+       {
+        "title": "HOU @ CHI Lock \u00b7 4-leg props SGP",
+        "game": "HOU @ CHI",
+        "chance": 0.57887,
+        "price": -219,
+        "legs": 4
+       },
+       {
+        "title": "NO @ SAC Lock \u00b7 4-leg props SGP",
+        "game": "NO @ SAC",
+        "chance": 0.5368,
+        "price": -291,
+        "legs": 4
+       }
+      ],
+      "made_at": "2026-12-13T20:47:17+00:00",
+      "legs": [
+       {
+        "label": "Duncan Robinson 8+ Points",
+        "p": 0.8491,
+        "price": -830.0,
+        "book": "DraftKings",
+        "game": "DET @ IND",
+        "start_utc": "2026-12-13T22:00:00+00:00",
+        "mark": null,
+        "from": "Second 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Daniss Jenkins 3+ Assists",
+        "p": 0.838,
+        "price": -840.0,
+        "book": "DraftKings",
+        "game": "DET @ IND",
+        "start_utc": "2026-12-13T22:00:00+00:00",
+        "mark": null,
+        "from": "Second 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Kelly Oubre Jr. 6+ Points",
+        "p": 0.8297,
+        "price": -1260.0,
+        "book": "DraftKings",
+        "game": "DET @ IND",
+        "start_utc": "2026-12-13T22:00:00+00:00",
+        "mark": null,
+        "from": "Second 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Andrew Nembhard 8+ Points",
+        "p": 0.8223,
+        "price": -710.0,
+        "book": "DraftKings",
+        "game": "DET @ IND",
+        "start_utc": "2026-12-13T22:00:00+00:00",
+        "mark": null,
+        "from": "Second 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Fred VanVleet 3+ Assists",
+        "p": 0.8946,
+        "price": -990.0,
+        "book": "DraftKings",
+        "game": "HOU @ CHI",
+        "start_utc": "2026-12-13T23:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Kevin Durant 12+ Points",
+        "p": 0.8845,
+        "price": -1340.0,
+        "book": "DraftKings",
+        "game": "HOU @ CHI",
+        "start_utc": "2026-12-13T23:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Jabari Smith Jr. 8+ Points",
+        "p": 0.8659,
+        "price": -840.0,
+        "book": "DraftKings",
+        "game": "HOU @ CHI",
+        "start_utc": "2026-12-13T23:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Alperen Sengun 4+ Assists",
+        "p": 0.857,
+        "price": -1000.0,
+        "book": "DraftKings",
+        "game": "HOU @ CHI",
+        "start_utc": "2026-12-13T23:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Darius Acuff Jr. 1+ Threes Made",
+        "p": 0.9026,
+        "price": -2400.0,
+        "book": "DraftKings",
+        "game": "NO @ SAC",
+        "start_utc": "2026-12-14T02:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Jeremiah Fears 8+ Points",
+        "p": 0.8651,
+        "price": -1200.0,
+        "book": "DraftKings",
+        "game": "NO @ SAC",
+        "start_utc": "2026-12-14T02:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Domantas Sabonis 8+ Points",
+        "p": 0.8444,
+        "price": -1060.0,
+        "book": "DraftKings",
+        "game": "NO @ SAC",
+        "start_utc": "2026-12-14T02:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       },
+       {
+        "label": "Zion Williamson 15+ Points",
+        "p": 0.815,
+        "price": -1140.0,
+        "book": "DraftKings",
+        "game": "NO @ SAC",
+        "start_utc": "2026-12-14T02:00:00+00:00",
+        "mark": null,
+        "from": "Lock \u00b7 4-leg props SGP",
+        "why": [],
+        "early": false
+       }
+      ]
+     }
+    ],
     "next": [],
     "notes": [
-     "No NBA game tonight that has not started."
+     "No NBA single or parlay across different games reaches +100 tonight from the legs on its slips, so these options join its same-game slips. Only joins whose listed prices multiply to +150 or longer are used, because an app prices a same-game slip shorter than its legs multiplied."
     ]
    }
   ]
