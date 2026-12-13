@@ -305,6 +305,8 @@ for (const n of SIZES) {
   let one = issue(tdSets(1, 6).flatMap((t) => topSlips(floorPool, n + 1, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 2)), relOne = false;
   if (!one.length && PROPS_RELAX) { relaxing = true; one = issue(tdSets(1, 6).flatMap((t) => topSlips(relaxPool, n + 1, t.legs, 1, () => true, false)).sort((a, b) => b.p - a.p).slice(0, 2)); relaxing = false; relOne = true; }
   one.forEach((b, i) => hybrids.push(relOne ? { ...toSlip(`${n}-leg SGP + anytime TD`, "sgp_atd", b, i === 0, RELAX_NOTE), relaxed: true } : toSlip(`${n}-leg SGP + anytime TD`, "sgp_atd", b, i === 0)));
+  // a size no rule builds is said, not skipped (owner, 10 December)
+  if (!one.length) unbuilt.push(tdSets(1, 6).length ? short(`${n}-leg SGP + anytime TD`, n) : `${n}-leg SGP + anytime TD: not built. ${tdClean.length} scorer${tdClean.length === 1 ? " clears" : "s clear"} for a touchdown leg in this game${ON_REQUEST ? `, and ${tdFill.length} more could fill the place` : ""}.`);
   // n props legs plus two anytime TDs: only when the owner asks for the tier (NFL_SGP_TDS=2)
   if (TWO_TDS) {
     const two = issue(tdSets(2).flatMap((t) => topSlips(floorPool, n + 2, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 1));
