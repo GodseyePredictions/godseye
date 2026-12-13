@@ -206,8 +206,8 @@ tickets:
     blk_candidates: 3
     max_sub65_legs: 1
   request_deep:                   # owner, 9 December 2026, this game only: "we need to build a deeper SGP for Dallas and Toronto game"
-    games: {"2026-12-09": ["TOR@DAL"], "2026-12-12": ["PIT@TBL", "WPG@MIN"]}   # 12 December: owner, "Whatever you recommend", to the master session's 6- and 8-leg
-    sizes_by_date: {"2026-12-12": [4, 6, 8]}   # on a date listed here, a size the game already has a standing slip for is not built again
+    games: {"2026-12-09": ["TOR@DAL"], "2026-12-12": ["PIT@TBL", "WPG@MIN"], "2026-12-13": ["BOS@CAR"]}   # 13 December: owner, "Publish 11am NHL game SGP", when the standing rules gave the game no 4-, 6- or 8-leg; 12 December: owner, "Whatever you recommend", to the master session's 6- and 8-leg
+    sizes_by_date: {"2026-12-12": [4, 6, 8], "2026-12-13": [4, 6, 8]}   # on a date listed here, a size the game already has a standing slip for is not built again
     sizes: [4, 6, 8]               # each the most likely set of the game's listed SGP legs; the least relaxed step that builds it
     base_pool: 10                  # floor rungs searched, by chance
     goal_candidates: 3
