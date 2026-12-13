@@ -1,3 +1,70 @@
-# Watch · 2026 Week 14 · 2026-12-13T16:10Z
+# Watch · 2026 Week 14 · 2026-12-13T19:51Z
 
-No changes since the last snapshot.
+## Roster moves
+- Case Keenum: CHI ACT → CHI INA
+- Darren Waller: CAR ACT → CAR INA
+- DeAndre Carter: DET ACT → DET INA
+- Tim Patrick: NYJ ACT → NYJ INA
+- Chris Godwin Jr.: TB ACT → TB INA
+- Dallas Goedert: PHI ACT → PHI INA
+- Easton Stick: TB ACT → TB INA
+- Lil'Jordan Humphrey: DEN CUT → DEN DEV
+- Daniel Jones: ATL DEV → ATL ACT
+- Harrison Bryant: IND DEV → IND ACT
+- D'Andre Swift: CHI ACT → CHI INA
+- K.J. Osborn: TEN DEV → TEN ACT
+- Rashod Bateman: BAL ACT → BAL INA
+- Brevin Jordan: HOU ACT → HOU INA
+- Shane Buechele: IND ACT → IND INA
+- Sam Ehlinger: DEN ACT → DEN INA
+- Isiah Pacheco: DET RES → DET ACT
+- Deven Thompkins: LV DEV → LV ACT
+- Hassan Haskins: CLE DEV → CLE ACT
+- Jelani Woods: NYJ ACT → NYJ INA
+- Will Mallory: IND ACT → IND INA
+- Tank Bigsby: PHI RES → PHI ACT
+- Justin Shorter: PHI TRC → PHI CUT
+- Kayshon Boutte: HOU ACT → HOU INA
+- Jared Wayne: MIA ACT → MIA INA
+- Jalen Cropper: NO DEV → NO ACT
+- Mitchell Tinsley: CIN ACT → CIN INA
+- Carlos Washington: MIA DEV → MIA ACT
+- Jahmyr Gibbs: DET ACT → DET INA
+- Luke McCaffrey: WAS ACT → WAS RES
+- Tyrone Tracy Jr.: NYG RES → NYG ACT
+- Jawhar Jordan: HOU DEV → HOU ACT
+- Qadir Ismail: CHI DEV → CHI ACT
+- Amar Johnson: LAC DEV → LAC ACT
+- Josh Kelly: HOU DEV → HOU INA
+- Colston Loveland: CHI ACT → CHI INA
+- Ollie Gordon II: MIA ACT → MIA INA
+- Dominic Lovett: DET DEV → DET ACT
+- Theo Wease Jr.: LAC ACT → LAC CUT
+- Coleman Owen: GB DEV → GB ACT
+- Beaux Collins: ATL ACT → ATL INA
+- Luke Grimm: LAC DEV → LAC ACT
+- Tyler Shough: NO ACT → NO INA
+- Isaiah Bond: CLE ACT → CLE INA
+- Quinshon Judkins: CLE ACT → CLE INA
+- Adam Randall: BAL ACT → BAL INA
+- Garrett Nussmeier: KC ACT → KC INA
+- Antonio Williams: WAS ACT → WAS INA
+- Bryce Lance: NO ACT → NO INA
+- Taylen Green: CLE ACT → CLE INA
+- Barion Brown: NO ACT → NO INA
+- Athan Kaliakmanis: WAS ACT → WAS INA
+- Seth McGowan: IND ACT → IND INA
+- Dallen Bentley: DEN ACT → DEN INA
+- Haynes King: CAR ACT → CAR INA
+- Jaden Bradley: WAS DEV → WAS ACT
+- Robert Henry Jr.: WAS ACT → WAS INA
+- Jack Strand: ATL ACT → ATL INA
+- Davon Booth: IND DEV → IND ACT
+- Dillon Bell: CLE ACT → CLE INA
+- Gregory Desrosiers: NYG ACT → NYG CUT
+
+## Line moves
+- 2026_14_NO_CAR: spread 5.5 → 6.0, total 45.5 → 45.5
+- 2026_14_ATL_CLE: spread 3.0 → 3.5, total 37.5 → 37.5
+- 2026_14_HOU_WAS: spread -3.0 → -3.0, total 45.5 → 44.5
+- 2026_14_LA_SF: spread 5.5 → 4.5, total 46.5 → 46.5
