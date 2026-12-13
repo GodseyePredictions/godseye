@@ -35,10 +35,15 @@
 set -euo pipefail
 # Weather games (owner, 6 December 2026): NFL_WX_SLIPS=1 builds the rushing slips in each bad-weather game and joins them
 # into the "Weather games" slip and larger parlay (scripts/nfl-combos.py). On request only; every re-run that day carries it.
+# A later run the same day (master session, 13 December 2026; owner: "Run the afternoon games"): pass only the games still to
+# start and name the ones that have kicked off in NFL_STARTED="<game ids>". A started game is not rebuilt: its slips stay in
+# model/output/nfl_today.json as issued, marked started, and its listed-rungs file is left as it was at kick-off. The
+# cross-game parlays and the touchdown slips are built from the games passed. The day's lotto stays where it locked.
 cd "$(dirname "$0")/.."
 python3 scripts/nfl-learn.py grade
 if [ "${NFL_RUNGS:-}" = espn ]; then
   python3 scripts/nfl-espn-rungs.py ${NFL_DATES:?set NFL_DATES with NFL_RUNGS=espn}
+  for g in ${NFL_STARTED:-}; do git checkout -q -- "model/output/nfl_listed_rungs_$g.json"; done
 elif [ "${SKIP_LISTINGS:-}" != 1 ]; then
   for g in "$@"; do npm run -s nfl:listings -- "$g" "model/output/nfl_listed_rungs_$g.json"; done
 fi
@@ -47,12 +52,15 @@ for g in "$@"; do python3 scripts/nfl-matchups.py "$g" > /dev/null; done
 # each game's slips, three at a time
 printf '%s\n' "$@" | xargs -P 3 -I{} node scripts/nfl-today.ts {}
 python3 - "$@" <<'PY'
-import json, sys
+import json, os, sys
 games = [json.load(open(f"model/output/nfl_today_{g}.json")) for g in sys.argv[1:]]
+# games that have kicked off stay as issued (NFL_STARTED): carried from the file as it stands, never rebuilt
+started = os.environ.get("NFL_STARTED", "").split()
+kept = [dict(g, started=True) for g in json.load(open("model/output/nfl_today.json"))["games"] if g["game_id"] in started] if started else []
 out = {"made_at": max(g["made_at"] for g in games), "built_from": games[0]["built_from"], "rules": games[0]["rules"],
-       "listings": games[0]["listings"], "games": [{k: v for k, v in g.items() if k != "rules"} for g in games]}
+       "listings": games[0]["listings"], "games": kept + [{k: v for k, v in g.items() if k != "rules"} for g in games]}
 json.dump(out, open("model/output/nfl_today.json", "w"))
-print(f"model/output/nfl_today.json: {len(games)} games")
+print(f"model/output/nfl_today.json: {len(games)} games built, {len(kept)} started games kept as issued")
 PY
 python3 scripts/nfl-combos.py "$@"
 node scripts/nfl-atd-slips.ts

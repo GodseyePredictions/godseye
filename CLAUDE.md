@@ -301,6 +301,14 @@ Owner, 13 December, before the 1:00 pm ET games: "lets run 11am PST games for Mu
 - **The early window's cross-game parlays** (`cross_early` in `scripts/nfl-combos.py`, shown on the Cross Game Parlays tab): the same joins by slip type as `cross_parlays`, from the early-window games only. Standing-rule picks only, so SGP + 2 and + 3 anytime TDs are never parts; nothing under 5%, and a join not issued says its chance.
 - **The early window's touchdown slips** at the sizes asked for (`NFL_EARLY_ATD_SIZES`, read by `scripts/nfl-slate.sh` for `nfl_atd_slips_early.json`; the full slate's stay doubles). Every scorer must clear his matchup and touchdown mark, as on every touchdown parlay; sizes of 5 legs or more are shown under 5% labelled Longshot, and from 6 legs the second variation is air-led (6 December). Singles are the board's.
 
+### A later run the same day (owner, 13 December 2026)
+
+Owner, 13 December, with the 1:00 pm ET games in progress: "Run the afternoon games and refresh all line ups and check weather".
+
+- **Only the games still to start are rebuilt.** `scripts/nfl-slate.sh` is passed the games still to start, and the ones that have kicked off are named in `NFL_STARTED="<game ids>"`. A started game's slips stay on its tab as issued, marked `started`, and its listed-rungs file is left as it was at kick-off. This is the master session's reading, as on the NBA side since 9 December, until the owner says otherwise.
+- **Cross-game parlays and touchdown slips are built from the games still to start**, with the day's flags. The window asked for takes the early window's place (`NFL_EARLY`, `NFL_EARLY_LABEL`). The parlays that locked at the first kick-off leave the page; they stay in the private ledger and are graded as issued.
+- **The day's one lotto stays where it locked** (`keep_one_lotto` in `scripts/nfl-combos.py`, test in `model/nfl/tests/test_weather_combos.py`): once it is in a started game, a later game gets none.
+
 ### The betting line in the NFL models (owner, 10 December 2026)
 
 Found on 10 December, when the owner asked what the algorithm reads: the touchdown model takes the book's line as inputs (`implied_filled`, `spread`, `total_line`, `abs_spread`, `dog_by_7` in `model/nfl/attd/model.py`, set in `features.py`), the props model and other NFL files read it too, and the "Favourites" touchdown style picks from teams the line implies will score 25.5 or more (`model/nfl/attd/atd_versions.py`). That is against "Odds never make a pick" as written. The inputs were in the model before that rule and were not taken out after it.
