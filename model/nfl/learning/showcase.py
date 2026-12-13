@@ -12,7 +12,7 @@ The showcase is public. Counts of slips issued or lost are never part of an entr
 """
 from datetime import datetime, timezone
 
-KIND = {"sgp": "SGP", "rush": "SGP", "lotto": "SGP", "combo": "SGP", "sgp_atd": "SGP+TD", "sgp_atd2": "SGP+TD",
+KIND = {"sgp": "SGP", "rush": "SGP", "lotto": "SGP", "combo": "SGP", "sgp_atd": "SGP+TD", "sgp_atd2": "SGP+TD", "sgp_atd3": "SGP+TD",
         "atd": "ATD", "atd_carry": "ATD", "atd_lotto": "ATD"}
 UNIT = {"rec": "receptions", "rec_yds": "rec yds", "rush_yds": "rush yds", "pass_yds": "pass yds", "pass_att": "pass attempts",
         "carries": "carries", "pass_td": "pass TD", "atd": "TD"}

@@ -37,7 +37,7 @@ const SLATE_KEYS: Record<string, string[]> = {
     "games", "multi", "multi_notes", "moneyline_parlays", "moneyline_parlay_notes", "game_line_slips", "game_line_notes",
     "points_parlays", "points_parlay_notes", "scorer_board", "skipped",
   ],
-  "nfl_today.json": ["games", "combos", "cross", "cross_notes", "algo", "algo_notes", "weather", "weather_notes"],
+  "nfl_today.json": ["games", "combos", "cross", "cross_notes", "cross_early", "cross_early_notes", "algo", "algo_notes", "weather", "weather_notes"],
   // the soccer day the page falls back to when the round holds no day
   "soccer_site.json": ["games", "multi", "parlays", "parlay_notes", "notes", "skipped", "unrated"],
 };

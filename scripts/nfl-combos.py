@@ -214,6 +214,12 @@ def main(gids):
                 out.append(c)
     T["combos"] = out
     T["cross"], T["cross_notes"] = cross_parlays(games)
+    # the early window's own cross-game parlays, on request (NFL_CROSS_EARLY=1; owner, 13 December 2026: "lets run 11am PST
+    # games for Multi game parlays for SGPS"): the same joins by slip type, from the early-window games only
+    T["cross_early"], T["cross_early_notes"], T["cross_early_window"] = [], [], ""
+    if os.environ.get("NFL_CROSS_EARLY") and 2 <= len(early) < len(games):
+        T["cross_early_window"] = first
+        T["cross_early"], T["cross_early_notes"] = cross_parlays(early)
     # Algo Picks parlays for the early window, on request (NFL_ALGO_PARLAYS=1; the games need NFL_SGP_SIZES to include 2)
     T["algo"], T["algo_notes"], T["algo_window"] = [], [], ""
     if os.environ.get("NFL_ALGO_PARLAYS"):

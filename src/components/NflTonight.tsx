@@ -18,7 +18,7 @@ type Game = {
 };
 type Combo = { title: string; group: string; p: number; games: string[]; slips: { game: string; title: string; p: number }[]; legs: { text: string; p: number; listed?: string; game: string }[]; weather?: string[]; note?: string };
 type Today = {
-  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[]; weather?: Combo[]; weather_notes?: string[]; cross?: (Combo & { type: string })[]; cross_notes?: string[]; algo?: Combo[]; algo_notes?: string[]; algo_window?: string;
+  made_at: string; built_from: string; rules: string[]; listings: { source: string; pulled_at: string }; games: Game[]; combos?: Combo[]; weather?: Combo[]; weather_notes?: string[]; cross?: (Combo & { type: string })[]; cross_notes?: string[]; cross_early?: (Combo & { type: string })[]; cross_early_notes?: string[]; cross_early_window?: string; algo?: Combo[]; algo_notes?: string[]; algo_window?: string;
 };
 const chanceText = (p: number) => (p > 0 && p < 0.001 ? `1 in ${Math.round(1 / p).toLocaleString("en-US")}` : pct(p, p < 0.01 ? 2 : 1));
 const T = raw as unknown as Today;
@@ -139,7 +139,7 @@ function GamePack({ g }: { g: Game }) {
           slips={x}
         />
       ))}
-      {bySize(g.hybrids.filter((x) => x.kind !== "sgp_atd2")).map((x) => (
+      {bySize(g.hybrids.filter((x) => x.kind !== "sgp_atd2" && x.kind !== "sgp_atd3")).map((x) => (
         <Tier key={x[0].title} game={g.game} title={`${g.game}: ${x[0].title}`} sub="The props legs plus one anytime touchdown, from a scorer whose matchup clears." slips={x} />
       ))}
       {bySize(g.hybrids.filter((x) => x.kind === "sgp_atd2")).map((x) => (
@@ -148,6 +148,15 @@ function GamePack({ g }: { g: Game }) {
           game={g.game}
           title={`${g.game}: ${x[0].title}`}
           sub="The props legs plus two anytime touchdowns. Built on request: the standing rule is one touchdown leg on an SGP."
+          slips={x}
+        />
+      ))}
+      {bySize(g.hybrids.filter((x) => x.kind === "sgp_atd3")).map((x) => (
+        <Tier
+          key={x[0].title}
+          game={g.game}
+          title={`${g.game}: ${x[0].title}`}
+          sub="The props legs plus three anytime touchdowns, where three of the game's scorers may share a slip. Built on request: the standing rule is one touchdown leg on an SGP."
           slips={x}
         />
       ))}
@@ -397,6 +406,31 @@ export function NflCross() {
           <div className="gs-slips ge-set">{(T.cross ?? []).filter((c) => c.type === t).map((c, i) => comboSlip(c, i === 0))}</div>
         </section>
       ))}
+      {!!T.cross_early?.length && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Early window{T.cross_early_window ? ` (${T.cross_early_window})` : ""}: across games</h2>
+              <p className="sub">The same joins from the early-window games only: for each slip type, the two and then three early games the algorithm rates highest.</p>
+            </div>
+          </div>
+          <div className="gs-slips ge-set">{T.cross_early.map((c, i) => comboSlip(c, i === 0 || c.type !== T.cross_early![i - 1].type))}</div>
+        </section>
+      )}
+      {!!T.cross_early_notes?.length && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Early window: not issued</h2>
+            </div>
+          </div>
+          <ul className="why">
+            {T.cross_early_notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       {!!T.cross_notes?.length && (
         <section className="panel">
           <div className="section-head">
