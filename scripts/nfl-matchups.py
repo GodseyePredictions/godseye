@@ -50,6 +50,9 @@ g0 = W.iloc[0]
 outdoor = str(g0.get("roof_type", "")) in ("outdoors", "open")
 # NFL_WX=rain (or snow): the owner's own read of the weather for this run, when the forecast feed lags the sky
 forced = __import__("os").environ.get("NFL_WX", "").strip().lower()
+# NFL_WX_GAMES="<game id>=rain,<game id>=snow": the same read for the named games only, when one game of a slate has turned
+# (owner, 13 December 2026, KC @ CIN: "update weather for KC game its showing higher rain now")
+forced = dict(x.split("=", 1) for x in __import__("os").environ.get("NFL_WX_GAMES", "").replace(" ", "").lower().split(",") if "=" in x).get(gid.lower(), forced)
 sky = forced if forced in ("rain", "snow") else str(g0.get("wx_cat", ""))
 bad = outdoor and (sky in ("rain", "snow") or float(g0.get("wind", 0) or 0) >= WIND_FROM)
 weather = {"roof": str(g0.get("roof_type", "")), "surface": "turf" if int(g0.get("is_turf", 0) or 0) else "grass", "sky": sky,
