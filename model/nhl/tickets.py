@@ -403,7 +403,7 @@ def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_
         out.setdefault("notes", []).append("hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip")
     # owner, 14 December 2026: "we need to start adding player points to our NHL Sgps". Each size is the most likely set
     # with `sgp_min_points` point legs: at the leg floor it is a standing slip; with a 1+ point leg between the points bar
-    # and the floor it says so and is relaxed; with neither, the size keeps the slip the rules build without one.
+    # and the floor it says so and is still a standing slip (owner, 14 December: "Count 60% as standing"); with neither, the size keeps the slip the rules build without one.
     pts_ok = [l for l in legs if l.get("kind") == "prop" and l["market"] == "pts" and l["rung"] == 1 and l.get("price") is not None
               and l.get("rung_verified") and l.get("matchup") != "weak"]
     pts_floor = [l for l in sgp_pool if l["market"] == "pts"]
@@ -422,10 +422,11 @@ def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_
             t = best_sgp(sgp_pool, size, sgp_cfg, keep=scorers_sgp + pts_floor + pts_bar, need={"pts": want}) if pts_bar else None
             if t and not t.get("short"):
                 low = [l for l in t["legs"] if l["market"] == "pts" and l["p"] < leg_floor(l, cfg)]
-                note = ("Carries a 1+ point leg on the owner's rule of 14 December 2026 (points on every same-game slip): "
-                        + "; ".join(f"{l['label']} ({l['p']:.0%}) is under the {leg_floor(l, cfg):.0%} leg floor, at the "
-                                    f"{c['multi']['points_min_prob']:.0%} a point leg needs" for l in low) + ". Every other rule stands.")
-                out["tickets"].append(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg, {"relaxed": True, "filled": True, "note": note}))
+                # owner, 14 December 2026: "Count 60% as standing". A standing-rule slip; the line is information.
+                note = ("Points on every same-game slip (owner's rule of 14 December 2026): "
+                        + "; ".join(f"{l['label']} ({l['p']:.0%}) is at the {c['multi']['points_min_prob']:.0%} points bar, "
+                                    f"not the {leg_floor(l, cfg):.0%} leg floor" for l in low) + ". A standing-rule slip.")
+                out["tickets"].append(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg, {"note": note}))
                 continue
             top = max(pts_ok, key=lambda l: l["p"], default=None)
             why = ("no listed 1+ point leg has a matchup that is not weak" if top is None else

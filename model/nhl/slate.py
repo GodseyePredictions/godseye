@@ -258,7 +258,8 @@ def site_export(slate: dict, cfg) -> dict:
             "tickets": [{"id": t["id"], "kind": t["kind"], "title": t["title"], "chance": t["chance"], "miss": t["miss"],
                          "book_price": t.get("book_price"), "lift": t["lift"], "priced": t["priced"], "rungs_verified": t["rungs_verified"],
                          "edge": t.get("edge"), "book": t.get("book"), "kelly_stake": t.get("kelly_stake"),
-                         **({"relaxed": True, "filled": True, "note": t.get("note") or ""} if t.get("relaxed") else {}),
+                         **({"relaxed": True, "filled": True, "note": t.get("note") or ""} if t.get("relaxed")
+                            else {"note": t["note"]} if t.get("note") else {}),         # a standing slip's line is information
                          "legs": [_site_leg(l) for l in t["legs"]]}
                         for t in g["tickets"]],
             "removed_count": g["removed_count"],

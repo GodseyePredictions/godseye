@@ -1049,9 +1049,9 @@ def test_sgps_carry_a_points_leg_or_say_why_not(world):
         if any(l["market"] == "pts" for l in t["legs"]):
             assert o is None or t["chance"] <= o["chance"] + 1e-9                          # asking for a leg cannot raise the chance
             under = [l for l in t["legs"] if l["market"] == "pts" and l["prob"] < tickets.leg_floor(l, cfg)]
-            assert bool(under) == bool(t.get("relaxed"))                                   # relaxed only for a point leg under the floor
+            assert not t.get("relaxed") and not t.get("filled")                            # owner: "Count 60% as standing"
+            assert bool(under) == ("points bar" in (t.get("note") or ""))                  # the line is information only
             if under:
-                assert t["filled"] and "owner's rule of 14 December 2026" in t["note"]
                 assert all(l["prob"] >= cfg["tickets"]["multi"]["points_min_prob"] for l in under)
         else:
             assert t["legs"] == o["legs"]                                                  # the slip the rules build without one
