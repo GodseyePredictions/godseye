@@ -215,6 +215,13 @@ tickets:
     under_floor_pool: 5
     min_leg_prob: 0.50
     max_sub65_legs: 3              # last step only: more than one leg under 65%
+  request_sog2:                   # owner, 14 December 2026, this game only: "Include players that get 2 shots on goal and include players to get a point"
+    games: {"2026-12-14": ["BUF@OTT"]}
+    sizes: [4, 6, 8]               # each the most likely set of listed 2+ shots on goal legs and 1+ point legs
+    min_each: 1                    # at least one leg of each kind
+    min_leg_prob: 0.50             # a leg under the leg floor is named on the slip; none under this
+    sog_pool: 10
+    pts_pool: 6
   min_chance: 0.05                # owner, 1 December 2026: no slip under 5% is issued, except the day's one labelled lotto ticket
   combo_component_ev_gain: 0.0
   saves_cap_blowout: true         # no saves leg on the goalie facing the favourite when the blowout flag is up

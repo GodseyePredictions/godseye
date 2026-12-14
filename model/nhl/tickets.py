@@ -1264,6 +1264,67 @@ def request_deep(legs: list, cfg, explain=None, sizes=None) -> tuple[list, list]
     return out, notes
 
 
+SOG2_NOTE = "Built on the owner's request (14 December 2026) for this game: the most likely slip of 2+ shots on goal legs and 1+ point legs."
+
+
+def request_sog2(legs: list, cfg, explain=None) -> tuple[list, list]:
+    """On-request slips for one game (owner, 14 December 2026: "Include players that get 2 shots on goal and include
+    players to get a point"). Each size is the most likely set of the game's listed 2+ shots on goal legs and 1+ point
+    legs, at least `min_each` of each kind, one leg a player, counted together from the game's simulations. The builder
+    relaxes the least that builds the size: every leg at the leg floor first; then legs under it (down to `min_leg_prob`);
+    last, more than one leg under 65%. The size's joint floor is not asked for; the 5% bar is. Weak matchups stay off,
+    every leg is a rung a book lists, and the caps on legs a market and on one team's shot script stay. The note names what was relaxed. The
+    slips carry `relaxed` and `filled`, so no cross-game or cross-sport builder joins them. Returns (slips, notes)."""
+    c, rs = cfg["tickets"], cfg["tickets"]["request_sog2"]
+    ok = lambda l: (l.get("kind") == "prop" and l.get("price") is not None and l.get("rung_verified")   # noqa: E731
+                    and l.get("matchup") != "weak" and l["p"] >= rs.get("min_leg_prob", 0.5))
+    sog = sorted([l for l in legs if ok(l) and l["market"] == "sog" and l["rung"] == 2], key=lambda l: -l["p"])[:rs.get("sog_pool", 10)]
+    pts = sorted([l for l in legs if ok(l) and l["market"] == "pts" and l["rung"] == 1], key=lambda l: -l["p"])[:rs.get("pts_pool", 6)]
+    need = rs.get("min_each", 1)
+    if len(sog) < need or len(pts) < need:
+        short = "2+ shots on goal" if len(sog) < need else "1+ point"
+        return [], [f"no on-request shots & points slip: no listed {short} leg is {rs.get('min_leg_prob', 0.5):.0%} or better with no weak matchup"]
+    cap = c.get("max_legs_per_market", {})
+    floor = lambda pool: [l for l in pool if l["p"] >= leg_floor(l, cfg)]   # noqa: E731
+    steps = [(floor(sog) + floor(pts), c["max_sub65_legs"]), (sog + pts, c["max_sub65_legs"]), (sog + pts, None)]
+    out, notes = [], []
+    for size in rs.get("sizes", [4, 6, 8]):
+        best, top = None, 0.0
+        rule = {**c, "max_legs_per_market": {**cap, **c.get("max_legs_per_market_by_size", {}).get(size, {})},
+                "max_legs_per_market_by_size": {}}
+        for pool, sub65 in steps:
+            relax = {**cfg, "tickets": {**c, "max_sub65_legs": size if sub65 is None else sub65}}
+            for sel in combinations(pool, size):
+                if sum(l["market"] == "sog" for l in sel) < need or sum(l["market"] == "pts" for l in sel) < need:
+                    continue
+                if len({l["player_id"] for l in sel}) < size or not allowed(sel, rule, False, size) or not nhl_allowed(sel, relax):
+                    continue
+                j = float(np.array([l["hits"] for l in sel]).all(0).mean())
+                top = max(top, j)
+                if j >= c.get("min_chance", 0.0) and (best is None or j > best[0]):
+                    best = (j, list(sel))
+            if best:
+                break                                                   # the least relaxed step that builds the size
+        if best is None:
+            notes.append(f"no on-request shots & points {size}-leg slip: " + (f"the most likely one is {top:.1%}, under the {c.get('min_chance', 0):.0%} a slip needs"
+                         if top else f"no set of {size} listed 2+ shots and 1+ point legs fits, even with the rules relaxed"))
+            continue
+        j, sel = best
+        said = []
+        if j < c["ticket_min_joint"].get(size, 0.0):
+            said.append(f"its chance is under the {c['ticket_min_joint'][size]:.0%} a standing {size}-leg slip needs")
+        said += [f"{l['label']} ({l['p']:.0%}) is under the {leg_floor(l, cfg):.0%} leg floor" for l in sorted(sel, key=lambda l: -l["p"])
+                 if l["p"] < leg_floor(l, cfg)]
+        sub = sum(l["p"] < c["sub65_prob"] for l in sel)
+        if sub > c["max_sub65_legs"]:
+            said.append(f"it carries {sub} legs under {c['sub65_prob']:.0%} (the standing rule allows {c['max_sub65_legs']})")
+        note = SOG2_NOTE + (" Relaxed: " + "; ".join(said) + "." if said else " Every leg clears the standing rules.")
+        sel = [{**l, "why": explain(l) if explain else l.get("why", [])} for l in sorted(sel, key=lambda l: -l["p"])]
+        out.append(_ticket(f"sp{size}", f"{size}-leg slip · 2+ shots & points (on request)", sel, cfg,
+                           {"relaxed": True, "filled": True, "note": note}))
+    return out, notes
+
+
 def unlisted_reads(PS, S, cfg, markets=("hits", "blk")) -> list:
     """The engine's own reads for markets no feed book lists (hits, blocked shots): each player's highest paper rung at the
     leg floor, with his matchup mark. A read, never a leg: a slip takes a rung only when a book lists it."""

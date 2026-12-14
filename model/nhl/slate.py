@@ -112,6 +112,10 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
         deep, dnotes = tickets.request_deep(T["legs"], cfg, explain=ex, sizes=only and [x for x in only if f"sgp{x}" not in have])
         T["tickets"] += deep
         T.setdefault("notes", []).extend(dnotes)
+    if tickets.request_mix_on({"away": away, "home": home, "date_et": game["date_et"]}, cfg, key="request_sog2"):  # owner, 14 December 2026
+        sp, snotes = tickets.request_sog2(T["legs"], cfg, explain=ex)
+        T["tickets"] += sp
+        T.setdefault("notes", []).extend(snotes)
     gates_ok = G["goalies_ok"] and all(v["ok"] for v in G["lines"].values())
     probs = game_sim.market_probs(S)
     fair = lambda k: {"prob": round(probs[k], 4), "fair_price": tickets.fair_american(probs[k])}
