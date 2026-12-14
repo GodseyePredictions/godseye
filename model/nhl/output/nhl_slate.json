@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "made_at": "2026-12-14T17:49:57+00:00",
+ "made_at": "2026-12-14T18:15:48+00:00",
  "games": [
   {
    "game_id": 2026020531,
@@ -213,10 +213,10 @@
      "market": "total",
      "side": "over",
      "line": 6.5,
-     "price": 100.0,
+     "price": 102.0,
      "model_prob": 0.5198,
-     "implied_prob": 0.4764,
-     "edge": 0.0434,
+     "implied_prob": 0.4721,
+     "edge": 0.0477,
      "tier": "play",
      "fair_price": -108
     },
@@ -245,18 +245,6 @@
      "fair_price": 129
     },
     {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "BUF",
-     "line": 0.0,
-     "price": 200.0,
-     "model_prob": 0.329,
-     "implied_prob": 0.3127,
-     "edge": 0.0163,
-     "tier": null,
-     "fair_price": 204
-    },
-    {
      "book": "draftkings",
      "market": "spread",
      "side": "BUF",
@@ -270,37 +258,49 @@
     },
     {
      "book": "fanduel",
-     "market": "spread",
-     "side": "BUF",
-     "line": 1.5,
-     "price": -194.0,
-     "model_prob": 0.6347,
-     "implied_prob": 0.6281,
-     "edge": 0.0065,
+     "market": "ml3",
+     "side": "draw",
+     "line": 0.0,
+     "price": 340.0,
+     "model_prob": 0.2207,
+     "implied_prob": 0.212,
+     "edge": 0.0087,
      "tier": null,
-     "fair_price": -174
+     "fair_price": 353
     },
     {
      "book": "fanduel",
      "market": "ml3",
-     "side": "draw",
+     "side": "BUF",
      "line": 0.0,
-     "price": 330.0,
-     "model_prob": 0.2207,
-     "implied_prob": 0.2182,
-     "edge": 0.0025,
+     "price": 190.0,
+     "model_prob": 0.329,
+     "implied_prob": 0.3216,
+     "edge": 0.0074,
      "tier": null,
-     "fair_price": 353
+     "fair_price": 204
+    },
+    {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "BUF",
+     "line": 1.5,
+     "price": -200.0,
+     "model_prob": 0.6347,
+     "implied_prob": 0.6341,
+     "edge": 0.0005,
+     "tier": null,
+     "fair_price": -174
     },
     {
      "book": "fanduel",
      "market": "spread",
      "side": "OTT",
      "line": -1.5,
-     "price": 156.0,
+     "price": 160.0,
      "model_prob": 0.3654,
-     "implied_prob": 0.3719,
-     "edge": -0.0065,
+     "implied_prob": 0.3659,
+     "edge": -0.0005,
      "tier": null,
      "fair_price": 174
     },
@@ -318,6 +318,18 @@
     },
     {
      "book": "fanduel",
+     "market": "ml3",
+     "side": "OTT",
+     "line": 0.0,
+     "price": 100.0,
+     "model_prob": 0.4503,
+     "implied_prob": 0.4664,
+     "edge": -0.016,
+     "tier": null,
+     "fair_price": 122
+    },
+    {
+     "book": "fanduel",
      "market": "ml",
      "side": "OTT",
      "line": 0.0,
@@ -327,18 +339,6 @@
      "edge": -0.0164,
      "tier": null,
      "fair_price": -129
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "OTT",
-     "line": 0.0,
-     "price": 100.0,
-     "model_prob": 0.4503,
-     "implied_prob": 0.4691,
-     "edge": -0.0187,
-     "tier": null,
-     "fair_price": 122
     },
     {
      "book": "draftkings",
@@ -357,10 +357,10 @@
      "market": "total",
      "side": "under",
      "line": 6.5,
-     "price": -122.0,
+     "price": -124.0,
      "model_prob": 0.4803,
-     "implied_prob": 0.5236,
-     "edge": -0.0434,
+     "implied_prob": 0.5279,
+     "edge": -0.0477,
      "tier": null,
      "fair_price": 108
     },
@@ -415,7 +415,7 @@
     "line": 1.5,
     "prob": 0.611,
     "prob_raw": 0.6347,
-    "price": -194.0,
+    "price": -200.0,
     "book": "fanduel",
     "bar": 0.8,
     "clears": false,
@@ -605,7 +605,7 @@
      "id": "2026-12-14-BUF-OTT-sgp4",
      "game": "BUF @ OTT",
      "game_id": 2026020531,
-     "made_at": "2026-12-14T17:49:57+00:00",
+     "made_at": "2026-12-14T18:15:48+00:00",
      "start_utc": "2026-12-14T19:00:00Z"
     },
     {
@@ -904,7 +904,7 @@
      "id": "2026-12-14-BUF-OTT-sgp6",
      "game": "BUF @ OTT",
      "game_id": 2026020531,
-     "made_at": "2026-12-14T17:49:57+00:00",
+     "made_at": "2026-12-14T18:15:48+00:00",
      "start_utc": "2026-12-14T19:00:00Z"
     },
     {
@@ -957,7 +957,7 @@
        "prob": 0.3609,
        "prob_raw": 0.3108,
        "cal_shift": 0.2248,
-       "price": 165.0,
+       "price": 170.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -972,7 +972,7 @@
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 1, 0, 2, 0, 0)",
         "Hit in 31.1% of 20,000 simulated games",
         "Calibrated from graded legs: 31.1% raw reads 36.1% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ OTT",
        "game_id": 2026020531
@@ -992,13 +992,13 @@
      "markets": [
       "goals"
      ],
-     "book_price": 748,
+     "book_price": 764,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-14-BUF-OTT-atg",
      "game": "BUF @ OTT",
      "game_id": 2026020531,
-     "made_at": "2026-12-14T17:49:57+00:00",
+     "made_at": "2026-12-14T18:15:48+00:00",
      "start_utc": "2026-12-14T19:00:00Z"
     },
     {
@@ -1189,7 +1189,7 @@
      "id": "2026-12-14-BUF-OTT-sp4",
      "game": "BUF @ OTT",
      "game_id": 2026020531,
-     "made_at": "2026-12-14T17:49:57+00:00",
+     "made_at": "2026-12-14T18:15:48+00:00",
      "start_utc": "2026-12-14T19:00:00Z"
     },
     {
@@ -1343,7 +1343,7 @@
        "prob": 0.6256,
        "prob_raw": 0.6342,
        "cal_shift": -0.0369,
-       "price": -155.0,
+       "price": -160.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -1358,7 +1358,7 @@
         "Script: OTT project for 26.7 shots on goal against BUF",
         "Hit in 63.4% of 20,000 simulated games",
         "Calibrated from graded legs: 63.4% raw reads 62.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -155 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -160 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ OTT",
        "game_id": 2026020531
@@ -1482,7 +1482,7 @@
       "pts",
       "sog"
      ],
-     "book_price": 747,
+     "book_price": 736,
      "priced": true,
      "rungs_verified": true,
      "relaxed": true,
@@ -1491,7 +1491,7 @@
      "id": "2026-12-14-BUF-OTT-sp6",
      "game": "BUF @ OTT",
      "game_id": 2026020531,
-     "made_at": "2026-12-14T17:49:57+00:00",
+     "made_at": "2026-12-14T18:15:48+00:00",
      "start_utc": "2026-12-14T19:00:00Z"
     }
    ],
@@ -1764,6 +1764,39 @@
      "game_id": null
     },
     {
+     "label": "Ridly Greig 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "OTT",
+     "player": "Ridly Greig",
+     "player_id": 8482092,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8274,
+     "prob_raw": 0.8326,
+     "cal_shift": -0.0369,
+     "price": -600.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -479,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.84 shots on goal in 18.1 minutes: 15.0 even strength, 0.7 power play, 2.4 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.0 at even strength, 9.6 on the power play, 3.9 shorthanded (30 games this season, shrunk toward his position's rate)",
+      "Adjustments: BUF shots allowed index x1.03; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 0, 0, 0, 1, 3, 0, 2, 2, 2, 2)",
+      "Script: OTT project for 26.7 shots on goal against BUF",
+      "Hit in 83.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 83.3% raw reads 82.7% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
      "label": "Fabian Zetterlund 1+ shots on goal",
      "kind": "prop",
      "market": "sog",
@@ -1797,6 +1830,105 @@
      "game_id": null
     },
     {
+     "label": "Claude Giroux 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "OTT",
+     "player": "Claude Giroux",
+     "player_id": 8473512,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8148,
+     "prob_raw": 0.8204,
+     "cal_shift": -0.0369,
+     "price": -525.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -440,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.73 shots on goal in 15.9 minutes: 13.5 even strength, 1.9 power play, 0.5 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.1 at even strength, 8.1 on the power play, 2.0 shorthanded (34 games this season, shrunk toward his position's rate)",
+      "Adjustments: BUF shots allowed index x1.03; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 1, 1, 1, 1, 1, 4, 1, 2, 3, 1)",
+      "Script: OTT project for 26.7 shots on goal against BUF",
+      "Hit in 82.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 82.0% raw reads 81.5% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Michael Amadio 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "OTT",
+     "player": "Michael Amadio",
+     "player_id": 8478020,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.7863,
+     "prob_raw": 0.7924,
+     "cal_shift": -0.0369,
+     "price": -500.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -368,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.52 shots on goal in 17.6 minutes: 15.1 even strength, 0.5 power play, 2.0 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+      "His rates per 60 minutes: 5.0 at even strength, 9.9 on the power play, 2.4 shorthanded (34 games this season, shrunk toward his position's rate)",
+      "Adjustments: BUF shots allowed index x1.03; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 1, 2, 0, 0, 0, 1, 0, 3, 1, 3)",
+      "Script: OTT project for 26.7 shots on goal against BUF",
+      "Hit in 79.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 79.2% raw reads 78.6% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Stephen Halliday 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "OTT",
+     "player": "Stephen Halliday",
+     "player_id": 8483676,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.7846,
+     "prob_raw": 0.7907,
+     "cal_shift": -0.0369,
+     "price": -425.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -364,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.56 shots on goal in 12.4 minutes: 9.6 even strength, 2.8 power play, 0.0 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.5 at even strength, 9.8 on the power play, 3.5 shorthanded (34 games this season, shrunk toward his position's rate)",
+      "Adjustments: BUF shots allowed index x1.03; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+      "Reached 1+ in 6 of his last 10 games (most recent first: 1, 1, 4, 0, 0, 2, 2, 0, 3, 0)",
+      "Script: OTT project for 26.7 shots on goal against BUF",
+      "Hit in 79.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 79.1% raw reads 78.5% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -425 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
      "label": "Thomas Chabot 1+ shots on goal",
      "kind": "prop",
      "market": "sog",
@@ -1809,7 +1941,7 @@
      "prob": 0.7735,
      "prob_raw": 0.78,
      "cal_shift": -0.0369,
-     "price": -475.0,
+     "price": -500.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -1824,7 +1956,7 @@
       "Script: OTT project for 26.7 shots on goal against BUF",
       "Hit in 78.0% of 20,000 simulated games",
       "Calibrated from graded legs: 78.0% raw reads 77.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -475 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -2160,26 +2292,6 @@
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Claude Giroux 2+ shots on goal",
-     "p": 0.4806,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Claude Giroux 3+ shots on goal",
-     "p": 0.237,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Claude Giroux 4+ shots on goal",
-     "p": 0.1032,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Claude Giroux 5+ shots on goal",
-     "p": 0.044,
-     "reason": "rung not on the book's ladder"
-    },
-    {
      "label": "Claude Giroux 1+ hits",
      "p": 0.6812,
      "reason": "rung not on the book's ladder"
@@ -2198,14 +2310,34 @@
      "label": "Claude Giroux 4+ hits",
      "p": 0.049,
      "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Claude Giroux 5+ hits",
+     "p": 0.0142,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Claude Giroux 1+ blocked shots",
+     "p": 0.2653,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Claude Giroux 2+ blocked shots",
+     "p": 0.0432,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Claude Giroux 3+ blocked shots",
+     "p": 0.0064,
+     "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 492,
+   "removed_count": 468,
    "notes": [
     "OTT lines are stale: legs that depend on it are re-run once it is confirmed",
     "BUF starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip",
-    "no 8-leg slip: the 15 floor rungs (12 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
+    "no 8-leg slip: the 19 floor rungs (16 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
     "no on-request shots & points 8-leg slip: the most likely one is 4.1%, under the 5% a slip needs"
    ],
    "projections": [
@@ -2879,7 +3011,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-sc1-8481596",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -2899,7 +3031,7 @@
      "prob": 0.3609,
      "prob_raw": 0.3108,
      "cal_shift": 0.2248,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -2914,7 +3046,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 1, 0, 2, 0, 0)",
       "Hit in 31.1% of 20,000 simulated games",
       "Calibrated from graded legs: 31.1% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT",
      "game_id": 2026020531
@@ -2923,7 +3055,7 @@
    "chance": 0.36085,
    "miss": 0.63915,
    "fair_price": 177,
-   "book_price": 165,
+   "book_price": 170,
    "games": [
     "BUF @ OTT"
    ],
@@ -2942,7 +3074,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-sc1-8482116",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -3005,7 +3137,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-sc1-8480208",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -3025,7 +3157,7 @@
      "prob": 0.3362,
      "prob_raw": 0.288,
      "cal_shift": 0.2248,
-     "price": 235.0,
+     "price": 225.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -3040,7 +3172,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 1, 1, 0, 0, 0, 0, 1, 0)",
       "Hit in 28.8% of 20,000 simulated games",
       "Calibrated from graded legs: 28.8% raw reads 33.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT",
      "game_id": 2026020531
@@ -3049,7 +3181,7 @@
    "chance": 0.3362,
    "miss": 0.6638,
    "fair_price": 197,
-   "book_price": 235,
+   "book_price": 225,
    "games": [
     "BUF @ OTT"
    ],
@@ -3068,7 +3200,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-sc1-8481528",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -3121,7 +3253,7 @@
      "prob": 0.3609,
      "prob_raw": 0.3108,
      "cal_shift": 0.2248,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -3136,7 +3268,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 1, 0, 2, 0, 0)",
       "Hit in 31.1% of 20,000 simulated games",
       "Calibrated from graded legs: 31.1% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT",
      "game_id": 2026020531
@@ -3145,7 +3277,7 @@
    "chance": 0.13885,
    "miss": 0.86115,
    "fair_price": 620,
-   "book_price": 748,
+   "book_price": 764,
    "games": [
     "BUF @ OTT"
    ],
@@ -3164,7 +3296,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-sc2-8481596-8482116",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -3217,7 +3349,7 @@
      "prob": 0.3362,
      "prob_raw": 0.288,
      "cal_shift": 0.2248,
-     "price": 235.0,
+     "price": 225.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -3232,7 +3364,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 1, 1, 0, 0, 0, 0, 1, 0)",
       "Hit in 28.8% of 20,000 simulated games",
       "Calibrated from graded legs: 28.8% raw reads 33.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT",
      "game_id": 2026020531
@@ -3241,7 +3373,7 @@
    "chance": 0.11245,
    "miss": 0.88755,
    "fair_price": 789,
-   "book_price": 821,
+   "book_price": 794,
    "games": [
     "BUF @ OTT"
    ],
@@ -3260,7 +3392,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-sc2-8480208-8481528",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -3313,7 +3445,7 @@
      "prob": 0.3609,
      "prob_raw": 0.3108,
      "cal_shift": 0.2248,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -3328,7 +3460,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 1, 0, 2, 0, 0)",
       "Hit in 31.1% of 20,000 simulated games",
       "Calibrated from graded legs: 31.1% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT",
      "game_id": 2026020531
@@ -3370,7 +3502,7 @@
    "chance": 0.048,
    "miss": 0.952,
    "fair_price": 1983,
-   "book_price": 2232,
+   "book_price": 2276,
    "games": [
     "BUF @ OTT"
    ],
@@ -3390,7 +3522,7 @@
    ],
    "longshot": true,
    "id": "2026-12-14-sc3-8480208-8481596-8482116",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -3451,7 +3583,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-ptsx1",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -3548,7 +3680,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-anyx2",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -3678,7 +3810,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-anyx3",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -3773,7 +3905,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-pgax2",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   },
   {
@@ -3901,7 +4033,7 @@
     "BUF @ OTT"
    ],
    "id": "2026-12-14-pgax3",
-   "made_at": "2026-12-14T17:49:57+00:00",
+   "made_at": "2026-12-14T18:15:48+00:00",
    "start_utc": "2026-12-14T19:00:00Z"
   }
  ],
@@ -3955,7 +4087,7 @@
    "game_id": 2026020531,
    "prob": 0.3609,
    "prob_raw": 0.3108,
-   "price": 165.0,
+   "price": 170.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
@@ -3979,7 +4111,7 @@
    "game_id": 2026020531,
    "prob": 0.3362,
    "prob_raw": 0.288,
-   "price": 235.0,
+   "price": 225.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
