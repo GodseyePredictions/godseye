@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "made_at": "2026-12-14T17:49:57+00:00",
+ "made_at": "2026-12-14T18:15:48+00:00",
  "status": "gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop",
  "preview": false,
  "early": false,
@@ -23,7 +23,7 @@
     "OTT lines are stale: legs that depend on it are re-run once it is confirmed",
     "BUF starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip",
-    "no 8-leg slip: the 15 floor rungs (12 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
+    "no 8-leg slip: the 19 floor rungs (16 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
     "no on-request shots & points 8-leg slip: the most likely one is 4.1%, under the 5% a slip needs"
    ],
    "prop_prices": true,
@@ -203,10 +203,10 @@
      "market": "total",
      "side": "over",
      "line": 6.5,
-     "price": 100.0,
+     "price": 102.0,
      "model_prob": 0.5198,
-     "implied_prob": 0.4764,
-     "edge": 0.0434,
+     "implied_prob": 0.4721,
+     "edge": 0.0477,
      "tier": "play"
     },
     {
@@ -232,17 +232,6 @@
      "tier": null
     },
     {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "BUF",
-     "line": 0.0,
-     "price": 200.0,
-     "model_prob": 0.329,
-     "implied_prob": 0.3127,
-     "edge": 0.0163,
-     "tier": null
-    },
-    {
      "book": "draftkings",
      "market": "spread",
      "side": "BUF",
@@ -255,24 +244,35 @@
     },
     {
      "book": "fanduel",
-     "market": "spread",
-     "side": "BUF",
-     "line": 1.5,
-     "price": -194.0,
-     "model_prob": 0.6347,
-     "implied_prob": 0.6281,
-     "edge": 0.0065,
+     "market": "ml3",
+     "side": "draw",
+     "line": 0.0,
+     "price": 340.0,
+     "model_prob": 0.2207,
+     "implied_prob": 0.212,
+     "edge": 0.0087,
      "tier": null
     },
     {
      "book": "fanduel",
      "market": "ml3",
-     "side": "draw",
+     "side": "BUF",
      "line": 0.0,
-     "price": 330.0,
-     "model_prob": 0.2207,
-     "implied_prob": 0.2182,
-     "edge": 0.0025,
+     "price": 190.0,
+     "model_prob": 0.329,
+     "implied_prob": 0.3216,
+     "edge": 0.0074,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "BUF",
+     "line": 1.5,
+     "price": -200.0,
+     "model_prob": 0.6347,
+     "implied_prob": 0.6341,
+     "edge": 0.0005,
      "tier": null
     },
     {
@@ -280,10 +280,10 @@
      "market": "spread",
      "side": "OTT",
      "line": -1.5,
-     "price": 156.0,
+     "price": 160.0,
      "model_prob": 0.3654,
-     "implied_prob": 0.3719,
-     "edge": -0.0065,
+     "implied_prob": 0.3659,
+     "edge": -0.0005,
      "tier": null
     },
     {
@@ -299,6 +299,17 @@
     },
     {
      "book": "fanduel",
+     "market": "ml3",
+     "side": "OTT",
+     "line": 0.0,
+     "price": 100.0,
+     "model_prob": 0.4503,
+     "implied_prob": 0.4664,
+     "edge": -0.016,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
      "market": "ml",
      "side": "OTT",
      "line": 0.0,
@@ -306,17 +317,6 @@
      "model_prob": 0.5638,
      "implied_prob": 0.5802,
      "edge": -0.0164,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "OTT",
-     "line": 0.0,
-     "price": 100.0,
-     "model_prob": 0.4503,
-     "implied_prob": 0.4691,
-     "edge": -0.0187,
      "tier": null
     },
     {
@@ -335,10 +335,10 @@
      "market": "total",
      "side": "under",
      "line": 6.5,
-     "price": -122.0,
+     "price": -124.0,
      "model_prob": 0.4803,
-     "implied_prob": 0.5236,
-     "edge": -0.0434,
+     "implied_prob": 0.5279,
+     "edge": -0.0477,
      "tier": null
     },
     {
@@ -381,7 +381,7 @@
     "line": 1.5,
     "prob": 0.611,
     "prob_raw": 0.6347,
-    "price": -194.0,
+    "price": -200.0,
     "book": "fanduel",
     "bar": 0.8,
     "clears": false,
@@ -650,7 +650,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.1389,
      "miss": 0.8611,
-     "book_price": 748,
+     "book_price": 764,
      "lift": 0.998,
      "priced": true,
      "rungs_verified": true,
@@ -685,7 +685,7 @@
        "market": "goals",
        "team": "OTT",
        "prob": 0.3609,
-       "price": 165.0,
+       "price": 170.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -698,7 +698,7 @@
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 1, 0, 2, 0, 0)",
         "Hit in 31.1% of 20,000 simulated games",
         "Calibrated from graded legs: 31.1% raw reads 36.1% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ OTT"
       }
@@ -819,7 +819,7 @@
      "title": "6-leg slip \u00b7 2+ shots & points (on request)",
      "chance": 0.1053,
      "miss": 0.8947,
-     "book_price": 747,
+     "book_price": 736,
      "lift": 1.159,
      "priced": true,
      "rungs_verified": true,
@@ -925,7 +925,7 @@
        "market": "sog",
        "team": "OTT",
        "prob": 0.6256,
-       "price": -155.0,
+       "price": -160.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -938,7 +938,7 @@
         "Script: OTT project for 26.7 shots on goal against BUF",
         "Hit in 63.4% of 20,000 simulated games",
         "Calibrated from graded legs: 63.4% raw reads 62.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -155 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -160 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ OTT"
       },
@@ -967,7 +967,7 @@
      ]
     }
    ],
-   "removed_count": 492,
+   "removed_count": 468,
    "projections": [
     {
      "player": "Rasmus Dahlin",
@@ -1549,7 +1549,7 @@
    "title": "Anytime scorer single",
    "chance": 0.36085,
    "miss": 0.63915,
-   "book_price": 165,
+   "book_price": 170,
    "games": [
     "BUF @ OTT"
    ],
@@ -1569,7 +1569,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3609,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1582,7 +1582,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 1, 0, 2, 0, 0)",
       "Hit in 31.1% of 20,000 simulated games",
       "Calibrated from graded legs: 31.1% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -1639,7 +1639,7 @@
    "title": "Anytime scorer single",
    "chance": 0.3362,
    "miss": 0.6638,
-   "book_price": 235,
+   "book_price": 225,
    "games": [
     "BUF @ OTT"
    ],
@@ -1659,7 +1659,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3362,
-     "price": 235.0,
+     "price": 225.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1672,7 +1672,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 1, 1, 0, 0, 0, 0, 1, 0)",
       "Hit in 28.8% of 20,000 simulated games",
       "Calibrated from graded legs: 28.8% raw reads 33.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -1684,7 +1684,7 @@
    "title": "Anytime scorer double",
    "chance": 0.13885,
    "miss": 0.86115,
-   "book_price": 748,
+   "book_price": 764,
    "games": [
     "BUF @ OTT"
    ],
@@ -1726,7 +1726,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3609,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1739,7 +1739,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 1, 0, 2, 0, 0)",
       "Hit in 31.1% of 20,000 simulated games",
       "Calibrated from graded legs: 31.1% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -1751,7 +1751,7 @@
    "title": "Anytime scorer double",
    "chance": 0.11245,
    "miss": 0.88755,
-   "book_price": 821,
+   "book_price": 794,
    "games": [
     "BUF @ OTT"
    ],
@@ -1793,7 +1793,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3362,
-     "price": 235.0,
+     "price": 225.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1806,7 +1806,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 1, 1, 0, 0, 0, 0, 1, 0)",
       "Hit in 28.8% of 20,000 simulated games",
       "Calibrated from graded legs: 28.8% raw reads 33.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -1818,7 +1818,7 @@
    "title": "Anytime scorer triple \u00b7 longshot",
    "chance": 0.048,
    "miss": 0.952,
-   "book_price": 2232,
+   "book_price": 2276,
    "games": [
     "BUF @ OTT"
    ],
@@ -1860,7 +1860,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3609,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1873,7 +1873,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 1, 0, 2, 0, 0)",
       "Hit in 31.1% of 20,000 simulated games",
       "Calibrated from graded legs: 31.1% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     },
@@ -2311,7 +2311,7 @@
    "game_id": 2026020531,
    "prob": 0.3609,
    "prob_raw": 0.3108,
-   "price": 165.0,
+   "price": 170.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
@@ -2335,7 +2335,7 @@
    "game_id": 2026020531,
    "prob": 0.3362,
    "prob_raw": 0.288,
-   "price": 235.0,
+   "price": 225.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
