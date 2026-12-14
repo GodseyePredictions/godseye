@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "made_at": "2026-12-14T17:35:06+00:00",
+ "made_at": "2026-12-14T17:49:57+00:00",
  "status": "gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop",
  "preview": false,
  "early": false,
@@ -23,7 +23,8 @@
     "OTT lines are stale: legs that depend on it are re-run once it is confirmed",
     "BUF starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip",
-    "no 8-leg slip: the 15 floor rungs (12 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
+    "no 8-leg slip: the 15 floor rungs (12 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
+    "no on-request shots & points 8-leg slip: the most likely one is 4.1%, under the 5% a slip needs"
    ],
    "prop_prices": true,
    "goalies": {
@@ -393,7 +394,7 @@
      "title": "4-leg slip",
      "chance": 0.66,
      "miss": 0.34,
-     "book_price": -175,
+     "book_price": -170,
      "lift": 1.011,
      "priced": true,
      "rungs_verified": true,
@@ -473,7 +474,7 @@
        "market": "sog",
        "team": "OTT",
        "prob": 0.8914,
-       "price": -1000.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -486,7 +487,7 @@
         "Script: OTT project for 26.7 shots on goal against BUF",
         "Hit in 89.5% of 20,000 simulated games",
         "Calibrated from graded legs: 89.5% raw reads 89.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ OTT"
       }
@@ -498,7 +499,7 @@
      "title": "6-leg slip",
      "chance": 0.479,
      "miss": 0.521,
-     "book_price": 111,
+     "book_price": 116,
      "lift": 1.021,
      "priced": true,
      "rungs_verified": true,
@@ -578,7 +579,7 @@
        "market": "sog",
        "team": "OTT",
        "prob": 0.8914,
-       "price": -1000.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -591,7 +592,7 @@
         "Script: OTT project for 26.7 shots on goal against BUF",
         "Hit in 89.5% of 20,000 simulated games",
         "Calibrated from graded legs: 89.5% raw reads 89.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ OTT"
       },
@@ -600,7 +601,7 @@
        "market": "sog",
        "team": "BUF",
        "prob": 0.8493,
-       "price": -650.0,
+       "price": -600.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -614,7 +615,7 @@
         "Script: BUF project for 24.9 shots on goal against OTT",
         "Hit in 85.4% of 20,000 simulated games",
         "Calibrated from graded legs: 85.4% raw reads 84.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ OTT"
       },
@@ -698,6 +699,268 @@
         "Hit in 31.1% of 20,000 simulated games",
         "Calibrated from graded legs: 31.1% raw reads 36.1% (this market's graded legs hit over the model's call)",
         "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ OTT"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-14-BUF-OTT-sp4",
+     "kind": "sp4",
+     "title": "4-leg slip \u00b7 2+ shots & points (on request)",
+     "chance": 0.256,
+     "miss": 0.744,
+     "book_price": 254,
+     "lift": 1.086,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": null,
+     "kelly_stake": null,
+     "relaxed": true,
+     "filled": true,
+     "note": "Built on the owner's request (14 December 2026) for this game: the most likely slip of 2+ shots on goal legs and 1+ point legs. Relaxed: Zach Benson 2+ shots on goal (66%) is under the 70% leg floor; Tim St\u00fctzle 1+ points (65%) is under the 70% leg floor.",
+     "legs": [
+      {
+       "label": "Tage Thompson 2+ shots on goal",
+       "market": "sog",
+       "team": "BUF",
+       "prob": 0.7628,
+       "price": -525.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 3.14 shots on goal in 20.0 minutes: 16.8 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 8.6 at even strength, 13.7 on the power play, 3.3 shorthanded (31 games this season, shrunk toward his position's rate)",
+        "Adjustments: OTT shots allowed index x0.98; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+        "Tonight's deployment: pp1: 62% of 296s team PP, plus part of his surplus",
+        "Reached 2+ in 6 of his last 10 games (most recent first: 3, 2, 1, 1, 3, 1, 2, 5, 1, 4)",
+        "Script: BUF project for 24.9 shots on goal against OTT",
+        "Hit in 76.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 76.9% raw reads 76.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ OTT"
+      },
+      {
+       "label": "Jack Quinn 2+ shots on goal",
+       "market": "sog",
+       "team": "BUF",
+       "prob": 0.7239,
+       "price": -290.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.87 shots on goal in 18.8 minutes: 15.5 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 8.2 at even strength, 13.2 on the power play, 3.9 shorthanded (31 games this season, shrunk toward his position's rate)",
+        "Adjustments: OTT shots allowed index x0.98; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+        "Tonight's deployment: pp1: 62% of 296s team PP, plus part of his surplus",
+        "Reached 2+ in 9 of his last 10 games (most recent first: 7, 5, 0, 2, 5, 4, 4, 3, 2, 3)",
+        "Script: BUF project for 24.9 shots on goal against OTT",
+        "Hit in 73.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 73.1% raw reads 72.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -290 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ OTT"
+      },
+      {
+       "label": "Zach Benson 2+ shots on goal",
+       "market": "sog",
+       "team": "BUF",
+       "prob": 0.6579,
+       "price": -185.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.48 shots on goal in 20.3 minutes: 16.1 even strength, 3.2 power play, PP1, 1.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.5 at even strength, 11.5 on the power play, 5.1 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: OTT shots allowed index x0.98; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+        "Tonight's deployment: pp1: 62% of 296s team PP, plus part of his surplus",
+        "Reached 2+ in 8 of his last 10 games (most recent first: 2, 7, 3, 2, 1, 4, 3, 2, 1, 2)",
+        "Script: BUF project for 24.9 shots on goal against OTT",
+        "Hit in 66.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 66.6% raw reads 65.8% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ OTT"
+      },
+      {
+       "label": "Tim St\u00fctzle 1+ points",
+       "market": "pts",
+       "team": "OTT",
+       "prob": 0.6485,
+       "price": -230.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 0.91 points in 20.1 minutes: 14.3 even strength, 3.7 power play, 2.2 penalty kill (lines not posted)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+        "OTT expected goals 3.24 before empty net and overtime (0.77 of it on the power play), against Colten Ellis (GSAx +0.01 per 60)",
+        "His share: 0.89 expected goals and 1.50 assists per 60 at even strength, 1.19 and 3.24 on the power play; on the ice for 3.3 team expected goals per 60",
+        "Reached 1+ in 5 of his last 10 games (most recent first: 0, 2, 1, 2, 0, 1, 0, 2, 0, 0)",
+        "Hit in 59.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 59.6% raw reads 64.8% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -230 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ OTT"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-14-BUF-OTT-sp6",
+     "kind": "sp6",
+     "title": "6-leg slip \u00b7 2+ shots & points (on request)",
+     "chance": 0.1053,
+     "miss": 0.8947,
+     "book_price": 747,
+     "lift": 1.159,
+     "priced": true,
+     "rungs_verified": true,
+     "edge": null,
+     "book": null,
+     "kelly_stake": null,
+     "relaxed": true,
+     "filled": true,
+     "note": "Built on the owner's request (14 December 2026) for this game: the most likely slip of 2+ shots on goal legs and 1+ point legs. Relaxed: its chance is under the 12% a standing 6-leg slip needs; Zach Benson 2+ shots on goal (66%) is under the 70% leg floor; Tim St\u00fctzle 1+ points (65%) is under the 70% leg floor; Shane Pinto 2+ shots on goal (63%) is under the 70% leg floor; Dylan Cozens 2+ shots on goal (62%) is under the 70% leg floor; it carries 3 legs under 65% (the standing rule allows 1).",
+     "legs": [
+      {
+       "label": "Tage Thompson 2+ shots on goal",
+       "market": "sog",
+       "team": "BUF",
+       "prob": 0.7628,
+       "price": -525.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 3.14 shots on goal in 20.0 minutes: 16.8 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 8.6 at even strength, 13.7 on the power play, 3.3 shorthanded (31 games this season, shrunk toward his position's rate)",
+        "Adjustments: OTT shots allowed index x0.98; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+        "Tonight's deployment: pp1: 62% of 296s team PP, plus part of his surplus",
+        "Reached 2+ in 6 of his last 10 games (most recent first: 3, 2, 1, 1, 3, 1, 2, 5, 1, 4)",
+        "Script: BUF project for 24.9 shots on goal against OTT",
+        "Hit in 76.9% of 20,000 simulated games",
+        "Calibrated from graded legs: 76.9% raw reads 76.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ OTT"
+      },
+      {
+       "label": "Jack Quinn 2+ shots on goal",
+       "market": "sog",
+       "team": "BUF",
+       "prob": 0.7239,
+       "price": -290.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.87 shots on goal in 18.8 minutes: 15.5 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 2)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 8.2 at even strength, 13.2 on the power play, 3.9 shorthanded (31 games this season, shrunk toward his position's rate)",
+        "Adjustments: OTT shots allowed index x0.98; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+        "Tonight's deployment: pp1: 62% of 296s team PP, plus part of his surplus",
+        "Reached 2+ in 9 of his last 10 games (most recent first: 7, 5, 0, 2, 5, 4, 4, 3, 2, 3)",
+        "Script: BUF project for 24.9 shots on goal against OTT",
+        "Hit in 73.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 73.1% raw reads 72.4% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -290 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ OTT"
+      },
+      {
+       "label": "Zach Benson 2+ shots on goal",
+       "market": "sog",
+       "team": "BUF",
+       "prob": 0.6579,
+       "price": -185.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.48 shots on goal in 20.3 minutes: 16.1 even strength, 3.2 power play, PP1, 1.0 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.5 at even strength, 11.5 on the power play, 5.1 shorthanded (29 games this season, shrunk toward his position's rate)",
+        "Adjustments: OTT shots allowed index x0.98; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+        "Tonight's deployment: pp1: 62% of 296s team PP, plus part of his surplus",
+        "Reached 2+ in 8 of his last 10 games (most recent first: 2, 7, 3, 2, 1, 4, 3, 2, 1, 2)",
+        "Script: BUF project for 24.9 shots on goal against OTT",
+        "Hit in 66.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 66.6% raw reads 65.8% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ OTT"
+      },
+      {
+       "label": "Tim St\u00fctzle 1+ points",
+       "market": "pts",
+       "team": "OTT",
+       "prob": 0.6485,
+       "price": -230.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 0.91 points in 20.1 minutes: 14.3 even strength, 3.7 power play, 2.2 penalty kill (lines not posted)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+        "OTT expected goals 3.24 before empty net and overtime (0.77 of it on the power play), against Colten Ellis (GSAx +0.01 per 60)",
+        "His share: 0.89 expected goals and 1.50 assists per 60 at even strength, 1.19 and 3.24 on the power play; on the ice for 3.3 team expected goals per 60",
+        "Reached 1+ in 5 of his last 10 games (most recent first: 0, 2, 1, 2, 0, 1, 0, 2, 0, 0)",
+        "Hit in 59.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 59.6% raw reads 64.8% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -230 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ OTT"
+      },
+      {
+       "label": "Shane Pinto 2+ shots on goal",
+       "market": "sog",
+       "team": "OTT",
+       "prob": 0.6256,
+       "price": -155.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.32 shots on goal in 19.6 minutes: 14.5 even strength, 2.5 power play, 2.5 penalty kill (lines not posted)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 6.3 at even strength, 13.8 on the power play, 2.4 shorthanded (34 games this season, shrunk toward his position's rate)",
+        "Adjustments: BUF shots allowed index x1.03; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+        "Reached 2+ in 8 of his last 10 games (most recent first: 1, 3, 3, 3, 2, 1, 3, 3, 2, 4)",
+        "Script: OTT project for 26.7 shots on goal against BUF",
+        "Hit in 63.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 63.4% raw reads 62.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -155 for this rung; the price is not an input to the pick"
+       ],
+       "game": "BUF @ OTT"
+      },
+      {
+       "label": "Dylan Cozens 2+ shots on goal",
+       "market": "sog",
+       "team": "OTT",
+       "prob": 0.6163,
+       "price": -220.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_verified": true,
+       "why": [
+        "Projected 2.27 shots on goal in 16.7 minutes: 14.0 even strength, 2.7 power play, 0.0 penalty kill (lines not posted)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.00 from his own baseline); floor rung",
+        "His rates per 60 minutes: 7.3 at even strength, 11.6 on the power play, 3.7 shorthanded (34 games this season, shrunk toward his position's rate)",
+        "Adjustments: BUF shots allowed index x1.03; OTT rink SOG bias x1.01; scaled toward the team's simulated shots x0.96",
+        "Reached 2+ in 8 of his last 10 games (most recent first: 2, 3, 3, 2, 0, 3, 3, 0, 6, 2)",
+        "Script: OTT project for 26.7 shots on goal against BUF",
+        "Hit in 62.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 62.5% raw reads 61.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -220 for this rung; the price is not an input to the pick"
        ],
        "game": "BUF @ OTT"
       }
@@ -1331,7 +1594,7 @@
    "title": "Anytime scorer single",
    "chance": 0.3378,
    "miss": 0.6622,
-   "book_price": 170,
+   "book_price": 175,
    "games": [
     "BUF @ OTT"
    ],
@@ -1351,7 +1614,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3378,
-     "price": 170.0,
+     "price": 175.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1364,7 +1627,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 28.9% of 20,000 simulated games",
       "Calibrated from graded legs: 28.9% raw reads 33.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -1376,7 +1639,7 @@
    "title": "Anytime scorer single",
    "chance": 0.3362,
    "miss": 0.6638,
-   "book_price": 230,
+   "book_price": 235,
    "games": [
     "BUF @ OTT"
    ],
@@ -1396,7 +1659,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3362,
-     "price": 230.0,
+     "price": 235.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1409,7 +1672,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 1, 1, 0, 0, 0, 0, 1, 0)",
       "Hit in 28.8% of 20,000 simulated games",
       "Calibrated from graded legs: 28.8% raw reads 33.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +230 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -1488,7 +1751,7 @@
    "title": "Anytime scorer double",
    "chance": 0.11245,
    "miss": 0.88755,
-   "book_price": 791,
+   "book_price": 821,
    "games": [
     "BUF @ OTT"
    ],
@@ -1508,7 +1771,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3378,
-     "price": 170.0,
+     "price": 175.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1521,7 +1784,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 28.9% of 20,000 simulated games",
       "Calibrated from graded legs: 28.9% raw reads 33.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     },
@@ -1530,7 +1793,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3362,
-     "price": 230.0,
+     "price": 235.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1543,7 +1806,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 1, 1, 1, 0, 0, 0, 0, 1, 0)",
       "Hit in 28.8% of 20,000 simulated games",
       "Calibrated from graded legs: 28.8% raw reads 33.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +230 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -1555,7 +1818,7 @@
    "title": "Anytime scorer triple \u00b7 longshot",
    "chance": 0.048,
    "miss": 0.952,
-   "book_price": 2190,
+   "book_price": 2232,
    "games": [
     "BUF @ OTT"
    ],
@@ -1619,7 +1882,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3378,
-     "price": 170.0,
+     "price": 175.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1632,7 +1895,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 28.9% of 20,000 simulated games",
       "Calibrated from graded legs: 28.9% raw reads 33.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -1644,7 +1907,7 @@
    "title": "Points & assists single",
    "chance": 0.6485,
    "miss": 0.3515,
-   "book_price": -235,
+   "book_price": -230,
    "games": [
     "BUF @ OTT"
    ],
@@ -1664,7 +1927,7 @@
      "market": "pts",
      "team": "OTT",
      "prob": 0.6485,
-     "price": -235.0,
+     "price": -230.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1676,7 +1939,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 2, 1, 2, 0, 1, 0, 2, 0, 0)",
       "Hit in 59.6% of 20,000 simulated games",
       "Calibrated from graded legs: 59.6% raw reads 64.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -230 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -1846,7 +2109,7 @@
    "title": "Points, goals & assists 2-leg",
    "chance": 0.26555,
    "miss": 0.73445,
-   "book_price": 356,
+   "book_price": 359,
    "games": [
     "BUF @ OTT"
    ],
@@ -1888,7 +2151,7 @@
      "market": "pts",
      "team": "OTT",
      "prob": 0.6485,
-     "price": -235.0,
+     "price": -230.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1900,7 +2163,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 2, 1, 2, 0, 1, 0, 2, 0, 0)",
       "Hit in 59.6% of 20,000 simulated games",
       "Calibrated from graded legs: 59.6% raw reads 64.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -230 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -1912,7 +2175,7 @@
    "title": "Points, goals & assists 3-leg",
    "chance": 0.09415,
    "miss": 0.90585,
-   "book_price": 1132,
+   "book_price": 1163,
    "games": [
     "BUF @ OTT"
    ],
@@ -1954,7 +2217,7 @@
      "market": "goals",
      "team": "OTT",
      "prob": 0.3378,
-     "price": 170.0,
+     "price": 175.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1967,7 +2230,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 28.9% of 20,000 simulated games",
       "Calibrated from graded legs: 28.9% raw reads 33.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     },
@@ -1976,7 +2239,7 @@
      "market": "pts",
      "team": "OTT",
      "prob": 0.6485,
-     "price": -235.0,
+     "price": -230.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -1988,7 +2251,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 2, 1, 2, 0, 1, 0, 2, 0, 0)",
       "Hit in 59.6% of 20,000 simulated games",
       "Calibrated from graded legs: 59.6% raw reads 64.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -230 for this rung; the price is not an input to the pick"
      ],
      "game": "BUF @ OTT"
     }
@@ -2060,7 +2323,7 @@
    "game_id": 2026020531,
    "prob": 0.3378,
    "prob_raw": 0.2895,
-   "price": 170.0,
+   "price": 175.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
@@ -2072,7 +2335,7 @@
    "game_id": 2026020531,
    "prob": 0.3362,
    "prob_raw": 0.288,
-   "price": 230.0,
+   "price": 235.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true

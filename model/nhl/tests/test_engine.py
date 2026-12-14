@@ -1206,6 +1206,42 @@ def test_request_deep_relaxes_the_least_and_says_so():
         assert "is under the 70% leg floor" in by["deep8"]["note"]
 
 
+def test_request_sog2_carries_two_shot_and_point_legs():
+    """Owner, 14 December 2026: slips of 2+ shots on goal legs and 1+ point legs for one game. Each size takes the least
+    relaxed step that builds it, names each leg under the floor, keeps weak legs off and nothing under 5%."""
+    from nhl.config import CONFIG
+    rng = np.random.default_rng(14)
+    n = 4000
+
+    def leg(market, pid, p, rung, price=-150, matchup="neutral", team="OTT"):
+        hits = rng.random(n) < p
+        return {"kind": "prop", "market": market, "team": team, "player_id": pid, "player": f"P{pid}", "rung": rung, "price": price,
+                "book": "draftkings", "p": float(hits.mean()), "hits": hits, "rung_verified": True, "label": f"P{pid} {rung}+ {market}",
+                "matchup": matchup, "script": f"shots:{team}" if market == "sog" else None, "line_slot": None, "top_line": False}
+    legs = [leg("sog", i, 0.92, 1, price=-800, team="OTT" if i % 2 else "BUF") for i in range(1, 7)]      # 1+ rungs: never used
+    legs += [leg("sog", i, p, 2, team="OTT" if i % 2 else "BUF") for i, p in zip(range(1, 7), (0.78, 0.74, 0.68, 0.66, 0.60, 0.45))]
+    legs += [leg("sog", 50, 0.80, 2, matchup="weak")]                                                      # weak: stays off
+    legs += [leg("pts", 20, 0.72, 1), leg("pts", 21, 0.64, 1, team="BUF"), leg("pts", 22, 0.58, 1), leg("pts", 23, 0.80, 1, price=None)]
+    cfg = {**CONFIG, "tickets": {**CONFIG["tickets"], "request_sog2": {**CONFIG["tickets"]["request_sog2"], "games": {"2026-12-14": ["BUF@OTT"]}}}}
+    assert tickets.request_mix_on({"away": "BUF", "home": "OTT", "date_et": "2026-12-14"}, cfg, key="request_sog2")
+    assert not tickets.request_mix_on({"away": "FLA", "home": "PHI", "date_et": "2026-12-14"}, cfg, key="request_sog2")
+    slips, notes = tickets.request_sog2(legs, cfg)
+    by = {s["kind"]: s for s in slips}
+    assert "sp4" in by
+    assert set(by) | {f"sp{x}" for x in (4, 6, 8) if any(f"{x}-leg" in m for m in notes)} == {"sp4", "sp6", "sp8"}
+    for s in slips:
+        assert s["relaxed"] and s["filled"] and "owner's request" in s["note"]
+        assert s["chance"] >= cfg["tickets"]["min_chance"]
+        names = [l["label"] for l in s["legs"]]
+        assert all("2+ sog" in x or "1+ pts" in x for x in names)                          # no 1+ shots rung
+        assert any("2+ sog" in x for x in names) and any("1+ pts" in x for x in names)     # at least one of each kind
+        assert not {"P50", "P23", "P6"} & {l["player"] for l in s["legs"]}                 # weak, unlisted and under 50% never fill
+        assert len({l["player"] for l in s["legs"]}) == len(s["legs"])                     # one leg a player
+    four = by["sp4"]                                                                       # only three legs clear the floor
+    assert "is under the 70% leg floor" in four["note"]
+    assert tickets.request_sog2([l for l in legs if l["market"] != "pts"], cfg)[0] == []   # no points leg: none is built
+
+
 def test_request_hb_carries_each_market_and_steps_shots():
     """Owner, 7 December 2026: hits, blocks, shots and points on one game's slips. Unlisted rungs carry no price and are no
     calibration sample; a strong shots leg steps up a listed rung down to 65%."""
