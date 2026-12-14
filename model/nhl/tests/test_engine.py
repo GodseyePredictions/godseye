@@ -1286,8 +1286,9 @@ def test_request_pg_extra_lets_weak_marks_on_and_names_them():
                 "matchup": matchup, "script": None, "line_slot": None, "top_line": False}
     legs = [leg("goals", 1, 0.55, "BUF", "weak"), leg("goals", 2, 0.52, "BUF", "weak"), leg("goals", 3, 0.45, "OTT"), leg("goals", 4, 0.40, "OTT"),
             leg("pts", 5, 0.75, "BUF", "weak"), leg("pts", 6, 0.72, "BUF", "weak"), leg("pts", 7, 0.66, "OTT"), leg("pts", 8, 0.62, "OTT")]
-    assert tickets.request_pg_extra(legs, CONFIG) == ([], [])                              # nothing named: nothing built
-    cfg = {**CONFIG, "tickets": {**CONFIG["tickets"], "request_pg": {**CONFIG["tickets"]["request_pg"], "extra": ["each", "weak"]}}}
+    on = lambda extra: {**CONFIG, "tickets": {**CONFIG["tickets"], "request_pg": {**CONFIG["tickets"]["request_pg"], "extra": extra}}}   # noqa: E731
+    assert tickets.request_pg_extra(legs, on([])) == ([], [])                              # nothing named: nothing built
+    cfg = on(["each", "weak"])
     by = {s["kind"]: s for s in tickets.request_pg_extra(legs, cfg)[0]}
     each, weak = by["pg4t"], by["pg4w"]
     assert {l["player"] for l in weak["legs"]} == {"P1", "P2", "P5", "P6"}                # the most likely, all weak-marked
