@@ -48998,6 +48998,106 @@
    "sport": "NHL",
    "refill_of": "2026-12-13-nhl-tier-late-600",
    "made_at": "2026-12-13T23:17:07+00:00"
+  },
+  {
+   "id": "2026-12-14-cross-sgp-nhl-nfl",
+   "kind": "sgp",
+   "title": "Cross-sport multi-SGP \u00b7 NHL + NFL",
+   "date": "2026-12-14",
+   "sports": [
+    "NHL",
+    "NFL"
+   ],
+   "chance": 0.37224,
+   "miss": 0.62776,
+   "book_price": null,
+   "start_utc": "2026-12-14T19:00:00+00:00",
+   "how_chosen": "each sport's highest-chance core slip (its best 4-leg), joined; chosen by the algorithms' chance alone",
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "BUF @ OTT",
+     "game_id": "2026020531",
+     "start_utc": "2026-12-14T19:00:00+00:00",
+     "kind": "core",
+     "id": "2026-12-14-BUF-OTT-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.66,
+     "price": -175,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Zach Benson 1+ shots on goal",
+       "p": 0.9116,
+       "price": -800.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Shane Pinto 1+ shots on goal",
+       "p": 0.8976,
+       "price": -650.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Dylan Cozens 1+ shots on goal",
+       "p": 0.8952,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Tim St\u00fctzle 1+ shots on goal",
+       "p": 0.8914,
+       "price": -1000.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NFL",
+     "game": "PIT @ JAX",
+     "game_id": "2026_14_PIT_JAX",
+     "start_utc": "2026-12-15T01:15:00+00:00",
+     "kind": "core",
+     "id": "2026_14_PIT_JAX-sgp4",
+     "title": "4-leg SGP",
+     "chance": 0.564,
+     "price": null,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Jakobi Meyers 2+ receptions",
+       "p": 0.8843,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jaylen Warren 10+ carries",
+       "p": 0.8429,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jakobi Meyers 20+ rec yds",
+       "p": 0.8299,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Jaylen Warren 30+ rush yds",
+       "p": 0.7507,
+       "price": null,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "made_at": "2026-12-14T17:40:59+00:00"
   }
  ],
  "note": "private: every cross-sport slip issued, with the time it was made; never shown on the site",
@@ -57326,6 +57426,138 @@
    ],
    "shares_locked": [
     "Brayden Point"
+   ]
+  },
+  {
+   "id": "2026-12-14-ladder-nfl-1",
+   "sport": "NFL",
+   "date": "2026-12-14",
+   "slot": 1,
+   "pick": true,
+   "kind": "single",
+   "title": "Bhayshul Tuten anytime TD",
+   "chance": 0.36718,
+   "miss": 0.63282,
+   "price": null,
+   "priced": false,
+   "exact": true,
+   "book": "DraftKings",
+   "start_utc": "2026-12-15T01:15:00+00:00",
+   "games": [
+    "PIT @ JAX"
+   ],
+   "early": false,
+   "who": [
+    "Bhayshul Tuten"
+   ],
+   "note": "A straight single. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200. Bhayshul Tuten: single only this week.",
+   "parts": [],
+   "made_at": "2026-12-14T17:40:59+00:00",
+   "legs": [
+    {
+     "label": "Bhayshul Tuten anytime TD",
+     "p": 0.36718,
+     "price": null,
+     "book": "DraftKings",
+     "game": "PIT @ JAX",
+     "start_utc": "2026-12-15T01:15:00+00:00",
+     "mark": "weak",
+     "from": "Anytime TD board",
+     "why": [
+      "Weak matchup: stingy against the run (4th fewest rush yds to backs of 32).",
+      "Touchdown mark weak: the defence is stingy in the red zone against backs' rushing TDs (0.42 a game, 4th fewest of 32).",
+      "Weather: rain, 68\u00b0F, wind 10 mph: backs up a step, passing game down a step."
+     ],
+     "early": false
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-ladder-nhl-1",
+   "sport": "NHL",
+   "date": "2026-12-14",
+   "slot": 1,
+   "pick": true,
+   "kind": "single",
+   "title": "Tim St\u00fctzle anytime goal scorer",
+   "chance": 0.3609,
+   "miss": 0.6391,
+   "price": 165,
+   "priced": true,
+   "exact": true,
+   "book": "DraftKings",
+   "start_utc": "2026-12-14T19:00:00+00:00",
+   "games": [
+    "BUF @ OTT"
+   ],
+   "early": true,
+   "who": [
+    "Tim St\u00fctzle"
+   ],
+   "note": "A straight single at DraftKings: the listed price is exact.",
+   "parts": [],
+   "made_at": "2026-12-14T17:40:59+00:00",
+   "legs": [
+    {
+     "label": "Tim St\u00fctzle anytime goal scorer",
+     "p": 0.3609,
+     "price": 165.0,
+     "book": "DraftKings",
+     "game": "BUF @ OTT",
+     "start_utc": "2026-12-14T19:00:00+00:00",
+     "mark": "neutral",
+     "from": "Anytime goal scorer",
+     "why": [
+      "Projected 0.37 goals in 20.1 minutes: 14.3 even strength, 3.7 power play, 2.2 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+      "OTT expected goals 3.24 before empty net and overtime (0.77 of it on the power play), against Colten Ellis (GSAx +0.01 per 60)"
+     ],
+     "early": true
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-ladder-nhl-2",
+   "sport": "NHL",
+   "date": "2026-12-14",
+   "slot": 2,
+   "pick": false,
+   "kind": "single",
+   "title": "Drake Batherson anytime goal scorer",
+   "chance": 0.3378,
+   "miss": 0.6622,
+   "price": 170,
+   "priced": true,
+   "exact": true,
+   "book": "DraftKings",
+   "start_utc": "2026-12-14T19:00:00+00:00",
+   "games": [
+    "BUF @ OTT"
+   ],
+   "early": true,
+   "who": [
+    "Drake Batherson"
+   ],
+   "note": "A straight single at DraftKings: the listed price is exact.",
+   "parts": [],
+   "made_at": "2026-12-14T17:40:59+00:00",
+   "legs": [
+    {
+     "label": "Drake Batherson anytime goal scorer",
+     "p": 0.3378,
+     "price": 170.0,
+     "book": "DraftKings",
+     "game": "BUF @ OTT",
+     "start_utc": "2026-12-14T19:00:00+00:00",
+     "mark": "neutral",
+     "from": "Anytime scorer single",
+     "why": [
+      "Projected 0.34 goals in 16.8 minutes: 13.5 even strength, 3.3 power play, 0.0 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+      "OTT expected goals 3.24 before empty net and overtime (0.77 of it on the power play), against Colten Ellis (GSAx +0.01 per 60)"
+     ],
+     "early": true
+    }
    ]
   }
  ]
