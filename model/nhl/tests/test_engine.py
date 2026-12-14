@@ -1272,6 +1272,33 @@ def test_request_pg_two_point_getters_two_scorers():
     assert none == [] and "no on-request points & scorers slip" in why[0]
 
 
+def test_request_pg_extra_lets_weak_marks_on_and_names_them():
+    """Owner, 14 December 2026: the further shapes are built only when named in config; "each" takes a point getter and a
+    scorer from each team, "weak" the most likely two and two; a weak-marked leg is named in the note."""
+    from nhl.config import CONFIG
+    rng = np.random.default_rng(16)
+    n = 4000
+
+    def leg(market, pid, p, team, matchup="neutral"):
+        hits = rng.random(n) < p
+        return {"kind": "prop", "market": market, "team": team, "player_id": pid, "player": f"P{pid}", "rung": 1, "price": 150,
+                "book": "draftkings", "p": float(hits.mean()), "hits": hits, "rung_verified": True, "label": f"P{pid} 1+ {market}",
+                "matchup": matchup, "script": None, "line_slot": None, "top_line": False}
+    legs = [leg("goals", 1, 0.55, "BUF", "weak"), leg("goals", 2, 0.52, "BUF", "weak"), leg("goals", 3, 0.45, "OTT"), leg("goals", 4, 0.40, "OTT"),
+            leg("pts", 5, 0.75, "BUF", "weak"), leg("pts", 6, 0.72, "BUF", "weak"), leg("pts", 7, 0.66, "OTT"), leg("pts", 8, 0.62, "OTT")]
+    assert tickets.request_pg_extra(legs, CONFIG) == ([], [])                              # nothing named: nothing built
+    cfg = {**CONFIG, "tickets": {**CONFIG["tickets"], "request_pg": {**CONFIG["tickets"]["request_pg"], "extra": ["each", "weak"]}}}
+    by = {s["kind"]: s for s in tickets.request_pg_extra(legs, cfg)[0]}
+    each, weak = by["pg4t"], by["pg4w"]
+    assert {l["player"] for l in weak["legs"]} == {"P1", "P2", "P5", "P6"}                # the most likely, all weak-marked
+    for mk in ("goals", "pts"):                                                            # one of each kind a team
+        assert sorted(l["team"] for l in legs if l["market"] == mk and l["player"] in {x["player"] for x in each["legs"]}) == ["BUF", "OTT"]
+    for s in (each, weak):
+        assert s["relaxed"] and s["filled"] and "weak matchup" in s["note"] and "owner's request" in s["note"]
+    assert tickets.request_pg(legs, cfg)[0][0]["kind"] == "pg4"                            # the first slip is untouched
+    assert not {"P1", "P2", "P5", "P6"} & {l["player"] for l in tickets.request_pg(legs, cfg)[0][0]["legs"]}
+
+
 def test_request_hb_carries_each_market_and_steps_shots():
     """Owner, 7 December 2026: hits, blocks, shots and points on one game's slips. Unlisted rungs carry no price and are no
     calibration sample; a strong shots leg steps up a listed rung down to 65%."""

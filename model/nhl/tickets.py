@@ -1373,6 +1373,60 @@ def request_pg(legs: list, cfg, explain=None) -> tuple[list, list]:
                     {"relaxed": True, "filled": True, "note": PG_NOTE + " Relaxed: " + "; ".join(said) + "."})], []
 
 
+PGX = {"each": ("pg4t", "one point getter and one goal scorer from each team", "one point getter & one goal scorer a team"),
+       "weak": ("pg4w", "two 1+ point legs and two anytime goal scorers, weak-marked legs let on", "2 point getters & 2 goal scorers, weak marks let on")}
+
+
+def request_pg_extra(legs: list, cfg, explain=None) -> tuple[list, list]:
+    """Further on-request shapes of the points & scorers slip (owner, 14 December 2026, after asking why it carried no
+    Buffalo player), each named in `request_pg.extra`: "each" is one 1+ point leg and one anytime scorer from each team;
+    "weak" is the most likely two and two. Both let weak-marked legs on, and the note names each one. Everything else is
+    `request_pg`'s: a scorer at `atg_min_prob`, point legs at the points bar first and then down to `min_leg_prob`, listed
+    rungs, four players, the 5% bar, `relaxed` and `filled`. Returns (slips, notes)."""
+    c, m, rp = cfg["tickets"], cfg["tickets"]["multi"], cfg["tickets"]["request_pg"]
+    bar, low, size = m["points_min_prob"], rp.get("min_leg_prob", 0.5), 4
+    ok = lambda l: l.get("kind") == "prop" and l.get("price") is not None and l.get("rung_verified") and l["rung"] == 1   # noqa: E731
+    goals = sorted([{**l, "label": f"{l['player']} anytime goal scorer"} for l in legs if ok(l) and l["market"] == "goals"
+                    and l["p"] >= c["atg_min_prob"]], key=lambda l: -l["p"])[:rp.get("goal_pool", 8)]
+    pts = sorted([l for l in legs if ok(l) and l["market"] == "pts" and l["p"] >= low], key=lambda l: -l["p"])[:rp.get("pts_pool", 8)]
+    relax = {**cfg, "tickets": {**c, "max_sub65_legs": size}}
+    out, notes = [], []
+    for key in rp.get("extra", []):
+        kind, what, title = PGX[key]
+        split = lambda xs: len({l["team"] for l in xs}) == 2             # noqa: E731
+        best, top = None, 0.0
+        for pool in ([l for l in pts if l["p"] >= bar], pts):
+            for ps in combinations(pool, 2):
+                for gs in combinations(goals, 2):
+                    sel = ps + gs
+                    if key == "each" and not (split(ps) and split(gs)):
+                        continue
+                    if len({l["player_id"] for l in sel}) < size or not nhl_allowed(sel, relax):
+                        continue
+                    j = float(np.array([l["hits"] for l in sel]).all(0).mean())
+                    top = max(top, j)
+                    if j >= c.get("min_chance", 0.0) and (best is None or j > best[0]):
+                        best = (j, list(sel))
+            if best:
+                break
+        if best is None:
+            notes.append(f"no on-request slip of {what}: " + (f"the most likely one is {top:.1%}, under the {c.get('min_chance', 0):.0%} a slip needs"
+                         if top else "the game's listed legs make none"))
+            continue
+        j, sel = best
+        sel = sorted(sel, key=lambda l: -l["p"])
+        said = [f"{l['label']} is a weak matchup, which stays off a standing slip" for l in sel if l.get("matchup") == "weak"]
+        said += [f"{l['label']} ({l['p']:.0%}) is under the {bar:.0%} a point leg needs" for l in sel if l["market"] == "pts" and l["p"] < bar]
+        sub = sum(l["p"] < c["sub65_prob"] for l in sel)
+        said.append(f"it carries {sub} legs under {c['sub65_prob']:.0%} (the standing rule allows {c['max_sub65_legs']}), the scorers among them")
+        if j < c["ticket_min_joint"].get(size, 0.0):
+            said.append(f"its chance is under the {c['ticket_min_joint'][size]:.0%} a standing {size}-leg slip needs")
+        note = f"Built on the owner's request (14 December 2026) for this game: the most likely slip of {what}, four different players. Relaxed: " + "; ".join(said) + "."
+        sel = [{**l, "why": explain(l) if explain else l.get("why", [])} for l in sel]
+        out.append(_ticket(kind, f"{size}-leg slip · {title} (on request)", sel, cfg, {"relaxed": True, "filled": True, "note": note}))
+    return out, notes
+
+
 def unlisted_reads(PS, S, cfg, markets=("hits", "blk")) -> list:
     """The engine's own reads for markets no feed book lists (hits, blocked shots): each player's highest paper rung at the
     leg floor, with his matchup mark. A read, never a leg: a slip takes a rung only when a book lists it."""

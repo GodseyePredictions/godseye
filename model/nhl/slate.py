@@ -118,6 +118,8 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
         T.setdefault("notes", []).extend(snotes)
     if tickets.request_mix_on({"away": away, "home": home, "date_et": game["date_et"]}, cfg, key="request_pg"):  # owner, 14 December 2026
         pg, pnotes = tickets.request_pg(T["legs"], cfg, explain=ex)
+        px, xnotes = tickets.request_pg_extra(T["legs"], cfg, explain=ex)
+        pg, pnotes = pg + px, pnotes + xnotes
         T["tickets"] += pg
         T.setdefault("notes", []).extend(pnotes)
     gates_ok = G["goalies_ok"] and all(v["ok"] for v in G["lines"].values())
