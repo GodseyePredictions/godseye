@@ -1325,6 +1325,54 @@ def request_sog2(legs: list, cfg, explain=None) -> tuple[list, list]:
     return out, notes
 
 
+PG_NOTE = "Built on the owner's request (14 December 2026) for this game: the most likely slip of two 1+ point legs and two anytime goal scorers, four different players."
+
+
+def request_pg(legs: list, cfg, explain=None) -> tuple[list, list]:
+    """On-request slip for one game (owner, 14 December 2026: "Let's do 2 point getters and 2 goal scorers"): `points`
+    1+ point legs and `scorers` anytime goal scorer legs, different players, counted together from the game's
+    simulations, the most likely set by the model's chance alone. A scorer keeps `atg_min_prob`. The builder relaxes the
+    least: every point leg at the points bar (`multi.points_min_prob`) first; then point legs under it, none under
+    `min_leg_prob`. Scorer legs are under 65%, so the cap on legs under 65% is not asked for, and neither is the size's
+    joint floor; the 5% bar is. Weak matchups stay off and every leg is a rung a book lists. The note names what was
+    relaxed. The slip carries `relaxed` and `filled`, so no cross-game or cross-sport builder joins it. Returns (slips, notes)."""
+    c, m, rp = cfg["tickets"], cfg["tickets"]["multi"], cfg["tickets"]["request_pg"]
+    npts, ngoal = rp.get("points", 2), rp.get("scorers", 2)
+    size, bar, low = npts + ngoal, m["points_min_prob"], rp.get("min_leg_prob", 0.5)
+    ok = lambda l: (l.get("kind") == "prop" and l.get("price") is not None and l.get("rung_verified")   # noqa: E731
+                    and l.get("matchup") != "weak" and l["rung"] == 1)
+    goals = sorted([{**l, "label": f"{l['player']} anytime goal scorer"} for l in legs if ok(l) and l["market"] == "goals"
+                    and l["p"] >= c["atg_min_prob"]], key=lambda l: -l["p"])[:rp.get("goal_pool", 8)]
+    pts = sorted([l for l in legs if ok(l) and l["market"] == "pts" and l["p"] >= low], key=lambda l: -l["p"])[:rp.get("pts_pool", 8)]
+    relax = {**cfg, "tickets": {**c, "max_sub65_legs": size}}
+    best, top = None, 0.0
+    for pool in ([l for l in pts if l["p"] >= bar], pts):
+        for ps in combinations(pool, npts):
+            for gs in combinations(goals, ngoal):
+                sel = ps + gs
+                if len({l["player_id"] for l in sel}) < size or not nhl_allowed(sel, relax):
+                    continue
+                j = float(np.array([l["hits"] for l in sel]).all(0).mean())
+                top = max(top, j)
+                if j >= c.get("min_chance", 0.0) and (best is None or j > best[0]):
+                    best = (j, list(sel))
+        if best:
+            break                                                       # the least relaxed step that builds it
+    if best is None:
+        return [], ["no on-request points & scorers slip: " + (f"the most likely one is {top:.1%}, under the {c.get('min_chance', 0):.0%} a slip needs"
+                    if top else f"the game has no {npts} listed 1+ point legs at {low:.0%} or better and {ngoal} listed scorers at "
+                    f"{c['atg_min_prob']:.0%} or better on different players, with no weak matchup")]
+    j, sel = best
+    said = [f"{l['label']} ({l['p']:.0%}) is under the {bar:.0%} a point leg needs" for l in sel if l["market"] == "pts" and l["p"] < bar]
+    sub = sum(l["p"] < c["sub65_prob"] for l in sel)
+    said.append(f"it carries {sub} legs under {c['sub65_prob']:.0%} (the standing rule allows {c['max_sub65_legs']}), the scorers among them")
+    if j < c["ticket_min_joint"].get(size, 0.0):
+        said.append(f"its chance is under the {c['ticket_min_joint'][size]:.0%} a standing {size}-leg slip needs")
+    sel = [{**l, "why": explain(l) if explain else l.get("why", [])} for l in sorted(sel, key=lambda l: -l["p"])]
+    return [_ticket(f"pg{size}", f"{size}-leg slip · {npts} point getters & {ngoal} goal scorers (on request)", sel, cfg,
+                    {"relaxed": True, "filled": True, "note": PG_NOTE + " Relaxed: " + "; ".join(said) + "."})], []
+
+
 def unlisted_reads(PS, S, cfg, markets=("hits", "blk")) -> list:
     """The engine's own reads for markets no feed book lists (hits, blocked shots): each player's highest paper rung at the
     leg floor, with his matchup mark. A read, never a leg: a slip takes a rung only when a book lists it."""
