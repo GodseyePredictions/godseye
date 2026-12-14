@@ -15,6 +15,8 @@
 #
 # Sizes asked for by name (owner, 3 December 2026; the flags are read by scripts/nfl-today.ts): NFL_SGP_SIZES="4,6,8,10",
 # NFL_SGP_TDS=2, NFL_TD_SIZES="2,3,4", NFL_ON_REQUEST=1. Without them the standing tiers are built.
+# NFL_TD_LEAD_FIT=1 (owner, 13 December 2026, BUF @ GB: "Don't forget the SGPs with double tds"): an SGP + 2 or + 3 anytime TDs
+# that the strong-leg minimum stops is built counting only the strong legs it can carry, and says so. On request only.
 #
 # The rest of the week (owner, 3 December 2026): on a Thursday or Monday the week's other games can be read for touchdowns.
 #   NFL_TD_WEEK="<game ids>" NFL_TD_WEEK_DATES="20261206 20261207"   their listed TD rungs, holds and matchups, then

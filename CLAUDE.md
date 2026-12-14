@@ -309,6 +309,17 @@ Owner, 13 December, with the 1:00 pm ET games in progress: "Run the afternoon ga
 - **Cross-game parlays and touchdown slips are built from the games still to start**, with the day's flags. The window asked for takes the early window's place (`NFL_EARLY`, `NFL_EARLY_LABEL`). The parlays that locked at the first kick-off leave the page; they stay in the private ledger and are graded as issued.
 - **The day's one lotto stays where it locked** (`keep_one_lotto` in `scripts/nfl-combos.py`, test in `model/nfl/tests/test_weather_combos.py`): once it is in a started game, a later game gets none.
 
+### Multi-touchdown SGPs and the strong-leg count (owner, 13 December 2026, evening)
+
+Owner, 13 December, before BUF @ GB: "Last slip of the night make the SGPs / Don't forget the SGPs with double tds". The game's 8-leg SGP + 2 anytime TDs was not built, nor any of its SGP + 3 anytime TDs.
+
+- **Why.** A slip leads with the mismatches: at least half its legs come from strong matchups where the game has them (`minStrong` in `topSlips`, `scripts/nfl-today.ts`). The builder counted every strong leg the game has. A player carries at most 2 legs and a touchdown leg takes one of its scorer's places, so with two or three touchdown legs on the slip the strong legs did not all fit, and no slip met the count.
+- **On request: `NFL_TD_LEAD_FIT=1`** to `scripts/nfl-slate.sh`; every re-run that day carries it. An SGP + 2 or + 3 anytime TDs that the count stops is built counting only the strong legs it can carry. The slip says so beside its touchdown note and carries `relaxed`, as every such slip does.
+- **Nothing else changes.** Props slips, SGP + one anytime TD, and a multi-touchdown size the count already builds are untouched. Every props leg keeps the four steps, a listed rung and at most one leg under 65%.
+- **This is the master session's reading for BUF @ GB.** Whether it holds on every slate is the owner's to say.
+- **The reason shown for a size not built** names the strong-matchup minimum beside the other limits.
+- **To do, NFL session:** a test for the count. On 13 December the check was a before-and-after comparison of the game's slips: the 16 already issued were unchanged.
+
 ### The owner's read that a player is back (owner, 13 December 2026)
 
 Owner, 13 December, before LAC @ LV: "re run ATDS for remaining games", "also Brock Bowers is back". The weekly build played him as a single only: Questionable, and back from an absence with no game behind him.

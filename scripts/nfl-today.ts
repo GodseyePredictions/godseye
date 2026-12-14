@@ -221,9 +221,14 @@ const allowed = (legs: RatedLeg[], c: RatedLeg) =>
 
 /** The `count` highest-chance slips of `n` legs from `pool` (plus `fixed` legs), each differing from the ones before it by at least two legs. */
 const strongLeg = (l: RatedLeg) => l.market !== "atd" && tagOf(l.player) === "strong";
-function topSlips(pool: RatedLeg[], n: number, fixed: RatedLeg[] = [], count = 2, accept: (p: number) => boolean = () => true, lead = true, naiveMax = 1): Built[] {
+function topSlips(pool: RatedLeg[], n: number, fixed: RatedLeg[] = [], count = 2, accept: (p: number) => boolean = () => true, lead = true, naiveMax = 1, fitStrong = false): Built[] {
   const need = n - fixed.length;
-  const minStrong = lead ? Math.min(Math.ceil(n / 2), pool.filter(strongLeg).length) : 0;
+  // the strong legs the game has; with `fitStrong`, the ones this slip can carry: a player carries at most maxLegsPerPlayer legs,
+  // and a fixed leg (his touchdown) takes one of those places
+  const strongHere = fitStrong
+    ? [...new Set(pool.filter(strongLeg).map((l) => l.player))].reduce((t, pl) => t + Math.min(pool.filter((l) => l.player === pl && strongLeg(l)).length, Math.max(0, NFL_TODAY.maxLegsPerPlayer - fixed.filter((l) => l.player === pl).length)), 0)
+    : pool.filter(strongLeg).length;
+  const minStrong = lead ? Math.min(Math.ceil(n / 2), strongHere) : 0;
   const sorted = [...pool].sort((a, b) => b.prob - a.prob);
   const cands: { legs: RatedLeg[]; naive: number }[] = [];
   const base = fixed.reduce((a, l) => a * l.prob, 1);
@@ -298,7 +303,13 @@ const toSlip = (title: string, kind: string, b: Built, pick: boolean, note?: str
 // and on request (NFL_ON_REQUEST) a tier's pick under the bar is shown labelled a longshot.
 const issue = (bs: Built[]) => bs.filter((b, i) => b.p >= NFL_TODAY.minChance || (ON_REQUEST && i === 0));
 const sgps: Slip[] = [], hybrids: Slip[] = [], unbuilt: string[] = [];
-const short = (what: string, n: number) => `${what}: not built. ${floorPool.length} props legs clear the rules, and ${n} that fit one slip (at most ${NFL_TODAY.maxLegsPerPlayer} a player, one under 65%) cannot be drawn from them.`;
+const short = (what: string, n: number) => `${what}: not built. ${floorPool.length} props legs clear the rules, and ${n} that fit one slip (at most ${NFL_TODAY.maxLegsPerPlayer} a player, one under 65%, at least half from strong matchups where the game has them) cannot be drawn from them.`;
+// On request (NFL_TD_LEAD_FIT=1; owner, 13 December 2026, BUF @ GB: "Don't forget the SGPs with double tds"): a slip with two or
+// three touchdown legs that the strong-leg minimum stops is built counting only the strong legs it can carry. A touchdown leg
+// takes one of its scorer's places, so the strong legs the game has do not all fit. The slip says so. No other slip changes.
+const LEAD_FIT = !!process.env.NFL_TD_LEAD_FIT;
+const LEAD_NOTE = `Fewer than half its legs are from strong matchups: a player carries at most ${NFL_TODAY.maxLegsPerPlayer} legs, and a touchdown leg takes one of its scorer's places.`;
+const withNote = (s: Slip, extra: string): Slip => ({ ...s, note: [s.note, extra].filter(Boolean).join(" "), relaxed: true });
 for (const n of SIZES) {
   let props = issue(topSlips(floorPool, n)), relProps = false;
   if (!props.length && PROPS_RELAX) { relaxing = true; props = issue(topSlips(relaxPool, n, [], 2, () => true, false)); relaxing = false; relProps = true; }
@@ -313,16 +324,18 @@ for (const n of SIZES) {
   if (!one.length) unbuilt.push(tdSets(1, 6).length ? short(`${n}-leg SGP + anytime TD`, n) : `${n}-leg SGP + anytime TD: not built. ${tdClean.length} scorer${tdClean.length === 1 ? " clears" : "s clear"} for a touchdown leg in this game${ON_REQUEST ? `, and ${tdFill.length} more could fill the place` : ""}.`);
   // n props legs plus two anytime TDs: only when the owner asks for the tier (NFL_SGP_TDS=2)
   if (TWO_TDS) {
-    const two = issue(tdSets(2).flatMap((t) => topSlips(floorPool, n + 2, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 1));
-    two.forEach((b) => hybrids.push(toSlip(`${n}-leg SGP + 2 anytime TDs`, "sgp_atd2", b, true)));
+    let two = issue(tdSets(2).flatMap((t) => topSlips(floorPool, n + 2, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 1)), fitTwo = false;
+    if (!two.length && LEAD_FIT) { two = issue(tdSets(2).flatMap((t) => topSlips(floorPool, n + 2, t.legs, 1, () => true, true, 1, true)).sort((a, b) => b.p - a.p).slice(0, 1)); fitTwo = true; }
+    two.forEach((b) => { const s = toSlip(`${n}-leg SGP + 2 anytime TDs`, "sgp_atd2", b, true); hybrids.push(fitTwo ? withNote(s, LEAD_NOTE) : s); });
     if (!two.length) unbuilt.push(tdSets(2).length ? short(`${n}-leg SGP + 2 anytime TDs`, n) : `${n}-leg SGP + 2 anytime TDs: not built. Two touchdown scorers from this game cannot share a slip under the rules.`);
   }
 }
 // n props legs plus three anytime TDs, on request only (NFL_SGP_TDS3; owner, 13 December 2026: "Where this applies - 6 leg
 // with 3 atds 8 leg 3 atds 10 leg 3 atds"): only where three of the game's scorers may share a slip
 for (const n of THREE_TD_SIZES) {
-  const three = issue(tdSets(3).flatMap((t) => topSlips(floorPool, n + 3, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 1));
-  three.forEach((b) => hybrids.push(toSlip(`${n}-leg SGP + 3 anytime TDs`, "sgp_atd3", b, true)));
+  let three = issue(tdSets(3).flatMap((t) => topSlips(floorPool, n + 3, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 1)), fitThree = false;
+  if (!three.length && LEAD_FIT) { three = issue(tdSets(3).flatMap((t) => topSlips(floorPool, n + 3, t.legs, 1, () => true, true, 1, true)).sort((a, b) => b.p - a.p).slice(0, 1)); fitThree = true; }
+  three.forEach((b) => { const s = toSlip(`${n}-leg SGP + 3 anytime TDs`, "sgp_atd3", b, true); hybrids.push(fitThree ? withNote(s, LEAD_NOTE) : s); });
   if (!three.length) unbuilt.push(tdSets(3).length ? short(`${n}-leg SGP + 3 anytime TDs`, n) : `${n}-leg SGP + 3 anytime TDs: not built. Three touchdown scorers from this game cannot share a slip under the rules.`);
 }
 // ---- rushing-only SGPs (on request, e.g. a rain game; NFL_RUSH_SGP=1): backs' listed rush-yards rungs the algorithm rates
