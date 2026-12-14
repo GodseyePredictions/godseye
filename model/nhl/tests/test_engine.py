@@ -1242,6 +1242,36 @@ def test_request_sog2_carries_two_shot_and_point_legs():
     assert tickets.request_sog2([l for l in legs if l["market"] != "pts"], cfg)[0] == []   # no points leg: none is built
 
 
+def test_request_pg_two_point_getters_two_scorers():
+    """Owner, 14 December 2026: two 1+ point legs and two anytime scorers on four players. Point legs at the bar first;
+    one under it is named; weak, unlisted and under-50% legs never fill; a scorer keeps atg_min_prob."""
+    from nhl.config import CONFIG
+    rng = np.random.default_rng(15)
+    n = 4000
+
+    def leg(market, pid, p, price=150, matchup="neutral"):
+        hits = rng.random(n) < p
+        return {"kind": "prop", "market": market, "team": "OTT" if pid % 2 else "BUF", "player_id": pid, "player": f"P{pid}", "rung": 1,
+                "price": price, "book": "draftkings", "p": float(hits.mean()), "hits": hits, "rung_verified": True,
+                "label": f"P{pid} 1+ {market}", "matchup": matchup, "script": None, "line_slot": None, "top_line": False}
+    goals = [leg("goals", 1, 0.50), leg("goals", 2, 0.46), leg("goals", 3, 0.42), leg("goals", 4, 0.20), leg("goals", 5, 0.45, matchup="weak")]
+    pts = [leg("pts", 1, 0.66), leg("pts", 10, 0.62), leg("pts", 11, 0.56), leg("pts", 12, 0.45), leg("pts", 13, 0.75, price=None)]
+    cfg = CONFIG
+    assert tickets.request_mix_on({"away": "BUF", "home": "OTT", "date_et": "2026-12-14"}, cfg, key="request_pg")
+    assert not tickets.request_mix_on({"away": "FLA", "home": "PHI", "date_et": "2026-12-14"}, cfg, key="request_pg")
+    slips, notes = tickets.request_pg(goals + pts, cfg)
+    s = slips[0]
+    assert s["kind"] == "pg4" and s["relaxed"] and s["filled"] and "owner's request" in s["note"] and not notes
+    who = [l["player"] for l in s["legs"]]
+    assert len(set(who)) == 4 and not {"P4", "P5", "P12", "P13"} & set(who)
+    assert sum("goal scorer" in l["label"] for l in s["legs"]) == 2 and sum("pts" in l["label"] for l in s["legs"]) == 2
+    assert "a point leg needs" not in s["note"]                                           # both point legs clear the bar
+    s2 = tickets.request_pg(goals + [l for l in pts if l["player_id"] != 10], cfg)[0][0]  # only one clears: the bar is relaxed, and said
+    assert "P11 1+ pts" in s2["note"] and "a point leg needs" in s2["note"]
+    none, why = tickets.request_pg(goals[:1] + pts, cfg)
+    assert none == [] and "no on-request points & scorers slip" in why[0]
+
+
 def test_request_hb_carries_each_market_and_steps_shots():
     """Owner, 7 December 2026: hits, blocks, shots and points on one game's slips. Unlisted rungs carry no price and are no
     calibration sample; a strong shots leg steps up a listed rung down to 65%."""

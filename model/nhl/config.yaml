@@ -222,6 +222,13 @@ tickets:
     min_leg_prob: 0.50             # a leg under the leg floor is named on the slip; none under this
     sog_pool: 10
     pts_pool: 6
+  request_pg:                     # owner, 14 December 2026, this game only: "Let's do 2 point getters and 2 goal scorers"
+    games: {"2026-12-14": ["BUF@OTT"]}
+    points: 2                      # 1+ point legs
+    scorers: 2                     # anytime goal scorers, each at atg_min_prob
+    min_leg_prob: 0.50             # a point leg under the points bar is named on the slip; none under this
+    goal_pool: 8
+    pts_pool: 8
   min_chance: 0.05                # owner, 1 December 2026: no slip under 5% is issued, except the day's one labelled lotto ticket
   combo_component_ev_gain: 0.0
   saves_cap_blowout: true         # no saves leg on the goalie facing the favourite when the blowout flag is up
