@@ -183,6 +183,8 @@ tickets:
   max_game_line_legs: 2           # at most one side (moneyline or puck line) and one total
   sgp_candidate_pool: 18
   sgp_markets: [goals, ast, pts, sog, hits, blk]   # owner, 4 December: "NHL SGP: metrics here are goalscorer assists points shots on goal hits blocked shots"
+  sgp_min_points: {4: 1, 6: 1, 8: 1}   # owner, 14 December 2026: "we need to start adding player points to our NHL Sgps": point legs each size must carry when a point leg clears; a 1+ point leg from the points bar up to the leg floor makes the slip relaxed and says so
+  sgp_points_candidates: 4        # 1+ point legs between the points bar and the leg floor that the search looks at
   sgp_max_scorers: 1              # an anytime scorer on an SGP: at most one a slip, at atg_min_prob, a listed price, no weak matchup
   sgp_scorer_candidates: 3        # the game's most likely listed scorers kept in the SGP search
   sgp_candidate_pool_by_size: {8: 16}

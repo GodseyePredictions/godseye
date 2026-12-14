@@ -227,7 +227,8 @@ def nhl_allowed(combo, cfg) -> bool:
     return not per_line or max(per_line.values()) <= c["max_legs_same_line_points"]
 
 
-def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None, diag: dict | None = None, keep: list | None = None) -> dict | None:
+def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None, diag: dict | None = None, keep: list | None = None,
+             need: dict | None = None) -> dict | None:
     """The highest joint chance (ticket_rank "joint"); "ev" ranks by value against the price and is not used."""
     c = cfg["tickets"]
     # Odds never make a pick (owner, 25 November 2026): with ticket_rank "joint" the pool and the slip are chosen by
@@ -247,6 +248,8 @@ def best_sgp(pool: list, size: int, cfg, floor_joint: float | None = None, diag:
     best, key, short = None, None, None
     for idx in combinations(range(len(pool)), size):
         combo = [pool[i] for i in idx]
+        if need and any(sum(l["market"] == m for l in combo) < n for m, n in need.items()):
+            continue                                                    # `need`: a market the slip must carry (points, 14 December 2026)
         if not allowed(combo, rule, False, size) or not nhl_allowed(combo, cfg):
             continue
         j = float(stack[list(idx)].all(0).mean())
@@ -398,9 +401,41 @@ def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_
     sgp_cfg = {**cfg, "tickets": {**c, "max_legs_per_market": {**c.get("max_legs_per_market", {}), "goals": c.get("sgp_max_scorers", 1)}}}
     if markets and not any(l["market"] in ("hits", "blk") and l.get("price") is not None for l in legs):
         out.setdefault("notes", []).append("hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip")
+    # owner, 14 December 2026: "we need to start adding player points to our NHL Sgps". Each size is the most likely set
+    # with `sgp_min_points` point legs: at the leg floor it is a standing slip; with a 1+ point leg between the points bar
+    # and the floor it says so and is relaxed; with neither, the size keeps the slip the rules build without one.
+    pts_ok = [l for l in legs if l.get("kind") == "prop" and l["market"] == "pts" and l["rung"] == 1 and l.get("price") is not None
+              and l.get("rung_verified") and l.get("matchup") != "weak"]
+    pts_floor = [l for l in sgp_pool if l["market"] == "pts"]
+    pts_bar = sorted([{**l, "why": explain(l) if explain else []} for l in pts_ok
+                      if c["multi"]["points_min_prob"] <= l["p"] < leg_floor(l, cfg) and not any(f["player_id"] == l["player_id"] for f in pts_floor)],
+                     key=lambda l: -l["p"])[:c.get("sgp_points_candidates", 4)]
     for size in c["sizes"]:
         diag = {}
+        want = (c.get("sgp_min_points") or {}).get(size, 0)
+        t = None
+        if want and "pts" in markets:
+            t = best_sgp(sgp_pool, size, sgp_cfg, keep=scorers_sgp + pts_floor, need={"pts": want})
+            if t and not t.get("short"):
+                out["tickets"].append(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg))
+                continue
+            t = best_sgp(sgp_pool, size, sgp_cfg, keep=scorers_sgp + pts_floor + pts_bar, need={"pts": want}) if pts_bar else None
+            if t and not t.get("short"):
+                low = [l for l in t["legs"] if l["market"] == "pts" and l["p"] < leg_floor(l, cfg)]
+                note = ("Carries a 1+ point leg on the owner's rule of 14 December 2026 (points on every same-game slip): "
+                        + "; ".join(f"{l['label']} ({l['p']:.0%}) is under the {leg_floor(l, cfg):.0%} leg floor, at the "
+                                    f"{c['multi']['points_min_prob']:.0%} a point leg needs" for l in low) + ". Every other rule stands.")
+                out["tickets"].append(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg, {"relaxed": True, "filled": True, "note": note}))
+                continue
+            top = max(pts_ok, key=lambda l: l["p"], default=None)
+            why = ("no listed 1+ point leg has a matchup that is not weak" if top is None else
+                   f"the likeliest listed 1+ point leg is {top['label']} at {top['p']:.0%}, under the {c['multi']['points_min_prob']:.0%} a point leg needs"
+                   if top["p"] < c["multi"]["points_min_prob"] else
+                   f"no {size}-leg set with {top['label']} ({top['p']:.0%}) or another point leg fits the slip rules and the size's joint floor")
+            pts_note = f"{size}-leg slip has no points leg: {why}"
         t = best_sgp(sgp_pool, size, sgp_cfg, diag=diag, keep=scorers_sgp)
+        if want and "pts" in markets and t and not t.get("short"):
+            out.setdefault("notes", []).append(pts_note)
         if t and t.get("short"):
             out.setdefault("notes", []).append(short_note(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg), cfg))
         elif t:

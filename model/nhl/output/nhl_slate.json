@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "made_at": "2026-12-14T22:51:02+00:00",
+ "made_at": "2026-12-14T23:08:32+00:00",
  "games": [
   {
    "game_id": 2026020531,
@@ -3862,44 +3862,43 @@
        "game_id": 2026020532
       },
       {
-       "label": "Brad Marchand 1+ shots on goal",
+       "label": "Sam Reinhart 1+ points",
        "kind": "prop",
-       "market": "sog",
+       "market": "pts",
        "team": "FLA",
-       "player": "Brad Marchand",
-       "player_id": 8473419,
+       "player": "Sam Reinhart",
+       "player_id": 8477933,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8656,
-       "prob_raw": 0.8699,
-       "cal_shift": -0.0369,
-       "price": -750.0,
+       "prob": 0.63,
+       "prob_raw": 0.5763,
+       "cal_shift": 0.2247,
+       "price": -170.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -644,
+       "fair_price": -170,
        "rung_verified": true,
        "why": [
-        "Projected 2.06 shots on goal in 15.3 minutes: 12.8 even strength, 2.2 power play, PP2, 0.3 penalty kill (line 3)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
-        "His rates per 60 minutes: 7.4 at even strength, 13.5 on the power play, 7.5 shorthanded (10 games this season, shrunk toward his position's rate)",
-        "Adjustments: PHI shots allowed index x0.98; PHI rink SOG bias x0.99; scaled toward the team's simulated shots x0.98",
-        "Tonight's deployment: f3 tonight, usually f4 minutes: +48s EV, pp2: 38% of 354s team PP",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 0, 3, 3, 3, 1, 2, 2, 6, 2, 3)",
-        "Script: FLA project for 27.2 shots on goal against PHI",
-        "Hit in 87.0% of 20,000 simulated games",
-        "Calibrated from graded legs: 87.0% raw reads 86.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+        "Projected 0.86 points in 20.2 minutes: 15.1 even strength, 3.7 power play, PP1, 1.4 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+        "FLA expected goals 2.78 before empty net and overtime (0.67 of it on the power play), against Joseph Woll (GSAx -0.06 per 60)",
+        "His share: 0.84 expected goals and 1.26 assists per 60 at even strength, 3.16 and 2.62 on the power play; on the ice for 2.9 team expected goals per 60",
+        "Tonight's deployment: pp1: 62% of 354s team PP",
+        "Reached 1+ in 4 of his last 10 games (most recent first: 0, 3, 1, 0, 3, 0, 0, 0, 1, 0)",
+        "Hit in 57.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 57.6% raw reads 63.0% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -170 for this rung; the price is not an input to the pick"
        ],
        "game": "FLA @ PHI",
        "game_id": 2026020532
       }
      ],
-     "chance": 0.6117,
-     "miss": 0.3883,
-     "fair_price": -158,
-     "lift": 1.012,
+     "chance": 0.4486,
+     "miss": 0.5514,
+     "fair_price": 123,
+     "lift": 1.02,
      "pairs": [
       {
        "a": "Carter Verhaeghe 1+ shots on goal",
@@ -3913,8 +3912,8 @@
       },
       {
        "a": "Carter Verhaeghe 1+ shots on goal",
-       "b": "Brad Marchand 1+ shots on goal",
-       "corr": 0.016
+       "b": "Sam Reinhart 1+ points",
+       "corr": 0.02
       },
       {
        "a": "Sam Bennett 1+ shots on goal",
@@ -3923,25 +3922,29 @@
       },
       {
        "a": "Sam Bennett 1+ shots on goal",
-       "b": "Brad Marchand 1+ shots on goal",
-       "corr": 0.023
+       "b": "Sam Reinhart 1+ points",
+       "corr": 0.025
       },
       {
        "a": "Owen Tippett 1+ shots on goal",
-       "b": "Brad Marchand 1+ shots on goal",
-       "corr": 0.007
+       "b": "Sam Reinhart 1+ points",
+       "corr": 0.002
       }
      ],
      "markets": [
+      "pts",
       "sog"
      ],
-     "book_price": -197,
+     "book_price": 111,
      "priced": true,
      "rungs_verified": true,
+     "relaxed": true,
+     "filled": true,
+     "note": "Carries a 1+ point leg on the owner's rule of 14 December 2026 (points on every same-game slip): Sam Reinhart 1+ points (63%) is under the 70% leg floor, at the 60% a point leg needs. Every other rule stands.",
      "id": "2026-12-14-FLA-PHI-sgp4",
      "game": "FLA @ PHI",
      "game_id": 2026020532,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T00:00:00Z"
     },
     {
@@ -4063,7 +4066,7 @@
        "prob": 0.8656,
        "prob_raw": 0.8699,
        "cal_shift": -0.0369,
-       "price": -750.0,
+       "price": -800.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -4079,7 +4082,7 @@
         "Script: FLA project for 27.2 shots on goal against PHI",
         "Hit in 87.0% of 20,000 simulated games",
         "Calibrated from graded legs: 87.0% raw reads 86.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
        ],
        "game": "FLA @ PHI",
        "game_id": 2026020532
@@ -4119,44 +4122,43 @@
        "game_id": 2026020532
       },
       {
-       "label": "Trevor Zegras 1+ shots on goal",
+       "label": "Sam Reinhart 1+ points",
        "kind": "prop",
-       "market": "sog",
-       "team": "PHI",
-       "player": "Trevor Zegras",
-       "player_id": 8481533,
+       "market": "pts",
+       "team": "FLA",
+       "player": "Sam Reinhart",
+       "player_id": 8477933,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8377,
-       "prob_raw": 0.8427,
-       "cal_shift": -0.0369,
-       "price": -575.0,
+       "prob": 0.63,
+       "prob_raw": 0.5763,
+       "cal_shift": 0.2247,
+       "price": -170.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -516,
+       "fair_price": -170,
        "rung_verified": true,
        "why": [
-        "Projected 1.82 shots on goal in 17.2 minutes: 14.0 even strength, 3.2 power play, PP1, 0.0 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.95 from his own baseline); floor rung",
-        "His rates per 60 minutes: 5.6 at even strength, 9.8 on the power play, 4.4 shorthanded (34 games this season, shrunk toward his position's rate)",
-        "Adjustments: FLA shots allowed index x0.92; PHI rink SOG bias x0.99; scaled toward the team's simulated shots x1.03",
-        "Tonight's deployment: pp1: 62% of 307s team PP",
-        "Reached 1+ in 7 of his last 10 games (most recent first: 2, 2, 0, 3, 2, 1, 1, 0, 0, 1)",
-        "Script: PHI project for 23.8 shots on goal against FLA",
-        "Hit in 84.3% of 20,000 simulated games",
-        "Calibrated from graded legs: 84.3% raw reads 83.8% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+        "Projected 0.86 points in 20.2 minutes: 15.1 even strength, 3.7 power play, PP1, 1.4 penalty kill (line 1)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
+        "FLA expected goals 2.78 before empty net and overtime (0.67 of it on the power play), against Joseph Woll (GSAx -0.06 per 60)",
+        "His share: 0.84 expected goals and 1.26 assists per 60 at even strength, 3.16 and 2.62 on the power play; on the ice for 2.9 team expected goals per 60",
+        "Tonight's deployment: pp1: 62% of 354s team PP",
+        "Reached 1+ in 4 of his last 10 games (most recent first: 0, 3, 1, 0, 3, 0, 0, 0, 1, 0)",
+        "Hit in 57.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 57.6% raw reads 63.0% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -170 for this rung; the price is not an input to the pick"
        ],
        "game": "FLA @ PHI",
        "game_id": 2026020532
       }
      ],
-     "chance": 0.449,
-     "miss": 0.551,
-     "fair_price": 123,
-     "lift": 1.033,
+     "chance": 0.3398,
+     "miss": 0.6602,
+     "fair_price": 194,
+     "lift": 1.04,
      "pairs": [
       {
        "a": "Carter Verhaeghe 1+ shots on goal",
@@ -4180,8 +4182,8 @@
       },
       {
        "a": "Carter Verhaeghe 1+ shots on goal",
-       "b": "Trevor Zegras 1+ shots on goal",
-       "corr": 0.015
+       "b": "Sam Reinhart 1+ points",
+       "corr": 0.02
       },
       {
        "a": "Sam Bennett 1+ shots on goal",
@@ -4200,8 +4202,8 @@
       },
       {
        "a": "Sam Bennett 1+ shots on goal",
-       "b": "Trevor Zegras 1+ shots on goal",
-       "corr": 0.009
+       "b": "Sam Reinhart 1+ points",
+       "corr": 0.025
       },
       {
        "a": "Owen Tippett 1+ shots on goal",
@@ -4215,8 +4217,8 @@
       },
       {
        "a": "Owen Tippett 1+ shots on goal",
-       "b": "Trevor Zegras 1+ shots on goal",
-       "corr": 0.023
+       "b": "Sam Reinhart 1+ points",
+       "corr": 0.002
       },
       {
        "a": "Brad Marchand 1+ shots on goal",
@@ -4225,25 +4227,29 @@
       },
       {
        "a": "Brad Marchand 1+ shots on goal",
-       "b": "Trevor Zegras 1+ shots on goal",
-       "corr": 0.004
+       "b": "Sam Reinhart 1+ points",
+       "corr": 0.019
       },
       {
        "a": "Tyson Foerster 1+ shots on goal",
-       "b": "Trevor Zegras 1+ shots on goal",
-       "corr": 0.028
+       "b": "Sam Reinhart 1+ points",
+       "corr": -0.001
       }
      ],
      "markets": [
+      "pts",
       "sog"
      ],
-     "book_price": 101,
+     "book_price": 170,
      "priced": true,
      "rungs_verified": true,
+     "relaxed": true,
+     "filled": true,
+     "note": "Carries a 1+ point leg on the owner's rule of 14 December 2026 (points on every same-game slip): Sam Reinhart 1+ points (63%) is under the 70% leg floor, at the 60% a point leg needs. Every other rule stands.",
      "id": "2026-12-14-FLA-PHI-sgp6",
      "game": "FLA @ PHI",
      "game_id": 2026020532,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T00:00:00Z"
     },
     {
@@ -4297,7 +4303,7 @@
        "prob": 0.3448,
        "prob_raw": 0.2959,
        "cal_shift": 0.2248,
-       "price": 195.0,
+       "price": 190.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -4313,7 +4319,7 @@
         "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
         "Hit in 29.6% of 20,000 simulated games",
         "Calibrated from graded legs: 29.6% raw reads 34.5% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
        ],
        "game": "FLA @ PHI",
        "game_id": 2026020532
@@ -4333,13 +4339,13 @@
      "markets": [
       "goals"
      ],
-     "book_price": 697,
+     "book_price": 683,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-14-FLA-PHI-atg",
      "game": "FLA @ PHI",
      "game_id": 2026020532,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T00:00:00Z"
     }
    ],
@@ -4459,7 +4465,7 @@
      "prob": 0.8656,
      "prob_raw": 0.8699,
      "cal_shift": -0.0369,
-     "price": -750.0,
+     "price": -800.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -4475,7 +4481,7 @@
       "Script: FLA project for 27.2 shots on goal against PHI",
       "Hit in 87.0% of 20,000 simulated games",
       "Calibrated from graded legs: 87.0% raw reads 86.6% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -4527,7 +4533,7 @@
      "prob": 0.8554,
      "prob_raw": 0.8599,
      "cal_shift": -0.0369,
-     "price": -650.0,
+     "price": -600.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -4543,7 +4549,7 @@
       "Script: FLA project for 27.2 shots on goal against PHI",
       "Hit in 86.0% of 20,000 simulated games",
       "Calibrated from graded legs: 86.0% raw reads 85.5% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -4561,7 +4567,7 @@
      "prob": 0.8461,
      "prob_raw": 0.8509,
      "cal_shift": -0.0369,
-     "price": -700.0,
+     "price": -650.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -4577,7 +4583,7 @@
       "Script: FLA project for 27.2 shots on goal against PHI",
       "Hit in 85.1% of 20,000 simulated games",
       "Calibrated from graded legs: 85.1% raw reads 84.6% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -4731,7 +4737,7 @@
      "prob": 0.7695,
      "prob_raw": 0.776,
      "cal_shift": -0.0369,
-     "price": -450.0,
+     "price": -500.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -4747,7 +4753,7 @@
       "Script: FLA project for 27.2 shots on goal against PHI",
       "Hit in 77.6% of 20,000 simulated games",
       "Calibrated from graded legs: 77.6% raw reads 77.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -450 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -6009,6 +6015,18 @@
      "fair_price": 162
     },
     {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "EDM",
+     "line": 0.0,
+     "price": 100.0,
+     "model_prob": 0.4965,
+     "implied_prob": 0.4783,
+     "edge": 0.0182,
+     "tier": null,
+     "fair_price": 101
+    },
+    {
      "book": "fanduel",
      "market": "spread",
      "side": "EDM",
@@ -6031,18 +6049,6 @@
      "edge": 0.0109,
      "tier": null,
      "fair_price": -126
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "EDM",
-     "line": 0.0,
-     "price": -105.0,
-     "model_prob": 0.4965,
-     "implied_prob": 0.4892,
-     "edge": 0.0073,
-     "tier": null,
-     "fair_price": 101
     },
     {
      "book": "draftkings",
@@ -6081,18 +6087,6 @@
      "fair_price": 222
     },
     {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "MTL",
-     "line": 0.0,
-     "price": -115.0,
-     "model_prob": 0.5035,
-     "implied_prob": 0.5108,
-     "edge": -0.0073,
-     "tier": null,
-     "fair_price": -101
-    },
-    {
      "book": "fanduel",
      "market": "total",
      "side": "over",
@@ -6115,6 +6109,18 @@
      "edge": -0.0129,
      "tier": null,
      "fair_price": 222
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "MTL",
+     "line": 0.0,
+     "price": -120.0,
+     "model_prob": 0.5035,
+     "implied_prob": 0.5217,
+     "edge": -0.0182,
+     "tier": null,
+     "fair_price": -101
     },
     {
      "book": "fanduel",
@@ -6384,7 +6390,7 @@
      "id": "2026-12-14-EDM-MTL-sgp4",
      "game": "EDM @ MTL",
      "game_id": 2026020533,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T00:30:00Z"
     },
     {
@@ -6686,7 +6692,7 @@
      "id": "2026-12-14-EDM-MTL-sgp6",
      "game": "EDM @ MTL",
      "game_id": 2026020533,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T00:30:00Z"
     },
     {
@@ -6782,7 +6788,7 @@
      "id": "2026-12-14-EDM-MTL-atg",
      "game": "EDM @ MTL",
      "game_id": 2026020533,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T00:30:00Z"
     }
    ],
@@ -8488,35 +8494,35 @@
      "title": "4-leg slip",
      "legs": [
       {
-       "label": "Martin Necas 1+ shots on goal",
+       "label": "Artturi Lehkonen 1+ shots on goal",
        "kind": "prop",
        "market": "sog",
        "team": "COL",
-       "player": "Martin Necas",
-       "player_id": 8480039,
+       "player": "Artturi Lehkonen",
+       "player_id": 8477476,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.9018,
-       "prob_raw": 0.905,
+       "prob": 0.9031,
+       "prob_raw": 0.9063,
        "cal_shift": -0.0369,
-       "price": -1000.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -918,
+       "fair_price": -932,
        "rung_verified": true,
        "why": [
-        "Projected 2.39 shots on goal in 19.1 minutes: 15.6 even strength, 3.5 power play, PP1, 0.0 penalty kill (line 2)",
+        "Projected 2.30 shots on goal in 19.0 minutes: 14.5 even strength, 2.2 power play, PP2, 2.3 penalty kill (line 1)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.5 at even strength, 11.6 on the power play, 3.5 shorthanded (27 games this season, shrunk toward his position's rate)",
+        "His rates per 60 minutes: 7.3 at even strength, 9.6 on the power play, 3.6 shorthanded (31 games this season, shrunk toward his position's rate)",
         "Adjustments: UTA shots allowed index x0.97; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
-        "Tonight's deployment: f2 tonight, usually f1 minutes: -21s EV, pp1: 62% of 326s team PP, plus part of his surplus",
-        "Reached 1+ in 10 of his last 10 games (most recent first: 3, 3, 5, 5, 3, 2, 3, 1, 2, 2)",
+        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp2: 38% of 326s team PP, plus part of his surplus",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 3, 2, 2, 2, 3, 4, 5, 2, 2, 2)",
         "Script: COL project for 31.1 shots on goal against UTA",
-        "Hit in 90.5% of 20,000 simulated games",
-        "Calibrated from graded legs: 90.5% raw reads 90.2% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+        "Hit in 90.6% of 20,000 simulated games",
+        "Calibrated from graded legs: 90.6% raw reads 90.3% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "UTA @ COL",
        "game_id": 2026020534
@@ -8556,121 +8562,123 @@
        "game_id": 2026020534
       },
       {
-       "label": "T.J. Hughes 1+ shots on goal",
+       "label": "Gabriel Landeskog 1+ shots on goal",
        "kind": "prop",
        "market": "sog",
        "team": "COL",
-       "player": "T.J. Hughes",
-       "player_id": 8486171,
+       "player": "Gabriel Landeskog",
+       "player_id": 8476455,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8607,
-       "prob_raw": 0.865,
+       "prob": 0.8596,
+       "prob_raw": 0.8639,
        "cal_shift": -0.0369,
-       "price": -700.0,
+       "price": -750.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -618,
+       "fair_price": -612,
        "rung_verified": true,
        "why": [
-        "Projected 2.03 shots on goal in 15.4 minutes: 13.0 even strength, 2.4 power play, PP2, 0.0 penalty kill (line 1)",
+        "Projected 1.99 shots on goal in 17.2 minutes: 14.9 even strength, 2.2 power play, PP1, 0.1 penalty kill (line 2)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.99 from his own baseline); floor rung",
-        "His rates per 60 minutes: 7.3 at even strength, 10.9 on the power play, 3.5 shorthanded (31 games this season, shrunk toward his position's rate)",
+        "His rates per 60 minutes: 6.6 at even strength, 8.2 on the power play, 3.3 shorthanded (31 games this season, shrunk toward his position's rate)",
         "Adjustments: UTA shots allowed index x0.97; COL rink SOG bias x1.00; scaled toward the team's simulated shots x1.02",
-        "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2: 38% of 326s team PP, plus part of his surplus",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 3, 1, 0, 3, 1, 6, 3, 2, 1)",
+        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 131s until lines are confirmed",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 3, 1, 4, 2, 1, 1, 2, 2, 0, 1)",
         "Script: COL project for 31.1 shots on goal against UTA",
-        "Hit in 86.5% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.5% raw reads 86.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
+        "Hit in 86.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 86.4% raw reads 86.0% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
        ],
        "game": "UTA @ COL",
        "game_id": 2026020534
       },
       {
-       "label": "Artturi Lehkonen anytime goal scorer",
+       "label": "Martin Necas 1+ points",
        "kind": "prop",
-       "market": "goals",
+       "market": "pts",
        "team": "COL",
-       "player": "Artturi Lehkonen",
-       "player_id": 8477476,
+       "player": "Martin Necas",
+       "player_id": 8480039,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.3902,
-       "prob_raw": 0.3382,
-       "cal_shift": 0.2248,
-       "price": 170.0,
+       "prob": 0.6699,
+       "prob_raw": 0.6185,
+       "cal_shift": 0.2247,
+       "price": -245.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
-       "fair_price": 156,
+       "fair_price": -203,
        "rung_verified": true,
        "why": [
-        "Projected 0.41 goals in 19.0 minutes: 14.5 even strength, 2.2 power play, PP2, 2.3 penalty kill (line 1)",
+        "Projected 0.96 points in 19.1 minutes: 15.6 even strength, 3.5 power play, PP1, 0.0 penalty kill (line 2)",
         "Matchup: strong (tonight's opponent, rink and script move his projection x1.14 from his own baseline)",
         "COL expected goals 3.29 before empty net and overtime (0.68 of it on the power play), against Karel Vejmelka (GSAx -0.04 per 60)",
-        "His share: 1.31 expected goals and 1.44 assists per 60 at even strength, 2.05 and 0.92 on the power play; on the ice for 4.0 team expected goals per 60",
-        "Finishing 1.03 goals per expected goal (shrunk hard toward 1.00)",
-        "Tonight's deployment: f1 on the projected lines, usually f2: minutes kept at his usual role until lines are confirmed, pp2: 38% of 326s team PP, plus part of his surplus",
-        "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 1, 1, 1, 0, 0)",
-        "Hit in 33.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 33.8% raw reads 39.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+        "His share: 0.80 expected goals and 1.82 assists per 60 at even strength, 1.73 and 2.98 on the power play; on the ice for 3.7 team expected goals per 60",
+        "Tonight's deployment: f2 tonight, usually f1 minutes: -21s EV, pp1: 62% of 326s team PP, plus part of his surplus",
+        "Reached 1+ in 6 of his last 10 games (most recent first: 1, 0, 1, 3, 2, 0, 0, 0, 1, 4)",
+        "Hit in 61.8% of 20,000 simulated games",
+        "Calibrated from graded legs: 61.8% raw reads 67.0% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -245 for this rung; the price is not an input to the pick"
        ],
        "game": "UTA @ COL",
        "game_id": 2026020534
       }
      ],
-     "chance": 0.2777,
-     "miss": 0.7224,
-     "fair_price": 260,
-     "lift": 1.018,
+     "chance": 0.4825,
+     "miss": 0.5175,
+     "fair_price": 107,
+     "lift": 1.03,
      "pairs": [
       {
-       "a": "Martin Necas 1+ shots on goal",
+       "a": "Artturi Lehkonen 1+ shots on goal",
        "b": "Brock Nelson 1+ shots on goal",
-       "corr": 0.022
+       "corr": 0.033
       },
       {
-       "a": "Martin Necas 1+ shots on goal",
-       "b": "T.J. Hughes 1+ shots on goal",
-       "corr": 0.03
+       "a": "Artturi Lehkonen 1+ shots on goal",
+       "b": "Gabriel Landeskog 1+ shots on goal",
+       "corr": 0.021
       },
       {
-       "a": "Martin Necas 1+ shots on goal",
-       "b": "Artturi Lehkonen anytime goal scorer",
-       "corr": 0.006
-      },
-      {
-       "a": "Brock Nelson 1+ shots on goal",
-       "b": "T.J. Hughes 1+ shots on goal",
-       "corr": 0.04
+       "a": "Artturi Lehkonen 1+ shots on goal",
+       "b": "Martin Necas 1+ points",
+       "corr": 0.023
       },
       {
        "a": "Brock Nelson 1+ shots on goal",
-       "b": "Artturi Lehkonen anytime goal scorer",
-       "corr": 0.005
+       "b": "Gabriel Landeskog 1+ shots on goal",
+       "corr": 0.028
       },
       {
-       "a": "T.J. Hughes 1+ shots on goal",
-       "b": "Artturi Lehkonen anytime goal scorer",
-       "corr": 0.007
+       "a": "Brock Nelson 1+ shots on goal",
+       "b": "Martin Necas 1+ points",
+       "corr": 0.017
+      },
+      {
+       "a": "Gabriel Landeskog 1+ shots on goal",
+       "b": "Martin Necas 1+ points",
+       "corr": 0.049
       }
      ],
      "markets": [
-      "goals",
+      "pts",
       "sog"
      ],
-     "book_price": 277,
+     "book_price": -103,
      "priced": true,
      "rungs_verified": true,
+     "relaxed": true,
+     "filled": true,
+     "note": "Carries a 1+ point leg on the owner's rule of 14 December 2026 (points on every same-game slip): Martin Necas 1+ points (67%) is under the 70% leg floor, at the 60% a point leg needs. Every other rule stands.",
      "id": "2026-12-14-UTA-COL-sgp4",
      "game": "UTA @ COL",
      "game_id": 2026020534,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T02:00:00Z"
     },
     {
@@ -8766,7 +8774,7 @@
      "id": "2026-12-14-UTA-COL-atg",
      "game": "UTA @ COL",
      "game_id": 2026020534,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T02:00:00Z"
     }
    ],
@@ -8784,7 +8792,7 @@
      "prob": 0.9031,
      "prob_raw": 0.9063,
      "cal_shift": -0.0369,
-     "price": -800.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -8800,7 +8808,7 @@
       "Script: COL project for 31.1 shots on goal against UTA",
       "Hit in 90.6% of 20,000 simulated games",
       "Calibrated from graded legs: 90.6% raw reads 90.3% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -8976,33 +8984,33 @@
      "game_id": null
     },
     {
-     "label": "Karel Vejmelka 22+ saves",
+     "label": "Karel Vejmelka 24+ saves",
      "kind": "prop",
      "market": "saves",
      "team": "UTA",
      "player": "Karel Vejmelka",
      "player_id": 8478872,
-     "rung": 22,
+     "rung": 24,
      "side": null,
      "line": null,
-     "prob": 0.7682,
-     "prob_raw": 0.7682,
+     "prob": 0.6777,
+     "prob_raw": 0.6777,
      "cal_shift": 0.0,
-     "price": -285.0,
+     "price": -175.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": "strong matchup: one rung above the floor",
-     "fair_price": -331,
+     "fair_price": -210,
      "rung_verified": true,
      "why": [
       "Projected 27.3 saves: COL project for 31.1 shots on goal and 3.29 goals before empty net and overtime",
       "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline); strong matchup: one rung above the floor",
       "COL shot volume: 26.3 at even strength, 4.4 on 5.0 projected power-play minutes",
       "Pull risk: he is replaced in 6.5% of simulated games (down three or more after two periods) and keeps only the saves made by then",
-      "Reached 22+ in 6 of his last 10 starts (most recent first: 25, 31, 27, 32, 16, 22, 21, 16, 22, 17)",
+      "Reached 24+ in 4 of his last 10 starts (most recent first: 25, 31, 27, 32, 16, 22, 21, 16, 22, 17)",
       "Saves legs need 85%: in backtest the model ran two to four points over on this market",
-      "Hit in 76.8% of 20,000 simulated games",
-      "Listed at draftkings at -285 for this rung; the price is not an input to the pick"
+      "Hit in 67.8% of 20,000 simulated games",
+      "Listed at draftkings at -175 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -10568,44 +10576,43 @@
        "game_id": 2026020535
       },
       {
-       "label": "Liam Ohgren 1+ shots on goal",
+       "label": "Alexander Wennberg 1+ points",
        "kind": "prop",
-       "market": "sog",
-       "team": "VAN",
-       "player": "Liam Ohgren",
-       "player_id": 8483499,
+       "market": "pts",
+       "team": "SJS",
+       "player": "Alexander Wennberg",
+       "player_id": 8477505,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8561,
-       "prob_raw": 0.8606,
-       "cal_shift": -0.0369,
-       "price": -650.0,
+       "prob": 0.6744,
+       "prob_raw": 0.6233,
+       "cal_shift": 0.2247,
+       "price": -165.0,
        "book": "draftkings",
-       "matchup": "neutral",
+       "matchup": "strong",
        "rung_reason": null,
-       "fair_price": -595,
+       "fair_price": -207,
        "rung_verified": true,
        "why": [
-        "Projected 2.05 shots on goal in 16.0 minutes: 13.4 even strength, 2.2 power play, PP2, 0.4 penalty kill (line 2)",
-        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
-        "His rates per 60 minutes: 6.6 at even strength, 10.9 on the power play, 3.3 shorthanded (33 games this season, shrunk toward his position's rate)",
-        "Adjustments: SJS shots allowed index x1.08; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x0.94",
-        "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2: 38% of 329s team PP, plus part of his surplus",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 1, 2, 2, 4, 0, 5, 2, 3, 3, 5)",
-        "Script: VAN project for 24.0 shots on goal against SJS",
-        "Hit in 86.1% of 20,000 simulated games",
-        "Calibrated from graded legs: 86.1% raw reads 85.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+        "Projected 0.97 points in 18.6 minutes: 13.4 even strength, 3.0 power play, PP1, 2.2 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.23 from his own baseline)",
+        "SJS expected goals 3.94 before empty net and overtime (1.11 of it on the power play), against Kevin Lankinen (GSAx -0.42 per 60)",
+        "His share: 0.64 expected goals and 1.24 assists per 60 at even strength, 2.34 and 2.14 on the power play; on the ice for 2.9 team expected goals per 60",
+        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 180s until lines are confirmed",
+        "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 2, 1, 0, 3, 1, 0, 1, 0)",
+        "Hit in 62.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 62.3% raw reads 67.4% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -165 for this rung; the price is not an input to the pick"
        ],
        "game": "VAN @ SJS",
        "game_id": 2026020535
       }
      ],
-     "chance": 0.589,
-     "miss": 0.411,
-     "fair_price": -143,
-     "lift": 1.012,
+     "chance": 0.4657,
+     "miss": 0.5343,
+     "fair_price": 115,
+     "lift": 1.015,
      "pairs": [
       {
        "a": "Brock Boeser 1+ shots on goal",
@@ -10619,8 +10626,8 @@
       },
       {
        "a": "Brock Boeser 1+ shots on goal",
-       "b": "Liam Ohgren 1+ shots on goal",
-       "corr": 0.028
+       "b": "Alexander Wennberg 1+ points",
+       "corr": 0.002
       },
       {
        "a": "Kiefer Sherwood 1+ shots on goal",
@@ -10629,25 +10636,29 @@
       },
       {
        "a": "Kiefer Sherwood 1+ shots on goal",
-       "b": "Liam Ohgren 1+ shots on goal",
-       "corr": 0.011
+       "b": "Alexander Wennberg 1+ points",
+       "corr": 0.017
       },
       {
        "a": "Mason Marchment 1+ shots on goal",
-       "b": "Liam Ohgren 1+ shots on goal",
-       "corr": 0.013
+       "b": "Alexander Wennberg 1+ points",
+       "corr": 0.033
       }
      ],
      "markets": [
+      "pts",
       "sog"
      ],
-     "book_price": -147,
+     "book_price": 134,
      "priced": true,
      "rungs_verified": true,
+     "relaxed": true,
+     "filled": true,
+     "note": "Carries a 1+ point leg on the owner's rule of 14 December 2026 (points on every same-game slip): Alexander Wennberg 1+ points (67%) is under the 70% leg floor, at the 60% a point leg needs. Every other rule stands.",
      "id": "2026-12-14-VAN-SJS-sgp4",
      "game": "VAN @ SJS",
      "game_id": 2026020535,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T03:00:00Z"
     },
     {
@@ -10825,44 +10836,43 @@
        "game_id": 2026020535
       },
       {
-       "label": "Michael Misa 1+ shots on goal",
+       "label": "Alexander Wennberg 1+ points",
        "kind": "prop",
-       "market": "sog",
+       "market": "pts",
        "team": "SJS",
-       "player": "Michael Misa",
-       "player_id": 8485402,
+       "player": "Alexander Wennberg",
+       "player_id": 8477505,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8535,
-       "prob_raw": 0.858,
-       "cal_shift": -0.0369,
-       "price": -450.0,
+       "prob": 0.6744,
+       "prob_raw": 0.6233,
+       "cal_shift": 0.2247,
+       "price": -165.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
-       "fair_price": -583,
+       "fair_price": -207,
        "rung_verified": true,
        "why": [
-        "Projected 1.91 shots on goal in 15.4 minutes: 13.6 even strength, 1.8 power play, PP2, 0.0 penalty kill (line 3)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.11 from his own baseline)",
-        "His rates per 60 minutes: 6.0 at even strength, 11.0 on the power play, 4.3 shorthanded (36 games this season, shrunk toward his position's rate)",
-        "Adjustments: VAN shots allowed index x1.05; SJS rink SOG bias x1.00; scaled toward the team's simulated shots x1.05",
-        "Tonight's deployment: f3 tonight, usually f2 minutes: -15s EV, pp2 on the projected lines: power-play time kept at his usual 108s until lines are confirmed",
-        "Reached 1+ in 10 of his last 10 games (most recent first: 5, 3, 1, 3, 1, 1, 1, 1, 2, 1)",
-        "Script: SJS project for 31.2 shots on goal against VAN",
-        "Hit in 85.8% of 20,000 simulated games",
-        "Calibrated from graded legs: 85.8% raw reads 85.4% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -450 for this rung; the price is not an input to the pick"
+        "Projected 0.97 points in 18.6 minutes: 13.4 even strength, 3.0 power play, PP1, 2.2 penalty kill (line 2)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.23 from his own baseline)",
+        "SJS expected goals 3.94 before empty net and overtime (1.11 of it on the power play), against Kevin Lankinen (GSAx -0.42 per 60)",
+        "His share: 0.64 expected goals and 1.24 assists per 60 at even strength, 2.34 and 2.14 on the power play; on the ice for 2.9 team expected goals per 60",
+        "Tonight's deployment: pp1 on the projected lines: power-play time kept at his usual 180s until lines are confirmed",
+        "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 2, 1, 0, 3, 1, 0, 1, 0)",
+        "Hit in 62.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 62.3% raw reads 67.4% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -165 for this rung; the price is not an input to the pick"
        ],
        "game": "VAN @ SJS",
        "game_id": 2026020535
       }
      ],
-     "chance": 0.4385,
-     "miss": 0.5615,
-     "fair_price": 128,
-     "lift": 1.033,
+     "chance": 0.3472,
+     "miss": 0.6528,
+     "fair_price": 188,
+     "lift": 1.035,
      "pairs": [
       {
        "a": "Brock Boeser 1+ shots on goal",
@@ -10886,8 +10896,8 @@
       },
       {
        "a": "Brock Boeser 1+ shots on goal",
-       "b": "Michael Misa 1+ shots on goal",
-       "corr": -0.004
+       "b": "Alexander Wennberg 1+ points",
+       "corr": 0.002
       },
       {
        "a": "Kiefer Sherwood 1+ shots on goal",
@@ -10906,8 +10916,8 @@
       },
       {
        "a": "Kiefer Sherwood 1+ shots on goal",
-       "b": "Michael Misa 1+ shots on goal",
-       "corr": 0.027
+       "b": "Alexander Wennberg 1+ points",
+       "corr": 0.017
       },
       {
        "a": "Mason Marchment 1+ shots on goal",
@@ -10921,8 +10931,8 @@
       },
       {
        "a": "Mason Marchment 1+ shots on goal",
-       "b": "Michael Misa 1+ shots on goal",
-       "corr": 0.032
+       "b": "Alexander Wennberg 1+ points",
+       "corr": 0.033
       },
       {
        "a": "Liam Ohgren 1+ shots on goal",
@@ -10931,25 +10941,29 @@
       },
       {
        "a": "Liam Ohgren 1+ shots on goal",
-       "b": "Michael Misa 1+ shots on goal",
-       "corr": 0.004
+       "b": "Alexander Wennberg 1+ points",
+       "corr": -0.012
       },
       {
        "a": "Marco Rossi 1+ shots on goal",
-       "b": "Michael Misa 1+ shots on goal",
-       "corr": 0.007
+       "b": "Alexander Wennberg 1+ points",
+       "corr": -0.001
       }
      ],
      "markets": [
+      "pts",
       "sog"
      ],
-     "book_price": 137,
+     "book_price": 211,
      "priced": true,
      "rungs_verified": true,
+     "relaxed": true,
+     "filled": true,
+     "note": "Carries a 1+ point leg on the owner's rule of 14 December 2026 (points on every same-game slip): Alexander Wennberg 1+ points (67%) is under the 70% leg floor, at the 60% a point leg needs. Every other rule stands.",
      "id": "2026-12-14-VAN-SJS-sgp6",
      "game": "VAN @ SJS",
      "game_id": 2026020535,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T03:00:00Z"
     },
     {
@@ -11045,7 +11059,7 @@
      "id": "2026-12-14-VAN-SJS-atg",
      "game": "VAN @ SJS",
      "game_id": 2026020535,
-     "made_at": "2026-12-14T22:51:02+00:00",
+     "made_at": "2026-12-14T23:08:32+00:00",
      "start_utc": "2026-12-15T03:00:00Z"
     }
    ],
@@ -12674,7 +12688,7 @@
    "lift": 1.0,
    "how_chosen": "the 2 games whose best 3-leg combination has the highest counted chance",
    "id": "2026-12-14-multi2",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -12827,7 +12841,7 @@
      "prob": 0.5867,
      "prob_raw": 0.5313,
      "cal_shift": 0.2247,
-     "price": 150.0,
+     "price": 145.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -12842,7 +12856,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 2, 1, 0, 1, 0, 1, 1, 0, 2, 0)",
       "Hit in 53.1% of 20,000 simulated games",
       "Calibrated from graded legs: 53.1% raw reads 58.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +150 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +145 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ PHI",
      "game_id": 2026020532
@@ -12860,7 +12874,7 @@
      "prob": 0.5833,
      "prob_raw": 0.5279,
      "cal_shift": 0.2247,
-     "price": -180.0,
+     "price": -185.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -12875,7 +12889,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 2, 2, 1, 0, 2, 0, 0, 1, 0, 0)",
       "Hit in 52.8% of 20,000 simulated games",
       "Calibrated from graded legs: 52.8% raw reads 58.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -180 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ PHI",
      "game_id": 2026020532
@@ -12893,7 +12907,7 @@
      "prob": 0.5795,
      "prob_raw": 0.524,
      "cal_shift": 0.2247,
-     "price": -150.0,
+     "price": -155.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -12908,7 +12922,7 @@
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 1, 1, 1, 2, 0, 1, 0, 1, 0)",
       "Hit in 52.4% of 20,000 simulated games",
       "Calibrated from graded legs: 52.4% raw reads 58.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -150 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -155 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ COL",
      "game_id": 2026020534
@@ -12950,7 +12964,7 @@
    "chance": 0.01459,
    "miss": 0.98541,
    "fair_price": 6754,
-   "book_price": 9114,
+   "book_price": 8727,
    "games": [
     "VAN @ SJS",
     "EDM @ MTL",
@@ -12977,7 +12991,7 @@
     "VAN @ SJS"
    ],
    "id": "2026-12-14-lotto",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -13038,7 +13052,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-14-sc1-8477934",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -13099,7 +13113,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-14-sc1-8478402",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -13160,7 +13174,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-14-sc1-8480801",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -13221,7 +13235,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-14-sc1-8481540",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -13241,7 +13255,7 @@
      "prob": 0.3448,
      "prob_raw": 0.2959,
      "cal_shift": 0.2248,
-     "price": 195.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -13257,7 +13271,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 29.6% of 20,000 simulated games",
       "Calibrated from graded legs: 29.6% raw reads 34.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ PHI",
      "game_id": 2026020532
@@ -13266,7 +13280,7 @@
    "chance": 0.34485,
    "miss": 0.65515,
    "fair_price": 190,
-   "book_price": 195,
+   "book_price": 190,
    "games": [
     "FLA @ PHI"
    ],
@@ -13282,7 +13296,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-14-sc1-8477933",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -13343,7 +13357,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-14-sc1-8481617",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -13404,7 +13418,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-14-sc1-8477946",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -13465,7 +13479,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-14-sc1-8480018",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -13529,7 +13543,7 @@
     "UTA @ COL"
    ],
    "id": "2026-12-14-sc1-8477476",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T02:00:00Z"
   },
   {
@@ -13593,7 +13607,7 @@
     "VAN @ SJS"
    ],
    "id": "2026-12-14-sc1-8477505",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T03:00:00Z"
   },
   {
@@ -13688,7 +13702,7 @@
    "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "size": 2,
    "id": "2026-12-14-sc2-8477934-8478402",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -13742,7 +13756,7 @@
      "prob": 0.3448,
      "prob_raw": 0.2959,
      "cal_shift": 0.2248,
-     "price": 195.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -13758,7 +13772,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 29.6% of 20,000 simulated games",
       "Calibrated from graded legs: 29.6% raw reads 34.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ PHI",
      "game_id": 2026020532
@@ -13767,7 +13781,7 @@
    "chance": 0.12205,
    "miss": 0.87795,
    "fair_price": 719,
-   "book_price": 697,
+   "book_price": 683,
    "games": [
     "FLA @ PHI"
    ],
@@ -13783,7 +13797,7 @@
    "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "size": 2,
    "id": "2026-12-14-sc2-8477933-8480801",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -13878,7 +13892,7 @@
    "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "size": 2,
    "id": "2026-12-14-sc2-8481540-8481617",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -13973,7 +13987,7 @@
    "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "size": 2,
    "id": "2026-12-14-sc2-8477946-8480018",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -14104,7 +14118,7 @@
    "how_chosen": "the most likely sets of 3 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later triple shares at most 1 player with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "size": 3,
    "id": "2026-12-14-sc3-8477934-8478402-8480801",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -14192,7 +14206,7 @@
      "prob": 0.3448,
      "prob_raw": 0.2959,
      "cal_shift": 0.2248,
-     "price": 195.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -14208,7 +14222,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 29.6% of 20,000 simulated games",
       "Calibrated from graded legs: 29.6% raw reads 34.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ PHI",
      "game_id": 2026020532
@@ -14217,7 +14231,7 @@
    "chance": 0.0389,
    "miss": 0.9611,
    "fair_price": 2471,
-   "book_price": 2590,
+   "book_price": 2545,
    "games": [
     "EDM @ MTL",
     "FLA @ PHI"
@@ -14236,7 +14250,7 @@
    "size": 3,
    "longshot": true,
    "id": "2026-12-14-sc3-8477933-8481540-8481617",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -14372,7 +14386,7 @@
    ],
    "longshot": true,
    "id": "2026-12-14-sc3-8475754-8477476-8477505",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T02:00:00Z"
   },
   {
@@ -14494,7 +14508,7 @@
      "prob": 0.3448,
      "prob_raw": 0.2959,
      "cal_shift": 0.2248,
-     "price": 195.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -14510,7 +14524,7 @@
       "Reached 1+ in 1 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)",
       "Hit in 29.6% of 20,000 simulated games",
       "Calibrated from graded legs: 29.6% raw reads 34.5% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ PHI",
      "game_id": 2026020532
@@ -14519,7 +14533,7 @@
    "chance": 0.02507,
    "miss": 0.97493,
    "fair_price": 3889,
-   "book_price": 3477,
+   "book_price": 3416,
    "games": [
     "EDM @ MTL",
     "FLA @ PHI"
@@ -14538,7 +14552,7 @@
    "size": 4,
    "longshot": true,
    "id": "2026-12-14-sc4-8477933-8477934-8478402-8480801",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -14710,7 +14724,7 @@
    ],
    "longshot": true,
    "id": "2026-12-14-sc4-8475754-8477476-8477505-8481540",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -14887,7 +14901,7 @@
     "The every-game anytime scorer slip is 2.3%, under the 5% a slip needs: it is shown labelled as a longshot."
    ],
    "id": "2026-12-14-scall",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -14946,7 +14960,7 @@
    "lift": 1.0,
    "how_chosen": "the 1 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "id": "2026-12-14-ptsx1-w2",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z",
    "window": 2,
    "refill_of": "2026-12-14-ptsx1"
@@ -15042,7 +15056,7 @@
    "lift": 1.0,
    "how_chosen": "the 2 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "id": "2026-12-14-ptsx2",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -15128,7 +15142,7 @@
      "prob": 0.6699,
      "prob_raw": 0.6185,
      "cal_shift": 0.2247,
-     "price": -235.0,
+     "price": -245.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -15143,7 +15157,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 1, 0, 1, 3, 2, 0, 0, 0, 1, 4)",
       "Hit in 61.8% of 20,000 simulated games",
       "Calibrated from graded legs: 61.8% raw reads 67.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -245 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ COL",
      "game_id": 2026020534
@@ -15152,7 +15166,7 @@
    "chance": 0.35648,
    "miss": 0.64352,
    "fair_price": 181,
-   "book_price": 180,
+   "book_price": 176,
    "games": [
     "EDM @ MTL",
     "VAN @ SJS",
@@ -15175,7 +15189,7 @@
     "VAN @ SJS"
    ],
    "id": "2026-12-14-ptsx3",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -15261,7 +15275,7 @@
      "prob": 0.6699,
      "prob_raw": 0.6185,
      "cal_shift": 0.2247,
-     "price": -235.0,
+     "price": -245.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -15276,7 +15290,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 1, 0, 1, 3, 2, 0, 0, 0, 1, 4)",
       "Hit in 61.8% of 20,000 simulated games",
       "Calibrated from graded legs: 61.8% raw reads 67.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -245 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ COL",
      "game_id": 2026020534
@@ -15318,7 +15332,7 @@
    "chance": 0.22457,
    "miss": 0.77543,
    "fair_price": 345,
-   "book_price": 344,
+   "book_price": 339,
    "games": [
     "EDM @ MTL",
     "VAN @ SJS",
@@ -15343,7 +15357,7 @@
     "VAN @ SJS"
    ],
    "id": "2026-12-14-ptsx4",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -15440,7 +15454,7 @@
    "lift": 1.0,
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 2 different players, same-game legs counted together from the simulations",
    "id": "2026-12-14-anyx2-w2",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z",
    "window": 2,
    "refill_of": "2026-12-14-anyx2"
@@ -15573,7 +15587,7 @@
    "lift": 1.0,
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 3 different players, same-game legs counted together from the simulations",
    "id": "2026-12-14-anyx3-w2",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z",
    "window": 2,
    "refill_of": "2026-12-14-anyx3"
@@ -15740,7 +15754,7 @@
    "lift": 1.0,
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 4 different players, same-game legs counted together from the simulations",
    "id": "2026-12-14-anyx4",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -15939,7 +15953,7 @@
    "lift": 1.0,
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 5 different players, same-game legs counted together from the simulations",
    "id": "2026-12-14-anyx5",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -16172,7 +16186,7 @@
    "lift": 1.0,
    "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 6 different players, same-game legs counted together from the simulations",
    "id": "2026-12-14-anyx6",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -16264,7 +16278,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 2 different players, same-game legs counted together from the simulations",
    "id": "2026-12-14-pax2",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -16389,7 +16403,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 3 different players, same-game legs counted together from the simulations",
    "id": "2026-12-14-pax3",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -16549,7 +16563,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 4 different players, same-game legs counted together from the simulations",
    "id": "2026-12-14-pax4",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -16602,7 +16616,7 @@
      "prob": 0.616,
      "prob_raw": 0.5617,
      "cal_shift": 0.2247,
-     "price": -150.0,
+     "price": -160.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -16617,7 +16631,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 3, 0, 0, 2, 0, 2, 0, 0, 1)",
       "Hit in 56.2% of 20,000 simulated games",
       "Calibrated from graded legs: 56.2% raw reads 61.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -150 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -160 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ PHI",
      "game_id": 2026020532
@@ -16725,7 +16739,7 @@
    "chance": 0.19836,
    "miss": 0.80164,
    "fair_price": 404,
-   "book_price": 499,
+   "book_price": 484,
    "games": [
     "FLA @ PHI",
     "EDM @ MTL"
@@ -16742,7 +16756,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 5 different players, same-game legs counted together from the simulations",
    "id": "2026-12-14-pax5",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -16861,7 +16875,7 @@
      "prob": 0.6699,
      "prob_raw": 0.6185,
      "cal_shift": 0.2247,
-     "price": -235.0,
+     "price": -245.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -16876,7 +16890,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 1, 0, 1, 3, 2, 0, 0, 0, 1, 4)",
       "Hit in 61.8% of 20,000 simulated games",
       "Calibrated from graded legs: 61.8% raw reads 67.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -245 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ COL",
      "game_id": 2026020534
@@ -16951,7 +16965,7 @@
    "chance": 0.13651,
    "miss": 0.86349,
    "fair_price": 633,
-   "book_price": 834,
+   "book_price": 823,
    "games": [
     "EDM @ MTL",
     "UTA @ COL"
@@ -16971,7 +16985,7 @@
     "UTA @ COL"
    ],
    "id": "2026-12-14-pax6",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -17065,7 +17079,7 @@
    "lift": 1.0,
    "how_chosen": "the highest-chance 2 different players from anytime goal scorer, 1+ point and 1+ assist legs, at least 2 of the three kinds on the slip; same-game legs counted together from the simulations",
    "id": "2026-12-14-pgax2-w2",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z",
    "window": 2,
    "refill_of": "2026-12-14-pgax2"
@@ -17194,7 +17208,7 @@
    "lift": 1.0,
    "how_chosen": "the highest-chance 3 different players from anytime goal scorer, 1+ point and 1+ assist legs, at least 2 of the three kinds on the slip; same-game legs counted together from the simulations",
    "id": "2026-12-14-pgax3-w2",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z",
    "window": 2,
    "refill_of": "2026-12-14-pgax3"
@@ -17358,7 +17372,7 @@
    "lift": 1.0,
    "how_chosen": "the highest-chance 4 different players from anytime goal scorer, 1+ point and 1+ assist legs, at least 2 of the three kinds on the slip; same-game legs counted together from the simulations",
    "id": "2026-12-14-pgax4",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -17411,7 +17425,7 @@
      "prob": 0.616,
      "prob_raw": 0.5617,
      "cal_shift": 0.2247,
-     "price": -150.0,
+     "price": -160.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -17426,7 +17440,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 3, 0, 0, 2, 0, 2, 0, 0, 1)",
       "Hit in 56.2% of 20,000 simulated games",
       "Calibrated from graded legs: 56.2% raw reads 61.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -150 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -160 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ PHI",
      "game_id": 2026020532
@@ -17535,7 +17549,7 @@
    "chance": 0.13133,
    "miss": 0.86867,
    "fair_price": 661,
-   "book_price": 825,
+   "book_price": 802,
    "games": [
     "FLA @ PHI",
     "EDM @ MTL"
@@ -17553,7 +17567,7 @@
    "lift": 1.0,
    "how_chosen": "the highest-chance 5 different players from anytime goal scorer, 1+ point and 1+ assist legs, at least 2 of the three kinds on the slip; same-game legs counted together from the simulations",
    "id": "2026-12-14-pgax5",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -17673,7 +17687,7 @@
     "VAN @ SJS"
    ],
    "id": "2026-12-14-mlp3",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -17825,7 +17839,7 @@
     "VAN @ SJS"
    ],
    "id": "2026-12-14-mlp4",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -17938,7 +17952,7 @@
     "VAN @ SJS"
    ],
    "id": "2026-12-14-gl3",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -18077,7 +18091,7 @@
     "VAN @ SJS"
    ],
    "id": "2026-12-14-gl4",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -18196,7 +18210,7 @@
      "prob": 0.6699,
      "prob_raw": 0.6185,
      "cal_shift": 0.2247,
-     "price": -235.0,
+     "price": -245.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -18211,7 +18225,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 1, 0, 1, 3, 2, 0, 0, 0, 1, 4)",
       "Hit in 61.8% of 20,000 simulated games",
       "Calibrated from graded legs: 61.8% raw reads 67.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -245 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ COL",
      "game_id": 2026020534
@@ -18286,7 +18300,7 @@
    "chance": 0.13651,
    "miss": 0.86349,
    "fair_price": 633,
-   "book_price": 834,
+   "book_price": 823,
    "games": [
     "EDM @ MTL",
     "UTA @ COL"
@@ -18309,7 +18323,7 @@
     "UTA @ COL"
    ],
    "id": "2026-12-14-ptsm6",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:30:00Z"
   },
   {
@@ -18362,7 +18376,7 @@
      "prob": 0.616,
      "prob_raw": 0.5617,
      "cal_shift": 0.2247,
-     "price": -150.0,
+     "price": -160.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -18377,7 +18391,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 3, 0, 0, 2, 0, 2, 0, 0, 1)",
       "Hit in 56.2% of 20,000 simulated games",
       "Calibrated from graded legs: 56.2% raw reads 61.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -150 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -160 for this rung; the price is not an input to the pick"
      ],
      "game": "FLA @ PHI",
      "game_id": 2026020532
@@ -18494,7 +18508,7 @@
      "prob": 0.6699,
      "prob_raw": 0.6185,
      "cal_shift": 0.2247,
-     "price": -235.0,
+     "price": -245.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -18509,7 +18523,7 @@
       "Reached 1+ in 6 of his last 10 games (most recent first: 1, 0, 1, 3, 2, 0, 0, 0, 1, 4)",
       "Hit in 61.8% of 20,000 simulated games",
       "Calibrated from graded legs: 61.8% raw reads 67.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -235 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -245 for this rung; the price is not an input to the pick"
      ],
      "game": "UTA @ COL",
      "game_id": 2026020534
@@ -18584,7 +18598,7 @@
    "chance": 0.05956,
    "miss": 0.94044,
    "fair_price": 1579,
-   "book_price": 2372,
+   "book_price": 2281,
    "games": [
     "FLA @ PHI",
     "EDM @ MTL",
@@ -18609,7 +18623,7 @@
     "UTA @ COL"
    ],
    "id": "2026-12-14-ptsm8",
-   "made_at": "2026-12-14T22:51:02+00:00",
+   "made_at": "2026-12-14T23:08:32+00:00",
    "start_utc": "2026-12-15T00:00:00Z"
   },
   {
@@ -19803,7 +19817,7 @@
    "game_id": 2026020532,
    "prob": 0.3448,
    "prob_raw": 0.2959,
-   "price": 195.0,
+   "price": 190.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": false
