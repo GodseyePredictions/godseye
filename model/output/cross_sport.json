@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-13T23:17:07+00:00",
+ "made_at": "2026-12-14T00:18:20+00:00",
  "slips": [
   {
    "id": "2026-12-13-cross-sgp-nfl-nhl",
@@ -3821,7 +3821,8 @@
     }
    ],
    "refill_of": "2026-12-13-nba-band-100-160",
-   "made_at": "2026-12-13T23:17:07+00:00"
+   "made_at": "2026-12-13T23:17:07+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-13-nhl-band-600-1000-r3",
@@ -3910,7 +3911,8 @@
     }
    ],
    "refill_of": "2026-12-13-nhl-band-600-1000",
-   "made_at": "2026-12-13T23:17:07+00:00"
+   "made_at": "2026-12-13T23:17:07+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-13-nhl-tier-all-600-r3",
@@ -4002,7 +4004,8 @@
    "tier": 600,
    "sport": "NHL",
    "refill_of": "2026-12-13-nhl-tier-all-600",
-   "made_at": "2026-12-13T23:17:07+00:00"
+   "made_at": "2026-12-13T23:17:07+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-13-nhl-tier-late-600-r2",
@@ -4094,11 +4097,13 @@
    "tier": 600,
    "sport": "NHL",
    "refill_of": "2026-12-13-nhl-tier-late-600",
-   "made_at": "2026-12-13T23:17:07+00:00"
+   "made_at": "2026-12-13T23:17:07+00:00",
+   "locked": true
   }
  ],
  "notes": [
-  "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and only NBA has one that has not started.",
+  "No cross-sport moneyline slip: it needs a moneyline pick in at least two sports, and no sport has one that has not started.",
+  "No new NBA parlay at +100 to +160: no set of tonight's NBA slips and lines from different games lands there.",
   "No new NBA parlay at +180 to +250: no set of tonight's NBA slips and lines from different games lands there.",
   "No new NBA parlay at +300 to +500: no set of tonight's NBA slips and lines from different games lands there.",
   "No new NBA parlay at +600 to +1000: no set of tonight's NBA slips and lines from different games lands there.",
@@ -4106,7 +4111,8 @@
   "No new NHL parlay at +100 to +160: no set of tonight's NHL slips and lines from different games lands there.",
   "No new NHL parlay at +180 to +250: no set of tonight's NHL slips and lines from different games lands there.",
   "No new NHL parlay at +300 to +500: no set of tonight's NHL slips and lines from different games lands there.",
-  "No new NHL parlay \u00b7 +1200 and longer: from the games still to start the most likely is 2.9%, under the 5% a slip needs."
+  "No new NHL parlay at +600 to +1000: no set of tonight's NHL slips and lines from different games lands there.",
+  "No new NHL parlay at +1200 and longer: no set of tonight's NHL slips and lines from different games lands there."
  ],
  "algo": {
   "NBA": {
@@ -4182,16 +4188,10 @@
      "key": "all",
      "title": "All games",
      "games": [
-      "LAC @ SA",
       "NO @ SAC"
      ],
      "notes": [
-      "No +150 to +249 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +250 to +349 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +350 to +449 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +450 to +599 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +600 to +999 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +1000 and longer pick: no set of tonight's NBA slips and lines from different games lands there."
+      "No new all games picks: a cross-game pick needs two games that have not started, and all games has 1."
      ]
     },
     {
@@ -4206,21 +4206,15 @@
      "key": "late",
      "title": "Later games",
      "games": [
-      "LAC @ SA",
       "NO @ SAC"
      ],
      "notes": [
-      "No +150 to +249 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +250 to +349 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +350 to +449 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +450 to +599 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +600 to +999 pick: no set of tonight's NBA slips and lines from different games lands there.",
-      "No +1000 and longer pick: no set of tonight's NBA slips and lines from different games lands there."
+      "No new later games picks: a cross-game pick needs two games that have not started, and later games has 1."
      ]
     }
    ],
    "lines_notes": [
-    "No new NBA moneyline & spread parlay: it needs a line that clears the NBA bar (75%) in two games, and only SA moneyline (81%) does."
+    "No new NBA moneyline & spread parlay: it needs a line that clears the NBA bar (75%) in two games, and none does."
    ]
   },
   "NHL": {
@@ -4289,15 +4283,10 @@
      "key": "all",
      "title": "All games",
      "games": [
-      "ANA @ TOR",
       "TBL @ STL"
      ],
      "notes": [
-      "No +150 to +249 pick: no set of tonight's NHL slips and lines from different games lands there.",
-      "No +250 to +349 pick: no set of tonight's NHL slips and lines from different games lands there.",
-      "No +350 to +449 pick: no set of tonight's NHL slips and lines from different games lands there.",
-      "No +450 to +599 pick: no set of tonight's NHL slips and lines from different games lands there.",
-      "No +1000 and longer pick: the most likely set there is 2.9%, under the 5% a slip needs."
+      "No new all games picks: a cross-game pick needs two games that have not started, and all games has 1."
      ]
     },
     {
@@ -4312,15 +4301,10 @@
      "key": "late",
      "title": "Later games",
      "games": [
-      "ANA @ TOR",
       "TBL @ STL"
      ],
      "notes": [
-      "No +150 to +249 pick: no set of tonight's NHL slips and lines from different games lands there.",
-      "No +250 to +349 pick: no set of tonight's NHL slips and lines from different games lands there.",
-      "No +350 to +449 pick: no set of tonight's NHL slips and lines from different games lands there.",
-      "No +450 to +599 pick: no set of tonight's NHL slips and lines from different games lands there.",
-      "No +1000 and longer pick: the most likely set there is 2.9%, under the 5% a slip needs."
+      "No new later games picks: a cross-game pick needs two games that have not started, and later games has 1."
      ]
     }
    ],
@@ -4330,11 +4314,11 @@
   }
  },
  "cross_lines_notes": [
-  "No NBA + NHL moneyline & spread parlay: it needs a line that clears the bar in each sport, and no NHL line does tonight."
+  "No NBA + NHL moneyline & spread parlay: it needs a line that clears the bar in each sport, and no NBA or NHL line does tonight."
  ],
  "ladder": {
   "date": "2026-12-13",
-  "made_at": "2026-12-13T23:17:07+00:00",
+  "made_at": "2026-12-14T00:18:20+00:00",
   "plan": {
    "start": 100,
    "goal": 50000,
@@ -4512,7 +4496,7 @@
       "early": false,
       "note": "A straight single. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200. Josh Allen: matchup does not clear: single only.",
       "parts": [],
-      "made_at": "2026-12-13T23:17:07+00:00",
+      "made_at": "2026-12-14T00:18:20+00:00",
       "legs": [
        {
         "label": "Josh Allen anytime TD",
@@ -4553,7 +4537,7 @@
       "early": false,
       "note": "A straight single. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200. Josh Jacobs: single only this week.",
       "parts": [],
-      "made_at": "2026-12-13T23:17:07+00:00",
+      "made_at": "2026-12-14T00:18:20+00:00",
       "legs": [
        {
         "label": "Josh Jacobs anytime TD",
@@ -4608,69 +4592,9 @@
    {
     "sport": "NHL",
     "games": [
-     "ANA @ TOR",
      "TBL @ STL"
     ],
     "options": [
-     {
-      "id": "2026-12-13-ladder-nhl-1",
-      "sport": "NHL",
-      "date": "2026-12-13",
-      "slot": 1,
-      "pick": true,
-      "kind": "parlay",
-      "title": "2-leg parlay across 2 games",
-      "chance": 0.57778,
-      "miss": 0.42222,
-      "price": 102,
-      "priced": true,
-      "exact": true,
-      "book": "DraftKings",
-      "start_utc": "2026-12-13T23:00:00+00:00",
-      "games": [
-       "CBJ @ NYR",
-       "TBL @ STL"
-      ],
-      "early": true,
-      "note": "Legs from 2 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
-      "parts": [],
-      "made_at": "2026-12-13T22:18:28+00:00",
-      "legs": [
-       {
-        "label": "Charlie Coyle 1+ shots on goal",
-        "p": 0.8944,
-        "price": -800.0,
-        "book": "DraftKings",
-        "game": "CBJ @ NYR",
-        "start_utc": "2026-12-13T23:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.31 shots on goal in 19.8 minutes: 14.6 even strength, 2.9 power play, PP1, 2.3 penalty kill (line 3)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.04 from his own baseline); floor rung",
-         "His rates per 60 minutes: 6.1 at even strength, 10.6 on the power play, 3.4 shorthanded (29 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       },
-       {
-        "label": "John Carlson 1+ points",
-        "p": 0.646,
-        "price": -125.0,
-        "book": "DraftKings",
-        "game": "TBL @ STL",
-        "start_utc": "2026-12-14T01:00:00+00:00",
-        "mark": "strong",
-        "from": "Points & assists 3-leg \u00b7 games still to start",
-        "why": [
-         "Projected 0.90 points in 20.3 minutes: 16.5 even strength, 3.4 power play, PP1, 0.4 penalty kill (pair 1)",
-         "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
-         "TBL expected goals 3.45 before empty net and overtime (0.60 of it on the power play), against Jordan Binnington (GSAx -0.37 per 60)"
-        ],
-        "early": true
-       }
-      ],
-      "locked": true
-     },
      {
       "id": "2026-12-13-ladder-nhl-2",
       "sport": "NHL",
@@ -4751,9 +4675,9 @@
       "pick": true,
       "kind": "single",
       "title": "Jake Guentzel anytime goal scorer",
-      "chance": 0.4953,
-      "miss": 0.5047,
-      "price": 120,
+      "chance": 0.4993,
+      "miss": 0.5007,
+      "price": 130,
       "priced": true,
       "exact": true,
       "book": "DraftKings",
@@ -4764,12 +4688,12 @@
       "early": true,
       "note": "A straight single at DraftKings: the listed price is exact.",
       "parts": [],
-      "made_at": "2026-12-13T23:17:07+00:00",
+      "made_at": "2026-12-14T00:18:20+00:00",
       "legs": [
        {
         "label": "Jake Guentzel anytime goal scorer",
-        "p": 0.4953,
-        "price": 120.0,
+        "p": 0.4993,
+        "price": 130.0,
         "book": "DraftKings",
         "game": "TBL @ STL",
         "start_utc": "2026-12-14T01:00:00+00:00",
@@ -4823,35 +4747,58 @@
         ],
         "early": true
        }
+      ],
+      "locked": true
+     },
+     {
+      "id": "2026-12-13-ladder-nhl-5",
+      "sport": "NHL",
+      "date": "2026-12-13",
+      "slot": 5,
+      "pick": false,
+      "kind": "single",
+      "title": "Brayden Point anytime goal scorer",
+      "chance": 0.404,
+      "miss": 0.596,
+      "price": 160,
+      "priced": true,
+      "exact": true,
+      "book": "DraftKings",
+      "start_utc": "2026-12-14T01:00:00+00:00",
+      "games": [
+       "TBL @ STL"
+      ],
+      "early": true,
+      "note": "A straight single at DraftKings: the listed price is exact. No play in the range keeps clear of tonight's locked NHL options. This one carries Brayden Point from a locked option, so it does not go beside that slip.",
+      "parts": [],
+      "made_at": "2026-12-14T00:18:20+00:00",
+      "legs": [
+       {
+        "label": "Brayden Point anytime goal scorer",
+        "p": 0.404,
+        "price": 160.0,
+        "book": "DraftKings",
+        "game": "TBL @ STL",
+        "start_utc": "2026-12-14T01:00:00+00:00",
+        "mark": "strong",
+        "from": "Anytime goal scorer",
+        "why": [
+         "Projected 0.43 goals in 18.9 minutes: 15.3 even strength, 3.6 power play, PP1, 0.0 penalty kill (line 1)",
+         "Matchup: strong (tonight's opponent, rink and script move his projection x1.16 from his own baseline)",
+         "TBL expected goals 3.45 before empty net and overtime (0.60 of it on the power play), against Jordan Binnington (GSAx -0.37 per 60)"
+        ],
+        "early": true
+       }
+      ],
+      "shares_locked": [
+       "Brayden Point"
       ]
      }
     ],
-    "next": [
-     {
-      "title": "Cutter Gauthier anytime goal scorer",
-      "chance": 0.3724,
-      "price": 105,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Cutter Gauthier anytime goal scorer"
-      ],
-      "book": "DraftKings"
-     },
-     {
-      "title": "Beckett Sennecke anytime goal scorer",
-      "chance": 0.3256,
-      "price": 145,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Beckett Sennecke anytime goal scorer"
-      ],
-      "book": "DraftKings"
-     }
-    ],
+    "next": [],
     "notes": [
-     "Tonight's earlier NHL options locked when their first game started. These are the next from the games still to start, sharing no player with a locked option.",
+     "Tonight's earlier NHL options locked when their first game started. These are the next from the games still to start. A slip that shares a player or line with a locked option says so: it does not go beside that one.",
+     "Both options are in TBL @ STL: a split rung needs its second slip from another game.",
      "NHL slips are test slips: the NHL engine has not yet been checked against closing prices. Weigh that before putting a rung on one.",
      "Built on the NHL early card: goalies and lines were not all confirmed. These options are rebuilt after they are, until the first game starts."
     ]
@@ -4859,7 +4806,6 @@
    {
     "sport": "NBA",
     "games": [
-     "LAC @ SA",
      "NO @ SAC"
     ],
     "options": [
