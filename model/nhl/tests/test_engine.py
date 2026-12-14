@@ -1033,6 +1033,41 @@ def test_sgp_markets_are_the_owners_six_with_one_scorer_at_most(world):
             assert sum(l["market"] == "goals" for l in t["legs"]) <= cfg["tickets"]["sgp_max_scorers"]
 
 
+def test_sgps_carry_a_points_leg_or_say_why_not(world):
+    """Owner, 14 December 2026: "we need to start adding player points to our NHL Sgps". Each size carries
+    `sgp_min_points` point legs where one clears; a size without says why; the search still takes the highest chance."""
+    S, PS, cfg = world["S"], world["PS"], world["cfg"]
+    summ = {**game_sim.summary(S, cfg), "blowout_flag": False}
+    out = tickets.build(PS, S, open_gates(), {}, [], summ, [], cfg)
+    off = tickets.build(PS, S, open_gates(), {}, [], summ, [], {**cfg, "tickets": {**cfg["tickets"], "sgp_min_points": {}}})
+    for size in cfg["tickets"]["sizes"]:
+        t = next((x for x in out["tickets"] if x["kind"] == f"sgp{size}"), None)
+        o = next((x for x in off["tickets"] if x["kind"] == f"sgp{size}"), None)
+        if t is None:
+            assert o is None                                                               # the rule never removes a size
+            continue
+        if any(l["market"] == "pts" for l in t["legs"]):
+            assert o is None or t["chance"] <= o["chance"] + 1e-9                          # asking for a leg cannot raise the chance
+            under = [l for l in t["legs"] if l["market"] == "pts" and l["prob"] < tickets.leg_floor(l, cfg)]
+            assert bool(under) == bool(t.get("relaxed"))                                   # relaxed only for a point leg under the floor
+            if under:
+                assert t["filled"] and "owner's rule of 14 December 2026" in t["note"]
+                assert all(l["prob"] >= cfg["tickets"]["multi"]["points_min_prob"] for l in under)
+        else:
+            assert t["legs"] == o["legs"]                                                  # the slip the rules build without one
+            assert any(n.startswith(f"{size}-leg slip has no points leg") for n in out["notes"])
+    rng = np.random.default_rng(3)
+    mk = lambda m, pid, p: {"kind": "prop", "market": m, "team": "A" if pid % 2 else "B", "player_id": pid, "player": f"P{pid}", "rung": 1,  # noqa: E731
+                            "price": -200, "p": p, "hits": rng.random(4000) < p, "rung_verified": True, "label": f"P{pid} {m}",
+                            "matchup": "neutral", "script": None, "line_slot": None, "top_line": False}
+    pool = [mk("sog", i, 0.9) for i in range(1, 7)] + [mk("pts", 9, 0.72)]
+    free = tickets.best_sgp(pool, 4, cfg, floor_joint=0.0)
+    held = tickets.best_sgp(pool, 4, cfg, floor_joint=0.0, need={"pts": 1})
+    assert not any(l["market"] == "pts" for l in free["legs"])
+    assert sum(l["market"] == "pts" for l in held["legs"]) == 1 and held["joint"] < free["joint"]
+    assert tickets.best_sgp(pool[:6], 4, cfg, floor_joint=0.0, need={"pts": 1}) is None
+
+
 def _five_games(world, cfg):
     S, PS = world["S"], world["PS"]
     out = tickets.build(PS, S, open_gates(), {}, [], {**game_sim.summary(S, cfg), "blowout_flag": False}, [], cfg)
