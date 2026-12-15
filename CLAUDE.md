@@ -331,6 +331,7 @@ Owner, 13 December, before LAC @ LV: "re run ATDS for remaining games", "also Br
 - **The cross-game touchdown builder reads the file too** (`scripts/nfl-atd-slips.ts`), because it reads the player rows: without that he was cleared on his game's tab and held on the cross-game slips.
 - **To do, NFL session, at its next build, with a test:** pass the player rows and the prop legs through `apply_overrides` in `attd/site.py`, so every view and every leg agrees. Until then, tell the owner that the read clears the touchdown leg only.
 - **It is for that week.** The file is cleared at the next Tuesday build unless the owner says otherwise (master session's reading).
+- **Returning players flag (owner, 14 December 2026, PIT @ JAX: "add those players BUT flag it as \" returning players\"").** Asked why Bhayshul Tuten, Brenton Strange and J.K. Dobbins were on no slip (Questionable; first game back), the owner had them added on the same read. Their names went in the file and the game was rebuilt with `NFL_RETURNING="Name,Name"` to `scripts/nfl-slate.sh` (read by `scripts/nfl-today.ts`): every slip that carries one of them says "Returning players: …" in its note, and his row on the touchdown board says the hold was lifted on the owner's read. The flag changes no chance and picks no leg. Every re-run that day carries it. As above, the read reaches touchdown legs only.
 
 ### The betting line in the NFL models (owner, 10 December 2026)
 
