@@ -11,6 +11,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .features import line_free, thresh, words
+
 ROOT = Path(__file__).resolve().parent.parent
 TEAM = {"ARI": "Arizona", "ATL": "Atlanta", "BAL": "Baltimore", "BUF": "Buffalo", "CAR": "Carolina", "CHI": "Chicago",
         "CIN": "Cincinnati", "CLE": "Cleveland", "DAL": "Dallas", "DEN": "Denver", "DET": "Detroit", "GB": "Green Bay",
@@ -150,7 +152,10 @@ def scoring_line(r, F) -> str:
     lam = r.lam_team_rush + r.lam_team_pass
     sp = r.spread
     script = (f"favoured by {sp:.1f}" if sp >= 1 else (f"an underdog by {-sp:.1f}" if sp <= -1 else "a pick'em"))
-    return (f"<b>Team outlook:</b> {TEAM.get(r.team, r.team)} implied for {r.implied_filled:.1f} pts "
+    if line_free():
+        script = (f"rated {sp:.1f} better than the opponent" if sp >= 1 else
+                  (f"rated {-sp:.1f} worse than the opponent" if sp <= -1 else "rated level with the opponent"))
+    return (f"<b>Team outlook:</b> {TEAM.get(r.team, r.team)} {words('implied', 'rated')} for {r.implied_filled:.1f} pts "
             f"({_ord(k)} of {n} teams), {script}; model expects {lam:.1f} offensive TDs ({r.lam_team_rush:.1f} rush / "
             f"{r.lam_team_pass:.1f} pass).")
 
@@ -180,10 +185,10 @@ def risk_line(r, market=None) -> str:
         risk.append(f"snap share only {r.offense_pct_e3:.0%}")
     if r.pos_group == "RB" and r.rush_share < 0.6 and market in (None, "atd", "carries", "rush_yds"):
         risk.append(f"committee backfield ({r.rush_share:.0%} of rushing TDs)")
-    if r.spread <= -3 and market in (None, "atd", "carries", "rush_yds"):
+    if r.spread <= -thresh("fav") and market in (None, "atd", "carries", "rush_yds"):
         risk.append("trailing game script cuts carries")
-    if r.spread >= 7 and market in ("pass_att", "pass_yds", "rec", "rec_yds"):
-        risk.append("big favourite: may run the clock late, which caps passing volume")
+    if r.spread >= thresh("big_fav") and market in ("pass_att", "pass_yds", "rec", "rec_yds"):
+        risk.append(words("big favourite", "rated well ahead") + ": may run the clock late, which caps passing volume")
     if r.pos_group == "WR" and market in (None, "atd"):
         risk.append("WRs on tickets ran ~7 pts hot in the ledger, so take him only at the play-at price")
     if r.slot == "intl_morning":

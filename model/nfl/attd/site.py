@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from .atd_slip import CUSHION, joint
+from .features import line_free, words, model_file
 from .intel import intel, load_defenders, risk_line
 from .pick_slip import SIZES, _kick, select_picks
 
@@ -31,6 +32,15 @@ def legs_js(df):
              "n": None if pd.isna(r.season_n) else int(r.season_n)} for r in df.itertuples()]
 
 
+def week_frames(F, S):
+    """The week's players (every game) and the ticket pools (games still to start). The owner's overrides
+    (data/ticket_overrides.txt) are applied here, once, so the player rows, the singles list, the prop legs and every
+    ticket pool agree on who is a single only (13 December 2026: an override reached the touchdown pools alone)."""
+    from .early import apply_overrides
+    F_all = apply_overrides(F[F.game_id.isin(S.index)].copy())
+    return F_all, F_all[~F_all.game_id.isin(S[S.started].index)].copy()
+
+
 def build_data(season: int, week: int) -> dict:
     F = pd.read_parquet(OUT / f"projection_features_{season}_wk{week}.parquet")
     sched = pd.read_csv(ROOT / "data" / "schedules.csv")
@@ -40,11 +50,9 @@ def build_data(season: int, week: int) -> dict:
     now_et = datetime.now(ZoneInfo("America/New_York"))
     kick = pd.to_datetime(S.gameday + " " + S.gametime).dt.tz_localize("America/New_York")
     S = S.assign(started=(kick <= now_et).values)
-    F = F[F.game_id.isin(S.index)].copy()
-    F_all = F.copy()
-    F = F[~F.game_id.isin(S[S.started].index)].copy()   # ticket pools: upcoming games only
-    corr_atd = json.loads((ROOT / "models" / "correlations.json").read_text())
-    corr_legs = {k: v for k, v in json.loads((ROOT / "models" / "leg_correlations.json").read_text()).items()
+    F_all, F = week_frames(F, S)
+    corr_atd = json.loads(model_file("correlations.json").read_text())
+    corr_legs = {k: v for k, v in json.loads(model_file("leg_correlations.json").read_text()).items()
                  if not k.startswith("_n")}
 
     games = []
@@ -58,6 +66,7 @@ def build_data(season: int, week: int) -> dict:
             "kick": _kick(r.gametime), "venue": r.stadium, "spread_home": _f(r.spread_line, 1),
             "total": _f(r.total_line, 1),
             "implied": {k: _f(v, 1) for k, v in imp.items()},
+            **({"anchor": "own"} if line_free() else {}),
             "roof": None if h is None else str(h.roof_type), "turf": None if h is None else int(h.is_turf),
             "wx": None if h is None else str(h.wx_cat), "temp": None if h is None else _f(h.temp, 0),
             "wind": None if h is None else _f(h.wind, 0), "slot": None if h is None else str(h.slot),
@@ -196,7 +205,7 @@ def build_data(season: int, week: int) -> dict:
     if lad.exists() and pf.exists():
         from .intel import MK_LABEL
         from .tickets import algo_sgp
-        corr_all = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
+        corr_all = json.loads(model_file("leg_correlations.json").read_text())
         L = drop_displaced(pd.read_csv(lad), held_all)
         L = L[L.game_id.isin(S.index) & L.player_id.isin(F.player_id)]
         PF = pd.read_parquet(pf)
@@ -247,7 +256,8 @@ def build_data(season: int, week: int) -> dict:
             ["Who they're against", "the named defenders projected to play, with recent production"],
             ["Injuries, both sides", "opponent defenders out (snap-weighted), own O-line out, official report + personnel overrides"],
             ["Player route profile", "deep / short target share, air yards, YAC"],
-            ["Market anchor", "Vegas implied team total and spread"]],
+            words(["Market anchor", "Vegas implied team total and spread"],
+                  ["Team scoring", "the engine's own rating of each offence against the defence it faces"])],
         "standing": [
             "Rosters and injuries refreshed before every build; official inactives applied ~90 min before kickoff, then re-run.",
             "bet365 milestones only: yards from 20+ in 10s, carries 10/15/20/25, pass yards by 25 from 150, attempts by 5, receptions from 1+, passing TDs 1+/2+/3+.",
@@ -261,7 +271,7 @@ def build_data(season: int, week: int) -> dict:
             "A back who inherits the job this week (under 7 carries a game recently) is an anytime-TD single, not a parlay leg, until he has a real workload on record.",
             "ESPN's injury feed is swept before each build; players it rules out ahead of the official file are logged as overrides."],
         "pending": [
-            "Backup-QB downgrade: receivers are not yet explicitly repriced when a backup starts; the Vegas total carries most of it. A QB-quality factor is proposed and needs a backtest before it goes live."],
+            "Backup-QB downgrade: receivers are not yet explicitly repriced when a backup starts" + words("; the Vegas total carries most of it", "") + ". A QB-quality factor is proposed and needs a backtest before it goes live."],
         "stats": [
             ["ATD model, 2025–26 holdout (n ≈ 9,900 player-games)", "log loss 0.387, AUC 0.76; position-average baseline 0.444"],
             ["ATD vs your old engine, 223 shipped legs", "0.646 vs 0.652 log loss, not a significant gap (CI −0.026 to +0.036)"],
@@ -274,7 +284,7 @@ def build_data(season: int, week: int) -> dict:
     script_out = []
     if lad.exists() and pf.exists():
         from .script_sgp import build_lotto, build_script_sgps
-        corr_all = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
+        corr_all = json.loads(model_file("leg_correlations.json").read_text())
         from .early import apply_overrides
         L2 = drop_displaced(apply_overrides(pd.read_csv(lad)), held_all); PF2 = pd.read_parquet(pf)
         A2 = apply_overrides(pd.read_csv(OUT / f"atd_{season}_wk{week}.csv")) if (OUT / f"atd_{season}_wk{week}.csv").exists() else pd.DataFrame()

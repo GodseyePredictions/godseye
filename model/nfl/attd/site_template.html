@@ -341,7 +341,7 @@ aside.slip .big{background:rgba(255,255,255,.06)}
     <main id="main"></main>
   </div>
 
-  <p class="foot">Probabilities come from the ATTD model (data only: play-by-play, snaps, injuries, Vegas lines, NWS
+  <p class="foot">Probabilities come from the ATTD model (data only: play-by-play, snaps, injuries, NWS
   weather; no media picks). ATD = chance of at least one rushing or receiving TD if he plays. Joint chances use the
   model's measured correlations: teammates' TDs are negatively correlated, opponents' slightly positive, and a QB's
   pass yards move with his receivers' yards. Cash-out values are estimates; bet365 sets its own offer.</p>
@@ -425,8 +425,8 @@ function envPills(g){
   else if(g.temp==null) out.push(`<span class="pill">No forecast (international)</span>`);
   else out.push(`<span class="pill ${g.wx==="rain"||g.wx==="snow"?"warn":""}">${esc(g.wx)} · ${g.temp}°F · wind ${g.wind} mph</span>`);
   out.push(`<span class="pill">${g.turf?"Turf":"Grass"}</span>`);
-  const sp=g.spread_home; if(sp!=null) out.push(`<span class="pill">${sp>0?g.home+" −"+sp:sp<0?g.away+" −"+(-sp):"Pick'em"} · total ${g.total}</span>`);
-  out.push(`<span class="pill gold">Implied ${g.away} ${g.implied[g.away]??"–"} / ${g.home} ${g.implied[g.home]??"–"}</span>`);
+  const sp=g.spread_home; if(sp!=null) out.push(`<span class="pill">${g.anchor==="own"?"Book line: ":""}${sp>0?g.home+" −"+sp:sp<0?g.away+" −"+(-sp):"Pick'em"} · total ${g.total}</span>`);
+  out.push(`<span class="pill gold">${g.anchor==="own"?"Algorithm's scoring estimate":"Implied"} ${g.away} ${g.implied[g.away]??"–"} / ${g.home} ${g.implied[g.home]??"–"}</span>`);
   const qn=qbNote(g); if(qn) out.push(`<span class="pill warn">${esc(qn)}</span>`);
   if(g.qb) out.push(`<span class="pill">QBs: ${esc(g.qb[g.away]||"—")} / ${esc(g.qb[g.home]||"—")}</span>`);
   return out.join("");
@@ -498,7 +498,7 @@ function renderCashed(){
 }
 function renderModel(){const R=D.rules||{};
   return `<section class="panel"><div class="section-head"><div><h2>Model &amp; rules</h2>
-    <p class="sub">What every ATD and props number on this platform considers, the standing rules from your ledger, and how the model has tested. Data only: play-by-play, snap counts, rosters, injury reports, Vegas lines, NWS weather. No media or expert picks.</p></div></div></section>
+    <p class="sub">What every ATD and props number on this platform considers, the standing rules from your ledger, and how the model has tested. Data only: play-by-play, snap counts, rosters, injury reports, ${D.games.some(g=>g.anchor==="own")?"":"Vegas lines, "}NWS weather. No media or expert picks.</p></div></div></section>
   <section class="panel"><h3>Factors considered on every build</h3><p class="sub">All sixteen are always on (FACTORS.md). Each pick's intel shows the ones that apply to it.</p>
     <div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Factor</th><th>How it enters</th></tr></thead><tbody>${(R.factors||[]).map((f,i)=>`<tr><td class="num">${i+1}</td><td><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td></tr>`).join("")}</tbody></table></div></section>
   <section class="panel"><h3>Standing rules</h3><ol class="why" style="font-size:13px">${(R.standing||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></section>
@@ -506,7 +506,7 @@ function renderModel(){const R=D.rules||{};
   <section class="panel"><h3>How it has tested</h3><div class="scroll"><table class="tbl"><tbody>${(R.stats||[]).map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join("")}</tbody></table></div>
     <p class="sub">Grading is as shipped. After each week: <code>python run.py grade-card</code>, then the algorithm change is logged here and in the ledger.</p></section>
   <section class="panel"><h3>How the numbers are built</h3><ul class="why" style="font-size:13px">
-    <li><b>ATD:</b> expected-TD play model → each player's share of his team's goal-line and end-zone opportunities, renormalized across who is actually active → team rushing/passing TD rates anchored on the Vegas total → gradient boosting over every factor group.</li>
+    <li><b>ATD:</b> expected-TD play model → each player's share of his team's goal-line and end-zone opportunities, renormalized across who is actually active → team rushing/passing TD rates ${D.games.some(g=>g.anchor==="own")?"anchored on the algorithm's own team-scoring estimate (no book line)":"anchored on the Vegas total"} → gradient boosting over every factor group.</li>
     <li><b>Props:</b> one model per market trained on official box scores, giving P(X ≥ k) for every bet365 rung, with out-of-fold calibration per market.</li>
     <li><b>Correlation:</b> measured from out-of-sample results: teammates' TDs negative (RB–RB −0.07), opponents slightly positive (+0.03), QB pass TDs with his WR's TD +0.26, QB yards with his receivers' yards +0.23, same-player catches and yards +0.74. Legs in different games are independent.</li>
     <li><b>Ticket styles:</b> Chalk (highest probability, RB-heavy), Balanced (no position over half the legs, always a WR), Air (receivers only, capped at 8 legs).</li></ul></section>`;
@@ -741,7 +741,7 @@ function playerRow(p){
 function renderBuild(){
   const g=G[state.game]||D.games[0];
   const col=t=>{const ps=D.players.filter(p=>p.game===g.id&&p.team===t).sort((a,b)=>b.p-a.p);
-    return `<div class="teamcol"><h3>${t}<small>implied ${g.implied[t]??"–"} pts</small></h3>${ps.map(playerRow).join("")||'<div class="empty">No active players</div>'}</div>`};
+    return `<div class="teamcol"><h3>${t}<small>${(D.games.find(x=>x.implied&&t in x.implied)||{}).anchor==="own"?"rated":"implied"} ${g.implied[t]??"–"} pts</small></h3>${ps.map(playerRow).join("")||'<div class="empty">No active players</div>'}</div>`};
   return `<section class="panel"><div class="section-head"><div><h2>Build a slip</h2>
       <p class="sub">Pick any game, add any player's ATD or prop rung. The slip prices it with live correlations.</p></div></div>
       <div class="rail">${D.games.map(x=>`<button class="gchip" data-game="${x.id}" aria-pressed="${x.id===g.id}"><b>${gameLabel(x)}</b><small>${esc(x.weekday.slice(0,3))} ${esc(x.kick)}${qbNote(x)?" · <span class=\"qbflag\">backup QB</span>":""}</small></button>`).join("")}</div>
@@ -1017,7 +1017,7 @@ function renderMySGP(){
       </div></section>`;
   }
   const col=t=>{const ps=D.players.filter(p=>p.game===g.id&&p.team===t).sort((a,b)=>b.p-a.p);
-    return `<div class="teamcol"><h3>${t}<small>implied ${g.implied[t]??"–"} pts</small></h3>${ps.map(p=>{
+    return `<div class="teamcol"><h3>${t}<small>${(D.games.find(x=>x.implied&&t in x.implied)||{}).anchor==="own"?"rated":"implied"} ${g.implied[t]??"–"} pts</small></h3>${ps.map(p=>{
       const props=D.props[p.id]||{};
       const pg=Object.keys(props).map(mk=>{const m=props[mk];const b=bestRung(p.id,mk,0,1,.78); const bi=b?m.k.indexOf(b.k):-1;
         const opts=m.k.map((k,i)=>`<option value="${k}"${b&&b.k===k?" selected":""}>${k}+ · ${pct(m.p[i],0)} · ${m.n?m.hits[i]+"/"+m.n:"–"}</option>`).join("");

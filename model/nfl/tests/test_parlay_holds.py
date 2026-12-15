@@ -72,3 +72,27 @@ def test_with_no_displaced_back_the_legs_are_left_as_they_are():
     assert E.drop_displaced(L, [("Purdy", "SF", "backup-QB offence (Jones)")]) is L
     assert E.drop_displaced(L, []) is L
 
+
+
+def test_an_override_reaches_the_player_rows_and_every_pool(monkeypatch, tmp_path):
+    # 13 December 2026: Brock Bowers was cleared for touchdown parlays and still shown as a single
+    from attd import site
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "ticket_overrides.txt").write_text("Brock Bowers\n")
+    monkeypatch.setattr(E, "ROOT", tmp_path)
+    F = pd.DataFrame({"name": ["Brock Bowers", "Other Guy", "Brock Bowers"], "game_id": ["g1", "g1", "g2"],
+                      "singles_only": [True, True, True], "returning": [True, True, True], "fresh_role": [1, 1, 1]})
+    S = pd.DataFrame({"started": [False, True]}, index=["g1", "g2"])
+    F_all, pool = site.week_frames(F, S)
+    assert list(F_all.singles_only) == [False, True, False] and list(F_all.returning) == [False, True, False]
+    assert list(pool.game_id) == ["g1", "g1"] and list(pool.singles_only) == [False, True]
+
+
+def test_no_override_leaves_the_holds(monkeypatch, tmp_path):
+    from attd import site
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "ticket_overrides.txt").write_text("")
+    monkeypatch.setattr(E, "ROOT", tmp_path)
+    F = pd.DataFrame({"name": ["Brock Bowers"], "game_id": ["g1"], "singles_only": [True], "returning": [True]})
+    F_all, _ = site.week_frames(F, pd.DataFrame({"started": [False]}, index=["g1"]))
+    assert list(F_all.singles_only) == [True]

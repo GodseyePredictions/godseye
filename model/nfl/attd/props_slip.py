@@ -16,6 +16,7 @@ from .correlation import ticket_prob
 from .intel import MK_LABEL, intel, load_defenders, risk_line
 from .pick_slip import _kick
 from .tickets import fair, greedy, pick_rungs
+from .features import model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 INK, MUTED, GREEN, LINE, BAND, AMBER = (colors.HexColor(c) for c in
@@ -35,7 +36,7 @@ def render(season, week, day, out_path, games=None, subtitle=""):
     L = pd.read_csv(ROOT / "outputs" / f"prop_ladders_{season}_wk{week}.csv")
     F = pd.read_parquet(ROOT / "outputs" / f"props_features_{season}_wk{week}.parquet")
     DF = load_defenders()
-    corr = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
+    corr = json.loads(model_file("leg_correlations.json").read_text())
     sched = pd.read_csv(ROOT / "data" / "schedules.csv")
     S = sched[(sched.season == season) & (sched.week == week) & (sched.gameday == day)].set_index("game_id")
     if games is not None:

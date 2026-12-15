@@ -15,6 +15,7 @@ from reportlab.platypus import (KeepTogether, PageBreak, Paragraph, SimpleDocTem
                                 TableStyle)
 
 from .atd_slip import CUSHION, am, joint
+from .features import line_free, thresh, words, model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 INK, MUTED, GREEN, LINE, BAND, AMBER = (colors.HexColor(c) for c in
@@ -46,7 +47,7 @@ def reasons(r, F: pd.DataFrame, sched_row) -> tuple[list[str], str]:
     n_teams = len(teams)
     lam = r.lam_team_rush + r.lam_team_pass
     tn = TEAM_NAMES.get(r.team, r.team)
-    out = [f"<b>Team scoring:</b> {tn} implied for {r.implied_filled:.1f} points ({_ord(imp_rank)} of {n_teams} "
+    out = [f"<b>Team scoring:</b> {tn} {words('implied', 'rated')} for {r.implied_filled:.1f} points ({_ord(imp_rank)} of {n_teams} "
            f"teams on the slate), so the model expects {lam:.1f} offensive TDs ({r.lam_team_rush:.1f} rushing, "
            f"{r.lam_team_pass:.1f} receiving)."]
     if r.pos_group == "RB":
@@ -78,6 +79,10 @@ def reasons(r, F: pd.DataFrame, sched_row) -> tuple[list[str], str]:
     sp = r.spread
     script = (f"favoured by {sp:.1f}, a positive script that means late carries and goal-line snaps" if sp >= 3 else
               (f"an underdog by {-sp:.1f}, so script risk if they trail" if sp <= -3 else f"a near pick'em ({sp:+.1f})"))
+    if line_free():
+        script = (f"rated {sp:.1f} better than the opponent, a positive script that means late carries and goal-line snaps"
+                  if sp >= thresh("fav") else (f"rated {-sp:.1f} worse than the opponent, so script risk if they trail" if sp <= -thresh("fav") else
+                                   f"rated about level with the opponent ({sp:+.1f})"))
     env = []
     if r.wx_cat == "indoor":
         env.append("indoors, no weather effect")
@@ -119,7 +124,7 @@ def render(season, week, day, out_path, games=None, subtitle=""):
     if games is not None:
         S = S[S.index.isin(games)]
     F = F[F.game_id.isin(S.index)].copy()
-    corr = json.loads((ROOT / "models" / "correlations.json").read_text())
+    corr = json.loads(model_file("correlations.json").read_text())
     from .atd_slip import STYLES, _pick_style
     F["play_at"] = (F.p_attd - F.pos_group.map(CUSHION).fillna(0.04)).map(am)
     F["matchup"] = [f"{r.team} vs {r.opp}" if r.is_home else f"{r.team} @ {r.opp}" for r in F.itertuples()]

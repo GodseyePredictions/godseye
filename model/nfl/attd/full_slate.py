@@ -13,6 +13,7 @@ from .defense_report import team_defense
 from .early import apply_overrides, atd_parlay_pool, backup_qb_teams
 from .matchup import reads as _reads
 from .script_sgp import build_script_sgps
+from .features import model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs"
@@ -23,8 +24,8 @@ def build(season: int, week: int, games: list[str]) -> dict:
     L = apply_overrides(pd.read_csv(OUT / f"prop_ladders_{season}_wk{week}.csv"))
     A = apply_overrides(pd.read_csv(OUT / f"atd_{season}_wk{week}.csv"))
     PF = pd.read_parquet(OUT / f"props_features_{season}_wk{week}.parquet")
-    corr = json.loads((ROOT / "models" / "leg_correlations.json").read_text())
-    corr_atd = json.loads((ROOT / "models" / "correlations.json").read_text())
+    corr = json.loads(model_file("leg_correlations.json").read_text())
+    corr_atd = json.loads(model_file("correlations.json").read_text())
     bq = backup_qb_teams(season, week)
     D = team_defense(season, week)
     Aok = A[~A.singles_only.fillna(False).astype(bool)]

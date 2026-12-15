@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from .correlation import build_sigma, joint_prob
+from .features import words, model_file
 
 ROOT = Path(__file__).resolve().parent.parent
 # Price cushion before a leg is worth playing.  WRs that make tickets ran ~7 pts hot in the 2026 ledger
@@ -29,7 +30,7 @@ def joint(legs, corr):
 
 
 def build_slip(proj: pd.DataFrame, games: list[str], title: str) -> str:
-    corr = json.loads((ROOT / "models" / "correlations.json").read_text())
+    corr = json.loads(model_file("correlations.json").read_text())
     P = proj[proj.game_id.isin(games)].copy()
     P["min_p_needed"] = P.p_attd - P.pos_group.map(CUSHION).fillna(0.04)
     P["play_at"] = P.min_p_needed.map(am)
@@ -91,7 +92,7 @@ def build_slip(proj: pd.DataFrame, games: list[str], title: str) -> str:
         for t, qq in q.groupby("team"):
             parts.append(f"**{t}** " + ", ".join(f"{r.name} {r.p_attd:.0%}" for r in qq.head(3).itertuples()))
         imp = q.groupby("team").implied_filled.first()
-        L.append(f"- {q.matchup.iloc[0]} (implied {' / '.join(f'{t} {v:.1f}' for t, v in imp.items())}): "
+        L.append(f"- {q.matchup.iloc[0]} ({words('implied', 'rated')} {' / '.join(f'{t} {v:.1f}' for t, v in imp.items())}): "
                  + " · ".join(parts))
     return "\n".join(L)
 
@@ -131,7 +132,7 @@ def _pick_style(ok: pd.DataFrame, n: int, style: str) -> pd.DataFrame:
 def ticket_sets(proj: pd.DataFrame, games: list[str], sizes=(4, 6, 8, 10, 12), style="chalk"):
     """Best ATD tickets per size: highest-probability eligible legs, ≤1 per team (teammates split TDs),
     so the only same-game pairs are opponents (measured ρ>0).  Joint priced with the ATD copula."""
-    corr = json.loads((ROOT / "models" / "correlations.json").read_text())
+    corr = json.loads(model_file("correlations.json").read_text())
     P = proj[proj.game_id.isin(games)].copy()
     P["matchup"] = P.game_id.str.split("_").str[2] + "@" + P.game_id.str.split("_").str[3]
     P["min_p_needed"] = P.p_attd - P.pos_group.map(CUSHION).fillna(0.04)

@@ -6,6 +6,8 @@ pseudo-rows with empty outcomes so the exact same code path produces features fo
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -120,7 +122,58 @@ def team_features(tg: pd.DataFrame) -> pd.DataFrame:
     tgf["implied_filled"] = tgf.implied.fillna(fallback)
     tgf["spread"] = tgf.spread.fillna(0)
     tgf["total_line"] = tgf.total_line.fillna(tgf.implied_filled * 2)
-    return tgf
+    return own_estimate(tgf) if line_free() else tgf
+
+
+def line_free() -> bool:
+    """The NFL models hold no book line (owner, 12 December 2026; the default from Week 15). NFL_LINE=graded builds
+    the earlier version, with the book's line as an input, for comparison only."""
+    return os.environ.get("NFL_LINE", "").strip().lower() != "graded"
+
+
+def model_file(name: str):
+    """A stored fit under models/. The line-free version keeps its own copy (name.free.json), so neither build can
+    overwrite the other's."""
+    from pathlib import Path
+    if line_free():
+        stem, _, ext = name.rpartition(".")
+        name = f"{stem}.free.{ext}"
+    return Path(__file__).resolve().parent.parent / "models" / name
+
+
+# The ticket layer's thresholds on the line-derived columns. The book's are the ones graded. The line-free version's
+# flag the same share of team-games on the engine's own estimate (2021-26), which swings less than a book line
+# (master session, 12 December 2026). NFL_LINE=graded uses the book's.
+THRESH_BOOK = {"fav": 3.0, "big_fav": 7.0, "low_team": 17.5, "fav_style": 25.5, "shootout": 48.0, "low_game": 41.0}
+THRESH_OWN = {"fav": 1.2, "big_fav": 4.6, "low_team": 19.8, "fav_style": 24.9, "shootout": 47.7, "low_game": 42.5}
+
+
+def thresh(key: str) -> float:
+    return (THRESH_OWN if line_free() else THRESH_BOOK)[key]
+
+
+def words(book: str, own: str) -> str:
+    """The wording for a number that is the book's line as graded and the engine's own estimate when line-free."""
+    return own if line_free() else book
+
+
+def own_estimate(tgf: pd.DataFrame) -> pd.DataFrame:
+    """Replace every book-line column with the engine's own team-scoring estimate: half the team's rolling points,
+    half the opponent's rolling points allowed (the fallback above). Spread and total follow from the two teams'
+    estimates, so implied = (total + spread) / 2 still holds. The book's own numbers are kept as book_* for display
+    only; nothing rates a leg from them."""
+    t = tgf.copy()
+    t["book_implied"], t["book_spread"], t["book_total"] = t.implied, t.spread, t.total_line
+    own = 0.5 * t.pts_ewm.fillna(22) + 0.5 * t.pts_allowed_ewm.fillna(22)
+    t["implied_filled"] = own.values
+    opp = t[["game_id", "team", "implied_filled"]].drop_duplicates(["game_id", "team"]) \
+        .rename(columns={"team": "opp", "implied_filled": "_opp"})
+    t = t.merge(opp, on=["game_id", "opp"], how="left")
+    t["_opp"] = t._opp.fillna(22)
+    t["spread"] = t.implied_filled - t._opp
+    t["total_line"] = t.implied_filled + t._opp
+    t["implied"] = t.implied_filled
+    return t.drop(columns="_opp")
 
 
 # --------------------------------------------------------------------------------------------
