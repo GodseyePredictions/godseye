@@ -318,7 +318,7 @@ Owner, 13 December, before BUF @ GB: "Last slip of the night make the SGPs / Don
 - **Nothing else changes.** Props slips, SGP + one anytime TD, and a multi-touchdown size the count already builds are untouched. Every props leg keeps the four steps, a listed rung and at most one leg under 65%.
 - **This is the master session's reading for BUF @ GB.** Whether it holds on every slate is the owner's to say.
 - **The reason shown for a size not built** names the strong-matchup minimum beside the other limits.
-- **To do, NFL session:** a test for the count. On 13 December the check was a before-and-after comparison of the game's slips: the 16 already issued were unchanged.
+- **Tested (15 December):** the count, the same-team double and the returning-players note are in `src/lib/nfl-slip-rules.ts`, which `scripts/nfl-today.ts` calls, with tests beside it. On 13 December the check was a before-and-after comparison of the game's slips: the 16 already issued were unchanged.
 
 ### The owner's read that a player is back (owner, 13 December 2026)
 
