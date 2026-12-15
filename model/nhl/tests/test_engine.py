@@ -1053,6 +1053,7 @@ def test_sgps_carry_a_points_leg_or_say_why_not(world):
             assert bool(under) == ("points bar" in (t.get("note") or ""))                  # the line is information only
             if under:
                 assert all(l["prob"] >= cfg["tickets"]["multi"]["points_min_prob"] for l in under)
+                assert len(under) <= cfg["tickets"]["sgp_min_points"][size]                # only the leg the rule asks for sits at the bar
         else:
             assert t["legs"] == o["legs"]                                                  # the slip the rules build without one
             assert any(n.startswith(f"{size}-leg slip has no points leg") for n in out["notes"])
