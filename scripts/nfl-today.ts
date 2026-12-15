@@ -191,11 +191,14 @@ const fillWhy = (l: RatedLeg) => {
   if (posOf(l) === "QB") return `${l.player}, whose matchup does not clear (the run defence he faces is stingy)`;
   return `${l.player}, whose matchup does not clear (the defence is ${m?.td_tag === "stingy" && m.td_defence ? m.td_defence : m?.defence ?? "strong against his position"})`;
 };
+// NFL_TD_SAME_TEAM=1 (owner, 14 December 2026, PIT @ JAX: "Build JAX double TD"): two scorers from one team may share a
+// slip when the game has no scorer on the other side. The slip says so.
+const SAME_TEAM_TDS = process.env.NFL_TD_SAME_TEAM === "1";
 /** Touchdown scorers who may share a slip: one back a team, three pass-catchers a team; a double takes one scorer from each team. */
 const tdSetOk = (set: RatedLeg[]) => {
   const teams = new Map<string, RatedLeg[]>();
   for (const l of set) teams.set(l.team as string, [...(teams.get(l.team as string) ?? []), l]);
-  if (set.length === 2 && teams.size < 2) return false;
+  if (set.length === 2 && teams.size < 2 && !SAME_TEAM_TDS) return false;
   return [...teams.values()].every((t) => t.filter((l) => posOf(l) === "RB").length <= 1 && t.filter((l) => posOf(l) === "QB").length <= 1 && t.filter((l) => !["RB", "QB"].includes(posOf(l))).length <= 3);
 };
 /** The touchdown sets of `k` scorers that relax the least: as few fill legs as the game allows, then the highest chance together. */
@@ -294,8 +297,10 @@ const requestNote = (kind: string, b: Built) => {
 const RETURNING = new Set((process.env.NFL_RETURNING ?? "").split(",").map((x) => x.trim()).filter(Boolean));
 const returningNote = (b: Built) => { const n = [...new Set(b.legs.map((l) => l.player).filter((x) => RETURNING.has(x)))];
   return n.length ? `Returning players: ${n.join(", ")} ${n.length > 1 ? "are" : "is"} on this slip on the owner's read. The algorithm played ${n.length > 1 ? "them as singles" : "him as a single"} only this week, and ${n.length > 1 ? "their chances are" : "his chance is"} rated on ${n.length > 1 ? "their" : "his"} usual role.` : ""; };
+const sameTeamNote = (b: Built) => { const td = b.legs.filter((l) => l.market === "atd");
+  return td.length === 2 && td[0].team === td[1].team ? `Both touchdown scorers are from ${td[0].team}, built on the owner's request: the standing rule takes one scorer from each team. Teammates share the same touchdowns, and the chance shown accounts for that.` : ""; };
 const toSlip = (title: string, kind: string, b: Built, pick: boolean, note?: string): Slip => ({
-  title, kind, pick, p: b.p, fair: fairAmerican(b.p) as number, note: [note, ...requestNote(kind, b), returningNote(b)].filter(Boolean).join(" ") || undefined,
+  title, kind, pick, p: b.p, fair: fairAmerican(b.p) as number, note: [sameTeamNote(b) && note?.startsWith("One scorer from each team") ? "" : note, ...requestNote(kind, b), returningNote(b), sameTeamNote(b)].filter(Boolean).join(" ") || undefined,
   ...(b.p < NFL_TODAY.minChance && kind !== "lotto" ? { longshot: true } : {}), ...(requestNote(kind, b).length ? { relaxed: true } : {}),
   // the listed prices of the legs multiplied together: what the books charge leg by leg. A book prices a same-game
   // parlay lower than this. Shown so the slip's price is never mistaken for the algorithm's fair price.
