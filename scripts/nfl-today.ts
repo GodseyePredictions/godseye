@@ -44,6 +44,7 @@ import { fairAmerican, jointProbability } from "../src/lib/advisor/joint.ts";
 import { validRung } from "../src/lib/slip/suggest.ts";
 import { toDecimal } from "../src/lib/odds.ts";
 import { calibrateLegs, legNote, slateNote, type Shifts } from "../src/lib/nfl-calibration.ts";
+import * as RULES from "../src/lib/nfl-slip-rules.ts";
 
 export const NFL_TODAY = {
   floor: 0.7,
@@ -195,12 +196,7 @@ const fillWhy = (l: RatedLeg) => {
 // slip when the game has no scorer on the other side. The slip says so.
 const SAME_TEAM_TDS = process.env.NFL_TD_SAME_TEAM === "1";
 /** Touchdown scorers who may share a slip: one back a team, three pass-catchers a team; a double takes one scorer from each team. */
-const tdSetOk = (set: RatedLeg[]) => {
-  const teams = new Map<string, RatedLeg[]>();
-  for (const l of set) teams.set(l.team as string, [...(teams.get(l.team as string) ?? []), l]);
-  if (set.length === 2 && teams.size < 2 && !SAME_TEAM_TDS) return false;
-  return [...teams.values()].every((t) => t.filter((l) => posOf(l) === "RB").length <= 1 && t.filter((l) => posOf(l) === "QB").length <= 1 && t.filter((l) => !["RB", "QB"].includes(posOf(l))).length <= 3);
-};
+const tdSetOk = (set: RatedLeg[]) => RULES.tdSetOk(set, posOf, SAME_TEAM_TDS);
 /** The touchdown sets of `k` scorers that relax the least: as few fill legs as the game allows, then the highest chance together. */
 function tdSets(k: number, keep = 3): { legs: RatedLeg[]; p: number }[] {
   const all = [...tdEligible, ...tdFill].sort((a, b) => b.prob - a.prob).slice(0, 12);
@@ -228,10 +224,7 @@ function topSlips(pool: RatedLeg[], n: number, fixed: RatedLeg[] = [], count = 2
   const need = n - fixed.length;
   // the strong legs the game has; with `fitStrong`, the ones this slip can carry: a player carries at most maxLegsPerPlayer legs,
   // and a fixed leg (his touchdown) takes one of those places
-  const strongHere = fitStrong
-    ? [...new Set(pool.filter(strongLeg).map((l) => l.player))].reduce((t, pl) => t + Math.min(pool.filter((l) => l.player === pl && strongLeg(l)).length, Math.max(0, NFL_TODAY.maxLegsPerPlayer - fixed.filter((l) => l.player === pl).length)), 0)
-    : pool.filter(strongLeg).length;
-  const minStrong = lead ? Math.min(Math.ceil(n / 2), strongHere) : 0;
+  const minStrong = RULES.minStrong(n, RULES.strongCount(pool, fixed, strongLeg, NFL_TODAY.maxLegsPerPlayer, fitStrong), lead);
   const sorted = [...pool].sort((a, b) => b.prob - a.prob);
   const cands: { legs: RatedLeg[]; naive: number }[] = [];
   const base = fixed.reduce((a, l) => a * l.prob, 1);
@@ -295,10 +288,8 @@ const requestNote = (kind: string, b: Built) => {
 // Returning players (owner, 14 December 2026: "add those players BUT flag it as returning players"). Names in NFL_RETURNING
 // had their single-only hold lifted on the owner's read (model/nfl/data/ticket_overrides.txt); every slip that carries one says so.
 const RETURNING = new Set((process.env.NFL_RETURNING ?? "").split(",").map((x) => x.trim()).filter(Boolean));
-const returningNote = (b: Built) => { const n = [...new Set(b.legs.map((l) => l.player).filter((x) => RETURNING.has(x)))];
-  return n.length ? `Returning players: ${n.join(", ")} ${n.length > 1 ? "are" : "is"} on this slip on the owner's read. The algorithm played ${n.length > 1 ? "them as singles" : "him as a single"} only this week, and ${n.length > 1 ? "their chances are" : "his chance is"} rated on ${n.length > 1 ? "their" : "his"} usual role.` : ""; };
-const sameTeamNote = (b: Built) => { const td = b.legs.filter((l) => l.market === "atd");
-  return td.length === 2 && td[0].team === td[1].team ? `Both touchdown scorers are from ${td[0].team}, built on the owner's request: the standing rule takes one scorer from each team. Teammates share the same touchdowns, and the chance shown accounts for that.` : ""; };
+const returningNote = (b: Built) => RULES.returningNote(b.legs, RETURNING);
+const sameTeamNote = (b: Built) => RULES.sameTeamNote(b.legs);
 const toSlip = (title: string, kind: string, b: Built, pick: boolean, note?: string): Slip => ({
   title, kind, pick, p: b.p, fair: fairAmerican(b.p) as number, note: [sameTeamNote(b) && note?.startsWith("One scorer from each team") ? "" : note, ...requestNote(kind, b), returningNote(b), sameTeamNote(b)].filter(Boolean).join(" ") || undefined,
   ...(b.p < NFL_TODAY.minChance && kind !== "lotto" ? { longshot: true } : {}), ...(requestNote(kind, b).length ? { relaxed: true } : {}),
