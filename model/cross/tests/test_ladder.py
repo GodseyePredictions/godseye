@@ -269,3 +269,15 @@ def test_the_builder_writes_the_ladder_into_the_site_file(tmp_path):
     written, ledger = json.loads(site.read_text()), json.loads(led.read_text())
     assert written["ladder"]["sports"][1]["options"][0]["title"] == "One 1+ shots on goal"
     assert len(ledger["ladder"]) == 4 and "ladder" in written and "result" not in json.dumps(written["ladder"])
+
+
+def test_on_a_date_the_owner_asked_for_a_sport_uses_anytime_goal_scorers_only(tmp_path):
+    night = nhl_night()
+    sc = lambda who, prob, price: {"label": f"{who} anytime goal scorer", "market": "atg", "prob": prob, "price": price, "book": "draftkings", "matchup": "neutral"}  # noqa: E731
+    night["games"][2]["tickets"][0]["legs"].append(sc("Five", 0.44, 120.0))
+    night["games"][3]["tickets"][0]["legs"].append(sc("Six", 0.40, 150.0))
+    c = {**ladder.SETTINGS, "scorers_only": {"NHL": ["2026-12-03"]}}
+    nhl = ladder.build(sources(tmp_path, nhl=night), NOW, {"slips": []}, c=c)["sports"][1]
+    assert [o["title"] for o in nhl["options"]] == ["Five anytime goal scorer", "Six anytime goal scorer"] and nhl["notes"][0] == ladder.SCORER_NOTE
+    plain = ladder.build(sources(tmp_path, nhl=night), NOW, {"slips": []}, c={**c, "scorers_only": {}})["sports"][1]
+    assert plain["options"][0]["title"] == "One 1+ shots on goal" and ladder.SCORER_NOTE not in plain["notes"]
