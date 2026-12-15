@@ -419,7 +419,10 @@ def build(PS, S, gates: dict, flags: dict, odds_rows: list, summary: dict, game_
             if t and not t.get("short"):
                 out["tickets"].append(_ticket(f"sgp{size}", f"{size}-leg slip", t["legs"], cfg))
                 continue
-            t = best_sgp(sgp_pool, size, sgp_cfg, keep=scorers_sgp + pts_floor + pts_bar, need={"pts": want}) if pts_bar else None
+            # only the point legs the rule asks for may sit at the bar: each set of `want` bar legs is tried on its own
+            tries = [best_sgp(sgp_pool, size, sgp_cfg, keep=scorers_sgp + pts_floor + list(bar), need={"pts": want})
+                     for n in range(1, want + 1) for bar in combinations(pts_bar, n)]
+            t = max([x for x in tries if x and not x.get("short")], key=lambda x: x["joint"], default=None)
             if t and not t.get("short"):
                 low = [l for l in t["legs"] if l["market"] == "pts" and l["p"] < leg_floor(l, cfg)]
                 # owner, 14 December 2026: "Count 60% as standing". A standing-rule slip; the line is information.
