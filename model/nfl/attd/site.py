@@ -32,6 +32,15 @@ def legs_js(df):
              "n": None if pd.isna(r.season_n) else int(r.season_n)} for r in df.itertuples()]
 
 
+def week_frames(F, S):
+    """The week's players (every game) and the ticket pools (games still to start). The owner's overrides
+    (data/ticket_overrides.txt) are applied here, once, so the player rows, the singles list, the prop legs and every
+    ticket pool agree on who is a single only (13 December 2026: an override reached the touchdown pools alone)."""
+    from .early import apply_overrides
+    F_all = apply_overrides(F[F.game_id.isin(S.index)].copy())
+    return F_all, F_all[~F_all.game_id.isin(S[S.started].index)].copy()
+
+
 def build_data(season: int, week: int) -> dict:
     F = pd.read_parquet(OUT / f"projection_features_{season}_wk{week}.parquet")
     sched = pd.read_csv(ROOT / "data" / "schedules.csv")
@@ -41,9 +50,7 @@ def build_data(season: int, week: int) -> dict:
     now_et = datetime.now(ZoneInfo("America/New_York"))
     kick = pd.to_datetime(S.gameday + " " + S.gametime).dt.tz_localize("America/New_York")
     S = S.assign(started=(kick <= now_et).values)
-    F = F[F.game_id.isin(S.index)].copy()
-    F_all = F.copy()
-    F = F[~F.game_id.isin(S[S.started].index)].copy()   # ticket pools: upcoming games only
+    F_all, F = week_frames(F, S)
     corr_atd = json.loads(model_file("correlations.json").read_text())
     corr_legs = {k: v for k, v in json.loads(model_file("leg_correlations.json").read_text()).items()
                  if not k.startswith("_n")}
@@ -264,7 +271,7 @@ def build_data(season: int, week: int) -> dict:
             "A back who inherits the job this week (under 7 carries a game recently) is an anytime-TD single, not a parlay leg, until he has a real workload on record.",
             "ESPN's injury feed is swept before each build; players it rules out ahead of the official file are logged as overrides."],
         "pending": [
-            "Backup-QB downgrade: receivers are not yet explicitly repriced when a backup starts; the Vegas total carries most of it. A QB-quality factor is proposed and needs a backtest before it goes live."],
+            "Backup-QB downgrade: receivers are not yet explicitly repriced when a backup starts" + words("; the Vegas total carries most of it", "") + ". A QB-quality factor is proposed and needs a backtest before it goes live."],
         "stats": [
             ["ATD model, 2025–26 holdout (n ≈ 9,900 player-games)", "log loss 0.387, AUC 0.76; position-average baseline 0.444"],
             ["ATD vs your old engine, 223 shipped legs", "0.646 vs 0.652 log loss, not a significant gap (CI −0.026 to +0.036)"],

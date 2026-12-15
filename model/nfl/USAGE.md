@@ -53,7 +53,7 @@ leg correlations (`models/leg_correlations.json`), e.g. QB pass yds ↔ his WR's
    with the copula within a game, then ranks combos by quarter-Kelly expected log growth.
 
 ## Game-environment & matchup factors (`attd/context.py`, `attd/scheme.py`)
-No media, expert picks or pick sites are used. The only inputs are nflverse data, the NWS forecast, and the Vegas spread and total.
+No media, expert picks or pick sites are used. The only inputs are nflverse data and the NWS forecast. From Week 15, 2026 the book's spread and total are not an input: team scoring is the engine's own estimate (`NFL_LINE=graded` builds the earlier version for comparison).
 
 | group (`--factors` name) | what it measures | in default model |
 |---|---|---|

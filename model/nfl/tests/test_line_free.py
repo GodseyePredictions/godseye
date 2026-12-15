@@ -1,4 +1,5 @@
-"""The line-free setting (owner, 12 December 2026): no book line reaches a model input, and the default is unchanged."""
+"""Line-free (owner, 12 December 2026; the default from Week 15): no book line reaches a model input. NFL_LINE=graded
+builds the earlier version for comparison."""
 import pandas as pd
 
 from attd import features as F
@@ -12,11 +13,13 @@ def _tgf():
         "pts_ewm": [24.0, 20.0], "pts_allowed_ewm": [18.0, 26.0]})
 
 
-def test_default_is_the_model_as_graded(monkeypatch):
+def test_default_is_line_free(monkeypatch):
     monkeypatch.delenv("NFL_LINE", raising=False)
-    assert not line_free()
+    assert line_free()
     monkeypatch.setenv("NFL_LINE", "free")
     assert line_free()
+    monkeypatch.setenv("NFL_LINE", "graded")
+    assert not line_free()
 
 
 def test_own_estimate_holds_no_book_line():
@@ -41,22 +44,22 @@ def test_a_team_with_no_history_takes_the_league_default():
 
 
 def test_wording_follows_the_setting(monkeypatch):
-    monkeypatch.delenv("NFL_LINE", raising=False)
+    monkeypatch.setenv("NFL_LINE", "graded")
     assert F.words("implied", "rated") == "implied"
-    monkeypatch.setenv("NFL_LINE", "free")
+    monkeypatch.delenv("NFL_LINE", raising=False)
     assert F.words("implied", "rated") == "rated"
 
 
 def test_each_version_keeps_its_own_stored_fits(monkeypatch):
-    monkeypatch.delenv("NFL_LINE", raising=False)
+    monkeypatch.setenv("NFL_LINE", "graded")
     assert F.model_file("correlations.json").name == "correlations.json"
-    monkeypatch.setenv("NFL_LINE", "free")
+    monkeypatch.delenv("NFL_LINE", raising=False)
     assert F.model_file("correlations.json").name == "correlations.free.json"
     assert F.model_file("leg_correlations.json").exists()
 
 
-def test_thresholds_are_the_graded_ones_by_default(monkeypatch):
-    monkeypatch.delenv("NFL_LINE", raising=False)
+def test_thresholds_follow_the_setting(monkeypatch):
+    monkeypatch.setenv("NFL_LINE", "graded")
     assert [F.thresh(k) for k in ("fav", "big_fav", "low_team", "fav_style")] == [3.0, 7.0, 17.5, 25.5]
-    monkeypatch.setenv("NFL_LINE", "free")
+    monkeypatch.delenv("NFL_LINE", raising=False)
     assert [F.thresh(k) for k in ("fav", "big_fav", "low_team", "fav_style")] == [1.2, 4.6, 19.8, 24.9]

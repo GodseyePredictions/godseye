@@ -126,8 +126,9 @@ def team_features(tg: pd.DataFrame) -> pd.DataFrame:
 
 
 def line_free() -> bool:
-    """NFL_LINE=free builds with no book line (owner, 12 December 2026). Anything else is the model as graded."""
-    return os.environ.get("NFL_LINE", "").strip().lower() == "free"
+    """The NFL models hold no book line (owner, 12 December 2026; the default from Week 15). NFL_LINE=graded builds
+    the earlier version, with the book's line as an input, for comparison only."""
+    return os.environ.get("NFL_LINE", "").strip().lower() != "graded"
 
 
 def model_file(name: str):
@@ -142,7 +143,7 @@ def model_file(name: str):
 
 # The ticket layer's thresholds on the line-derived columns. The book's are the ones graded. The line-free version's
 # flag the same share of team-games on the engine's own estimate (2021-26), which swings less than a book line
-# (master session, 12 December 2026, for NFL_LINE=free only).
+# (master session, 12 December 2026). NFL_LINE=graded uses the book's.
 THRESH_BOOK = {"fav": 3.0, "big_fav": 7.0, "low_team": 17.5, "fav_style": 25.5, "shootout": 48.0, "low_game": 41.0}
 THRESH_OWN = {"fav": 1.2, "big_fav": 4.6, "low_team": 19.8, "fav_style": 24.9, "shootout": 47.7, "low_game": 42.5}
 

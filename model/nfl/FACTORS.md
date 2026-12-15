@@ -22,7 +22,7 @@ Every pick's intel sheet must show the factors that apply to it.
 | 13 | **Who they're against**: the named defenders | defenders projected to play (active roster − Out/Doubtful − personnel.csv), with their recent production, listed on every intel sheet | `defender_personnel` |
 | 14 | **Injuries, both sides**: opponent defenders out (snap-weighted DL/LB/DB), own offensive line out | official injury report + personnel.csv | `def_injuries`, `own_ol_injuries` |
 | 15 | **Player route profile**: deep / short target share, air yards, YAC | rolling player profile | `player_route_profile` |
-| 16 | Market anchor: Vegas implied team total & spread | team-TD Poisson layer | base |
+| 16 | Team scoring: the engine's own estimate (half the team's rolling points, half what the opponent allows). No book line from Week 15, 2026; `NFL_LINE=graded` builds the earlier market anchor for comparison | team-TD Poisson layer | base |
 
 ## Standing rules carried from the ledger
 1. Rosters and injuries are refreshed before every build. Official inactives are applied ~90 minutes before kickoff, then re-run.
