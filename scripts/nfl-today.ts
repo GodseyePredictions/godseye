@@ -289,8 +289,13 @@ const requestNote = (kind: string, b: Built) => {
     b.p < NFL_TODAY.minChance && kind !== "lotto" ? "A longshot: the algorithm gives it under 5%. It misses far more often than it hits." : "",
   ].filter(Boolean);
 };
+// Returning players (owner, 14 December 2026: "add those players BUT flag it as returning players"). Names in NFL_RETURNING
+// had their single-only hold lifted on the owner's read (model/nfl/data/ticket_overrides.txt); every slip that carries one says so.
+const RETURNING = new Set((process.env.NFL_RETURNING ?? "").split(",").map((x) => x.trim()).filter(Boolean));
+const returningNote = (b: Built) => { const n = [...new Set(b.legs.map((l) => l.player).filter((x) => RETURNING.has(x)))];
+  return n.length ? `Returning players: ${n.join(", ")} ${n.length > 1 ? "are" : "is"} on this slip on the owner's read. The algorithm played ${n.length > 1 ? "them as singles" : "him as a single"} only this week, and ${n.length > 1 ? "their chances are" : "his chance is"} rated on ${n.length > 1 ? "their" : "his"} usual role.` : ""; };
 const toSlip = (title: string, kind: string, b: Built, pick: boolean, note?: string): Slip => ({
-  title, kind, pick, p: b.p, fair: fairAmerican(b.p) as number, note: [note, ...requestNote(kind, b)].filter(Boolean).join(" ") || undefined,
+  title, kind, pick, p: b.p, fair: fairAmerican(b.p) as number, note: [note, ...requestNote(kind, b), returningNote(b)].filter(Boolean).join(" ") || undefined,
   ...(b.p < NFL_TODAY.minChance && kind !== "lotto" ? { longshot: true } : {}), ...(requestNote(kind, b).length ? { relaxed: true } : {}),
   // the listed prices of the legs multiplied together: what the books charge leg by leg. A book prices a same-game
   // parlay lower than this. Shown so the slip's price is never mistaken for the algorithm's fair price.
@@ -397,6 +402,7 @@ const out = {
   sgps, hybrids, lotto, rush, qb, unbuilt,
   atd: { singles: board, double: tdSlips.find((x) => x.size === 2) ?? null, more: tdSlips.filter((x) => x.size > 2), held: atd.held.filter((h) => atd.board.some((b) => b.name === h[0] && b.game === GID)).map((h) => ({ name: h[0], why: h[2] })) },
 };
+for (const r of board as { name: string; flag?: string }[]) if (RETURNING.has(r.name)) r.flag = ["returning player: single-only hold lifted on the owner's read", r.flag].filter(Boolean).join("; ");
 writeFileSync(root + `model/output/nfl_today_${GID}.json`, JSON.stringify(out));
 const line = (s: { title: string; pick: boolean; p: number; fair: number; legs: { text: string }[] }) => `  ${s.pick ? "*" : " "} ${s.title.padEnd(26)} ${(s.p * 100).toFixed(1).padStart(5)}%  fair ${String(s.fair).padStart(6)}  ${s.legs.map((l) => l.text).join("; ")}`;
 console.log(`${GAME}: floor pool ${floorPool.length}, aggressive pool ${aggressivePool.length}, TD-eligible ${tdClean.map((l) => l.player).join(", ")}${tdAsked.length ? `; on the owner's read ${tdAsked.map((l) => l.player).join(", ")}` : ""}`);
