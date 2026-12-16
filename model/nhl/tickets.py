@@ -1173,17 +1173,28 @@ def request_mix_on(game: dict, cfg, key: str = "request_mix") -> bool:
     return f"{game['away']}@{game['home']}" in (rm.get("games") or {}).get(str(game["date_et"]), [])
 
 
+def g_ok(sel):
+    """The slip's one anytime goal scorer, which a standing same-game slip may carry under the leg floor."""
+    return next((l for l in sel if l["market"] == "goals"), None)
+
+
 REQUEST_NOTE = "Built on the owner's request (7 December 2026) for this game: the most likely slip that carries a points leg and a goal leg."
 
 
-def request_mix(legs: list, cfg, explain=None) -> tuple[list, list]:
+PGS_NOTE = ("Built on the owner's request (16 December 2026): the most likely slip that carries a 1+ point leg, an anytime goal "
+            "scorer and a shots-on-goal leg. It stands beside the game's own slip of this size.")
+
+
+def request_mix(legs: list, cfg, explain=None, key: str = "request_mix") -> tuple[list, list]:
     """On-request slips for one game (owner, 7 December 2026: "For this game add hits blocked shots points goals").
     Each size is the highest-chance set of the game's listed legs that carries at least one 1+ point leg and one anytime
     goal scorer, the other legs from the standing SGP pool. Hits and blocked shots go on only at a listed rung. A points or
     goal leg may be under the 70% leg floor and the slip may carry one more leg under 65% than the standing rule allows;
     the note names each such leg. Weak matchups stay off. The slips carry `relaxed` and `filled`, so no cross-game or
     cross-sport builder joins them. Returns (slips, notes)."""
-    c, rm = cfg["tickets"], cfg["tickets"]["request_mix"]
+    c, rm = cfg["tickets"], cfg["tickets"][key]
+    shots = key == "request_pgs"     # owner, 16 December 2026: "include - points goals shots on goal as considerations for slips"
+    what = "a points leg, a goal leg and a shots leg" if shots else "a points leg and a goal leg"
     listed = lambda l: l.get("price") is not None and l.get("rung_verified") and l.get("matchup") != "weak"  # noqa: E731
     markets = set(c.get("sgp_markets") or [])
     base = [l for l in floor_rungs(legs, cfg) if l["market"] in markets and l["market"] != "goals" and l.get("price") is not None]
@@ -1204,29 +1215,39 @@ def request_mix(legs: list, cfg, explain=None) -> tuple[list, list]:
                 rest = [l for l in base if l["player_id"] not in (p["player_id"], g["player_id"])]
                 for combo in combinations(rest, size - 2):
                     sel = [p, g, *combo]
+                    if shots and not any(l["market"] == "sog" for l in combo):
+                        continue
                     if not allowed(sel, rule, False, size) or not nhl_allowed(sel, relax):
                         continue
                     j = float(np.array([l["hits"] for l in sel]).all(0).mean())
                     if best is None or j > best[0]:
                         best = (j, sel)
         if best is None:
-            notes.append(f"no on-request {size}-leg slip: no set of {size} listed legs with a points leg and a goal leg fits the slip rules")
+            notes.append(f"no on-request {size}-leg {'points, goals & shots ' if shots else ''}slip: no set of {size} listed legs with {what} fits the slip rules")
             continue
         j, sel = best
         if j < c.get("min_chance", 0.0):
-            notes.append(f"no on-request {size}-leg slip: the most likely one is {j:.1%}, under the {c.get('min_chance', 0):.0%} a slip needs")
+            notes.append(f"no on-request {size}-leg {'points, goals & shots ' if shots else ''}slip: the most likely one is {j:.1%}, under the {c.get('min_chance', 0):.0%} a slip needs")
             continue
         under = [l for l in sel if l["p"] < leg_floor(l, cfg)]
+        bar = []
+        if shots:   # what a standing slip may carry is not a relaxation: its one scorer, and one point leg at the points bar
+            under = [l for l in under if l is not g_ok(sel)]
+            bar = [l for l in under if l["market"] == "pts" and l["p"] >= c["multi"]["points_min_prob"]][:1]
+            under = [l for l in under if not any(l is b for b in bar)]
         sub65 = sum(l["p"] < c["sub65_prob"] for l in sel)
         said = [f"{l['label']} ({l['p']:.0%}) is under the {leg_floor(l, cfg):.0%} leg floor" for l in under]
         if sub65 > c["max_sub65_legs"]:
             said.append(f"it carries {sub65} legs under {c['sub65_prob']:.0%} (the standing rule allows {c['max_sub65_legs']})")
         if j < c["ticket_min_joint"].get(size, 0.0):
             said.append(f"its chance is under the {c['ticket_min_joint'][size]:.0%} a standing {size}-leg slip needs")
-        note = REQUEST_NOTE + (" Relaxed: " + "; ".join(said) + "." if said else " Every leg clears the standing rules.")
+        note = (PGS_NOTE if shots else REQUEST_NOTE) + (" Relaxed: " + "; ".join(said) + "." if said else " Every leg clears the standing rules.")
+        if bar:
+            note += f" {bar[0]['label']} ({bar[0]['p']:.0%}) is at the {c['multi']['points_min_prob']:.0%} points bar, not the {leg_floor(bar[0], cfg):.0%} leg floor."
         sel = [{**l, "why": explain(l) if explain else l.get("why", [])} for l in sorted(sel, key=lambda l: -l["p"])]
-        out.append(_ticket(f"mix{size}", f"{size}-leg slip · points & goals (on request)", sel, cfg,
-                           {"relaxed": True, "filled": True, "note": note}))
+        kind, title = (f"pgs{size}", "points, goals & shots") if shots else (f"mix{size}", "points & goals")
+        out.append(_ticket(kind, f"{size}-leg slip · {title} (on request)", sel, cfg,
+                           {"relaxed": True, "filled": True, "standing_rules": not said, "note": note}))
     return out, notes
 
 
