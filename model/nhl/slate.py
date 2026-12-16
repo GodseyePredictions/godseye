@@ -213,6 +213,9 @@ def join_locked(new: list, locked: list, date_et) -> list:
     for t in locked:
         held[t["kind"]] = held.get(t["kind"], 0) + 1
         last[t["kind"]] = t["id"]
+    # the day's one lotto is not issued twice (owner, 1 December: nothing under 5% but one labelled lotto a day): once
+    # it has locked, a later window gets none, as on the cross-sport refills
+    new = [t for t in new if not (t["kind"] == "lotto" and held.get("lotto"))]
     for t in new:
         if held.get(t["kind"]):
             t["window"] = held[t["kind"]] + 1
