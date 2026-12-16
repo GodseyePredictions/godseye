@@ -98,6 +98,10 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
         T["tickets"] += mix
         T.setdefault("notes", []).extend(mnotes)
         reads = tickets.unlisted_reads(PS, S, cfg)
+    if tickets.request_mix_on({"away": away, "home": home, "date_et": game["date_et"]}, cfg, key="request_pgs"):  # owner, 16 December 2026
+        pgs, gnotes = tickets.request_mix(T["legs"], cfg, explain=ex, key="request_pgs")
+        T["tickets"] += pgs
+        T.setdefault("notes", []).extend(gnotes)
     if tickets.request_mix_on({"away": away, "home": home, "date_et": game["date_et"]}, cfg, key="request_hb"):  # owner, 7 December 2026
         hb, hnotes, steps = tickets.request_hb(T["legs"], tickets.paper_legs(PS, S, cfg), cfg, explain=ex)
         T["tickets"] += hb

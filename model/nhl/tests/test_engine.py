@@ -1376,3 +1376,37 @@ def test_request_hb_carries_each_market_and_steps_shots():
         assert s["book_price"] is None and s["relaxed"] and s["filled"] and "owner's request" in s["note"]
         assert all(l.get("fill") for l in s["legs"] if l["market"] in ("hits", "blk"))
         assert all(l["price"] is None for l in s["legs"] if l["market"] in ("hits", "blk"))
+
+
+def test_request_pgs_carries_points_goal_and_shots():
+    """Owner, 16 December 2026: "For NHL now include - points goals shots on goal as considerations for slips". Each
+    size carries a 1+ point leg, an anytime goal scorer and a shots leg, beside the game's own slip, and no cross
+    builder joins it."""
+    from nhl.config import CONFIG
+    rng = np.random.default_rng(5)
+    n = 4000
+
+    def leg(market, pid, p, rung=1, price=-200, matchup="neutral"):
+        return {"kind": "prop", "market": market, "team": "COL" if pid % 2 else "NYI", "player_id": pid, "player": f"P{pid}",
+                "rung": rung, "price": price, "book": "draftkings", "p": p, "hits": rng.random(n) < p, "rung_verified": True,
+                "label": f"P{pid} {rung}+ {market}", "matchup": matchup, "script": f"shots:{'COL' if pid % 2 else 'NYI'}" if market == "sog" else None,
+                "line_slot": None, "top_line": False}
+    legs = [leg("sog", i, 0.90 - i * 0.01, price=-500) for i in range(1, 9)]
+    legs += [leg("pts", 20, 0.78, price=-300), leg("pts", 22, 0.66, price=-150), leg("pts", 21, 0.9, price=-130, matchup="weak")]
+    legs += [leg("goals", 30, 0.42, price=170), leg("goals", 31, 0.25, price=260)]
+    cfg = {**CONFIG, "tickets": {**CONFIG["tickets"], "request_pgs": {**CONFIG["tickets"]["request_pgs"], "sizes": [4, 6]}}}
+    assert tickets.request_mix_on({"away": "NYI", "home": "COL", "date_et": "2026-12-16"}, cfg, key="request_pgs")
+    assert not tickets.request_mix_on({"away": "NYI", "home": "COL", "date_et": "2026-12-17"}, cfg, key="request_pgs")
+    slips, notes = tickets.request_mix(legs, cfg, key="request_pgs")
+    assert [s["kind"] for s in slips] == ["pgs4", "pgs6"]
+    for s in slips:
+        mk = [l["market"] for l in s["legs"]]
+        assert "pts" in mk and "sog" in mk and mk.count("goals") == 1
+        assert "P21" not in {l["player"] for l in s["legs"]}         # a weak matchup stays off
+        assert s["relaxed"] and s["filled"] and "16 December 2026" in s["note"]
+    assert slips[0]["standing_rules"] and "Every leg clears the standing rules" in slips[0]["note"]
+    only_bar = [l for l in legs if not (l["market"] == "pts" and l["player_id"] == 20)]
+    s4 = tickets.request_mix(only_bar, cfg, key="request_pgs")[0][0]
+    assert "points bar" in s4["note"]
+    no_shots = [l for l in legs if l["market"] != "sog"]
+    assert tickets.request_mix(no_shots, cfg, key="request_pgs")[0] == []

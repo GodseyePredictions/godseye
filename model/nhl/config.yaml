@@ -198,6 +198,13 @@ tickets:
     goal_candidates: 3
     base_pool: 14
     max_sub65_legs: 2              # a points leg and a goal leg may both be under 65%: the slip says so and is relaxed
+  request_pgs:                    # owner, 16 December 2026: "For NHL now include - points goals shots on goal as considerations for slips"
+    games: {"2026-12-16": ["NYR@PHI", "NYI@COL", "VAN@ANA", "SJS@VGK"]}   # beside each game's own slips, until the owner chooses (master session's reading)
+    sizes: [4, 6, 8]               # each the most likely set with a 1+ point leg, an anytime goal scorer and a shots-on-goal leg
+    pts_candidates: 4
+    goal_candidates: 3
+    base_pool: 14
+    max_sub65_legs: 2              # the scorer and a point leg may both be under 65%: the slip says so
   request_hb:                     # owner, 7 December 2026, this game only: "For this game add blocked shots and hits combined with shots on goal and points. Up the milestones for shots on goal ..."
     games: {"2026-12-07": ["COL@NYI"]}
     sizes: [4, 6, 8]               # each the most likely set with a hits, a blocked-shots, a shots-on-goal and a 1+ point leg
