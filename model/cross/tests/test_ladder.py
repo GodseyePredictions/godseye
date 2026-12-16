@@ -281,3 +281,12 @@ def test_on_a_date_the_owner_asked_for_a_sport_uses_anytime_goal_scorers_only(tm
     assert [o["title"] for o in nhl["options"]] == ["Five anytime goal scorer", "Six anytime goal scorer"] and nhl["notes"][0] == ladder.SCORER_NOTE
     plain = ladder.build(sources(tmp_path, nhl=night), NOW, {"slips": []}, c={**c, "scorers_only": {}})["sports"][1]
     assert plain["options"][0]["title"] == "One 1+ shots on goal" and ladder.SCORER_NOTE not in plain["notes"]
+
+
+def test_on_a_date_the_owner_asked_to_go_deep_more_plays_are_listed_next_in_line(tmp_path):
+    night = nhl_night()
+    l = lambda who, prob, price: {"label": f"{who} 1+ shots on goal", "market": "sog", "prob": prob, "price": price, "book": "draftkings", "matchup": "neutral"}  # noqa: E731
+    night["games"][3]["tickets"][0]["legs"] += [l("Five", 0.44, 140.0), l("Six", 0.43, 150.0), l("Seven", 0.42, 160.0)]
+    usual = ladder.build(sources(tmp_path, nhl=night), NOW, {"slips": []})["sports"][1]
+    deep = ladder.build(sources(tmp_path, nhl=night), NOW, {"slips": []}, c={**ladder.SETTINGS, "next_by_date": {"2026-12-03": 5}})["sports"][1]
+    assert len(usual["next"]) == 3 and len(deep["next"]) == 5 and [o["title"] for o in deep["options"]] == [o["title"] for o in usual["options"]]
