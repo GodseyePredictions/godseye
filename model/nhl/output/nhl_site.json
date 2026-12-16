@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "made_at": "2026-12-16T23:02:33+00:00",
+ "made_at": "2026-12-16T23:46:41+00:00",
  "status": "gated where goalies and lines are confirmed; the rest are early slips on the latest personnel, re-run before puck drop",
  "preview": false,
  "early": false,
@@ -201,10 +201,10 @@
      "market": "total",
      "side": "over",
      "line": 5.5,
-     "price": -130.0,
+     "price": -128.0,
      "model_prob": 0.5879,
-     "implied_prob": 0.538,
-     "edge": 0.05,
+     "implied_prob": 0.5339,
+     "edge": 0.0541,
      "tier": "play"
     },
     {
@@ -269,7 +269,18 @@
      "line": 0.0,
      "price": 330.0,
      "model_prob": 0.2225,
-     "implied_prob": 0.2195,
+     "implied_prob": 0.2182,
+     "edge": 0.0044,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "NYR",
+     "line": 0.0,
+     "price": 200.0,
+     "model_prob": 0.3157,
+     "implied_prob": 0.3127,
      "edge": 0.003,
      "tier": null
     },
@@ -278,21 +289,10 @@
      "market": "ml3",
      "side": "PHI",
      "line": 0.0,
-     "price": 105.0,
+     "price": 100.0,
      "model_prob": 0.4617,
-     "implied_prob": 0.4605,
-     "edge": 0.0012,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "NYR",
-     "line": 0.0,
-     "price": 195.0,
-     "model_prob": 0.3157,
-     "implied_prob": 0.32,
-     "edge": -0.0042,
+     "implied_prob": 0.4691,
+     "edge": -0.0074,
      "tier": null
     },
     {
@@ -355,10 +355,10 @@
      "market": "total",
      "side": "under",
      "line": 5.5,
-     "price": 106.0,
+     "price": 104.0,
      "model_prob": 0.4121,
-     "implied_prob": 0.462,
-     "edge": -0.05,
+     "implied_prob": 0.4661,
+     "edge": -0.0541,
      "tier": null
     }
    ],
@@ -403,7 +403,7 @@
      "title": "4-leg slip",
      "chance": 0.4657,
      "miss": 0.5343,
-     "book_price": 138,
+     "book_price": 140,
      "lift": 1.016,
      "priced": true,
      "rungs_verified": true,
@@ -463,7 +463,7 @@
        "market": "sog",
        "team": "NYR",
        "prob": 0.8894,
-       "price": -800.0,
+       "price": -750.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -477,7 +477,7 @@
         "Script: NYR project for 26.2 shots on goal against PHI",
         "Hit in 89.1% of 20,000 simulated games",
         "Calibrated from graded legs: 89.1% raw reads 88.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       },
@@ -511,7 +511,7 @@
      "title": "6-leg slip",
      "chance": 0.3675,
      "miss": 0.6325,
-     "book_price": 195,
+     "book_price": 193,
      "lift": 1.032,
      "priced": true,
      "rungs_verified": true,
@@ -571,7 +571,7 @@
        "market": "sog",
        "team": "NYR",
        "prob": 0.8894,
-       "price": -800.0,
+       "price": -750.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -585,7 +585,7 @@
         "Script: NYR project for 26.2 shots on goal against PHI",
         "Hit in 89.1% of 20,000 simulated games",
         "Calibrated from graded legs: 89.1% raw reads 88.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       },
@@ -594,7 +594,7 @@
        "market": "sog",
        "team": "PHI",
        "prob": 0.8824,
-       "price": -800.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -608,7 +608,7 @@
         "Script: PHI project for 26.5 shots on goal against NYR",
         "Hit in 88.4% of 20,000 simulated games",
         "Calibrated from graded legs: 88.4% raw reads 88.2% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       },
@@ -665,7 +665,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.1071,
      "miss": 0.893,
-     "book_price": 794,
+     "book_price": 764,
      "lift": 1.004,
      "priced": true,
      "rungs_verified": true,
@@ -678,7 +678,7 @@
        "market": "goals",
        "team": "PHI",
        "prob": 0.3402,
-       "price": 225.0,
+       "price": 220.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -692,7 +692,7 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
         "Hit in 30.1% of 20,000 simulated games",
         "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       },
@@ -701,7 +701,7 @@
        "market": "goals",
        "team": "PHI",
        "prob": 0.3135,
-       "price": 175.0,
+       "price": 170.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -715,7 +715,7 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 1, 0, 1, 1, 0, 0, 0, 0)",
         "Hit in 27.6% of 20,000 simulated games",
         "Calibrated from graded legs: 27.6% raw reads 31.4% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       }
@@ -727,7 +727,7 @@
      "title": "4-leg slip \u00b7 points, goals & shots (on request)",
      "chance": 0.1913,
      "miss": 0.8087,
-     "book_price": 568,
+     "book_price": 563,
      "lift": 1.147,
      "priced": true,
      "rungs_verified": true,
@@ -766,7 +766,7 @@
        "market": "sog",
        "team": "NYR",
        "prob": 0.8894,
-       "price": -800.0,
+       "price": -750.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -780,7 +780,7 @@
         "Script: NYR project for 26.2 shots on goal against PHI",
         "Hit in 89.1% of 20,000 simulated games",
         "Calibrated from graded legs: 89.1% raw reads 88.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       },
@@ -811,7 +811,7 @@
        "market": "goals",
        "team": "PHI",
        "prob": 0.3402,
-       "price": 225.0,
+       "price": 220.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -825,7 +825,7 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
         "Hit in 30.1% of 20,000 simulated games",
         "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       }
@@ -837,7 +837,7 @@
      "title": "6-leg slip \u00b7 points, goals & shots (on request)",
      "chance": 0.1504,
      "miss": 0.8497,
-     "book_price": 717,
+     "book_price": 710,
      "lift": 1.148,
      "priced": true,
      "rungs_verified": true,
@@ -899,7 +899,7 @@
        "market": "sog",
        "team": "NYR",
        "prob": 0.8894,
-       "price": -800.0,
+       "price": -750.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -913,7 +913,7 @@
         "Script: NYR project for 26.2 shots on goal against PHI",
         "Hit in 89.1% of 20,000 simulated games",
         "Calibrated from graded legs: 89.1% raw reads 88.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       },
@@ -967,7 +967,7 @@
        "market": "goals",
        "team": "PHI",
        "prob": 0.3402,
-       "price": 225.0,
+       "price": 220.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -981,7 +981,7 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
         "Hit in 30.1% of 20,000 simulated games",
         "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       }
@@ -993,7 +993,7 @@
      "title": "8-leg slip \u00b7 points, goals & shots (on request)",
      "chance": 0.1125,
      "miss": 0.8874,
-     "book_price": 1065,
+     "book_price": 1063,
      "lift": 1.176,
      "priced": true,
      "rungs_verified": true,
@@ -1055,7 +1055,7 @@
        "market": "sog",
        "team": "NYR",
        "prob": 0.8894,
-       "price": -800.0,
+       "price": -750.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -1069,7 +1069,7 @@
         "Script: NYR project for 26.2 shots on goal against PHI",
         "Hit in 89.1% of 20,000 simulated games",
         "Calibrated from graded legs: 89.1% raw reads 88.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       },
@@ -1101,7 +1101,7 @@
        "market": "sog",
        "team": "PHI",
        "prob": 0.8636,
-       "price": -600.0,
+       "price": -575.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -1115,7 +1115,7 @@
         "Script: PHI project for 26.5 shots on goal against NYR",
         "Hit in 86.6% of 20,000 simulated games",
         "Calibrated from graded legs: 86.6% raw reads 86.4% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       },
@@ -1169,7 +1169,7 @@
        "market": "goals",
        "team": "PHI",
        "prob": 0.3402,
-       "price": 225.0,
+       "price": 220.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -1183,14 +1183,14 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
         "Hit in 30.1% of 20,000 simulated games",
         "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
        ],
        "game": "NYR @ PHI"
       }
      ]
     }
    ],
-   "removed_count": 484,
+   "removed_count": 468,
    "projections": [
     {
      "player": "Travis Sanheim",
@@ -1911,40 +1911,7 @@
    },
    "game_lines": [
     {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "COL",
-     "line": -1.5,
-     "price": -105.0,
-     "model_prob": 0.52,
-     "implied_prob": 0.4892,
-     "edge": 0.0308,
-     "tier": "lean"
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "COL",
-     "line": 0.0,
-     "price": -170.0,
-     "model_prob": 0.6138,
-     "implied_prob": 0.5874,
-     "edge": 0.0263,
-     "tier": "lean"
-    },
-    {
      "book": "draftkings",
-     "market": "ml",
-     "side": "COL",
-     "line": 0.0,
-     "price": -265.0,
-     "model_prob": 0.7214,
-     "implied_prob": 0.6958,
-     "edge": 0.0256,
-     "tier": "lean"
-    },
-    {
-     "book": "fanduel",
      "market": "ml",
      "side": "COL",
      "line": 0.0,
@@ -1963,6 +1930,39 @@
      "model_prob": 0.52,
      "implied_prob": 0.4957,
      "edge": 0.0243,
+     "tier": "lean"
+    },
+    {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "COL",
+     "line": -1.5,
+     "price": -108.0,
+     "model_prob": 0.52,
+     "implied_prob": 0.4957,
+     "edge": 0.0243,
+     "tier": "lean"
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "COL",
+     "line": 0.0,
+     "price": -170.0,
+     "model_prob": 0.6138,
+     "implied_prob": 0.5905,
+     "edge": 0.0233,
+     "tier": "lean"
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "COL",
+     "line": 0.0,
+     "price": -275.0,
+     "model_prob": 0.7214,
+     "implied_prob": 0.7012,
+     "edge": 0.0202,
      "tier": "lean"
     },
     {
@@ -1994,8 +1994,8 @@
      "line": 0.0,
      "price": 390.0,
      "model_prob": 0.1963,
-     "implied_prob": 0.1904,
-     "edge": 0.0058,
+     "implied_prob": 0.1914,
+     "edge": 0.0049,
      "tier": null
     },
     {
@@ -2021,7 +2021,29 @@
      "tier": null
     },
     {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "NYI",
+     "line": 0.0,
+     "price": 220.0,
+     "model_prob": 0.2787,
+     "implied_prob": 0.2988,
+     "edge": -0.0202,
+     "tier": null
+    },
+    {
      "book": "draftkings",
+     "market": "spread",
+     "side": "NYI",
+     "line": 1.5,
+     "price": -112.0,
+     "model_prob": 0.48,
+     "implied_prob": 0.5043,
+     "edge": -0.0243,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
      "market": "spread",
      "side": "NYI",
      "line": 1.5,
@@ -2044,35 +2066,13 @@
     },
     {
      "book": "fanduel",
-     "market": "ml",
-     "side": "NYI",
-     "line": 0.0,
-     "price": 215.0,
-     "model_prob": 0.2787,
-     "implied_prob": 0.3042,
-     "edge": -0.0256,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "NYI",
-     "line": 1.5,
-     "price": -115.0,
-     "model_prob": 0.48,
-     "implied_prob": 0.5108,
-     "edge": -0.0308,
-     "tier": null
-    },
-    {
-     "book": "fanduel",
      "market": "ml3",
      "side": "NYI",
      "line": 0.0,
-     "price": 320.0,
+     "price": 330.0,
      "model_prob": 0.19,
-     "implied_prob": 0.2221,
-     "edge": -0.0321,
+     "implied_prob": 0.2181,
+     "edge": -0.0281,
      "tier": null
     }
    ],
@@ -2092,7 +2092,7 @@
     "side": "COL",
     "p": 0.7439,
     "p_raw": 0.7214,
-    "price": -265.0,
+    "price": -275.0,
     "book": "fanduel",
     "pick": false,
     "status": "withheld until both starting goalies are confirmed"
@@ -2104,7 +2104,7 @@
     "line": 0.0,
     "prob": 0.7439,
     "prob_raw": 0.7214,
-    "price": -265.0,
+    "price": -275.0,
     "book": "fanduel",
     "bar": 0.7,
     "clears": true,
@@ -2117,7 +2117,7 @@
      "title": "4-leg slip",
      "chance": 0.4825,
      "miss": 0.5174,
-     "book_price": 109,
+     "book_price": 111,
      "lift": 1.029,
      "priced": true,
      "rungs_verified": true,
@@ -2153,7 +2153,7 @@
        "market": "sog",
        "team": "COL",
        "prob": 0.883,
-       "price": -750.0,
+       "price": -700.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2167,7 +2167,7 @@
         "Script: COL project for 33.0 shots on goal against NYI; when it trails after two periods it shoots +2% against its average",
         "Hit in 88.5% of 20,000 simulated games",
         "Calibrated from graded legs: 88.5% raw reads 88.3% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       },
@@ -2224,7 +2224,7 @@
      "title": "6-leg slip",
      "chance": 0.1673,
      "miss": 0.8327,
-     "book_price": 838,
+     "book_price": 850,
      "lift": 1.23,
      "priced": true,
      "rungs_verified": true,
@@ -2261,7 +2261,7 @@
        "market": "sog",
        "team": "COL",
        "prob": 0.883,
-       "price": -750.0,
+       "price": -700.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2275,7 +2275,7 @@
         "Script: COL project for 33.0 shots on goal against NYI; when it trails after two periods it shoots +2% against its average",
         "Hit in 88.5% of 20,000 simulated games",
         "Calibrated from graded legs: 88.5% raw reads 88.3% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       },
@@ -2329,7 +2329,7 @@
        "market": "goals",
        "team": "COL",
        "prob": 0.4325,
-       "price": 165.0,
+       "price": 170.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2343,7 +2343,7 @@
         "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 0, 0, 1, 1, 0, 1, 1, 1)",
         "Hit in 38.9% of 20,000 simulated games",
         "Calibrated from graded legs: 38.9% raw reads 43.2% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       },
@@ -2352,7 +2352,7 @@
        "market": "pts",
        "team": "COL",
        "prob": 0.6704,
-       "price": -145.0,
+       "price": -150.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2365,7 +2365,7 @@
         "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 0, 1, 0, 1, 4, 1, 2)",
         "Hit in 61.9% of 20,000 simulated games",
         "Calibrated from graded legs: 61.9% raw reads 67.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -145 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -150 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       }
@@ -2377,7 +2377,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.1689,
      "miss": 0.8311,
-     "book_price": 682,
+     "book_price": 683,
      "lift": 1.003,
      "priced": true,
      "rungs_verified": true,
@@ -2390,7 +2390,7 @@
        "market": "goals",
        "team": "COL",
        "prob": 0.4325,
-       "price": 165.0,
+       "price": 170.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2404,7 +2404,7 @@
         "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 0, 0, 1, 1, 0, 1, 1, 1)",
         "Hit in 38.9% of 20,000 simulated games",
         "Calibrated from graded legs: 38.9% raw reads 43.2% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       },
@@ -2413,7 +2413,7 @@
        "market": "goals",
        "team": "COL",
        "prob": 0.3896,
-       "price": 195.0,
+       "price": 190.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2427,7 +2427,7 @@
         "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 1, 0, 0, 0, 0, 3, 0, 0)",
         "Hit in 34.8% of 20,000 simulated games",
         "Calibrated from graded legs: 34.8% raw reads 39.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       }
@@ -2439,7 +2439,7 @@
      "title": "4-leg slip \u00b7 points, goals & shots (on request)",
      "chance": 0.2557,
      "miss": 0.7443,
-     "book_price": 376,
+     "book_price": 389,
      "lift": 1.063,
      "priced": true,
      "rungs_verified": true,
@@ -2478,7 +2478,7 @@
        "market": "sog",
        "team": "COL",
        "prob": 0.883,
-       "price": -750.0,
+       "price": -700.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2492,7 +2492,7 @@
         "Script: COL project for 33.0 shots on goal against NYI; when it trails after two periods it shoots +2% against its average",
         "Hit in 88.5% of 20,000 simulated games",
         "Calibrated from graded legs: 88.5% raw reads 88.3% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       },
@@ -2523,7 +2523,7 @@
        "market": "goals",
        "team": "COL",
        "prob": 0.4325,
-       "price": 165.0,
+       "price": 170.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2537,7 +2537,7 @@
         "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 0, 0, 1, 1, 0, 1, 1, 1)",
         "Hit in 38.9% of 20,000 simulated games",
         "Calibrated from graded legs: 38.9% raw reads 43.2% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       }
@@ -2549,7 +2549,7 @@
      "title": "6-leg slip \u00b7 points, goals & shots (on request)",
      "chance": 0.1673,
      "miss": 0.8327,
-     "book_price": 838,
+     "book_price": 850,
      "lift": 1.23,
      "priced": true,
      "rungs_verified": true,
@@ -2588,7 +2588,7 @@
        "market": "sog",
        "team": "COL",
        "prob": 0.883,
-       "price": -750.0,
+       "price": -700.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2602,7 +2602,7 @@
         "Script: COL project for 33.0 shots on goal against NYI; when it trails after two periods it shoots +2% against its average",
         "Hit in 88.5% of 20,000 simulated games",
         "Calibrated from graded legs: 88.5% raw reads 88.3% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       },
@@ -2656,7 +2656,7 @@
        "market": "pts",
        "team": "COL",
        "prob": 0.6704,
-       "price": -145.0,
+       "price": -150.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2669,7 +2669,7 @@
         "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 0, 1, 0, 1, 4, 1, 2)",
         "Hit in 61.9% of 20,000 simulated games",
         "Calibrated from graded legs: 61.9% raw reads 67.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -145 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -150 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       },
@@ -2678,7 +2678,7 @@
        "market": "goals",
        "team": "COL",
        "prob": 0.4325,
-       "price": 165.0,
+       "price": 170.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -2692,7 +2692,7 @@
         "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 0, 0, 1, 1, 0, 1, 1, 1)",
         "Hit in 38.9% of 20,000 simulated games",
         "Calibrated from graded legs: 38.9% raw reads 43.2% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ COL"
       }
@@ -3440,17 +3440,6 @@
     },
     {
      "book": "draftkings",
-     "market": "spread",
-     "side": "VAN",
-     "line": 1.5,
-     "price": -108.0,
-     "model_prob": 0.5424,
-     "implied_prob": 0.4957,
-     "edge": 0.0467,
-     "tier": "play"
-    },
-    {
-     "book": "draftkings",
      "market": "ml",
      "side": "VAN",
      "line": 0.0,
@@ -3459,6 +3448,17 @@
      "implied_prob": 0.3042,
      "edge": 0.0403,
      "tier": "play"
+    },
+    {
+     "book": "draftkings",
+     "market": "spread",
+     "side": "VAN",
+     "line": 1.5,
+     "price": -112.0,
+     "model_prob": 0.5424,
+     "implied_prob": 0.5043,
+     "edge": 0.0381,
+     "tier": "lean"
     },
     {
      "book": "fanduel",
@@ -3516,6 +3516,17 @@
      "tier": null
     },
     {
+     "book": "draftkings",
+     "market": "spread",
+     "side": "ANA",
+     "line": -1.5,
+     "price": -108.0,
+     "model_prob": 0.4576,
+     "implied_prob": 0.4957,
+     "edge": -0.0381,
+     "tier": null
+    },
+    {
      "book": "fanduel",
      "market": "spread",
      "side": "ANA",
@@ -3546,17 +3557,6 @@
      "model_prob": 0.5443,
      "implied_prob": 0.5879,
      "edge": -0.0436,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "spread",
-     "side": "ANA",
-     "line": -1.5,
-     "price": -112.0,
-     "model_prob": 0.4576,
-     "implied_prob": 0.5043,
-     "edge": -0.0467,
      "tier": null
     },
     {
@@ -3731,7 +3731,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.1943,
      "miss": 0.8056,
-     "book_price": 277,
+     "book_price": 286,
      "lift": 1.004,
      "priced": true,
      "rungs_verified": true,
@@ -3767,7 +3767,7 @@
        "market": "goals",
        "team": "ANA",
        "prob": 0.3999,
-       "price": 120.0,
+       "price": 125.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -3781,7 +3781,7 @@
         "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 2, 0, 0, 1, 0, 1, 1, 0)",
         "Hit in 35.8% of 20,000 simulated games",
         "Calibrated from graded legs: 35.8% raw reads 40.0% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
        ],
        "game": "VAN @ ANA"
       }
@@ -4664,6 +4664,17 @@
    },
    "game_lines": [
     {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "SJS",
+     "line": 0.0,
+     "price": 205.0,
+     "model_prob": 0.3837,
+     "implied_prob": 0.3146,
+     "edge": 0.0691,
+     "tier": "play"
+    },
+    {
      "book": "fanduel",
      "market": "ml",
      "side": "SJS",
@@ -4675,14 +4686,14 @@
      "tier": "play"
     },
     {
-     "book": "draftkings",
-     "market": "ml",
+     "book": "fanduel",
+     "market": "spread",
      "side": "SJS",
-     "line": 0.0,
-     "price": 195.0,
-     "model_prob": 0.3837,
-     "implied_prob": 0.325,
-     "edge": 0.0587,
+     "line": 1.5,
+     "price": -122.0,
+     "model_prob": 0.5801,
+     "implied_prob": 0.5236,
+     "edge": 0.0565,
      "tier": "play"
     },
     {
@@ -4698,24 +4709,13 @@
     },
     {
      "book": "fanduel",
-     "market": "spread",
-     "side": "SJS",
-     "line": 1.5,
-     "price": -124.0,
-     "model_prob": 0.5801,
-     "implied_prob": 0.5279,
-     "edge": 0.0522,
-     "tier": "play"
-    },
-    {
-     "book": "fanduel",
      "market": "ml3",
      "side": "SJS",
      "line": 0.0,
      "price": 290.0,
      "model_prob": 0.2853,
-     "implied_prob": 0.2408,
-     "edge": 0.0445,
+     "implied_prob": 0.2367,
+     "edge": 0.0486,
      "tier": "play"
     },
     {
@@ -4723,10 +4723,10 @@
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 380.0,
+     "price": 390.0,
      "model_prob": 0.2071,
-     "implied_prob": 0.1957,
-     "edge": 0.0114,
+     "implied_prob": 0.1884,
+     "edge": 0.0187,
      "tier": null
     },
     {
@@ -4774,17 +4774,6 @@
      "tier": null
     },
     {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "VGK",
-     "line": -1.5,
-     "price": 102.0,
-     "model_prob": 0.4199,
-     "implied_prob": 0.4721,
-     "edge": -0.0522,
-     "tier": null
-    },
-    {
      "book": "draftkings",
      "market": "spread",
      "side": "VGK",
@@ -4797,24 +4786,13 @@
     },
     {
      "book": "fanduel",
-     "market": "ml3",
+     "market": "spread",
      "side": "VGK",
-     "line": 0.0,
-     "price": -150.0,
-     "model_prob": 0.5076,
-     "implied_prob": 0.5635,
-     "edge": -0.0559,
-     "tier": null
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "VGK",
-     "line": 0.0,
-     "price": -238.0,
-     "model_prob": 0.6163,
-     "implied_prob": 0.675,
-     "edge": -0.0587,
+     "line": -1.5,
+     "price": 100.0,
+     "model_prob": 0.4199,
+     "implied_prob": 0.4764,
+     "edge": -0.0565,
      "tier": null
     },
     {
@@ -4826,6 +4804,28 @@
      "model_prob": 0.6163,
      "implied_prob": 0.6756,
      "edge": -0.0593,
+     "tier": null
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "VGK",
+     "line": 0.0,
+     "price": -165.0,
+     "model_prob": 0.5076,
+     "implied_prob": 0.5749,
+     "edge": -0.0673,
+     "tier": null
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "VGK",
+     "line": 0.0,
+     "price": -250.0,
+     "model_prob": 0.6163,
+     "implied_prob": 0.6854,
+     "edge": -0.0691,
      "tier": null
     }
    ],
@@ -4870,7 +4870,7 @@
      "title": "4-leg slip",
      "chance": 0.5148,
      "miss": 0.4852,
-     "book_price": -115,
+     "book_price": -118,
      "lift": 1.013,
      "priced": true,
      "rungs_verified": true,
@@ -4906,7 +4906,7 @@
        "market": "sog",
        "team": "SJS",
        "prob": 0.8688,
-       "price": -800.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -4920,7 +4920,7 @@
         "Script: SJS project for 26.8 shots on goal against VGK",
         "Hit in 87.1% of 20,000 simulated games",
         "Calibrated from graded legs: 87.1% raw reads 86.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ VGK"
       },
@@ -4977,7 +4977,7 @@
      "title": "6-leg slip",
      "chance": 0.3722,
      "miss": 0.6278,
-     "book_price": 173,
+     "book_price": 170,
      "lift": 1.034,
      "priced": true,
      "rungs_verified": true,
@@ -5013,7 +5013,7 @@
        "market": "sog",
        "team": "SJS",
        "prob": 0.8688,
-       "price": -800.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -5027,7 +5027,7 @@
         "Script: SJS project for 26.8 shots on goal against VGK",
         "Hit in 87.1% of 20,000 simulated games",
         "Calibrated from graded legs: 87.1% raw reads 86.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ VGK"
       },
@@ -5130,7 +5130,7 @@
      "title": "8-leg slip",
      "chance": 0.2469,
      "miss": 0.7531,
-     "book_price": 338,
+     "book_price": 329,
      "lift": 1.095,
      "priced": true,
      "rungs_verified": true,
@@ -5166,7 +5166,7 @@
        "market": "sog",
        "team": "SJS",
        "prob": 0.8688,
-       "price": -800.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -5180,7 +5180,7 @@
         "Script: SJS project for 26.8 shots on goal against VGK",
         "Hit in 87.1% of 20,000 simulated games",
         "Calibrated from graded legs: 87.1% raw reads 86.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ VGK"
       },
@@ -5258,7 +5258,7 @@
        "market": "sog",
        "team": "VGK",
        "prob": 0.826,
-       "price": -475.0,
+       "price": -500.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -5272,7 +5272,7 @@
         "Script: VGK project for 31.8 shots on goal against SJS",
         "Hit in 82.9% of 20,000 simulated games",
         "Calibrated from graded legs: 82.9% raw reads 82.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -475 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ VGK"
       },
@@ -5328,7 +5328,7 @@
      "title": "Anytime goal scorer",
      "chance": 0.1905,
      "miss": 0.8095,
-     "book_price": 510,
+     "book_price": 498,
      "lift": 1.008,
      "priced": true,
      "rungs_verified": true,
@@ -5364,7 +5364,7 @@
        "market": "goals",
        "team": "VGK",
        "prob": 0.4289,
-       "price": 165.0,
+       "price": 160.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -5378,7 +5378,7 @@
         "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 1, 0, 0, 1)",
         "Hit in 38.5% of 20,000 simulated games",
         "Calibrated from graded legs: 38.5% raw reads 42.9% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ VGK"
       }
@@ -5390,7 +5390,7 @@
      "title": "4-leg slip \u00b7 points, goals & shots (on request)",
      "chance": 0.2921,
      "miss": 0.7079,
-     "book_price": 252,
+     "book_price": 248,
      "lift": 1.108,
      "priced": true,
      "rungs_verified": true,
@@ -5429,7 +5429,7 @@
        "market": "sog",
        "team": "SJS",
        "prob": 0.8688,
-       "price": -800.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -5443,7 +5443,7 @@
         "Script: SJS project for 26.8 shots on goal against VGK",
         "Hit in 87.1% of 20,000 simulated games",
         "Calibrated from graded legs: 87.1% raw reads 86.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ VGK"
       },
@@ -5500,7 +5500,7 @@
      "title": "6-leg slip \u00b7 points, goals & shots (on request)",
      "chance": 0.214,
      "miss": 0.786,
-     "book_price": 432,
+     "book_price": 425,
      "lift": 1.132,
      "priced": true,
      "rungs_verified": true,
@@ -5539,7 +5539,7 @@
        "market": "sog",
        "team": "SJS",
        "prob": 0.8688,
-       "price": -800.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -5553,7 +5553,7 @@
         "Script: SJS project for 26.8 shots on goal against VGK",
         "Hit in 87.1% of 20,000 simulated games",
         "Calibrated from graded legs: 87.1% raw reads 86.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ VGK"
       },
@@ -5656,7 +5656,7 @@
      "title": "8-leg slip \u00b7 points, goals & shots (on request)",
      "chance": 0.1506,
      "miss": 0.8494,
-     "book_price": 661,
+     "book_price": 645,
      "lift": 1.148,
      "priced": true,
      "rungs_verified": true,
@@ -5695,7 +5695,7 @@
        "market": "sog",
        "team": "SJS",
        "prob": 0.8688,
-       "price": -800.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_verified": true,
@@ -5709,7 +5709,7 @@
         "Script: SJS project for 26.8 shots on goal against VGK",
         "Hit in 87.1% of 20,000 simulated games",
         "Calibrated from graded legs: 87.1% raw reads 86.9% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ VGK"
       },
@@ -5787,7 +5787,7 @@
        "market": "sog",
        "team": "VGK",
        "prob": 0.826,
-       "price": -475.0,
+       "price": -500.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_verified": true,
@@ -5801,7 +5801,7 @@
         "Script: VGK project for 31.8 shots on goal against SJS",
         "Hit in 82.9% of 20,000 simulated games",
         "Calibrated from graded legs: 82.9% raw reads 82.6% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -475 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
        ],
        "game": "SJS @ VGK"
       },
@@ -6405,7 +6405,7 @@
    "title": "Lotto ticket",
    "chance": 0.01109,
    "miss": 0.98891,
-   "book_price": 5237,
+   "book_price": 5240,
    "games": [
     "NYR @ PHI",
     "SJS @ VGK",
@@ -6452,7 +6452,7 @@
      "market": "sog",
      "team": "NYR",
      "prob": 0.5799,
-     "price": -180.0,
+     "price": -175.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -6466,7 +6466,7 @@
       "Script: NYR project for 26.2 shots on goal against PHI",
       "Hit in 58.5% of 20,000 simulated games",
       "Calibrated from graded legs: 58.5% raw reads 58.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -180 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -175 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     },
@@ -6475,7 +6475,7 @@
      "market": "sog",
      "team": "SJS",
      "prob": 0.5785,
-     "price": -180.0,
+     "price": -185.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -6489,7 +6489,7 @@
       "Script: SJS project for 26.8 shots on goal against VGK",
       "Hit in 58.3% of 20,000 simulated games",
       "Calibrated from graded legs: 58.3% raw reads 57.8% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -180 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -185 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ VGK"
     },
@@ -6613,7 +6613,7 @@
    "title": "Anytime scorer single",
    "chance": 0.3402,
    "miss": 0.6598,
-   "book_price": 225,
+   "book_price": 220,
    "games": [
     "NYR @ PHI"
    ],
@@ -6631,7 +6631,7 @@
      "market": "goals",
      "team": "PHI",
      "prob": 0.3402,
-     "price": 225.0,
+     "price": 220.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -6645,7 +6645,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
       "Hit in 30.1% of 20,000 simulated games",
       "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     }
@@ -6657,7 +6657,7 @@
    "title": "Anytime scorer single",
    "chance": 0.31355,
    "miss": 0.68645,
-   "book_price": 175,
+   "book_price": 170,
    "games": [
     "NYR @ PHI"
    ],
@@ -6675,7 +6675,7 @@
      "market": "goals",
      "team": "PHI",
      "prob": 0.3135,
-     "price": 175.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -6689,7 +6689,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 27.6% of 20,000 simulated games",
       "Calibrated from graded legs: 27.6% raw reads 31.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     }
@@ -6793,7 +6793,7 @@
    "title": "Anytime scorer single",
    "chance": 0.43245,
    "miss": 0.56755,
-   "book_price": 165,
+   "book_price": 170,
    "games": [
     "NYI @ COL"
    ],
@@ -6813,7 +6813,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.4325,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -6827,7 +6827,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 0, 0, 1, 1, 0, 1, 1, 1)",
       "Hit in 38.9% of 20,000 simulated games",
       "Calibrated from graded legs: 38.9% raw reads 43.2% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     }
@@ -6839,7 +6839,7 @@
    "title": "Anytime scorer single",
    "chance": 0.4289,
    "miss": 0.5711,
-   "book_price": 165,
+   "book_price": 160,
    "games": [
     "SJS @ VGK"
    ],
@@ -6859,7 +6859,7 @@
      "market": "goals",
      "team": "VGK",
      "prob": 0.4289,
-     "price": 165.0,
+     "price": 160.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -6873,7 +6873,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 1, 0, 0, 1)",
       "Hit in 38.5% of 20,000 simulated games",
       "Calibrated from graded legs: 38.5% raw reads 42.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ VGK"
     }
@@ -6885,7 +6885,7 @@
    "title": "Anytime scorer single",
    "chance": 0.3999,
    "miss": 0.6001,
-   "book_price": 120,
+   "book_price": 125,
    "games": [
     "VAN @ ANA"
    ],
@@ -6905,7 +6905,7 @@
      "market": "goals",
      "team": "ANA",
      "prob": 0.3999,
-     "price": 120.0,
+     "price": 125.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -6919,7 +6919,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 2, 0, 0, 1, 0, 1, 1, 0)",
       "Hit in 35.8% of 20,000 simulated games",
       "Calibrated from graded legs: 35.8% raw reads 40.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
      ],
      "game": "VAN @ ANA"
     }
@@ -6931,7 +6931,7 @@
    "title": "Anytime scorer single",
    "chance": 0.38965,
    "miss": 0.61035,
-   "book_price": 195,
+   "book_price": 190,
    "games": [
     "NYI @ COL"
    ],
@@ -6951,7 +6951,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.3896,
-     "price": 195.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -6965,7 +6965,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 1, 0, 0, 0, 0, 3, 0, 0)",
       "Hit in 34.8% of 20,000 simulated games",
       "Calibrated from graded legs: 34.8% raw reads 39.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     }
@@ -7023,7 +7023,7 @@
    "title": "Anytime scorer single",
    "chance": 0.3459,
    "miss": 0.6541,
-   "book_price": 175,
+   "book_price": 170,
    "games": [
     "NYI @ COL"
    ],
@@ -7043,7 +7043,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.3459,
-     "price": 175.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7057,7 +7057,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 1, 0, 0, 0, 0)",
       "Hit in 30.6% of 20,000 simulated games",
       "Calibrated from graded legs: 30.6% raw reads 34.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     }
@@ -7069,7 +7069,7 @@
    "title": "Anytime scorer double",
    "chance": 0.10705,
    "miss": 0.89295,
-   "book_price": 794,
+   "book_price": 764,
    "games": [
     "NYR @ PHI"
    ],
@@ -7087,7 +7087,7 @@
      "market": "goals",
      "team": "PHI",
      "prob": 0.3402,
-     "price": 225.0,
+     "price": 220.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -7101,7 +7101,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
       "Hit in 30.1% of 20,000 simulated games",
       "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     },
@@ -7110,7 +7110,7 @@
      "market": "goals",
      "team": "PHI",
      "prob": 0.3135,
-     "price": 175.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -7124,7 +7124,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 1, 0, 1, 0, 1, 1, 0, 0, 0, 0)",
       "Hit in 27.6% of 20,000 simulated games",
       "Calibrated from graded legs: 27.6% raw reads 31.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     }
@@ -7229,7 +7229,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.4325,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7243,7 +7243,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 0, 0, 1, 1, 0, 1, 1, 1)",
       "Hit in 38.9% of 20,000 simulated games",
       "Calibrated from graded legs: 38.9% raw reads 43.2% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     },
@@ -7252,7 +7252,7 @@
      "market": "goals",
      "team": "VGK",
      "prob": 0.4289,
-     "price": 165.0,
+     "price": 160.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7266,7 +7266,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 1, 0, 0, 1)",
       "Hit in 38.5% of 20,000 simulated games",
       "Calibrated from graded legs: 38.5% raw reads 42.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ VGK"
     }
@@ -7278,7 +7278,7 @@
    "title": "Anytime scorer double",
    "chance": 0.15582,
    "miss": 0.84418,
-   "book_price": 549,
+   "book_price": 552,
    "games": [
     "VAN @ ANA",
     "NYI @ COL"
@@ -7300,7 +7300,7 @@
      "market": "goals",
      "team": "ANA",
      "prob": 0.3999,
-     "price": 120.0,
+     "price": 125.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7314,7 +7314,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 2, 0, 0, 1, 0, 1, 1, 0)",
       "Hit in 35.8% of 20,000 simulated games",
       "Calibrated from graded legs: 35.8% raw reads 40.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
      ],
      "game": "VAN @ ANA"
     },
@@ -7323,7 +7323,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.3896,
-     "price": 195.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7337,7 +7337,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 1, 0, 0, 0, 0, 3, 0, 0)",
       "Hit in 34.8% of 20,000 simulated games",
       "Calibrated from graded legs: 34.8% raw reads 39.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     }
@@ -7349,7 +7349,7 @@
    "title": "Anytime scorer triple",
    "chance": 0.09231,
    "miss": 0.90769,
-   "book_price": 945,
+   "book_price": 965,
    "games": [
     "VAN @ ANA",
     "SJS @ VGK",
@@ -7419,7 +7419,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.4325,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7433,7 +7433,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 0, 0, 1, 1, 0, 1, 1, 1)",
       "Hit in 38.9% of 20,000 simulated games",
       "Calibrated from graded legs: 38.9% raw reads 43.2% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     }
@@ -7445,7 +7445,7 @@
    "title": "Anytime scorer triple",
    "chance": 0.06683,
    "miss": 0.93317,
-   "book_price": 1620,
+   "book_price": 1596,
    "games": [
     "SJS @ VGK",
     "VAN @ ANA",
@@ -7469,7 +7469,7 @@
      "market": "goals",
      "team": "VGK",
      "prob": 0.4289,
-     "price": 165.0,
+     "price": 160.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7483,7 +7483,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 1, 0, 0, 1)",
       "Hit in 38.5% of 20,000 simulated games",
       "Calibrated from graded legs: 38.5% raw reads 42.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ VGK"
     },
@@ -7492,7 +7492,7 @@
      "market": "goals",
      "team": "ANA",
      "prob": 0.3999,
-     "price": 120.0,
+     "price": 125.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7506,7 +7506,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 2, 0, 0, 1, 0, 1, 1, 0)",
       "Hit in 35.8% of 20,000 simulated games",
       "Calibrated from graded legs: 35.8% raw reads 40.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
      ],
      "game": "VAN @ ANA"
     },
@@ -7515,7 +7515,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.3896,
-     "price": 195.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7529,7 +7529,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 1, 0, 0, 0, 0, 3, 0, 0)",
       "Hit in 34.8% of 20,000 simulated games",
       "Calibrated from graded legs: 34.8% raw reads 39.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     }
@@ -7541,7 +7541,7 @@
    "title": "Anytime scorer triple \u00b7 longshot",
    "chance": 0.0432,
    "miss": 0.9568,
-   "book_price": 1777,
+   "book_price": 1714,
    "games": [
     "NYR @ PHI",
     "SJS @ VGK",
@@ -7564,7 +7564,7 @@
      "market": "goals",
      "team": "PHI",
      "prob": 0.3402,
-     "price": 225.0,
+     "price": 220.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -7578,7 +7578,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
       "Hit in 30.1% of 20,000 simulated games",
       "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     },
@@ -7610,7 +7610,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.3459,
-     "price": 175.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7624,7 +7624,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 1, 0, 0, 0, 0)",
       "Hit in 30.6% of 20,000 simulated games",
       "Calibrated from graded legs: 30.6% raw reads 34.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     }
@@ -7636,7 +7636,7 @@
    "title": "Anytime scorer quadruple \u00b7 longshot",
    "chance": 0.03989,
    "miss": 0.96011,
-   "book_price": 2669,
+   "book_price": 2668,
    "games": [
     "VAN @ ANA",
     "SJS @ VGK",
@@ -7706,7 +7706,7 @@
      "market": "goals",
      "team": "VGK",
      "prob": 0.4289,
-     "price": 165.0,
+     "price": 160.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7720,7 +7720,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 0, 1, 0, 0, 1)",
       "Hit in 38.5% of 20,000 simulated games",
       "Calibrated from graded legs: 38.5% raw reads 42.9% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +160 for this rung; the price is not an input to the pick"
      ],
      "game": "SJS @ VGK"
     },
@@ -7729,7 +7729,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.4325,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7743,7 +7743,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 0, 0, 1, 1, 0, 1, 1, 1)",
       "Hit in 38.9% of 20,000 simulated games",
       "Calibrated from graded legs: 38.9% raw reads 43.2% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     }
@@ -7755,7 +7755,7 @@
    "title": "Anytime scorer quadruple \u00b7 longshot",
    "chance": 0.01971,
    "miss": 0.98029,
-   "book_price": 3648,
+   "book_price": 3600,
    "games": [
     "VAN @ ANA",
     "NYI @ COL",
@@ -7779,7 +7779,7 @@
      "market": "goals",
      "team": "ANA",
      "prob": 0.3999,
-     "price": 120.0,
+     "price": 125.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7793,7 +7793,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 2, 0, 0, 1, 0, 1, 1, 0)",
       "Hit in 35.8% of 20,000 simulated games",
       "Calibrated from graded legs: 35.8% raw reads 40.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +120 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +125 for this rung; the price is not an input to the pick"
      ],
      "game": "VAN @ ANA"
     },
@@ -7802,7 +7802,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.3896,
-     "price": 195.0,
+     "price": 190.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7816,7 +7816,7 @@
       "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 1, 0, 0, 0, 0, 3, 0, 0)",
       "Hit in 34.8% of 20,000 simulated games",
       "Calibrated from graded legs: 34.8% raw reads 39.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +195 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +190 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     },
@@ -7825,7 +7825,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.3459,
-     "price": 175.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7839,7 +7839,7 @@
       "Reached 1+ in 2 of his last 10 games (most recent first: 0, 0, 1, 0, 0, 1, 0, 0, 0, 0)",
       "Hit in 30.6% of 20,000 simulated games",
       "Calibrated from graded legs: 30.6% raw reads 34.6% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +175 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     },
@@ -7874,7 +7874,7 @@
    "title": "Anytime scorer \u00b7 every game \u00b7 longshot",
    "chance": 0.0314,
    "miss": 0.9686,
-   "book_price": 3296,
+   "book_price": 3307,
    "games": [
     "NYR @ PHI",
     "NYI @ COL",
@@ -7899,7 +7899,7 @@
      "market": "goals",
      "team": "PHI",
      "prob": 0.3402,
-     "price": 225.0,
+     "price": 220.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -7913,7 +7913,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
       "Hit in 30.1% of 20,000 simulated games",
       "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     },
@@ -7922,7 +7922,7 @@
      "market": "goals",
      "team": "COL",
      "prob": 0.4325,
-     "price": 165.0,
+     "price": 170.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -7936,7 +7936,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 0, 0, 0, 1, 1, 0, 1, 1, 1)",
       "Hit in 38.9% of 20,000 simulated games",
       "Calibrated from graded legs: 38.9% raw reads 43.2% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     },
@@ -8315,7 +8315,7 @@
    "title": "Anytime props 2-leg",
    "chance": 0.3059,
    "miss": 0.6941,
-   "book_price": 261,
+   "book_price": 256,
    "games": [
     "NYR @ PHI"
    ],
@@ -8333,7 +8333,7 @@
      "market": "goals",
      "team": "PHI",
      "prob": 0.3402,
-     "price": 225.0,
+     "price": 220.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -8347,7 +8347,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
       "Hit in 30.1% of 20,000 simulated games",
       "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     },
@@ -8382,7 +8382,7 @@
    "title": "Anytime props 3-leg",
    "chance": 0.2733,
    "miss": 0.7267,
-   "book_price": 301,
+   "book_price": 295,
    "games": [
     "NYR @ PHI"
    ],
@@ -8400,7 +8400,7 @@
      "market": "goals",
      "team": "PHI",
      "prob": 0.3402,
-     "price": 225.0,
+     "price": 220.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -8414,7 +8414,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
       "Hit in 30.1% of 20,000 simulated games",
       "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     },
@@ -8624,7 +8624,7 @@
    "title": "Anytime props 4-leg",
    "chance": 0.37746,
    "miss": 0.62254,
-   "book_price": 137,
+   "book_price": 130,
    "games": [
     "NYI @ COL",
     "VAN @ ANA",
@@ -8660,7 +8660,7 @@
      "market": "sog",
      "team": "COL",
      "prob": 0.924,
-     "price": -900.0,
+     "price": -1000.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -8695,7 +8695,7 @@
      "market": "sog",
      "team": "VGK",
      "prob": 0.9098,
-     "price": -750.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -8710,7 +8710,7 @@
    "title": "Anytime props 5-leg",
    "chance": 0.34062,
    "miss": 0.65938,
-   "book_price": 161,
+   "book_price": 154,
    "games": [
     "NYR @ PHI",
     "NYI @ COL",
@@ -8770,7 +8770,7 @@
      "market": "sog",
      "team": "COL",
      "prob": 0.924,
-     "price": -900.0,
+     "price": -1000.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -8805,7 +8805,7 @@
      "market": "sog",
      "team": "VGK",
      "prob": 0.9098,
-     "price": -750.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -8820,7 +8820,7 @@
    "title": "Anytime props 6-leg",
    "chance": 0.30493,
    "miss": 0.69507,
-   "book_price": 190,
+   "book_price": 182,
    "games": [
     "NYR @ PHI",
     "NYI @ COL",
@@ -8903,7 +8903,7 @@
      "market": "sog",
      "team": "COL",
      "prob": 0.924,
-     "price": -900.0,
+     "price": -1000.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -8938,7 +8938,7 @@
      "market": "sog",
      "team": "VGK",
      "prob": 0.9098,
-     "price": -750.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -9066,7 +9066,7 @@
    "title": "Points & assists 5-leg",
    "chance": 0.25894,
    "miss": 0.74106,
-   "book_price": 278,
+   "book_price": 280,
    "games": [
     "VAN @ ANA",
     "SJS @ VGK"
@@ -9110,7 +9110,7 @@
      "market": "pts",
      "team": "ANA",
      "prob": 0.6869,
-     "price": -350.0,
+     "price": -340.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -9123,7 +9123,7 @@
       "Reached 1+ in 7 of his last 10 games (most recent first: 2, 1, 1, 0, 2, 2, 0, 1, 0, 1)",
       "Hit in 63.7% of 20,000 simulated games",
       "Calibrated from graded legs: 63.7% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -350 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -340 for this rung; the price is not an input to the pick"
      ],
      "game": "VAN @ ANA"
     },
@@ -9201,7 +9201,7 @@
    "title": "Points & assists 6-leg",
    "chance": 0.19447,
    "miss": 0.80553,
-   "book_price": 438,
+   "book_price": 442,
    "games": [
     "VAN @ ANA",
     "SJS @ VGK"
@@ -9267,7 +9267,7 @@
      "market": "pts",
      "team": "ANA",
      "prob": 0.6869,
-     "price": -350.0,
+     "price": -340.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -9280,7 +9280,7 @@
       "Reached 1+ in 7 of his last 10 games (most recent first: 2, 1, 1, 0, 2, 2, 0, 1, 0, 1)",
       "Hit in 63.7% of 20,000 simulated games",
       "Calibrated from graded legs: 63.7% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -350 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -340 for this rung; the price is not an input to the pick"
      ],
      "game": "VAN @ ANA"
     },
@@ -9358,7 +9358,7 @@
    "title": "Points, goals & assists 2-leg",
    "chance": 0.23795,
    "miss": 0.76205,
-   "book_price": 435,
+   "book_price": 426,
    "games": [
     "NYR @ PHI"
    ],
@@ -9376,7 +9376,7 @@
      "market": "goals",
      "team": "PHI",
      "prob": 0.3402,
-     "price": 225.0,
+     "price": 220.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -9390,7 +9390,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
       "Hit in 30.1% of 20,000 simulated games",
       "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     },
@@ -9424,7 +9424,7 @@
    "title": "Points, goals & assists 3-leg",
    "chance": 0.1604,
    "miss": 0.8396,
-   "book_price": 1076,
+   "book_price": 1058,
    "games": [
     "NYR @ PHI"
    ],
@@ -9442,7 +9442,7 @@
      "market": "goals",
      "team": "PHI",
      "prob": 0.3402,
-     "price": 225.0,
+     "price": 220.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_verified": true,
@@ -9456,7 +9456,7 @@
       "Reached 1+ in 4 of his last 10 games (most recent first: 0, 0, 0, 1, 0, 1, 0, 1, 1, 0)",
       "Hit in 30.1% of 20,000 simulated games",
       "Calibrated from graded legs: 30.1% raw reads 34.0% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +225 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +220 for this rung; the price is not an input to the pick"
      ],
      "game": "NYR @ PHI"
     },
@@ -9624,7 +9624,7 @@
    "title": "Points, goals & assists 5-leg",
    "chance": 0.21767,
    "miss": 0.78233,
-   "book_price": 344,
+   "book_price": 347,
    "games": [
     "VAN @ ANA",
     "SJS @ VGK"
@@ -9668,7 +9668,7 @@
      "market": "pts",
      "team": "ANA",
      "prob": 0.6869,
-     "price": -350.0,
+     "price": -340.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -9681,7 +9681,7 @@
       "Reached 1+ in 7 of his last 10 games (most recent first: 2, 1, 1, 0, 2, 2, 0, 1, 0, 1)",
       "Hit in 63.7% of 20,000 simulated games",
       "Calibrated from graded legs: 63.7% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -350 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -340 for this rung; the price is not an input to the pick"
      ],
      "game": "VAN @ ANA"
     },
@@ -9765,7 +9765,7 @@
    "title": "3-game moneyline parlay",
    "chance": 0.32584,
    "miss": 0.67416,
-   "book_price": 172,
+   "book_price": 169,
    "games": [
     "NYI @ COL",
     "VAN @ ANA",
@@ -9789,7 +9789,7 @@
      "market": "ml",
      "team": "COL",
      "prob": 0.7439,
-     "price": -265.0,
+     "price": -275.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -9799,7 +9799,7 @@
       "COL: 3.02 expected goals at 5v5, 0.57 on 3.9 power-play minutes; this season's goals per expected goal x1.028; home ice x1.034; opponent on a back-to-back x1.030; out: Logan O'Connor, Adam Beckman, Taylor Makar, Noah Juulsen x0.964",
       "Hit in 72.1% of 20,000 simulated games",
       "Calibrated from graded legs: 72.1% raw reads 74.4% (this market's graded legs hit over the model's call)",
-      "Listed at fanduel at -265 for this rung; the price is not an input to the pick"
+      "Listed at fanduel at -275 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     },
@@ -9835,7 +9835,7 @@
    "title": "4-game moneyline parlay",
    "chance": 0.19572,
    "miss": 0.80428,
-   "book_price": 348,
+   "book_price": 344,
    "games": [
     "NYI @ COL",
     "VAN @ ANA",
@@ -9860,7 +9860,7 @@
      "market": "ml",
      "team": "COL",
      "prob": 0.7439,
-     "price": -265.0,
+     "price": -275.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -9870,7 +9870,7 @@
       "COL: 3.02 expected goals at 5v5, 0.57 on 3.9 power-play minutes; this season's goals per expected goal x1.028; home ice x1.034; opponent on a back-to-back x1.030; out: Logan O'Connor, Adam Beckman, Taylor Makar, Noah Juulsen x0.964",
       "Hit in 72.1% of 20,000 simulated games",
       "Calibrated from graded legs: 72.1% raw reads 74.4% (this market's graded legs hit over the model's call)",
-      "Listed at fanduel at -265 for this rung; the price is not an input to the pick"
+      "Listed at fanduel at -275 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     },
@@ -9920,7 +9920,7 @@
    "title": "Game lines \u00b7 3 games",
    "chance": 0.32584,
    "miss": 0.67416,
-   "book_price": 172,
+   "book_price": 169,
    "games": [
     "NYI @ COL",
     "VAN @ ANA",
@@ -9944,7 +9944,7 @@
      "market": "ml",
      "team": "COL",
      "prob": 0.7439,
-     "price": -265.0,
+     "price": -275.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -9954,7 +9954,7 @@
       "COL: 3.02 expected goals at 5v5, 0.57 on 3.9 power-play minutes; this season's goals per expected goal x1.028; home ice x1.034; opponent on a back-to-back x1.030; out: Logan O'Connor, Adam Beckman, Taylor Makar, Noah Juulsen x0.964",
       "Hit in 72.1% of 20,000 simulated games",
       "Calibrated from graded legs: 72.1% raw reads 74.4% (this market's graded legs hit over the model's call)",
-      "Listed at fanduel at -265 for this rung; the price is not an input to the pick"
+      "Listed at fanduel at -275 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     },
@@ -9990,7 +9990,7 @@
    "title": "Game lines \u00b7 4 games",
    "chance": 0.19982,
    "miss": 0.80018,
-   "book_price": 304,
+   "book_price": 300,
    "games": [
     "NYI @ COL",
     "VAN @ ANA",
@@ -10015,7 +10015,7 @@
      "market": "ml",
      "team": "COL",
      "prob": 0.7439,
-     "price": -265.0,
+     "price": -275.0,
      "book": "fanduel",
      "matchup": null,
      "rung_verified": true,
@@ -10025,7 +10025,7 @@
       "COL: 3.02 expected goals at 5v5, 0.57 on 3.9 power-play minutes; this season's goals per expected goal x1.028; home ice x1.034; opponent on a back-to-back x1.030; out: Logan O'Connor, Adam Beckman, Taylor Makar, Noah Juulsen x0.964",
       "Hit in 72.1% of 20,000 simulated games",
       "Calibrated from graded legs: 72.1% raw reads 74.4% (this market's graded legs hit over the model's call)",
-      "Listed at fanduel at -265 for this rung; the price is not an input to the pick"
+      "Listed at fanduel at -275 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ COL"
     },
@@ -10082,7 +10082,7 @@
    "title": "Points only 6-leg",
    "chance": 0.19447,
    "miss": 0.80553,
-   "book_price": 438,
+   "book_price": 442,
    "games": [
     "VAN @ ANA",
     "SJS @ VGK"
@@ -10148,7 +10148,7 @@
      "market": "pts",
      "team": "ANA",
      "prob": 0.6869,
-     "price": -350.0,
+     "price": -340.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -10161,7 +10161,7 @@
       "Reached 1+ in 7 of his last 10 games (most recent first: 2, 1, 1, 0, 2, 2, 0, 1, 0, 1)",
       "Hit in 63.7% of 20,000 simulated games",
       "Calibrated from graded legs: 63.7% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -350 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -340 for this rung; the price is not an input to the pick"
      ],
      "game": "VAN @ ANA"
     },
@@ -10239,7 +10239,7 @@
    "title": "Points only 8-leg",
    "chance": 0.09787,
    "miss": 0.90213,
-   "book_price": 1216,
+   "book_price": 1224,
    "games": [
     "NYI @ COL",
     "VAN @ ANA",
@@ -10351,7 +10351,7 @@
      "market": "pts",
      "team": "ANA",
      "prob": 0.6869,
-     "price": -350.0,
+     "price": -340.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_verified": true,
@@ -10364,7 +10364,7 @@
       "Reached 1+ in 7 of his last 10 games (most recent first: 2, 1, 1, 0, 2, 2, 0, 1, 0, 1)",
       "Hit in 63.7% of 20,000 simulated games",
       "Calibrated from graded legs: 63.7% raw reads 68.7% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -350 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -340 for this rung; the price is not an input to the pick"
      ],
      "game": "VAN @ ANA"
     },
@@ -10470,7 +10470,7 @@
    "game_id": 2026020548,
    "prob": 0.4325,
    "prob_raw": 0.3888,
-   "price": 165.0,
+   "price": 170.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -10482,7 +10482,7 @@
    "game_id": 2026020550,
    "prob": 0.4289,
    "prob_raw": 0.3855,
-   "price": 165.0,
+   "price": 160.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -10494,7 +10494,7 @@
    "game_id": 2026020549,
    "prob": 0.3999,
    "prob_raw": 0.3575,
-   "price": 120.0,
+   "price": 125.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -10506,7 +10506,7 @@
    "game_id": 2026020548,
    "prob": 0.3896,
    "prob_raw": 0.3478,
-   "price": 195.0,
+   "price": 190.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -10530,7 +10530,7 @@
    "game_id": 2026020548,
    "prob": 0.3459,
    "prob_raw": 0.3064,
-   "price": 175.0,
+   "price": 170.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -10542,7 +10542,7 @@
    "game_id": 2026020547,
    "prob": 0.3402,
    "prob_raw": 0.301,
-   "price": 225.0,
+   "price": 220.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": false
@@ -10554,7 +10554,7 @@
    "game_id": 2026020549,
    "prob": 0.3344,
    "prob_raw": 0.2955,
-   "price": 175.0,
+   "price": 180.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -10566,7 +10566,7 @@
    "game_id": 2026020549,
    "prob": 0.3249,
    "prob_raw": 0.2867,
-   "price": 225.0,
+   "price": 230.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -10590,7 +10590,7 @@
    "game_id": 2026020548,
    "prob": 0.316,
    "prob_raw": 0.2783,
-   "price": 195.0,
+   "price": 190.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -10602,7 +10602,7 @@
    "game_id": 2026020547,
    "prob": 0.3135,
    "prob_raw": 0.2761,
-   "price": 175.0,
+   "price": 170.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": false
