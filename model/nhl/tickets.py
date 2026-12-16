@@ -1364,7 +1364,7 @@ def request_sog2(legs: list, cfg, explain=None) -> tuple[list, list]:
     return out, notes
 
 
-PG_NOTE = "Built on the owner's request (14 December 2026) for this game: the most likely slip of two 1+ point legs and two anytime goal scorers, four different players."
+PG_NOTE = "Built on the owner's request for this game: the most likely slip of two 1+ point legs and two anytime goal scorers, four different players."
 
 
 def request_pg(legs: list, cfg, explain=None) -> tuple[list, list]:

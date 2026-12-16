@@ -225,13 +225,13 @@ tickets:
     sog_pool: 10
     pts_pool: 6
   request_pg:                     # owner, 14 December 2026, this game only: "Let's do 2 point getters and 2 goal scorers"
-    games: {"2026-12-14": ["BUF@OTT"]}
+    games: {"2026-12-14": ["BUF@OTT"], "2026-12-15": ["WSH@DAL"]}   # 15 December, owner: "Refresh for Dallas game / Goal scorer and point getters"
     points: 2                      # 1+ point legs
     scorers: 2                     # anytime goal scorers, each at atg_min_prob
     min_leg_prob: 0.50             # a point leg under the points bar is named on the slip; none under this
     goal_pool: 8
     pts_pool: 8
-    extra: ["weak"]                      # further shapes, each on the owner's word: "each" (one point getter and one scorer a team), "weak" (weak-marked legs let on)
+    extra: []        # was ["weak"] for BUF @ OTT on 14 December; not asked for WSH @ DAL;                    # further shapes, each on the owner's word: "each" (one point getter and one scorer a team), "weak" (weak-marked legs let on)
   min_chance: 0.05                # owner, 1 December 2026: no slip under 5% is issued, except the day's one labelled lotto ticket
   combo_component_ev_gain: 0.0
   saves_cap_blowout: true         # no saves leg on the goalie facing the favourite when the blowout flag is up
