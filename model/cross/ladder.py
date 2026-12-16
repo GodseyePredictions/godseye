@@ -66,6 +66,9 @@ SETTINGS = {
     # Owner, 15 December 2026: "Use nhl goal scorers for godseye ladder". On a date listed here a sport's options are
     # made only of its issued anytime goal scorer legs; no same-game join stands in. By date, on request.
     "scorers_only": {"NHL": ["2026-12-15"]},
+    # Owner, 16 December 2026: "Gods Eye Ladder challenge options as well. ( GO DEEP )". On a date listed here the list of
+    # plays next in line is this long instead of `next`. The two options a sport and every rule stay as they are.
+    "next_by_date": {"2026-12-16": 8},
 }
 SCORER = re.compile(r" anytime goal scorer$")
 SCORER_NOTE = "Made on the owner's request from anytime goal scorers only: each option is the most likely listed scorer play in the range."
@@ -378,12 +381,13 @@ def build(sources: dict, now: datetime, ledger: dict, slip_parts: list[dict] = (
         parts = [p for p in list(slip_parts) + list(line_parts) if p["sport"] == sport and not (p["kind"] == "slip" and p["title"] == "Moneyline")]
         held = {o["slot"]: o for o in shown if o["sport"] == sport and o["date"] == date}
         scorers = date in (c.get("scorers_only") or {}).get(sport, [])
+        c_day = {**c, "next": (c.get("next_by_date") or {}).get(date, c["next"])}
         if scorers:              # on request: anytime goal scorer legs only, and no same-game join in their place
             legs, parts = [l for l in legs if SCORER.search(l["label"])], []
         games = sorted({l["game"] for l in legs}, key=lambda g: (min(l["start_utc"] for l in legs if l["game"] == g), g))
         if held:                 # a refill: only games far enough off that there is time to place it
             legs, parts = [l for l in legs if _utc(l["start_utc"]) >= lead], [p for p in parts if _utc(p["start_utc"]) >= lead]
-        options, after, notes = sport_options(sport, legs, parts, held, date, made, c, plan)
+        options, after, notes = sport_options(sport, legs, parts, held, date, made, c_day, plan)
         if scorers:
             notes = [SCORER_NOTE] + notes
         issued += [o for o in options if not o.get("locked")]
