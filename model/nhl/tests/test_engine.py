@@ -388,6 +388,16 @@ def test_a_locked_slip_no_longer_holds_its_kind_for_the_day():
     assert third[0]["id"] == "2026-12-12-anyx2-w3" and len({t["id"] for t in third}) == len(third)
 
 
+def test_a_later_window_issues_no_second_lotto():
+    """Owner, 1 December 2026: nothing under 5% but the day's one labelled lotto. Once it has locked, the games still to
+    start get no lotto of their own (15 December 2026: a second one was issued); with none locked it is issued as before."""
+    from nhl import slate
+    lot, other = {"kind": "lotto", "id": "2026-12-15-lotto", "chance": 0.02}, {"kind": "anyx2", "id": "2026-12-15-anyx2", "chance": 0.3}
+    out = slate.join_locked([dict(lot), dict(other)], [lot, other], "2026-12-15")
+    assert [t["id"] for t in out] == ["2026-12-15-anyx2-w2", "2026-12-15-lotto", "2026-12-15-anyx2"]
+    assert [t["id"] for t in slate.join_locked([dict(lot)], [other], "2026-12-15")] == ["2026-12-15-lotto", "2026-12-15-anyx2"]
+
+
 def test_slip_rules_for_game_lines_and_saves(cfg):
     leg = lambda m, team, **k: {"market": m, "team": team, "player_id": k.get("pid"), "p": 0.8, "line_slot": None}
     assert tickets.nhl_allowed([leg("ml", "NYR"), leg("total", None)], cfg)
