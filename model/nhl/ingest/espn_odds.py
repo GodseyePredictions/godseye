@@ -52,6 +52,24 @@ def roster_names(doc: dict) -> dict:
     return out
 
 
+def team_roster(tid: str, root, cfg, fetch=None) -> tuple[dict, str]:
+    """({ESPN athlete id: full name}, note) for one team. ESPN's roster page fails whole when one athlete on it is
+    missing on ESPN's side (Vegas, 16 December 2026), which used to drop every game's props: the team page's own
+    roster is read instead, and a team neither gives is named so only its own players go unmatched."""
+    fetch = fetch or _json
+    try:
+        return roster_names(fetch(f"{SITE}/teams/{tid}/roster", root, cfg, max_age=6 * 3600)), ""
+    except Exception as e:
+        first = e
+    try:
+        names = roster_names(fetch(f"{SITE}/teams/{tid}?enable=roster", root, cfg, max_age=6 * 3600).get("team") or {})
+    except Exception:
+        names = {}
+    if names:
+        return names, f"ESPN roster page for team {tid} not read ({first}): names read from its team page"
+    return {}, f"ESPN roster for team {tid} not read ({first}): its players' props are not matched"
+
+
 def athlete_id(item: dict) -> str | None:
     ref = (item.get("athlete") or {}).get("$ref", "")
     return ref.split("/athletes/")[1].split("?")[0] if "/athletes/" in ref else None
@@ -104,7 +122,9 @@ def prop_rows(date_et: str, wanted: set, team_code, root, cfg) -> tuple[list[dic
         names = {}
         for tid in (ev["home_espn_id"], ev["away_espn_id"]):
             if tid not in rosters:
-                rosters[tid] = roster_names(_json(f"{SITE}/teams/{tid}/roster", root, cfg, max_age=6 * 3600))
+                rosters[tid], why = team_roster(tid, root, cfg)
+                if why:
+                    notes.append(f"{away}@{home}: {why}")
             names.update(rosters[tid])
         page, pages = 1, 1
         while page <= pages:
