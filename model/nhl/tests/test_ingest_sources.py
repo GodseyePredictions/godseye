@@ -261,3 +261,24 @@ def test_espn_game_lines_moneyline_and_main_puck_line():
     tot = [r for r in espn_odds.parse_game_lines({"items": [{**item, "overUnder": 5.5, "overOdds": -130, "underOdds": 110}]}, "MTL", "TBL", "x", "y")
            if r["market"] == "total"]
     assert {(r["side"], r["line"], r["price"]) for r in tot} == {("over", 5.5, -130.0), ("under", 5.5, 110.0)}
+
+
+def test_a_broken_roster_page_does_not_drop_the_props():
+    """ESPN's roster page for one team returned 404 (16 December 2026) and every game's props were lost."""
+    from nhl.ingest import espn_odds
+
+    def page_down(url, root, cfg, max_age=None, tag=""):
+        if url.endswith("/roster"):
+            raise RuntimeError("404 for site.api.espn.com")
+        return {"team": {"athletes": [{"id": "9", "fullName": "Jack Eichel"}]}}
+
+    names, why = espn_odds.team_roster("37", None, {}, fetch=page_down)
+    assert names == {"9": "Jack Eichel"} and "team page" in why
+
+    def both_down(url, root, cfg, max_age=None, tag=""):
+        raise RuntimeError("404 for site.api.espn.com")
+
+    names, why = espn_odds.team_roster("37", None, {}, fetch=both_down)
+    assert names == {} and "not matched" in why
+    ok = lambda url, root, cfg, max_age=None, tag="": {"athletes": [{"items": [{"id": "9", "fullName": "Jack Eichel"}]}]}
+    assert espn_odds.team_roster("37", None, {}, fetch=ok) == ({"9": "Jack Eichel"}, "")
