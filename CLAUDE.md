@@ -284,6 +284,7 @@ Owner, 7 December, before DAL @ SEA: "make a Gods Eye Intel sheet for this game.
 - **Shown first.** On the game's tab on Game Slips the sheet comes before every pick (`NflIntel` in `src/components/NflIntel.tsx`, placed in `GamePack`; two columns on a wide screen, split by `intelColumns` in `src/lib/nflIntel.ts`), and the core page links to it.
 - **The full sheet, with the metrics, is private:** a PDF to the owner, never on the site or in the repository. The results-only sheet goes to the owner as a one-page PDF as well.
 - **Keep it current.** When the game is rebuilt (inactives, a new slate), the sheet is written again from the new numbers before the next publish.
+- **SF @ LAC, 17 December 2026 (owner: "Let's do deep research into tonight's football game … Assess both teams").** The master session read this as asking for that game's sheet, as on 7 December: the results-only sheet is on the game's tab before its picks, and the read with the engine's numbers went to the owner in chat. A request for deep research on a game is read as a request for its sheet, until the owner says otherwise.
 
 ### The game-night build, and the builder in the menu (owner, 10 December 2026)
 
