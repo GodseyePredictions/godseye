@@ -9,6 +9,7 @@ import { AlgoPicks, LineParlays } from "@/components/AlgoPicks";
 import { CASHED_WAGER_RANGE, cashedReturn, cashedWager, dollars } from "@/lib/cashed";
 import { hasStarted } from "@/lib/started";
 import { useOpened } from "@/components/useOpened";
+import { NhlAuditTab, NhlBuildTab, useSlipCount } from "@/components/NhlBuilder";
 import raw from "../../model/nhl/output/nhl_site.json";
 
 /* The NHL side of the console. It mirrors the NBA console's layout and reads the latest slate written by
@@ -70,7 +71,7 @@ type Slate = {
 };
 
 const slate = raw as unknown as Slate;
-const TABS = ["home", "sgp", "props", "ml", "multi", "cashed", "board", "model"] as const;
+const TABS = ["home", "sgp", "mysgp", "audit", "props", "ml", "multi", "cashed", "board", "model"] as const;
 type Tab = (typeof TABS)[number];
 
 function subscribeHash(cb: () => void) {
@@ -985,9 +986,13 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
   const hash = rawHash.startsWith(prefix) ? rawHash.slice(prefix.length) : "";
   const { view, game } = splitView(hash);
   const tab: Tab = (TABS as readonly string[]).includes(view) ? (view as Tab) : "home";
+  const slipCount = useSlipCount();
   const nav: [Tab, string, string][] = [
     ["home", "Algo Picks", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
     ["sgp", "Game slips", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"],
+    // owner, 18 December 2026: the builder and its audit sit right after the slips view, as on the NFL side
+    ["mysgp", "Build Your SGP", "M12 5v14M5 12h14M4 4h16v16H4z"],
+    ["audit", slipCount ? `Audit slip (${slipCount})` : "Audit slip", "M5 12l4 4 10-10M4 4h16v16H4z"],
     ["props", "Anytime Props", "M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"],
     ["ml", "Moneylines", "M4 18l5-6 4 3 7-9M15 6h5v5"],
     ["multi", "Multi-game & lotto", "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"],
@@ -1034,6 +1039,8 @@ export default function NhlApp({ prefix = "" }: { prefix?: string } = {}) {
         <div style={{ minWidth: 0 }}>
           {tab === "home" && <HomeTab prefix={prefix} />}
           {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
+          {tab === "mysgp" && <NhlBuildTab prefix={prefix} game={game} tipTime={dropTime} />}
+          {tab === "audit" && <NhlAuditTab prefix={prefix} />}
           {tab === "props" && <AnytimeTab />}
           {tab === "ml" && <MoneylineTab />}
           {tab === "multi" && <MultiTab />}

@@ -8,13 +8,29 @@
  */
 import { impliedProb } from "../odds.ts";
 import { sizeBet, type Account, type Sizing, type Tonight } from "../staking.ts";
-import { MARKET_LABEL, matchPlayers, type Catalog, type Market, type RatedLeg, type Sport } from "./legs.ts";
+import { MARKET_LABEL, matchPlayers, scorerMarket, type Catalog, type Market, type RatedLeg, type Sport } from "./legs.ts";
 import { parseLeg, type ParsedLeg } from "./parse.ts";
 
 /** Ticket rules by sport (CLAUDE.md). A rule in one sport does not apply to the other. */
 export const TICKET_RULES = {
   NFL: { floor: 0.7, weak: 0.65, maxWeak: 1, maxRebounds: null as number | null },
   NBA: { floor: 0.75, weak: null as number | null, maxWeak: null as number | null, maxRebounds: 1 },
+  // model/nhl/config.yaml: floor_prob 0.70, and at most one leg under 65% on a slip
+  NHL: { floor: 0.7, weak: 0.65 as number | null, maxWeak: 1 as number | null, maxRebounds: null as number | null },
+};
+
+/** NHL same-game slips (model/nhl/config.yaml, `tickets`): what the suggester may put on one. */
+export const NHL_SGP_RULES = {
+  /** An anytime scorer on a slip needs this chance (`atg_min_prob`), and a slip carries at most one (`sgp_max_scorers`). */
+  scorerMin: 0.3,
+  maxScorers: 1,
+  /** One 1+ point leg may sit at the points bar instead of the leg floor (owner, 14 December 2026: "Count 60% as standing"). */
+  pointsBar: 0.6,
+  /** Shots legs: at most this many a slip, fewer on a small slip, and at most this many on one team's shot script. */
+  maxShots: 6,
+  maxShotsSmall: 4,
+  smallSlip: 4,
+  maxShotsPerTeam: 3,
 };
 
 /** NBA props tickets (CLAUDE.md, 11 and 20 November): what the algorithm may put on one when it suggests a leg. */
@@ -124,7 +140,7 @@ function ruleFindings(sport: Sport, legs: LegAudit[]): RuleFinding[] {
   if (legs.length < 2) return out;
 
   // the floor and the weak-leg rule are about prop legs; an anytime touchdown is a different kind of ticket
-  const props = rated.filter((l) => l.match!.market !== "atd");
+  const props = rated.filter((l) => !scorerMarket(l.match!.market));
   const below = props.filter((l) => (l.prob as number) < rules.floor);
   if (below.length)
     out.push({ level: "info", rule: "floor",

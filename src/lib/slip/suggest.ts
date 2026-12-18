@@ -8,9 +8,9 @@
  * Without the algorithm's correlations (an NBA night with no audit data) there is no joint chance, so only rule-based removals
  * and same-player safer rungs are suggested, and no "improved" chance is stated.
  */
-import { NBA_PROPS_RULES, TICKET_RULES } from "../advisor/audit.ts";
+import { NBA_PROPS_RULES, NHL_SGP_RULES, TICKET_RULES } from "../advisor/audit.ts";
 import { fairAmerican, jointProbability } from "../advisor/joint.ts";
-import { MARKET_LABEL, type Catalog, type Market, type RatedLeg } from "../advisor/legs.ts";
+import { MARKET_LABEL, scorerMarket, type Catalog, type Market, type RatedLeg } from "../advisor/legs.ts";
 import { GRADE_CONFIG, ratedLegs, ruleCheck, type SlipGrade } from "./grade.ts";
 
 export const SUGGEST_CONFIG = {
@@ -43,7 +43,20 @@ function nbaFits(current: RatedLeg[], c: RatedLeg, size: number): boolean {
   return true;
 }
 
-export const legLabel = (l: RatedLeg) => (l.market === "atd" ? `${l.player} anytime touchdown` : `${l.player} ${l.threshold}+ ${MARKET_LABEL[l.market]}`);
+/** NHL slip structure (model/nhl/config.yaml): the caps on shots legs, a slip and one team's shot script. */
+function nhlFits(current: RatedLeg[], c: RatedLeg, size: number): boolean {
+  if (c.market !== "sog") return true;
+  const shots = current.filter((l) => l.market === "sog");
+  if (shots.length >= (size <= NHL_SGP_RULES.smallSlip ? NHL_SGP_RULES.maxShotsSmall : NHL_SGP_RULES.maxShots)) return false;
+  return shots.filter((l) => l.team === c.team).length < NHL_SGP_RULES.maxShotsPerTeam;
+}
+const fits = (sport: string, current: RatedLeg[], c: RatedLeg, size: number) =>
+  sport === "NBA" ? nbaFits(current, c, size) : sport === "NHL" ? nhlFits(current, c, size) : true;
+
+export const legLabel = (l: RatedLeg) =>
+  l.market === "atd" ? `${l.player} anytime touchdown`
+  : l.market === "nhl_goals" && l.threshold === 1 ? `${l.player} anytime goal scorer`
+  : `${l.player} ${l.threshold}+ ${MARKET_LABEL[l.market]}`;
 const same = (a: RatedLeg, b: RatedLeg) => a.player === b.player && a.market === b.market && a.threshold === b.threshold && a.side === b.side;
 const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
 
@@ -81,6 +94,11 @@ function bandRung(catalog: Catalog, player: string, market: Market, floor: numbe
   let best: RatedLeg | null = null;
   for (const l of catalog.legs) {
     if (l.player !== player || l.market !== market || l.side !== "over" || !validRung(market, l.threshold)) continue;
+    if (catalog.sport === "NHL") {
+      // the NHL engine's floor rung: the highest listed rung that still clears the floor
+      if (l.prob >= floor && l.verified !== false && (!best || (l.threshold as number) > (best.threshold as number))) best = l;
+      continue;
+    }
     if (l.prob < floor || l.prob > SUGGEST_CONFIG.rungCeiling) continue;
     if (!best || Math.abs(l.prob - SUGGEST_CONFIG.rungTarget) < Math.abs(best.prob - SUGGEST_CONFIG.rungTarget)) best = l;
   }
@@ -107,7 +125,9 @@ function candidatePool(catalog: Catalog, games: Set<string>, floor: number): Rat
   const out: RatedLeg[] = [];
   const seen = new Set<string>();
   for (const l of catalog.legs) {
-    if (!l.gameId || !games.has(l.gameId) || l.singlesOnly || l.market === "atd" || unavailable(l.injury)) continue;
+    if (!l.gameId || !games.has(l.gameId) || l.singlesOnly || scorerMarket(l.market) || unavailable(l.injury)) continue;
+    // NHL: a weak matchup stays off a slip, and so does a rung no book lists
+    if (catalog.sport === "NHL" && (l.mark === "weak" || l.verified === false)) continue;
     // NBA props tickets: four markets only, and never a rung the algorithm put a warning on
     if (catalog.sport === "NBA" && (!NBA_PROPS_RULES.markets.includes(l.market) || l.risk)) continue;
     const key = `${l.player}|${l.market}`;
@@ -155,7 +175,7 @@ export function suggestChanges(grade: SlipGrade, catalog: Catalog, prefs: Prefer
   // ---- 2. prop legs under the floor: a safer rung on the same player first
   if (multi)
     for (const w of [...work]) {
-      if (w.leg.market === "atd" || w.leg.prob >= rules.floor) continue;
+      if (scorerMarket(w.leg.market) || w.leg.prob >= rules.floor) continue;
       const safer = saferRung(catalog, w.leg, rules.floor);
       if (safer) {
         swap.push({ index: w.index, from: w.leg, to: safer, kind: "safer-rung",
@@ -184,7 +204,7 @@ export function suggestChanges(grade: SlipGrade, catalog: Catalog, prefs: Prefer
 
   // ---- 4. still more than the allowed number of weak legs: drop the weakest
   if (multi && rules.weak !== null && rules.maxWeak !== null) {
-    const weak = work.filter((w) => w.leg.market !== "atd" && w.leg.prob < rules.weak!).sort((a, b) => a.leg.prob - b.leg.prob);
+    const weak = work.filter((w) => !scorerMarket(w.leg.market) && w.leg.prob < rules.weak!).sort((a, b) => a.leg.prob - b.leg.prob);
     for (const w of weak.slice(0, Math.max(0, weak.length - rules.maxWeak))) {
       remove.push({ index: w.index, leg: w.leg, kind: "weak", reason: `${legLabel(w.leg)} is ${pct(w.leg.prob)} and the algorithm rates no safer rung for it. Godseye allows at most ${rules.maxWeak} leg under ${Math.round(rules.weak * 100)}%.` });
       needReplacement.push({ index: w.index, leg: w.leg }); drop(w.index);
@@ -200,7 +220,7 @@ export function suggestChanges(grade: SlipGrade, catalog: Catalog, prefs: Prefer
     while (work.length < ratedTarget) {
       const current = work.map((w) => w.leg);
       pool = pool.filter((c) => !current.some((l) => l.player === c.player && l.market === c.market));
-      if (grade.sport === "NBA") pool = pool.filter((c) => nbaFits(current, c, ratedTarget));
+      pool = pool.filter((c) => fits(grade.sport, current, c, ratedTarget));
       let best: { leg: RatedLeg; p: number } | null = null;
       for (const c of pool) {
         const p = joint([...current, c]);
@@ -235,11 +255,11 @@ export function suggestChanges(grade: SlipGrade, catalog: Catalog, prefs: Prefer
     let best: { index: number; to: RatedLeg; p: number } | null = null;
     for (const w of work) {
       if (swap.some((s) => s.index === w.index) || w.index >= original.length) continue;
-      const flagged = w.flags.includes("fights-script") || w.flags.includes("questionable") || (w.leg.market !== "atd" && w.leg.prob < rules.floor);
+      const flagged = w.flags.includes("fights-script") || w.flags.includes("questionable") || (!scorerMarket(w.leg.market) && w.leg.prob < rules.floor) || w.leg.mark === "weak";
       if (!flagged) continue;
       for (const c of pool) {
         if (c.market !== w.leg.market || c.pos !== w.leg.pos || work.some((x) => x.leg.player === c.player && x.leg.market === c.market)) continue;
-        if (grade.sport === "NBA" && !nbaFits(work.filter((x) => x.index !== w.index).map((x) => x.leg), c, work.length)) continue;
+        if (!fits(grade.sport, work.filter((x) => x.index !== w.index).map((x) => x.leg), c, work.length)) continue;
         const p = joint(work.map((x) => (x.index === w.index ? c : x.leg))) as number;
         if (p > base + SUGGEST_CONFIG.minSwapGain && (!best || p > best.p)) best = { index: w.index, to: c, p };
       }

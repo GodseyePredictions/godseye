@@ -9,7 +9,7 @@
  * Method: a Gaussian copula. Within a game, draw correlated normal variables and count the share of
  * draws in which every leg clears its threshold. Legs are never multiplied as if unrelated.
  */
-import type { Corr, NbaCorr, RatedLeg } from "./legs.ts";
+import { NHL_ENGINE_MARKET, type Corr, type NbaCorr, type NhlCorr, type RatedLeg } from "./legs.ts";
 
 export const DEFAULT_SIMS = 60_000;
 /** Two rungs of one market for one player rise and fall together almost perfectly. */
@@ -72,10 +72,21 @@ function nbaCorrelation(a: RatedLeg, b: RatedLeg, corr: NbaCorr): number {
   return flip * (corr.pairs[a.gameId!]?.[`${x[0]}|${x[1]}`] ?? 0);
 }
 
+/**
+ * NHL: the pair's correlation as measured between the two legs in tonight's simulations of their game. Two rungs of
+ * one market for one player are nested. A pair the engine did not list moves together too little to matter.
+ */
+function nhlCorrelation(a: RatedLeg, b: RatedLeg, corr: NhlCorr): number {
+  if (a.playerId === b.playerId && a.market === b.market) return SAME_MARKET_SELF;
+  const k = (l: RatedLeg) => `${l.playerId}:${NHL_ENGINE_MARKET[l.market] ?? l.market}:${l.threshold}`;
+  const x = [k(a), k(b)].sort();
+  return corr.pairs[a.gameId!]?.[`${x[0]}|${x[1]}`] ?? 0;
+}
+
 /** How two legs move together, from the algorithm's own tables. Different games: not at all. */
 export function legCorrelation(a: RatedLeg, b: RatedLeg, corr: Corr): number {
   if (!a.gameId || a.gameId !== b.gameId) return 0;
-  if ("pairs" in corr) return nbaCorrelation(a, b, corr);
+  if ("pairs" in corr) return corr.kind === "nhl" ? nhlCorrelation(a, b, corr) : nbaCorrelation(a, b, corr);
   const rel = a.playerId === b.playerId ? "SELF" : a.team === b.team ? "TM" : "OPP";
   if (a.market === "atd" && b.market === "atd") {
     if (rel === "OPP") return corr.atd.OPP ?? 0.03;
