@@ -68,7 +68,8 @@ SETTINGS = {
     "scorers_only": {"NHL": ["2026-12-15"]},
     # Owner, 16 December 2026: "Gods Eye Ladder challenge options as well. ( GO DEEP )". On a date listed here the list of
     # plays next in line is this long instead of `next`. The two options a sport and every rule stay as they are.
-    "next_by_date": {"2026-12-16": 8},
+    # Owner, 18 December 2026: "go deep on the ladder options and publish".
+    "next_by_date": {"2026-12-16": 8, "2026-12-18": 8},
 }
 SCORER = re.compile(r" anytime goal scorer$")
 SCORER_NOTE = "Made on the owner's request from anytime goal scorers only: each option is the most likely listed scorer play in the range."
