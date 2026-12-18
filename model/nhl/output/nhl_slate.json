@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "made_at": "2026-12-18T00:16:17+00:00",
+ "made_at": "2026-12-18T01:16:24+00:00",
  "games": [
   {
    "game_id": 2026020551,
@@ -14625,6 +14625,18 @@
    },
    "game_lines": [
     {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "CAR",
+     "line": 0.0,
+     "price": -120.0,
+     "model_prob": 0.553,
+     "implied_prob": 0.5094,
+     "edge": 0.0436,
+     "tier": "play",
+     "fair_price": -124
+    },
+    {
      "book": "draftkings",
      "market": "spread",
      "side": "CAR",
@@ -14635,18 +14647,6 @@
      "edge": 0.0414,
      "tier": "play",
      "fair_price": 118
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "CAR",
-     "line": 0.0,
-     "price": -125.0,
-     "model_prob": 0.553,
-     "implied_prob": 0.5159,
-     "edge": 0.0371,
-     "tier": "lean",
-     "fair_price": -124
     },
     {
      "book": "draftkings",
@@ -14713,10 +14713,10 @@
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 340.0,
+     "price": 350.0,
      "model_prob": 0.2014,
-     "implied_prob": 0.211,
-     "edge": -0.0096,
+     "implied_prob": 0.2075,
+     "edge": -0.0061,
      "tier": null,
      "fair_price": 396
     },
@@ -14731,18 +14731,6 @@
      "edge": -0.026,
      "tier": null,
      "fair_price": -118
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "UTA",
-     "line": 0.0,
-     "price": 240.0,
-     "model_prob": 0.2455,
-     "implied_prob": 0.2731,
-     "edge": -0.0276,
-     "tier": null,
-     "fair_price": 307
     },
     {
      "book": "draftkings",
@@ -14791,6 +14779,18 @@
      "edge": -0.0354,
      "tier": null,
      "fair_price": 113
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "UTA",
+     "line": 0.0,
+     "price": 230.0,
+     "model_prob": 0.2455,
+     "implied_prob": 0.283,
+     "edge": -0.0375,
+     "tier": null,
+     "fair_price": 307
     },
     {
      "book": "draftkings",
@@ -14867,7 +14867,7 @@
        "prob": 0.9125,
        "prob_raw": 0.9143,
        "cal_shift": -0.0219,
-       "price": -750.0,
+       "price": -800.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -14883,7 +14883,7 @@
         "Script: CAR project for 32.4 shots on goal against UTA; when it trails after two periods it shoots +1% against its average",
         "Hit in 91.4% of 20,000 simulated games",
         "Calibrated from graded legs: 91.4% raw reads 91.2% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
        ],
        "game": "CAR @ UTA",
        "game_id": 2026020558
@@ -14923,35 +14923,35 @@
        "game_id": 2026020558
       },
       {
-       "label": "Logan Stankoven 1+ shots on goal",
+       "label": "Nikolaj Ehlers 1+ shots on goal",
        "kind": "prop",
        "market": "sog",
        "team": "CAR",
-       "player": "Logan Stankoven",
-       "player_id": 8482702,
+       "player": "Nikolaj Ehlers",
+       "player_id": 8477940,
        "rung": 1,
        "side": null,
        "line": null,
-       "prob": 0.8981,
-       "prob_raw": 0.9001,
+       "prob": 0.8989,
+       "prob_raw": 0.9008,
        "cal_shift": -0.0219,
-       "price": -1000.0,
+       "price": -900.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
-       "fair_price": -881,
+       "fair_price": -889,
        "rung_verified": true,
        "why": [
-        "Projected 2.33 shots on goal in 15.7 minutes: 13.8 even strength, 1.7 power play, PP2, 0.3 penalty kill (line 2)",
+        "Projected 2.36 shots on goal in 15.8 minutes: 12.7 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 3)",
         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
-        "His rates per 60 minutes: 8.3 at even strength, 15.7 on the power play, 3.9 shorthanded (32 games this season, shrunk toward his position's rate)",
+        "His rates per 60 minutes: 8.6 at even strength, 11.0 on the power play, 4.0 shorthanded (25 games this season, shrunk toward his position's rate)",
         "Adjustments: UTA shots allowed index x0.96; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
-        "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp2 on the projected lines: power-play time kept at his usual 100s until lines are confirmed",
-        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 1, 7, 5, 5, 4, 0, 7, 3)",
+        "Tonight's deployment: f3 tonight, usually f2 minutes: -7s EV, pp1 on the projected lines: power-play time kept at his usual 184s until lines are confirmed",
+        "Reached 1+ in 10 of his last 10 games (most recent first: 4, 6, 1, 4, 2, 3, 1, 5, 3, 4)",
         "Script: CAR project for 32.4 shots on goal against UTA; when it trails after two periods it shoots +1% against its average",
-        "Hit in 90.0% of 20,000 simulated games",
-        "Calibrated from graded legs: 90.0% raw reads 89.8% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+        "Hit in 90.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 90.1% raw reads 89.9% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
        ],
        "game": "CAR @ UTA",
        "game_id": 2026020558
@@ -14990,10 +14990,10 @@
        "game_id": 2026020558
       }
      ],
-     "chance": 0.5274,
-     "miss": 0.4726,
+     "chance": 0.5273,
+     "miss": 0.4727,
      "fair_price": -112,
-     "lift": 1.022,
+     "lift": 1.021,
      "pairs": [
       {
        "a": "Seth Jarvis 1+ shots on goal",
@@ -15002,8 +15002,8 @@
       },
       {
        "a": "Seth Jarvis 1+ shots on goal",
-       "b": "Logan Stankoven 1+ shots on goal",
-       "corr": 0.046
+       "b": "Nikolaj Ehlers 1+ shots on goal",
+       "corr": 0.017
       },
       {
        "a": "Seth Jarvis 1+ shots on goal",
@@ -15012,8 +15012,8 @@
       },
       {
        "a": "Jackson Blake 1+ shots on goal",
-       "b": "Logan Stankoven 1+ shots on goal",
-       "corr": 0.018
+       "b": "Nikolaj Ehlers 1+ shots on goal",
+       "corr": 0.024
       },
       {
        "a": "Jackson Blake 1+ shots on goal",
@@ -15021,23 +15021,23 @@
        "corr": 0.015
       },
       {
-       "a": "Logan Stankoven 1+ shots on goal",
+       "a": "Nikolaj Ehlers 1+ shots on goal",
        "b": "Sebastian Aho 1+ points",
-       "corr": 0.021
+       "corr": 0.025
       }
      ],
      "markets": [
       "pts",
       "sog"
      ],
-     "book_price": 100,
+     "book_price": 101,
      "priced": true,
      "rungs_verified": true,
      "note": "Points on every same-game slip (owner's rule of 14 December 2026): Sebastian Aho 1+ points (70%) is at the 60% points bar, not the 70% leg floor. A standing-rule slip.",
      "id": "2026-12-17-CAR-UTA-sgp4",
      "game": "CAR @ UTA",
      "game_id": 2026020558,
-     "made_at": "2026-12-18T00:16:17+00:00",
+     "made_at": "2026-12-18T01:16:24+00:00",
      "start_utc": "2026-12-18T02:00:00Z"
     },
     {
@@ -15133,45 +15133,11 @@
      "id": "2026-12-17-CAR-UTA-atg",
      "game": "CAR @ UTA",
      "game_id": 2026020558,
-     "made_at": "2026-12-18T00:16:17+00:00",
+     "made_at": "2026-12-18T01:16:24+00:00",
      "start_utc": "2026-12-18T02:00:00Z"
     }
    ],
    "pool": [
-    {
-     "label": "Sebastian Aho 1+ shots on goal",
-     "kind": "prop",
-     "market": "sog",
-     "team": "CAR",
-     "player": "Sebastian Aho",
-     "player_id": 8478427,
-     "rung": 1,
-     "side": null,
-     "line": null,
-     "prob": 0.9128,
-     "prob_raw": 0.9145,
-     "cal_shift": -0.0219,
-     "price": -1000.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_reason": null,
-     "fair_price": -1047,
-     "rung_verified": true,
-     "why": [
-      "Projected 2.50 shots on goal in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
-      "His rates per 60 minutes: 6.8 at even strength, 12.8 on the power play, 6.2 shorthanded (33 games this season, shrunk toward his position's rate)",
-      "Adjustments: UTA shots allowed index x0.96; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
-      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
-      "Reached 1+ in 10 of his last 10 games (most recent first: 4, 3, 2, 4, 1, 4, 2, 6, 2, 1)",
-      "Script: CAR project for 32.4 shots on goal against UTA; when it trails after two periods it shoots +1% against its average",
-      "Hit in 91.5% of 20,000 simulated games",
-      "Calibrated from graded legs: 91.5% raw reads 91.3% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
-     ],
-     "game": null,
-     "game_id": null
-    },
     {
      "label": "Seth Jarvis 1+ shots on goal",
      "kind": "prop",
@@ -15185,7 +15151,7 @@
      "prob": 0.9125,
      "prob_raw": 0.9143,
      "cal_shift": -0.0219,
-     "price": -750.0,
+     "price": -800.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -15201,7 +15167,7 @@
       "Script: CAR project for 32.4 shots on goal against UTA; when it trails after two periods it shoots +1% against its average",
       "Hit in 91.4% of 20,000 simulated games",
       "Calibrated from graded legs: 91.4% raw reads 91.2% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -15253,7 +15219,7 @@
      "prob": 0.8989,
      "prob_raw": 0.9008,
      "cal_shift": -0.0219,
-     "price": -800.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -15269,41 +15235,7 @@
       "Script: CAR project for 32.4 shots on goal against UTA; when it trails after two periods it shoots +1% against its average",
       "Hit in 90.1% of 20,000 simulated games",
       "Calibrated from graded legs: 90.1% raw reads 89.9% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
-     ],
-     "game": null,
-     "game_id": null
-    },
-    {
-     "label": "Logan Stankoven 1+ shots on goal",
-     "kind": "prop",
-     "market": "sog",
-     "team": "CAR",
-     "player": "Logan Stankoven",
-     "player_id": 8482702,
-     "rung": 1,
-     "side": null,
-     "line": null,
-     "prob": 0.8981,
-     "prob_raw": 0.9001,
-     "cal_shift": -0.0219,
-     "price": -1000.0,
-     "book": "draftkings",
-     "matchup": "neutral",
-     "rung_reason": null,
-     "fair_price": -881,
-     "rung_verified": true,
-     "why": [
-      "Projected 2.33 shots on goal in 15.7 minutes: 13.8 even strength, 1.7 power play, PP2, 0.3 penalty kill (line 2)",
-      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
-      "His rates per 60 minutes: 8.3 at even strength, 15.7 on the power play, 3.9 shorthanded (32 games this season, shrunk toward his position's rate)",
-      "Adjustments: UTA shots allowed index x0.96; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp2 on the projected lines: power-play time kept at his usual 100s until lines are confirmed",
-      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 1, 1, 7, 5, 5, 4, 0, 7, 3)",
-      "Script: CAR project for 32.4 shots on goal against UTA; when it trails after two periods it shoots +1% against its average",
-      "Hit in 90.0% of 20,000 simulated games",
-      "Calibrated from graded legs: 90.0% raw reads 89.8% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -15355,7 +15287,7 @@
      "prob": 0.8248,
      "prob_raw": 0.8279,
      "cal_shift": -0.0219,
-     "price": -525.0,
+     "price": -550.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -15371,7 +15303,7 @@
       "Script: CAR project for 32.4 shots on goal against UTA; when it trails after two periods it shoots +1% against its average",
       "Hit in 82.8% of 20,000 simulated games",
       "Calibrated from graded legs: 82.8% raw reads 82.5% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -15745,13 +15677,13 @@
      "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 464,
+   "removed_count": 466,
    "notes": [
     "UTA starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "CAR starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip",
-    "no 6-leg slip: the 11 floor rungs (8 sog, 3 goals) make no 6 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
-    "no 8-leg slip: the 11 floor rungs (8 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
+    "no 6-leg slip: the 9 floor rungs (6 sog, 3 goals) make no 6 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)",
+    "no 8-leg slip: the 9 floor rungs (6 sog, 3 goals) make no 8 that fits the slip rules (at most 6 shots legs, 3 on one team's shot script, one leg a player)"
    ],
    "projections": [
     {
@@ -16365,6 +16297,1544 @@
  ],
  "multi": [
   {
+   "kind": "sc1-8478427",
+   "title": "Anytime scorer single",
+   "legs": [
+    {
+     "label": "Sebastian Aho anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Sebastian Aho",
+     "player_id": 8478427,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3611,
+     "prob_raw": 0.3222,
+     "cal_shift": 0.1728,
+     "price": 170.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 177,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.39 goals in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 0, 1, 1, 0, 0)",
+      "Hit in 32.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.2% raw reads 36.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.3611,
+   "miss": 0.6389,
+   "fair_price": 177,
+   "book_price": 170,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "size": 1,
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-sc1-8478427",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z"
+  },
+  {
+   "kind": "sc1-8482809",
+   "title": "Anytime scorer single",
+   "legs": [
+    {
+     "label": "Jackson Blake anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Jackson Blake",
+     "player_id": 8482809,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.352,
+     "prob_raw": 0.3137,
+     "cal_shift": 0.1728,
+     "price": 200.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 184,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.37 goals in 17.1 minutes: 13.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.16 expected goals and 1.31 assists per 60 at even strength, 1.99 and 3.62 on the power play; on the ice for 3.7 team expected goals per 60",
+      "Finishing 0.96 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 2, 1, 0, 1, 1, 0, 1, 0, 1, 1)",
+      "Hit in 31.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 31.4% raw reads 35.2% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +200 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.35205,
+   "miss": 0.64795,
+   "fair_price": 184,
+   "book_price": 200,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "size": 1,
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-sc1-8482809",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z"
+  },
+  {
+   "kind": "sc1-8480830",
+   "title": "Anytime scorer single",
+   "legs": [
+    {
+     "label": "Andrei Svechnikov anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Andrei Svechnikov",
+     "player_id": 8480830,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.351,
+     "prob_raw": 0.3127,
+     "cal_shift": 0.1728,
+     "price": 165.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 185,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.38 goals in 16.4 minutes: 12.8 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.96 expected goals and 1.13 assists per 60 at even strength, 2.35 and 2.74 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 0, 0, 0, 2, 0)",
+      "Hit in 31.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 31.3% raw reads 35.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.351,
+   "miss": 0.649,
+   "fair_price": 185,
+   "book_price": 165,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "size": 1,
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-sc1-8480830",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z"
+  },
+  {
+   "kind": "sc1-8482093",
+   "title": "Anytime scorer single",
+   "legs": [
+    {
+     "label": "Seth Jarvis anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Seth Jarvis",
+     "player_id": 8482093,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.32,
+     "prob_raw": 0.2836,
+     "cal_shift": 0.1728,
+     "price": 265.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 212,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 17.1 minutes: 12.7 even strength, 2.6 power play, PP2, 1.8 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.06 expected goals and 1.51 assists per 60 at even strength, 1.94 and 3.49 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -7s EV, pp2: 38% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 1, 0, 0, 1, 0, 0, 0, 0)",
+      "Hit in 28.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 28.4% raw reads 32.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +265 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.32,
+   "miss": 0.68,
+   "fair_price": 212,
+   "book_price": 265,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "size": 1,
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-sc1-8482093",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z"
+  },
+  {
+   "kind": "sc1-8482702",
+   "title": "Anytime scorer single",
+   "legs": [
+    {
+     "label": "Logan Stankoven anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Logan Stankoven",
+     "player_id": 8482702,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.317,
+     "prob_raw": 0.2808,
+     "cal_shift": 0.1728,
+     "price": 235.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 215,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 15.7 minutes: 13.8 even strength, 1.7 power play, PP2, 0.3 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.10 expected goals and 1.49 assists per 60 at even strength, 2.66 and 2.40 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp2 on the projected lines: power-play time kept at his usual 100s until lines are confirmed",
+      "Reached 1+ in 2 of his last 10 games (most recent first: 1, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 28.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 28.1% raw reads 31.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.317,
+   "miss": 0.683,
+   "fair_price": 215,
+   "book_price": 235,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
+   "size": 1,
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-sc1-8482702",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z"
+  },
+  {
+   "kind": "sc2-8478427-8482809",
+   "title": "Anytime scorer double",
+   "legs": [
+    {
+     "label": "Sebastian Aho anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Sebastian Aho",
+     "player_id": 8478427,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3611,
+     "prob_raw": 0.3222,
+     "cal_shift": 0.1728,
+     "price": 170.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 177,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.39 goals in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 0, 1, 1, 0, 0)",
+      "Hit in 32.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.2% raw reads 36.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Jackson Blake anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Jackson Blake",
+     "player_id": 8482809,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.352,
+     "prob_raw": 0.3137,
+     "cal_shift": 0.1728,
+     "price": 200.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 184,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.37 goals in 17.1 minutes: 13.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.16 expected goals and 1.31 assists per 60 at even strength, 1.99 and 3.62 on the power play; on the ice for 3.7 team expected goals per 60",
+      "Finishing 0.96 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 2, 1, 0, 1, 1, 0, 1, 0, 1, 1)",
+      "Hit in 31.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 31.4% raw reads 35.2% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +200 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.12775,
+   "miss": 0.87225,
+   "fair_price": 683,
+   "book_price": 710,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 2,
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-sc2-8478427-8482809",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z"
+  },
+  {
+   "kind": "sc2-8480830-8482093",
+   "title": "Anytime scorer double",
+   "legs": [
+    {
+     "label": "Andrei Svechnikov anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Andrei Svechnikov",
+     "player_id": 8480830,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.351,
+     "prob_raw": 0.3127,
+     "cal_shift": 0.1728,
+     "price": 165.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 185,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.38 goals in 16.4 minutes: 12.8 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.96 expected goals and 1.13 assists per 60 at even strength, 2.35 and 2.74 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 0, 0, 0, 2, 0)",
+      "Hit in 31.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 31.3% raw reads 35.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Seth Jarvis anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Seth Jarvis",
+     "player_id": 8482093,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.32,
+     "prob_raw": 0.2836,
+     "cal_shift": 0.1728,
+     "price": 265.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 212,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 17.1 minutes: 12.7 even strength, 2.6 power play, PP2, 1.8 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.06 expected goals and 1.51 assists per 60 at even strength, 1.94 and 3.49 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -7s EV, pp2: 38% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 1, 0, 0, 1, 0, 0, 0, 0)",
+      "Hit in 28.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 28.4% raw reads 32.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +265 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.11405,
+   "miss": 0.88595,
+   "fair_price": 777,
+   "book_price": 867,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 2,
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-sc2-8480830-8482093",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z"
+  },
+  {
+   "kind": "sc3-8478427-8480830-8482809",
+   "title": "Anytime scorer triple \u00b7 longshot",
+   "legs": [
+    {
+     "label": "Sebastian Aho anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Sebastian Aho",
+     "player_id": 8478427,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3611,
+     "prob_raw": 0.3222,
+     "cal_shift": 0.1728,
+     "price": 170.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 177,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.39 goals in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 0, 1, 1, 0, 0)",
+      "Hit in 32.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.2% raw reads 36.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Jackson Blake anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Jackson Blake",
+     "player_id": 8482809,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.352,
+     "prob_raw": 0.3137,
+     "cal_shift": 0.1728,
+     "price": 200.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 184,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.37 goals in 17.1 minutes: 13.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.16 expected goals and 1.31 assists per 60 at even strength, 1.99 and 3.62 on the power play; on the ice for 3.7 team expected goals per 60",
+      "Finishing 0.96 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 2, 1, 0, 1, 1, 0, 1, 0, 1, 1)",
+      "Hit in 31.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 31.4% raw reads 35.2% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +200 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Andrei Svechnikov anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Andrei Svechnikov",
+     "player_id": 8480830,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.351,
+     "prob_raw": 0.3127,
+     "cal_shift": 0.1728,
+     "price": 165.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 185,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.38 goals in 16.4 minutes: 12.8 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.96 expected goals and 1.13 assists per 60 at even strength, 2.35 and 2.74 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 0, 0, 0, 2, 0)",
+      "Hit in 31.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 31.3% raw reads 35.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.04325,
+   "miss": 0.95675,
+   "fair_price": 2212,
+   "book_price": 2047,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 3 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later triple shares at most 1 player with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 3,
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "longshot": true,
+   "id": "2026-12-17-sc3-8478427-8480830-8482809",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z"
+  },
+  {
+   "kind": "sc3-8480830-8482093-8482702",
+   "title": "Anytime scorer triple \u00b7 longshot",
+   "legs": [
+    {
+     "label": "Andrei Svechnikov anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Andrei Svechnikov",
+     "player_id": 8480830,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.351,
+     "prob_raw": 0.3127,
+     "cal_shift": 0.1728,
+     "price": 165.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 185,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.38 goals in 16.4 minutes: 12.8 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.96 expected goals and 1.13 assists per 60 at even strength, 2.35 and 2.74 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 0, 0, 0, 2, 0)",
+      "Hit in 31.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 31.3% raw reads 35.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Seth Jarvis anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Seth Jarvis",
+     "player_id": 8482093,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.32,
+     "prob_raw": 0.2836,
+     "cal_shift": 0.1728,
+     "price": 265.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 212,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 17.1 minutes: 12.7 even strength, 2.6 power play, PP2, 1.8 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.06 expected goals and 1.51 assists per 60 at even strength, 1.94 and 3.49 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -7s EV, pp2: 38% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 1, 0, 1, 0, 0, 1, 0, 0, 0, 0)",
+      "Hit in 28.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 28.4% raw reads 32.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +265 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Logan Stankoven anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Logan Stankoven",
+     "player_id": 8482702,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.317,
+     "prob_raw": 0.2808,
+     "cal_shift": 0.1728,
+     "price": 235.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 215,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.33 goals in 15.7 minutes: 13.8 even strength, 1.7 power play, PP2, 0.3 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.10 expected goals and 1.49 assists per 60 at even strength, 2.66 and 2.40 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 0.98 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp2 on the projected lines: power-play time kept at his usual 100s until lines are confirmed",
+      "Reached 1+ in 2 of his last 10 games (most recent first: 1, 1, 0, 0, 0, 0, 0, 0, 0, 0)",
+      "Hit in 28.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 28.1% raw reads 31.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +235 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.036,
+   "miss": 0.964,
+   "fair_price": 2678,
+   "book_price": 3140,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the most likely sets of 3 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later triple shares at most 1 player with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
+   "size": 3,
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "longshot": true,
+   "id": "2026-12-17-sc3-8480830-8482093-8482702",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z"
+  },
+  {
+   "kind": "ptsx1",
+   "title": "Points & assists single \u00b7 games still to start",
+   "legs": [
+    {
+     "label": "Sebastian Aho 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "CAR",
+     "player": "Sebastian Aho",
+     "player_id": 8478427,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6969,
+     "prob_raw": 0.65,
+     "cal_shift": 0.2138,
+     "price": -225.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -230,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.05 points in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 2, 3, 2, 0, 1, 1, 1, 1)",
+      "Hit in 65.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.0% raw reads 69.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -225 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.69695,
+   "miss": 0.30305,
+   "fair_price": -230,
+   "book_price": -225,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "pts"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the 1 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-ptsx1-w3",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z",
+   "window": 3,
+   "refill_of": "2026-12-17-ptsx1"
+  },
+  {
+   "kind": "anyx2",
+   "title": "Anytime props 2-leg \u00b7 games still to start",
+   "legs": [
+    {
+     "label": "Sebastian Aho anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Sebastian Aho",
+     "player_id": 8478427,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3611,
+     "prob_raw": 0.3222,
+     "cal_shift": 0.1728,
+     "price": 170.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 177,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.39 goals in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 0, 1, 1, 0, 0)",
+      "Hit in 32.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.2% raw reads 36.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Seth Jarvis 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "CAR",
+     "player": "Seth Jarvis",
+     "player_id": 8482093,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.9125,
+     "prob_raw": 0.9143,
+     "cal_shift": -0.0219,
+     "price": -800.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -1043,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.52 shots on goal in 17.1 minutes: 12.7 even strength, 2.6 power play, PP2, 1.8 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
+      "His rates per 60 minutes: 8.5 at even strength, 12.2 on the power play, 6.9 shorthanded (22 games this season, shrunk toward his position's rate)",
+      "Adjustments: UTA shots allowed index x0.96; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -7s EV, pp2: 38% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 2, 3, 3, 5, 3, 2, 4, 5, 4, 3)",
+      "Script: CAR project for 32.4 shots on goal against UTA; when it trails after two periods it shoots +1% against its average",
+      "Hit in 91.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 91.4% raw reads 91.2% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.3302,
+   "miss": 0.6698,
+   "fair_price": 203,
+   "book_price": 204,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals",
+    "sog"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 2 different players, same-game legs counted together from the simulations",
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-anyx2-w3",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z",
+   "window": 3,
+   "refill_of": "2026-12-17-anyx2"
+  },
+  {
+   "kind": "anyx3",
+   "title": "Anytime props 3-leg \u00b7 games still to start",
+   "legs": [
+    {
+     "label": "Sebastian Aho anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Sebastian Aho",
+     "player_id": 8478427,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.3611,
+     "prob_raw": 0.3222,
+     "cal_shift": 0.1728,
+     "price": 170.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 177,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.39 goals in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 0, 1, 1, 0, 0)",
+      "Hit in 32.2% of 20,000 simulated games",
+      "Calibrated from graded legs: 32.2% raw reads 36.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Seth Jarvis 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "CAR",
+     "player": "Seth Jarvis",
+     "player_id": 8482093,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.9125,
+     "prob_raw": 0.9143,
+     "cal_shift": -0.0219,
+     "price": -800.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -1043,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.52 shots on goal in 17.1 minutes: 12.7 even strength, 2.6 power play, PP2, 1.8 penalty kill (line 3)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
+      "His rates per 60 minutes: 8.5 at even strength, 12.2 on the power play, 6.9 shorthanded (22 games this season, shrunk toward his position's rate)",
+      "Adjustments: UTA shots allowed index x0.96; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -7s EV, pp2: 38% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 2, 3, 3, 5, 3, 2, 4, 5, 4, 3)",
+      "Script: CAR project for 32.4 shots on goal against UTA; when it trails after two periods it shoots +1% against its average",
+      "Hit in 91.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 91.4% raw reads 91.2% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -800 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Jackson Blake 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "CAR",
+     "player": "Jackson Blake",
+     "player_id": 8482809,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.9039,
+     "prob_raw": 0.9058,
+     "cal_shift": -0.0219,
+     "price": -900.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -941,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.34 shots on goal in 17.1 minutes: 13.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.98 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.4 at even strength, 10.7 on the power play, 3.4 shorthanded (33 games this season, shrunk toward his position's rate)",
+      "Adjustments: UTA shots allowed index x0.96; UTA rink SOG bias x1.02; scaled toward the team's simulated shots x1.01",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 2, 3, 1, 1, 5, 3, 1, 1, 3, 6)",
+      "Script: CAR project for 32.4 shots on goal against UTA; when it trails after two periods it shoots +1% against its average",
+      "Hit in 90.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 90.6% raw reads 90.4% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.3,
+   "miss": 0.7,
+   "fair_price": 233,
+   "book_price": 238,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals",
+    "sog"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "at least one anytime goal scorer, then the anytime scorer, 1+ point, 1+ assist or shots-on-goal floor legs the model rates highest: the highest-chance 3 different players, same-game legs counted together from the simulations",
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-anyx3-w3",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z",
+   "window": 3,
+   "refill_of": "2026-12-17-anyx3"
+  },
+  {
+   "kind": "pax2",
+   "title": "Points & assists 2-leg \u00b7 games still to start",
+   "legs": [
+    {
+     "label": "Sebastian Aho 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "CAR",
+     "player": "Sebastian Aho",
+     "player_id": 8478427,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6969,
+     "prob_raw": 0.65,
+     "cal_shift": 0.2138,
+     "price": -225.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -230,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.05 points in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 2, 3, 2, 0, 1, 1, 1, 1)",
+      "Hit in 65.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.0% raw reads 69.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -225 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Jackson Blake 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "CAR",
+     "player": "Jackson Blake",
+     "player_id": 8482809,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6575,
+     "prob_raw": 0.6079,
+     "cal_shift": 0.2138,
+     "price": -175.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -192,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.93 points in 17.1 minutes: 13.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.16 expected goals and 1.31 assists per 60 at even strength, 1.99 and 3.62 on the power play; on the ice for 3.7 team expected goals per 60",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 4, 1, 1, 1, 2, 1, 1, 1, 1, 1)",
+      "Hit in 60.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 60.8% raw reads 65.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -175 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.48175,
+   "miss": 0.51825,
+   "fair_price": 108,
+   "book_price": 127,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "pts"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 2 different players, same-game legs counted together from the simulations",
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-pax2-w3",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z",
+   "window": 3,
+   "refill_of": "2026-12-17-pax2"
+  },
+  {
+   "kind": "pax3",
+   "title": "Points & assists 3-leg \u00b7 games still to start",
+   "legs": [
+    {
+     "label": "Sebastian Aho 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "CAR",
+     "player": "Sebastian Aho",
+     "player_id": 8478427,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6969,
+     "prob_raw": 0.65,
+     "cal_shift": 0.2138,
+     "price": -225.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -230,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.05 points in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 2, 3, 2, 0, 1, 1, 1, 1)",
+      "Hit in 65.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.0% raw reads 69.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -225 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Jackson Blake 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "CAR",
+     "player": "Jackson Blake",
+     "player_id": 8482809,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6575,
+     "prob_raw": 0.6079,
+     "cal_shift": 0.2138,
+     "price": -175.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -192,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.93 points in 17.1 minutes: 13.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.16 expected goals and 1.31 assists per 60 at even strength, 1.99 and 3.62 on the power play; on the ice for 3.7 team expected goals per 60",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 4, 1, 1, 1, 2, 1, 1, 1, 1, 1)",
+      "Hit in 60.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 60.8% raw reads 65.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -175 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Nikolaj Ehlers 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "CAR",
+     "player": "Nikolaj Ehlers",
+     "player_id": 8477940,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6296,
+     "prob_raw": 0.5785,
+     "cal_shift": 0.2138,
+     "price": -150.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -170,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.86 points in 15.8 minutes: 12.7 even strength, 3.1 power play, PP1, 0.0 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.83 expected goals and 1.25 assists per 60 at even strength, 1.55 and 5.60 on the power play; on the ice for 3.3 team expected goals per 60",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -7s EV, pp1 on the projected lines: power-play time kept at his usual 184s until lines are confirmed",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 1, 3, 2, 1, 0, 0, 2)",
+      "Hit in 57.9% of 20,000 simulated games",
+      "Calibrated from graded legs: 57.9% raw reads 63.0% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -150 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.33435,
+   "miss": 0.66565,
+   "fair_price": 199,
+   "book_price": 278,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "pts"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 3 different players, same-game legs counted together from the simulations",
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-pax3-w2",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z",
+   "window": 2,
+   "refill_of": "2026-12-17-pax3"
+  },
+  {
+   "kind": "pgax2",
+   "title": "Points, goals & assists 2-leg \u00b7 games still to start",
+   "legs": [
+    {
+     "label": "Andrei Svechnikov anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Andrei Svechnikov",
+     "player_id": 8480830,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.351,
+     "prob_raw": 0.3127,
+     "cal_shift": 0.1728,
+     "price": 165.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 185,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.38 goals in 16.4 minutes: 12.8 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.96 expected goals and 1.13 assists per 60 at even strength, 2.35 and 2.74 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 0, 0, 0, 2, 0)",
+      "Hit in 31.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 31.3% raw reads 35.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Sebastian Aho 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "CAR",
+     "player": "Sebastian Aho",
+     "player_id": 8478427,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6969,
+     "prob_raw": 0.65,
+     "cal_shift": 0.2138,
+     "price": -225.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -230,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.05 points in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 2, 3, 2, 0, 1, 1, 1, 1)",
+      "Hit in 65.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.0% raw reads 69.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -225 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.27085,
+   "miss": 0.72915,
+   "fair_price": 269,
+   "book_price": 283,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals",
+    "pts"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the highest-chance 2 different players from anytime goal scorer, 1+ point and 1+ assist legs, at least 2 of the three kinds on the slip; same-game legs counted together from the simulations",
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-pgax2-w3",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z",
+   "window": 3,
+   "refill_of": "2026-12-17-pgax2"
+  },
+  {
+   "kind": "pgax3",
+   "title": "Points, goals & assists 3-leg \u00b7 games still to start",
+   "legs": [
+    {
+     "label": "Andrei Svechnikov anytime goal scorer",
+     "kind": "prop",
+     "market": "goals",
+     "team": "CAR",
+     "player": "Andrei Svechnikov",
+     "player_id": 8480830,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.351,
+     "prob_raw": 0.3127,
+     "cal_shift": 0.1728,
+     "price": 165.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": 185,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.38 goals in 16.4 minutes: 12.8 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.96 expected goals and 1.13 assists per 60 at even strength, 2.35 and 2.74 on the power play; on the ice for 3.6 team expected goals per 60",
+      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
+      "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 0, 0, 0, 2, 0)",
+      "Hit in 31.3% of 20,000 simulated games",
+      "Calibrated from graded legs: 31.3% raw reads 35.1% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Sebastian Aho 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "CAR",
+     "player": "Sebastian Aho",
+     "player_id": 8478427,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6969,
+     "prob_raw": 0.65,
+     "cal_shift": 0.2138,
+     "price": -225.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -230,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.05 points in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
+      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 1, 1, 2, 3, 2, 0, 1, 1, 1, 1)",
+      "Hit in 65.0% of 20,000 simulated games",
+      "Calibrated from graded legs: 65.0% raw reads 69.7% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -225 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    },
+    {
+     "label": "Jackson Blake 1+ points",
+     "kind": "prop",
+     "market": "pts",
+     "team": "CAR",
+     "player": "Jackson Blake",
+     "player_id": 8482809,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.6575,
+     "prob_raw": 0.6079,
+     "cal_shift": 0.2138,
+     "price": -175.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -192,
+     "rung_verified": true,
+     "why": [
+      "Projected 0.93 points in 17.1 minutes: 13.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
+      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
+      "His share: 1.16 expected goals and 1.31 assists per 60 at even strength, 1.99 and 3.62 on the power play; on the ice for 3.7 team expected goals per 60",
+      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp1: 62% of 330s team PP, plus part of his surplus",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 4, 1, 1, 1, 2, 1, 1, 1, 1, 1)",
+      "Hit in 60.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 60.8% raw reads 65.8% (this market's graded legs hit over the model's call)",
+      "Listed at draftkings at -175 for this rung; the price is not an input to the pick"
+     ],
+     "game": "CAR @ UTA",
+     "game_id": 2026020558
+    }
+   ],
+   "chance": 0.19465,
+   "miss": 0.80535,
+   "fair_price": 414,
+   "book_price": 502,
+   "games": [
+    "CAR @ UTA"
+   ],
+   "game_ids": [
+    2026020558
+   ],
+   "markets": [
+    "goals",
+    "pts"
+   ],
+   "priced": true,
+   "rungs_verified": true,
+   "lift": 1.0,
+   "how_chosen": "the highest-chance 3 different players from anytime goal scorer, 1+ point and 1+ assist legs, at least 2 of the three kinds on the slip; same-game legs counted together from the simulations",
+   "includes_early": [
+    "CAR @ UTA"
+   ],
+   "id": "2026-12-17-pgax3-w3",
+   "made_at": "2026-12-18T01:16:24+00:00",
+   "start_utc": "2026-12-18T02:00:00Z",
+   "window": 3,
+   "refill_of": "2026-12-17-pgax3"
+  },
+  {
    "kind": "sc1-8481559",
    "title": "Anytime scorer single",
    "legs": [
@@ -16735,70 +18205,6 @@
    "start_utc": "2026-12-18T01:00:00Z"
   },
   {
-   "kind": "sc1-8478427",
-   "title": "Anytime scorer single",
-   "legs": [
-    {
-     "label": "Sebastian Aho anytime goal scorer",
-     "kind": "prop",
-     "market": "goals",
-     "team": "CAR",
-     "player": "Sebastian Aho",
-     "player_id": 8478427,
-     "rung": 1,
-     "side": null,
-     "line": null,
-     "prob": 0.3611,
-     "prob_raw": 0.3222,
-     "cal_shift": 0.1728,
-     "price": 170.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_reason": null,
-     "fair_price": 177,
-     "rung_verified": true,
-     "why": [
-      "Projected 0.39 goals in 19.1 minutes: 13.8 even strength, 3.7 power play, PP1, 1.7 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
-      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
-      "His share: 0.89 expected goals and 1.63 assists per 60 at even strength, 2.45 and 3.98 on the power play; on the ice for 3.5 team expected goals per 60",
-      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: pp1: 62% of 330s team PP, plus part of his surplus",
-      "Reached 1+ in 5 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 0, 1, 1, 0, 0)",
-      "Hit in 32.2% of 20,000 simulated games",
-      "Calibrated from graded legs: 32.2% raw reads 36.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
-     ],
-     "game": "CAR @ UTA",
-     "game_id": 2026020558
-    }
-   ],
-   "chance": 0.3611,
-   "miss": 0.6389,
-   "fair_price": 177,
-   "book_price": 170,
-   "games": [
-    "CAR @ UTA"
-   ],
-   "game_ids": [
-    2026020558
-   ],
-   "markets": [
-    "goals"
-   ],
-   "priced": true,
-   "rungs_verified": true,
-   "lift": 1.0,
-   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
-   "size": 1,
-   "includes_early": [
-    "CAR @ UTA"
-   ],
-   "id": "2026-12-17-sc1-8478427",
-   "made_at": "2026-12-18T00:16:17+00:00",
-   "start_utc": "2026-12-18T02:00:00Z"
-  },
-  {
    "kind": "sc1-8482740",
    "title": "Anytime scorer single",
    "legs": [
@@ -16861,134 +18267,6 @@
    "id": "2026-12-17-sc1-8482740",
    "made_at": "2026-12-18T00:16:17+00:00",
    "start_utc": "2026-12-18T01:00:00Z"
-  },
-  {
-   "kind": "sc1-8482809",
-   "title": "Anytime scorer single",
-   "legs": [
-    {
-     "label": "Jackson Blake anytime goal scorer",
-     "kind": "prop",
-     "market": "goals",
-     "team": "CAR",
-     "player": "Jackson Blake",
-     "player_id": 8482809,
-     "rung": 1,
-     "side": null,
-     "line": null,
-     "prob": 0.352,
-     "prob_raw": 0.3137,
-     "cal_shift": 0.1728,
-     "price": 200.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_reason": null,
-     "fair_price": 184,
-     "rung_verified": true,
-     "why": [
-      "Projected 0.37 goals in 17.1 minutes: 13.4 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 2)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
-      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
-      "His share: 1.16 expected goals and 1.31 assists per 60 at even strength, 1.99 and 3.62 on the power play; on the ice for 3.7 team expected goals per 60",
-      "Finishing 0.96 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: f2 tonight, usually f1 minutes: -32s EV, pp1: 62% of 330s team PP, plus part of his surplus",
-      "Reached 1+ in 7 of his last 10 games (most recent first: 2, 1, 0, 1, 1, 0, 1, 0, 1, 1)",
-      "Hit in 31.4% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.4% raw reads 35.2% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +200 for this rung; the price is not an input to the pick"
-     ],
-     "game": "CAR @ UTA",
-     "game_id": 2026020558
-    }
-   ],
-   "chance": 0.35205,
-   "miss": 0.64795,
-   "fair_price": 184,
-   "book_price": 200,
-   "games": [
-    "CAR @ UTA"
-   ],
-   "game_ids": [
-    2026020558
-   ],
-   "markets": [
-    "goals"
-   ],
-   "priced": true,
-   "rungs_verified": true,
-   "lift": 1.0,
-   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
-   "size": 1,
-   "includes_early": [
-    "CAR @ UTA"
-   ],
-   "id": "2026-12-17-sc1-8482809",
-   "made_at": "2026-12-18T00:16:17+00:00",
-   "start_utc": "2026-12-18T02:00:00Z"
-  },
-  {
-   "kind": "sc1-8480830",
-   "title": "Anytime scorer single",
-   "legs": [
-    {
-     "label": "Andrei Svechnikov anytime goal scorer",
-     "kind": "prop",
-     "market": "goals",
-     "team": "CAR",
-     "player": "Andrei Svechnikov",
-     "player_id": 8480830,
-     "rung": 1,
-     "side": null,
-     "line": null,
-     "prob": 0.351,
-     "prob_raw": 0.3127,
-     "cal_shift": 0.1728,
-     "price": 170.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_reason": null,
-     "fair_price": 185,
-     "rung_verified": true,
-     "why": [
-      "Projected 0.38 goals in 16.4 minutes: 12.8 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.17 from his own baseline)",
-      "CAR expected goals 3.66 before empty net and overtime (1.01 of it on the power play), against Karel Vejmelka (GSAx -0.02 per 60)",
-      "His share: 0.96 expected goals and 1.13 assists per 60 at even strength, 2.35 and 2.74 on the power play; on the ice for 3.6 team expected goals per 60",
-      "Finishing 1.04 goals per expected goal (shrunk hard toward 1.00)",
-      "Tonight's deployment: f1 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp1: 62% of 330s team PP, plus part of his surplus",
-      "Reached 1+ in 3 of his last 10 games (most recent first: 0, 0, 1, 1, 0, 0, 0, 0, 2, 0)",
-      "Hit in 31.3% of 20,000 simulated games",
-      "Calibrated from graded legs: 31.3% raw reads 35.1% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
-     ],
-     "game": "CAR @ UTA",
-     "game_id": 2026020558
-    }
-   ],
-   "chance": 0.351,
-   "miss": 0.649,
-   "fair_price": 185,
-   "book_price": 170,
-   "games": [
-    "CAR @ UTA"
-   ],
-   "game_ids": [
-    2026020558
-   ],
-   "markets": [
-    "goals"
-   ],
-   "priced": true,
-   "rungs_verified": true,
-   "lift": 1.0,
-   "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
-   "size": 1,
-   "includes_early": [
-    "CAR @ UTA"
-   ],
-   "id": "2026-12-17-sc1-8480830",
-   "made_at": "2026-12-18T00:16:17+00:00",
-   "start_utc": "2026-12-18T02:00:00Z"
   },
   {
    "kind": "sc2-8477015-8481559",
@@ -26874,68 +28152,27 @@
   }
  ],
  "multi_notes": [
-  "Some anytime scorer triple tonight is under the 5% a slip needs (the most likely of those is 4.6%): each is shown labelled as a longshot.",
+  "Every anytime scorer triple tonight is under the 5% a slip needs (the most likely of those is 4.3%): each is shown labelled as a longshot.",
+  "No points, goals & assists 4-leg: fewer than 4 different players clear the bars tonight with at least 2 of the three kinds (a scorer needs 30%, a point or assist leg 60%).",
+  "No points, goals & assists 5-leg: fewer than 5 different players clear the bars tonight with at least 2 of the three kinds (a scorer needs 30%, a point or assist leg 60%).",
   "Every anytime scorer quadruple tonight is under the 5% a slip needs (the most likely of those is 2.2%): each is shown labelled as a longshot."
  ],
  "moneyline_parlay_notes": [
-  "No 4-game moneyline parlay: only 3 games list a moneyline the algorithm can use.",
-  "No 5-game moneyline parlay: only 3 games list a moneyline the algorithm can use.",
-  "No 6-game moneyline parlay: only 3 games list a moneyline the algorithm can use."
+  "No 3-game moneyline parlay: only 1 games list a moneyline the algorithm can use.",
+  "No 4-game moneyline parlay: only 1 games list a moneyline the algorithm can use.",
+  "No 5-game moneyline parlay: only 1 games list a moneyline the algorithm can use.",
+  "No 6-game moneyline parlay: only 1 games list a moneyline the algorithm can use."
  ],
  "game_line_notes": [
-  "No 4-leg game-lines pick: only 3 games list a game line.",
-  "No 5-leg game-lines pick: only 3 games list a game line."
+  "No 3-leg game-lines pick: only 1 games list a game line.",
+  "No 4-leg game-lines pick: only 1 games list a game line.",
+  "No 5-leg game-lines pick: only 1 games list a game line."
  ],
- "points_parlay_notes": [],
+ "points_parlay_notes": [
+  "No points-only 6-leg: 3 different players in 1 game clear the bar (a 1+ point leg needs 60%, no weak matchup, a listed price; at most 3 a game, from 2 games or more). No bar was relaxed.",
+  "No points-only 8-leg: 3 different players in 1 game clear the bar (a 1+ point leg needs 60%, no weak matchup, a listed price; at most 3 a game, from 2 games or more). No bar was relaxed."
+ ],
  "scorer_board": [
-  {
-   "player": "Leon Draisaitl",
-   "team": "EDM",
-   "game": "DAL @ EDM",
-   "game_id": 2026020557,
-   "prob": 0.4163,
-   "prob_raw": 0.375,
-   "price": 105.0,
-   "book": "draftkings",
-   "matchup": "neutral",
-   "early": true
-  },
-  {
-   "player": "Connor McDavid",
-   "team": "EDM",
-   "game": "DAL @ EDM",
-   "game_id": 2026020557,
-   "prob": 0.3916,
-   "prob_raw": 0.3513,
-   "price": 125.0,
-   "book": "draftkings",
-   "matchup": "neutral",
-   "early": true
-  },
-  {
-   "player": "Jack Hughes",
-   "team": "NJD",
-   "game": "TOR @ NJD",
-   "game_id": 2026020553,
-   "prob": 0.3777,
-   "prob_raw": 0.3381,
-   "price": 120.0,
-   "book": "draftkings",
-   "matchup": "strong",
-   "early": false
-  },
-  {
-   "player": "Connor Brown",
-   "team": "NJD",
-   "game": "TOR @ NJD",
-   "game_id": 2026020553,
-   "prob": 0.362,
-   "prob_raw": 0.3231,
-   "price": 255.0,
-   "book": "draftkings",
-   "matchup": "strong",
-   "early": false
-  },
   {
    "player": "Sebastian Aho",
    "team": "CAR",
@@ -26946,18 +28183,6 @@
    "price": 170.0,
    "book": "draftkings",
    "matchup": "strong",
-   "early": true
-  },
-  {
-   "player": "Wyatt Johnston",
-   "team": "DAL",
-   "game": "DAL @ EDM",
-   "game_id": 2026020557,
-   "prob": 0.3557,
-   "prob_raw": 0.3171,
-   "price": 160.0,
-   "book": "draftkings",
-   "matchup": "neutral",
    "early": true
   },
   {
@@ -26979,45 +28204,9 @@
    "game_id": 2026020558,
    "prob": 0.351,
    "prob_raw": 0.3127,
-   "price": 170.0,
+   "price": 165.0,
    "book": "draftkings",
    "matchup": "strong",
-   "early": true
-  },
-  {
-   "player": "Timo Meier",
-   "team": "NJD",
-   "game": "TOR @ NJD",
-   "game_id": 2026020553,
-   "prob": 0.3469,
-   "prob_raw": 0.3089,
-   "price": 195.0,
-   "book": "draftkings",
-   "matchup": "strong",
-   "early": false
-  },
-  {
-   "player": "Nico Hischier",
-   "team": "NJD",
-   "game": "TOR @ NJD",
-   "game_id": 2026020553,
-   "prob": 0.3388,
-   "prob_raw": 0.3013,
-   "price": 175.0,
-   "book": "draftkings",
-   "matchup": "strong",
-   "early": false
-  },
-  {
-   "player": "Jason Robertson",
-   "team": "DAL",
-   "game": "DAL @ EDM",
-   "game_id": 2026020557,
-   "prob": 0.3379,
-   "prob_raw": 0.3004,
-   "price": 145.0,
-   "book": "draftkings",
-   "matchup": "neutral",
    "early": true
   },
   {
@@ -27027,7 +28216,7 @@
    "game_id": 2026020558,
    "prob": 0.32,
    "prob_raw": 0.2836,
-   "price": 260.0,
+   "price": 265.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -27039,7 +28228,7 @@
    "game_id": 2026020558,
    "prob": 0.317,
    "prob_raw": 0.2808,
-   "price": 240.0,
+   "price": 235.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
