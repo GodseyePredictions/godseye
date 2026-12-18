@@ -657,3 +657,15 @@ Project full probability distributions for NBA player props and build bet365 sam
   - The rebuilt record gives the same Cashed slips file: the same slips, chances, prices and legs.
   - The calibration is refitted on the rebuilt ledger. A few re-runs that were never committed cannot be recovered, so it matches the fit logged before to within 0.008 in log-odds, not exactly. The refit is logged in `nba_learning` with the earlier values beside it, and every game's notes say so (`calibration_note` in `model/nba/config.py`; `None` removes the line).
   - Where the private data lives from now on is the owner's decision. Until then it is in the session's container only.
+
+### Amendments (18 December 2026, from the owner): Build Your SGP
+
+Owner, 18 December: "Build "Build Your SGP" for the NBA side of Godseye, matching the NFL builder."
+
+- **Two views in the NBA menu, right after Game SGPs:** "Build Your SGP" (`#nba-mysgp`, and `#nba-mysgp.<game id>` for one game) and "Audit slip" (`#nba-audit`). `src/components/NbaBuilder.tsx`, logic in `src/lib/nbaBuilder.ts`, tests beside it.
+- **Nothing new from the engine.** The board is the ladder and correlations in `model/nba/output/nba_audit.json` joined to `nba_site.json` for tip times, started flags, availability and matchup marks. Audit data from another run than the slate's is not used.
+- **What may be added.** A rung the algorithm rates and the book lists, on a player confirmed in for tonight (rule 2), in a game that has not started. Each market's menu opens on the listed rung closest to the 80% floor. A matchup mark is shown only where an issued slip carries one for that player and market.
+- **The numbers.** Each leg's chance is the algorithm's. The slip's chance is `jointProbability` (`src/lib/advisor/joint.ts`) on the night's measured correlations, never the legs multiplied; games multiply. Grading and suggestions are the shared ones (`src/lib/slip/grade.ts`, `src/lib/slip/suggest.ts`). The SGP score is the NFL builder's: 100 times the slip's chance per leg.
+- **Odds never choose a leg.** No price is handed to the grader, so no leg is removed, swapped or ranked on value against a price. A price is shown as the book lists it; the slip's price is the listed legs multiplied, and the page says an app prices same-game legs together.
+- **The bet slip** is shared by the two views and kept in the reader's browser only (`ge_nba_slip`). A leg whose game has started, or that the algorithm no longer rates, stays on the slip labelled "started" or "unrated" and is left out of every number.
+- **Open point (master session):** the shared grader's NBA floor (`TICKET_RULES.NBA.floor` in `src/lib/advisor/audit.ts`) is still 75%, the floor before 1 December. The builder's menus and wording use 80%; the suggester's swaps and adds still use 75% until the owner says to move it, because the advisor reads the same setting.

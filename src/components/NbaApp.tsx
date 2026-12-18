@@ -14,6 +14,7 @@ import { AlgoPicks, LineParlays, WindowStrategy, algoStakePicks, type CoreRead }
 import { CASHED_WAGER_RANGE, cashedReturn, cashedWager } from "@/lib/cashed";
 import { hasStarted } from "@/lib/started";
 import { useOpened } from "@/components/useOpened";
+import { NbaAuditTab, NbaBuildTab, useSlipCount } from "@/components/NbaBuilder";
 import raw from "../../model/nba/output/nba_site.json";
 import rawStrategy from "../../model/nba/output/nba_strategy.json";
 import rawCashed from "../../model/nba/output/nba_cashed.json";
@@ -105,7 +106,7 @@ const slate = raw as unknown as {
 };
 const BOOK = slate.book === "draftkings" ? "DraftKings" : slate.book === "bet365" ? "bet365" : "the book";
 
-const TABS = ["home", "sgp", "ml", "multi", "lotto", "strategy", "cashed", "advisor", "shot", "paste", "board", "scripts", "avail", "model"] as const;
+const TABS = ["home", "sgp", "mysgp", "audit", "ml", "multi", "lotto", "strategy", "cashed", "advisor", "shot", "paste", "board", "scripts", "avail", "model"] as const;
 type Tab = (typeof TABS)[number];
 
 const TICKET_NAMES: Record<string, string> = {
@@ -1250,10 +1251,14 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
   const { view, game } = splitView(hash);
   const tab: Tab = (TABS as readonly string[]).includes(view) ? (view as Tab) : "home";
   const hasLotto = !!slate.multi?.some((m) => m.type === "lotto");
+  const slipCount = useSlipCount();
   // [view, label, icon, the group heading shown above it]
   const all: [Tab, string, string, string?][] = [
     ["home", "Algo Picks", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"],
     ["sgp", "Game SGPs", "M8 12h8M12 8v8M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "Picks"],
+    // owner, 18 December 2026: the builder and its audit sit right after Game SGPs, as on the NFL side
+    ["mysgp", "Build Your SGP", "M12 5v14M5 12h14M4 4h16v16H4z"],
+    ["audit", slipCount ? `Audit slip (${slipCount})` : "Audit slip", "M5 12l4 4 10-10M4 4h16v16H4z"],
     ["ml", "Moneylines", "M4 18l5-6 4 3 7-9M15 6h5v5"],
     ["multi", "Multi-game slips", "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"],
     ["lotto", "Lotto ticket", "M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM10 8v10"],
@@ -1313,6 +1318,8 @@ export default function NbaApp({ prefix = "" }: { prefix?: string } = {}) {
         <div style={{ minWidth: 0 }}>
           {tab === "home" && <HomeTab prefix={prefix} />}
           {tab === "sgp" && <SgpTab prefix={prefix} game={game} />}
+          {tab === "mysgp" && <NbaBuildTab prefix={prefix} game={game} tipTime={tipTime} />}
+          {tab === "audit" && <NbaAuditTab prefix={prefix} />}
           {tab === "ml" && <MoneylineTab />}
           {tab === "multi" && <MultiTab />}
           {tab === "lotto" && <LottoTab />}
