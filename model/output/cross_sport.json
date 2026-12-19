@@ -1,21 +1,62 @@
 {
- "made_at": "2026-12-19T17:17:49+00:00",
+ "made_at": "2026-12-19T18:37:59+00:00",
  "slips": [
   {
-   "id": "2026-12-19-cross-sgp-nhl-nfl",
+   "id": "2026-12-19-cross-sgp-nfl-nhl",
    "kind": "sgp",
-   "title": "Cross-sport multi-SGP \u00b7 NHL + NFL",
+   "title": "Cross-sport multi-SGP \u00b7 NFL + NHL",
    "date": "2026-12-19",
    "sports": [
-    "NHL",
-    "NFL"
+    "NFL",
+    "NHL"
    ],
-   "chance": 0.32622,
-   "miss": 0.67378,
+   "chance": 0.34107,
+   "miss": 0.65893,
    "book_price": null,
    "start_utc": "2026-12-19T22:00:00+00:00",
    "how_chosen": "each sport's highest-chance core slip (its best 4-leg), joined; chosen by the algorithms' chance alone",
    "parts": [
+    {
+     "sport": "NFL",
+     "game": "SEA @ PHI",
+     "game_id": "2026_15_SEA_PHI",
+     "start_utc": "2026-12-19T22:00:00+00:00",
+     "kind": "core",
+     "id": "2026_15_SEA_PHI-sgp4",
+     "title": "4-leg SGP",
+     "chance": 0.58412,
+     "price": null,
+     "books": [
+      "DraftKings"
+     ],
+     "early": false,
+     "legs": [
+      {
+       "label": "Joe Milton III 20+ pass attempts",
+       "p": 0.9163,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Sam Darnold 20+ pass attempts",
+       "p": 0.8963,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "DeVonta Smith 30+ rec yds",
+       "p": 0.8588,
+       "price": null,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Sam Darnold 1+ pass TD",
+       "p": 0.8008,
+       "price": null,
+       "book": "DraftKings"
+      }
+     ]
+    },
     {
      "sport": "NHL",
      "game": "SJS @ VAN",
@@ -56,50 +97,9 @@
        "book": "DraftKings"
       }
      ]
-    },
-    {
-     "sport": "NFL",
-     "game": "SEA @ PHI",
-     "game_id": "2026_15_SEA_PHI",
-     "start_utc": "2026-12-19T22:00:00+00:00",
-     "kind": "core",
-     "id": "2026_15_SEA_PHI-sgp4",
-     "title": "4-leg SGP",
-     "chance": 0.5587,
-     "price": null,
-     "books": [
-      "DraftKings"
-     ],
-     "early": false,
-     "legs": [
-      {
-       "label": "Makai Lemon 2+ receptions",
-       "p": 0.9024,
-       "price": null,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Sam Darnold 20+ pass attempts",
-       "p": 0.892,
-       "price": null,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Joe Milton III 20+ pass attempts",
-       "p": 0.8439,
-       "price": null,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Sam Darnold 200+ pass yds",
-       "p": 0.7568,
-       "price": null,
-       "book": "DraftKings"
-      }
-     ]
     }
    ],
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T18:37:59+00:00"
   },
   {
    "id": "2026-12-19-nhl-band-100-160",
@@ -1768,7 +1768,8 @@
     }
    ],
    "refill_of": "2026-12-19-nhl-band-180-250",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-band-300-500",
@@ -1868,7 +1869,8 @@
      ]
     }
    ],
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-band-600-1000-r2",
@@ -1993,7 +1995,8 @@
     }
    ],
    "refill_of": "2026-12-19-nhl-band-600-1000",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-band-1200+-r2",
@@ -2147,7 +2150,8 @@
     }
    ],
    "refill_of": "2026-12-19-nhl-band-1200+",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-tier-all-150-r2",
@@ -2251,111 +2255,8 @@
    "tier": 150,
    "sport": "NHL",
    "refill_of": "2026-12-19-nhl-tier-all-150",
-   "made_at": "2026-12-19T17:17:49+00:00"
-  },
-  {
-   "id": "2026-12-19-nhl-tier-all-250-r2",
-   "kind": "nhl-tier-all-250",
-   "title": "NHL Algo Pick \u00b7 All games \u00b7 +250 \u00b7 games still to start",
-   "date": "2026-12-19",
-   "sports": [
-    "NHL"
-   ],
-   "chance": 0.29323,
-   "miss": 0.70677,
-   "book_price": 260,
-   "start_utc": "2026-12-19T20:30:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +250 to +349",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NHL",
-     "game": "UTA @ EDM",
-     "game_id": "2026020569",
-     "start_utc": "2026-12-19T20:30:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-19-UTA-EDM-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.5022,
-     "price": 115,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Vasily Podkolzin 1+ shots on goal",
-       "p": 0.8737,
-       "price": -550.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
-       "p": 0.8429,
-       "price": -525.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Kasperi Kapanen 1+ shots on goal",
-       "p": 0.8255,
-       "price": -350.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Connor McDavid 1+ points",
-       "p": 0.7969,
-       "price": -525.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "SJS @ VAN",
-     "game_id": "2026020575",
-     "start_utc": "2026-12-20T03:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-19-SJS-VAN-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.5839,
-     "price": -148,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Will Smith 1+ shots on goal",
-       "p": 0.9004,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Brock Boeser 1+ shots on goal",
-       "p": 0.8921,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Ivar Stenberg 1+ shots on goal",
-       "p": 0.8793,
-       "price": -700.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Macklin Celebrini 1+ points",
-       "p": 0.8118,
-       "price": -475.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "scope": "all",
-   "tier": 250,
-   "sport": "NHL",
-   "refill_of": "2026-12-19-nhl-tier-all-250",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-tier-all-350-r2",
@@ -2471,123 +2372,8 @@
    "tier": 350,
    "sport": "NHL",
    "refill_of": "2026-12-19-nhl-tier-all-350",
-   "made_at": "2026-12-19T17:17:49+00:00"
-  },
-  {
-   "id": "2026-12-19-nhl-tier-all-450-r2",
-   "kind": "nhl-tier-all-450",
-   "title": "NHL Algo Pick \u00b7 All games \u00b7 +450 \u00b7 games still to start",
-   "date": "2026-12-19",
-   "sports": [
-    "NHL"
-   ],
-   "chance": 0.17743,
-   "miss": 0.82257,
-   "book_price": 455,
-   "start_utc": "2026-12-19T20:30:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +450 to +599",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NHL",
-     "game": "UTA @ EDM",
-     "game_id": "2026020569",
-     "start_utc": "2026-12-19T20:30:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-19-UTA-EDM-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.5022,
-     "price": 115,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Vasily Podkolzin 1+ shots on goal",
-       "p": 0.8737,
-       "price": -550.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
-       "p": 0.8429,
-       "price": -525.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Kasperi Kapanen 1+ shots on goal",
-       "p": 0.8255,
-       "price": -350.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Connor McDavid 1+ points",
-       "p": 0.7969,
-       "price": -525.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "LAK @ CBJ",
-     "game_id": "2026020572",
-     "start_utc": "2026-12-20T00:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-19-LAK-CBJ-sgp6",
-     "title": "6-leg slip",
-     "chance": 0.3533,
-     "price": 158,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Quinton Byfield 1+ shots on goal",
-       "p": 0.8989,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Charlie Coyle 1+ shots on goal",
-       "p": 0.8807,
-       "price": -750.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Kevin Fiala 1+ shots on goal",
-       "p": 0.8727,
-       "price": -800.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Kent Johnson 1+ shots on goal",
-       "p": 0.8714,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Matthew Knies 1+ shots on goal",
-       "p": 0.8561,
-       "price": -750.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Artemi Panarin 1+ points",
-       "p": 0.6713,
-       "price": -225.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "scope": "all",
-   "tier": 450,
-   "sport": "NHL",
-   "refill_of": "2026-12-19-nhl-tier-all-450",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-tier-all-600-r2",
@@ -2715,7 +2501,8 @@
    "tier": 600,
    "sport": "NHL",
    "refill_of": "2026-12-19-nhl-tier-all-600",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-tier-all-1000-r2",
@@ -2872,7 +2659,8 @@
    "tier": 1000,
    "sport": "NHL",
    "refill_of": "2026-12-19-nhl-tier-all-1000",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-tier-late-150",
@@ -2975,110 +2763,8 @@
    "scope": "late",
    "tier": 150,
    "sport": "NHL",
-   "made_at": "2026-12-19T17:17:49+00:00"
-  },
-  {
-   "id": "2026-12-19-nhl-tier-late-250",
-   "kind": "nhl-tier-late-250",
-   "title": "NHL Algo Pick \u00b7 Later games \u00b7 +250",
-   "date": "2026-12-19",
-   "sports": [
-    "NHL"
-   ],
-   "chance": 0.29323,
-   "miss": 0.70677,
-   "book_price": 260,
-   "start_utc": "2026-12-19T20:30:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +250 to +349",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NHL",
-     "game": "UTA @ EDM",
-     "game_id": "2026020569",
-     "start_utc": "2026-12-19T20:30:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-19-UTA-EDM-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.5022,
-     "price": 115,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Vasily Podkolzin 1+ shots on goal",
-       "p": 0.8737,
-       "price": -550.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
-       "p": 0.8429,
-       "price": -525.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Kasperi Kapanen 1+ shots on goal",
-       "p": 0.8255,
-       "price": -350.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Connor McDavid 1+ points",
-       "p": 0.7969,
-       "price": -525.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "SJS @ VAN",
-     "game_id": "2026020575",
-     "start_utc": "2026-12-20T03:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-19-SJS-VAN-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.5839,
-     "price": -148,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Will Smith 1+ shots on goal",
-       "p": 0.9004,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Brock Boeser 1+ shots on goal",
-       "p": 0.8921,
-       "price": -1000.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Ivar Stenberg 1+ shots on goal",
-       "p": 0.8793,
-       "price": -700.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Macklin Celebrini 1+ points",
-       "p": 0.8118,
-       "price": -475.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "scope": "late",
-   "tier": 250,
-   "sport": "NHL",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-tier-late-350",
@@ -3193,122 +2879,8 @@
    "scope": "late",
    "tier": 350,
    "sport": "NHL",
-   "made_at": "2026-12-19T17:17:49+00:00"
-  },
-  {
-   "id": "2026-12-19-nhl-tier-late-450",
-   "kind": "nhl-tier-late-450",
-   "title": "NHL Algo Pick \u00b7 Later games \u00b7 +450",
-   "date": "2026-12-19",
-   "sports": [
-    "NHL"
-   ],
-   "chance": 0.17743,
-   "miss": 0.82257,
-   "book_price": 455,
-   "start_utc": "2026-12-19T20:30:00+00:00",
-   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +450 to +599",
-   "lotto": false,
-   "parts": [
-    {
-     "sport": "NHL",
-     "game": "UTA @ EDM",
-     "game_id": "2026020569",
-     "start_utc": "2026-12-19T20:30:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-19-UTA-EDM-sgp4",
-     "title": "4-leg slip",
-     "chance": 0.5022,
-     "price": 115,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Vasily Podkolzin 1+ shots on goal",
-       "p": 0.8737,
-       "price": -550.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
-       "p": 0.8429,
-       "price": -525.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Kasperi Kapanen 1+ shots on goal",
-       "p": 0.8255,
-       "price": -350.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Connor McDavid 1+ points",
-       "p": 0.7969,
-       "price": -525.0,
-       "book": "DraftKings"
-      }
-     ]
-    },
-    {
-     "sport": "NHL",
-     "game": "LAK @ CBJ",
-     "game_id": "2026020572",
-     "start_utc": "2026-12-20T00:00:00+00:00",
-     "kind": "slip",
-     "id": "2026-12-19-LAK-CBJ-sgp6",
-     "title": "6-leg slip",
-     "chance": 0.3533,
-     "price": 158,
-     "books": [
-      "DraftKings"
-     ],
-     "early": true,
-     "legs": [
-      {
-       "label": "Quinton Byfield 1+ shots on goal",
-       "p": 0.8989,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Charlie Coyle 1+ shots on goal",
-       "p": 0.8807,
-       "price": -750.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Kevin Fiala 1+ shots on goal",
-       "p": 0.8727,
-       "price": -800.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Kent Johnson 1+ shots on goal",
-       "p": 0.8714,
-       "price": -900.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Matthew Knies 1+ shots on goal",
-       "p": 0.8561,
-       "price": -750.0,
-       "book": "DraftKings"
-      },
-      {
-       "label": "Artemi Panarin 1+ points",
-       "p": 0.6713,
-       "price": -225.0,
-       "book": "DraftKings"
-      }
-     ]
-    }
-   ],
-   "scope": "late",
-   "tier": 450,
-   "sport": "NHL",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-tier-late-600",
@@ -3435,7 +3007,8 @@
    "scope": "late",
    "tier": 600,
    "sport": "NHL",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
   },
   {
    "id": "2026-12-19-nhl-tier-late-1000",
@@ -3591,7 +3164,1947 @@
    "scope": "late",
    "tier": 1000,
    "sport": "NHL",
-   "made_at": "2026-12-19T17:17:49+00:00"
+   "made_at": "2026-12-19T17:17:49+00:00",
+   "locked": true
+  },
+  {
+   "id": "2026-12-19-nhl-band-180-250-r3",
+   "kind": "nhl-band-180-250",
+   "title": "NHL parlay \u00b7 +180 to +250 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.28202,
+   "miss": 0.71798,
+   "book_price": 229,
+   "start_utc": "2026-12-20T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +180 to +250",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "TBL @ TOR",
+     "game_id": "2026020570",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-TBL-TOR-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.483,
+     "price": -104,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Brayden Point 1+ shots on goal",
+       "p": 0.896,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Carlson 1+ shots on goal",
+       "p": 0.8789,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Anthony Cirelli 1+ shots on goal",
+       "p": 0.8312,
+       "price": -425.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Nikita Kucherov 1+ points",
+       "p": 0.7139,
+       "price": -320.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5839,
+     "price": -148,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "refill_of": "2026-12-19-nhl-band-180-250",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-band-300-500-r2",
+   "kind": "nhl-band-300-500",
+   "title": "NHL parlay \u00b7 +300 to +500 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.24256,
+   "miss": 0.75744,
+   "book_price": 322,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +300 to +500",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "TBL @ TOR",
+     "game_id": "2026020570",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-TBL-TOR-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.483,
+     "price": -104,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Brayden Point 1+ shots on goal",
+       "p": 0.896,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Carlson 1+ shots on goal",
+       "p": 0.8789,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Anthony Cirelli 1+ shots on goal",
+       "p": 0.8312,
+       "price": -425.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Nikita Kucherov 1+ points",
+       "p": 0.7139,
+       "price": -320.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "refill_of": "2026-12-19-nhl-band-300-500",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-band-600-1000-r3",
+   "kind": "nhl-band-600-1000",
+   "title": "NHL parlay \u00b7 +600 to +1000 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.14163,
+   "miss": 0.85837,
+   "book_price": 607,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +600 to +1000",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "TBL @ TOR",
+     "game_id": "2026020570",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-TBL-TOR-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.483,
+     "price": -104,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Brayden Point 1+ shots on goal",
+       "p": 0.896,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Carlson 1+ shots on goal",
+       "p": 0.8789,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Anthony Cirelli 1+ shots on goal",
+       "p": 0.8312,
+       "price": -425.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Nikita Kucherov 1+ points",
+       "p": 0.7139,
+       "price": -320.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5839,
+     "price": -148,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "refill_of": "2026-12-19-nhl-band-600-1000",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-band-1200+-r3",
+   "kind": "nhl-band-1200+",
+   "title": "NHL parlay \u00b7 +1200 and longer \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.07929,
+   "miss": 0.92071,
+   "book_price": 1705,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +1200 and longer",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp6",
+     "title": "6-leg slip",
+     "chance": 0.1358,
+     "price": 977,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Mattias Ekholm 1+ shots on goal",
+       "p": 0.7843,
+       "price": -390.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Leon Draisaitl 1+ points",
+       "p": 0.7709,
+       "price": -450.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Vasily Podkolzin anytime goal scorer",
+       "p": 0.3153,
+       "price": 285.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5839,
+     "price": -148,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "refill_of": "2026-12-19-nhl-band-1200+",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-all-150-r3",
+   "kind": "nhl-tier-all-150",
+   "title": "NHL Algo Pick \u00b7 All games \u00b7 +150 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.28202,
+   "miss": 0.71798,
+   "book_price": 229,
+   "start_utc": "2026-12-20T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +150 to +249",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "TBL @ TOR",
+     "game_id": "2026020570",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-TBL-TOR-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.483,
+     "price": -104,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Brayden Point 1+ shots on goal",
+       "p": 0.896,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Carlson 1+ shots on goal",
+       "p": 0.8789,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Anthony Cirelli 1+ shots on goal",
+       "p": 0.8312,
+       "price": -425.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Nikita Kucherov 1+ points",
+       "p": 0.7139,
+       "price": -320.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5839,
+     "price": -148,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 150,
+   "sport": "NHL",
+   "refill_of": "2026-12-19-nhl-tier-all-150",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-all-250-r2",
+   "kind": "nhl-tier-all-250",
+   "title": "NHL Algo Pick \u00b7 All games \u00b7 +250 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.29323,
+   "miss": 0.70677,
+   "book_price": 260,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +250 to +349",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5839,
+     "price": -148,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 250,
+   "sport": "NHL",
+   "refill_of": "2026-12-19-nhl-tier-all-250",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-all-350-r3",
+   "kind": "nhl-tier-all-350",
+   "title": "NHL Algo Pick \u00b7 All games \u00b7 +350 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.22413,
+   "miss": 0.77587,
+   "book_price": 390,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +350 to +449",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp6",
+     "title": "6-leg slip",
+     "chance": 0.4463,
+     "price": 128,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Marco Rossi 1+ shots on goal",
+       "p": 0.8694,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kiefer Sherwood 1+ shots on goal",
+       "p": 0.8671,
+       "price": -650.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 350,
+   "sport": "NHL",
+   "refill_of": "2026-12-19-nhl-tier-all-350",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-all-450-r2",
+   "kind": "nhl-tier-all-450",
+   "title": "NHL Algo Pick \u00b7 All games \u00b7 +450 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.17743,
+   "miss": 0.82257,
+   "book_price": 455,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +450 to +599",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "LAK @ CBJ",
+     "game_id": "2026020572",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-LAK-CBJ-sgp6",
+     "title": "6-leg slip",
+     "chance": 0.3533,
+     "price": 158,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Quinton Byfield 1+ shots on goal",
+       "p": 0.8989,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Charlie Coyle 1+ shots on goal",
+       "p": 0.8807,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kevin Fiala 1+ shots on goal",
+       "p": 0.8727,
+       "price": -800.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kent Johnson 1+ shots on goal",
+       "p": 0.8714,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Matthew Knies 1+ shots on goal",
+       "p": 0.8561,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Artemi Panarin 1+ points",
+       "p": 0.6713,
+       "price": -225.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 450,
+   "sport": "NHL",
+   "refill_of": "2026-12-19-nhl-tier-all-450",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-all-600-r3",
+   "kind": "nhl-tier-all-600",
+   "title": "NHL Algo Pick \u00b7 All games \u00b7 +600 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.14163,
+   "miss": 0.85837,
+   "book_price": 607,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +600 to +999",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "TBL @ TOR",
+     "game_id": "2026020570",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-TBL-TOR-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.483,
+     "price": -104,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Brayden Point 1+ shots on goal",
+       "p": 0.896,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Carlson 1+ shots on goal",
+       "p": 0.8789,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Anthony Cirelli 1+ shots on goal",
+       "p": 0.8312,
+       "price": -425.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Nikita Kucherov 1+ points",
+       "p": 0.7139,
+       "price": -320.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5839,
+     "price": -148,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 600,
+   "sport": "NHL",
+   "refill_of": "2026-12-19-nhl-tier-all-600",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-all-1000-r3",
+   "kind": "nhl-tier-all-1000",
+   "title": "NHL Algo Pick \u00b7 All games \u00b7 +1000 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.09579,
+   "miss": 0.90421,
+   "book_price": 1052,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +1000 and longer",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "DAL @ WPG",
+     "game_id": "2026020574",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-DAL-WPG-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.4274,
+     "price": 135,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Mikko Rantanen 1+ shots on goal",
+       "p": 0.9056,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Roope Hintz 1+ shots on goal",
+       "p": 0.8605,
+       "price": -600.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Miro Heiskanen 1+ shots on goal",
+       "p": 0.8292,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Wyatt Johnston 1+ points",
+       "p": 0.6444,
+       "price": -185.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp6",
+     "title": "6-leg slip",
+     "chance": 0.4463,
+     "price": 128,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Marco Rossi 1+ shots on goal",
+       "p": 0.8694,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kiefer Sherwood 1+ shots on goal",
+       "p": 0.8671,
+       "price": -650.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "all",
+   "tier": 1000,
+   "sport": "NHL",
+   "refill_of": "2026-12-19-nhl-tier-all-1000",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-late-150-r2",
+   "kind": "nhl-tier-late-150",
+   "title": "NHL Algo Pick \u00b7 Later games \u00b7 +150 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.28202,
+   "miss": 0.71798,
+   "book_price": 229,
+   "start_utc": "2026-12-20T00:00:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +150 to +249",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "TBL @ TOR",
+     "game_id": "2026020570",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-TBL-TOR-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.483,
+     "price": -104,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Brayden Point 1+ shots on goal",
+       "p": 0.896,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Carlson 1+ shots on goal",
+       "p": 0.8789,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Anthony Cirelli 1+ shots on goal",
+       "p": 0.8312,
+       "price": -425.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Nikita Kucherov 1+ points",
+       "p": 0.7139,
+       "price": -320.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5839,
+     "price": -148,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "late",
+   "tier": 150,
+   "sport": "NHL",
+   "refill_of": "2026-12-19-nhl-tier-late-150",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-late-250",
+   "kind": "nhl-tier-late-250",
+   "title": "NHL Algo Pick \u00b7 Later games \u00b7 +250",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.29323,
+   "miss": 0.70677,
+   "book_price": 260,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +250 to +349",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5839,
+     "price": -148,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "late",
+   "tier": 250,
+   "sport": "NHL",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-late-350-r2",
+   "kind": "nhl-tier-late-350",
+   "title": "NHL Algo Pick \u00b7 Later games \u00b7 +350 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.22413,
+   "miss": 0.77587,
+   "book_price": 390,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +350 to +449",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp6",
+     "title": "6-leg slip",
+     "chance": 0.4463,
+     "price": 128,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Marco Rossi 1+ shots on goal",
+       "p": 0.8694,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kiefer Sherwood 1+ shots on goal",
+       "p": 0.8671,
+       "price": -650.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "late",
+   "tier": 350,
+   "sport": "NHL",
+   "refill_of": "2026-12-19-nhl-tier-late-350",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-late-450",
+   "kind": "nhl-tier-late-450",
+   "title": "NHL Algo Pick \u00b7 Later games \u00b7 +450",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.17743,
+   "miss": 0.82257,
+   "book_price": 455,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +450 to +599",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "LAK @ CBJ",
+     "game_id": "2026020572",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-LAK-CBJ-sgp6",
+     "title": "6-leg slip",
+     "chance": 0.3533,
+     "price": 158,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Quinton Byfield 1+ shots on goal",
+       "p": 0.8989,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Charlie Coyle 1+ shots on goal",
+       "p": 0.8807,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kevin Fiala 1+ shots on goal",
+       "p": 0.8727,
+       "price": -800.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kent Johnson 1+ shots on goal",
+       "p": 0.8714,
+       "price": -900.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Matthew Knies 1+ shots on goal",
+       "p": 0.8561,
+       "price": -750.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Artemi Panarin 1+ points",
+       "p": 0.6713,
+       "price": -225.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "late",
+   "tier": 450,
+   "sport": "NHL",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-late-600-r2",
+   "kind": "nhl-tier-late-600",
+   "title": "NHL Algo Pick \u00b7 Later games \u00b7 +600 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.14163,
+   "miss": 0.85837,
+   "book_price": 607,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +600 to +999",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "TBL @ TOR",
+     "game_id": "2026020570",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-TBL-TOR-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.483,
+     "price": -104,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Brayden Point 1+ shots on goal",
+       "p": 0.896,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "John Carlson 1+ shots on goal",
+       "p": 0.8789,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Anthony Cirelli 1+ shots on goal",
+       "p": 0.8312,
+       "price": -425.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Nikita Kucherov 1+ points",
+       "p": 0.7139,
+       "price": -320.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5839,
+     "price": -148,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "late",
+   "tier": 600,
+   "sport": "NHL",
+   "refill_of": "2026-12-19-nhl-tier-late-600",
+   "made_at": "2026-12-19T18:37:59+00:00"
+  },
+  {
+   "id": "2026-12-19-nhl-tier-late-1000-r2",
+   "kind": "nhl-tier-late-1000",
+   "title": "NHL Algo Pick \u00b7 Later games \u00b7 +1000 \u00b7 games still to start",
+   "date": "2026-12-19",
+   "sports": [
+    "NHL"
+   ],
+   "chance": 0.09579,
+   "miss": 0.90421,
+   "book_price": 1052,
+   "start_utc": "2026-12-19T20:30:00+00:00",
+   "how_chosen": "the highest-chance set of tonight's NHL algorithm slips and game lines, one per game, priced +1000 and longer",
+   "lotto": false,
+   "parts": [
+    {
+     "sport": "NHL",
+     "game": "UTA @ EDM",
+     "game_id": "2026020569",
+     "start_utc": "2026-12-19T20:30:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-UTA-EDM-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.5022,
+     "price": 115,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Vasily Podkolzin 1+ shots on goal",
+       "p": 0.8737,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ryan Nugent-Hopkins 1+ shots on goal",
+       "p": 0.8429,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kasperi Kapanen 1+ shots on goal",
+       "p": 0.8255,
+       "price": -350.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Connor McDavid 1+ points",
+       "p": 0.7969,
+       "price": -525.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "DAL @ WPG",
+     "game_id": "2026020574",
+     "start_utc": "2026-12-20T00:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-DAL-WPG-sgp4",
+     "title": "4-leg slip",
+     "chance": 0.4274,
+     "price": 135,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Mikko Rantanen 1+ shots on goal",
+       "p": 0.9056,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Roope Hintz 1+ shots on goal",
+       "p": 0.8605,
+       "price": -600.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Miro Heiskanen 1+ shots on goal",
+       "p": 0.8292,
+       "price": -525.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Wyatt Johnston 1+ points",
+       "p": 0.6444,
+       "price": -185.0,
+       "book": "DraftKings"
+      }
+     ]
+    },
+    {
+     "sport": "NHL",
+     "game": "SJS @ VAN",
+     "game_id": "2026020575",
+     "start_utc": "2026-12-20T03:00:00+00:00",
+     "kind": "slip",
+     "id": "2026-12-19-SJS-VAN-sgp6",
+     "title": "6-leg slip",
+     "chance": 0.4463,
+     "price": 128,
+     "books": [
+      "DraftKings"
+     ],
+     "early": true,
+     "legs": [
+      {
+       "label": "Will Smith 1+ shots on goal",
+       "p": 0.9004,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Brock Boeser 1+ shots on goal",
+       "p": 0.8921,
+       "price": -1000.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Ivar Stenberg 1+ shots on goal",
+       "p": 0.8793,
+       "price": -700.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Marco Rossi 1+ shots on goal",
+       "p": 0.8694,
+       "price": -550.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Kiefer Sherwood 1+ shots on goal",
+       "p": 0.8671,
+       "price": -650.0,
+       "book": "DraftKings"
+      },
+      {
+       "label": "Macklin Celebrini 1+ points",
+       "p": 0.8118,
+       "price": -475.0,
+       "book": "DraftKings"
+      }
+     ]
+    }
+   ],
+   "scope": "late",
+   "tier": 1000,
+   "sport": "NHL",
+   "refill_of": "2026-12-19-nhl-tier-late-1000",
+   "made_at": "2026-12-19T18:37:59+00:00"
   }
  ],
  "notes": [
@@ -3733,7 +5246,6 @@
      "key": "all",
      "title": "All games",
      "games": [
-      "CGY @ FLA",
       "DAL @ WPG",
       "LAK @ CBJ",
       "MTL @ MIN",
@@ -3747,9 +5259,7 @@
     {
      "key": "early",
      "title": "Early games",
-     "games": [
-      "CGY @ FLA"
-     ],
+     "games": [],
      "notes": [
       "No new early games picks: the early games are under way."
      ]
@@ -3758,7 +5268,6 @@
      "key": "late",
      "title": "Later games",
      "games": [
-      "CGY @ FLA",
       "DAL @ WPG",
       "LAK @ CBJ",
       "MTL @ MIN",
@@ -3780,7 +5289,7 @@
  ],
  "ladder": {
   "date": "2026-12-19",
-  "made_at": "2026-12-19T17:17:49+00:00",
+  "made_at": "2026-12-19T18:37:59+00:00",
   "plan": {
    "start": 100,
    "goal": 50000,
@@ -3811,8 +5320,8 @@
       "pick": true,
       "kind": "parlay",
       "title": "2-leg parlay across 2 games",
-      "chance": 0.49608,
-      "miss": 0.50392,
+      "chance": 0.49708,
+      "miss": 0.50292,
       "price": null,
       "priced": false,
       "exact": true,
@@ -3825,11 +5334,11 @@
       "early": false,
       "note": "Legs from 2 different games. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200.",
       "parts": [],
-      "made_at": "2026-12-19T17:17:49+00:00",
+      "made_at": "2026-12-19T18:37:59+00:00",
       "legs": [
        {
-        "label": "Emanuel Wilson 20+ rush yds",
-        "p": 0.74342,
+        "label": "Sam Darnold 200+ pass yds",
+        "p": 0.71379,
         "price": null,
         "book": "DraftKings",
         "game": "SEA @ PHI",
@@ -3837,25 +5346,25 @@
         "mark": null,
         "from": "8-leg SGP",
         "why": [
-         "Strong matchup: soft against the run (27th fewest rush yds to backs of 32); stepped up a rung on the mismatch.",
-         "Goal-line role: 28% of Seattle's inside-10 carries, 29% of red-zone carries, 1% of red-zone targets (14.3 carries, 1.1 targets/g). Share of team rushing TDs: 28%.",
-         "SEA O-line vs PHI front: Seattle's RBs average 4.1 yds/carry and get stuffed 16% of the time; Philadelphia allows 3.8 (25th most of 32) and stuffs 18%. Front: Jalen Carter (78% snaps; 0.65 sacks, 0.8 TFL/g), Moro Ojomo\u2026"
+         "Strong matchup: soft against receivers (31st of 32); stepped up a rung on the mismatch.",
+         "Goal-line role: 0% of Seattle's inside-10 carries, 0% of red-zone carries, 0% of red-zone targets (0.1 carries, 0.0 targets/g). Share of team rushing TDs: 1%.",
+         "Risk: rated well ahead: may run the clock late, which caps passing volume."
         ],
         "early": false
        },
        {
-        "label": "Caleb Williams 200+ pass yds",
-        "p": 0.6673,
+        "label": "James Cook anytime TD",
+        "p": 0.69639,
         "price": null,
         "book": "DraftKings",
         "game": "CHI @ BUF",
         "start_utc": "2026-12-20T01:20:00+00:00",
-        "mark": null,
-        "from": "4-leg SGP",
+        "mark": "strong",
+        "from": "Anytime TD board",
         "why": [
-         "Strong matchup: average against receivers (9th of 32); stepped up a rung on the mismatch.",
-         "Goal-line role: 5% of Chicago's inside-10 carries, 3% of red-zone carries, 0% of red-zone targets (0.7 carries, 0.0 targets/g). Share of team rushing TDs: 3%.",
-         "Risk: no structural red flags; normal variance."
+         "Strong matchup: average against the run (13th fewest rush yds to backs of 32).",
+         "Touchdown mark strong: the defence is average in the red zone against backs' rushing TDs (0.69 a game, 15th fewest of 32).",
+         "Goal-line role: 47% of Buffalo's inside-10 carries, 56% of red-zone carries, 12% of red-zone targets (20.2 carries, 2.0 targets/g). Share of team rushing TDs: 46%."
         ],
         "early": false
        }
@@ -3869,8 +5378,8 @@
       "pick": false,
       "kind": "parlay",
       "title": "2-leg parlay across 2 games",
-      "chance": 0.48969,
-      "miss": 0.51031,
+      "chance": 0.48262,
+      "miss": 0.51738,
       "price": null,
       "priced": false,
       "exact": true,
@@ -3881,39 +5390,39 @@
        "CHI @ BUF"
       ],
       "early": false,
-      "note": "Legs from 2 different games. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200.",
+      "note": "Legs from 2 different games. DraftKings lists it; no price is in today's feed, so it is a rung only if your app shows +100 to +200. Zach Charbonnet: single only this week.",
       "parts": [],
-      "made_at": "2026-12-19T17:17:49+00:00",
+      "made_at": "2026-12-19T18:37:59+00:00",
       "legs": [
        {
-        "label": "Jaxon Smith-Njigba 70+ rec yds",
-        "p": 0.73512,
+        "label": "Zach Charbonnet anytime TD",
+        "p": 0.58829,
         "price": null,
         "book": "DraftKings",
         "game": "SEA @ PHI",
         "start_utc": "2026-12-19T22:00:00+00:00",
-        "mark": null,
-        "from": "4-leg SGP",
+        "mark": "strong",
+        "from": "Anytime TD board",
         "why": [
-         "Strong matchup: soft against receivers (31st of 32); stepped up a rung on the mismatch.",
-         "Red-zone role: 19% of Seattle's red-zone targets, 34% of end-zone targets (8.7 targets/g, 79% snaps). Share of team receiving TDs: 31%.",
-         "vs PHI secondary: Quinyon Mitchell (95% snaps; 1.1 PBU, 0.10 INT/g), Cooper DeJean (90% snaps; 0.6 PBU, 0.07 INT/g), Riq Woolen (88% snaps; 0.8 PBU, 0.02 INT/g), Andrew Mukuba (99% snaps; 0.3 PBU, 0.16 INT/g), Marcus\u2026"
+         "Strong matchup: soft against the run (27th fewest rush yds to backs of 32).",
+         "Touchdown mark strong: the defence is average in the red zone against backs' rushing TDs (0.69 a game, 15th fewest of 32).",
+         "Goal-line role: 62% of Seattle's inside-10 carries, 51% of red-zone carries, 7% of red-zone targets (15.9 carries, 2.0 targets/g). Share of team rushing TDs: 54%."
         ],
         "early": false
        },
        {
-        "label": "Rome Odunze 3+ receptions",
-        "p": 0.66613,
+        "label": "Dalton Kincaid 2+ receptions",
+        "p": 0.82037,
         "price": null,
         "book": "DraftKings",
         "game": "CHI @ BUF",
         "start_utc": "2026-12-20T01:20:00+00:00",
         "mark": null,
-        "from": "6-leg SGP",
+        "from": "4-leg SGP",
         "why": [
-         "Strong matchup: average against receivers (9th of 32); stepped up a rung on the mismatch.",
-         "Red-zone role: 25% of Chicago's red-zone targets, 50% of end-zone targets (6.4 targets/g, 87% snaps). Share of team receiving TDs: 34%.",
-         "vs BUF secondary: Christian Benford (87% snaps; 0.9 PBU, 0.05 INT/g), Davison Igbinosun (79% snaps; 1.0 PBU, 0.16 INT/g), Maxwell Hairston (54% snaps; 0.3 PBU, 0.02 INT/g), Amani Hooker (97% snaps; 0.9 PBU, 0.28 INT/g),\u2026"
+         "Weak matchup: average against tight ends (11th of 32); conservative rung.",
+         "Red-zone role: 17% of Buffalo's red-zone targets, 9% of end-zone targets (4.5 targets/g, 55% snaps). Share of team receiving TDs: 11%.",
+         "vs CHI linebackers & safeties: T.J. Edwards (92% snaps; 0.03 sacks, 0.2 TFL/g), D'Marco Jackson (46% snaps; 0.03 sacks, 0.1 TFL/g). Chicago allows 6.3 yds/target to TEs (25th most of 30) at a 65% catch rate. CHI has 2\u2026"
         ],
         "early": false
        }
@@ -3923,36 +5432,36 @@
     "next": [
      {
       "title": "2-leg parlay across 2 games",
-      "chance": 0.48566,
+      "chance": 0.4803,
       "price": null,
       "priced": false,
       "exact": true,
       "legs": [
-       "Zach Charbonnet anytime TD",
-       "Luther Burden III 3+ receptions"
+       "Jaxon Smith-Njigba 5+ receptions",
+       "Caleb Williams 30+ pass attempts"
       ],
       "book": "DraftKings"
      },
      {
       "title": "2-leg parlay across 2 games",
-      "chance": 0.47446,
+      "chance": 0.47026,
       "price": null,
       "priced": false,
       "exact": true,
       "legs": [
-       "Cooper Kupp 2+ receptions",
-       "James Cook 60+ rush yds"
+       "DeVonta Smith 30+ rec yds",
+       "D'Andre Swift anytime TD"
       ],
       "book": "DraftKings"
      },
      {
       "title": "2-leg parlay across 2 games",
-      "chance": 0.45851,
+      "chance": 0.46481,
       "price": null,
       "priced": false,
       "exact": true,
       "legs": [
-       "Makai Lemon 2+ receptions",
+       "Joe Milton III 20+ pass attempts",
        "Josh Allen anytime TD"
       ],
       "book": "DraftKings"
@@ -3960,13 +5469,12 @@
     ],
     "notes": [
      "No NFL price is in today's feed, so the range is checked by the algorithm's chance: a slip that pays +100 breaks even at 50% and one that pays +200 at 33.3%. Each option is a rung only when your app shows +100 to +200.",
-     "James Cook anytime TD (68.1%) sits above that range by the algorithm's chance, so a book would normally price it shorter than +100: it is a rung only if your app lists it at +100 or longer."
+     "James Cook anytime TD (69.6%) sits above that range by the algorithm's chance, so a book would normally price it shorter than +100: it is a rung only if your app lists it at +100 or longer."
     ]
    },
    {
     "sport": "NHL",
     "games": [
-     "CGY @ FLA",
      "UTA @ EDM",
      "DAL @ WPG",
      "LAK @ CBJ",
@@ -3976,158 +5484,6 @@
      "SJS @ VAN"
     ],
     "options": [
-     {
-      "id": "2026-12-19-ladder-nhl-1",
-      "sport": "NHL",
-      "date": "2026-12-19",
-      "slot": 1,
-      "pick": true,
-      "kind": "parlay",
-      "title": "2-leg parlay across 2 games",
-      "chance": 0.58764,
-      "miss": 0.41236,
-      "price": 102,
-      "priced": true,
-      "exact": true,
-      "book": "DraftKings",
-      "start_utc": "2026-12-19T17:00:00+00:00",
-      "games": [
-       "BOS @ NJD",
-       "DAL @ WPG"
-      ],
-      "early": true,
-      "note": "Legs from 2 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
-      "parts": [],
-      "made_at": "2026-12-19T16:17:53+00:00",
-      "legs": [
-       {
-        "label": "Connor Brown 1+ points",
-        "p": 0.6489,
-        "price": -120.0,
-        "book": "DraftKings",
-        "game": "BOS @ NJD",
-        "start_utc": "2026-12-19T17:00:00+00:00",
-        "mark": "strong",
-        "from": "Points & assists 2-leg",
-        "why": [
-         "Projected 0.93 points in 19.7 minutes: 14.4 even strength, 3.2 power play, PP1, 2.0 penalty kill (line 1)",
-         "Matchup: strong (tonight's opponent, rink and script move his projection x1.19 from his own baseline)",
-         "NJD expected goals 3.57 before empty net and overtime (0.83 of it on the power play), against Michael DiPietro (too few starts to rate, priced as league average)"
-        ],
-        "early": false
-       },
-       {
-        "label": "Mikko Rantanen 1+ shots on goal",
-        "p": 0.9056,
-        "price": -1000.0,
-        "book": "DraftKings",
-        "game": "DAL @ WPG",
-        "start_utc": "2026-12-20T00:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.43 shots on goal in 19.4 minutes: 16.3 even strength, 3.0 power play, PP1, 0.0 penalty kill (line 1)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
-         "His rates per 60 minutes: 6.3 at even strength, 9.9 on the power play, 3.4 shorthanded (33 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       }
-      ],
-      "locked": true
-     },
-     {
-      "id": "2026-12-19-ladder-nhl-2",
-      "sport": "NHL",
-      "date": "2026-12-19",
-      "slot": 2,
-      "pick": false,
-      "kind": "parlay",
-      "title": "4-leg parlay across 4 games",
-      "chance": 0.55774,
-      "miss": 0.44226,
-      "price": 102,
-      "priced": true,
-      "exact": true,
-      "book": "DraftKings",
-      "start_utc": "2026-12-19T17:00:00+00:00",
-      "games": [
-       "BOS @ NJD",
-       "CGY @ FLA",
-       "UTA @ EDM",
-       "TBL @ TOR"
-      ],
-      "early": true,
-      "note": "Legs from 4 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
-      "parts": [],
-      "made_at": "2026-12-19T16:17:53+00:00",
-      "legs": [
-       {
-        "label": "Arseny Gritsyuk 1+ shots on goal",
-        "p": 0.9073,
-        "price": -1000.0,
-        "book": "DraftKings",
-        "game": "BOS @ NJD",
-        "start_utc": "2026-12-19T17:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.51 shots on goal in 16.7 minutes: 14.5 even strength, 2.0 power play, PP2, 0.2 penalty kill (line 2)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.03 from his own baseline); floor rung",
-         "His rates per 60 minutes: 8.2 at even strength, 13.1 on the power play, 3.0 shorthanded (35 games this season, shrunk toward his position's rate)"
-        ],
-        "early": false
-       },
-       {
-        "label": "Joel Farabee 1+ shots on goal",
-        "p": 0.8899,
-        "price": -650.0,
-        "book": "DraftKings",
-        "game": "CGY @ FLA",
-        "start_utc": "2026-12-19T18:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 2.33 shots on goal in 18.1 minutes: 13.5 even strength, 2.6 power play, PP1, 2.0 penalty kill (line 1)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
-         "His rates per 60 minutes: 7.8 at even strength, 9.5 on the power play, 4.6 shorthanded (36 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       },
-       {
-        "label": "Kasperi Kapanen 1+ shots on goal",
-        "p": 0.8255,
-        "price": -350.0,
-        "book": "DraftKings",
-        "game": "UTA @ EDM",
-        "start_utc": "2026-12-19T20:30:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 1.81 shots on goal in 18.2 minutes: 14.1 even strength, 2.3 power play, PP2, 1.7 penalty kill (line 2)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
-         "His rates per 60 minutes: 5.3 at even strength, 10.6 on the power play, 4.6 shorthanded (37 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       },
-       {
-        "label": "Anthony Cirelli 1+ shots on goal",
-        "p": 0.8368,
-        "price": -425.0,
-        "book": "DraftKings",
-        "game": "TBL @ TOR",
-        "start_utc": "2026-12-20T00:00:00+00:00",
-        "mark": "neutral",
-        "from": "4-leg slip",
-        "why": [
-         "Projected 1.81 shots on goal in 17.2 minutes: 13.6 even strength, 1.7 power play, PP2, 2.0 penalty kill (line 2)",
-         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
-         "His rates per 60 minutes: 5.6 at even strength, 9.5 on the power play, 3.4 shorthanded (26 games this season, shrunk toward his position's rate)"
-        ],
-        "early": true
-       }
-      ],
-      "locked": true
-     },
      {
       "id": "2026-12-19-ladder-nhl-3",
       "sport": "NHL",
@@ -4201,7 +5557,8 @@
         ],
         "early": true
        }
-      ]
+      ],
+      "locked": true
      },
      {
       "id": "2026-12-19-ladder-nhl-4",
@@ -4293,48 +5650,211 @@
         ],
         "early": true
        }
+      ],
+      "locked": true
+     },
+     {
+      "id": "2026-12-19-ladder-nhl-5",
+      "sport": "NHL",
+      "date": "2026-12-19",
+      "slot": 5,
+      "pick": true,
+      "kind": "parlay",
+      "title": "3-leg parlay across 3 games",
+      "chance": 0.4921,
+      "miss": 0.5079,
+      "price": 101,
+      "priced": true,
+      "exact": true,
+      "book": "DraftKings",
+      "start_utc": "2026-12-20T00:00:00+00:00",
+      "games": [
+       "DAL @ WPG",
+       "LAK @ CBJ",
+       "SJS @ VAN"
+      ],
+      "early": true,
+      "note": "Legs from 3 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
+      "parts": [],
+      "made_at": "2026-12-19T18:37:59+00:00",
+      "legs": [
+       {
+        "label": "Charlie Coyle 1+ shots on goal",
+        "p": 0.8807,
+        "price": -750.0,
+        "book": "DraftKings",
+        "game": "LAK @ CBJ",
+        "start_utc": "2026-12-20T00:00:00+00:00",
+        "mark": "neutral",
+        "from": "4-leg slip",
+        "why": [
+         "Projected 2.20 shots on goal in 20.1 minutes: 15.5 even strength, 2.6 power play, PP1, 2.0 penalty kill (line 1)",
+         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
+         "His rates per 60 minutes: 6.0 at even strength, 9.7 on the power play, 2.9 shorthanded (33 games this season, shrunk toward his position's rate)"
+        ],
+        "early": true
+       },
+       {
+        "label": "Wyatt Johnston 1+ points",
+        "p": 0.6444,
+        "price": -185.0,
+        "book": "DraftKings",
+        "game": "DAL @ WPG",
+        "start_utc": "2026-12-20T00:00:00+00:00",
+        "mark": "strong",
+        "from": "4-leg slip",
+        "why": [
+         "Projected 0.92 points in 18.7 minutes: 15.7 even strength, 2.9 power play, PP1, 0.2 penalty kill (line 1)",
+         "Matchup: strong (tonight's opponent, rink and script move his projection x1.09 from his own baseline)",
+         "DAL expected goals 2.93 before empty net and overtime (0.54 of it on the power play), against Stuart Skinner (GSAx +0.07 per 60)"
+        ],
+        "early": true
+       },
+       {
+        "label": "Kiefer Sherwood 1+ shots on goal",
+        "p": 0.8671,
+        "price": -650.0,
+        "book": "DraftKings",
+        "game": "SJS @ VAN",
+        "start_utc": "2026-12-20T03:00:00+00:00",
+        "mark": "neutral",
+        "from": "6-leg slip",
+        "why": [
+         "Projected 2.10 shots on goal in 15.9 minutes: 13.2 even strength, 1.3 power play, PP2, 1.3 penalty kill (line 3)",
+         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+         "His rates per 60 minutes: 7.4 at even strength, 10.2 on the power play, 5.2 shorthanded (30 games this season, shrunk toward his position's rate)"
+        ],
+        "early": true
+       }
+      ]
+     },
+     {
+      "id": "2026-12-19-ladder-nhl-6",
+      "sport": "NHL",
+      "date": "2026-12-19",
+      "slot": 6,
+      "pick": false,
+      "kind": "parlay",
+      "title": "4-leg parlay across 4 games",
+      "chance": 0.48435,
+      "miss": 0.51565,
+      "price": 101,
+      "priced": true,
+      "exact": true,
+      "book": "DraftKings",
+      "start_utc": "2026-12-19T20:30:00+00:00",
+      "games": [
+       "UTA @ EDM",
+       "DAL @ WPG",
+       "LAK @ CBJ",
+       "SJS @ VAN"
+      ],
+      "early": true,
+      "note": "Legs from 4 different games at DraftKings: the book pays the listed prices multiplied, so the price is exact.",
+      "parts": [],
+      "made_at": "2026-12-19T18:37:59+00:00",
+      "legs": [
+       {
+        "label": "Mattias Ekholm 1+ shots on goal",
+        "p": 0.7843,
+        "price": -390.0,
+        "book": "DraftKings",
+        "game": "UTA @ EDM",
+        "start_utc": "2026-12-19T20:30:00+00:00",
+        "mark": "neutral",
+        "from": "6-leg slip",
+        "why": [
+         "Projected 1.68 shots on goal in 20.5 minutes: 18.8 even strength, 0.1 power play, 1.6 penalty kill (pair 1)",
+         "Matchup: neutral (tonight's opponent, rink and script move his projection x0.97 from his own baseline); floor rung",
+         "His rates per 60 minutes: 5.2 at even strength, 5.6 on the power play, 2.0 shorthanded (35 games this season, shrunk toward his position's rate)"
+        ],
+        "early": true
+       },
+       {
+        "label": "Brandt Clarke 1+ shots on goal",
+        "p": 0.847,
+        "price": -575.0,
+        "book": "DraftKings",
+        "game": "LAK @ CBJ",
+        "start_utc": "2026-12-20T00:00:00+00:00",
+        "mark": "neutral",
+        "from": "8-leg slip",
+        "why": [
+         "Projected 2.06 shots on goal in 21.4 minutes: 18.3 even strength, 2.8 power play, PP1, 0.3 penalty kill (pair 1)",
+         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.01 from his own baseline); floor rung",
+         "His rates per 60 minutes: 5.4 at even strength, 7.7 on the power play, 1.1 shorthanded (32 games this season, shrunk toward his position's rate)"
+        ],
+        "early": true
+       },
+       {
+        "label": "Miro Heiskanen 1+ shots on goal",
+        "p": 0.8292,
+        "price": -525.0,
+        "book": "DraftKings",
+        "game": "DAL @ WPG",
+        "start_utc": "2026-12-20T00:00:00+00:00",
+        "mark": "neutral",
+        "from": "4-leg slip",
+        "why": [
+         "Projected 1.95 shots on goal in 25.6 minutes: 19.3 even strength, 2.8 power play, PP1, 3.5 penalty kill (pair 1)",
+         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.07 from his own baseline); floor rung",
+         "His rates per 60 minutes: 4.3 at even strength, 5.2 on the power play, 3.0 shorthanded (28 games this season, shrunk toward his position's rate)"
+        ],
+        "early": true
+       },
+       {
+        "label": "Ivar Stenberg 1+ shots on goal",
+        "p": 0.8793,
+        "price": -700.0,
+        "book": "DraftKings",
+        "game": "SJS @ VAN",
+        "start_utc": "2026-12-20T03:00:00+00:00",
+        "mark": "neutral",
+        "from": "4-leg slip",
+        "why": [
+         "Projected 2.08 shots on goal in 17.6 minutes: 14.9 even strength, 2.7 power play, PP1, 0.0 penalty kill (line 1)",
+         "Matchup: neutral (tonight's opponent, rink and script move his projection x1.05 from his own baseline); floor rung",
+         "His rates per 60 minutes: 5.8 at even strength, 10.1 on the power play, 3.4 shorthanded (38 games this season, shrunk toward his position's rate)"
+        ],
+        "early": true
+       }
       ]
      }
     ],
     "next": [
      {
-      "title": "4-leg parlay across 4 games",
-      "chance": 0.50435,
-      "price": 102,
-      "priced": true,
-      "exact": true,
-      "legs": [
-       "Aaron Ekblad 1+ shots on goal",
-       "Ryan Nugent-Hopkins 1+ shots on goal",
-       "Brandt Clarke 1+ shots on goal",
-       "Ivar Stenberg 1+ shots on goal"
-      ],
-      "book": "DraftKings"
-     },
-     {
       "title": "3-leg parlay across 3 games",
-      "chance": 0.4921,
-      "price": 101,
+      "chance": 0.45935,
+      "price": 108,
       "priced": true,
       "exact": true,
       "legs": [
-       "Charlie Coyle 1+ shots on goal",
-       "Wyatt Johnston 1+ points",
-       "Kiefer Sherwood 1+ shots on goal"
+       "Ryan Nugent-Hopkins 1+ shots on goal",
+       "Artemi Panarin 1+ points",
+       "Macklin Celebrini 1+ points"
       ],
       "book": "DraftKings"
      },
      {
-      "title": "4-leg parlay across 4 games",
-      "chance": 0.47193,
-      "price": 101,
+      "title": "Connor McDavid anytime goal scorer",
+      "chance": 0.4539,
+      "price": 110,
       "priced": true,
       "exact": true,
       "legs": [
-       "Matt Coronato 1+ shots on goal",
-       "Mattias Ekholm 1+ shots on goal",
-       "Miro Heiskanen 1+ shots on goal",
-       "Macklin Celebrini 1+ points"
+       "Connor McDavid anytime goal scorer"
+      ],
+      "book": "DraftKings"
+     },
+     {
+      "title": "2-leg parlay across 2 games",
+      "chance": 0.43492,
+      "price": 110,
+      "priced": true,
+      "exact": true,
+      "legs": [
+       "Leon Draisaitl anytime goal scorer",
+       "Brayden Point 1+ shots on goal"
       ],
       "book": "DraftKings"
      }
