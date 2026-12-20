@@ -72,7 +72,8 @@ SETTINGS = {
     # Owner, 16 December 2026: "Gods Eye Ladder challenge options as well. ( GO DEEP )". On a date listed here the list of
     # plays next in line is this long instead of `next`. The two options a sport and every rule stay as they are.
     # Owner, 18 December 2026: "go deep on the ladder options and publish".
-    "next_by_date": {"2026-12-16": 8, "2026-12-18": 8},
+    # Owner, 20 December 2026: "Go deep and refresh the afternoon slate" (master session's reading, as on 16 December).
+    "next_by_date": {"2026-12-16": 8, "2026-12-18": 8, "2026-12-20": 8},
 }
 SCORER = re.compile(r" anytime goal scorer$")
 SCORER_NOTE = "Made on the owner's request from anytime goal scorers only: each option is the most likely listed scorer play in the range."
