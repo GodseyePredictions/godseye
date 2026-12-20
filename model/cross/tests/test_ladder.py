@@ -283,6 +283,22 @@ def test_on_a_date_the_owner_asked_for_a_sport_uses_anytime_goal_scorers_only(tm
     assert plain["options"][0]["title"] == "One 1+ shots on goal" and ladder.SCORER_NOTE not in plain["notes"]
 
 
+def test_on_a_date_the_owner_asked_for_a_sport_uses_goal_scorers_and_point_getters_only(tmp_path):
+    night = nhl_night()
+    sc = lambda who, prob, price: {"label": f"{who} anytime goal scorer", "market": "atg", "prob": prob, "price": price, "book": "draftkings", "matchup": "neutral"}  # noqa: E731
+    pt = lambda who, prob, price: {"label": f"{who} 1+ points", "market": "pts", "prob": prob, "price": price, "book": "draftkings", "matchup": "neutral"}  # noqa: E731
+    night["games"][2]["tickets"][0]["legs"].append(sc("Five", 0.44, 120.0))
+    night["games"][3]["tickets"][0]["legs"].append(pt("Six", 0.62, -150.0))
+    night["games"][1]["tickets"][0]["legs"].append(pt("Seven", 0.70, -200.0))
+    c = {**ladder.SETTINGS, "scorers_only": {}, "scorers_points": {"NHL": ["2026-12-03"]}}
+    nhl = ladder.build(sources(tmp_path, nhl=night), NOW, {"slips": []}, c=c)["sports"][1]
+    labels = [l["label"] for o in nhl["options"] + nhl["next"] for l in o["legs"] if isinstance(l, dict)] + [l for o in nhl["next"] for l in o["legs"] if isinstance(l, str)]
+    assert nhl["options"] and labels and all(l.endswith(" anytime goal scorer") or l.endswith(" 1+ points") for l in labels)
+    assert nhl["notes"][0] == ladder.SCORER_POINTS_NOTE
+    plain = ladder.build(sources(tmp_path, nhl=night), NOW, {"slips": []}, c={**c, "scorers_points": {}})["sports"][1]
+    assert ladder.SCORER_POINTS_NOTE not in plain["notes"]
+
+
 def test_on_a_date_the_owner_asked_to_go_deep_more_plays_are_listed_next_in_line(tmp_path):
     night = nhl_night()
     l = lambda who, prob, price: {"label": f"{who} 1+ shots on goal", "market": "sog", "prob": prob, "price": price, "book": "draftkings", "matchup": "neutral"}  # noqa: E731

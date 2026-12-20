@@ -135,6 +135,7 @@ for (const x of considered) {
 
 // ---- search: team by team, keeping the best partial slips of each size by the product of chances
 const teams = [...new Set(pool.map((x) => x.team))];
+const ONE_TEAM = process.env.NFL_ATD_ONE_TEAM === "1";
 const TWO_BACKS = Number(process.env.NFL_ATD_BACKS ?? 1) >= 2;
 function options(team: string, oneEach: boolean, n: number, from: P[] = pool): P[][] {
   const ps = from.filter((x) => x.team === team).sort((a, b) => b.p - a.p);
@@ -152,7 +153,9 @@ function options(team: string, oneEach: boolean, n: number, from: P[] = pool): P
 type C = { legs: P[]; naive: number };
 function search(n: number, from: P[] = pool, keep = NFL_ATD.keep): C[] {
   // several scorers from one game or team may share a slip (owner, 26 November); the correlation engine prices that in
-  const oneEach = false;
+  // owner, 20 December 2026 ("you also put 3 ATDS on the 11am slate from the same team ... pick 1"): NFL_ATD_ONE_TEAM=1 keeps a slip
+  // across games to one scorer a team, the team's best that the rest of the slip allows
+  const oneEach = ONE_TEAM;
   let states: C[] = [{ legs: [], naive: 1 }];
   for (const t of [...new Set(from.map((x) => x.team))]) {
     const next: C[] = [];
@@ -260,7 +263,7 @@ const out = { made_at: new Date().toISOString(), label: process.env.NFL_ATD_LABE
   anchor: ANCHOR.map(when), stopped, reads,
   rules: ["Ground: a back goes on only when his matchup clears (not weak once the run defence is checked); a quarterback only when the defence he faces is not stingy against the run.",
     "Air (receivers and tight ends): only when the matchup clears, i.e. not weak once the defence is checked. A defence stingy against his position pulls a player down a step; a soft one lifts him.",
-    "Several scorers from one game or one team may share a slip; the chance shown accounts for teammates sharing touchdowns.",
+    ONE_TEAM ? "One scorer a team on every slip here, on the owner's request (20 December): the team's most likely scorer who clears." : "Several scorers from one game or one team may share a slip; the chance shown accounts for teammates sharing touchdowns.",
     ...(ANCHOR.length ? [`Carry-over: every slip here carries a scorer who clears in ${ANCHOR.map((g) => `${G[g].away} @ ${G[g].home}`).join(", ")} and the rest from the later games, so it starts with that game and carries into the others. It locks at the first kick-off. The later legs are on today's injury reports: confirm them before their games.`] : []),
     SIZES.some((n) => n > 2) ? "Slips of three or more scorers are built here on the owner's request." : `Touchdown parlays are doubles only, and none under ${Math.round(NFL_ATD.slipMinChance * 100)}%: slips of three or more scorers are not built.`,
     ...(pool.some((x) => x.asked) ? [`On the owner's read, ${pool.filter((x) => x.asked).map((x) => x.name).join(" and ")} may go on a slip although the algorithm keeps ${pool.filter((x) => x.asked).length > 1 ? "them" : "him"} off touchdown parlays. The chance shown is still the algorithm's, and every slip that carries ${pool.filter((x) => x.asked).length > 1 ? "one of them" : "him"} says so.`] : []),

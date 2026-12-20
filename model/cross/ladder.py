@@ -66,12 +66,19 @@ SETTINGS = {
     # Owner, 15 December 2026: "Use nhl goal scorers for godseye ladder". On a date listed here a sport's options are
     # made only of its issued anytime goal scorer legs; no same-game join stands in. By date, on request.
     "scorers_only": {"NHL": ["2026-12-15"]},
+    # Owner, 18 December 2026: "publish for Godseye Ladder challenge / Goal Scorer or Point getter". On a date listed here a
+    # sport's options are made only of its issued anytime goal scorer and 1+ point legs; no same-game join stands in.
+    "scorers_points": {"NHL": ["2026-12-18"]},
     # Owner, 16 December 2026: "Gods Eye Ladder challenge options as well. ( GO DEEP )". On a date listed here the list of
     # plays next in line is this long instead of `next`. The two options a sport and every rule stay as they are.
-    "next_by_date": {"2026-12-16": 8},
+    # Owner, 18 December 2026: "go deep on the ladder options and publish".
+    "next_by_date": {"2026-12-16": 8, "2026-12-18": 8},
 }
 SCORER = re.compile(r" anytime goal scorer$")
 SCORER_NOTE = "Made on the owner's request from anytime goal scorers only: each option is the most likely listed scorer play in the range."
+POINTS = re.compile(r" 1\+ points$")
+SCORER_POINTS_NOTE = ("Made on the owner's request from anytime goal scorers and 1+ point getters only: each option is the most likely "
+                      "listed play of those legs in the range.")
 SPORTS = ("NFL", "NHL", "NBA")
 LINE_MARKETS = {"ml", "spread", "total"}
 TEST_SPORTS = {"NHL": "NHL slips are test slips: the NHL engine has not yet been checked against closing prices. Weigh that before putting a rung on one."}
@@ -381,15 +388,20 @@ def build(sources: dict, now: datetime, ledger: dict, slip_parts: list[dict] = (
         parts = [p for p in list(slip_parts) + list(line_parts) if p["sport"] == sport and not (p["kind"] == "slip" and p["title"] == "Moneyline")]
         held = {o["slot"]: o for o in shown if o["sport"] == sport and o["date"] == date}
         scorers = date in (c.get("scorers_only") or {}).get(sport, [])
+        points = not scorers and date in (c.get("scorers_points") or {}).get(sport, [])
         c_day = {**c, "next": (c.get("next_by_date") or {}).get(date, c["next"])}
         if scorers:              # on request: anytime goal scorer legs only, and no same-game join in their place
             legs, parts = [l for l in legs if SCORER.search(l["label"])], []
+        if points:               # on request: anytime goal scorer and 1+ point legs only, and no same-game join in their place
+            legs, parts = [l for l in legs if SCORER.search(l["label"]) or POINTS.search(l["label"])], []
         games = sorted({l["game"] for l in legs}, key=lambda g: (min(l["start_utc"] for l in legs if l["game"] == g), g))
         if held:                 # a refill: only games far enough off that there is time to place it
             legs, parts = [l for l in legs if _utc(l["start_utc"]) >= lead], [p for p in parts if _utc(p["start_utc"]) >= lead]
         options, after, notes = sport_options(sport, legs, parts, held, date, made, c_day, plan)
         if scorers:
             notes = [SCORER_NOTE] + notes
+        if points:
+            notes = [SCORER_POINTS_NOTE] + notes
         issued += [o for o in options if not o.get("locked")]
         options = sorted([o for o in options if not o.get("locked")] + [o for o in options if o.get("locked")][-c["show_locked"]:], key=lambda o: o["slot"])
         if not options:          # nothing for today yet: last night's locked options stay up until they age out
