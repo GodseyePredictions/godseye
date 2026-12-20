@@ -1,10 +1,11 @@
 """The export "Build Your SGP" reads: listed rungs only, the engine's own chances, and pair correlations that give
 back what the game's simulations counted."""
 import json
+import math
+from statistics import NormalDist
 
 import numpy as np
 import pytest
-from scipy.stats import multivariate_normal, norm
 
 from nhl import audit_export, explain, tickets
 from nhl.sim import game_sim
@@ -12,9 +13,20 @@ from nhl.tests.conftest import copy_config
 from nhl.tests.test_engine import open_gates, world  # noqa: F401  (the simulated game)
 
 
+def both_under(pa: float, pb: float, r: float) -> float:
+    """The chance two correlated normal draws are both under their thresholds, by integrating one draw's density
+    times the other's conditional chance: a different route from the one the export takes, and no scipy."""
+    N = NormalDist()
+    h, k = N.inv_cdf(pa), N.inv_cdf(pb)
+    x = np.linspace(-9.0, h, 40001)
+    cond = 0.5 * (1 + np.vectorize(math.erf)((k - r * x) / math.sqrt(2 * (1 - r * r))))
+    y = np.exp(-x * x / 2) / math.sqrt(2 * math.pi) * cond
+    return float(((y[1:] + y[:-1]) / 2 * np.diff(x)).sum())
+
+
 def test_the_copula_correlation_gives_back_the_pair_chance():
     for pa, pb, r in [(0.9, 0.7, 0.4), (0.35, 0.6, -0.3), (0.8, 0.8, 0.0), (0.3, 0.92, 0.75)]:
-        both = float(multivariate_normal(mean=[0, 0], cov=[[1, r], [r, 1]]).cdf([norm.ppf(pa), norm.ppf(pb)]))
+        both = both_under(float(pa), float(pb), float(r))
         assert float(audit_export.copula_corr(np.array([pa]), np.array([pb]), np.array([both]))[0]) == pytest.approx(r, abs=0.005)
     # legs that always hit together are capped, not sent to 1
     assert float(audit_export.copula_corr(np.array([0.5]), np.array([0.5]), np.array([0.5]))[0]) == pytest.approx(0.95, abs=0.001)
@@ -68,7 +80,7 @@ def test_pair_correlations_match_the_simulated_games(world):
         both = float((x["hits"] & y["hits"]).mean())                 # what the engine counts for the two legs together
         if abs(r) >= 0.9499:
             continue                                                 # capped
-        model = float(multivariate_normal(mean=[0, 0], cov=[[1, r], [r, 1]]).cdf([norm.ppf(pa), norm.ppf(pb)]))
+        model = both_under(float(pa), float(pb), float(r))
         assert model == pytest.approx(both, abs=0.004)
     # a weak pair is left out of the file at the default setting
     small = audit_export.game_audit(game, T["legs"], copy_config(), ex)
