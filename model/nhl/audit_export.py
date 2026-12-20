@@ -10,15 +10,27 @@ both hit in c of the simulated games, the r for which a two-normal draw clears b
 Nothing is fitted to a price and nothing here picks a leg: the engine's own slips are built before this runs.
 """
 import json
+import math
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import norm
+from statistics import NormalDist
 
 AUDIT = Path(__file__).parent / "output" / "nhl_audit.json"
 
 # Gauss-Legendre points for the integral in Plackett's identity
 _X, _W = np.polynomial.legendre.leggauss(24)
+# the normal curve from the standard library, so the engine needs nothing beyond numpy
+_erf = np.vectorize(math.erf, otypes=[float])
+_inv = np.vectorize(NormalDist().inv_cdf, otypes=[float])
+
+
+def _cdf(x):
+    return 0.5 * (1 + _erf(np.asarray(x, float) / math.sqrt(2)))
+
+
+def _ppf(p):
+    return _inv(np.clip(np.asarray(p, float), 1e-12, 1 - 1e-12))
 
 
 def both_normal(h: np.ndarray, k: np.ndarray, r: np.ndarray) -> np.ndarray:
@@ -27,13 +39,13 @@ def both_normal(h: np.ndarray, k: np.ndarray, r: np.ndarray) -> np.ndarray:
     h, k, r = (np.asarray(v, float)[..., None] for v in (h, k, r))
     t = 0.5 * r * (_X + 1.0)                                             # 0..r
     dens = np.exp(-(h * h - 2 * h * k * t + k * k) / (2 * (1 - t * t))) / (2 * np.pi * np.sqrt(1 - t * t))
-    return norm.cdf(h[..., 0]) * norm.cdf(k[..., 0]) + 0.5 * r[..., 0] * (dens * _W).sum(-1)
+    return _cdf(h[..., 0]) * _cdf(k[..., 0]) + 0.5 * r[..., 0] * (dens * _W).sum(-1)
 
 
 def copula_corr(pa: np.ndarray, pb: np.ndarray, pab: np.ndarray, cap: float = 0.95) -> np.ndarray:
     """The correlation at which two legs with chances pa and pb both hit pab of the time. Bisection; capped."""
     pa, pb, pab = (np.asarray(v, float) for v in (pa, pb, pab))
-    h, k = norm.ppf(pa), norm.ppf(pb)                                    # a leg hits when its draw is under its threshold
+    h, k = _ppf(pa), _ppf(pb)                                    # a leg hits when its draw is under its threshold
     lo, hi = np.full(pa.shape, -cap), np.full(pa.shape, cap)
     for _ in range(40):
         mid = (lo + hi) / 2
