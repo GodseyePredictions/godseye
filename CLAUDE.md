@@ -305,6 +305,14 @@ Owner, 13 December, before the 1:00 pm ET games: "lets run 11am PST games for Mu
 - **The early window's cross-game parlays** (`cross_early` in `scripts/nfl-combos.py`, shown on the Cross Game Parlays tab): the same joins by slip type as `cross_parlays`, from the early-window games only. Standing-rule picks only, so SGP + 2 and + 3 anytime TDs are never parts; nothing under 5%, and a join not issued says its chance.
 - **The early window's touchdown slips** at the sizes asked for (`NFL_EARLY_ATD_SIZES`, read by `scripts/nfl-slate.sh` for `nfl_atd_slips_early.json`; the full slate's stay doubles). Every scorer must clear his matchup and touchdown mark, as on every touchdown parlay; sizes of 5 legs or more are shown under 5% labelled Longshot, and from 6 legs the second variation is air-led (6 December). Singles are the board's.
 
+### One scorer a team on cross-game touchdown slips (owner, 20 December 2026)
+
+Owner, 20 December, of the 11:00 am touchdown slips: "you also put 3 ATDS on the 11am slate from the same team. Chase Brown - Jamar Chase - andd Joe Burrow pick 1".
+
+- **On request: `NFL_ATD_ONE_TEAM=1`** to `scripts/nfl-slate.sh` (read by `scripts/nfl-atd-slips.ts`); every re-run that day carries it. A touchdown slip across games carries at most one scorer a team: the search takes the team's scorer that gives the slip its highest chance. Nothing else changes: every scorer still clears his matchup and touchdown mark, sizes of 5 legs or more are shown under 5% labelled Longshot, and a size the teams cannot fill is not built.
+- It sets aside "several scorers from one team may share a slip" (26 November) for the cross-game touchdown slips. A game's own touchdown slips and SGPs are untouched.
+- It is for the 20 December slate. Whether it holds on every slate is the owner's to say (master session's reading).
+
 ### A later run the same day (owner, 13 December 2026)
 
 Owner, 13 December, with the 1:00 pm ET games in progress: "Run the afternoon games and refresh all line ups and check weather".
