@@ -9,9 +9,9 @@
  * Unrated legs are kept on the slip, labelled, and left out of every number.
  */
 import { impliedProb, toDecimal } from "../odds.ts";
-import { auditParsed, TICKET_RULES, type LegAudit } from "../advisor/audit.ts";
+import { auditParsed, NHL_SGP_RULES, TICKET_RULES, type LegAudit } from "../advisor/audit.ts";
 import { fairAmerican, jointProbability, legCorrelation } from "../advisor/joint.ts";
-import { MARKET_LABEL, type Catalog, type Market, type RatedLeg, type Side, type Sport } from "../advisor/legs.ts";
+import { MARKET_LABEL, scorerMarket, type Catalog, type Market, type RatedLeg, type Side, type Sport } from "../advisor/legs.ts";
 import { sizeBet, type Account, type Sizing, type Tonight } from "../staking.ts";
 
 /** Settings for grading and suggestions. Ticket floors live in TICKET_RULES (per sport). */
@@ -91,7 +91,7 @@ export function ruleCheck(sport: Sport, rated: RatedLeg[], unrated: number): Sli
   const rules = TICKET_RULES[sport];
   const total = rated.length + unrated;
   if (total < 2) return out;
-  const props = rated.filter((l) => l.market !== "atd");
+  const props = rated.filter((l) => !scorerMarket(l.market));
   const below = props.filter((l) => l.prob < rules.floor);
   if (below.length)
     out.push({ level: "info", rule: "floor", detail: `${below.length} leg${below.length > 1 ? "s are" : " is"} under the ${pct(rules.floor)} floor Godseye uses for parlay legs.` });
@@ -105,6 +105,14 @@ export function ruleCheck(sport: Sport, rated: RatedLeg[], unrated: number): Sli
   const singles = rated.filter((l) => l.singlesOnly);
   if (singles.length)
     out.push({ level: "warn", rule: "singles-only", detail: `${[...new Set(singles.map((l) => l.player))].join(", ")}: the algorithm plays ${singles.length > 1 ? "these players" : "this player"} as a single only this week.` });
+  if (sport === "NHL") {
+    const scorers = rated.filter((l) => l.market === "nhl_goals");
+    if (scorers.length > NHL_SGP_RULES.maxScorers)
+      out.push({ level: "info", rule: "scorers", detail: `${scorers.length} goal-scorer legs. The engine's own same-game slips carry at most ${NHL_SGP_RULES.maxScorers}.` });
+    const weak = rated.filter((l) => l.mark === "weak");
+    if (weak.length)
+      out.push({ level: "warn", rule: "weak-matchup", detail: `${[...new Set(weak.map((l) => l.player))].join(", ")}: marked a weak matchup tonight. The engine keeps weak matchups off its own slips.` });
+  }
   if (rules.maxRebounds !== null && rated.filter((l) => l.market === "reb").length > rules.maxRebounds)
     out.push({ level: "warn", rule: "rebounds", detail: `More than ${rules.maxRebounds} rebound leg. Godseye allows at most ${rules.maxRebounds} on a slip.` });
   if (unrated)
@@ -144,7 +152,7 @@ export function gradeSlip(input: SlipLegInput[], catalog: Catalog, opts: GradeOp
       if (statusIn(m.injury, GRADE_CONFIG.outStatuses)) flags.push("out");
       else if (statusIn(m.injury, GRADE_CONFIG.doubtStatuses)) flags.push("questionable");
       if (m.singlesOnly && input.length > 1) flags.push("singles-only");
-      if (m.market !== "atd" && m.prob < rules.floor && input.length > 1) flags.push("below-floor");
+      if (!scorerMarket(m.market) && m.prob < rules.floor && input.length > 1) flags.push("below-floor");
     }
     return { ...a, odds, implied: odds === null ? null : impliedProb(odds), injury: m?.injury ?? null, risk: m?.risk ?? null, withRest, flags };
   });

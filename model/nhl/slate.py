@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from nhl import calibrate, context, explain, gates as gates_mod, props, store, tickets
+from nhl import audit_export, calibrate, context, explain, gates as gates_mod, props, store, tickets
 from nhl.ingest import refs
 from nhl.sim import game_sim
 
@@ -171,7 +171,7 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
             "notes": G["notes"] + T.get("notes", []), "projections": sorted(proj, key=lambda x: -x["toi_min"]),
             "paper": paper, "sims": S.n, "gates_ok": bool(gates_ok), "preview": bool(cfg["gates"].get("preview")),
             "prop_prices": bool(prop_prices or not cfg["gates"].get("require_book_rung")),
-            "_legs": T["legs"], "_multi_part": T.get("multi_part"), "_line_pick": T.get("line_pick"),
+            "_legs": T["legs"], "_explain": ex, "_multi_part": T.get("multi_part"), "_line_pick": T.get("line_pick"),
             "goalies_ok": bool(G["goalies_ok"]), "unlisted_reads": reads,
             "sog_steps": T.get("sog_steps", []), "sog_board": T.get("sog_board", [])}
 
@@ -326,6 +326,7 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
 
     recent = explain.recent_form(tables, as_of)
     games, skipped = [], [f"{x}: not run yet" for x in not_asked]
+    audits = {}
     prev = json.loads(SLATE.read_text()) if SLATE.exists() else {}
     kept = {g["game_id"]: g for g in prev.get("games", [])} if prev.get("date") == date_et else {}
     for g in sched:
@@ -345,6 +346,8 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
                 out = run_game(g, ctx_early(), tables, con, ecfg, as_of, recent=recent)
                 out["early"] = True
             out["made_after_start"] = bool(started)
+            if not started:                                       # what "Build Your SGP" scores a member's slip from (owner, 18 December 2026)
+                audits[out["game_id"]] = audit_export.game_audit(out, out["_legs"], cfg, out["_explain"])
             games.append(out)
         except Exception as e:                                    # one game's failure must not lose the slate
             skipped.append(f"{g['away']} @ {g['home']}: not run ({type(e).__name__}: {e})")
@@ -439,7 +442,7 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
         t["made_at"], t["start_utc"] = as_of, min(starts[i] for i in t["game_ids"])
     multis = join_locked(multis, locked_all, date_et)
     for g in games:
-        g.pop("_legs", None); g.pop("_multi_part", None); g.pop("_line_pick", None)
+        g.pop("_legs", None); g.pop("_multi_part", None); g.pop("_line_pick", None); g.pop("_explain", None)
     mixed = any(g.get("early") for g in games) and not early
     multi_notes = merge_notes(sp_notes + ap_notes + price_notes, prev.get("multi_notes", []) if prev.get("date") == date_et else [], locked)
     slate = {"date": date_et, "made_at": as_of, "games": games, "multi": multis, "multi_notes": multi_notes,
@@ -452,6 +455,7 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
     OUT.mkdir(exist_ok=True)
     SLATE.write_text(json.dumps(slate, indent=1, default=str))
     SITE.write_text(json.dumps(site_export(slate, cfg), indent=1, default=str))
+    audit_export.write(slate, audits, SITE.with_name(audit_export.AUDIT.name))
     if preview and not early:
         return slate                                              # a preview is shown, never logged or graded
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"tickets": []}

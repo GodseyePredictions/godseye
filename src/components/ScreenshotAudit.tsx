@@ -58,12 +58,15 @@ function stakeLine(s: Sizing | null, hasAccount: boolean) {
 
 type Step = "upload" | "confirm" | "result";
 
-export function ScreenshotAudit({ defaultSport = "NFL" }: { defaultSport?: Sport }) {
+/** The sports a screenshot is read for. The NHL has its own builder and audit (src/components/NhlBuilder.tsx). */
+type ShotSport = Exclude<Sport, "NHL">;
+
+export function ScreenshotAudit({ defaultSport = "NFL" }: { defaultSport?: ShotSport }) {
   const [step, setStep] = useState<Step>("upload");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [draft, setDraft] = useState<SlipDraft | null>(null);
-  const [sport, setSport] = useState<Sport>(defaultSport);
+  const [sport, setSport] = useState<ShotSport>(defaultSport);
   const [legCount, setLegCount] = useState("");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [catalogFailed, setCatalogFailed] = useState(false);
@@ -250,7 +253,7 @@ export function ScreenshotAudit({ defaultSport = "NFL" }: { defaultSport?: Sport
             </label>
             <label className="t-field t-narrow">
               <span>Sport</span>
-              <select value={sport} onChange={(e) => setSport(e.target.value as Sport)}>
+              <select value={sport} onChange={(e) => setSport(e.target.value as ShotSport)}>
                 <option>NFL</option>
                 <option>NBA</option>
               </select>

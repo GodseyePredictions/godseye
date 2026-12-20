@@ -9,13 +9,16 @@ import { neighbours } from "@/lib/gameTabs";
 
 export type GameTab = { id: string; label: string; sub: string };
 
-export function GameTabs({ base, core = base, current, coreSub, games }: { base: string; core?: string; current: string | null; coreSub: string; games: GameTab[] }) {
+export function GameTabs({ base, core = base, current, coreSub, games, showCore = true }: { base: string; core?: string; current: string | null; coreSub: string; games: GameTab[]; showCore?: boolean }) {
   return (
     <nav className="gtabs" aria-label="Games">
-      <a className="gchip" href={`#${core}`} aria-current={current === null ? "page" : undefined}>
-        <b>Core card</b>
-        <small>{coreSub}</small>
-      </a>
+      {/* a view with no core card (the NBA builder) lists the games only */}
+      {showCore && (
+        <a className="gchip" href={`#${core}`} aria-current={current === null ? "page" : undefined}>
+          <b>Core card</b>
+          <small>{coreSub}</small>
+        </a>
+      )}
       {games.map((g) => (
         <a className="gchip" href={`#${base}.${g.id}`} aria-current={current === g.id ? "page" : undefined} key={g.id}>
           <b>{g.label}</b>

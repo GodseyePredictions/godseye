@@ -321,3 +321,9 @@ calibration:                      # owner, 28 November 2026: self-learning from 
   max_shift: 0.35                 # cap on the log-odds shift (about 75% -> 68% or 81%)
   min_prob: 0.02                  # legs outside this range are left out of the fit
   max_prob: 0.98
+
+audit_export:                     # owner, 18 December 2026: what "Build Your SGP" scores a member's slip from (model/nhl/audit_export.py)
+  min_corr: 0.08                  # a pair that moves together less than this is left out of the file and counts as unrelated
+  corr_places: 2
+  pair_min_prob: 0.05             # a pair with a leg under 5% is too thinly sampled in 20,000 games to measure; it counts as unrelated
+  skip_lines: ["Listed at", "Hit in", "Calibrated from"]   # breakdown lines the leg's own numbers already say (price, raw and calibrated chance)
