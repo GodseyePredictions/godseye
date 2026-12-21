@@ -57,6 +57,7 @@ const NBA_BANDS: [string, string][] = [
   ["band_safe6", "Safe 6-leg"],
   ["band_real6", "Realistic 6-leg"],
   ["band_up6", "Upside 6-leg"],
+  ["higher_4", "Higher milestones 4-leg"],
   ["star_6", "Star 6-leg"],
   ["star_8", "Star 8-leg"],
 ];
