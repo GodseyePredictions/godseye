@@ -296,6 +296,17 @@ Owner, 10 December, after MIN @ NE was built at the standing sizes only: "Nfl is
 - **The builder is "Build Your SGP"** in the NFL menu, with "Audit slip" beside it, right after Game Slips (`src/components/ConsoleApp.tsx`). On a phone the menu is one sideways strip, and the builder sat out of sight at its far end. The builder (`#mysgp`) and the audit (`#audit`) are checked in the built page before every publish that changes the NFL side: add legs, see them scored, open the audit and see its swap options.
 - **The core card shows on a one-game day too** (`CoreCard` in `src/components/NflTonight.tsx`; master session, 10 December). It used to show nothing with one game, which left the opening view empty and without its link to the builder.
 
+### The trimmed card (owner, 21 December 2026)
+
+After the grading of 14 to 20 December (the legs hit as called; the long slips and the relaxed fills carried the misses), the master session showed the owner what each sport would have cashed on fewer slip types and asked: "Do you want me to switch NFL and NHL to the trimmed card starting tonight?" Owner: "Yes switch NFL and NHL to the trimmed card".
+
+- **Every NFL slate from 21 December is built as:** `NFL_SGP_SIZES="4,6" NFL_SGP_TD_SIZES="4"` to `scripts/nfl-slate.sh`, and none of `NFL_SGP_TDS`, `NFL_TD_SIZES`, `NFL_ON_REQUEST`, `NFL_PROPS_RELAX`. So a game gets its 4-leg and 6-leg props SGPs, a 4-leg SGP + one anytime TD, its touchdown double and the board's singles, all under the standing rules. This replaces the game-night build of 10 December as the default.
+- **`NFL_SGP_TD_SIZES`** (read by `scripts/nfl-today.ts`) names the props sizes that also get a slip with one anytime TD; not set, every size does.
+- **Stopped unless the owner asks for one by name:** the 8-leg SGP, 6- and 8-leg SGP + anytime TD, SGP + 2 or 3 anytime TDs, touchdown triples and longer, and sizes filled under relaxed rules. The flags that build them are unchanged and stay on request.
+- A size the standing rules cannot build is listed on the game's tab with the reason and is not filled.
+- Cross-game parlays and the cross-game touchdown doubles are built as before from the slips issued.
+- The cap on how many of a game's slips one leg may sit on, proposed with it, is not built yet.
+
 ### The early window's parlays and SGP + 3 anytime TDs (owner, 13 December 2026)
 
 Owner, 13 December, before the 1:00 pm ET games: "lets run 11am PST games for Multi game parlays for SGPS / lets run 11am ATD slips - singles doubles triples quads 5 6 7 8 10 ATDS / remember its SGP 4 leg 6 leg 8 leg / Sgp 4 leg 1 Atd 6 leg 1 atd 8 leg 1 atd / sgp 4 leg 2 atd 6 leg 2 atd 8 leg 2 atd / Where this applies - 6 leg with 3 atds 8 leg 3 atds 10 leg 3 atds / Please issue ATD PARLAYS based on matchuos as well". The owner's 11:00 am is the 1:00 pm ET window.

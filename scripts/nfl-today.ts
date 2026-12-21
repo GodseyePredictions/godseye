@@ -72,6 +72,10 @@ calibrateLegs(cat.legs, SHIFTS);
 const askedSizes = (v: string | undefined, min: number) => (v ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n >= min);
 const SIZES = askedSizes(process.env.NFL_SGP_SIZES, 2).length ? askedSizes(process.env.NFL_SGP_SIZES, 2) : NFL_TODAY.sizes;
 const TWO_TDS = Number(process.env.NFL_SGP_TDS ?? 1) >= 2;
+// The trimmed card (owner, 21 December 2026: "Yes switch NFL and NHL to the trimmed card"): NFL_SGP_TD_SIZES="4" names the
+// props sizes that also get a slip with one anytime TD. Not set, every size does, as before.
+const TD_ON_SIZES = askedSizes(process.env.NFL_SGP_TD_SIZES, 2);
+const tdOn = (n: number) => !TD_ON_SIZES.length || TD_ON_SIZES.includes(n);
 const THREE_TD_SIZES = askedSizes(process.env.NFL_SGP_TDS3, 2);
 const TD_SIZES = askedSizes(process.env.NFL_TD_SIZES, 2).length ? askedSizes(process.env.NFL_TD_SIZES, 2) : [2];
 const ON_REQUEST = process.env.NFL_ON_REQUEST === "1";
@@ -325,6 +329,7 @@ for (const n of SIZES) {
   if (!props.length) unbuilt.push(short(`${n}-leg SGP`, n));
   // n props legs plus one anytime TD (owner, 1 December: one at most; slips with two went 0 of 29 in Week 12), from a scorer
   // who clears. When none clears, on request only, the place is filled and the slip says so.
+  if (!tdOn(n)) continue;
   let one = issue(tdSets(1, 6).flatMap((t) => topSlips(floorPool, n + 1, t.legs, 1)).sort((a, b) => b.p - a.p).slice(0, 2)), relOne = false;
   if (!one.length && PROPS_RELAX) { relaxing = true; one = issue(tdSets(1, 6).flatMap((t) => topSlips(relaxPool, n + 1, t.legs, 1, () => true, false)).sort((a, b) => b.p - a.p).slice(0, 2)); relaxing = false; relOne = true; }
   one.forEach((b, i) => hybrids.push(relOne ? { ...toSlip(`${n}-leg SGP + anytime TD`, "sgp_atd", b, i === 0, RELAX_NOTE), relaxed: true } : toSlip(`${n}-leg SGP + anytime TD`, "sgp_atd", b, i === 0)));
