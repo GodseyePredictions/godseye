@@ -239,6 +239,19 @@ tickets:
     goal_pool: 8
     pts_pool: 8
     extra: []        # was ["weak"] for BUF @ OTT on 14 December; not asked for WSH @ DAL;                    # further shapes, each on the owner's word: "each" (one point getter and one scorer a team), "weak" (weak-marked legs let on)
+  request_hm:                     # owner, 21 December 2026, a trial: "If we trim we need to push the prop milestones higher to get the value. Try this for nhl today and nba"
+    dates: ["2026-12-21"]          # each game of the date gets one higher-milestones 4-leg beside its core slip; a later date only when the owner asks
+    size: 4
+    markets: [sog, pts, ast]
+    min_leg_prob: 0.60             # each leg is the player's highest listed rung at this or better (master session's reading)
+    min_above: 2                   # at least this many legs above their floor rung
+    pool_above: 9
+    pool_other: 7
+  trimmed_card:                   # owner, 21 December 2026: "Yes switch NFL and NHL to the trimmed card"
+    # kept: the 4-leg SGP, the moneyline pick, scorer singles and doubles, points & assists single to quadruple,
+    # the points & assists 2- and 3-leg ladders, the 2-game slip. A type listed here is built only when the owner asks by name.
+    stopped: [sgp6, sgp8, atg, sc3, sc4, scall, anyx2, anyx3, anyx4, anyx5, anyx6, pax4, pax5, pax6, pgax2, pgax3, pgax4, pgax5,
+              ptsm6, ptsm8, mlp3, mlp4, mlp5, mlp6, gl3, gl4, gl5, multi3, lotto]
   min_chance: 0.05                # owner, 1 December 2026: no slip under 5% is issued, except the day's one labelled lotto ticket
   combo_component_ev_gain: 0.0
   saves_cap_blowout: true         # no saves leg on the goalie facing the favourite when the blowout flag is up
