@@ -126,6 +126,10 @@ def run_game(game: dict, ctx: dict, tables, con, cfg, as_of: str, n: int | None 
         pg, pnotes = pg + px, pnotes + xnotes
         T["tickets"] += pg
         T.setdefault("notes", []).extend(pnotes)
+    if tickets.request_hm_on(game, cfg):                               # owner, 21 December 2026: higher milestones, a trial
+        hm, hmnotes = tickets.request_hm(T["legs"], cfg, explain=ex)
+        T["tickets"] += hm
+        T.setdefault("notes", []).extend(hmnotes)
     gates_ok = G["goalies_ok"] and all(v["ok"] for v in G["lines"].values())
     probs = game_sim.market_probs(S)
     fair = lambda k: {"prob": round(probs[k], 4), "fair_price": tickets.fair_american(probs[k])}
@@ -193,6 +197,22 @@ _SIZES = {"single": 1, "double": 2, "triple": 3, "quadruple": 4}
 _NOTE_SETS = ((re.compile(r"anytime scorer (single|double|triple|quadruple)"), lambda m: ("sc", _SIZES[m.group(1)])),
               (re.compile(r"anytime props (\d)-leg"), lambda m: ("anyx", int(m.group(1)))),
               (re.compile(r"points & assists (\d)-leg"), lambda m: ("pax", int(m.group(1)))))
+
+
+TRIM_NOTE = "Stopped on the trimmed card (owner, 21 December 2026): no new one is issued unless the owner asks for it by name."
+_TRIM_SETS = ((re.compile(r"very-game"), lambda m: "scall"), (re.compile(r"goals & assists (\d)-leg"), lambda m: f"pgax{m.group(1)}"),
+              (re.compile(r"[Ll]otto"), lambda m: "lotto"), (re.compile(r"(\d)-game slip"), lambda m: f"multi{m.group(1)}"))
+
+
+def trimmed(notes: list, cfg) -> list:
+    """The notes about slips still on the card: one about a stopped type is dropped (owner, 21 December 2026)."""
+    out = []
+    for n in notes:
+        k = _note_set(n)
+        kinds = [f"{k[0]}{k[1]}"] if k else [key(m) for rx, key in _TRIM_SETS for m in [rx.search(n)] if m]
+        if not any(tickets.stopped(x, cfg) for x in kinds):
+            out.append(n)
+    return out
 
 
 def _note_set(note: str):
@@ -429,6 +449,15 @@ def run(con, cfg, date_et: str, as_of: str | None = None, include_started: bool 
                 t["includes_early"] = sorted({l["game"] for l in t["legs"]} & early_games)
                 ptp.append(t)
     multis += ptp
+    # the trimmed card (owner, 21 December 2026): a stopped type is not issued, and its section says so
+    multis = [t for t in multis if not tickets.stopped(t["kind"], cfg)]
+    sp_notes, ap_notes = trimmed(sp_notes, cfg), trimmed(ap_notes, cfg)
+    if all(tickets.stopped(f"mlp{n}", cfg) for n in (3, 4, 5, 6)):
+        mlp_notes = [TRIM_NOTE]
+    if all(tickets.stopped(f"gl{n}", cfg) for n in (3, 4, 5)):
+        gl_notes = [TRIM_NOTE]
+    if all(tickets.stopped(f"ptsm{n}", cfg) for n in (6, 8)):
+        ptp_notes = [TRIM_NOTE]
     board = tickets.scorer_board(usable, cfg)
     # the day's minimum price (owner, 4 December): a slip under it is not issued, and the notes give its chance and price
     price_notes = []

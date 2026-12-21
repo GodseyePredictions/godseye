@@ -204,6 +204,10 @@ def open_gates():
 def test_tickets_follow_the_rules(world):
     S, PS, cfg = world["S"], world["PS"], world["cfg"]
     summ = game_sim.summary(S, cfg)
+    trim = tickets.build(PS, S, open_gates(), {}, [], {**summ, "blowout_flag": False}, [], cfg)
+    assert [t["kind"] for t in trim["tickets"] if tickets.stopped(t["kind"], cfg)] == []       # the trimmed card (21 December 2026)
+    assert "sgp4" in [t["kind"] for t in trim["tickets"]] and tickets.stopped("sc3-1-2-3", cfg) and not tickets.stopped("sc2-1-2", cfg)
+    cfg = {**cfg, "tickets": {**cfg["tickets"], "trimmed_card": {"stopped": []}}}             # the types the owner may ask for by name
     out = tickets.build(PS, S, open_gates(), {}, [], {**summ, "blowout_flag": False}, [], cfg)
     kinds = [t["kind"] for t in out["tickets"]]
     assert kinds[:2] == ["sgp4", "sgp6"] and "atg" in kinds and "closer" not in kinds
@@ -1286,6 +1290,43 @@ def test_request_sog2_carries_two_shot_and_point_legs():
     four = by["sp4"]                                                                       # only three legs clear the floor
     assert "is under the 70% leg floor" in four["note"]
     assert tickets.request_sog2([l for l in legs if l["market"] != "pts"], cfg)[0] == []   # no points leg: none is built
+
+
+def test_request_hm_higher_milestones():
+    """Owner, 21 December 2026, a trial: a 4-leg where each leg is the player's highest listed rung at 60% or better and
+    at least two sit above their floor rung. Weak and unlisted legs never fill; nothing under 5%."""
+    from nhl.config import CONFIG
+    rng = np.random.default_rng(21)
+    n = 4000
+    base = {}
+
+    def leg(market, pid, p, rung, price=-150, matchup="neutral", team="FLA"):
+        u = base.setdefault((market, pid), rng.random(n))                      # one player's rungs nest
+        hits = u < p
+        return {"kind": "prop", "market": market, "team": team, "player_id": pid, "player": f"P{pid}", "rung": rung, "price": price,
+                "book": "draftkings", "p": float(hits.mean()), "hits": hits, "rung_verified": True, "label": f"P{pid} {rung}+ {market}",
+                "matchup": matchup, "script": f"shots:{team}" if market == "sog" else None, "line_slot": None, "top_line": False}
+    legs = []
+    for pid, team in ((1, "FLA"), (2, "STL"), (3, "FLA")):                     # 2+ is the floor rung; 3+ is the higher milestone
+        legs += [leg("sog", pid, 0.93, 1, team=team), leg("sog", pid, 0.80, 2, team=team), leg("sog", pid, 0.63, 3, team=team),
+                 leg("sog", pid, 0.40, 4, team=team)]
+    legs += [leg("sog", 4, 0.85, 1, team="STL"), leg("sog", 4, 0.55, 2, team="STL")]     # no higher rung at 60%: stays at 1+
+    legs += [leg("pts", 5, 0.74, 1), leg("pts", 5, 0.30, 2), leg("pts", 6, 0.90, 1, matchup="weak"), leg("pts", 7, 0.90, 1, price=None)]
+    cfg = {**CONFIG, "tickets": {**CONFIG["tickets"], "request_hm": {**CONFIG["tickets"]["request_hm"], "dates": ["2026-12-21"]}}}
+    assert tickets.request_hm_on({"date_et": "2026-12-21"}, cfg) and not tickets.request_hm_on({"date_et": "2026-12-22"}, cfg)
+    slips, notes = tickets.request_hm(legs, cfg)
+    assert len(slips) == 1 and notes == []
+    s = slips[0]
+    assert s["kind"] == "hm4" and s["relaxed"] and s["filled"] and "owner's request" in s["note"]
+    assert s["chance"] >= cfg["tickets"]["min_chance"]
+    names = {l["label"] for l in s["legs"]}
+    assert not {"P6", "P7"} & {l["player"] for l in s["legs"]}                             # weak and unlisted never fill
+    assert not any(x.endswith("2+ sog") and x[:2] in ("P1", "P2", "P3") for x in names)    # never the floor rung where a higher one clears
+    assert not any("4+ sog" in x for x in names)                                           # never a rung under 60%
+    assert sum("3+ sog" in x for x in names) >= 2
+    assert sum(bool(l.get("rung_reason")) for l in s["legs"]) >= 2 and "Above the floor rung" in s["note"]
+    none, why = tickets.request_hm([l for l in legs if l["rung"] < 3], cfg)                # no rung above a floor rung: said, not built
+    assert none == [] and "above the floor rung" in why[0]
 
 
 def test_request_pg_two_point_getters_two_scorers():
