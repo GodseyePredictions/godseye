@@ -704,6 +704,15 @@ Project full probability distributions for NBA player props and build bet365 sam
   - The calibration is refitted on the rebuilt ledger. A few re-runs that were never committed cannot be recovered, so it matches the fit logged before to within 0.008 in log-odds, not exactly. The refit is logged in `nba_learning` with the earlier values beside it, and every game's notes say so (`calibration_note` in `model/nba/config.py`; `None` removes the line).
   - Where the private data lives from now on is the owner's decision. Until then it is in the session's container only.
 
+### Amendments (21 December 2026, from the owner): higher milestones
+
+Owner, 21 December, after seeing the week's grading: "If we trim we need to push the prop milestones higher to get the value. Try this for nhl today and nba". The master session's reading, until the owner says otherwise:
+
+- **A trial, by date** (`higher_milestones` in `model/nba/config.py`, `higher_tickets` in `model/nba/bands.py`, test in `model/nba/tests/test_tickets.py`). Every standing slip is built as always. On a date listed, each game also gets one "Higher milestones" 4-leg beside its Lock (ticket type `higher_4`).
+- **How it is made.** Four different players, the most likely set by the model's chance alone, in which every leg is the player's highest listed rung the model rates 70% or better (not the 80% floor rung), and at least two legs are above their floor rung. A leg on a player with no rung at the 80% floor counts as above it. Weak matchups off, confirmed players only, listed rungs and prices only, the rebound rules and the big-slip guards kept, nothing under 5%. The price picks no leg.
+- **Labelled.** Its note says it was made on the owner's request and how many legs are above their floor rung, and each such leg's reason says how many rungs up. It carries `filled`, so no cross-game builder, ladder or tier joins it, and it is never titled Lock. A game that cannot build one says why in its notes.
+- It is for the 21 December slate. A later date is added only when the owner asks.
+
 ### Amendments (18 December 2026, from the owner): Build Your SGP
 
 Owner, 18 December: "Build "Build Your SGP" for the NBA side of Godseye, matching the NFL builder."

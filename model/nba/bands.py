@@ -170,3 +170,68 @@ def star_tickets(legs: list, players, cfg=CONFIG, star_map: dict | None = None) 
         d = float(np.prod([to_decimal(l["price"]) for l in best[1]]))
         out.append(_ticket(f"star_{n}", best[1], best[0], d))
     return out, notes
+
+
+def higher_tickets(legs: list, cfg=CONFIG, date: str | None = None) -> tuple[list, list]:
+    """Higher milestones (owner, 21 December 2026: "If we trim we need to push the prop milestones higher to get the value.
+    Try this for nhl today and nba"; master session's reading, until the owner says otherwise). On a date listed in
+    `higher_milestones.dates`, each game also gets one 4-leg beside its Lock: four different players, every leg at the
+    player's highest listed rung the model rates `min_prob` or better (not the floor rung), at least `min_above` legs above
+    their floor rung, the most likely set by the model's chance alone. Weak matchups off, confirmed players, listed rungs and
+    prices, the rebound rules and the big-slip guards kept; nothing under `min_joint`. The price picks no leg. The slip is
+    `filled`, so no cross-game builder, ladder or tier joins it."""
+    h = cfg.get("higher_milestones") or {}
+    if not h or str(date) not in {str(d) for d in h.get("dates", [])}:
+        return [], []
+    size, mp, need = h["size"], h["min_prob"], h["min_above"]
+    kind = f"higher_{size}"
+    tcfg = {**cfg, "sgp_leg_floor": mp, "strong_rung_prob": mp, "weak_min_prob": None,
+            "sgp_leg_floor_by_market": {m: mp for m in cfg.get("sgp_leg_floor_by_market", {})}}
+    ladder = {}
+    for l in legs:
+        if l["kind"] == "prop" and l["side"] == "over" and l.get("price") is not None:
+            ladder.setdefault((l["player_id"], l["market"]), []).append(l)
+    pool = []
+    for key, rungs in ladder.items():
+        ok = [l for l in rungs if sgp.sgp_eligible(l, tcfg, True)[0] and sgp.big_slip_ok(l, tcfg)[0]]
+        if not ok:
+            continue
+        top = max(ok, key=lambda l: l["line"])
+        fl = [l for l in rungs if l["p"] >= sgp.leg_floor(l["market"], cfg)]
+        flr = max(fl, key=lambda l: l["line"]) if fl else None
+        lines = sorted({l["line"] for l in rungs})
+        if flr is None:
+            above, why = True, f"higher milestone: no listed rung clears the {sgp.leg_floor(top['market'], cfg):.0%} floor; highest rung at {mp:.0%}+"
+        elif top["line"] > flr["line"]:
+            n = lines.index(top["line"]) - lines.index(flr["line"])
+            above, why = True, f"higher milestone: {n} rung{'s' if n > 1 else ''} above the floor rung ({flr['label']}, {flr['p']:.0%})"
+        else:
+            above, why = False, "at its floor rung: no higher listed rung at " + f"{mp:.0%}+"
+        pool.append({**top, "above_floor": above, "reason": f"{why}; {top.get('reason') or ''}"})
+    pool = sorted(pool, key=lambda l: -l["p"])[:h.get("pool", 22)]
+    best = None
+    for combo in combinations(pool, size):
+        combo = list(combo)
+        if sum(l["above_floor"] for l in combo) < need or len({l["player_id"] for l in combo}) < size:
+            continue
+        if not tk.allowed(combo, cfg, False, size):
+            continue
+        lo = tk.min_decimal(combo, cfg)
+        if lo is not None and float(np.prod([to_decimal(l["price"]) for l in combo])) < lo - 1e-9:
+            continue
+        j = tk.joint(combo)
+        if j >= h["min_joint"] and (best is None or j > best[0]):
+            best = (j, combo)
+    if best is None:
+        n_above = sum(l["above_floor"] for l in pool)
+        return [], [f"{kind}: no bet (no {size}-leg set of four players at their highest {mp:.0%}+ rungs, with {need} above "
+                    f"their floor rung, clears the rules at {h['min_joint']:.0%} or better; {len(pool)} players' legs qualified, "
+                    f"{n_above} above the floor rung)"]
+    d = float(np.prod([to_decimal(l["price"]) for l in best[1]]))
+    t = _ticket(kind, best[1], best[0], d)
+    k = sum(l["above_floor"] for l in best[1])
+    t["note"] = (f"Higher milestones, made on the owner's request (21 December): each leg is the player's highest listed rung "
+                 f"the model rates {mp:.0%} or better, and {k} of the {size} legs are above their floor rung. Not a Lock; "
+                 f"lower confidence than a standing-rule slip.")
+    t["filled"] = True
+    return [t], []
