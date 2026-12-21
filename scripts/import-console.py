@@ -137,7 +137,9 @@ js = patch(js, """`<span>Model ${s.p?pct(s.p):"–"}</span><span>Fair price <b>$
 js = patch(js, "sort((a,b)=>b.week-a.week||(b.fair||0)-(a.fair||0))", "sort((a,b)=>b.week-a.week||((b.price??b.fair)||0)-((a.price??a.fair)||0))")
 #     every cashed slip shows a "Wager", a random example amount (owner, 27 and 30 November), never "Example stake"
 js = patch(js, "s.stake,s.ret)).join(\"\");\n  const aw=", "s.wager||s.stake,s.ret)).join(\"\");\n  const aw=")
-js = patch(js, "<b>Stakes and returns are examples", "<b>Wagers and returns are examples", 2)
+# (owner, 21 December 2026: no "example stakes"; a wager, set at random from $30 to $250)
+js = patch(js, "<b>Stakes and returns are examples at the model's fair price. They are not bets that were placed</b>", "<b>Wagers are set at random between $30 and $250, and returns are at the model's fair price. They are not bets that were placed</b>")
+js = patch(js, "<b>Stakes and returns are examples. They are not bets that were placed.</b>", "<b>Wagers are set at random between $30 and $250. They are not bets that were placed.</b>")
 #     cashed tabs show only the total wagered and the total cashed (owner, 27 November): no slip count, no "example stakes", no "fair prices"
 js = patch(js, '<p class="sub" style="margin-top:10px">${S.length} slips shown · example stakes ${money(tot.st)} · cashed ${money(tot.rt)}</p></section>${grid(cards)}`;', '<p class="sub" style="margin-top:10px">Wagered ${money(tot.st)} · Total cashed ${money(tot.rt)}</p></section>${grid(cards)}`;')
 js = patch(js, '<p class="sub" style="margin-top:10px">${S.length} slips shown · example stakes ${money(tot.st)} · cashed ${money(tot.rt)} at fair prices</p></section>', '<p class="sub" style="margin-top:10px">Wagered ${money(tot.st)} · Total cashed ${money(tot.rt)}</p></section>')

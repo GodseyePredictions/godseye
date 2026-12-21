@@ -4,9 +4,9 @@
  */
 import { toDecimal } from "./odds.ts";
 
-/** Every cashed slip is shown with a "Wager": a random example amount in this range, in dollars (owner, 27 and
- *  30 November 2026). No bet was placed; each Cashed slips tab says so. */
-export const CASHED_WAGER_RANGE: [number, number] = [53, 112];
+/** Every cashed slip is shown with a "Wager": a random amount in this range, in dollars (owner, 27 and
+ *  30 November 2026; $30 to $250 since 21 December 2026). No bet was placed; each Cashed slips tab says so. */
+export const CASHED_WAGER_RANGE: [number, number] = [30, 250];
 
 /** A slip's example wager: random within the range, and always the same for the same slip, so a tab's totals do
  *  not move from one build to the next. */

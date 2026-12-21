@@ -614,7 +614,7 @@ export default function Home() {
               <p className="lp-intro">
                 Every NBA slip the algorithm issued that cashed
                 {nbaCashed.from && nbaCashed.to ? `, ${nightLabel(nbaCashed.from)} to ${nightLabel(nbaCashed.to)}` : ""}. Winners only: slips that
-                lost are not shown. Wagers are example amounts between ${CASHED_WAGER_RANGE[0]} and ${CASHED_WAGER_RANGE[1]}, not bets that were placed. Returns use the book&apos;s leg
+                lost are not shown. Wagers are amounts set at random between ${CASHED_WAGER_RANGE[0]} and ${CASHED_WAGER_RANGE[1]}, not bets that were placed. Returns use the book&apos;s leg
                 prices multiplied together; a real same-game price pays less. Every slip was issued before tip-off and graded from the official
                 box score.
               </p>
