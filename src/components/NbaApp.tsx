@@ -120,6 +120,7 @@ const TICKET_NAMES: Record<string, string> = {
   band_safe6: "Safe 6-leg SGP (+100 to +200)",
   band_real6: "Realistic 6-leg SGP (+201 to +300)",
   band_up6: "Upside 6-leg SGP (+301 to +400)",
+  higher_4: "Higher milestones 4-leg SGP",
   star_6: "Star 6-leg SGP",
   star_8: "Star 8-leg SGP",
   value_locks: "Locks parlay",
@@ -420,7 +421,7 @@ function ValueLocks() {
    On a game's own tab the Lock comes first, then the second 4-leg and the Star slips, then the longer slips. */
 const kindOf = (t: Ticket) => t.type.replace("preview_", "");
 const CORE_KINDS = ["props_4", "props_4b"];
-const NEXT_KINDS = ["props_4", "props_4b", "star_6", "star_8"];
+const NEXT_KINDS = ["props_4", "props_4b", "higher_4", "star_6", "star_8"];
 const REST_KINDS = ["props_6", "props_8", "band_up6", "band_safe6", "band_real6", "game_script", "double_double"];
 const isMl = (t: Ticket) => kindOf(t) === "moneyline";
 const tiersOf = (g: Game) => tierSlips(g.tickets.filter((t) => !isMl(t)), kindOf, (t) => t.joint, CORE_KINDS, NEXT_KINDS, REST_KINDS);
