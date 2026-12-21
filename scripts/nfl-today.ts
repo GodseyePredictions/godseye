@@ -114,6 +114,11 @@ const tdTagOf = (player: string): "strong" | "neutral" | "weak" => {
 };
 // the rung each matchup earns: a strong mismatch may step up, a neutral one takes a floor rung, a weak one stays safe
 export const RUNG_BY_MATCHUP = { strong: 0.66, neutral: 0.75, weak: 0.8 };
+// Higher milestones on request (owner, 20 December 2026, DET @ MIN: "Check their props to and raise the milestones"). A player
+// named in NFL_RUNG_UP takes his highest listed rung the algorithm rates 70% or better, whatever his matchup mark asks for.
+// A slip that carries such a rung says so and is relaxed. Nobody else's rung moves, and a single-only player stays off.
+const RUNG_UP = new Set((process.env.NFL_RUNG_UP ?? "").split(",").map((x) => x.trim()).filter(Boolean));
+const RUNG_UP_BAR = 0.7;
 const UNDER = 0.65; // NFL rule: at most one leg under 65% on a ticket
 const game = D.games.find((g: { id: string }) => g.id === GID);
 
@@ -141,7 +146,7 @@ const listedOk = cat.legs.filter((l) => propsOk(l, RUNG_BY_MATCHUP.strong, 1));
 const floorPool: RatedLeg[] = [];
 for (const k of new Set(listedOk.map((l) => `${l.player}|${l.market}`))) {
   const [player] = k.split("|");
-  const need = RUNG_BY_MATCHUP[tagOf(player)];
+  const need = RUNG_UP.has(player) ? Math.min(RUNG_BY_MATCHUP[tagOf(player)], RUNG_UP_BAR) : RUNG_BY_MATCHUP[tagOf(player)];
   const rung = listedOk.filter((l) => `${l.player}|${l.market}` === k && l.prob >= need).sort((a, b) => (b.threshold as number) - (a.threshold as number))[0];
   if (rung) floorPool.push(rung);
 }
@@ -262,13 +267,14 @@ type Slip = { title: string; kind: string; pick: boolean; p: number; fair: numbe
   /** Built outside the standing rules (a fill touchdown leg, two touchdown legs, or under the bar). Never a part of a cross-sport slip. */ relaxed?: boolean };
 const players = Object.fromEntries((D.players as { name: string; why?: string[]; risk?: string | null; team: string; pos: string }[]).map((p) => [p.name, p]));
 const strip = (t: string) => t.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'");
+const isRaised = (l: RatedLeg) => RUNG_UP.has(l.player) && l.market !== "atd" && l.prob >= RUNG_UP_BAR && l.prob < RUNG_BY_MATCHUP[tagOf(l.player)];
 const whyOf = (l: RatedLeg) => {
   const w = (players[l.player]?.why ?? []).map(strip);
   const role = w.find((x) => /^(Volume|Red-zone role|Goal-line role)/.test(x)), matchup = w.find((x) => /^(vs |[A-Z]{2,3} O-line)/.test(x));
   const m = MATCH.players[l.player];
   // the rung note says how this rung sits against the mark; an anytime TD has no rung, so it carries none
   const tg = tagOf(l.player);
-  const rung = l.market === "atd" ? "" : l.prob < RUNG_BY_MATCHUP[tg] ? "below its matchup rung (rushing, lotto and on-request slips only)" : tg === "strong" && l.prob < RUNG_BY_MATCHUP.neutral ? "stepped up a rung on the mismatch" : tg === "strong" ? "the algorithm still rates this rung high" : tg === "weak" ? "conservative rung" : "floor rung";
+  const rung = l.market === "atd" ? "" : isRaised(l) ? "raised above its matchup rung on the owner's request" : l.prob < RUNG_BY_MATCHUP[tg] ? "below its matchup rung (rushing, lotto and on-request slips only)" : tg === "strong" && l.prob < RUNG_BY_MATCHUP.neutral ? "stepped up a rung on the mismatch" : tg === "strong" ? "the algorithm still rates this rung high" : tg === "weak" ? "conservative rung" : "floor rung";
   const head = m ? `${tg[0].toUpperCase()}${tg.slice(1)} matchup: ${m.defence}${rung ? `; ${rung}` : ""}.` : "";
   const wx = MATCH.weather?.bad && m?.weather_step ? `Weather: ${MATCH.weather.note}.` : "";
   const rz = l.market === "atd" && m?.td_defence ? `Touchdown mark ${tdTagOf(l.player)}: the defence is ${m.td_defence}.` : "";
@@ -281,6 +287,7 @@ const requestNote = (kind: string, b: Built) => {
     kind === "sgp_atd2" ? "Two touchdown legs on one slip, built on request: the standing rule is one." : "",
     kind === "sgp_atd3" ? "Three touchdown legs on one slip, built on request: the standing rule is one." : "",
     fills.length ? `Filled on request with ${fills.map(fillWhy).join("; ")}. Under the standing rules ${fills.length > 1 ? "they are singles" : "he is a single"} only.` : "",
+    b.legs.some(isRaised) ? `Higher milestones on the owner's request: ${[...new Set(b.legs.filter(isRaised).map((l) => l.player))].join(", ")} at the highest listed rung the algorithm rates 70% or better, above the rung the matchup mark asks for.` : "",
     ...b.legs.filter(isAsked).map((l) => `Carries ${l.player} on the owner's read: ${barOf(l.player, posOf(l))}.`),
     b.p < NFL_TODAY.minChance && kind !== "lotto" ? "A longshot: the algorithm gives it under 5%. It misses far more often than it hits." : "",
   ].filter(Boolean);
