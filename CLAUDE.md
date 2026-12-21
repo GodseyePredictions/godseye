@@ -313,6 +313,15 @@ Owner, 20 December, of the 11:00 am touchdown slips: "you also put 3 ATDS on the
 - It sets aside "several scorers from one team may share a slip" (26 November) for the cross-game touchdown slips. A game's own touchdown slips and SGPs are untouched.
 - It is for the 20 December slate. Whether it holds on every slate is the owner's to say (master session's reading).
 
+### Higher milestones for named players (owner, 20 December 2026)
+
+Owner, 20 December, before DET @ MIN, of LaPorta, Hockenson, Addison, Jefferson, St. Brown, Jameson Williams, TeSlaa, Gibbs, Mason and Aaron Jones Sr.: "Check their props to and raise the milestones". Shown the ladders and asked whether to rebuild the game's SGPs with raised rungs for St. Brown, Jameson Williams and Jefferson, labelled as built on request, the owner said: "Publish".
+
+- **On request only: `NFL_RUNG_UP="Name,Name"`** to `scripts/nfl-slate.sh` (read by `scripts/nfl-today.ts`); every re-run that day carries it. A named player takes his highest listed rung the algorithm rates 70% or better, where his matchup mark asks for 75% or 80%. A strong matchup already steps to 66%.
+- Each slip that carries a raised rung says so, names the players and carries `relaxed`, so no cross-game or cross-sport builder joins it. The leg's breakdown says the rung was raised on the owner's request.
+- Nothing else changes: a listed rung, at most one leg under 65%, at most 2 legs a player, a single-only or displaced player stays off, and the touchdown rules.
+- It is for DET @ MIN on 20 December. A later game is added only when the owner asks.
+
 ### A later run the same day (owner, 13 December 2026)
 
 Owner, 13 December, with the 1:00 pm ET games in progress: "Run the afternoon games and refresh all line ups and check weather".
