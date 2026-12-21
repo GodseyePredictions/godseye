@@ -540,3 +540,32 @@ def test_calibration_note_is_a_config_setting_and_says_where_the_fit_came_from()
     from nba import run_slate
     assert "rebuilt from the committed slates" in CONFIG["calibration_note"]
     assert 'cfg.get("calibration_note")' in inspect.getsource(run_slate.run)
+
+
+def test_higher_milestones_take_each_players_highest_rung_at_70_and_only_on_listed_dates():
+    # owner, 21 December 2026: "push the prop milestones higher to get the value" (master session's reading)
+    from nba import bands
+    cfg = {**CONFIG, "higher_milestones": {"dates": ["2026-12-21"], "size": 4, "min_prob": 0.70, "min_above": 2,
+                                          "min_joint": 0.05, "pool": 22}}
+    def lad(pid, rungs, m="neutral", market="pts"):
+        return [leg(pid, market, p, seed=hash((pid, line)) % 10000, line=line, matchup=m, team_id=pid,
+                    label=f"{pid} {int(line + 0.5)}+ {market}", min_mean=34.0, game_blowout_prob=0.1) for line, p in rungs]
+    legs = (lad("a", [(9.5, 0.92), (14.5, 0.84), (19.5, 0.74), (24.5, 0.55)])      # floor 15+, highest at 70%: 20+
+            + lad("b", [(4.5, 0.90), (9.5, 0.78), (14.5, 0.60)], market="ast")     # floor 5+, top 10+
+            + lad("c", [(9.5, 0.86), (14.5, 0.62)])                                  # top is the floor rung itself
+            + lad("d", [(9.5, 0.83), (14.5, 0.72)], market="fg3m")
+            + lad("e", [(9.5, 0.95), (14.5, 0.90)], m="weak")                        # weak matchup: off
+            + lad("f", [(9.5, 0.88)], market="reb"))                                 # no rebound on a 4-leg
+    assert bands.higher_tickets(legs, cfg, "2026-12-22") == ([], [])                 # only on a listed date
+    out, notes = bands.higher_tickets(legs, cfg, "2026-12-21")
+    assert not notes and len(out) == 1
+    t = out[0]
+    got = {l["player_id"]: l["line"] for l in t["legs"]}
+    assert got == {"a": 19.5, "b": 9.5, "c": 9.5, "d": 14.5}                         # the highest rung at 70%+, never the 55%
+    assert sum(l["above_floor"] for l in t["legs"]) >= 2 and t["filled"] and t["type"] == "higher_4"
+    assert "owner's request" in t["note"] and "above the floor rung" in next(l for l in t["legs"] if l["player_id"] == "a")["reason"]
+    assert t["joint"] == tk.joint(t["legs"])
+    # with fewer than two legs above their floor rung, nothing is issued and the note says why
+    few = lad("a", [(9.5, 0.92)]) + lad("b", [(4.5, 0.90)], market="ast") + lad("c", [(9.5, 0.86)]) + lad("d", [(9.5, 0.83), (14.5, 0.72)], market="fg3m")
+    out, notes = bands.higher_tickets(few, cfg, "2026-12-21")
+    assert out == [] and notes[0].startswith("higher_4: no bet")

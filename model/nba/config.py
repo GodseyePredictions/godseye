@@ -215,6 +215,11 @@ CONFIG = {
     "max_legs_per_team_by_size": {6: 3, 8: 4},  # at most 3 legs from one team on a 6-leg slip, 4 on an 8-leg
     # Star slips (owner, 28 November): per game a 6-leg and an 8-leg that carry each team's star where a star leg clears.
     # Star = the team's top player by the engine's own projected points (projected minutes x scoring usage).
+    # Higher milestones (owner, 21 December 2026: "If we trim we need to push the prop milestones higher to get the value.
+    # Try this for nhl today and nba"; master session's reading, until the owner says otherwise): on these dates each game
+    # also gets one 4-leg beside its Lock, every leg at the player's highest listed rung rated min_prob or better, at least
+    # min_above legs above their floor rung. It is filled, so no cross builder, ladder or tier joins it (nba/bands.py).
+    "higher_milestones": {"dates": ["2026-12-21"], "size": 4, "min_prob": 0.70, "min_above": 2, "min_joint": 0.05, "pool": 22},
     "star_slip_sizes": [6, 8],
     "star_rank_by": "pts",
     "star_pool": 14,                      # legs searched: every qualifying star leg, then the strongest others
