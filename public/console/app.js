@@ -114,7 +114,7 @@ function renderCashed(){
       s.legs.map(l=>`<li>${esc(l.label)} <span class="cact">(${esc(l.actual)})</span></li>`).join(""),
       `<span>Model ${pct(s.chance)}</span><span>Price <b>${amS(s.price)}</b></span>`,s.stake,s.returned)).join("");
     return `<section class="panel"><div class="section-head"><div><h2>Cashed slips</h2>
-      <p class="sub">NBA slips the algorithm issued that won, ${day(N.from)} to ${day(N.to)}. This page lists winning slips only; losing slips are not shown. <b>Wagers and returns are examples. They are not bets that were placed.</b></p></div></div>
+      <p class="sub">NBA slips the algorithm issued that won, ${day(N.from)} to ${day(N.to)}. This page lists winning slips only; losing slips are not shown. <b>Wagers are set at random between $30 and $250. They are not bets that were placed.</b></p></div></div>
       ${lgbar}
       <div class="cfilt">${opt("n",[["all","Any legs"],["4","4-leg"],["6","6-leg"],["8","8-leg"]])}</div>
       <div class="cfilt">${opt("week",[["all","All nights"],...dates.map(d=>[d,day(d)])])}</div>
@@ -132,7 +132,7 @@ function renderCashed(){
      `<span>Model ${s.p?pct(s.p):"–"}</span>${s.price!=null?`<span>Price <b>${amS(s.price)}</b></span>`:`<span>Fair price <b>${amS(s.fair)}</b></span>`}`,s.wager||s.stake,s.ret)).join("");
   const aw=[...new Set(C.atd_legs.map(a=>a.week))].sort((a,b)=>b-a).map(w=>`<tr><td>Week ${w}</td><td>${C.atd_legs.filter(a=>a.week===w).map(a=>`${esc(a.name)}${a.fair!=null?` <span class="sub">(${amS(a.fair)})</span>`:""}`).join(" · ")}</td></tr>`).join("");
   return `<section class="panel"><div class="section-head"><div><h2>Cashed slips</h2>
-    <p class="sub">Slips the algorithm issued that won, graded exactly as shipped against final box scores. <b>Wagers and returns are examples at the model's fair price. They are not bets that were placed</b>, and a sportsbook's price for the same slip would differ. This page lists winning slips only; losing slips are not shown. Built ${esc(C.built)}.</p></div></div>
+    <p class="sub">Slips the algorithm issued that won, graded exactly as shipped against final box scores. <b>Wagers are set at random between $30 and $250, and returns are at the model's fair price. They are not bets that were placed</b>, and a sportsbook's price for the same slip would differ. This page lists winning slips only; losing slips are not shown. Built ${esc(C.built)}.</p></div></div>
     ${lgbar}
     <div class="cfilt">${opt("kind",[["all","All types"],["SGP","Props SGP"],["SGP+TD","SGP with TD"],["ATD","Anytime TD"]])}</div>
     <div class="cfilt">${opt("n",[["all","Any legs"],["2","2-leg"],["4","4-leg"],["6","6-leg"],["8","8-leg"]])}</div>

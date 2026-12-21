@@ -774,7 +774,7 @@ function CashedTab() {
         <div>
           <h2>Cashed slips</h2>
           <p className="sub">
-            Winning NHL algorithm slips only. Losing slips are not shown here. Each slip is shown with an example wager between ${CASHED_WAGER_RANGE[0]} and ${CASHED_WAGER_RANGE[1]},
+            Winning NHL algorithm slips only. Losing slips are not shown here. Each slip is shown with a wager set at random between ${CASHED_WAGER_RANGE[0]} and ${CASHED_WAGER_RANGE[1]},
             cashed at the algorithm&apos;s fair price for the slip; a sportsbook&apos;s price would differ. These were test slips: the rungs were
             not checked at a book and no bet was placed.
           </p>

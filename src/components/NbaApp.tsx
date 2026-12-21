@@ -937,7 +937,7 @@ function CashedTab() {
           ))}
         </div>
         <p className="sub" style={{ maxWidth: "80ch" }}>
-          This page lists winning slips only; slips that lost are not shown. Wagers are example amounts between ${CASHED_WAGER_RANGE[0]} and ${CASHED_WAGER_RANGE[1]}, not bets that were placed. Returns use the listed price, which is{" "}
+          This page lists winning slips only; slips that lost are not shown. Wagers are amounts set at random between ${CASHED_WAGER_RANGE[0]} and ${CASHED_WAGER_RANGE[1]}, not bets that were placed. Returns use the listed price, which is{" "}
           {BOOK}&apos;s leg prices multiplied together; a real same-game price pays less. Every slip was issued before tip-off and graded from
           the official box score.
         </p>

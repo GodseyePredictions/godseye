@@ -238,7 +238,7 @@ def test_showcase_lists_a_winner_whose_every_leg_stood_and_lists_it_once():
     assert e["legs"] == [{"t": "Back One 60+ rush yds", "r": "62 rush yds"}, {"t": "Back One anytime TD", "r": "1 TD"},
                          {"t": "Catcher Two 2+ receptions", "r": "2 receptions"}]
     assert e["p"] == 0.4 and e["fair"] == 150 and "price" not in e                 # no listed price: the fair price of its own chance
-    assert 53 <= e["wager"] <= 112 and e["ret"] == round(e["wager"] * 2.5, 2) and e["profit"] == round(e["ret"] - e["wager"], 2)
+    assert 30 <= e["wager"] <= 250 and e["ret"] == round(e["wager"] * 2.5, 2) and e["profit"] == round(e["ret"] - e["wager"], 2)
     assert showcase.from_ledger(S, L, days) == [] and len(S["slips"]) == 1         # a second run adds nothing
     twin = json.loads(json.dumps(L)); twin["slips"][0].update(id="y", title="another name", kind="lotto")
     assert showcase.from_ledger(S, twin, days) == []                               # the same legs under another name are the same slip
@@ -277,8 +277,8 @@ def test_showcase_adds_the_board_singles_that_scored():
 
 def test_showcase_wager_is_the_sites_own_hash():
     # the same numbers as cashedWager in src/lib/cashed.ts
-    assert showcase.wager("nfl|3141dc8fa08e") == 56 and showcase.wager("nfl|2026_13_KC_LA|Rashee Rice anytime TD") == 104
-    assert showcase.wager("b8caae582525") == 61 and showcase.wager("Amon-Ra St. Brown é") == 105
+    assert showcase.wager("nfl|3141dc8fa08e") == 110 and showcase.wager("nfl|2026_13_KC_LA|Rashee Rice anytime TD") == 85
+    assert showcase.wager("b8caae582525") == 218 and showcase.wager("Amon-Ra St. Brown é") == 95
     assert showcase.american(0.5) == -100 and showcase.american(0.75) == -300 and showcase.american(0.2) == 400
     assert showcase.label("2026_13_KC_LA") == "KC @ LA"
 

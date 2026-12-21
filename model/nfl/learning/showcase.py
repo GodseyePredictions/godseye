@@ -16,7 +16,7 @@ KIND = {"sgp": "SGP", "rush": "SGP", "lotto": "SGP", "combo": "SGP", "sgp_atd": 
         "atd": "ATD", "atd_carry": "ATD", "atd_lotto": "ATD"}
 UNIT = {"rec": "receptions", "rec_yds": "rec yds", "rush_yds": "rush yds", "pass_yds": "pass yds", "pass_att": "pass attempts",
         "carries": "carries", "pass_td": "pass TD", "atd": "TD"}
-WAGER_RANGE = (53, 112)         # the example wager on every cashed slip (owner, 30 November 2026), as src/lib/cashed.ts
+WAGER_RANGE = (30, 250)         # the wager on every cashed slip (owner, 21 December 2026; was 53 to 112), as src/lib/cashed.ts
 
 
 def american(p: float) -> int:
