@@ -65,7 +65,7 @@ SETTINGS = {
     "why_lines": 3,                # lines of the engine's own breakdown carried with a leg
     # Owner, 15 December 2026: "Use nhl goal scorers for godseye ladder". On a date listed here a sport's options are
     # made only of its issued anytime goal scorer legs; no same-game join stands in. By date, on request.
-    "scorers_only": {"NHL": ["2026-12-15"]},
+    "scorers_only": {"NHL": ["2026-12-15", "2026-12-22"]},
     # Owner, 18 December 2026: "publish for Godseye Ladder challenge / Goal Scorer or Point getter". On a date listed here a
     # sport's options are made only of its issued anytime goal scorer and 1+ point legs; no same-game join stands in.
     "scorers_points": {"NHL": ["2026-12-18"]},
