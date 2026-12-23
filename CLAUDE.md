@@ -128,6 +128,16 @@ The published site is https://claude.ai/artifact/SZGmtu64mAZsvzS7y2Hbxw. Every p
 - **Check before publishing.** Open the built file, confirm the landing page, both consoles and the slips render with no page errors, then publish. If the build or a check fails, do not publish.
 - A change to the design is made in the repository and merged to main first, so the next publish from any session carries it.
 
+### Daily automatic builds (owner, 22 December 2026)
+
+Owner, 22 December: "GodsEye will require auto slips every day for every sport. In PST. … I'm going to rely on you to do auto builds and publishing everyday for every sport + GodsEye Ladder on your own."
+
+- **Two scheduled runs a day fire into the master session**, on Pacific time: the morning build (8:37 am) and the pre-game build (2:12 pm). Each asks the NHL and NBA sessions for one run, builds the NFL day slate on a game day, runs `cross.build` (cross-sport page, Algo Picks, the ladder), builds and checks the public site, publishes once and reports to the owner in chat.
+- The NBA session's own nightly run (1:44 pm Pacific) and the NFL session's weekly build (Tuesday, Thursday, Saturday) stay as they are; the pre-game build publishes what they merge.
+- **Standing rules only.** A scheduled run uses no on-request flag, dated trial or relaxation unless the owner asked for it for that date. One build and one publish per run.
+- **Soccer is not on the schedule** (owner, 4 December: usage; a soccer day is run when the owner asks). This is the master session's reading of "every sport", until the owner says to add it.
+- A run that hits a failed data source, a failed test or a failed check does not publish and says what failed.
+
 ### Engineering
 
 - Explore the existing repo and reuse what's there before adding new structure.
