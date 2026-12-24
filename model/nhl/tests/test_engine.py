@@ -1451,3 +1451,17 @@ def test_request_pgs_carries_points_goal_and_shots():
     assert "points bar" in s4["note"]
     no_shots = [l for l in legs if l["market"] != "sog"]
     assert tickets.request_mix(no_shots, cfg, key="request_pgs")[0] == []
+
+
+def test_a_grade_puts_the_winners_in_the_site_file_too(tmp_path):
+    """23 December 2026: a grade with no slate run after it left the Cashed slips tab a night behind."""
+    import json
+    from nhl import grade
+    site = tmp_path / "nhl_site.json"
+    site.write_text(json.dumps({"date": "2026-12-22", "games": [{"id": 1}], "cashed": [{"id": "2026-12-21-x"}]}))
+    out = {"slips": [{"id": "2026-12-22-y"}, {"id": "2026-12-21-x"}]}
+    assert grade.site_cashed(out, site) is True
+    doc = json.loads(site.read_text())
+    assert [c["id"] for c in doc["cashed"]] == ["2026-12-22-y", "2026-12-21-x"]
+    assert doc["games"] == [{"id": 1}] and doc["date"] == "2026-12-22"
+    assert grade.site_cashed(out, tmp_path / "none.json") is False

@@ -6,6 +6,7 @@ included, shootout attempts not), and the final score for game lines. A leg on a
 is void and the ticket is graded on its other legs. Results are logged, not posted on the site.
 """
 import json
+from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
 
 import pandas as pd
@@ -191,4 +192,18 @@ def cashed(ledger: dict) -> dict:
     out = {"slips": sorted(slips, key=lambda s: s["id"], reverse=True),
            "note": "winning slips only; losing slips are not shown here"}
     CASHED.write_text(json.dumps(out, indent=1, default=str))
+    site_cashed(out)
     return out
+
+
+def site_cashed(out: dict, site: Path | None = None) -> bool:
+    """The site file carries its own copy of the winners, written when a slate is exported. A grade with no slate run
+    after it (the league's days off) left the Cashed slips tab a night behind (23 December 2026: the 22 December
+    winners were missing), so every grade puts the new list in the site file too. Nothing else in the file is touched."""
+    site = site or CASHED.parent / "nhl_site.json"
+    if not site.exists():
+        return False
+    doc = json.loads(site.read_text())
+    doc["cashed"] = out["slips"]
+    site.write_text(json.dumps(doc, indent=1, default=str))
+    return True
