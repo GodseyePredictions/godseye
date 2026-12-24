@@ -268,7 +268,7 @@ test("accounts saved before custom profiles keep working", () => {
 
 test("a cashed slip's return is the wager times the slip's decimal odds", async () => {
   const { cashedReturn, cashedWager, dollars, CASHED_WAGER_RANGE } = await import("./cashed.ts");
-  assert.deepEqual(CASHED_WAGER_RANGE, [30, 250]);
+  assert.deepEqual(CASHED_WAGER_RANGE, [50, 250]);
   // a slip's wager is random within the range, and the same every time for the same slip
   const ids = Array.from({ length: 400 }, (_, i) => `2026-11-30-GAME-${i}-sgp4`);
   const wagers = ids.map((id) => cashedWager(id));
