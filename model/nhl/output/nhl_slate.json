@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "made_at": "2026-12-26T20:08:56+00:00",
+ "made_at": "2026-12-26T22:13:43+00:00",
  "games": [
   {
    "game_id": 2026020601,
@@ -221,10 +221,10 @@
      "market": "total",
      "side": "over",
      "line": 5.5,
-     "price": -134.0,
+     "price": -138.0,
      "model_prob": 0.5853,
-     "implied_prob": 0.546,
-     "edge": 0.0393,
+     "implied_prob": 0.5514,
+     "edge": 0.0338,
      "tier": "lean",
      "fair_price": -141
     },
@@ -245,11 +245,11 @@
      "market": "spread",
      "side": "FLA",
      "line": -1.5,
-     "price": 220.0,
+     "price": 230.0,
      "model_prob": 0.312,
-     "implied_prob": 0.2998,
-     "edge": 0.0121,
-     "tier": null,
+     "implied_prob": 0.2905,
+     "edge": 0.0215,
+     "tier": "lean",
      "fair_price": 221
     },
     {
@@ -257,36 +257,12 @@
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 340.0,
+     "price": 330.0,
      "model_prob": 0.2237,
-     "implied_prob": 0.2142,
-     "edge": 0.0095,
+     "implied_prob": 0.2182,
+     "edge": 0.0055,
      "tier": null,
      "fair_price": 347
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "TBL",
-     "line": 0.0,
-     "price": -106.0,
-     "model_prob": 0.4975,
-     "implied_prob": 0.4924,
-     "edge": 0.0052,
-     "tier": null,
-     "fair_price": 101
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "FLA",
-     "line": -1.5,
-     "price": 210.0,
-     "model_prob": 0.312,
-     "implied_prob": 0.3076,
-     "edge": 0.0043,
-     "tier": null,
-     "fair_price": 221
     },
     {
      "book": "draftkings",
@@ -302,15 +278,27 @@
     },
     {
      "book": "fanduel",
-     "market": "ml3",
-     "side": "TBL",
+     "market": "ml",
+     "side": "FLA",
      "line": 0.0,
-     "price": 145.0,
-     "model_prob": 0.3859,
-     "implied_prob": 0.3847,
-     "edge": 0.0012,
+     "price": -110.0,
+     "model_prob": 0.5024,
+     "implied_prob": 0.5,
+     "edge": 0.0024,
      "tier": null,
-     "fair_price": 159
+     "fair_price": -101
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "FLA",
+     "line": 0.0,
+     "price": 140.0,
+     "model_prob": 0.3904,
+     "implied_prob": 0.3909,
+     "edge": -0.0005,
+     "tier": null,
+     "fair_price": 156
     },
     {
      "book": "draftkings",
@@ -326,49 +314,37 @@
     },
     {
      "book": "fanduel",
-     "market": "spread",
-     "side": "TBL",
-     "line": 1.5,
-     "price": -265.0,
-     "model_prob": 0.6881,
-     "implied_prob": 0.6924,
-     "edge": -0.0043,
-     "tier": null,
-     "fair_price": -221
-    },
-    {
-     "book": "fanduel",
      "market": "ml",
-     "side": "FLA",
+     "side": "TBL",
      "line": 0.0,
-     "price": -113.0,
-     "model_prob": 0.5024,
-     "implied_prob": 0.5076,
-     "edge": -0.0052,
+     "price": -110.0,
+     "model_prob": 0.4975,
+     "implied_prob": 0.5,
+     "edge": -0.0025,
      "tier": null,
-     "fair_price": -101
+     "fair_price": 101
     },
     {
      "book": "fanduel",
      "market": "ml3",
-     "side": "FLA",
+     "side": "TBL",
      "line": 0.0,
-     "price": 135.0,
-     "model_prob": 0.3904,
-     "implied_prob": 0.4011,
-     "edge": -0.0107,
+     "price": 140.0,
+     "model_prob": 0.3859,
+     "implied_prob": 0.3909,
+     "edge": -0.005,
      "tier": null,
-     "fair_price": 156
+     "fair_price": 159
     },
     {
      "book": "draftkings",
      "market": "spread",
      "side": "TBL",
      "line": 1.5,
-     "price": -270.0,
+     "price": -285.0,
      "model_prob": 0.6881,
-     "implied_prob": 0.7002,
-     "edge": -0.0121,
+     "implied_prob": 0.7095,
+     "edge": -0.0215,
      "tier": null,
      "fair_price": -221
     },
@@ -389,10 +365,10 @@
      "market": "total",
      "side": "under",
      "line": 5.5,
-     "price": 110.0,
+     "price": 112.0,
      "model_prob": 0.4148,
-     "implied_prob": 0.454,
-     "edge": -0.0393,
+     "implied_prob": 0.4486,
+     "edge": -0.0338,
      "tier": null,
      "fair_price": 141
     },
@@ -435,23 +411,23 @@
     "side": "FLA",
     "p": 0.5212,
     "p_raw": 0.5024,
-    "price": -113.0,
+    "price": -110.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
    },
    "line_pick": {
-    "label": "TBL +1.5 puck line",
+    "label": "FLA +1.5 puck line",
     "market": "spread",
-    "side": "TBL",
+    "side": "FLA",
     "line": 1.5,
-    "prob": 0.6848,
-    "prob_raw": 0.6881,
-    "price": -265.0,
+    "prob": 0.6921,
+    "prob_raw": 0.6953,
+    "price": -300.0,
     "book": "fanduel",
     "bar": 0.8,
     "clears": false,
-    "fair_price": -217
+    "fair_price": -225
    },
    "tickets": [
     {
@@ -573,7 +549,7 @@
        "prob": 0.784,
        "prob_raw": 0.7381,
        "cal_shift": 0.2528,
-       "price": -295.0,
+       "price": -310.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -588,7 +564,7 @@
         "Reached 1+ in 8 of his last 10 games (most recent first: 1, 1, 3, 1, 4, 0, 2, 0, 2, 3)",
         "Hit in 73.8% of 20,000 simulated games",
         "Calibrated from graded legs: 73.8% raw reads 78.4% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -295 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -310 for this rung; the price is not an input to the pick"
        ],
        "game": "TBL @ FLA",
        "game_id": 2026020601
@@ -634,13 +610,13 @@
       "pts",
       "sog"
      ],
-     "book_price": 102,
+     "book_price": -100,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-26-TBL-FLA-sgp4",
      "game": "TBL @ FLA",
      "game_id": 2026020601,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-26T23:00:00Z"
     }
    ],
@@ -794,7 +770,7 @@
      "prob": 0.784,
      "prob_raw": 0.7381,
      "cal_shift": 0.2528,
-     "price": -295.0,
+     "price": -310.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -809,7 +785,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 1, 1, 3, 1, 4, 0, 2, 0, 2, 3)",
       "Hit in 73.8% of 20,000 simulated games",
       "Calibrated from graded legs: 73.8% raw reads 78.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -295 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -310 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -1117,7 +1093,7 @@
      "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 549,
+   "removed_count": 548,
    "notes": [
     "FLA lines are stale: legs that depend on it are re-run once it is confirmed",
     "TBL starting goalie is likely: legs that depend on it are re-run once it is confirmed",
@@ -2027,6 +2003,18 @@
      "fair_price": -124
     },
     {
+     "book": "draftkings",
+     "market": "total",
+     "side": "under",
+     "line": 6.5,
+     "price": -118.0,
+     "model_prob": 0.5231,
+     "implied_prob": 0.5174,
+     "edge": 0.0057,
+     "tier": null,
+     "fair_price": -110
+    },
+    {
      "book": "fanduel",
      "market": "ml3",
      "side": "BOS",
@@ -2049,18 +2037,6 @@
      "edge": 0.0038,
      "tier": null,
      "fair_price": -110
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "over",
-     "line": 6.5,
-     "price": 102.0,
-     "model_prob": 0.4769,
-     "implied_prob": 0.4739,
-     "edge": 0.003,
-     "tier": null,
-     "fair_price": 110
     },
     {
      "book": "fanduel",
@@ -2087,18 +2063,6 @@
      "fair_price": 124
     },
     {
-     "book": "draftkings",
-     "market": "total",
-     "side": "under",
-     "line": 6.5,
-     "price": -122.0,
-     "model_prob": 0.5231,
-     "implied_prob": 0.5261,
-     "edge": -0.003,
-     "tier": null,
-     "fair_price": -110
-    },
-    {
      "book": "fanduel",
      "market": "total",
      "side": "over",
@@ -2107,6 +2071,18 @@
      "model_prob": 0.4769,
      "implied_prob": 0.4807,
      "edge": -0.0038,
+     "tier": null,
+     "fair_price": 110
+    },
+    {
+     "book": "draftkings",
+     "market": "total",
+     "side": "over",
+     "line": 6.5,
+     "price": -102.0,
+     "model_prob": 0.4769,
+     "implied_prob": 0.4826,
+     "edge": -0.0057,
      "tier": null,
      "fair_price": 110
     },
@@ -2221,7 +2197,7 @@
        "prob": 0.8922,
        "prob_raw": 0.8964,
        "cal_shift": -0.0443,
-       "price": -750.0,
+       "price": -700.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
@@ -2237,7 +2213,7 @@
         "Script: BOS project for 28.5 shots on goal against NYI",
         "Hit in 89.6% of 20,000 simulated games",
         "Calibrated from graded legs: 89.6% raw reads 89.2% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ BOS",
        "game_id": 2026020602
@@ -2323,7 +2299,7 @@
        "prob": 0.7428,
        "prob_raw": 0.6916,
        "cal_shift": 0.2528,
-       "price": -290.0,
+       "price": -300.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -2338,7 +2314,7 @@
         "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 3, 2, 2, 1, 1, 0, 0)",
         "Hit in 69.2% of 20,000 simulated games",
         "Calibrated from graded legs: 69.2% raw reads 74.3% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -290 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -300 for this rung; the price is not an input to the pick"
        ],
        "game": "NYI @ BOS",
        "game_id": 2026020602
@@ -2390,7 +2366,7 @@
      "id": "2026-12-26-NYI-BOS-sgp4",
      "game": "NYI @ BOS",
      "game_id": 2026020602,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T00:00:00Z"
     }
    ],
@@ -2408,7 +2384,7 @@
      "prob": 0.8922,
      "prob_raw": 0.8964,
      "cal_shift": -0.0443,
-     "price": -750.0,
+     "price": -700.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -2424,7 +2400,7 @@
       "Script: BOS project for 28.5 shots on goal against NYI",
       "Hit in 89.6% of 20,000 simulated games",
       "Calibrated from graded legs: 89.6% raw reads 89.2% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -2578,7 +2554,7 @@
      "prob": 0.8095,
      "prob_raw": 0.8163,
      "cal_shift": -0.0443,
-     "price": -550.0,
+     "price": -525.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -2594,7 +2570,7 @@
       "Script: BOS project for 28.5 shots on goal against NYI",
       "Hit in 81.6% of 20,000 simulated games",
       "Calibrated from graded legs: 81.6% raw reads 81.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -2612,7 +2588,7 @@
      "prob": 0.8068,
      "prob_raw": 0.8136,
      "cal_shift": -0.0443,
-     "price": -650.0,
+     "price": -700.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -2628,7 +2604,7 @@
       "Script: NYI project for 29.7 shots on goal against BOS",
       "Hit in 81.4% of 20,000 simulated games",
       "Calibrated from graded legs: 81.4% raw reads 80.7% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -2646,7 +2622,7 @@
      "prob": 0.7428,
      "prob_raw": 0.6916,
      "cal_shift": 0.2528,
-     "price": -290.0,
+     "price": -300.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -2661,7 +2637,7 @@
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 3, 2, 2, 1, 1, 0, 0)",
       "Hit in 69.2% of 20,000 simulated games",
       "Calibrated from graded legs: 69.2% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -290 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -300 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -3831,6 +3807,42 @@
    },
    "game_lines": [
     {
+     "book": "fanduel",
+     "market": "total",
+     "side": "under",
+     "line": 6.5,
+     "price": -102.0,
+     "model_prob": 0.513,
+     "implied_prob": 0.4807,
+     "edge": 0.0322,
+     "tier": "lean",
+     "fair_price": -105
+    },
+    {
+     "book": "draftkings",
+     "market": "total",
+     "side": "under",
+     "line": 6.5,
+     "price": -102.0,
+     "model_prob": 0.513,
+     "implied_prob": 0.4826,
+     "edge": 0.0303,
+     "tier": "lean",
+     "fair_price": -105
+    },
+    {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "NJD",
+     "line": -1.5,
+     "price": 168.0,
+     "model_prob": 0.3791,
+     "implied_prob": 0.3552,
+     "edge": 0.0239,
+     "tier": "lean",
+     "fair_price": 164
+    },
+    {
      "book": "draftkings",
      "market": "spread",
      "side": "NJD",
@@ -3844,73 +3856,37 @@
     },
     {
      "book": "fanduel",
-     "market": "total",
-     "side": "under",
-     "line": 6.5,
-     "price": -105.0,
-     "model_prob": 0.513,
-     "implied_prob": 0.4892,
-     "edge": 0.0238,
-     "tier": "lean",
-     "fair_price": -105
-    },
-    {
-     "book": "draftkings",
      "market": "ml",
      "side": "NJD",
      "line": 0.0,
-     "price": -142.0,
+     "price": -144.0,
      "model_prob": 0.585,
-     "implied_prob": 0.5635,
-     "edge": 0.0216,
+     "implied_prob": 0.5649,
+     "edge": 0.0201,
      "tier": "lean",
      "fair_price": -141
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "under",
-     "line": 6.5,
-     "price": -108.0,
-     "model_prob": 0.513,
-     "implied_prob": 0.4957,
-     "edge": 0.0173,
-     "tier": null,
-     "fair_price": -105
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "NJD",
-     "line": -1.5,
-     "price": 160.0,
-     "model_prob": 0.3791,
-     "implied_prob": 0.3659,
-     "edge": 0.0132,
-     "tier": null,
-     "fair_price": 164
     },
     {
      "book": "fanduel",
      "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 340.0,
+     "price": 350.0,
      "model_prob": 0.226,
-     "implied_prob": 0.2144,
-     "edge": 0.0116,
+     "implied_prob": 0.2082,
+     "edge": 0.0178,
      "tier": null,
      "fair_price": 342
     },
     {
-     "book": "fanduel",
+     "book": "draftkings",
      "market": "ml",
      "side": "NJD",
      "line": 0.0,
-     "price": -152.0,
+     "price": -148.0,
      "model_prob": 0.585,
-     "implied_prob": 0.5768,
-     "edge": 0.0082,
+     "implied_prob": 0.5721,
+     "edge": 0.013,
      "tier": null,
      "fair_price": -141
     },
@@ -3921,68 +3897,32 @@
      "line": 0.0,
      "price": 105.0,
      "model_prob": 0.4673,
-     "implied_prob": 0.4602,
-     "edge": 0.0071,
+     "implied_prob": 0.4571,
+     "edge": 0.0102,
      "tier": null,
      "fair_price": 114
     },
     {
-     "book": "fanduel",
+     "book": "draftkings",
      "market": "ml",
      "side": "BUF",
      "line": 0.0,
-     "price": 126.0,
+     "price": 124.0,
      "model_prob": 0.4149,
-     "implied_prob": 0.4232,
-     "edge": -0.0082,
+     "implied_prob": 0.4279,
+     "edge": -0.013,
      "tier": null,
      "fair_price": 141
     },
     {
      "book": "fanduel",
-     "market": "spread",
-     "side": "BUF",
-     "line": 1.5,
-     "price": -200.0,
-     "model_prob": 0.6209,
-     "implied_prob": 0.6341,
-     "edge": -0.0132,
-     "tier": null,
-     "fair_price": -164
-    },
-    {
-     "book": "draftkings",
-     "market": "total",
-     "side": "over",
-     "line": 6.5,
-     "price": -112.0,
-     "model_prob": 0.487,
-     "implied_prob": 0.5043,
-     "edge": -0.0173,
-     "tier": null,
-     "fair_price": 105
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
-     "side": "BUF",
-     "line": 0.0,
-     "price": 190.0,
-     "model_prob": 0.3066,
-     "implied_prob": 0.3253,
-     "edge": -0.0187,
-     "tier": null,
-     "fair_price": 226
-    },
-    {
-     "book": "draftkings",
      "market": "ml",
      "side": "BUF",
      "line": 0.0,
      "price": 120.0,
      "model_prob": 0.4149,
-     "implied_prob": 0.4365,
-     "edge": -0.0216,
+     "implied_prob": 0.4351,
+     "edge": -0.0201,
      "tier": null,
      "fair_price": 141
     },
@@ -4000,13 +3940,49 @@
     },
     {
      "book": "fanduel",
+     "market": "spread",
+     "side": "BUF",
+     "line": 1.5,
+     "price": -210.0,
+     "model_prob": 0.6209,
+     "implied_prob": 0.6448,
+     "edge": -0.0239,
+     "tier": null,
+     "fair_price": -164
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "BUF",
+     "line": 0.0,
+     "price": 180.0,
+     "model_prob": 0.3066,
+     "implied_prob": 0.3347,
+     "edge": -0.028,
+     "tier": null,
+     "fair_price": 226
+    },
+    {
+     "book": "draftkings",
      "market": "total",
      "side": "over",
      "line": 6.5,
-     "price": -115.0,
+     "price": -118.0,
      "model_prob": 0.487,
-     "implied_prob": 0.5108,
-     "edge": -0.0238,
+     "implied_prob": 0.5174,
+     "edge": -0.0303,
+     "tier": null,
+     "fair_price": 105
+    },
+    {
+     "book": "fanduel",
+     "market": "total",
+     "side": "over",
+     "line": 6.5,
+     "price": -120.0,
+     "model_prob": 0.487,
+     "implied_prob": 0.5193,
+     "edge": -0.0322,
      "tier": null,
      "fair_price": 105
     }
@@ -4037,7 +4013,7 @@
     "side": "NJD",
     "p": 0.6031,
     "p_raw": 0.585,
-    "price": -152.0,
+    "price": -144.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -4049,7 +4025,7 @@
     "line": 1.5,
     "prob": 0.6173,
     "prob_raw": 0.6209,
-    "price": -200.0,
+    "price": -210.0,
     "book": "fanduel",
     "bar": 0.8,
     "clears": false,
@@ -4073,7 +4049,7 @@
        "prob": 0.8736,
        "prob_raw": 0.8783,
        "cal_shift": -0.0443,
-       "price": -700.0,
+       "price": -650.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -4089,7 +4065,7 @@
         "Script: NJD project for 29.1 shots on goal against BUF; when it trails after two periods it shoots +1% against its average",
         "Hit in 87.8% of 20,000 simulated games",
         "Calibrated from graded legs: 87.8% raw reads 87.4% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
        ],
        "game": "NJD @ BUF",
        "game_id": 2026020603
@@ -4236,13 +4212,13 @@
       "pts",
       "sog"
      ],
-     "book_price": 126,
+     "book_price": 128,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-26-NJD-BUF-sgp4",
      "game": "NJD @ BUF",
      "game_id": 2026020603,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T00:00:00Z"
     }
    ],
@@ -4260,7 +4236,7 @@
      "prob": 0.8736,
      "prob_raw": 0.8783,
      "cal_shift": -0.0443,
-     "price": -700.0,
+     "price": -650.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -4276,7 +4252,7 @@
       "Script: NJD project for 29.1 shots on goal against BUF; when it trails after two periods it shoots +1% against its average",
       "Hit in 87.8% of 20,000 simulated games",
       "Calibrated from graded legs: 87.8% raw reads 87.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -4447,6 +4423,40 @@
       "Hit in 77.6% of 20,000 simulated games",
       "Calibrated from graded legs: 77.6% raw reads 76.8% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Konsta Helenius 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "BUF",
+     "player": "Konsta Helenius",
+     "player_id": 8484797,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.7562,
+     "prob_raw": 0.7643,
+     "cal_shift": -0.0443,
+     "price": -650.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -310,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.45 shots on goal in 13.4 minutes: 12.0 even strength, 1.3 power play, PP2, 0.0 penalty kill (line 2)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.96 from his own baseline); floor rung",
+      "His rates per 60 minutes: 5.9 at even strength, 9.9 on the power play, 3.5 shorthanded (12 games this season, shrunk toward his position's rate)",
+      "Adjustments: NJD shots allowed index x0.95; BUF rink SOG bias x1.02; scaled toward the team's simulated shots x1.00",
+      "Tonight's deployment: f2 on the projected lines, usually f3: minutes kept at his usual role until lines are confirmed, pp2 on the projected lines: power-play time kept at his usual 79s until lines are confirmed",
+      "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 2, 0, 0, 4, 0, 1, 1, 0)",
+      "Script: BUF project for 26.1 shots on goal against NJD",
+      "Hit in 76.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 76.4% raw reads 75.6% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -4691,26 +4701,6 @@
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Konsta Helenius 2+ shots on goal",
-     "p": 0.3874,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Konsta Helenius 3+ shots on goal",
-     "p": 0.1734,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Konsta Helenius 4+ shots on goal",
-     "p": 0.0679,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Konsta Helenius 5+ shots on goal",
-     "p": 0.0246,
-     "reason": "rung not on the book's ladder"
-    },
-    {
      "label": "Konsta Helenius 1+ hits",
      "p": 0.6809,
      "reason": "rung not on the book's ladder"
@@ -4819,9 +4809,29 @@
      "label": "Conor Timmins 5+ hits",
      "p": 0.0014,
      "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Conor Timmins 1+ blocked shots",
+     "p": 0.8233,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Conor Timmins 2+ blocked shots",
+     "p": 0.5769,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Conor Timmins 3+ blocked shots",
+     "p": 0.3615,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Conor Timmins 4+ blocked shots",
+     "p": 0.2099,
+     "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 484,
+   "removed_count": 476,
    "notes": [
     "BUF starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip"
@@ -5662,6 +5672,18 @@
      "fair_price": 122
     },
     {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "MTL",
+     "line": 0.0,
+     "price": -148.0,
+     "model_prob": 0.6581,
+     "implied_prob": 0.5721,
+     "edge": 0.086,
+     "tier": "strong",
+     "fair_price": -192
+    },
+    {
      "book": "fanduel",
      "market": "ml3",
      "side": "MTL",
@@ -5674,6 +5696,18 @@
      "fair_price": -119
     },
     {
+     "book": "draftkings",
+     "market": "spread",
+     "side": "MTL",
+     "line": -1.5,
+     "price": 160.0,
+     "model_prob": 0.4513,
+     "implied_prob": 0.3691,
+     "edge": 0.0823,
+     "tier": "strong",
+     "fair_price": 122
+    },
+    {
      "book": "fanduel",
      "market": "ml",
      "side": "MTL",
@@ -5684,30 +5718,6 @@
      "edge": 0.0779,
      "tier": "strong",
      "fair_price": -192
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "MTL",
-     "line": 0.0,
-     "price": -155.0,
-     "model_prob": 0.6581,
-     "implied_prob": 0.583,
-     "edge": 0.0751,
-     "tier": "strong",
-     "fair_price": -192
-    },
-    {
-     "book": "draftkings",
-     "market": "spread",
-     "side": "MTL",
-     "line": -1.5,
-     "price": 154.0,
-     "model_prob": 0.4513,
-     "implied_prob": 0.3775,
-     "edge": 0.0738,
-     "tier": "strong",
-     "fair_price": 122
     },
     {
      "book": "draftkings",
@@ -5770,30 +5780,6 @@
      "fair_price": 123
     },
     {
-     "book": "draftkings",
-     "market": "spread",
-     "side": "TOR",
-     "line": 1.5,
-     "price": -185.0,
-     "model_prob": 0.5486,
-     "implied_prob": 0.6225,
-     "edge": -0.0738,
-     "tier": null,
-     "fair_price": -122
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "TOR",
-     "line": 0.0,
-     "price": 130.0,
-     "model_prob": 0.3419,
-     "implied_prob": 0.417,
-     "edge": -0.0751,
-     "tier": null,
-     "fair_price": 192
-    },
-    {
      "book": "fanduel",
      "market": "ml3",
      "side": "TOR",
@@ -5814,6 +5800,30 @@
      "model_prob": 0.3419,
      "implied_prob": 0.4198,
      "edge": -0.0779,
+     "tier": null,
+     "fair_price": 192
+    },
+    {
+     "book": "draftkings",
+     "market": "spread",
+     "side": "TOR",
+     "line": 1.5,
+     "price": -192.0,
+     "model_prob": 0.5486,
+     "implied_prob": 0.6309,
+     "edge": -0.0823,
+     "tier": null,
+     "fair_price": -122
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "TOR",
+     "line": 0.0,
+     "price": 124.0,
+     "model_prob": 0.3419,
+     "implied_prob": 0.4279,
+     "edge": -0.086,
      "tier": null,
      "fair_price": 192
     },
@@ -5926,7 +5936,7 @@
        "prob": 0.824,
        "prob_raw": 0.8304,
        "cal_shift": -0.0443,
-       "price": -600.0,
+       "price": -575.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -5942,7 +5952,7 @@
         "Script: MTL project for 29.3 shots on goal against TOR",
         "Hit in 83.0% of 20,000 simulated games",
         "Calibrated from graded legs: 83.0% raw reads 82.4% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
        ],
        "game": "TOR @ MTL",
        "game_id": 2026020604
@@ -5960,7 +5970,7 @@
        "prob": 0.7513,
        "prob_raw": 0.7595,
        "cal_shift": -0.0443,
-       "price": -450.0,
+       "price": -500.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -5976,7 +5986,7 @@
         "Script: MTL project for 29.3 shots on goal against TOR",
         "Hit in 76.0% of 20,000 simulated games",
         "Calibrated from graded legs: 76.0% raw reads 75.1% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -450 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
        ],
        "game": "TOR @ MTL",
        "game_id": 2026020604
@@ -6055,13 +6065,13 @@
       "pts",
       "sog"
      ],
-     "book_price": 137,
+     "book_price": 134,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-26-TOR-MTL-sgp4",
      "game": "TOR @ MTL",
      "game_id": 2026020604,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T00:00:00Z"
     }
    ],
@@ -6079,7 +6089,7 @@
      "prob": 0.9027,
      "prob_raw": 0.9065,
      "cal_shift": -0.0443,
-     "price": -1000.0,
+     "price": -900.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -6095,7 +6105,7 @@
       "Script: MTL project for 29.3 shots on goal against TOR",
       "Hit in 90.6% of 20,000 simulated games",
       "Calibrated from graded legs: 90.6% raw reads 90.3% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -6147,7 +6157,7 @@
      "prob": 0.824,
      "prob_raw": 0.8304,
      "cal_shift": -0.0443,
-     "price": -600.0,
+     "price": -575.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -6163,7 +6173,7 @@
       "Script: MTL project for 29.3 shots on goal against TOR",
       "Hit in 83.0% of 20,000 simulated games",
       "Calibrated from graded legs: 83.0% raw reads 82.4% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -6181,7 +6191,7 @@
      "prob": 0.7513,
      "prob_raw": 0.7595,
      "cal_shift": -0.0443,
-     "price": -450.0,
+     "price": -500.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -6197,7 +6207,7 @@
       "Script: MTL project for 29.3 shots on goal against TOR",
       "Hit in 76.0% of 20,000 simulated games",
       "Calibrated from graded legs: 76.0% raw reads 75.1% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -450 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -500 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -7819,7 +7829,7 @@
      "id": "2026-12-26-PIT-CAR-sgp4",
      "game": "PIT @ CAR",
      "game_id": 2026020606,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T00:00:00Z"
     }
    ],
@@ -9131,8 +9141,8 @@
      "line": 0.0,
      "price": 330.0,
      "model_prob": 0.2359,
-     "implied_prob": 0.2182,
-     "edge": 0.0177,
+     "implied_prob": 0.2191,
+     "edge": 0.0168,
      "tier": null,
      "fair_price": 324
     },
@@ -9189,12 +9199,24 @@
      "market": "ml",
      "side": "NSH",
      "line": 0.0,
-     "price": -140.0,
+     "price": -137.0,
      "model_prob": 0.5613,
-     "implied_prob": 0.5575,
-     "edge": 0.0037,
+     "implied_prob": 0.553,
+     "edge": 0.0083,
      "tier": null,
      "fair_price": -128
+    },
+    {
+     "book": "fanduel",
+     "market": "spread",
+     "side": "NSH",
+     "line": -1.5,
+     "price": 176.0,
+     "model_prob": 0.3508,
+     "implied_prob": 0.3451,
+     "edge": 0.0057,
+     "tier": null,
+     "fair_price": 185
     },
     {
      "book": "draftkings",
@@ -9210,27 +9232,15 @@
     },
     {
      "book": "fanduel",
-     "market": "spread",
+     "market": "ml3",
      "side": "NSH",
-     "line": -1.5,
-     "price": 172.0,
-     "model_prob": 0.3508,
-     "implied_prob": 0.3501,
-     "edge": 0.0007,
+     "line": 0.0,
+     "price": 115.0,
+     "model_prob": 0.438,
+     "implied_prob": 0.4382,
+     "edge": -0.0002,
      "tier": null,
-     "fair_price": 185
-    },
-    {
-     "book": "fanduel",
-     "market": "spread",
-     "side": "DET",
-     "line": 1.5,
-     "price": -215.0,
-     "model_prob": 0.6492,
-     "implied_prob": 0.6499,
-     "edge": -0.0007,
-     "tier": null,
-     "fair_price": -185
+     "fair_price": 128
     },
     {
      "book": "draftkings",
@@ -9246,15 +9256,15 @@
     },
     {
      "book": "fanduel",
-     "market": "ml",
+     "market": "spread",
      "side": "DET",
-     "line": 0.0,
-     "price": 116.0,
-     "model_prob": 0.4387,
-     "implied_prob": 0.4425,
-     "edge": -0.0037,
+     "line": 1.5,
+     "price": -220.0,
+     "model_prob": 0.6492,
+     "implied_prob": 0.6549,
+     "edge": -0.0057,
      "tier": null,
-     "fair_price": 128
+     "fair_price": -185
     },
     {
      "book": "draftkings",
@@ -9270,27 +9280,15 @@
     },
     {
      "book": "fanduel",
-     "market": "ml3",
-     "side": "NSH",
-     "line": 0.0,
-     "price": 110.0,
-     "model_prob": 0.438,
-     "implied_prob": 0.4468,
-     "edge": -0.0088,
-     "tier": null,
-     "fair_price": 128
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
+     "market": "ml",
      "side": "DET",
      "line": 0.0,
-     "price": 180.0,
-     "model_prob": 0.3261,
-     "implied_prob": 0.3351,
-     "edge": -0.009,
+     "price": 114.0,
+     "model_prob": 0.4387,
+     "implied_prob": 0.447,
+     "edge": -0.0083,
      "tier": null,
-     "fair_price": 207
+     "fair_price": 128
     },
     {
      "book": "draftkings",
@@ -9327,6 +9325,18 @@
      "edge": -0.0152,
      "tier": null,
      "fair_price": 128
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "DET",
+     "line": 0.0,
+     "price": 175.0,
+     "model_prob": 0.3261,
+     "implied_prob": 0.3426,
+     "edge": -0.0165,
+     "tier": null,
+     "fair_price": 207
     }
    ],
    "goalies": {
@@ -9355,7 +9365,7 @@
     "side": "NSH",
     "p": 0.5796,
     "p_raw": 0.5613,
-    "price": -140.0,
+    "price": -137.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -9367,7 +9377,7 @@
     "line": 1.5,
     "prob": 0.6458,
     "prob_raw": 0.6492,
-    "price": -215.0,
+    "price": -220.0,
     "book": "fanduel",
     "bar": 0.8,
     "clears": false,
@@ -9490,7 +9500,7 @@
        "prob": 0.6505,
        "prob_raw": 0.5911,
        "cal_shift": 0.2528,
-       "price": -230.0,
+       "price": -220.0,
        "book": "draftkings",
        "matchup": "neutral",
        "rung_reason": null,
@@ -9505,7 +9515,7 @@
         "Reached 1+ in 7 of his last 10 games (most recent first: 0, 1, 2, 1, 0, 2, 1, 0, 2, 2)",
         "Hit in 59.1% of 20,000 simulated games",
         "Calibrated from graded legs: 59.1% raw reads 65.1% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -230 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -220 for this rung; the price is not an input to the pick"
        ],
        "game": "DET @ NSH",
        "game_id": 2026020607
@@ -9551,14 +9561,14 @@
       "pts",
       "sog"
      ],
-     "book_price": 105,
+     "book_price": 108,
      "priced": true,
      "rungs_verified": true,
      "note": "Points on every same-game slip (owner's rule of 14 December 2026): Filip Forsberg 1+ points (65%) is at the 60% points bar, not the 70% leg floor. A standing-rule slip.",
      "id": "2026-12-26-DET-NSH-sgp4",
      "game": "DET @ NSH",
      "game_id": 2026020607,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T00:00:00Z"
     }
    ],
@@ -9862,26 +9872,6 @@
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Adam Wilsby 1+ points",
-     "p": 0.3609,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Adam Wilsby 2+ points",
-     "p": 0.0664,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Adam Wilsby 1+ assists",
-     "p": 0.2386,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Adam Wilsby 2+ assists",
-     "p": 0.0309,
-     "reason": "rung not on the book's ladder"
-    },
-    {
      "label": "Adam Wilsby 1+ hits",
      "p": 0.477,
      "reason": "rung not on the book's ladder"
@@ -10095,9 +10085,29 @@
      "label": "Adam Edstrom 1+ assists",
      "p": 0.165,
      "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Adam Edstrom 2+ assists",
+     "p": 0.0147,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Adam Edstrom 1+ hits",
+     "p": 0.9349,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Adam Edstrom 2+ hits",
+     "p": 0.7967,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Adam Edstrom 3+ hits",
+     "p": 0.6075,
+     "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 537,
+   "removed_count": 521,
    "notes": [
     "NSH starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "DET starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
@@ -11202,7 +11212,7 @@
        "prob": 0.8783,
        "prob_raw": 0.883,
        "cal_shift": -0.0443,
-       "price": -900.0,
+       "price": -1000.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
@@ -11218,7 +11228,41 @@
         "Script: MIN project for 33.4 shots on goal against WPG; when it trails after two periods it shoots +2% against its average",
         "Hit in 88.3% of 20,000 simulated games",
         "Calibrated from graded legs: 88.3% raw reads 87.8% (this market's graded legs hit under the model's call)",
-        "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+       ],
+       "game": "WPG @ MIN",
+       "game_id": 2026020608
+      },
+      {
+       "label": "Blake Coleman 1+ shots on goal",
+       "kind": "prop",
+       "market": "sog",
+       "team": "MIN",
+       "player": "Blake Coleman",
+       "player_id": 8476399,
+       "rung": 1,
+       "side": null,
+       "line": null,
+       "prob": 0.8768,
+       "prob_raw": 0.8815,
+       "cal_shift": -0.0443,
+       "price": -1000.0,
+       "book": "draftkings",
+       "matchup": "strong",
+       "rung_reason": null,
+       "fair_price": -712,
+       "rung_verified": true,
+       "why": [
+        "Projected 2.17 shots on goal in 16.2 minutes: 12.3 even strength, 2.0 power play, PP2, 1.9 penalty kill (line 3)",
+        "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
+        "His rates per 60 minutes: 7.3 at even strength, 10.0 on the power play, 3.5 shorthanded (21 games this season, shrunk toward his position's rate)",
+        "Adjustments: WPG shots allowed index x1.13; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.98",
+        "Tonight's deployment: f3 tonight, usually f2 minutes: -27s EV, pp2: 38% of 312s team PP",
+        "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 0, 2, 3, 1, 1, 2, 1, 1)",
+        "Script: MIN project for 33.4 shots on goal against WPG; when it trails after two periods it shoots +2% against its average",
+        "Hit in 88.1% of 20,000 simulated games",
+        "Calibrated from graded legs: 88.1% raw reads 87.7% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
        ],
        "game": "WPG @ MIN",
        "game_id": 2026020608
@@ -11289,46 +11333,18 @@
        ],
        "game": "WPG @ MIN",
        "game_id": 2026020608
-      },
-      {
-       "label": "Matt Boldy 1+ points",
-       "kind": "prop",
-       "market": "pts",
-       "team": "MIN",
-       "player": "Matt Boldy",
-       "player_id": 8481557,
-       "rung": 1,
-       "side": null,
-       "line": null,
-       "prob": 0.7362,
-       "prob_raw": 0.6843,
-       "cal_shift": 0.2528,
-       "price": -290.0,
-       "book": "draftkings",
-       "matchup": "strong",
-       "rung_reason": null,
-       "fair_price": -279,
-       "rung_verified": true,
-       "why": [
-        "Projected 1.15 points in 20.8 minutes: 16.2 even strength, 3.6 power play, PP1, 0.9 penalty kill (line 1)",
-        "Matchup: strong (tonight's opponent, rink and script move his projection x1.27 from his own baseline)",
-        "MIN expected goals 3.60 before empty net and overtime (0.64 of it on the power play), against Stuart Skinner (GSAx +0.13 per 60)",
-        "His share: 1.02 expected goals and 1.35 assists per 60 at even strength, 1.80 and 4.41 on the power play; on the ice for 3.4 team expected goals per 60",
-        "Tonight's deployment: pp1: 62% of 312s team PP, plus part of his surplus",
-        "Reached 1+ in 8 of his last 10 games (most recent first: 0, 2, 2, 3, 2, 1, 0, 1, 2, 1)",
-        "Hit in 68.4% of 20,000 simulated games",
-        "Calibrated from graded legs: 68.4% raw reads 73.6% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -290 for this rung; the price is not an input to the pick"
-       ],
-       "game": "WPG @ MIN",
-       "game_id": 2026020608
       }
      ],
-     "chance": 0.4484,
-     "miss": 0.5516,
-     "fair_price": 123,
-     "lift": 1.081,
+     "chance": 0.5063,
+     "miss": 0.4937,
+     "fair_price": -103,
+     "lift": 1.025,
      "pairs": [
+      {
+       "a": "Brock Faber 1+ shots on goal",
+       "b": "Blake Coleman 1+ shots on goal",
+       "corr": 0.009
+      },
       {
        "a": "Brock Faber 1+ shots on goal",
        "b": "Maxim Shabanov 1+ shots on goal",
@@ -11340,37 +11356,32 @@
        "corr": 0.033
       },
       {
-       "a": "Brock Faber 1+ shots on goal",
-       "b": "Matt Boldy 1+ points",
-       "corr": 0.018
+       "a": "Blake Coleman 1+ shots on goal",
+       "b": "Maxim Shabanov 1+ shots on goal",
+       "corr": 0.026
+      },
+      {
+       "a": "Blake Coleman 1+ shots on goal",
+       "b": "Kirill Kaprizov 1+ points",
+       "corr": 0.017
       },
       {
        "a": "Maxim Shabanov 1+ shots on goal",
        "b": "Kirill Kaprizov 1+ points",
        "corr": 0.018
-      },
-      {
-       "a": "Maxim Shabanov 1+ shots on goal",
-       "b": "Matt Boldy 1+ points",
-       "corr": 0.012
-      },
-      {
-       "a": "Kirill Kaprizov 1+ points",
-       "b": "Matt Boldy 1+ points",
-       "corr": 0.192
       }
      ],
      "markets": [
       "pts",
       "sog"
      ],
-     "book_price": 125,
+     "book_price": -122,
      "priced": true,
      "rungs_verified": true,
      "id": "2026-12-26-WPG-MIN-sgp4",
      "game": "WPG @ MIN",
      "game_id": 2026020608,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T00:00:00Z"
     },
     {
@@ -11423,7 +11434,7 @@
      "id": "2026-12-26-WPG-MIN-closer",
      "game": "WPG @ MIN",
      "game_id": 2026020608,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T00:00:00Z"
     },
     {
@@ -11476,7 +11487,7 @@
      "id": "2026-12-26-WPG-MIN-ml",
      "game": "WPG @ MIN",
      "game_id": 2026020608,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T00:00:00Z"
     }
    ],
@@ -11494,7 +11505,7 @@
      "prob": 0.8783,
      "prob_raw": 0.883,
      "cal_shift": -0.0443,
-     "price": -900.0,
+     "price": -1000.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -11510,7 +11521,41 @@
       "Script: MIN project for 33.4 shots on goal against WPG; when it trails after two periods it shoots +2% against its average",
       "Hit in 88.3% of 20,000 simulated games",
       "Calibrated from graded legs: 88.3% raw reads 87.8% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Blake Coleman 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "MIN",
+     "player": "Blake Coleman",
+     "player_id": 8476399,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8768,
+     "prob_raw": 0.8815,
+     "cal_shift": -0.0443,
+     "price": -1000.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -712,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.17 shots on goal in 16.2 minutes: 12.3 even strength, 2.0 power play, PP2, 1.9 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
+      "His rates per 60 minutes: 7.3 at even strength, 10.0 on the power play, 3.5 shorthanded (21 games this season, shrunk toward his position's rate)",
+      "Adjustments: WPG shots allowed index x1.13; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.98",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -27s EV, pp2: 38% of 312s team PP",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 0, 2, 3, 1, 1, 2, 1, 1)",
+      "Script: MIN project for 33.4 shots on goal against WPG; when it trails after two periods it shoots +2% against its average",
+      "Hit in 88.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 88.1% raw reads 87.7% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -12116,7 +12161,7 @@
      "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 453,
+   "removed_count": 452,
    "notes": [
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip"
    ],
@@ -12943,12 +12988,48 @@
      "market": "spread",
      "side": "WSH",
      "line": -1.5,
-     "price": 132.0,
+     "price": 136.0,
      "model_prob": 0.4577,
-     "implied_prob": 0.4108,
-     "edge": 0.047,
+     "implied_prob": 0.4033,
+     "edge": 0.0544,
      "tier": "play",
      "fair_price": 118
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "WSH",
+     "line": 0.0,
+     "price": -185.0,
+     "model_prob": 0.6667,
+     "implied_prob": 0.6225,
+     "edge": 0.0442,
+     "tier": "play",
+     "fair_price": -200
+    },
+    {
+     "book": "fanduel",
+     "market": "ml3",
+     "side": "WSH",
+     "line": 0.0,
+     "price": -120.0,
+     "model_prob": 0.5531,
+     "implied_prob": 0.5094,
+     "edge": 0.0437,
+     "tier": "play",
+     "fair_price": -124
+    },
+    {
+     "book": "fanduel",
+     "market": "ml",
+     "side": "WSH",
+     "line": 0.0,
+     "price": -188.0,
+     "model_prob": 0.6667,
+     "implied_prob": 0.6247,
+     "edge": 0.042,
+     "tier": "play",
+     "fair_price": -200
     },
     {
      "book": "draftkings",
@@ -12965,74 +13046,14 @@
     {
      "book": "fanduel",
      "market": "ml3",
-     "side": "WSH",
-     "line": 0.0,
-     "price": -125.0,
-     "model_prob": 0.5531,
-     "implied_prob": 0.5159,
-     "edge": 0.0372,
-     "tier": "lean",
-     "fair_price": -124
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "WSH",
-     "line": 0.0,
-     "price": -192.0,
-     "model_prob": 0.6667,
-     "implied_prob": 0.6309,
-     "edge": 0.0358,
-     "tier": "lean",
-     "fair_price": -200
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "WSH",
-     "line": 0.0,
-     "price": -196.0,
-     "model_prob": 0.6667,
-     "implied_prob": 0.6344,
-     "edge": 0.0323,
-     "tier": "lean",
-     "fair_price": -200
-    },
-    {
-     "book": "fanduel",
-     "market": "ml3",
      "side": "draw",
      "line": 0.0,
-     "price": 340.0,
+     "price": 350.0,
      "model_prob": 0.218,
-     "implied_prob": 0.211,
-     "edge": 0.0069,
+     "implied_prob": 0.2075,
+     "edge": 0.0104,
      "tier": null,
      "fair_price": 359
-    },
-    {
-     "book": "fanduel",
-     "market": "ml",
-     "side": "CBJ",
-     "line": 0.0,
-     "price": 162.0,
-     "model_prob": 0.3333,
-     "implied_prob": 0.3656,
-     "edge": -0.0323,
-     "tier": null,
-     "fair_price": 200
-    },
-    {
-     "book": "draftkings",
-     "market": "ml",
-     "side": "CBJ",
-     "line": 0.0,
-     "price": 160.0,
-     "model_prob": 0.3333,
-     "implied_prob": 0.3691,
-     "edge": -0.0358,
-     "tier": null,
-     "fair_price": 200
     },
     {
      "book": "draftkings",
@@ -13048,13 +13069,37 @@
     },
     {
      "book": "fanduel",
+     "market": "ml",
+     "side": "CBJ",
+     "line": 0.0,
+     "price": 155.0,
+     "model_prob": 0.3333,
+     "implied_prob": 0.3753,
+     "edge": -0.042,
+     "tier": null,
+     "fair_price": 200
+    },
+    {
+     "book": "draftkings",
+     "market": "ml",
+     "side": "CBJ",
+     "line": 0.0,
+     "price": 154.0,
+     "model_prob": 0.3333,
+     "implied_prob": 0.3775,
+     "edge": -0.0442,
+     "tier": null,
+     "fair_price": 200
+    },
+    {
+     "book": "fanduel",
      "market": "ml3",
      "side": "CBJ",
      "line": 0.0,
-     "price": 240.0,
+     "price": 230.0,
      "model_prob": 0.2289,
-     "implied_prob": 0.2731,
-     "edge": -0.0442,
+     "implied_prob": 0.283,
+     "edge": -0.0541,
      "tier": null,
      "fair_price": 337
     },
@@ -13063,10 +13108,10 @@
      "market": "spread",
      "side": "CBJ",
      "line": 1.5,
-     "price": -162.0,
+     "price": -168.0,
      "model_prob": 0.5423,
-     "implied_prob": 0.5892,
-     "edge": -0.047,
+     "implied_prob": 0.5967,
+     "edge": -0.0544,
      "tier": null,
      "fair_price": -118
     },
@@ -13121,7 +13166,7 @@
     "side": "WSH",
     "p": 0.6831,
     "p_raw": 0.6667,
-    "price": -196.0,
+    "price": -188.0,
     "book": "fanduel",
     "pick": false,
     "status": "under the 70% a moneyline pick needs"
@@ -13133,7 +13178,7 @@
     "line": 0.0,
     "prob": 0.6831,
     "prob_raw": 0.6667,
-    "price": -196.0,
+    "price": -188.0,
     "book": "fanduel",
     "bar": 0.7,
     "clears": false,
@@ -13326,7 +13371,7 @@
      "id": "2026-12-26-CBJ-WSH-sgp4",
      "game": "CBJ @ WSH",
      "game_id": 2026020605,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T01:00:00Z"
     }
    ],
@@ -14972,7 +15017,7 @@
        "prob": 0.6042,
        "prob_raw": 0.5425,
        "cal_shift": 0.2528,
-       "price": -120.0,
+       "price": -115.0,
        "book": "draftkings",
        "matchup": "strong",
        "rung_reason": null,
@@ -14987,7 +15032,7 @@
         "Reached 1+ in 5 of his last 10 games (most recent first: 0, 1, 1, 0, 1, 1, 1, 0, 0, 0)",
         "Hit in 54.2% of 20,000 simulated games",
         "Calibrated from graded legs: 54.2% raw reads 60.4% (this market's graded legs hit over the model's call)",
-        "Listed at draftkings at -120 for this rung; the price is not an input to the pick"
+        "Listed at draftkings at -115 for this rung; the price is not an input to the pick"
        ],
        "game": "VAN @ CGY",
        "game_id": 2026020609
@@ -15033,14 +15078,14 @@
       "pts",
       "sog"
      ],
-     "book_price": 174,
+     "book_price": 180,
      "priced": true,
      "rungs_verified": true,
      "note": "Points on every same-game slip (owner's rule of 14 December 2026): Jonathan Huberdeau 1+ points (60%) is at the 60% points bar, not the 70% leg floor. A standing-rule slip.",
      "id": "2026-12-26-VAN-CGY-sgp4",
      "game": "VAN @ CGY",
      "game_id": 2026020609,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T03:00:00Z"
     }
    ],
@@ -15420,6 +15465,40 @@
      "game_id": null
     },
     {
+     "label": "Adam Klapka 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "CGY",
+     "player": "Adam Klapka",
+     "player_id": 8483609,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8084,
+     "prob_raw": 0.8152,
+     "cal_shift": -0.0443,
+     "price": -370.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -422,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.68 shots on goal in 12.2 minutes: 11.0 even strength, 1.3 power play, PP2, 0.0 penalty kill (line 4)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.3 at even strength, 10.1 on the power play, 3.5 shorthanded (19 games this season, shrunk toward his position's rate)",
+      "Adjustments: VAN shots allowed index x1.02; CGY rink SOG bias x1.00; scaled toward the team's simulated shots x1.03",
+      "Tonight's deployment: pp2 on the projected lines: power-play time kept at his usual 76s until lines are confirmed",
+      "Reached 1+ in 10 of his last 10 games (most recent first: 4, 3, 5, 1, 4, 1, 1, 1, 2, 3)",
+      "Script: CGY project for 29.4 shots on goal against VAN",
+      "Hit in 81.5% of 20,000 simulated games",
+      "Calibrated from graded legs: 81.5% raw reads 80.8% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
      "label": "Aydar Suniev 1+ shots on goal",
      "kind": "prop",
      "market": "sog",
@@ -15432,7 +15511,7 @@
      "prob": 0.7697,
      "prob_raw": 0.7774,
      "cal_shift": -0.0443,
-     "price": -575.0,
+     "price": -600.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -15448,7 +15527,41 @@
       "Script: CGY project for 29.4 shots on goal against VAN",
       "Hit in 77.7% of 20,000 simulated games",
       "Calibrated from graded legs: 77.7% raw reads 77.0% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -575 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Martin Pospisil 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "CGY",
+     "player": "Martin Pospisil",
+     "player_id": 8481028,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.7595,
+     "prob_raw": 0.7675,
+     "cal_shift": -0.0443,
+     "price": -310.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -316,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.47 shots on goal in 13.1 minutes: 11.7 even strength, 0.0 power play, 1.4 penalty kill (line 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x1.06 from his own baseline); floor rung",
+      "His rates per 60 minutes: 6.6 at even strength, 10.8 on the power play, 3.2 shorthanded (18 games this season, shrunk toward his position's rate)",
+      "Adjustments: VAN shots allowed index x1.02; CGY rink SOG bias x1.00; scaled toward the team's simulated shots x1.03",
+      "Tonight's deployment: f1 on the projected lines, usually f4: minutes kept at his usual role until lines are confirmed",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 1, 4, 1, 0, 3, 0, 1, 0, 2, 1)",
+      "Script: CGY project for 29.4 shots on goal against VAN",
+      "Hit in 76.8% of 20,000 simulated games",
+      "Calibrated from graded legs: 76.8% raw reads 76.0% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -310 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -15532,26 +15645,6 @@
     {
      "label": "Simon Nemec 4+ blocked shots",
      "p": 0.0938,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Martin Pospisil 2+ shots on goal",
-     "p": 0.3992,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Martin Pospisil 3+ shots on goal",
-     "p": 0.1787,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Martin Pospisil 4+ shots on goal",
-     "p": 0.0709,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Martin Pospisil 5+ shots on goal",
-     "p": 0.0237,
      "reason": "rung not on the book's ladder"
     },
     {
@@ -15788,9 +15881,29 @@
      "label": "Mikael Backlund 1+ blocked shots",
      "p": 0.3242,
      "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Mikael Backlund 2+ blocked shots",
+     "p": 0.0712,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Mikael Backlund 3+ blocked shots",
+     "p": 0.0137,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Mikael Backlund 4+ blocked shots",
+     "p": 0.0026,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Jonathan Castagna 2+ shots on goal",
+     "p": 0.286,
+     "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 469,
+   "removed_count": 449,
    "notes": [
     "VAN starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip"
@@ -16854,8 +16967,228 @@
     "clears": false,
     "fair_price": -244
    },
-   "tickets": [],
+   "tickets": [
+    {
+     "kind": "sgp4",
+     "title": "4-leg slip",
+     "legs": [
+      {
+       "label": "Trevor Moore 1+ shots on goal",
+       "kind": "prop",
+       "market": "sog",
+       "team": "LAK",
+       "player": "Trevor Moore",
+       "player_id": 8479675,
+       "rung": 1,
+       "side": null,
+       "line": null,
+       "prob": 0.8385,
+       "prob_raw": 0.8444,
+       "cal_shift": -0.0443,
+       "price": -550.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_reason": null,
+       "fair_price": -519,
+       "rung_verified": true,
+       "why": [
+        "Projected 1.94 shots on goal in 15.9 minutes: 13.1 even strength, 0.8 power play, 2.0 penalty kill (lines not posted)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
+        "His rates per 60 minutes: 7.5 at even strength, 9.3 on the power play, 8.1 shorthanded (16 games this season, shrunk toward his position's rate)",
+        "Adjustments: UTA shots allowed index x0.96; LAK rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Reached 1+ in 9 of his last 10 games (most recent first: 2, 2, 1, 6, 1, 1, 2, 3, 3, 0)",
+        "Script: LAK project for 28.8 shots on goal against UTA",
+        "Hit in 84.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 84.4% raw reads 83.9% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+       ],
+       "game": "UTA @ LAK",
+       "game_id": 2026020610
+      },
+      {
+       "label": "Alex Laferriere 2+ shots on goal",
+       "kind": "prop",
+       "market": "sog",
+       "team": "LAK",
+       "player": "Alex Laferriere",
+       "player_id": 8482155,
+       "rung": 2,
+       "side": null,
+       "line": null,
+       "prob": 0.7263,
+       "prob_raw": 0.735,
+       "cal_shift": -0.0443,
+       "price": -425.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_reason": null,
+       "fair_price": -265,
+       "rung_verified": true,
+       "why": [
+        "Projected 2.86 shots on goal in 19.6 minutes: 16.1 even strength, 3.3 power play, 0.3 penalty kill (lines not posted)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
+        "His rates per 60 minutes: 7.7 at even strength, 16.2 on the power play, 4.8 shorthanded (17 games this season, shrunk toward his position's rate)",
+        "Adjustments: UTA shots allowed index x0.96; LAK rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Reached 2+ in 10 of his last 10 games (most recent first: 3, 2, 3, 4, 2, 5, 7, 4, 3, 7)",
+        "Script: LAK project for 28.8 shots on goal against UTA",
+        "Hit in 73.5% of 20,000 simulated games",
+        "Calibrated from graded legs: 73.5% raw reads 72.6% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -425 for this rung; the price is not an input to the pick"
+       ],
+       "game": "UTA @ LAK",
+       "game_id": 2026020610
+      },
+      {
+       "label": "Adrian Kempe 2+ shots on goal",
+       "kind": "prop",
+       "market": "sog",
+       "team": "LAK",
+       "player": "Adrian Kempe",
+       "player_id": 8477960,
+       "rung": 2,
+       "side": null,
+       "line": null,
+       "prob": 0.7147,
+       "prob_raw": 0.7237,
+       "cal_shift": -0.0443,
+       "price": -310.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_reason": null,
+       "fair_price": -251,
+       "rung_verified": true,
+       "why": [
+        "Projected 2.80 shots on goal in 19.3 minutes: 15.7 even strength, 3.3 power play, 0.3 penalty kill (lines not posted)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
+        "His rates per 60 minutes: 8.3 at even strength, 12.3 on the power play, 4.1 shorthanded (16 games this season, shrunk toward his position's rate)",
+        "Adjustments: UTA shots allowed index x0.96; LAK rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+        "Reached 2+ in 9 of his last 10 games (most recent first: 4, 4, 6, 3, 0, 3, 2, 4, 5, 6)",
+        "Script: LAK project for 28.8 shots on goal against UTA",
+        "Hit in 72.4% of 20,000 simulated games",
+        "Calibrated from graded legs: 72.4% raw reads 71.5% (this market's graded legs hit under the model's call)",
+        "Listed at draftkings at -310 for this rung; the price is not an input to the pick"
+       ],
+       "game": "UTA @ LAK",
+       "game_id": 2026020610
+      },
+      {
+       "label": "Artemi Panarin 1+ points",
+       "kind": "prop",
+       "market": "pts",
+       "team": "LAK",
+       "player": "Artemi Panarin",
+       "player_id": 8478550,
+       "rung": 1,
+       "side": null,
+       "line": null,
+       "prob": 0.6708,
+       "prob_raw": 0.6128,
+       "cal_shift": 0.2528,
+       "price": -225.0,
+       "book": "draftkings",
+       "matchup": "neutral",
+       "rung_reason": null,
+       "fair_price": -204,
+       "rung_verified": true,
+       "why": [
+        "Projected 0.95 points in 20.1 minutes: 16.4 even strength, 3.6 power play, 0.1 penalty kill (lines not posted)",
+        "Matchup: neutral (tonight's opponent, rink and script move his projection x1.02 from his own baseline); floor rung",
+        "LAK expected goals 2.91 before empty net and overtime (0.83 of it on the power play), against Karel Vejmelka (GSAx -0.03 per 60)",
+        "His share: 0.77 expected goals and 1.76 assists per 60 at even strength, 1.63 and 5.63 on the power play; on the ice for 3.3 team expected goals per 60",
+        "Reached 1+ in 7 of his last 10 games (most recent first: 4, 0, 4, 1, 0, 1, 4, 0, 2, 3)",
+        "Hit in 61.3% of 20,000 simulated games",
+        "Calibrated from graded legs: 61.3% raw reads 67.1% (this market's graded legs hit over the model's call)",
+        "Listed at draftkings at -225 for this rung; the price is not an input to the pick"
+       ],
+       "game": "UTA @ LAK",
+       "game_id": 2026020610
+      }
+     ],
+     "chance": 0.31,
+     "miss": 0.69,
+     "fair_price": 223,
+     "lift": 1.062,
+     "pairs": [
+      {
+       "a": "Trevor Moore 1+ shots on goal",
+       "b": "Alex Laferriere 2+ shots on goal",
+       "corr": 0.041
+      },
+      {
+       "a": "Trevor Moore 1+ shots on goal",
+       "b": "Adrian Kempe 2+ shots on goal",
+       "corr": 0.041
+      },
+      {
+       "a": "Trevor Moore 1+ shots on goal",
+       "b": "Artemi Panarin 1+ points",
+       "corr": 0.033
+      },
+      {
+       "a": "Alex Laferriere 2+ shots on goal",
+       "b": "Adrian Kempe 2+ shots on goal",
+       "corr": 0.06
+      },
+      {
+       "a": "Alex Laferriere 2+ shots on goal",
+       "b": "Artemi Panarin 1+ points",
+       "corr": -0.003
+      },
+      {
+       "a": "Adrian Kempe 2+ shots on goal",
+       "b": "Artemi Panarin 1+ points",
+       "corr": 0.02
+      }
+     ],
+     "markets": [
+      "pts",
+      "sog"
+     ],
+     "book_price": 179,
+     "priced": true,
+     "rungs_verified": true,
+     "note": "Points on every same-game slip (owner's rule of 14 December 2026): Artemi Panarin 1+ points (67%) is at the 60% points bar, not the 70% leg floor. A standing-rule slip.",
+     "id": "2026-12-26-UTA-LAK-sgp4",
+     "game": "UTA @ LAK",
+     "game_id": 2026020610,
+     "made_at": "2026-12-26T22:13:43+00:00",
+     "start_utc": "2026-12-27T03:00:00Z"
+    }
+   ],
    "pool": [
+    {
+     "label": "Trevor Moore 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "LAK",
+     "player": "Trevor Moore",
+     "player_id": 8479675,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8385,
+     "prob_raw": 0.8444,
+     "cal_shift": -0.0443,
+     "price": -550.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -519,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.94 shots on goal in 15.9 minutes: 13.1 even strength, 0.8 power play, 2.0 penalty kill (lines not posted)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.93 from his own baseline); floor rung",
+      "His rates per 60 minutes: 7.5 at even strength, 9.3 on the power play, 8.1 shorthanded (16 games this season, shrunk toward his position's rate)",
+      "Adjustments: UTA shots allowed index x0.96; LAK rink SOG bias x1.00; scaled toward the team's simulated shots x0.97",
+      "Reached 1+ in 9 of his last 10 games (most recent first: 2, 2, 1, 6, 1, 1, 2, 3, 3, 0)",
+      "Script: LAK project for 28.8 shots on goal against UTA",
+      "Hit in 84.4% of 20,000 simulated games",
+      "Calibrated from graded legs: 84.4% raw reads 83.9% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -550 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
     {
      "label": "Alex Laferriere 2+ shots on goal",
      "kind": "prop",
@@ -16902,7 +17235,7 @@
      "prob": 0.7147,
      "prob_raw": 0.7237,
      "cal_shift": -0.0443,
-     "price": -330.0,
+     "price": -310.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -16917,18 +17250,13 @@
       "Script: LAK project for 28.8 shots on goal against UTA",
       "Hit in 72.4% of 20,000 simulated games",
       "Calibrated from graded legs: 72.4% raw reads 71.5% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -330 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -310 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
     }
    ],
    "removed": [
-    {
-     "label": "Kevin Fiala 2+ shots on goal",
-     "p": 0.553,
-     "reason": "injured reserve"
-    },
     {
      "label": "Kevin Fiala 3+ shots on goal",
      "p": 0.3049,
@@ -17012,6 +17340,11 @@
     {
      "label": "Kevin Fiala 1+ goals",
      "p": 0.246,
+     "reason": "injured reserve"
+    },
+    {
+     "label": "Kevin Fiala 2+ goals",
+     "p": 0.0305,
      "reason": "injured reserve"
     },
     {
@@ -17150,6 +17483,11 @@
      "reason": "rung not on the book's ladder"
     },
     {
+     "label": "Quinton Byfield 1+ shots on goal",
+     "p": 0.8861,
+     "reason": "priced shorter than -1000: adds nothing to a slip's price"
+    },
+    {
      "label": "Quinton Byfield 1+ hits",
      "p": 0.577,
      "reason": "rung not on the book's ladder"
@@ -17218,21 +17556,15 @@
      "label": "Andre Lee 1+ points",
      "p": 0.2435,
      "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Andre Lee 2+ points",
-     "p": 0.0287,
-     "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 591,
+   "removed_count": 593,
    "notes": [
     "LAK starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
     "LAK lines are stale: legs that depend on it are re-run once it is confirmed",
     "UTA starting goalie is unconfirmed: legs that depend on it are re-run once it is confirmed",
     "UTA lines are stale: legs that depend on it are re-run once it is confirmed",
-    "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip",
-    "no 4-leg slip: the 5 floor rungs (3 goals, 2 sog) make no 4 that fits the slip rules (at most 4 shots legs, 3 on one team's shot script, one leg a player)"
+    "hits and blocked shots: no feed book lists a rung tonight, so neither can go on a slip"
    ],
    "projections": [
     {
@@ -17933,7 +18265,7 @@
      "atg": 0.0972
     }
    ],
-   "paper": true,
+   "paper": false,
    "sims": 20000,
    "gates_ok": false,
    "preview": true,
@@ -18548,7 +18880,7 @@
      "id": "2026-12-26-VGK-SJS-sgp4",
      "game": "VGK @ SJS",
      "game_id": 2026020611,
-     "made_at": "2026-12-26T20:08:56+00:00",
+     "made_at": "2026-12-26T22:13:43+00:00",
      "start_utc": "2026-12-27T03:00:00Z"
     }
    ],
@@ -18699,7 +19031,7 @@
      "prob": 0.8407,
      "prob_raw": 0.8466,
      "cal_shift": -0.0443,
-     "price": -650.0,
+     "price": -600.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -18715,7 +19047,7 @@
       "Script: SJS project for 26.8 shots on goal against VGK",
       "Hit in 84.7% of 20,000 simulated games",
       "Calibrated from graded legs: 84.7% raw reads 84.1% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -650 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -600 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -18918,6 +19250,39 @@
       "Hit in 80.8% of 20,000 simulated games",
       "Calibrated from graded legs: 80.8% raw reads 80.1% (this market's graded legs hit under the model's call)",
       "Listed at draftkings at -525 for this rung; the price is not an input to the pick"
+     ],
+     "game": null,
+     "game_id": null
+    },
+    {
+     "label": "Darnell Nurse 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "SJS",
+     "player": "Darnell Nurse",
+     "player_id": 8477498,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.7781,
+     "prob_raw": 0.7856,
+     "cal_shift": -0.0443,
+     "price": -370.0,
+     "book": "draftkings",
+     "matchup": "neutral",
+     "rung_reason": null,
+     "fair_price": -351,
+     "rung_verified": true,
+     "why": [
+      "Projected 1.67 shots on goal in 21.5 minutes: 18.2 even strength, 0.0 power play, 3.3 penalty kill (pair 1)",
+      "Matchup: neutral (tonight's opponent, rink and script move his projection x0.94 from his own baseline); floor rung",
+      "His rates per 60 minutes: 5.3 at even strength, 9.0 on the power play, 1.5 shorthanded (21 games this season, shrunk toward his position's rate)",
+      "Adjustments: VGK shots allowed index x0.94; SJS rink SOG bias x1.01; scaled toward the team's simulated shots x0.99",
+      "Reached 1+ in 7 of his last 10 games (most recent first: 1, 3, 4, 0, 1, 2, 0, 3, 1, 0)",
+      "Script: SJS project for 26.8 shots on goal against VGK",
+      "Hit in 78.6% of 20,000 simulated games",
+      "Calibrated from graded legs: 78.6% raw reads 77.8% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -370 for this rung; the price is not an input to the pick"
      ],
      "game": null,
      "game_id": null
@@ -19269,26 +19634,6 @@
      "reason": "rung not on the book's ladder"
     },
     {
-     "label": "Alexander Wennberg 2+ shots on goal",
-     "p": 0.3987,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Alexander Wennberg 3+ shots on goal",
-     "p": 0.174,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Alexander Wennberg 4+ shots on goal",
-     "p": 0.0687,
-     "reason": "rung not on the book's ladder"
-    },
-    {
-     "label": "Alexander Wennberg 5+ shots on goal",
-     "p": 0.0248,
-     "reason": "rung not on the book's ladder"
-    },
-    {
      "label": "Alexander Wennberg 1+ hits",
      "p": 0.2777,
      "reason": "rung not on the book's ladder"
@@ -19352,9 +19697,29 @@
      "label": "Jacob Trouba 5+ shots on goal",
      "p": 0.0393,
      "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Jacob Trouba 1+ hits",
+     "p": 0.7325,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Jacob Trouba 2+ hits",
+     "p": 0.4144,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Jacob Trouba 3+ hits",
+     "p": 0.1903,
+     "reason": "rung not on the book's ladder"
+    },
+    {
+     "label": "Jacob Trouba 4+ hits",
+     "p": 0.0771,
+     "reason": "rung not on the book's ladder"
     }
    ],
-   "removed_count": 495,
+   "removed_count": 471,
    "notes": [
     "VGK starting goalie is likely: legs that depend on it are re-run once it is confirmed",
     "VGK lines are stale: legs that depend on it are re-run once it is confirmed",
@@ -20022,7 +20387,7 @@
      "prob": 0.8922,
      "prob_raw": 0.8964,
      "cal_shift": -0.0443,
-     "price": -750.0,
+     "price": -700.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -20038,7 +20403,7 @@
       "Script: BOS project for 28.5 shots on goal against NYI",
       "Hit in 89.6% of 20,000 simulated games",
       "Calibrated from graded legs: 89.6% raw reads 89.2% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -750 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -700 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ BOS",
      "game_id": 2026020602
@@ -20124,7 +20489,7 @@
      "prob": 0.8783,
      "prob_raw": 0.883,
      "cal_shift": -0.0443,
-     "price": -900.0,
+     "price": -1000.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -20140,7 +20505,41 @@
       "Script: MIN project for 33.4 shots on goal against WPG; when it trails after two periods it shoots +2% against its average",
       "Hit in 88.3% of 20,000 simulated games",
       "Calibrated from graded legs: 88.3% raw reads 87.8% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -900 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
+     ],
+     "game": "WPG @ MIN",
+     "game_id": 2026020608
+    },
+    {
+     "label": "Blake Coleman 1+ shots on goal",
+     "kind": "prop",
+     "market": "sog",
+     "team": "MIN",
+     "player": "Blake Coleman",
+     "player_id": 8476399,
+     "rung": 1,
+     "side": null,
+     "line": null,
+     "prob": 0.8768,
+     "prob_raw": 0.8815,
+     "cal_shift": -0.0443,
+     "price": -1000.0,
+     "book": "draftkings",
+     "matchup": "strong",
+     "rung_reason": null,
+     "fair_price": -712,
+     "rung_verified": true,
+     "why": [
+      "Projected 2.17 shots on goal in 16.2 minutes: 12.3 even strength, 2.0 power play, PP2, 1.9 penalty kill (line 3)",
+      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
+      "His rates per 60 minutes: 7.3 at even strength, 10.0 on the power play, 3.5 shorthanded (21 games this season, shrunk toward his position's rate)",
+      "Adjustments: WPG shots allowed index x1.13; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.98",
+      "Tonight's deployment: f3 tonight, usually f2 minutes: -27s EV, pp2: 38% of 312s team PP",
+      "Reached 1+ in 8 of his last 10 games (most recent first: 1, 0, 0, 2, 3, 1, 1, 2, 1, 1)",
+      "Script: MIN project for 33.4 shots on goal against WPG; when it trails after two periods it shoots +2% against its average",
+      "Hit in 88.1% of 20,000 simulated games",
+      "Calibrated from graded legs: 88.1% raw reads 87.7% (this market's graded legs hit under the model's call)",
+      "Listed at draftkings at -1000 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ MIN",
      "game_id": 2026020608
@@ -20178,46 +20577,12 @@
      ],
      "game": "WPG @ MIN",
      "game_id": 2026020608
-    },
-    {
-     "label": "Kirill Kaprizov 2+ shots on goal",
-     "kind": "prop",
-     "market": "sog",
-     "team": "MIN",
-     "player": "Kirill Kaprizov",
-     "player_id": 8478864,
-     "rung": 2,
-     "side": null,
-     "line": null,
-     "prob": 0.7725,
-     "prob_raw": 0.7802,
-     "cal_shift": -0.0443,
-     "price": -425.0,
-     "book": "draftkings",
-     "matchup": "strong",
-     "rung_reason": null,
-     "fair_price": -340,
-     "rung_verified": true,
-     "why": [
-      "Projected 3.16 shots on goal in 20.8 minutes: 17.0 even strength, 3.7 power play, PP1, 0.0 penalty kill (line 1)",
-      "Matchup: strong (tonight's opponent, rink and script move his projection x1.12 from his own baseline)",
-      "His rates per 60 minutes: 6.6 at even strength, 15.7 on the power play, 3.5 shorthanded (20 games this season, shrunk toward his position's rate)",
-      "Adjustments: WPG shots allowed index x1.13; MIN rink SOG bias x1.01; scaled toward the team's simulated shots x0.98",
-      "Tonight's deployment: pp1: 62% of 312s team PP, plus part of his surplus",
-      "Reached 2+ in 6 of his last 10 games (most recent first: 1, 4, 2, 1, 1, 5, 2, 1, 2, 3)",
-      "Script: MIN project for 33.4 shots on goal against WPG; when it trails after two periods it shoots +2% against its average",
-      "Hit in 78.0% of 20,000 simulated games",
-      "Calibrated from graded legs: 78.0% raw reads 77.3% (this market's graded legs hit under the model's call)",
-      "Listed at draftkings at -425 for this rung; the price is not an input to the pick"
-     ],
-     "game": "WPG @ MIN",
-     "game_id": 2026020608
     }
    ],
-   "chance": 0.3844,
-   "miss": 0.6156,
-   "fair_price": 160,
-   "book_price": 142,
+   "chance": 0.43165,
+   "miss": 0.56835,
+   "fair_price": 132,
+   "book_price": 115,
    "games": [
     "NYI @ BOS",
     "WPG @ MIN"
@@ -20234,7 +20599,7 @@
    "lift": 1.0,
    "how_chosen": "the 2 games whose best 3-leg combination has the highest counted chance",
    "id": "2026-12-26-multi2",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -20254,7 +20619,7 @@
      "prob": 0.4534,
      "prob_raw": 0.4041,
      "cal_shift": 0.2015,
-     "price": 100.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -20270,7 +20635,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 0, 1, 0, 1, 0)",
       "Hit in 40.4% of 20,000 simulated games",
       "Calibrated from graded legs: 40.4% raw reads 45.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +100 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ MIN",
      "game_id": 2026020608
@@ -20279,7 +20644,7 @@
    "chance": 0.4534,
    "miss": 0.5466,
    "fair_price": 121,
-   "book_price": 100,
+   "book_price": 105,
    "games": [
     "WPG @ MIN"
    ],
@@ -20295,7 +20660,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-26-sc1-8478864",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -20356,7 +20721,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-26-sc1-8481557",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -20417,7 +20782,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-26-sc1-8477956",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -20478,7 +20843,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-26-sc1-8478493",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -20539,7 +20904,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-26-sc1-8478401",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -20600,7 +20965,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-26-sc1-8479987",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -20661,7 +21026,7 @@
    "how_chosen": "the board's most likely listed anytime goal scorers, by the model's chance alone",
    "size": 1,
    "id": "2026-12-26-sc1-8477451",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -20725,7 +21090,7 @@
     "TBL @ FLA"
    ],
    "id": "2026-12-26-sc1-8476453",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-26T23:00:00Z"
   },
   {
@@ -20745,7 +21110,7 @@
      "prob": 0.4278,
      "prob_raw": 0.3794,
      "cal_shift": 0.2015,
-     "price": 170.0,
+     "price": 165.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -20760,7 +21125,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 2, 0, 2, 0, 0)",
       "Hit in 37.9% of 20,000 simulated games",
       "Calibrated from graded legs: 37.9% raw reads 42.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
      ],
      "game": "VGK @ SJS",
      "game_id": 2026020611
@@ -20769,7 +21134,7 @@
    "chance": 0.4278,
    "miss": 0.5722,
    "fair_price": 134,
-   "book_price": 170,
+   "book_price": 165,
    "games": [
     "VGK @ SJS"
    ],
@@ -20788,7 +21153,7 @@
     "VGK @ SJS"
    ],
    "id": "2026-12-26-sc1-8476881",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T03:00:00Z"
   },
   {
@@ -20851,7 +21216,7 @@
     "VGK @ SJS"
    ],
    "id": "2026-12-26-sc1-8475913",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T03:00:00Z"
   },
   {
@@ -20871,7 +21236,7 @@
      "prob": 0.4534,
      "prob_raw": 0.4041,
      "cal_shift": 0.2015,
-     "price": 100.0,
+     "price": 105.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -20887,7 +21252,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 0, 2, 1, 0, 1, 0, 1, 0, 1, 0)",
       "Hit in 40.4% of 20,000 simulated games",
       "Calibrated from graded legs: 40.4% raw reads 45.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +100 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +105 for this rung; the price is not an input to the pick"
      ],
      "game": "WPG @ MIN",
      "game_id": 2026020608
@@ -20930,7 +21295,7 @@
    "chance": 0.18035,
    "miss": 0.81965,
    "fair_price": 454,
-   "book_price": 370,
+   "book_price": 382,
    "games": [
     "WPG @ MIN"
    ],
@@ -20946,7 +21311,7 @@
    "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "size": 2,
    "id": "2026-12-26-sc2-8478864-8481557",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -21043,7 +21408,7 @@
    "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "size": 2,
    "id": "2026-12-26-sc2-8477956-8478493",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -21138,7 +21503,7 @@
    "how_chosen": "the most likely sets of 2 listed anytime goal scorers; scorers in one game are counted together from its simulations. After the most likely set, each later double shares at most 0 players with the ones before it, so the slips spread over more of the scorers who clear, by the model's chance alone",
    "size": 2,
    "id": "2026-12-26-sc2-8478401-8479987",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -21192,7 +21557,7 @@
      "prob": 0.4278,
      "prob_raw": 0.3794,
      "cal_shift": 0.2015,
-     "price": 170.0,
+     "price": 165.0,
      "book": "draftkings",
      "matchup": "strong",
      "rung_reason": null,
@@ -21207,7 +21572,7 @@
       "Reached 1+ in 5 of his last 10 games (most recent first: 1, 0, 1, 1, 0, 2, 0, 2, 0, 0)",
       "Hit in 37.9% of 20,000 simulated games",
       "Calibrated from graded legs: 37.9% raw reads 42.8% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at +170 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at +165 for this rung; the price is not an input to the pick"
      ],
      "game": "VGK @ SJS",
      "game_id": 2026020611
@@ -21216,7 +21581,7 @@
    "chance": 0.19572,
    "miss": 0.80428,
    "fair_price": 411,
-   "book_price": 588,
+   "book_price": 576,
    "games": [
     "TBL @ FLA",
     "VGK @ SJS"
@@ -21238,7 +21603,7 @@
     "VGK @ SJS"
    ],
    "id": "2026-12-26-sc2-8476453-8476881",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-26T23:00:00Z"
   },
   {
@@ -21297,7 +21662,7 @@
    "lift": 1.0,
    "how_chosen": "the 1 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "id": "2026-12-26-ptsx1",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -21350,7 +21715,7 @@
      "prob": 0.7428,
      "prob_raw": 0.6916,
      "cal_shift": 0.2528,
-     "price": -290.0,
+     "price": -300.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -21365,7 +21730,7 @@
       "Reached 1+ in 7 of his last 10 games (most recent first: 1, 0, 1, 3, 2, 2, 1, 1, 0, 0)",
       "Hit in 69.2% of 20,000 simulated games",
       "Calibrated from graded legs: 69.2% raw reads 74.3% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -290 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -300 for this rung; the price is not an input to the pick"
      ],
      "game": "NYI @ BOS",
      "game_id": 2026020602
@@ -21374,7 +21739,7 @@
    "chance": 0.57645,
    "miss": 0.42355,
    "fair_price": -136,
-   "book_price": -143,
+   "book_price": -146,
    "games": [
     "WPG @ MIN",
     "NYI @ BOS"
@@ -21391,7 +21756,7 @@
    "lift": 1.0,
    "how_chosen": "the 2 most likely 1+ point or 1+ assist legs on the board, one per game, by the model's chance alone",
    "id": "2026-12-26-ptsx2",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -21411,7 +21776,7 @@
      "prob": 0.784,
      "prob_raw": 0.7381,
      "cal_shift": 0.2528,
-     "price": -295.0,
+     "price": -310.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -21426,7 +21791,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 1, 1, 3, 1, 4, 0, 2, 0, 2, 3)",
       "Hit in 73.8% of 20,000 simulated games",
       "Calibrated from graded legs: 73.8% raw reads 78.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -295 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -310 for this rung; the price is not an input to the pick"
      ],
      "game": "TBL @ FLA",
      "game_id": 2026020601
@@ -21501,7 +21866,7 @@
    "chance": 0.4568,
    "miss": 0.5432,
    "fair_price": 119,
-   "book_price": 134,
+   "book_price": 131,
    "games": [
     "TBL @ FLA",
     "WPG @ MIN",
@@ -21524,7 +21889,7 @@
     "TBL @ FLA"
    ],
    "id": "2026-12-26-ptsx3",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-26T23:00:00Z"
   },
   {
@@ -21544,7 +21909,7 @@
      "prob": 0.784,
      "prob_raw": 0.7381,
      "cal_shift": 0.2528,
-     "price": -295.0,
+     "price": -310.0,
      "book": "draftkings",
      "matchup": "neutral",
      "rung_reason": null,
@@ -21559,7 +21924,7 @@
       "Reached 1+ in 8 of his last 10 games (most recent first: 1, 1, 3, 1, 4, 0, 2, 0, 2, 3)",
       "Hit in 73.8% of 20,000 simulated games",
       "Calibrated from graded legs: 73.8% raw reads 78.4% (this market's graded legs hit over the model's call)",
-      "Listed at draftkings at -295 for this rung; the price is not an input to the pick"
+      "Listed at draftkings at -310 for this rung; the price is not an input to the pick"
      ],
      "game": "TBL @ FLA",
      "game_id": 2026020601
@@ -21666,7 +22031,7 @@
    "chance": 0.34247,
    "miss": 0.65753,
    "fair_price": 192,
-   "book_price": 203,
+   "book_price": 199,
    "games": [
     "TBL @ FLA",
     "WPG @ MIN",
@@ -21692,7 +22057,7 @@
     "VGK @ SJS"
    ],
    "id": "2026-12-26-ptsx4",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-26T23:00:00Z"
   },
   {
@@ -21784,7 +22149,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 2 different players, same-game legs counted together from the simulations",
    "id": "2026-12-26-pax2",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   },
   {
@@ -21909,7 +22274,7 @@
    "lift": 1.0,
    "how_chosen": "the 1+ point and 1+ assist legs the model rates highest: the highest-chance 3 different players, same-game legs counted together from the simulations",
    "id": "2026-12-26-pax3",
-   "made_at": "2026-12-26T20:08:56+00:00",
+   "made_at": "2026-12-26T22:13:43+00:00",
    "start_utc": "2026-12-27T00:00:00Z"
   }
  ],
@@ -21943,7 +22308,7 @@
    "game_id": 2026020608,
    "prob": 0.4534,
    "prob_raw": 0.4041,
-   "price": 100.0,
+   "price": 105.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": false
@@ -21955,7 +22320,7 @@
    "game_id": 2026020611,
    "prob": 0.4278,
    "prob_raw": 0.3794,
-   "price": 170.0,
+   "price": 165.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -22063,7 +22428,7 @@
    "game_id": 2026020610,
    "prob": 0.3559,
    "prob_raw": 0.3112,
-   "price": 175.0,
+   "price": 180.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
@@ -22075,7 +22440,7 @@
    "game_id": 2026020603,
    "prob": 0.3538,
    "prob_raw": 0.3092,
-   "price": 220.0,
+   "price": 225.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -22219,7 +22584,7 @@
    "game_id": 2026020601,
    "prob": 0.3347,
    "prob_raw": 0.2914,
-   "price": 240.0,
+   "price": 235.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
@@ -22243,7 +22608,7 @@
    "game_id": 2026020605,
    "prob": 0.3335,
    "prob_raw": 0.2903,
-   "price": 170.0,
+   "price": 165.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -22279,7 +22644,7 @@
    "game_id": 2026020604,
    "prob": 0.3197,
    "prob_raw": 0.2776,
-   "price": 235.0,
+   "price": 230.0,
    "book": "draftkings",
    "matchup": "strong",
    "early": true
@@ -22327,7 +22692,7 @@
    "game_id": 2026020610,
    "prob": 0.3014,
    "prob_raw": 0.2607,
-   "price": 235.0,
+   "price": 220.0,
    "book": "draftkings",
    "matchup": "neutral",
    "early": true
