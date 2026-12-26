@@ -68,7 +68,13 @@ SETTINGS = {
     "scorers_only": {"NHL": ["2026-12-15", "2026-12-22"]},
     # Owner, 18 December 2026: "publish for Godseye Ladder challenge / Goal Scorer or Point getter". On a date listed here a
     # sport's options are made only of its issued anytime goal scorer and 1+ point legs; no same-game join stands in.
-    "scorers_points": {"NHL": ["2026-12-18"]},
+    # Owner, 26 December 2026: "Use Godseye ladder as a single or double for nhl points or goal scorer".
+    "scorers_points": {"NHL": ["2026-12-18", "2026-12-26"]},
+    # Owner, 26 December 2026: "Use NFL TD scorers as well". On a date listed here a sport's options are made only of its
+    # anytime TD board's singles that are not held; no same-game join stands in.
+    "td_scorers": {"NFL": ["2026-12-26"]},
+    # Owner, 26 December 2026: "a single or double". On a date listed here a sport's play carries at most this many legs.
+    "max_legs_by_date": {"NHL": {"2026-12-26": 2}, "NFL": {"2026-12-26": 2}},
     # Owner, 16 December 2026: "Gods Eye Ladder challenge options as well. ( GO DEEP )". On a date listed here the list of
     # plays next in line is this long instead of `next`. The two options a sport and every rule stay as they are.
     # Owner, 18 December 2026: "go deep on the ladder options and publish".
@@ -78,6 +84,8 @@ SETTINGS = {
 SCORER = re.compile(r" anytime goal scorer$")
 SCORER_NOTE = "Made on the owner's request from anytime goal scorers only: each option is the most likely listed scorer play in the range."
 POINTS = re.compile(r" 1\+ points$")
+TD = re.compile(r" anytime TD$")
+TD_NOTE = "Made on the owner's request from anytime touchdown scorers only: each option is the most likely listed scorer play in the range."
 SCORER_POINTS_NOTE = ("Made on the owner's request from anytime goal scorers and 1+ point getters only: each option is the most likely "
                       "listed play of those legs in the range.")
 SPORTS = ("NFL", "NHL", "NBA")
@@ -390,7 +398,11 @@ def build(sources: dict, now: datetime, ledger: dict, slip_parts: list[dict] = (
         held = {o["slot"]: o for o in shown if o["sport"] == sport and o["date"] == date}
         scorers = date in (c.get("scorers_only") or {}).get(sport, [])
         points = not scorers and date in (c.get("scorers_points") or {}).get(sport, [])
-        c_day = {**c, "next": (c.get("next_by_date") or {}).get(date, c["next"])}
+        c_day = {**c, "next": (c.get("next_by_date") or {}).get(date, c["next"]),
+                 "max_legs": ((c.get("max_legs_by_date") or {}).get(sport) or {}).get(date, c["max_legs"])}
+        tds = date in (c.get("td_scorers") or {}).get(sport, [])
+        if tds:                  # on request: anytime TD legs only, and no same-game join in their place
+            legs, parts = [l for l in legs if TD.search(l["label"])], []
         if scorers:              # on request: anytime goal scorer legs only, and no same-game join in their place
             legs, parts = [l for l in legs if SCORER.search(l["label"])], []
         if points:               # on request: anytime goal scorer and 1+ point legs only, and no same-game join in their place
@@ -403,6 +415,10 @@ def build(sources: dict, now: datetime, ledger: dict, slip_parts: list[dict] = (
             notes = [SCORER_NOTE] + notes
         if points:
             notes = [SCORER_POINTS_NOTE] + notes
+        if tds:
+            notes = [TD_NOTE] + notes
+        if c_day["max_legs"] != c["max_legs"]:
+            notes = notes + [f"On the owner's request each option today is a single or a play of at most {c_day['max_legs']} legs."]
         issued += [o for o in options if not o.get("locked")]
         options = sorted([o for o in options if not o.get("locked")] + [o for o in options if o.get("locked")][-c["show_locked"]:], key=lambda o: o["slot"])
         if not options:          # nothing for today yet: last night's locked options stay up until they age out

@@ -306,3 +306,14 @@ def test_on_a_date_the_owner_asked_to_go_deep_more_plays_are_listed_next_in_line
     usual = ladder.build(sources(tmp_path, nhl=night), NOW, {"slips": []})["sports"][1]
     deep = ladder.build(sources(tmp_path, nhl=night), NOW, {"slips": []}, c={**ladder.SETTINGS, "next_by_date": {"2026-12-03": 5}})["sports"][1]
     assert len(usual["next"]) == 3 and len(deep["next"]) == 5 and [o["title"] for o in deep["options"]] == [o["title"] for o in usual["options"]]
+
+
+def test_on_a_date_the_owner_asked_for_a_single_or_double_no_play_is_longer(tmp_path):
+    night = nhl_night()
+    pt = lambda who, prob, price: {"label": f"{who} 1+ points", "market": "pts", "prob": prob, "price": price, "book": "draftkings", "matchup": "neutral"}  # noqa: E731
+    for i, who in enumerate(["Five", "Six", "Seven", "Eight"]):
+        night["games"][i]["tickets"][0]["legs"].append(pt(who, 0.72, -200.0))
+    c = {**ladder.SETTINGS, "scorers_only": {}, "scorers_points": {"NHL": ["2026-12-03"]}, "max_legs_by_date": {"NHL": {"2026-12-03": 2}}}
+    nhl = ladder.build(sources(tmp_path, nhl=night), NOW, {"slips": []}, c=c)["sports"][1]
+    assert nhl["options"] and all(len(o["legs"]) <= 2 for o in nhl["options"] + nhl["next"])
+    assert any("single or a play of at most 2 legs" in n for n in nhl["notes"])
