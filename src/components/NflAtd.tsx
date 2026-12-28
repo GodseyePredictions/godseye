@@ -19,7 +19,7 @@ type Read = {
 };
 type Atd = {
   made_at: string; label?: string; games: string[]; listings: { source: string; pulled_at: string }; rules: string[]; left: { name: string; team: string; why: string }[];
-  slips: X[]; perGame?: X[]; lotto?: X[]; anchor?: string[]; stopped?: string[]; reads?: Read[];
+  slips: X[]; locked?: X[]; perGame?: X[]; lotto?: X[]; anchor?: string[]; stopped?: string[]; reads?: Read[];
 };
 type GLeg = { text: string; p: number; listed?: string; why?: string[] };
 type GSlip = { title: string; pick: boolean; p: number; listedMultiplied?: number | null; legs: GLeg[]; note?: string; longshot?: boolean };
@@ -190,6 +190,21 @@ export function NflAtd() {
           </section>
         );
       })}
+      {!!A.locked?.length && (
+        <section className="panel">
+          <div className="section-head">
+            <div>
+              <h2>Locked: touchdown slips across games</h2>
+              <p className="sub">Their first game has kicked off, so these can no longer be placed. They are shown as issued.</p>
+            </div>
+          </div>
+          <div className="gs-slips ge-set">
+            {A.locked.map((s, i) => (
+              <CrossCard s={{ ...s, title: `${s.title} · locked` }} key={i} />
+            ))}
+          </div>
+        </section>
+      )}
       {!!E.slips?.length && (
         <section className="panel">
           <div className="section-head">

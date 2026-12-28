@@ -40,6 +40,7 @@ import { nflCatalog, parseConsoleData, type RatedLeg } from "../src/lib/advisor/
 import { fairAmerican, jointProbability } from "../src/lib/advisor/joint.ts";
 import { toDecimal } from "../src/lib/odds.ts";
 import { calibrateLegs, slateNote, type Shifts } from "../src/lib/nfl-calibration.ts";
+import { keepLocked } from "../src/lib/nfl-atd-locked.ts";
 
 /** `sizes`: doubles only (owner, 1 December). `lotto`: no touchdown lottos. `slipMinChance`: no slip under 5%. */
 export const NFL_ATD = { minChance: 0.2, slipMinChance: 0.05, sizes: [2], lotto: [] as number[], perGameSizes: [3, 4], lottoKeep: 1500, keep: 400, rate: 60, searchSims: 40_000, finalSims: 400_000 };
@@ -272,6 +273,9 @@ const out = { made_at: new Date().toISOString(), label: process.env.NFL_ATD_LABE
     "Weather: outdoors in rain, snow or wind of 15 mph or more, the passing game drops a step; a back rises a step only when his run matchup is not already weak.",
     anyUnpriced ? "Every leg is an anytime TD DraftKings lists (read from ESPN). ESPN carries no NFL prices today: check each slip's price in the app." : "Every leg is an anytime TD a book lists, at its listed price."],
   perGame, lotto, pool: pool.map((x) => ({ name: x.name, team: x.team, pos: x.pos, p: x.p, side: ground(x.pos) ? "Ground" : "Air", ...(x.asked ? { asked: true } : {}) })), left, slips };
-writeFileSync(root + (process.env.NFL_ATD_OUT ?? "model/output/nfl_atd_slips.json"), JSON.stringify(out));
+// Slips that locked at an earlier kick-off stay on the tab as issued (owner, 27 December 2026).
+const OUT_FILE = root + (process.env.NFL_ATD_OUT ?? "model/output/nfl_atd_slips.json");
+const lockedSlips = keepLocked(existsSync(OUT_FILE) ? JSON.parse(readFileSync(OUT_FILE, "utf8")) : null, (process.env.NFL_STARTED ?? "").split(/[\s,]+/).filter(Boolean));
+writeFileSync(OUT_FILE, JSON.stringify({ ...out, locked: lockedSlips }));
 console.log(`pool ${pool.length}: ${pool.map((x) => `${x.name} (${ground(x.pos) ? "G" : "A"} ${Math.round(x.p * 100)})`).join(", ")}`);
 for (const s of [...slips, ...lotto, ...perGame]) console.log(`  ${s.pick ? "*" : " "} ${s.title.padEnd(22)} ${(s.p * 100).toFixed(2).padStart(6)}%  books ${s.listedMultiplied}  ${s.mix}  ${s.legs.map((l) => l.text.replace(" anytime TD", "")).join(", ")}`);
