@@ -47,8 +47,8 @@ const SOCCER_BLOCKS = ["locks", "asked"];
 /** The NFL day's touchdown slips are built in the same run as its Game Slips and carry no day of their own, so they
     leave the page with them. The week's read and the carry-over slips are for later games and are not touched. */
 const WITH_NFL_TODAY: Record<string, string[]> = {
-  "nfl_atd_slips.json": ["games", "anchor", "stopped", "reads", "rules", "perGame", "lotto", "pool", "left", "slips"],
-  "nfl_atd_slips_early.json": ["games", "anchor", "stopped", "reads", "rules", "perGame", "lotto", "pool", "left", "slips"],
+  "nfl_atd_slips.json": ["games", "anchor", "stopped", "reads", "rules", "perGame", "lotto", "pool", "left", "slips", "locked"],
+  "nfl_atd_slips_early.json": ["games", "anchor", "stopped", "reads", "rules", "perGame", "lotto", "pool", "left", "slips", "locked"],
 };
 
 const starts = (name: string, games: Doc[]): (string | null)[] =>
