@@ -14,8 +14,19 @@ from .model import (BASE_FEATS, FEATURE_GROUPS, GBM_FEATS, ATTDModel, TeamModel,
 from .xtd import XTDModel, prep_plays
 
 
+def missing_history(pbp, seasons):
+    """Earlier seasons asked for that the play-by-play does not hold. Play-by-play is not in the repository, and a
+    season whose file is absent is skipped by the loader: the models would then fit on what is left, or on nothing."""
+    have = set(pbp.season.unique()) if len(pbp) else set()
+    return [s for s in sorted(seasons)[:-1] if s not in have]
+
+
 def load_all(seasons):
     pbp = D.load_pbp(seasons)
+    gone = missing_history(pbp, seasons)
+    if gone:
+        raise SystemExit(f"No play-by-play for {', '.join(map(str, gone))}: run `python3 run.py download --season "
+                         f"{max(seasons)}` (without --first) before building.")
     rosters = D.load_rosters(seasons)
     snaps = D.load_snaps(seasons)
     sched = D.load_schedules()
